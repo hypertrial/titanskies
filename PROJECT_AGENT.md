@@ -2,13 +2,8 @@
 
 TitanSkies is a self-hosted North American wildfire-smoke forecast, air-quality
 observation, and reported-wildfire explorer. This checkout is the product
-application. Pad work for it shares `titanskies-engineering` with
-`titanskies-vercel`. Every Work item in that workspace MUST start with
-`Repository: titanskies`.
-
-Use the workspace from `.pad.toml`. Follow `AGENTS.md` and the local
-`pad-engineering` skill. Keep ticket bodies, exports, credentials, and local Pad
-state out of this public repository.
+application. Follow `AGENTS.md` and preserve the repository invariants below.
+Keep credentials and local operational state out of this public repository.
 
 ## Invariants
 
@@ -41,13 +36,11 @@ Pull requests and `main` run `scripts/verify-checks` only. Weekly `heavy.yml`,
 or a manual dispatch of it, runs Playwright e2e and the container smokes.
 `npm run verify:release` remains the public-release gate and starts only when
 `release.yml` is dispatched on the annotated tag. Additional completion
-evidence named by those workflows, recorded on the ticket when run:
+checks named by those workflows include:
 `npm run check:public`, `scripts/run_python.sh -m mypy`,
 `scripts/run_python.sh -m pytest`, Playwright e2e, docker image build, and
 compose smoke.
-`check:public` allows committed `.pad.toml` (workspace slug only), the canonical
-`.pad/universal.lock.json`, and the audited Vercel adapter; it rejects
-credentials, local deployment state, and all other `.pad/` metadata.
+`check:public` rejects credentials and local deployment state.
 Release verification also covers the multi-architecture container, keyless
 release policy, and Docker Compose smoke.
 

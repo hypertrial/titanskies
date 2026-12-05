@@ -124,7 +124,7 @@ def _release_check_fixture(tmp_path: Path) -> tuple[Path, list[str]]:
     return root, [sys.executable, str(root / "scripts/check_public_release.py")]
 
 
-def test_public_release_check_scans_runtime_hosts_and_pad_contract(tmp_path: Path) -> None:
+def test_public_release_check_scans_runtime_hosts(tmp_path: Path) -> None:
     root, check = _release_check_fixture(tmp_path)
     assert subprocess.run(check, cwd=root, capture_output=True, text=True).returncode == 0
 
@@ -136,29 +136,6 @@ def test_public_release_check_scans_runtime_hosts_and_pad_contract(tmp_path: Pat
 
     added.write_text('HELP_URL = "https://www.airnow.gov/"\n', encoding="utf-8")
     assert subprocess.run(check, cwd=root, capture_output=True, text=True).returncode == 0
-
-    (root / ".pad.toml").write_text('workspace = "titanskies-engineering"\n', encoding="utf-8")
-    (root / ".pad").mkdir()
-    (root / ".pad/universal.lock.json").write_text(
-        json.dumps(
-            {
-                "repository": "titanskies",
-                "version": "1.1.0",
-                "workspace": "titanskies-engineering",
-            }
-        ),
-        encoding="utf-8",
-    )
-    assert subprocess.run(check, cwd=root, capture_output=True, text=True).returncode == 0
-
-    (root / ".pad/universal.lock.json").write_text(
-        json.dumps({"repository": "titanskies", "version": "1.1.0", "workspace": "wrong"}),
-        encoding="utf-8",
-    )
-    wrong_workspace = subprocess.run(check, cwd=root, capture_output=True, text=True)
-    assert wrong_workspace.returncode == 1
-    assert "Universal Pad lock is invalid" in wrong_workspace.stderr
-
 
 def test_public_release_check_rejects_returned_native_assets_and_instructions(tmp_path: Path) -> None:
     root, check = _release_check_fixture(tmp_path)

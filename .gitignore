@@ -184,6 +184,4 @@ packaging/
 operations/
 tmp/
 
-# Pad workspace state; keep only the committed lock
-.pad/*
-!.pad/universal.lock.json
+.pad/

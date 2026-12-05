@@ -18,10 +18,11 @@ coverage
 .venv*
 docs/
 tmp/
-.pad/
 *.md
 **/__pycache__
 *.py[cod]
 *.log
 .env*
 !.env.example
+
+.pad/

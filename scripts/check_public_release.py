@@ -229,34 +229,6 @@ for relative in sorted(release_files):
     if ("@vercel/" in text or "vercel-storage.com" in text or "blob_read_write_token" in text) and relative not in VERCEL_ADAPTER_FILES:
         fail(f"proprietary deployment reference in {relative}")
 
-pad_directory = ROOT / ".pad"
-if pad_directory.exists():
-    pad_files = {path.relative_to(pad_directory).as_posix() for path in pad_directory.rglob("*") if path.is_file()}
-    if pad_files != {"universal.lock.json"}:
-        fail("private Pad metadata is present")
-    lock = json.loads((pad_directory / "universal.lock.json").read_text(encoding="utf-8"))
-    allowed_lock_keys = {"repository", "version", "workspace", "files"}
-    if set(lock) - allowed_lock_keys or lock.get("repository") != "titanskies" or not isinstance(lock.get("version"), str):
-        fail("Universal Pad lock is invalid")
-    if "workspace" in lock and lock["workspace"] != "titanskies-engineering":
-        fail("Universal Pad lock is invalid")
-    if "files" in lock:
-        expected_files = {
-            ".agents/skills/pad-engineering/SKILL.md",
-            "AGENTS.md",
-            "PROJECT_AGENT.md",
-            "scripts/verify",
-            "scripts/verify-fast",
-        }
-        files = lock["files"]
-        if (
-            not isinstance(files, dict)
-            or set(files) != expected_files
-            or any(not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest) for digest in files.values())
-        ):
-            fail("Universal Pad lock is invalid")
-
-
 def _require_pinned_actions(directory: Path, pattern: str) -> None:
     if not directory.is_dir():
         return
