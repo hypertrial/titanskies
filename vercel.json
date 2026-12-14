@@ -3,7 +3,7 @@
   "crons": [
     {
       "path": "/api/fire",
-      "schedule": "*/5 * * * *"
+      "schedule": "0 0 29 2 *"
     }
   ],
   "functions": {
