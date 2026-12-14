@@ -41,10 +41,11 @@ def test_container_services_share_one_hardened_image_and_local_port() -> None:
     assert "COPY --from=build --chown=node:node /app/scripts/run-web.mjs /app/scripts/run-web.mjs" in dockerfile
     assert "COPY --from=build --chown=node:node /app/scripts/run_python.sh /app/scripts/run_python.sh" in dockerfile
     assert "COPY --from=build --chown=node:node /app/scripts/watch_context.py /app/scripts/watch_context.py" in dockerfile
+    assert "COPY --from=build --chown=node:node /app/scripts/watch_fire.py /app/scripts/watch_fire.py" in dockerfile
     assert "COPY --from=build --chown=node:node /app/scripts/check-publication.py /app/scripts/check-publication.py" in dockerfile
     assert "USER node" in dockerfile
     assert "image: ghcr.io/hypertrial/titanskies:${TITANSKIES_VERSION:-latest}" in compose
-    assert compose.count("<<: *service") == 2
+    assert compose.count("<<: *service") == 3
     assert "host_ip: ${TITANSKIES_BIND_ADDR:-127.0.0.1}" in compose
     assert "published: ${TITANSKIES_PORT:-8080}" in compose
     assert sum(line.strip().startswith("AIRNOW_API_KEY:") for line in compose.splitlines()) == 1
@@ -136,6 +137,7 @@ def test_public_release_check_scans_runtime_hosts(tmp_path: Path) -> None:
 
     added.write_text('HELP_URL = "https://www.airnow.gov/"\n', encoding="utf-8")
     assert subprocess.run(check, cwd=root, capture_output=True, text=True).returncode == 0
+
 
 def test_public_release_check_rejects_returned_native_assets_and_instructions(tmp_path: Path) -> None:
     root, check = _release_check_fixture(tmp_path)

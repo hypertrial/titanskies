@@ -1,7 +1,7 @@
 [project]
 name = "titanskies"
 version = "0.1.5"
-description = "Self-hosted North American smoke, air-quality, and wildfire data publisher"
+description = "Self-hosted GOES-19 satellite fire-observation verification and reproducible evidence publisher"
 license = "MIT"
 requires-python = ">=3.12,<3.14"
 dependencies = [
@@ -11,6 +11,8 @@ dependencies = [
   "eccodes>=2.43",
   "eccodeslib==2.48.0.26",
   "tifffile>=2024.1.0",
+  "netCDF4>=1.7,<2",
+  "z3-solver>=4.13,<4.15",
 ]
 
 [project.optional-dependencies]

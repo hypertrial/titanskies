@@ -11,12 +11,32 @@ import {
   visitAssetUrls,
   type PublishedContextPointer,
 } from "./publicationContract";
+import {
+  FIRE_ASSET_PATH,
+  FIRE_JSON_MAX_BYTES,
+  FIRE_MANIFEST_MAX_BYTES,
+  FIRE_MANIFEST_PATH,
+  FIRE_SCAN_MAX_BYTES,
+  fireShortSha256,
+  isFirePointer,
+  type PublishedFirePointer,
+} from "./firePublicationContract";
 
 const ALLOWED_PATHS = [
   /^context\/(?:latest|status)\.json$/,
+  /^fire\/(?:latest|status)\.json$/,
   MANIFEST_PATH,
   ASSET_PATH,
+  FIRE_MANIFEST_PATH,
+  FIRE_ASSET_PATH,
 ];
+
+function maxBytesFor(pathname: string, contentType: string): number {
+  if (pathname.startsWith("fire/manifests/")) return FIRE_MANIFEST_MAX_BYTES;
+  if (pathname.startsWith("fire/assets/")) return FIRE_SCAN_MAX_BYTES;
+  if (pathname.startsWith("fire/")) return FIRE_JSON_MAX_BYTES;
+  return contentType === "application/json" ? JSON_MAX_BYTES : PNG_MAX_BYTES;
+}
 
 export type LocalDataFile = {
   bytes: Buffer;
@@ -33,6 +53,12 @@ let assetVerification: { key: string; expiresAt: number; result: Promise<boolean
 
 export function isLocalContextPointer(value: unknown): value is LocalContextPointer {
   return isContextPointer(value, (manifestPath) => `/data/${manifestPath}`);
+}
+
+export type LocalFirePointer = PublishedFirePointer;
+
+export function isLocalFirePointer(value: unknown): value is LocalFirePointer {
+  return isFirePointer(value, (manifestPath) => `/data/${manifestPath}`);
 }
 
 function dataRoot(): string {
@@ -65,18 +91,20 @@ export async function readLocalDataFile(parts: string[]): Promise<LocalDataFile 
     const canonical = await realpath(/* turbopackIgnore: true */ candidate);
     if (!inside(canonicalRoot, canonical)) return null;
     const contentType = pathname.endsWith(".json") ? "application/json" : "image/png";
-    const maxBytes = contentType === "application/json" ? JSON_MAX_BYTES : PNG_MAX_BYTES;
+    const maxBytes = maxBytesFor(pathname, contentType);
     if (direct.size > maxBytes) return null;
     const bytes = await readFile(/* turbopackIgnore: true */ canonical);
     if (bytes.byteLength > maxBytes) return null;
     let value: unknown;
     if (contentType === "application/json") value = JSON.parse(bytes.toString("utf8"));
     else if (!bytes.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex"))) return null;
-    const expectedHash = pathname.startsWith("context/manifests/")
+    const isFire = pathname.startsWith("fire/");
+    const expectedHash = pathname.startsWith("context/manifests/") || pathname.startsWith("fire/manifests/")
       ? parts[2]?.replace(/\.json$/, "")
-      : pathname.startsWith("context/assets/") ? parts[2] : null;
-    if (expectedHash && shortSha256(bytes) !== expectedHash) return null;
-    const immutable = pathname.startsWith("context/manifests/") || pathname.startsWith("context/assets/");
+      : pathname.startsWith("context/assets/") || pathname.startsWith("fire/assets/") ? parts[2] : null;
+    if (expectedHash && (isFire ? fireShortSha256(bytes) : shortSha256(bytes)) !== expectedHash) return null;
+    const immutable = pathname.startsWith("context/manifests/") || pathname.startsWith("context/assets/")
+      || pathname.startsWith("fire/manifests/") || pathname.startsWith("fire/assets/");
     return contentType === "application/json"
       ? { bytes, contentType, immutable, value }
       : { bytes, contentType, immutable };

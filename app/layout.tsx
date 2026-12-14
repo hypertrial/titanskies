@@ -3,9 +3,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("http://127.0.0.1:8080"),
-  title: "TitanSkies Smoke Forecast",
+  title: "TitanSkies Satellite Data Verification",
   description:
-    "Explore a continuous North America smoke outlook, official PM2.5 AQI monitor readings, and agency-reported wildfires.",
+    "Continuous internal-consistency verification of NOAA GOES-19 ABI fire observations with reproducible formal evidence.",
 };
 
 export const viewport: Viewport = {

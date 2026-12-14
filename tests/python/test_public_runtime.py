@@ -26,7 +26,7 @@ from ingest.sources.firework import _validated_firework_sld_png, parse_firework_
 from ingest.sources.wildfires import parse_cwfis, parse_wfigs
 
 NOW = datetime(2026, 9, 10, 10, tzinfo=UTC)
-EXPECTED_SOURCES = {"airnow", "bcair", "sinaica", "aqhi", "wfigs", "cwfis", "firework", "hrrr"}
+EXPECTED_SOURCES = {"airnow", "bcair", "sinaica", "aqhi", "wfigs", "cwfis", "firework", "hrrr", "goes19"}
 
 
 def test_perimeter_png_encoding_is_stable() -> None:

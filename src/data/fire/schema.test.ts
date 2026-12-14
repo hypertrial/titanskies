@@ -1,0 +1,63 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { fireStatusUrl, isFireManifest, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFractionValue } from "./schema";
+
+const demoRoot = join(process.cwd(), "public", "demo");
+const pointer = JSON.parse(readFileSync(join(demoRoot, "fire/latest.json"), "utf8")) as Record<string, unknown>;
+const manifest = JSON.parse(readFileSync(join(demoRoot, String(pointer.manifestPath)), "utf8")) as Record<string, unknown>;
+const scans = manifest.scans as { summaryUrl: string; contradictions: { quantity: string }[] }[];
+const contradictionScan = scans.find((scan) => scan.contradictions.length > 0);
+const summary = contradictionScan
+  ? JSON.parse(readFileSync(join(demoRoot, contradictionScan.summaryUrl.replace("/demo/", "")), "utf8")) as Record<string, unknown>
+  : null;
+const status = JSON.parse(readFileSync(join(demoRoot, "fire/status.json"), "utf8")) as Record<string, unknown>;
+
+describe("fire schema", () => {
+  it("parses exact fraction strings", () => {
+    expect(parseFractionValue("649324585/1000000")).toBeCloseTo(649.324585);
+    expect(parseFractionValue("42")).toBe(42);
+    expect(parseFractionValue("-9")).toBe(-9);
+    expect(parseFractionValue(null)).toBeNull();
+    expect(parseFractionValue("1/0")).toBeNull();
+    expect(parseFractionValue("junk")).toBeNull();
+  });
+
+  it("validates the generated demo pointer, manifest, status, and contradiction summary", () => {
+    expect(isFirePointerShape(pointer)).toBe(true);
+    expect(isFireManifest(manifest)).toBe(true);
+    expect(isFireStatus(status)).toBe(true);
+    expect(contradictionScan).toBeTruthy();
+    expect(isFireSummary(summary)).toBe(true);
+    const quantities = (summary as { quantities: Record<string, { verification: string; validation: { minimum: string } }> }).quantities;
+    expect(quantities.temperature.verification).toBe("UNSAT");
+    expect(quantities.temperature.validation.minimum).toBe("fail");
+  });
+
+  it("derives the status URL from a manifest URL", () => {
+    expect(fireStatusUrl("/data/fire/manifests/0123456789abcdef0123.json")).toBe("/data/fire/status.json");
+    expect(fireStatusUrl("/demo/fire/manifests/0123456789abcdef0123.json")).toBe("/demo/fire/status.json");
+    expect(fireStatusUrl("/elsewhere.json")).toBe("");
+  });
+
+  it("rejects points assets with non-string quantity values", () => {
+    expect(isFirePointsAsset({
+      count: 1,
+      total: 1,
+      points: [{ row: 0, col: 0, lat: 1, lon: 2, mask: 10, dqf: 0, values: { temperature: 5, area: "1", power: "2" } }],
+    })).toBe(false);
+    expect(isFirePointsAsset({
+      count: 1,
+      total: 1,
+      points: [{ row: 0, col: 0, lat: 1, lon: 2, mask: 10, dqf: 0, values: { temperature: "5", area: "1", power: null } }],
+    })).toBe(true);
+  });
+
+  it("rejects malformed manifests", () => {
+    expect(isFireManifest({ version: "fire/v2", scans: [] })).toBe(false);
+    expect(isFireManifest(null)).toBe(false);
+    expect(isFirePointerShape({ version: 8, manifestPath: "context/manifests/0123456789abcdef0123.json" })).toBe(false);
+  });
+});

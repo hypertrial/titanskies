@@ -26,3 +26,7 @@ Before promoting a new pin, record the current production deployment ID, `/api/c
 After promotion, verify that the previous pointer remains readable, the next Cron run publishes successfully, `/api/context-health?expectedVersion=8` is healthy or intentionally degraded, and `www.titanskies.com` serves the v8 contract.
 
 Rollback by promoting the recorded deployment or reverting the private repository's submodule pin. Never delete or rewrite Blob publications during rollback.
+
+## Fire verification viewer (fire/v1)
+
+The default application is now the fire verification dashboard. The read-only hosted path is `GET /api/fire-data`, which redirects to `${PUBLIC_BLOB_BASE_URL}/fire/latest.json` when `STORAGE_BACKEND=blob` (same fail-closed rules as `/api/context-data`), or validates and returns the local `fire/latest.json` pointer otherwise. Preview deployments must also set `NEXT_PUBLIC_FIRE_URL=/demo/fire/latest.json` to use the bundled synthetic fire demo (or rely on `STORAGE_BACKEND=local` with `TITANSKIES_DATA_DIR=public/demo`). No fire writer is deployed by this change: hosted fire publications require a separately configured writer and authorization. The v8 Cron function above remains the legacy rollback path only; it does not publish fire data.

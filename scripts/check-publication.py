@@ -48,6 +48,69 @@ def asset_paths(value: object) -> set[tuple[str, str, str]]:
     return paths
 
 
+_FIRE_CONTRACT = json.loads((Path(__file__).resolve().parent.parent / "shared" / "fire-contract-v1.json").read_text(encoding="utf-8"))
+FIRE_MANIFEST_BUDGET = int(_FIRE_CONTRACT["assetBudgets"]["manifestJsonBytes"])
+FIRE_SCAN_BUDGET = int(_FIRE_CONTRACT["assetBudgets"]["scanJsonBytes"])
+fire_manifest_pattern = re.compile(r"^fire/manifests/([0-9a-f]{20})\.json$")
+fire_asset_pattern = re.compile(r"^/data/(fire/assets/([0-9a-f]{20})/[a-z0-9][a-z0-9-]*\.json)$")
+
+
+def check_fire_publication() -> bool:
+    try:
+        pointer_bytes = store.get_bytes("fire/latest.json", max_bytes=CONTEXT_JSON_BUDGET_BYTES)
+        status_bytes = store.get_bytes("fire/status.json", max_bytes=CONTEXT_JSON_BUDGET_BYTES)
+        if pointer_bytes is None or status_bytes is None:
+            return False
+        pointer = json.loads(pointer_bytes)
+        status = json.loads(status_bytes)
+        manifest_path = pointer.get("manifestPath") if isinstance(pointer, dict) else None
+        match = fire_manifest_pattern.fullmatch(manifest_path or "")
+        if (
+            not isinstance(pointer, dict)
+            or pointer.get("version") != "fire/v1"
+            or match is None
+            or pointer.get("manifestUrl") != f"/data/{manifest_path}"
+        ):
+            return False
+        assert isinstance(manifest_path, str)
+        encoded = store.get_bytes(manifest_path, max_bytes=FIRE_MANIFEST_BUDGET)
+        if encoded is None or hashlib.sha256(encoded).hexdigest()[:20] != match.group(1):
+            return False
+        manifest = json.loads(encoded)
+        if not isinstance(manifest, dict) or manifest.get("version") != "fire/v1" or not isinstance(manifest.get("scans"), list):
+            return False
+        urls: set[tuple[str, str]] = set()
+
+        def visit(item: object) -> None:
+            if isinstance(item, list):
+                for child in item:
+                    visit(child)
+            elif isinstance(item, dict):
+                for key, child in item.items():
+                    if (key == "url" or key.endswith("Url")) and isinstance(child, str):
+                        found = fire_asset_pattern.fullmatch(child)
+                        if found:
+                            urls.add((found.group(1), found.group(2)))
+                    else:
+                        visit(child)
+
+        visit(manifest)
+        for asset_path, expected_hash in urls:
+            asset = store.get_bytes(asset_path, max_bytes=FIRE_SCAN_BUDGET)
+            if asset is None or hashlib.sha256(asset).hexdigest()[:20] != expected_hash:
+                return False
+            json.loads(asset)
+        updated = datetime.fromisoformat(str(status.get("updatedAt", "")).replace("Z", "+00:00"))
+        poll = int(os.environ.get("FIRE_POLL_SECONDS", "120"))
+        maximum_age = max(1800, poll * 2)
+        return (datetime.now(UTC) - updated).total_seconds() <= maximum_age
+    except (OSError, IndexError, KeyError, RuntimeError, TypeError, ValueError, json.JSONDecodeError):
+        return False
+
+
+if "--fire" in sys.argv:
+    raise SystemExit(0 if check_fire_publication() else 1)
+
 try:
     status_bytes = store.get_bytes("context/status.json", max_bytes=CONTEXT_JSON_BUDGET_BYTES)
     pointer_bytes = store.get_bytes("context/latest.json", max_bytes=CONTEXT_JSON_BUDGET_BYTES)

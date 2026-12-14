@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   },
   transpilePackages: ["three", "@react-three/fiber", "@react-three/drei"],
   allowedDevOrigins: ["127.0.0.1", "localhost"],
+  async redirects() {
+    return [{ source: "/fire", destination: "/", permanent: true }];
+  },
 };
 
 export default nextConfig;

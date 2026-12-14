@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 REGISTRY = json.loads((ROOT / "shared/data-sources.json").read_text(encoding="utf-8"))
 CONTRACT = json.loads((ROOT / "shared/context-contract-v8.json").read_text(encoding="utf-8"))
-EXPECTED = {"firework", "hrrr", "airnow", "bcair", "sinaica", "aqhi", "wfigs", "cwfis"}
+EXPECTED = {"firework", "hrrr", "airnow", "bcair", "sinaica", "aqhi", "wfigs", "cwfis", "goes19"}
 RETIRED = {"tempo", "hms", "firms"}
 RETIRED_COMPATIBILITY = {
     "src/data/contextSchema.ts": 'new set(["firms", "hms"])',
@@ -94,14 +94,14 @@ if PACKAGE.get("version") != pyproject_version or PACKAGE.get("version") != inge
 
 sources = REGISTRY.get("sources")
 if not isinstance(sources, list) or {item.get("id") for item in sources} != EXPECTED:
-    fail("data registry must contain exactly the eight v8 providers")
+    fail("data registry must contain exactly the eight v8 providers plus goes19 (fire/v1)")
 for item in sources:
     for key in ("owner", "attribution", "termsUrl", "dataTerms", "credentials", "transformations", "lastReviewed"):
         if not isinstance(item.get(key), str) or not item[key].strip():
             fail(f"{item.get('id')} is missing {key}")
     if not isinstance(item.get("freshnessHours"), int) or item["freshnessHours"] <= 0:
         fail(f"{item.get('id')} has invalid freshnessHours")
-    if item["freshnessHours"] != CONTRACT["staleAfterHours"].get(item["id"]):
+    if item["id"] in CONTRACT["staleAfterHours"] and item["freshnessHours"] != CONTRACT["staleAfterHours"].get(item["id"]):
         fail(f"{item.get('id')} freshnessHours differs from the v8 runtime contract")
     if not isinstance(item.get("endpointHosts"), list) or not item["endpointHosts"]:
         fail(f"{item.get('id')} has no endpoint host allowlist")
@@ -228,6 +228,7 @@ for relative in sorted(release_files):
         fail(f"retired integration reference in {relative}")
     if ("@vercel/" in text or "vercel-storage.com" in text or "blob_read_write_token" in text) and relative not in VERCEL_ADAPTER_FILES:
         fail(f"proprietary deployment reference in {relative}")
+
 
 def _require_pinned_actions(directory: Path, pattern: str) -> None:
     if not directory.is_dir():

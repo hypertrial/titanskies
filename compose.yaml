@@ -46,6 +46,7 @@ services:
 
   ingest:
     <<: *service
+    profiles: ["legacy"]
     command: [ingest]
     environment:
       <<: *environment
@@ -55,6 +56,22 @@ services:
       - cache:/var/cache/titanskies
     healthcheck:
       test: [CMD, .venv/bin/python, scripts/check-publication.py]
+      interval: 5m
+      timeout: 10s
+      retries: 2
+      start_period: 10m
+
+  fire-ingest:
+    <<: *service
+    command: [fire-ingest]
+    environment:
+      <<: *environment
+      FIRE_POLL_SECONDS: ${FIRE_POLL_SECONDS:-120}
+    volumes:
+      - data:/var/lib/titanskies
+      - cache:/var/cache/titanskies
+    healthcheck:
+      test: [CMD, .venv/bin/python, scripts/check-publication.py, --fire]
       interval: 5m
       timeout: 10s
       retries: 2

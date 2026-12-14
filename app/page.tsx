@@ -1,7 +1,7 @@
 "use client";
 
-import { SmokeExplorer } from "@/components/SmokeExplorer";
+import { FireExplorer } from "@/components/fire/FireExplorer";
 
 export default function Page() {
-  return <SmokeExplorer />;
+  return <FireExplorer />;
 }

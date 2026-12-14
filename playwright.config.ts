@@ -33,6 +33,7 @@ export default defineConfig({
     env: {
       NEXT_DIST_DIR: e2eDistDir,
       NEXT_PUBLIC_CONTEXT_URL: "/demo/context/latest.json",
+      NEXT_PUBLIC_FIRE_URL: "/demo/fire/latest.json",
     },
     // Static demo JSON is served as soon as Next is listening. Waiting on `/`
     // compiles the globe page (three + r3f + drei) and can exceed 2 minutes.

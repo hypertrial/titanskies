@@ -15,6 +15,10 @@ describe("local data modes", () => {
     expect(demo.env.CONTEXT_SOURCE).toBe("demo");
     expect(demo.env.NEXT_PUBLIC_CONTEXT_URL).toBe("/demo/context/latest.json");
     expect(demo.watch).toBe(false);
+    const fireDemo = devConfiguration(["--fire-demo-data"], {});
+    expect(fireDemo.mode).toBe("fire-demo");
+    expect(fireDemo.env.NEXT_PUBLIC_FIRE_URL).toBe("/demo/fire/latest.json");
+    expect(fireDemo.env.TITANSKIES_DATA_DIR).toBe("public/demo");
     const live = devConfiguration(["--local-ingest"], {});
     expect(live.env.CONTEXT_SOURCE).toBe("live");
     expect(live.env.NEXT_PUBLIC_CONTEXT_URL).toBe("/api/context-data");

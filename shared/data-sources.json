@@ -7,8 +7,13 @@
       "id": "firework",
       "name": "ECCC FireWork",
       "owner": "Environment and Climate Change Canada",
-      "endpointHosts": ["geo.weather.gc.ca"],
-      "documentationHosts": ["www.weather.gc.ca", "weather.gc.ca"],
+      "endpointHosts": [
+        "geo.weather.gc.ca"
+      ],
+      "documentationHosts": [
+        "www.weather.gc.ca",
+        "weather.gc.ca"
+      ],
       "attribution": "Contains information licensed under the Open Government Licence – Canada; source: Environment and Climate Change Canada.",
       "termsUrl": "https://open.canada.ca/en/open-government-licence-canada",
       "dataTerms": "Open Government Licence – Canada 2.0",
@@ -21,8 +26,13 @@
       "id": "hrrr",
       "name": "NOAA HRRR-Smoke",
       "owner": "National Oceanic and Atmospheric Administration",
-      "endpointHosts": ["nomads.ncep.noaa.gov"],
-      "documentationHosts": ["rapidrefresh.noaa.gov", "www.ncei.noaa.gov"],
+      "endpointHosts": [
+        "nomads.ncep.noaa.gov"
+      ],
+      "documentationHosts": [
+        "rapidrefresh.noaa.gov",
+        "www.ncei.noaa.gov"
+      ],
       "attribution": "NOAA HRRR-Smoke; United States government work. No NOAA endorsement implied.",
       "termsUrl": "https://www.ncei.noaa.gov/archive",
       "dataTerms": "U.S. public domain; NOAA open-data policy",
@@ -35,8 +45,13 @@
       "id": "airnow",
       "name": "AirNow",
       "owner": "U.S. Environmental Protection Agency and reporting agencies",
-      "endpointHosts": ["www.airnowapi.org"],
-      "documentationHosts": ["docs.airnowapi.org", "www.airnow.gov"],
+      "endpointHosts": [
+        "www.airnowapi.org"
+      ],
+      "documentationHosts": [
+        "docs.airnowapi.org",
+        "www.airnow.gov"
+      ],
       "attribution": "AirNow data courtesy of the U.S. EPA and reporting agencies. Data is preliminary and subject to change.",
       "termsUrl": "https://docs.airnowapi.org/docs/DataUseGuidelines.pdf",
       "dataTerms": "AirNow Data Exchange Guidelines",
@@ -49,8 +64,12 @@
       "id": "bcair",
       "name": "B.C. ENV air quality",
       "owner": "Government of British Columbia",
-      "endpointHosts": ["www.env.gov.bc.ca"],
-      "documentationHosts": ["www2.gov.bc.ca"],
+      "endpointHosts": [
+        "www.env.gov.bc.ca"
+      ],
+      "documentationHosts": [
+        "www2.gov.bc.ca"
+      ],
       "attribution": "Contains information licensed under the Open Government Licence – British Columbia; source: B.C. Ministry of Environment and Parks.",
       "termsUrl": "https://www2.gov.bc.ca/gov/content/data/policy-standards/data-policies/open-data/open-government-licence-bc",
       "dataTerms": "Open Government Licence – British Columbia 2.0",
@@ -63,7 +82,9 @@
       "id": "sinaica",
       "name": "INECC/SINAICA",
       "owner": "Instituto Nacional de Ecología y Cambio Climático, Government of Mexico",
-      "endpointHosts": ["sinaica.inecc.gob.mx"],
+      "endpointHosts": [
+        "sinaica.inecc.gob.mx"
+      ],
       "documentationHosts": [],
       "attribution": "Source: INECC Sistema Nacional de Información de la Calidad del Aire (SINAICA).",
       "termsUrl": "https://sinaica.inecc.gob.mx/",
@@ -77,8 +98,12 @@
       "id": "aqhi",
       "name": "ECCC AQHI",
       "owner": "Environment and Climate Change Canada",
-      "endpointHosts": ["api.weather.gc.ca"],
-      "documentationHosts": ["weather.gc.ca"],
+      "endpointHosts": [
+        "api.weather.gc.ca"
+      ],
+      "documentationHosts": [
+        "weather.gc.ca"
+      ],
       "attribution": "Contains information licensed under the Open Government Licence – Canada; source: Environment and Climate Change Canada.",
       "termsUrl": "https://open.canada.ca/en/open-government-licence-canada",
       "dataTerms": "Open Government Licence – Canada 2.0",
@@ -91,8 +116,12 @@
       "id": "wfigs",
       "name": "WFIGS",
       "owner": "U.S. National Interagency Fire Center",
-      "endpointHosts": ["services3.arcgis.com"],
-      "documentationHosts": ["data-nifc.opendata.arcgis.com"],
+      "endpointHosts": [
+        "services3.arcgis.com"
+      ],
+      "documentationHosts": [
+        "data-nifc.opendata.arcgis.com"
+      ],
       "attribution": "Source: NIFC Wildland Fire Interagency Geospatial Services. United States government data; no agency endorsement implied.",
       "termsUrl": "https://data-nifc.opendata.arcgis.com/",
       "dataTerms": "U.S. government public data; item-specific provider terms apply",
@@ -105,7 +134,10 @@
       "id": "cwfis",
       "name": "CWFIS",
       "owner": "Natural Resources Canada, Canadian Forest Service",
-      "endpointHosts": ["geoserver.cwfif.nrcan.gc.ca", "cwfis.cfs.nrcan.gc.ca"],
+      "endpointHosts": [
+        "geoserver.cwfif.nrcan.gc.ca",
+        "cwfis.cfs.nrcan.gc.ca"
+      ],
       "documentationHosts": [],
       "attribution": "Contains information licensed under the Open Government Licence – Canada; source: Canadian Wildland Fire Information System, Natural Resources Canada.",
       "termsUrl": "https://open.canada.ca/en/open-government-licence-canada",
@@ -114,6 +146,25 @@
       "transformations": "Current incident points and perimeters are bounded, normalized, rasterized, and published as agency-reported context.",
       "freshnessHours": 6,
       "lastReviewed": "2026-09-10"
+    },
+    {
+      "id": "goes19",
+      "name": "NOAA GOES-19 ABI Fire/Hot Spot Characterization (ABI-L2-FDCC)",
+      "owner": "National Oceanic and Atmospheric Administration",
+      "endpointHosts": [
+        "noaa-goes19.s3.amazonaws.com"
+      ],
+      "documentationHosts": [
+        "www.nesdis.noaa.gov",
+        "www.goes-r.gov"
+      ],
+      "attribution": "NOAA GOES-19 ABI Level 2 Fire/Hot Spot Characterization; United States government work. No NOAA endorsement implied.",
+      "termsUrl": "https://www.ncei.noaa.gov/archive",
+      "dataTerms": "U.S. public domain; NOAA open-data policy",
+      "credentials": "none",
+      "transformations": "Original NetCDF files are hashed, decoded from raw packed values, and audited for internal statistical consistency; no pixel values are altered in reported evidence.",
+      "freshnessHours": 1,
+      "lastReviewed": "2026-12-14"
     }
   ]
 }

@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "TitanSkies Smoke Forecast",
+    name: "TitanSkies Satellite Data Verification",
     short_name: "TitanSkies",
     description:
-      "Explore a continuous North America smoke outlook, official PM2.5 AQI monitor readings, and agency-reported wildfires.",
+      "Continuous internal-consistency verification of NOAA GOES-19 ABI fire observations with reproducible formal evidence.",
     id: "/",
     start_url: "/",
     scope: "/",

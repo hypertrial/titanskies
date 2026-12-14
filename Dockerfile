@@ -30,6 +30,7 @@ COPY --from=build --chown=node:node /app/scripts/container-entrypoint.sh /app/sc
 COPY --from=build --chown=node:node /app/scripts/run-web.mjs /app/scripts/run-web.mjs
 COPY --from=build --chown=node:node /app/scripts/run_python.sh /app/scripts/run_python.sh
 COPY --from=build --chown=node:node /app/scripts/watch_context.py /app/scripts/watch_context.py
+COPY --from=build --chown=node:node /app/scripts/watch_fire.py /app/scripts/watch_fire.py
 COPY --from=build --chown=node:node /app/scripts/check-publication.py /app/scripts/check-publication.py
 COPY --from=build --chown=node:node /app/shared /app/shared
 USER node

@@ -1,0 +1,1 @@
+{"version":1,"updatedAt":"2026-12-14T07:59:08Z","outcome":"ok","error":null,"freshness":{"latestScanStart":"2026-05-25T09:41:18.300Z","staleAfterMinutes":30,"isStale":false},"ingestion":{"lastRunAt":"2026-12-14T07:59:08Z","discovered":3,"processed":3,"failed":0,"skipped":0},"verification":{"scansAnalysed":3,"contradictions":3,"latestByQuantity":{}}}

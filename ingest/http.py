@@ -26,6 +26,7 @@ REGISTERED_ENDPOINT_HOSTS = frozenset(
         "geo.weather.gc.ca",
         "geoserver.cwfif.nrcan.gc.ca",
         "nomads.ncep.noaa.gov",
+        "noaa-goes19.s3.amazonaws.com",
         "services3.arcgis.com",
         "sinaica.inecc.gob.mx",
         "www.airnowapi.org",

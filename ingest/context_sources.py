@@ -38,6 +38,7 @@ PROVENANCE = {
     "cwfis": CWFIS_URL,
     "firework": FIREWORK_URL,
     "hrrr": HRRR_URL,
+    "goes19": "https://noaa-goes19.s3.amazonaws.com/",
 }
 
 

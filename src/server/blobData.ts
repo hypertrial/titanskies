@@ -70,3 +70,30 @@ export function blobManifestValid(pointer: BlobContextPointer, bytes: Uint8Array
   });
   return valid && foundAsset;
 }
+
+import {
+  FIRE_ASSET_PATH,
+  FIRE_MANIFEST_PATH,
+  fireShortSha256,
+  isFirePointer,
+  type PublishedFirePointer,
+} from "./firePublicationContract";
+
+export type BlobFirePointer = PublishedFirePointer;
+
+export function isBlobFirePointer(value: unknown, base: string): value is BlobFirePointer {
+  return isFirePointer(value, (manifestPath) => `${base}/${manifestPath}`);
+}
+
+export function blobFireManifestValid(pointer: BlobFirePointer, bytes: Uint8Array, value: unknown, base: string): boolean {
+  const match = FIRE_MANIFEST_PATH.exec(pointer.manifestPath);
+  if (!match || fireShortSha256(bytes) !== match[1]) return false;
+  let foundAsset = false;
+  const prefix = `${base}/`;
+  const valid = visitAssetUrls(value, (url) => {
+    if (!url.startsWith(prefix)) return false;
+    foundAsset = true;
+    return FIRE_ASSET_PATH.test(url.slice(prefix.length));
+  });
+  return valid && foundAsset;
+}

@@ -1,107 +1,88 @@
 # TitanSkies
 
-TitanSkies is a North American wildfire-smoke forecast, air-quality observation, and reported-wildfire explorer. The canonical MIT-licensed application runs through Docker or as the public Vercel site. It has no analytics.
+TitanSkies is a self-hostable platform for **continuous verification of satellite fire observation data**, maintained under the Hypertrial umbrella. It continuously ingests NOAA GOES-19 ABI Level 2 Fire/Hot Spot Characterization data (`ABI-L2-FDCC`, five-minute CONUS scans), checks whether the statistics published inside each file can mathematically agree with the measurements in that same file, and publishes independently reproducible evidence.
 
-> TitanSkies uses preliminary observations, model forecasts, and agency-reported incidents that may be delayed, incomplete, inaccurate, retained from an earlier update, or unavailable. It does not identify smoke origin and is not an emergency alert or medical service. Check source timestamps, official alerts, and local health guidance before acting.
+> The primary question is: *"Can the statistics published in a satellite observation file mathematically agree with the measurements contained in that same file?"* Consistency is not ground truth: a compatible file does not prove a real-world fire occurred, and a contradiction does not prove one did not. TitanSkies is not an alert or emergency service.
 
-The product includes the current 37-hour ECCC FireWork/NOAA HRRR-Smoke outlook, AirNow, B.C. ENV, INECC/SINAICA, ECCC AQHI, WFIGS, CWFIS, search, Worst 5, responsive and accessible interaction, installable PWA support, source freshness, last-good fallback, and deterministic offline demo mode.
+## What a finding looks like
 
-## Data and licensing
-
-The software, dependencies, and bundled assets use open licenses. Live data is fetched from public government services under each provider's own terms; it is not relicensed under MIT or committed to this repository. AirNow requires attribution and preliminary-data treatment. See [`DATA_SOURCES.md`](DATA_SOURCES.md), [`shared/data-sources.json`](shared/data-sources.json), [`shared/bundled-assets.json`](shared/bundled-assets.json), and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-
-Every enabled source is attempted on every ingest. `AIRNOW_API_KEY` is optional: without it, AirNow reports `unavailable` while the other seven sources and application continue.
-
-## Quick start with Docker Compose
-
-Requirements: Docker Desktop or Docker Engine with Compose v2 on a supported 64-bit macOS, Windows, or Linux host, at least 1 GiB RAM, and at least 1 GiB persistent free space. Release images contain both `linux/amd64` and `linux/arm64`; source builds need extra temporary space.
+For the 2026-05-25 09:36:18.3 UTC GOES-19 scan, the file contains one eligible fire pixel. TitanSkies derives (never hard-codes) that the pixel, reported mean, and reported maximum are jointly satisfiable within packing tolerances, while adding the reported minimum makes the system unsatisfiable — for Temperature, Area, and Power alike. Download the evidence JSON/SMT-LIB from the dashboard and replay it offline:
 
 ```sh
-cp .env.example .env
-docker compose up -d
+scripts/run_python.sh scripts/fire.py replay evidence.json
 ```
 
-Open <http://127.0.0.1:8080>. The `ingest` service publishes immediately and every 15 minutes. The `web` service mounts the publication volume read-only. Compose pulls `ghcr.io/hypertrial/titanskies:latest` by default. Set `TITANSKIES_VERSION=vX.Y.Z` to select an immutable release, or build the same image locally with `docker compose build --pull`.
+Formal guarantees, tolerances, and limitations are specified in [`docs/FIRE_VERIFICATION.md`](docs/FIRE_VERIFICATION.md).
 
-For a network-free demonstration, set `CONTEXT_SOURCE=demo`. Demo files are synthetic and contain no fetched provider records.
-
-## Public Vercel deployment
-
-Vercel production uses the same code and v8 publication contract with `STORAGE_BACKEND=blob`. A bearer-authenticated Python Cron function runs ingestion hourly with a 300-second application budget and 360-second function limit. Production sets `CONTEXT_WATCH_SECONDS=3600` so the health window stays twice that interval. Publications, leases, and reusable forecast caches live in Vercel Blob.
-
-Production is promoted only by updating the exact public-core submodule pin in the private deployment repository. Preview deployments use bundled demo data and receive no Blob token, provider key, or Cron secret. See [`docs/VERCEL.md`](docs/VERCEL.md).
-
-There is no native macOS application. Mac users run TitanSkies through Docker Desktop or use the hosted site.
-## Source development
+## Quick start — offline demo (no network)
 
 ```sh
 npm ci
 uv sync --all-extras
-npm run generate:demo
-npm run dev:demo
+npm run generate:fire-demo   # regenerates the committed synthetic demo publication
+npm run dev:fire-demo
 ```
 
-Useful modes:
+Open <http://127.0.0.1:8080>: three synthetic scans (compatible multi-pixel, singleton contradiction, empty) demonstrate the full workflow.
 
-- `npm run dev` serves an existing local publication without starting ingest.
-- `npm run dev:local-ingest` starts the live watcher and web app together.
-- `npm run ingest:once` performs one live refresh.
-- `npm run dev:demo` uses bundled synthetic fixtures and makes no provider requests.
+## Quick start — live continuous ingestion (Docker Compose)
 
-Run `./scripts/verify-fast` during development and `./scripts/verify` before merging. The public-release gate is `./scripts/verify_release.sh` (`npm run verify:release`), which runs `scripts/verify-checks`, `scripts/verify-demo`, `scripts/verify-ingest-artifacts`, `scripts/verify-frontend`, and `scripts/verify-container-smokes` in that order. Pull requests and `main` run `verify-checks` only. Playwright (`verify-web`) and Docker (`verify-containers`) run weekly, or on a manual `heavy.yml` dispatch. A trusted Mac run of `verify_release.sh` is the manual `runner=mac` input on that same workflow. Publish with a manual `release.yml` dispatch. Scientific and publication invariants are summarized in [`AGENTS.md`](AGENTS.md).
+```sh
+cp .env.example .env
+docker compose up -d            # web + fire-ingest worker
+docker compose logs -f fire-ingest
+```
+
+The `fire-ingest` service polls the public NOAA S3 archive (`noaa-goes19.s3.amazonaws.com`), downloads new FDCC objects, audits them, and atomically publishes `fire/v1` (immutable assets → immutable manifest → `fire/latest.json`). The `web` service mounts the publication read-only. A discovered contradiction is a **successful** audit; a corrupt input becomes an `unavailable` scan and never replaces the last healthy publication.
+
+For a single pass instead of the loop:
+
+```sh
+npm run ingest:fire:once
+```
+
+## CLI
+
+```sh
+scripts/run_python.sh scripts/fire.py fetch --regression           # SHA-verified regression file download (gitignored)
+scripts/run_python.sh scripts/fire.py audit <file-or-url> --out dir # decode + validate + Z3 + evidence export
+scripts/run_python.sh scripts/fire.py prove                        # minimum-reducer proof obligations (expect UNSAT)
+scripts/run_python.sh scripts/fire.py prove --broken               # negative control (expect SAT counterexamples)
+scripts/run_python.sh scripts/fire.py replay evidence.json         # digest check + SMT-LIB re-solve
+scripts/run_python.sh scripts/fire.py backfill --start 2026-05-25T00:00:00Z --end 2026-05-31T23:59:59Z --max-scans 24 --out report.json
+```
+
+## Source development
+
+```sh
+npm test && npm run lint && npm run typecheck && npm run build
+scripts/run_python.sh -m mypy
+scripts/run_python.sh -m pytest
+npm run check:public
+scripts/verify-checks
+```
+
+The default test suite runs fully offline (synthetic NetCDF fixtures are generated in-test). The real regression file test activates only when `TITANSKIES_FIRE_REGRESSION_FILE` points at a fetched copy.
+
+## Architecture
+
+- `ingest/fire/` — discovery, download, raw NetCDF decoder (exact rational arithmetic), deterministic validation, Z3 verification (algorithm proofs + observation consistency), evidence, atomic publication, polling worker, historical backfill.
+- `shared/fire-contract-v1.json` — versioned `fire/v1` contract: interpretation policy (`fire-interpretation-v1`), rule IDs, budgets, suffixes, solver timeouts. GOES-19 is registered in `shared/data-sources.json`.
+- `src/data/fire/`, `src/components/fire/` — typed client/schema and the investigation dashboard (map, UTC timeline, health, reported-vs-recomputed tables, evidence panel with downloads).
+- `src/server/firePublicationContract.ts`, `app/api/fire-data` — pointer/manifest validation and the read-only hosted path (local files or Vercel Blob redirect), fail-closed like v8.
+
+## Data and licensing
+
+Software and bundled synthetic demo files are MIT-licensed. Live NOAA data is U.S. government data under NOAA open-data terms; it is fetched at runtime, never committed, and not relicensed. See [`DATA_SOURCES.md`](DATA_SOURCES.md), [`shared/data-sources.json`](shared/data-sources.json), and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Python additions: `netCDF4` and `z3-solver` (see notices).
+
+## Legacy v8 rollback
+
+The former smoke-forecast/AQI product (contract v8: 37 hours, eight providers) is no longer the default interface, but its ingest and contract remain isolated in-tree. Roll back by reverting the Phase 8 cutover change or redeploying the prior image; `docker compose --profile legacy up -d ingest` re-enables the v8 worker (`npm run ingest:legacy`) against its unchanged `context/latest.json` namespace. See [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
 ## Read-only HTTP interfaces
 
-- `GET /api/context-data` returns the current v8 pointer.
-- `GET` or `HEAD /data/context/...` streams only allowlisted JSON/PNG files beneath `TITANSKIES_DATA_DIR`. Hashed assets are immutable; traversal, symlinks, oversized files, unsupported MIME types, and directory listing fail closed.
-- `GET /api/context-health` returns health schema v1, publication timestamps and state, 37-hour coverage, remaining hours, all eight source states, and redacted issue codes. Healthy/degraded is HTTP 200; initializing, missing, invalid, or expired is HTTP 503. Monitoring may repeat `expectedSource` and provide `expectedVersion=8`.
-- `GET /api/healthz` is a process liveness probe.
+- `GET /api/fire-data` returns the current `fire/v1` pointer (local validation or Blob redirect).
+- `GET /data/fire/...` streams only allowlisted, hash-verified fire JSON beneath `TITANSKIES_DATA_DIR`; traversal, symlinks, oversized bodies, and wrong hashes fail closed.
+- `GET /api/healthz` is a process liveness probe. Fire publication health is `scripts/check-publication.py --fire` (Compose healthcheck).
 
-Docker has no HTTP ingest or administration endpoint. Vercel additionally exposes authenticated `GET /api/context` for Vercel Cron; authenticated `HEAD` performs no ingest.
-
-## Configuration
-
-See [`.env.example`](.env.example). The stable public settings are:
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `STORAGE_BACKEND` | `local` | `local` for Docker, `blob` for Vercel production |
-| `BLOB_READ_WRITE_TOKEN` | empty | Required server-only Vercel Blob credential in Blob mode |
-| `BLOB_STORE_ID` | empty | Required Vercel Blob store identity in Blob mode |
-| `PUBLIC_BLOB_BASE_URL` | empty | Required public HTTPS Vercel Blob origin in Blob mode |
-| `CRON_SECRET` | empty | Required bearer secret for the Vercel Cron endpoint |
-| `TITANSKIES_DATA_DIR` | `.local/data` | Immutable manifests/assets and atomic pointer |
-| `TITANSKIES_CACHE_DIR` | `.local/cache` | Reusable numeric/model downloads |
-| `TITANSKIES_BIND_ADDR` | `127.0.0.1` | Web listener |
-| `TITANSKIES_PORT` | `8080` | Web port |
-| `CONTEXT_WATCH_SECONDS` | `900` | Watch interval, clamped to 60–3600 seconds |
-| `INGEST_LOCK_SECONDS` | `420` | Ingest lock lease, clamped to 60–420 seconds |
-| `CONTEXT_ORPHAN_GC_ENABLED` | `true` | Delete orphaned context assets after a successful live publish |
-| `CONTEXT_SOURCE` | `live` | `live` or explicit network-free `demo` |
-| `FRAME_RETENTION_HOURS` | `48` | Local retention window |
-| `AIRNOW_API_KEY` | empty | Optional AirNow API key |
-| `INGEST_BUDGET_SECONDS` | `300` | Maximum ingest runtime budget |
-| `INGEST_HTTP_CONCURRENCY` | `12` | Global provider request limit |
-| `CONTEXT_SOURCE_CONCURRENCY` | `3` | Concurrent observation/incident sources |
-| `COMPOSE_CONCURRENCY` | `1` | Parallel v8 frame composition, clamped to 1–4 |
-| `HRRR_SMOKE_ENABLED` | `true` | Fetch NOAA HRRR smoke when live |
-| `HRRR_CONCURRENCY` | `4` | Concurrent HRRR forecast work |
-| `FIREWORK_CONCURRENCY` | `6` | Concurrent FireWork forecast work |
-| `SINAICA_ENABLED` | `true` | Fetch INECC/SINAICA stations when live |
-| `SINAICA_CONCURRENCY` | `4` | Concurrent SINAICA station work |
-| `SINAICA_MIN_STATIONS` | `8` | Minimum accepted SINAICA stations, clamped to 1–500 |
-| `SINAICA_STALE_RATE` | `0.85` | Fail SINAICA when the stale-station fraction exceeds this rate |
-
-### LAN exposure
-
-Localhost is the secure default. To opt in, set `TITANSKIES_BIND_ADDR=0.0.0.0`, restrict access with the host firewall, and put TitanSkies behind an operator-managed TLS reverse proxy. Do not expose it directly to the public internet.
-
-## Operations
-
-Back up the state directory to preserve the current and previous publication. Cache is disposable. If health remains `initializing`, inspect the ingest service; if one source fails, the source state and redacted issue code identify it while healthy data remains available. Never replace a missing value with zero.
-
-See [`docs/OPERATIONS.md`](docs/OPERATIONS.md) for service commands, recovery, updates, and troubleshooting; [`SECURITY.md`](SECURITY.md) for reporting; and [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution rules.
-
-## License
-
-Code and project-authored synthetic/static assets are MIT licensed. Upstream data and third-party assets retain their own terms. See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Docker has no HTTP ingest or administration endpoint. No deployment or infrastructure change is made by the verification commands above.

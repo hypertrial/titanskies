@@ -306,7 +306,7 @@ function assertStructuralGates(result) {
     if (result.pairCommits !== 0) throw new Error("tick-isolation sample crossed a forecast pair boundary");
     // Animation ticks remain external; only raster publications may render.
     const structuralRenders = result.cachePublications + result.pairCommits * 2;
-    if (result.explorerRenders > structuralRenders) throw new Error(`ordinary playback ticks rerendered SmokeExplorer ${result.explorerRenders - structuralRenders} excess times`);
+    if (result.explorerRenders > structuralRenders) throw new Error(`ordinary playback ticks rerendered the explorer component ${result.explorerRenders - structuralRenders} excess times`);
     if (result.labelLayoutRevisions !== 0) throw new Error(`stationary playback triggered ${result.labelLayoutRevisions} label layout revisions`);
     return;
   }

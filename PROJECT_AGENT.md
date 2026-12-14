@@ -25,6 +25,25 @@ Keep credentials and local operational state out of this public repository.
 - Never commit secrets or fetched live datasets. Register and document every
   runtime data host and its provider terms.
 
+## Fire verification invariants (fire/v1)
+
+- `fire/v1` has its own namespace, contract (`shared/fire-contract-v1.json`), and atomic
+  pointer (`fire/latest.json`); never-pointing a fire publish at the v8 pointer or vice
+  versa. Legacy v8 ingest/contract remain isolated for rollback behind the Compose
+  `legacy` profile; the default UI is the fire investigation dashboard.
+- Read raw packed NetCDF values before scaling; decode with exact rational arithmetic.
+  Interpretation policy `fire-interpretation-v1` (Mask/DQF eligibility per quantity) is
+  versioned in the contract — bump its version rather than editing semantics silently.
+- Solver outcomes SAT / UNSAT / UNKNOWN / TIMEOUT / ERROR are never conflated. Evidence
+  records are digest-sealed (SHA-256 over canonical JSON) and must replay independently.
+- Never commit fetched FDCC files, backfill outputs, or evidence generated from live
+  data; keep them in cache/data directories or `/tmp`. Synthetic demo fixtures are the
+  only committed publications.
+- A discovered contradiction is a successful audit. A corrupt input or failed
+  publication must preserve the last healthy `fire/latest.json`.
+- Mathematical consistency never establishes that a real-world fire occurred; keep that
+  disclaimer in user-facing copy.
+
 ## Verification
 
 Wrappers (do not rewrite without a dedicated ticket):

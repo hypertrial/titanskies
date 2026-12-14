@@ -1,0 +1,112 @@
+{
+  "version": "fire/v1",
+  "contractVersion": 1,
+  "product": {
+    "id": "ABI-L2-FDCC",
+    "title": "ABI Level 2 Fire/Hot Spot Characterization",
+    "satellite": "GOES-19",
+    "platformId": "G19",
+    "mode": "M6",
+    "scene": "CONUS",
+    "host": "noaa-goes19.s3.amazonaws.com",
+    "archiveBaseUrl": "https://noaa-goes19.s3.amazonaws.com",
+    "objectPrefix": "ABI-L2-FDCC",
+    "cadenceMinutes": 5
+  },
+  "namespace": {
+    "manifests": "fire/manifests",
+    "assets": "fire/assets",
+    "latest": "fire/latest.json",
+    "status": "fire/status.json"
+  },
+  "bounds": { "west": -145, "south": 10, "east": -45, "north": 72 },
+  "interpretation": {
+    "id": "fire-interpretation-v1",
+    "version": 1,
+    "basis": "NOAA ABI L2+ Fire/Hot Spot Characterization file metadata: per-variable cell_methods restrict Temperature/Area statistics to good-quality fire pixels (DQF 0, Mask 10 good or 30 temporally-filtered good) and Power statistics to good-quality good/high/medium probability fire pixels (DQF 0, Mask 10, 13, 14, 30, 33, 34). Fire classes overall are Mask 10-15 and 30-35.",
+    "fireMaskClasses": [10, 11, 12, 13, 14, 15, 30, 31, 32, 33, 34, 35],
+    "quantities": {
+      "temperature": {
+        "variable": "Temp",
+        "units": "K",
+        "reported": {
+          "minimum": "minimum_fire_temperature",
+          "maximum": "maximum_fire_temperature",
+          "mean": "mean_fire_temperature"
+        },
+        "countVariable": "total_number_of_pixels_with_fire_temperature",
+        "eligibleMask": [10, 30],
+        "eligibleDqf": [0]
+      },
+      "area": {
+        "variable": "Area",
+        "units": "m2",
+        "reported": {
+          "minimum": "minimum_fire_area",
+          "maximum": "maximum_fire_area",
+          "mean": "mean_fire_area"
+        },
+        "countVariable": "total_number_of_pixels_with_fire_area",
+        "eligibleMask": [10, 30],
+        "eligibleDqf": [0]
+      },
+      "power": {
+        "variable": "Power",
+        "units": "MW",
+        "reported": {
+          "minimum": "minimum_fire_radiative_power",
+          "maximum": "maximum_fire_radiative_power",
+          "mean": "mean_fire_radiative_power"
+        },
+        "countVariable": "total_number_of_pixels_with_fire_radiative_power",
+        "eligibleMask": [10, 13, 14, 30, 33, 34],
+        "eligibleDqf": [0]
+      }
+    }
+  },
+  "validation": {
+    "ruleSetVersion": 1,
+    "rules": [
+      "FIRE-VAL-001-product-identity",
+      "FIRE-VAL-002-file-integrity-sha256",
+      "FIRE-VAL-003-netcdf-schema-dimensions",
+      "FIRE-VAL-004-scan-timestamps-coverage",
+      "FIRE-VAL-005-mask-classification",
+      "FIRE-VAL-006-dqf-eligibility",
+      "FIRE-VAL-007-missing-fill-values",
+      "FIRE-VAL-008-packing-scale-offset",
+      "FIRE-VAL-009-declared-valid-ranges",
+      "FIRE-VAL-010-reported-vs-recomputed-count",
+      "FIRE-VAL-011-reported-vs-recomputed-minimum",
+      "FIRE-VAL-012-reported-vs-recomputed-mean",
+      "FIRE-VAL-013-reported-vs-recomputed-maximum",
+      "FIRE-VAL-014-quantity-consistency"
+    ]
+  },
+  "verification": {
+    "solver": "z3",
+    "solverTimeoutSeconds": 30,
+    "reducerProofVersion": 1,
+    "consistencyReductionVersion": 1
+  },
+  "ingest": {
+    "pollSeconds": 120,
+    "discoveryLookbackHours": 24,
+    "staleAfterMinutes": 30,
+    "maxDownloadBytes": 67108864,
+    "downloadTimeoutSeconds": 120,
+    "maxRetries": 3
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  },
+  "regression": {
+    "scan": "2026-05-25T09:36:18.3Z",
+    "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+    "sha256": "63b8c63e315f15def5ba14592ec51e400de6d2cc161908edf168e4a587bdeb01"
+  }
+}

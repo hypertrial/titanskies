@@ -8,7 +8,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 const refreshOnce = process.argv.includes("--refresh-once");
 
 function runPythonWatch(args, env = process.env) {
-  return spawn(path.join(repoRoot, "scripts/run_python.sh"), ["scripts/watch_context.py", ...args], {
+  return spawn(path.join(repoRoot, "scripts/run_python.sh"), ["scripts/watch_fire.py", ...args], {
     cwd: repoRoot,
     stdio: "inherit",
     env,

@@ -3,19 +3,23 @@
   "version": "0.1.5",
   "private": false,
   "license": "MIT",
-  "description": "North American wildfire-smoke forecast, air quality, and reported wildfire explorer.",
+  "description": "GOES-19 satellite fire-observation verification: continuous internal-consistency audits with reproducible formal evidence.",
   "engines": {
     "node": "22.x"
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:demo": "node scripts/dev.mjs --demo-data",
+    "dev:fire-demo": "node scripts/dev.mjs --fire-demo-data",
     "dev:local-ingest": "node scripts/dev.mjs --local-ingest",
     "refresh:context": "node scripts/dev.mjs --refresh-once",
     "build": "next build",
     "start": "node scripts/run-web.mjs",
-    "ingest": "./scripts/run_python.sh scripts/watch_context.py",
-    "ingest:once": "./scripts/run_python.sh scripts/watch_context.py --once",
+    "ingest": "./scripts/run_python.sh scripts/watch_fire.py",
+    "ingest:once": "./scripts/run_python.sh scripts/watch_fire.py --once",
+    "fire": "./scripts/run_python.sh scripts/fire.py",
+    "ingest:fire": "./scripts/run_python.sh scripts/watch_fire.py",
+    "ingest:fire:once": "./scripts/run_python.sh scripts/watch_fire.py --once",
     "lint": "eslint . && npm run lint:py",
     "lint:py": "scripts/run_python.sh -m ruff check ingest api scripts tests/python && scripts/run_python.sh -m ruff format --check ingest api scripts tests/python",
     "typecheck": "next typegen && tsc --noEmit",
@@ -25,6 +29,7 @@
     "test:e2e:webkit": "playwright test --project=mobile-webkit",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "generate:demo": "./scripts/run_python.sh scripts/generate_demo.py",
+    "generate:fire-demo": "./scripts/run_python.sh scripts/generate_fire_demo.py",
     "generate:geo": "./scripts/run_python.sh scripts/generate_geo.py",
     "benchmark:context": "./scripts/run_python.sh scripts/benchmark_context.py",
     "benchmark:hrrr": "./scripts/run_python.sh scripts/benchmark_hrrr_ingest.py",
@@ -32,7 +37,9 @@
     "benchmark:frontend:run": "node scripts/benchmark_frontend.mjs",
     "benchmark:frontend:hardware": "NEXT_PUBLIC_CONTEXT_URL=/demo/context/latest.json NEXT_PUBLIC_PERF_DIAGNOSTICS=1 npm run build && node scripts/benchmark_frontend.mjs --require-hardware",
     "check:public": "./scripts/run_python.sh scripts/check_public_release.py",
-    "verify:release": "./scripts/verify_release.sh"
+    "verify:release": "./scripts/verify_release.sh",
+    "ingest:legacy": "./scripts/run_python.sh scripts/watch_context.py",
+    "ingest:legacy:once": "./scripts/run_python.sh scripts/watch_context.py --once"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
