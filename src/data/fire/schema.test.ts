@@ -115,3 +115,19 @@ describe("fire schema", () => {
     expect(parseFireManifest({ ...manifest, scans: [{ ...scans[0], pointsUrls: [] }] })).toBeNull();
   });
 });
+
+describe("version 2 publication", () => {
+  it("validates paths, derives URLs, and rejects unrelated evidence", () => {
+    const prefix = "fire/v2/assets/0123456789abcdef0123/";
+    const entry = { ...scans[0], summaryPath: prefix + "scan.json", pointsPaths: [prefix + "points.json"],
+      evidencePaths: [prefix + "evidence.json"], verificationEvidence: { power: prefix + "evidence.json" } };
+    const value = { ...manifest, version: "fire/v2", scans: [entry], history: [{ day: "2026-05-24", path: prefix + "history.json", count: 1 }] };
+    const parsed = parseFireManifest(value, "https://store.example/");
+    expect(parsed?.scans[0].summaryUrl).toBe("https://store.example/" + prefix + "scan.json");
+    expect(parseFireManifest({ ...value, scans: [{ ...entry, verificationEvidence: { power: "https://evil.test/x" } }] }, "https://store.example/")).toBeNull();
+    expect(parseFireManifest({ ...value, scans: [{ ...entry, summaryPath: "fire/assets/0123456789abcdef0123/scan.json" }] }, "https://store.example/")).toBeNull();
+    expect(parseFireManifest({ ...value, history: [{ day: "2026-02-31", path: prefix + "history.json", count: 1 }] }, "https://store.example/")).toBeNull();
+    expect(parseFireManifest({ ...value, history: [{ day: "2026-05-24", path: prefix + "history.json", count: 577 }] }, "https://store.example/")).toBeNull();
+    expect(isFirePointerShape({ version: "fire/v1", manifestPath: "fire/v2/manifests/0123456789abcdef0123.json", manifestUrl: "/fire/v2/manifests/0123456789abcdef0123.json", updatedAt: "2026-01-01T00:00:00Z" })).toBe(false);
+  });
+});

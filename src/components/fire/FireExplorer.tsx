@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { loadFirePublication, loadScanDetails } from "@/data/fire/client";
+import { loadFirePublication, loadHistoryPage, loadScanDetails, loadScanEvidence, shouldRefreshFire, firePointerUrl } from "@/data/fire/client";
 import { FIRE_INTERPRETATION, formatStatValue } from "@/data/fire/schema";
 import type {
   FireEvidence,
@@ -14,6 +14,8 @@ import type {
   FireStatus,
 } from "@/data/fire/types";
 import { FIRE_QUANTITIES } from "@/data/fire/types";
+
+import v2Contract from "../../../shared/fire-contract-v2.json";
 
 import { FireMap } from "./FireMap";
 
@@ -32,8 +34,10 @@ function fmtUtc(value: string | null): string {
 
 function ingestionLabel(status: FireStatus | null, manifest: FireManifest | null): string {
   if (!status) return manifest ? "published" : "—";
-  if (status.freshness.isStale) return "stale";
-  return status.outcome === "pending_interpretation" ? "upgrade pending" : status.outcome;
+  if (status.outcome === "pending_interpretation") return "upgrade pending";
+  if (status.outcome === "recovering") return "recovering history";
+  if (status.outcome === "paused") return "ingestion paused";
+  return status.outcome;
 }
 
 function statusClass(status: string): string {
@@ -83,27 +87,74 @@ export function FireExplorer() {
   const [publicationOrigin, setPublicationOrigin] = useState<string | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [selectedStart, setSelectedStart] = useState<string | null>(null);
+  const selectedStartRef = useRef<string | null>(null);
+  const publicationGeneration = useRef(0);
+  const publishedPath = useRef<string | null>(null);
+  useEffect(() => { selectedStartRef.current = selectedStart; }, [selectedStart]);
   const [details, setDetails] = useState<FireScanDetails | null>(null);
+  const [requestedEvidence, setRequestedEvidence] = useState<string | null>(null);
+  const [evidenceRecords, setEvidenceRecords] = useState<FireEvidence[]>([]);
+  const [evidenceLoading, setEvidenceLoading] = useState(false);
+  const [evidenceError, setEvidenceError] = useState(false);
   const [detailsError, setDetailsError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<FireQuantity>("temperature");
+  const [clock, setClock] = useState(() => Date.now());
+  const [historyCount, setHistoryCount] = useState(0);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const historyInFlight = useRef(false);
+  const [historyError, setHistoryError] = useState<string | null>(null);
   const [selectedPoint, setSelectedPoint] = useState<FirePoint | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    loadFirePublication()
+    let lastRefresh = Date.now();
+    let inFlight = false;
+    let observedAt = 0;
+    let retryStale = true;
+    const refresh = () => {
+      if (inFlight) return;
+      inFlight = true;
+      void loadFirePublication()
       .then((loaded) => {
         if (cancelled) return;
-        setManifest(loaded.manifest);
+        setError(null);
+        const changed = publishedPath.current !== loaded.pointer.manifestPath;
+        publishedPath.current = loaded.pointer.manifestPath;
+        if (changed) {
+          publicationGeneration.current += 1;
+          setManifest(loaded.manifest);
+          setHistoryCount(0);
+          setRequestedEvidence(null);
+          const first = loaded.manifest.scans.find((scan) => scan.status === "ok" && scan.scanStart);
+          const selected = loaded.manifest.scans.find((scan) => scan.scanStart === selectedStartRef.current);
+          const next = selected?.scanStart ?? first?.scanStart ?? null;
+          selectedStartRef.current = next;
+          setSelectedStart(next);
+        }
+        lastRefresh = Date.now();
+        observedAt = Date.parse(loaded.pointer.updatedAt);
+        retryStale = loaded.status?.outcome !== "paused" && !firePointerUrl().startsWith("/demo/");
         setPublicationOrigin(loaded.origin);
         setStatus(loaded.status);
-        const first = loaded.manifest.scans.find((scan) => scan.status === "ok" && scan.scanStart);
-        setSelectedStart(first?.scanStart ?? null);
       })
       .catch((loadError: unknown) => {
+        lastRefresh = Date.now();
         if (!cancelled) setError(loadError instanceof Error ? loadError.message : "Fire data is unavailable.");
-      });
+      }).finally(() => { inFlight = false; });
+    };
+    refresh();
+    const checkRefresh = () => {
+      const now = Date.now();
+      setClock(now);
+      if (document.visibilityState === "visible" && shouldRefreshFire(now, lastRefresh, observedAt, v2Contract.publishMinutes, retryStale)) refresh();
+    };
+    const timer = window.setInterval(checkRefresh, 60_000);
+    const visible = checkRefresh;
+    document.addEventListener("visibilitychange", visible);
     return () => {
       cancelled = true;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", visible);
     };
   }, []);
 
@@ -137,15 +188,50 @@ export function FireExplorer() {
     };
   }, [selectedEntry, publicationOrigin]);
 
+  useEffect(() => {
+    if (!selectedEntry || !selectedEntry.summaryUrl || requestedEvidence !== `${selectedEntry.sha256}:${quantity}`) {
+      setEvidenceRecords([]);
+      setEvidenceError(false);
+      setEvidenceLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setEvidenceRecords([]);
+    setEvidenceError(false);
+    setEvidenceLoading(true);
+    loadScanEvidence(selectedEntry, publicationOrigin, quantity)
+      .then((records) => { if (!cancelled) setEvidenceRecords(records); })
+      .catch(() => { if (!cancelled) setEvidenceError(true); })
+      .finally(() => { if (!cancelled) setEvidenceLoading(false); });
+    return () => { cancelled = true; };
+  }, [selectedEntry, publicationOrigin, quantity, requestedEvidence]);
+
   const summary = details?.summary ?? null;
   const synthetic = summary?.source.url.startsWith("urn:titanskies:demo:");
-  const evidence: FireEvidence | undefined = details?.evidence.find(
+  const evidence: FireEvidence | undefined = evidenceRecords.find(
     (record) => record.findingKind === "verification" && record.quantity === quantity,
   );
   const noArithmeticCheck = evidence?.solver.result === "UNKNOWN"
     && Array.isArray(evidence.assumptions?.checkedStats) && evidence.assumptions.checkedStats.length === 0;
   const analysed = manifest?.scans.filter((entry) => entry.status === "ok");
   const latestStart = analysed?.[0]?.scanStart ?? null;
+  const demo = summary?.source.url.startsWith("urn:titanskies:demo:") || process.env.NEXT_PUBLIC_FIRE_URL?.startsWith("/demo/");
+  const stale = !demo && latestStart !== null && clock - Date.parse(latestStart) > (manifest?.version === "fire/v2" ? v2Contract.staleAfterMinutes : status?.freshness.staleAfterMinutes ?? v2Contract.staleAfterMinutes) * 60_000;
+  const historyPage = manifest?.history?.[historyCount];
+  async function loadMore() {
+    if (!historyPage || !publicationOrigin || historyInFlight.current) return;
+    historyInFlight.current = true;
+    setHistoryLoading(true);
+    const generation = publicationGeneration.current;
+    try {
+      const scans = await loadHistoryPage(historyPage, publicationOrigin);
+      if (generation !== publicationGeneration.current) return;
+      setManifest((current) => current ? { ...current, scans: [...current.scans, ...scans.filter((scan) => !current.scans.some((old) => old.scanStart === scan.scanStart))] } : current);
+      setHistoryCount((count) => count + 1);
+      setHistoryError(null);
+    } catch { if (generation === publicationGeneration.current) setHistoryError("Earlier observations could not be loaded."); }
+    finally { historyInFlight.current = false; setHistoryLoading(false); }
+  }
 
   return (
     <main className="fire-explorer">
@@ -165,7 +251,7 @@ export function FireExplorer() {
           </div>
           <div>
             <dt>Scans analysed</dt>
-            <dd>{analysed?.length ?? "—"}</dd>
+            <dd>{manifest?.version === "fire/v2" ? manifest.counts.scansAnalysed : analysed?.length ?? "—"}</dd>
           </div>
           <div>
             <dt>Contradictions</dt>
@@ -173,7 +259,7 @@ export function FireExplorer() {
           </div>
           <div>
             <dt>Ingestion</dt>
-            <dd>{ingestionLabel(status, manifest)}</dd>
+            <dd>{stale ? `stale · ${ingestionLabel(status, manifest)}` : ingestionLabel(status, manifest)}</dd>
           </div>
         </dl>
       </header>
@@ -203,7 +289,7 @@ export function FireExplorer() {
                     type="button"
                     className={entry.scanStart === selectedStart ? "fire-scan-button is-selected" : "fire-scan-button"}
                     aria-pressed={entry.scanStart === selectedStart}
-                    onClick={() => setSelectedStart(entry.scanStart)}
+                    onClick={() => { selectedStartRef.current = entry.scanStart; setSelectedStart(entry.scanStart); }}
                   >
                     <span>{fmtUtc(entry.scanStart)}</span>
                     {entry.status === "ok" && <span className="fire-scan-meta">{entry.firePixelCount} pixels</span>}
@@ -212,6 +298,8 @@ export function FireExplorer() {
                 </li>
               ))}
             </ol>
+            {historyPage && <button type="button" disabled={historyLoading} onClick={() => void loadMore()}>{historyLoading ? "Loading earlier observations…" : "Load earlier observations"}</button>}
+            {historyError && <p role="alert">{historyError}</p>}
           </section>
 
           <div className="fire-main-column">
@@ -251,7 +339,10 @@ export function FireExplorer() {
                       type="button"
                       className={quantity === name ? "fire-tab is-selected" : "fire-tab"}
                       aria-pressed={quantity === name}
-                      onClick={() => setQuantity(name)}
+                      onClick={() => {
+                        setQuantity(name);
+                        if (selectedEntry) setRequestedEvidence(`${selectedEntry.sha256}:${name}`);
+                      }}
                     >
                       {QUANTITY_LABELS[name]}
                     </button>
@@ -348,7 +439,12 @@ export function FireExplorer() {
                           : "Replay verifies the digest and runs the recorded constraints again."}
                       </p>
                     </>
-                  ) : details?.evidenceUnavailable ? (
+                  ) : requestedEvidence !== `${selectedEntry?.sha256}:${quantity}`
+                    && summary.quantities[quantity].verification !== "SAT" ? (
+                    <button type="button" onClick={() => setRequestedEvidence(`${selectedEntry?.sha256}:${quantity}`)}>Load evidence</button>
+                  ) : evidenceLoading ? (
+                    <p>Loading evidence…</p>
+                  ) : evidenceError ? (
                     <p role="alert">
                       Evidence assets for this scan could not be loaded or validated, so the formal finding for{" "}
                       {QUANTITY_LABELS[quantity]} cannot be displayed. The summary table above remains authoritative.

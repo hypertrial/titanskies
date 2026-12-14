@@ -58,7 +58,7 @@ def parse_list_page(xml_bytes: bytes, contract: FireContract) -> tuple[list[Obje
     return objects, token, truncated
 
 
-def list_prefix(contract: FireContract, prefix: str, *, timeout_seconds: int = 60) -> Iterator[ObjectInfo]:
+def list_prefix(contract: FireContract, prefix: str, *, timeout_seconds: int = 60, retries: int = 1) -> Iterator[ObjectInfo]:
     """Yield every object under `prefix`, following S3 continuation tokens."""
     token: str | None = None
     while True:
@@ -70,6 +70,7 @@ def list_prefix(contract: FireContract, prefix: str, *, timeout_seconds: int = 6
             hosts=frozenset({contract.host}),
             params=params,
             timeout=timeout_seconds,
+            retries=retries,
             max_bytes=16 * 1024 * 1024,
         )
         objects, next_token, truncated = parse_list_page(data, contract)

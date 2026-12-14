@@ -249,6 +249,8 @@ class BlobFrameStore:
         try:
             record_storage("write", bytes_out=len(data))
             if not overwrite and _is_existing_blob(response):
+                if pathname.startswith("fire/v2/") and self.get_bytes(pathname, max_bytes=len(data)) != data:
+                    raise ValueError("immutable fire asset conflict")
                 return self.url_for(pathname)
             response.raise_for_status()
             payload = json.loads(_read_limited(response, 64 * 1024))

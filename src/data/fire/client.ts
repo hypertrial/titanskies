@@ -14,8 +14,23 @@ export async function fetchJson<T>(url: string, { allowHttpError = false } = {})
     clearTimeout(deadline);
   }
 }
-import { fireStatusUrl, isFireEvidence, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFireManifest } from "./schema";
+import { fireStatusUrl, isFireEvidence, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFireManifest, parseFireScans } from "./schema";
 import type { FireManifest, FirePointer, FireScanDetails, FireScanEntry, FireStatus } from "./types";
+
+/** Refresh shortly after the scheduled publication, retrying stale pointers every five minutes. */
+export function shouldRefreshFire(
+  now: number,
+  lastRefresh: number,
+  observedAt: number,
+  intervalMinutes: number,
+  retryStale = true,
+): boolean {
+  const period = intervalMinutes * 60_000;
+  const boundary = Math.floor((now - 15 * 60_000) / period) * period + 15 * 60_000;
+  if (now - lastRefresh < 5 * 60_000) return false;
+  if (lastRefresh < boundary) return true;
+  return retryStale && now - boundary <= 10 * 60_000 && observedAt < boundary - 5 * 60_000;
+}
 
 export function firePointerUrl(): string {
   const configured = process.env.NEXT_PUBLIC_FIRE_URL?.trim();
@@ -39,13 +54,16 @@ function sameOriginUrl(url: string, origin: string): boolean {
 }
 
 export async function loadFirePublication(pointerUrl: string = firePointerUrl()): Promise<LoadedFirePublication> {
-  const pointerResponse = await fetch(pointerUrl, { cache: "no-store" });
+  let pointerResponse = await fetch(pointerUrl, { cache: "no-store" });
+  if (pointerResponse.status === 404 && pointerUrl === "/api/fire-data") {
+    pointerResponse = await fetch("/api/fire-data?version=1", { cache: "no-store" });
+  }
   if (!pointerResponse.ok) throw new Error(`Failed to fetch ${pointerUrl}`);
   const origin = new URL(pointerResponse.url || pointerUrl, pointerUrl.startsWith("http") ? pointerUrl : "http://localhost").origin;
   const pointer: unknown = await pointerResponse.json();
   if (!isFirePointerShape(pointer, origin)) throw new Error("Invalid fire pointer");
-  const manifest = parseFireManifest(await fetchJson<unknown>(pointer.manifestUrl));
-  if (!manifest) throw new Error("Invalid fire manifest");
+  const manifest = parseFireManifest(await fetchJson<unknown>(pointer.manifestUrl), `${origin}/`);
+  if (!manifest || manifest.version !== pointer.version) throw new Error("Invalid fire manifest");
   let status: FireStatus | null = null;
   const statusUrl = fireStatusUrl(pointer.manifestUrl);
   if (statusUrl) {
@@ -75,17 +93,31 @@ export async function loadScanDetails(entry: FireScanEntry, origin?: string): Pr
     if (!isFirePointsAsset(value)) throw new Error("Invalid fire points asset");
     return value.points;
   })).then((groups) => ({ points: groups.flat(), unavailable: false }), () => ({ points: [] as FireScanDetails["points"], unavailable: entry.pointsUrls.length > 0 }));
-  const evidencePromise = Promise.all(entry.evidenceUrls.map(async (url) => {
-    const value = await fetchJson<unknown>(checkUrl(url));
+  const [summary, pointsResult] = await Promise.all([summaryPromise, pointsPromise]);
+  return { summary, points: pointsResult.points, evidence: [], evidenceUnavailable: false, pointsUnavailable: pointsResult.unavailable };
+}
+
+export async function loadScanEvidence(entry: FireScanEntry, origin: string | undefined, quantity: string): Promise<FireScanDetails["evidence"]> {
+  const selectedPath = entry.verificationEvidence?.[quantity as keyof typeof entry.verificationEvidence];
+  const evidenceUrls = entry.verificationEvidence
+    ? (selectedPath && origin && /^fire\/v2\/assets\/[0-9a-f]{20}\/[a-z0-9][a-z0-9-]*\.json$/.test(selectedPath)
+      ? [new URL(selectedPath, origin + "/").href] : [])
+    : entry.evidenceUrls;
+  return Promise.all(evidenceUrls.map(async (url) => {
+    if (origin && !sameOriginUrl(url, origin)) throw new Error("Invalid fire asset URL origin");
+    const value = await fetchJson<unknown>(url);
     if (!isFireEvidence(value)) throw new Error("Invalid fire evidence asset");
     return value;
-  })).then((records) => ({ evidence: records, unavailable: false }), () => ({ evidence: [] as FireScanDetails["evidence"], unavailable: entry.evidenceUrls.length > 0 }));
-  const [summary, pointsResult, evidenceResult] = await Promise.all([summaryPromise, pointsPromise, evidencePromise]);
-  return {
-    summary,
-    points: pointsResult.points,
-    evidence: evidenceResult.evidence,
-    evidenceUnavailable: evidenceResult.unavailable,
-    pointsUnavailable: pointsResult.unavailable,
-  };
+  }));
+}
+
+export async function loadHistoryPage(page: { day: string; path: string; count: number }, origin: string): Promise<FireScanEntry[]> {
+  if (!/^fire\/v2\/assets\/[0-9a-f]{20}\/history\.json$/.test(page.path)) throw new Error("Invalid history path");
+  const value = await fetchJson<unknown>(new URL(page.path, origin + "/").href);
+  if (!value || typeof value !== "object" || !("version" in value) || value.version !== "fire/v2" || !("scans" in value) || !("day" in value) || value.day !== page.day || !Array.isArray(value.scans)) throw new Error("Invalid history page");
+  const scans = parseFireScans(value.scans, "fire/v2", origin + "/");
+  if (!scans || scans.length !== page.count || scans.some((scan) => !scan.scanStart || new Date(scan.scanStart).toISOString().slice(0, 10) !== page.day)) {
+    throw new Error("Invalid history page");
+  }
+  return scans;
 }

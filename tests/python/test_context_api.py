@@ -7,8 +7,7 @@ from io import BytesIO
 from typing import Any
 
 import pytest
-
-from api.context import handler
+from scripts.legacy_context import handler
 
 SECRET = "secret-secret-secret"
 
@@ -17,7 +16,7 @@ def invoke(monkeypatch: Any, *, method: str = "GET", authorization: str | None =
     monkeypatch.setattr("ingest.cron.load_env_files", lambda: None)
     monkeypatch.setattr("ingest.config.load_env_files", lambda: None)
     if run is not None:
-        monkeypatch.setattr("api.context._run", run)
+        monkeypatch.setattr("scripts.legacy_context._run", run)
     instance = handler.__new__(handler)
     headers = Message()
     if authorization is not None:

@@ -1,0 +1,15 @@
+{
+  "version": "fire/v2",
+  "contractVersion": 2,
+  "scienceContract": "fire-contract-v1.json",
+  "headScans": 12,
+  "historyGrouping": "UTC day",
+  "staleAfterMinutes": 90,
+  "publishMinutes": 60,
+  "namespace": {
+    "manifests": "fire/v2/manifests",
+    "assets": "fire/v2/assets",
+    "latest": "fire/v2/latest.json",
+    "status": "fire/v2/status.json"
+  }
+}

@@ -17,7 +17,9 @@ it("redirects Blob mode only to an approved Vercel Blob fire pointer", async () 
   vi.stubEnv("PUBLIC_BLOB_BASE_URL", "https://store.public.blob.vercel-storage.com/");
   const response = await GET();
   expect(response.status).toBe(307);
-  expect(response.headers.get("location")).toBe("https://store.public.blob.vercel-storage.com/fire/latest.json");
+  expect(response.headers.get("location")).toBe("https://store.public.blob.vercel-storage.com/fire/v2/latest.json");
+  const legacy = await GET(new Request("https://example.org/api/fire-data?version=1"));
+  expect(legacy.headers.get("location")).toBe("https://store.public.blob.vercel-storage.com/fire/latest.json");
 });
 
 it("fails closed for an invalid Blob origin", async () => {

@@ -10,7 +10,7 @@ COPY --from=uv /uv /usr/local/bin/uv
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY pyproject.toml uv.lock .python-version ./
-RUN uv python install 3.12 && uv sync --frozen --no-dev --no-install-project
+RUN uv python install 3.12 && uv sync --frozen --no-dev --extra legacy --no-install-project
 COPY . .
 RUN npm run build && cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
 
