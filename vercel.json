@@ -4,10 +4,18 @@
     {
       "path": "/api/context",
       "schedule": "0 * * * *"
+    },
+    {
+      "path": "/api/fire",
+      "schedule": "*/5 * * * *"
     }
   ],
   "functions": {
     "api/context.py": {
+      "maxDuration": 360,
+      "excludeFiles": "{tests/**,public/**,src/**,app/**,scripts/**,**/*.test.py,**/*.spec.ts,playwright.config.ts,vitest.config.ts}"
+    },
+    "api/fire.py": {
       "maxDuration": 360,
       "excludeFiles": "{tests/**,public/**,src/**,app/**,scripts/**,**/*.test.py,**/*.spec.ts,playwright.config.ts,vitest.config.ts}"
     }

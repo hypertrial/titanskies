@@ -26,19 +26,32 @@ FIRE_LOCK_PATH = "fire/ingest.lock"
 MAX_ATTEMPTS = 3
 
 
-def _load_checkpoint(path: Path) -> dict[str, Any]:
-    if not path.is_file():
-        return {"version": 1, "processed": {}, "entries": [], "dirty": True}
+def _fresh_checkpoint() -> dict[str, Any]:
+    return {"version": 1, "processed": {}, "entries": [], "dirty": True}
+
+
+def _parse_checkpoint(text: str | None) -> dict[str, Any]:
+    if not text:
+        return _fresh_checkpoint()
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return {"version": 1, "processed": {}, "entries": [], "dirty": True}
+        payload = json.loads(text)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return _fresh_checkpoint()
     if not isinstance(payload, dict):
-        return {"version": 1, "processed": {}, "entries": [], "dirty": True}
+        return _fresh_checkpoint()
     payload.setdefault("processed", {})
     payload.setdefault("entries", [])
     payload.setdefault("dirty", True)
     return payload
+
+
+def _load_checkpoint(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return _fresh_checkpoint()
+    try:
+        return _parse_checkpoint(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError):
+        return _fresh_checkpoint()
 
 
 def _write_checkpoint(path: Path, payload: dict[str, Any], *, now: datetime) -> None:
@@ -136,8 +149,9 @@ def run_fire_ingest(
     *,
     now: datetime | None = None,
     cache_dir: Path,
-    checkpoint_path: Path,
-    git_revision: str,
+    checkpoint_path: Path | None = None,
+    git_revision: str = "unknown",
+    checkpoint_store_path: str | None = None,
     lookback_hours: int | None = None,
     max_new_scans: int = 24,
     lister: Callable[..., Any] | None = None,
@@ -154,7 +168,19 @@ def run_fire_ingest(
     if lease is None:
         return {"ok": True, "skipped": True, "reason": "fire ingest already running"}
     discovered = processed = failed = skipped = 0
-    checkpoint = _load_checkpoint(checkpoint_path)
+    if checkpoint_path is None and checkpoint_store_path is None:
+        raise ValueError("run_fire_ingest requires checkpoint_path or checkpoint_store_path")
+    checkpoint = (
+        _parse_checkpoint(store.get_text(checkpoint_store_path)) if checkpoint_store_path is not None else _load_checkpoint(checkpoint_path)  # type: ignore[arg-type]
+    )
+
+    def _persist_checkpoint() -> None:
+        if checkpoint_store_path is not None:
+            checkpoint["updatedAt"] = iso_utc(moment)
+            store.put_json(checkpoint_store_path, checkpoint, cache_seconds=0, overwrite=True)
+        elif checkpoint_path is not None:
+            _write_checkpoint(checkpoint_path, checkpoint, now=moment)
+
     processed_map: dict[str, Any] = checkpoint["processed"]
     # Prune dedup state older than the discovery window (+48h grace) so the
     # checkpoint does not grow without bound over months of polling.
@@ -259,7 +285,7 @@ def run_fire_ingest(
                 }
                 checkpoint["entries"] = entries
                 checkpoint["dirty"] = True
-            _write_checkpoint(checkpoint_path, checkpoint, now=moment)
+            _persist_checkpoint()
 
         outcome_name = "ok" if failed == 0 else "partial"
         pointer = None
@@ -268,7 +294,7 @@ def run_fire_ingest(
             pointer = publish_manifest(store, manifest, contract, now_iso=iso_utc(moment))
             checkpoint["dirty"] = False
             checkpoint["entries"] = manifest["scans"]
-            _write_checkpoint(checkpoint_path, checkpoint, now=moment)
+            _persist_checkpoint()
             keep = {pointer["manifestPath"]}
             if previous_path:
                 keep.add(previous_path)

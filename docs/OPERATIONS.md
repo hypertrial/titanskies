@@ -42,6 +42,7 @@ Operational notes:
 
 - A contradiction (UNSAT) is a successful audit and is published like any other result. Corrupt inputs become `unavailable` scan entries; a failed publication never moves `fire/latest.json`.
 - `docker compose run --rm fire-ingest fire-ingest-once` performs one polling pass (also `npm run ingest:fire:once` on a host checkout).
+- Hosted (Vercel) deployments run the same worker as the bearer‑authenticated `/api/fire` Cron function every five minutes; there the checkpoint lives in Blob at `fire/checkpoint.json` and downloads use `/tmp` cache. Failures return 500 and preserve the last healthy pointer.
 - The discovery lookback window (24 h) plus `max_new_scans` per pass bounds catch-up work; newest scans are processed first.
 - To backfill history without publishing, use `scripts/fire.py backfill` (see [`FIRE_VERIFICATION.md`](FIRE_VERIFICATION.md)); keep its cache and JSONL checkpoint outside Git.
 - Rollback to the v8 forecasting product: redeploy the prior image, or run `docker compose --profile legacy up -d ingest` with the legacy UI restored by reverting the cutover change. The v8 `context/` namespace is untouched by fire publication.
