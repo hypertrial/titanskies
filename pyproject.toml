@@ -1,6 +1,6 @@
 [project]
 name = "titanskies"
-version = "0.2.1"
+version = "0.2.2"
 description = "Self-hosted GOES-19 satellite fire-observation verification and reproducible evidence publisher"
 license = "MIT"
 requires-python = ">=3.12,<3.14"
