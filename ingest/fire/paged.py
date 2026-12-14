@@ -119,9 +119,16 @@ def _expand(store: FrameStore, path: str, contract: FireContract) -> Record:
     history = manifest.get("history")
     if not 0 < len(rows) <= HEAD or not isinstance(history, list) or len(history) > contract.retained_scans:
         raise ValueError("invalid fire/v2 head")
+    # Older interpretations remain readable for migration and GC protection.
+    product = manifest.get("product")
     if (
         manifest.get("contractVersion") != CONFIG["contractVersion"]
-        or manifest.get("product") != build_manifest([], contract, generated_at="")["product"]
+        or not isinstance(product, dict)
+        or product.get("id") != contract.product_id
+        or product.get("satellite") != contract.satellite
+        or type(product.get("interpretationVersion")) is not int
+        or product["interpretationVersion"] < 1
+        or product.get("interpretation") != f"fire-interpretation-v{product['interpretationVersion']}"
     ):
         raise ValueError("unexpected publication contract")
     for descriptor in history:

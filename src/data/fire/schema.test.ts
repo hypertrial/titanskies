@@ -121,8 +121,11 @@ describe("version 2 publication", () => {
     const prefix = "fire/v2/assets/0123456789abcdef0123/";
     const entry = { ...scans[0], summaryPath: prefix + "scan.json", pointsPaths: [prefix + "points.json"],
       evidencePaths: [prefix + "evidence.json"], verificationEvidence: { power: prefix + "evidence.json" } };
-    const value = { ...manifest, version: "fire/v2", scans: [entry], history: [{ day: "2026-05-24", path: prefix + "history.json", count: 1 }] };
+    const value = { ...manifest, version: "fire/v2", counts: { scansAnalysed: 2, contradictions: 1 }, scans: [entry], history: [{ day: "2026-05-24", path: prefix + "history.json", count: 1 }] };
     const parsed = parseFireManifest(value, "https://store.example/");
+    for (const counts of [{ scansAnalysed: 3, contradictions: 1 }, { scansAnalysed: 2, contradictions: -1 }]) {
+      expect(parseFireManifest({ ...value, counts }, "https://store.example/")).toBeNull();
+    }
     expect(parsed?.scans[0].summaryUrl).toBe("https://store.example/" + prefix + "scan.json");
     expect(parseFireManifest({ ...value, scans: [{ ...entry, verificationEvidence: { power: "https://evil.test/x" } }] }, "https://store.example/")).toBeNull();
     expect(parseFireManifest({ ...value, scans: [{ ...entry, summaryPath: "fire/assets/0123456789abcdef0123/scan.json" }] }, "https://store.example/")).toBeNull();

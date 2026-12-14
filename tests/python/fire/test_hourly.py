@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -191,3 +192,47 @@ def test_failed_recent_listing_is_retried_after_window_moves(tmp_path: Path) -> 
     assert second["ok"] and second["processed"] == 1
     checkpoint = json.loads(store.get_text("fire/v2/checkpoint.json") or "{}")
     assert checkpoint["failedHours"] == []
+
+
+def test_policy_upgrade_preserves_prior_publication_until_reaudit(tmp_path: Path) -> None:
+    contract = load_contract()
+    old = replace(contract, policy=replace(contract.policy, policy_id="fire-interpretation-v1", version=1))
+    source = write_synthetic_netcdf(tmp_path / "source.nc", [singleton_pixel()])
+    store = LocalFrameStore(tmp_path / "data")
+    obj = ObjectInfo(KEY, source.stat().st_size, '"a"', "", f"{contract.archive_base_url}/{KEY}")
+
+    def download(_url: str, dest: Path, _contract: Any) -> tuple[Path, str]:
+        shutil.copyfile(source, dest)
+        return dest, "ignored"
+
+    kwargs: dict[str, Any] = dict(
+        now=NOW,
+        cache_dir=tmp_path / "cache",
+        git_revision="test",
+        lister=lambda _c, prefix: [obj] if KEY.startswith(prefix) else [],
+        downloader=download,
+    )
+    first = run_hourly_ingest(store, old, **kwargs)
+    prior = first["pointer"]["manifestPath"]
+    waiting = run_hourly_ingest(store, contract, max_new_scans=0, **kwargs)
+    assert waiting["outcome"] == "pending_interpretation"
+    assert load_publication(store, contract)[1] == prior
+    assert json.loads(store.get_text("fire/v2/status.json") or "{}")["verification"]["scansAnalysed"] == 1
+    updated = run_hourly_ingest(store, contract, **kwargs)
+    assert updated["processed"] == 1 and updated["pointer"]["previousManifestPath"] == prior
+    current, _ = load_publication(store, contract)
+    assert current and current["product"]["interpretation"] == contract.policy.policy_id
+    assert len(current["scans"]) == 1 and store.exists(prior)
+
+
+def test_expired_pending_scan_is_never_downloaded(tmp_path: Path) -> None:
+    store = LocalFrameStore(tmp_path / "data")
+    contract = load_contract()
+    obj = ObjectInfo(KEY, 1, '"a"', "", f"{contract.archive_base_url}/{KEY}")
+    args: dict[str, Any] = dict(cache_dir=tmp_path / "cache", git_revision="test")
+    first = run_hourly_ingest(
+        store, contract, now=NOW, max_new_scans=0, lister=lambda _c, prefix: [obj] if KEY.startswith(prefix) else [], **args
+    )
+    assert first["pending"] == 1
+    resumed = run_hourly_ingest(store, contract, now=NOW + timedelta(hours=49), lister=lambda *_: [], downloader=lambda *_: None, **args)
+    assert resumed["ok"] and resumed["processed"] == resumed["pending"] == resumed["failed"] == 0

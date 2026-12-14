@@ -57,9 +57,10 @@ def run_hourly_ingest(
     previous_path: str | None = None
     try:
         active, previous_path = load_publication(store, contract)
-        if active and (active.get("product") or {}).get("interpretation") == contract.policy.policy_id:
-            entries = list(active.get("scans") or [])
-        visible_entries = list(entries)
+        visible_entries = list(active["scans"]) if active else []
+        same_policy = bool(active and active["product"]["interpretation"] == contract.policy.policy_id)
+        if same_policy:
+            entries = list(visible_entries)
 
         def suspended() -> bool:
             if stop_requested is None:
@@ -96,16 +97,15 @@ def run_hourly_ingest(
             checkpoint = payload
         done_value = checkpoint.get("done")
         done: dict[str, Any] = dict(done_value) if isinstance(done_value, dict) else {}
-        # Rebuild deduplication from published source identities after a lost checkpoint.
-        for entry in entries:
-            url = entry.get("sourceUrl")
-            if entry.get("status") == "ok" and isinstance(url, str) and url.startswith(contract.archive_base_url + "/"):
-                done.setdefault(url.removeprefix(contract.archive_base_url + "/"), {"sha256": entry.get("sha256"), "etag": None})
+        # A checkpoint alone cannot establish that the current policy was published.
+        if not same_policy:
+            done = {}
         pending_value = checkpoint.get("pending")
         pending: dict[str, Any] = dict(pending_value) if isinstance(pending_value, dict) else {}
         last_reconcile = _parse_iso(checkpoint.get("reconciledAt")) if isinstance(checkpoint.get("reconciledAt"), str) else None
         list_fn = lister or (lambda policy, prefix: list_prefix(policy, prefix, timeout_seconds=8, retries=0))
         cutoff = moment - timedelta(hours=48)
+        pending = {k: v for k, v in pending.items() if (stamp := scan_start_from_key(k)) is not None and stamp >= cutoff}
         cursor_value = checkpoint.get("reconcileCursor")
         cursor = _parse_iso(cursor_value) if isinstance(cursor_value, str) else None
         if cursor is None and (last_reconcile is None or moment - last_reconcile >= timedelta(days=1)):
@@ -210,16 +210,19 @@ def run_hourly_ingest(
         entries = retained_entries(entries, contract) if entries else []
         # Store only keys in the discovery window, including pending retries.
         done = {k: v for k, v in done.items() if (stamp := scan_start_from_key(k)) is not None and stamp >= cutoff}
-        pending = {k: v for k, v in pending.items() if (stamp := scan_start_from_key(k)) is not None and stamp >= cutoff}
         pointer = None
         if suspended():
             return paused()
         if processed:
             pointer = publish_publication(store, entries, contract, now_iso=iso_utc(moment), previous_path=previous_path)
+        if not pointer:
+            entries = visible_entries
         checkpoint_error: str | None = None
         outcome_name = (
             "recovering" if pending or failed_hours or (not visible_entries and cursor is not None) else ("partial" if failed else "ok")
         )
+        if active and not same_policy and not pointer:
+            outcome_name = "pending_interpretation"
         health = _health_payload(
             contract,
             now=moment,

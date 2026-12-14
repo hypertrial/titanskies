@@ -1,33 +1,46 @@
-export async function fetchJson<T>(url: string, { allowHttpError = false } = {}): Promise<T> {
-  const controller = new AbortController();
-  const deadline = setTimeout(() => controller.abort(), 15_000);
-  try {
-    const response = await fetch(url, { signal: controller.signal });
-    if (!response.ok && !allowHttpError) throw new Error(`Failed to fetch ${url}`);
-    const type = response.headers?.get?.("content-type") ?? "";
-    if (type.includes("text/html")) throw new Error("Unexpected HTML response");
-    return await response.json() as T;
-  } catch (error) {
-    if (controller.signal.aborted) throw new Error("Current data request timed out. Please try again.");
-    throw error;
-  } finally {
-    clearTimeout(deadline);
-  }
-}
 import { fireStatusUrl, isFireEvidence, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFireManifest, parseFireScans } from "./schema";
 import type { FireManifest, FirePointer, FireScanDetails, FireScanEntry, FireStatus } from "./types";
 
-/** Refresh shortly after the scheduled publication, retrying stale pointers every five minutes. */
+async function fetchBounded(url: string, init?: RequestInit): Promise<{ status: number; ok: boolean; url: string; value: unknown }> {
+  const controller = new AbortController();
+  let deadline: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<never>((_, reject) => {
+    deadline = setTimeout(() => {
+      controller.abort();
+      reject(new Error("Current data request timed out. Please try again."));
+    }, 15_000);
+  });
+  const request = (async () => {
+    const response = await fetch(url, { ...init, signal: controller.signal });
+    if (!response.ok) return { status: response.status, ok: false, url: response.url, value: null };
+    if ((response.headers?.get?.("content-type") ?? "").includes("text/html")) throw new Error("Unexpected HTML response");
+    return { status: response.status, ok: true, url: response.url, value: await response.json() as unknown };
+  })();
+  try {
+    return await Promise.race([request, timeout]);
+  } finally {
+    clearTimeout(deadline!);
+  }
+}
+
+async function fetchJson<T>(url: string): Promise<T> {
+  const response = await fetchBounded(url);
+  if (!response.ok) throw new Error(`Failed to fetch ${url}`);
+  return response.value as T;
+}
+/** Refresh shortly after the scheduled publication, retrying stale pointers only within the publication window. */
 export function shouldRefreshFire(
   now: number,
   lastRefresh: number,
   observedAt: number,
   intervalMinutes: number,
   retryStale = true,
+  initialFailures = 0,
 ): boolean {
   const period = intervalMinutes * 60_000;
   const boundary = Math.floor((now - 15 * 60_000) / period) * period + 15 * 60_000;
   if (now - lastRefresh < 5 * 60_000) return false;
+  if (initialFailures > 0 && initialFailures <= 3) return true;
   if (lastRefresh < boundary) return true;
   return retryStale && now - boundary <= 10 * 60_000 && observedAt < boundary - 5 * 60_000;
 }
@@ -54,13 +67,13 @@ function sameOriginUrl(url: string, origin: string): boolean {
 }
 
 export async function loadFirePublication(pointerUrl: string = firePointerUrl()): Promise<LoadedFirePublication> {
-  let pointerResponse = await fetch(pointerUrl, { cache: "no-store" });
+  let pointerResponse = await fetchBounded(pointerUrl, { cache: "no-store" });
   if (pointerResponse.status === 404 && pointerUrl === "/api/fire-data") {
-    pointerResponse = await fetch("/api/fire-data?version=1", { cache: "no-store" });
+    pointerResponse = await fetchBounded("/api/fire-data?version=1", { cache: "no-store" });
   }
   if (!pointerResponse.ok) throw new Error(`Failed to fetch ${pointerUrl}`);
   const origin = new URL(pointerResponse.url || pointerUrl, pointerUrl.startsWith("http") ? pointerUrl : "http://localhost").origin;
-  const pointer: unknown = await pointerResponse.json();
+  const pointer: unknown = pointerResponse.value;
   if (!isFirePointerShape(pointer, origin)) throw new Error("Invalid fire pointer");
   const manifest = parseFireManifest(await fetchJson<unknown>(pointer.manifestUrl), `${origin}/`);
   if (!manifest || manifest.version !== pointer.version) throw new Error("Invalid fire manifest");

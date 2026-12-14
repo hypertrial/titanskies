@@ -19,7 +19,7 @@ const manifest = {
   history: [{ day: "2026-05-24", path: asset + "history.json", count: 1 }],
 };
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("paged fire data", () => {
   it("refreshes after the publication boundary and retries a stale pointer", () => {
@@ -33,6 +33,20 @@ describe("paged fire data", () => {
     expect(shouldRefreshFire(t("10:55"), t("10:25"), t("09:10"), 60)).toBe(false);
     expect(shouldRefreshFire(t("10:20"), t("10:15"), t("09:10"), 60, false)).toBe(false);
     expect(shouldRefreshFire(t("11:15"), t("10:15"), t("09:10"), 60, false)).toBe(true);
+    expect(shouldRefreshFire(t("10:35"), t("10:30"), 0, 60, true, 1)).toBe(true);
+    expect(shouldRefreshFire(t("10:35"), t("10:30"), 0, 60, true, 4)).toBe(false);
+  });
+
+  it.each(["request", "body", "fallback"])("times out a stalled pointer %s", async (stage) => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      if (stage === "request" || (stage === "fallback" && url.includes("version=1"))) return new Promise(() => {});
+      if (stage === "fallback") return { status: 404, ok: false };
+      return { status: 200, ok: true, url: origin + "/fire/v2/latest.json", json: () => new Promise(() => {}) };
+    }));
+    const result = expect(loadFirePublication()).rejects.toThrow("timed out");
+    await vi.advanceTimersByTimeAsync(15_000);
+    await result;
   });
 
   it("loads only the compact index and loads history on request", async () => {

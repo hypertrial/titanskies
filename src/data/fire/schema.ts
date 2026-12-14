@@ -139,7 +139,8 @@ export function parseFireManifest(value: unknown, assetBase?: string): FireManif
 
 export function isFireManifest(value: unknown): value is FireManifest {
   if (!isRecord(value) || (value.version !== "fire/v1" && value.version !== "fire/v2") || !isIso(value.generatedAt)) return false;
-  if (!isRecord(value.counts) || !Number.isInteger(value.counts.scansAnalysed) || !Number.isInteger(value.counts.contradictions)) return false;
+  if (!isRecord(value.counts) || !Number.isInteger(value.counts.scansAnalysed) || !Number.isInteger(value.counts.contradictions)
+    || Number(value.counts.scansAnalysed) < 0 || Number(value.counts.contradictions) < 0) return false;
   if (!isRecord(value.product) || typeof value.product.id !== "string") return false;
   if (!Array.isArray(value.scans) || value.scans.length > (value.version === "fire/v2" ? v2.headScans : contract.assetBudgets.retainedScans)) return false;
   if (value.version === "fire/v2") {
@@ -154,7 +155,7 @@ export function isFireManifest(value: unknown): value is FireManifest {
       days.add(item.day);
       total += Number(item.count);
     }
-    if (total > contract.assetBudgets.retainedScans) return false;
+    if (total > contract.assetBudgets.retainedScans || total !== value.counts.scansAnalysed) return false;
   }
   return value.scans.every((entry) => isFireScan(entry, value.version as "fire/v1" | "fire/v2"));
 }

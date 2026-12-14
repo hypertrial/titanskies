@@ -96,6 +96,7 @@ export function FireExplorer() {
   const [evidenceRecords, setEvidenceRecords] = useState<FireEvidence[]>([]);
   const [evidenceLoading, setEvidenceLoading] = useState(false);
   const [evidenceError, setEvidenceError] = useState(false);
+  const [evidenceAttempt, setEvidenceAttempt] = useState(0);
   const [detailsError, setDetailsError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<FireQuantity>("temperature");
   const [clock, setClock] = useState(() => Date.now());
@@ -111,6 +112,8 @@ export function FireExplorer() {
     let inFlight = false;
     let observedAt = 0;
     let retryStale = true;
+    let initialFailures = 0;
+    let hasLoaded = false;
     const refresh = () => {
       if (inFlight) return;
       inFlight = true;
@@ -118,6 +121,8 @@ export function FireExplorer() {
       .then((loaded) => {
         if (cancelled) return;
         setError(null);
+        hasLoaded = true;
+        initialFailures = 0;
         const changed = publishedPath.current !== loaded.pointer.manifestPath;
         publishedPath.current = loaded.pointer.manifestPath;
         if (changed) {
@@ -139,6 +144,7 @@ export function FireExplorer() {
       })
       .catch((loadError: unknown) => {
         lastRefresh = Date.now();
+        if (!hasLoaded) initialFailures += 1;
         if (!cancelled) setError(loadError instanceof Error ? loadError.message : "Fire data is unavailable.");
       }).finally(() => { inFlight = false; });
     };
@@ -146,7 +152,7 @@ export function FireExplorer() {
     const checkRefresh = () => {
       const now = Date.now();
       setClock(now);
-      if (document.visibilityState === "visible" && shouldRefreshFire(now, lastRefresh, observedAt, v2Contract.publishMinutes, retryStale)) refresh();
+      if (document.visibilityState === "visible" && shouldRefreshFire(now, lastRefresh, observedAt, v2Contract.publishMinutes, retryStale, initialFailures)) refresh();
     };
     const timer = window.setInterval(checkRefresh, 60_000);
     const visible = checkRefresh;
@@ -204,7 +210,7 @@ export function FireExplorer() {
       .catch(() => { if (!cancelled) setEvidenceError(true); })
       .finally(() => { if (!cancelled) setEvidenceLoading(false); });
     return () => { cancelled = true; };
-  }, [selectedEntry, publicationOrigin, quantity, requestedEvidence]);
+  }, [selectedEntry, publicationOrigin, quantity, requestedEvidence, evidenceAttempt]);
 
   const summary = details?.summary ?? null;
   const synthetic = summary?.source.url.startsWith("urn:titanskies:demo:");
@@ -445,10 +451,13 @@ export function FireExplorer() {
                   ) : evidenceLoading ? (
                     <p>Loading evidence…</p>
                   ) : evidenceError ? (
-                    <p role="alert">
-                      Evidence assets for this scan could not be loaded or validated, so the formal finding for{" "}
-                      {QUANTITY_LABELS[quantity]} cannot be displayed. The summary table above remains authoritative.
-                    </p>
+                    <div role="alert">
+                      <p>
+                        Evidence assets for this scan could not be loaded or validated, so the formal finding for{" "}
+                        {QUANTITY_LABELS[quantity]} cannot be displayed. The summary table above remains authoritative.
+                      </p>
+                      <button type="button" onClick={() => setEvidenceAttempt((attempt) => attempt + 1)}>Retry evidence</button>
+                    </div>
                   ) : summary.quantities[quantity].verification === "UNSAT" ? (
                     <p>
                       The formal check for {QUANTITY_LABELS[quantity]} is UNSAT (contradictory), but no evidence record

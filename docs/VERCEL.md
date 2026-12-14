@@ -43,6 +43,10 @@ A 420-second exclusive lease covers the 360-second function and its 300-second
 work budget. The worker saves one checkpoint and retries failed sources while
 inside the rolling 48-hour window. Longer outages may need a separate offline backfill.
 
+Expired pending scans are discarded before download. When the interpretation
+changes, the worker keeps the old publication readable until a new audit
+succeeds. It excludes earlier results from the new generation.
+
 A new generation writes immutable scan files, UTC-day pages and a compact index
 before replacing `fire/v2/latest.json`. The head carries up to 12 observations
 and totals for up to 576 retained scans. Scan assets are limited to 400 MiB.
@@ -54,6 +58,8 @@ The browser follows `/api/fire-data` to the v2 pointer. While it is missing,
 `/api/fire-data?version=1` provides the previous snapshot. The browser checks
 freshness against the newest observation even if the last status said healthy.
 Expect a stale label after 90 minutes. It loads evidence and history on demand.
+Pointer requests time out after 15 seconds. Initial load failures receive
+bounded retries. Use **Retry evidence** to retry a failed evidence request.
 
 ## Verification and rollback
 
