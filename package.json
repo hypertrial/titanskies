@@ -1,6 +1,6 @@
 {
   "name": "titanskies",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": false,
   "license": "MIT",
   "description": "GOES-19 satellite fire-observation verification: continuous internal-consistency audits with reproducible formal evidence.",
