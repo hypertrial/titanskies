@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from fractions import Fraction
 
-from ingest.fire.observations import INVALID, MISSING, ScanObservation, VariableMeta, float32_half_ulp
+from ingest.fire.observations import INVALID, MISSING, PixelValue, ScanObservation, float32_half_ulp, outside_range
 from ingest.fire.policies import FireContract, format_fraction
 
 PASS = "pass"
@@ -72,13 +72,14 @@ def _parse_time(value: str | None) -> datetime | None:
     return parsed if parsed.tzinfo is not None else parsed.replace(tzinfo=UTC)
 
 
-def stat_tolerance(meta: VariableMeta, recomputed: Fraction, reported: Fraction, *, is_mean: bool, count: int) -> Fraction:
-    """Packing quantum + float32 rounding of reported and recomputed values.
+def stat_tolerance(recomputed: Fraction, reported: Fraction, *, is_mean: bool, count: int) -> Fraction:
+    """Float32 rounding of reported and recomputed values.
 
     For the mean, additionally allow the worst-case float32 sequential-summation
     error bound ((n-1) half-ulps of the running sum, divided by n).
+    Pixel packing uncertainty is already included in the pixel intervals.
     """
-    tolerance = meta.interval_half_width(recomputed) + float32_half_ulp(reported) + float32_half_ulp(recomputed)
+    tolerance = float32_half_ulp(reported) + float32_half_ulp(recomputed)
     if is_mean and count > 1:
         tolerance += float32_half_ulp(recomputed * count)
     return tolerance
@@ -112,11 +113,23 @@ def _compare_stat(
     stat_name: str,
     reported_value: Fraction | None,
     recomputed_value: Fraction | None,
-    meta: VariableMeta,
     count: int,
     pixel_refs: tuple[str, ...],
+    values: list[PixelValue],
+    population_issue: str | None,
 ) -> None:
     label = f"{quantity} {stat_name}"
+    if population_issue is not None:
+        results.append(
+            RuleResult(
+                rule_id,
+                quantity,
+                UNKNOWN,
+                f"{label}: {population_issue}; comparison is unavailable",
+                pixel_refs=pixel_refs,
+            )
+        )
+        return
     if recomputed_value is None:
         if reported_value is None:
             results.append(RuleResult(rule_id, quantity, NOT_APPLICABLE, f"{label}: no eligible pixels and no reported value"))
@@ -139,15 +152,26 @@ def _compare_stat(
                 rule_id,
                 quantity,
                 UNKNOWN,
-                f"{label}: recomputed {_dec(recomputed_value)} but the reported value is missing/fill",
+                f"{label}: recomputed {_dec(recomputed_value)} but the reported value is missing or outside its valid range",
                 recomputed=format_fraction(recomputed_value),
                 pixel_refs=pixel_refs,
             )
         )
         return
-    tolerance = stat_tolerance(meta, recomputed_value, reported_value, is_mean=stat_name == "mean", count=count)
-    difference = abs(reported_value - recomputed_value)
-    status = PASS if difference <= tolerance else FAIL
+    tolerance = stat_tolerance(recomputed_value, reported_value, is_mean=stat_name == "mean", count=count)
+    intervals = [(value.interval_lo, value.interval_hi) for value in values]
+    if any(lo is None or hi is None for lo, hi in intervals):
+        results.append(RuleResult(rule_id, quantity, UNKNOWN, f"{label}: pixel interval unavailable", pixel_refs=pixel_refs))
+        return
+    lows = [lo for lo, _ in intervals if lo is not None]
+    highs = [hi for _, hi in intervals if hi is not None]
+    if stat_name == "minimum":
+        lower, upper = min(lows), min(highs)
+    elif stat_name == "maximum":
+        lower, upper = max(lows), max(highs)
+    else:
+        lower, upper = sum(lows, Fraction(0)) / count, sum(highs, Fraction(0)) / count
+    status = PASS if lower - tolerance <= reported_value <= upper + tolerance else FAIL
     results.append(
         RuleResult(
             rule_id,
@@ -155,7 +179,7 @@ def _compare_stat(
             status,
             (
                 f"{label}: reported {_dec(reported_value)} vs recomputed {_dec(recomputed_value)} "
-                f"(|diff| {_dec(difference)}, tolerance {_dec(tolerance)})"
+                f"(possible range [{_dec(lower)}, {_dec(upper)}], rounding tolerance {_dec(tolerance)})"
             ),
             reported=format_fraction(reported_value),
             recomputed=format_fraction(recomputed_value),
@@ -277,19 +301,26 @@ def validate_observation(
 
     for name in contract.policy.quantities:
         reported = observation.reported[name]
-        for stat_name, value, valid_range in (
-            ("minimum", reported.minimum, reported.minimum_valid_range),
-            ("maximum", reported.maximum, reported.maximum_valid_range),
-            ("mean", reported.mean, reported.mean_valid_range),
+        for stat_name, value, valid_range, raw, stat_status in (
+            ("minimum", reported.minimum, reported.minimum_valid_range, reported.minimum_raw, reported.minimum_status),
+            ("maximum", reported.maximum, reported.maximum_valid_range, reported.maximum_raw, reported.maximum_status),
+            ("mean", reported.mean, reported.mean_valid_range, reported.mean_raw, reported.mean_status),
         ):
             if value is None:
-                results.append(RuleResult(rules[8], name, UNKNOWN, f"{name} {stat_name}: reported value missing/fill"))
-            elif valid_range is not None and not (valid_range[0] <= value <= valid_range[1]):
+                if stat_status == "out_of_range" and valid_range is not None:
+                    message = (
+                        f"{name} {stat_name}: raw {raw} outside declared valid_range "
+                        f"[{_dec(valid_range[0])}, {_dec(valid_range[1])}], treated as missing"
+                    )
+                else:
+                    message = f"{name} {stat_name}: reported value missing ({stat_status}, raw={raw})"
+                results.append(RuleResult(rules[8], name, UNKNOWN, message))
+            elif valid_range is not None and outside_range(value, valid_range):
                 results.append(
                     RuleResult(
                         rules[8],
                         name,
-                        FAIL,
+                        UNKNOWN,
                         f"{name} {stat_name}: reported {_dec(value)} outside declared "
                         f"valid_range [{_dec(valid_range[0])}, {_dec(valid_range[1])}]",
                         reported=format_fraction(value),
@@ -324,50 +355,35 @@ def validate_observation(
                     pixel_refs=refs,
                 )
             )
-        meta = observation.variables[name]
-        _compare_stat(
-            results,
-            rule_id=rules[10],
-            quantity=name,
-            stat_name="minimum",
-            reported_value=reported.minimum,
-            recomputed_value=stats.minimum,
-            meta=meta,
-            count=stats.count,
-            pixel_refs=refs,
-        )
-        _compare_stat(
-            results,
-            rule_id=rules[11],
-            quantity=name,
-            stat_name="mean",
-            reported_value=reported.mean,
-            recomputed_value=stats.mean,
-            meta=meta,
-            count=stats.count,
-            pixel_refs=refs,
-        )
-        _compare_stat(
-            results,
-            rule_id=rules[12],
-            quantity=name,
-            stat_name="maximum",
-            reported_value=reported.maximum,
-            recomputed_value=stats.maximum,
-            meta=meta,
-            count=stats.count,
-            pixel_refs=refs,
-        )
-        if reported.minimum is not None and reported.mean is not None and reported.maximum is not None:
-            ordered = reported.minimum <= reported.mean <= reported.maximum
+        values = observation.eligible_values(name, policy.eligible_mask, policy.eligible_dqf)
+        population_issue = observation.incomplete_population_reason(name, policy.eligible_mask, policy.eligible_dqf)
+        for rule_id, stat_name, point in (
+            (rules[10], "minimum", stats.minimum),
+            (rules[11], "mean", stats.mean),
+            (rules[12], "maximum", stats.maximum),
+        ):
+            _compare_stat(
+                results,
+                rule_id=rule_id,
+                quantity=name,
+                stat_name=stat_name,
+                reported_value=reported.valid_stat(stat_name),
+                recomputed_value=point,
+                count=stats.count,
+                pixel_refs=refs,
+                values=values,
+                population_issue=population_issue,
+            )
+        minimum, mean, maximum = (reported.valid_stat(stat) for stat in ("minimum", "mean", "maximum"))
+        if minimum is not None and mean is not None and maximum is not None:
+            ordered = minimum <= mean <= maximum
             results.append(
                 RuleResult(
                     rules[13],
                     name,
                     PASS if ordered else FAIL,
-                    f"{name} reported ordering min<=mean<=max: "
-                    f"{_dec(reported.minimum)} <= {_dec(reported.mean)} <= {_dec(reported.maximum)}",
-                    reported=", ".join(format_fraction(v) for v in (reported.minimum, reported.mean, reported.maximum)),
+                    f"{name} reported ordering min<=mean<=max: {_dec(minimum)} <= {_dec(mean)} <= {_dec(maximum)}",
+                    reported=", ".join(format_fraction(v) for v in (minimum, mean, maximum)),
                 )
             )
         else:

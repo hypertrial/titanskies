@@ -88,6 +88,7 @@ async function openFirePage(page) {
   await page.goto(baseURL);
   await page.getByRole("heading", { name: "Satellite data verification" }).waitFor({ state: "visible" });
   await page.getByRole("button", { name: /2026-05-25 09:36:18 UTC/ }).click();
+  await page.getByRole("button", { name: "Fire radiative power" }).click();
   await page.getByText("UNSAT").first().waitFor({ state: "visible" });
 }
 

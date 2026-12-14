@@ -167,8 +167,8 @@ def write_synthetic_netcdf(
                 var.setncattr("units", {"temperature": "K", "area": "m2", "power": "MW"}[quantity])
                 raw = values[key]
                 var[...] = np.float32(-999.0) if raw is None else np.float32(raw)
-            count_var = dataset.createVariable(count_name, np.int32, ())
-            count_var[...] = int(values["count"] or 0)
+            count_var = dataset.createVariable(count_name, np.int32, (), fill_value=np.int32(-1))
+            count_var[...] = -1 if values["count"] is None else int(values["count"])
             outlier = dataset.createVariable(_OUTLIERS[quantity], np.int32, ())
             outlier[...] = 0
     finally:

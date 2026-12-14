@@ -49,6 +49,7 @@ export interface FirePointer {
 
 export interface QuantitySummary {
   units: string;
+  possiblyClippedPixels?: number;
   reported: FractionStats;
   recomputed: FractionStats;
   validation: { count: RuleStatus; minimum: RuleStatus; mean: RuleStatus; maximum: RuleStatus };

@@ -14,8 +14,8 @@ def test_fire_contract_loads_and_versions_policy() -> None:
     assert contract.version == "fire/v1"
     assert contract.product_id == "ABI-L2-FDCC"
     assert contract.satellite == "GOES-19"
-    assert contract.policy.policy_id == "fire-interpretation-v1"
-    assert contract.policy.version == 1
+    assert contract.policy.policy_id == "fire-interpretation-v2"
+    assert contract.policy.version == 2
     assert contract.policy.fire_mask_classes == frozenset({10, 11, 12, 13, 14, 15, 30, 31, 32, 33, 34, 35})
 
 

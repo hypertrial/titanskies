@@ -6,7 +6,9 @@ TitanSkies is a self-hostable platform for **continuous verification of satellit
 
 ## What a finding looks like
 
-For the 2026-05-25 09:36:18.3 UTC GOES-19 scan, the file contains one eligible fire pixel. TitanSkies derives (never hard-codes) that the pixel, reported mean, and reported maximum are jointly satisfiable within packing tolerances, while adding the reported minimum makes the system unsatisfiable — for Temperature, Area, and Power alike. Download the evidence JSON/SMT-LIB from the dashboard and replay it offline:
+In the GOES-19 scan at 09:36:18.3 UTC on May 25, 2026, the only eligible fire pixel has 65.222672 MW of radiative power. The mean and maximum match that reading, but the minimum is 0 MW. A single reading cannot have two different extrema. The raw temperature and area minima fall outside their fields' valid ranges, so TitanSkies treats both as unavailable. Their means and maxima agree within the encoding precision.
+
+Select **Fire radiative power** in the synthetic 09:36 demo scan. Download the evidence JSON, save it as `evidence.json`, and replay it offline. The separate SMT-LIB download contains the solver query. Checks without a numerical claim have only a digest to verify.
 
 ```sh
 scripts/run_python.sh scripts/fire.py replay evidence.json
@@ -44,12 +46,15 @@ npm run ingest:fire:once
 ## CLI
 
 ```sh
-scripts/run_python.sh scripts/fire.py fetch --regression           # SHA-verified regression file download (gitignored)
-scripts/run_python.sh scripts/fire.py audit <file-or-url> --out dir # decode + validate + Z3 + evidence export
+out=$(mktemp -d)
+scripts/run_python.sh scripts/fire.py fetch --regression --dest "$out/regression.nc"
+scripts/run_python.sh scripts/fire.py audit "$out/regression.nc" --out "$out"
+for record in "$out"/evidence/evidence-*.json; do
+  scripts/run_python.sh scripts/fire.py replay "$record"
+done
 scripts/run_python.sh scripts/fire.py prove                        # minimum-reducer proof obligations (expect UNSAT)
 scripts/run_python.sh scripts/fire.py prove --broken               # negative control (expect SAT counterexamples)
-scripts/run_python.sh scripts/fire.py replay evidence.json         # digest check + SMT-LIB re-solve
-scripts/run_python.sh scripts/fire.py backfill --start 2026-05-25T00:00:00Z --end 2026-05-31T23:59:59Z --max-scans 24 --out report.json
+scripts/run_python.sh scripts/fire.py backfill --start 2026-05-25T00:00:00Z --end 2026-05-31T23:59:59Z --max-scans 24 --out .cache/fire/report.json
 ```
 
 ## Source development
@@ -67,7 +72,7 @@ The default test suite runs fully offline (synthetic NetCDF fixtures are generat
 ## Architecture
 
 - `ingest/fire/` — discovery, download, raw NetCDF decoder (exact rational arithmetic), deterministic validation, Z3 verification (algorithm proofs + observation consistency), evidence, atomic publication, polling worker, historical backfill.
-- `shared/fire-contract-v1.json` — versioned `fire/v1` contract: interpretation policy (`fire-interpretation-v1`), rule IDs, budgets, suffixes, solver timeouts. GOES-19 is registered in `shared/data-sources.json`.
+- `shared/fire-contract-v1.json` — versioned `fire/v1` contract: interpretation policy (`fire-interpretation-v2`), rule IDs, budgets, suffixes, solver timeouts. GOES-19 is registered in `shared/data-sources.json`.
 - `src/data/fire/`, `src/components/fire/` — typed client/schema and the investigation dashboard (map, UTC timeline, health, reported-vs-recomputed tables, evidence panel with downloads).
 - `src/server/firePublicationContract.ts`, `app/api/fire-data` — pointer/manifest validation and the read-only hosted path (local files or Vercel Blob redirect), fail-closed like v8.
 

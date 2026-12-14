@@ -10,13 +10,16 @@ This document states exactly what TitanSkies proves, what it merely checks, and 
 
 UNKNOWN, TIMEOUT, and solver ERROR are first-class outcomes, never coerced to SAT or UNSAT.
 
-## Exact arithmetic and tolerance model (`fire-interpretation-v1`)
+## Exact arithmetic and tolerance model (`fire-interpretation-v2`)
 
 - Raw packed values are read before scaling (`set_auto_maskandscale(False)`); `scale_factor`/`add_offset` are applied as exact `Fraction`s from the file's float32 attributes.
-- Packed pixel interval: decoded ± half the packing quantum. Float32 pixel interval: decoded ± half a float32 ulp.
-- Reported-statistic tolerance (shared by the deterministic validator and Layer B): pixel half-quantum/half-ulp + half-ulp of the reported value + half-ulp of the recomputed value; for means, plus the worst-case float32 sequential-summation bound `ulp32(sum)/2`.
+- A packed pixel normally spans half a packing step on either side of its decoded value. A float32 pixel spans half a unit in the last place on either side.
+- The [GOES-R Product Definition and User’s Guide, vol. 5, §§4.7 and 5.20.5](https://www.ospo.noaa.gov/resources/documents/PUG/GS%20Series%20416-R-PUG-L2%20Plus-0349%20Vol%205%20v3.0%20final.pdf#page=481) documents clipping at the encoding limits. A pixel at the lower limit can represent an original value down to zero. A pixel at the upper limit can represent a larger value up to the largest finite float32. The displayed recomputation uses stored pixels. Validation and the solver allow for possible clipping in the original measurements.
+- The rounding allowance adds half a float32 unit in the last place for each of the reported and recomputed statistics. Means also allow half a unit at the scale of the sum. The pixel interval already includes packing uncertainty.
+- Under [CF-1.7 §2.5.1](https://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/cf-conventions.pdf#page=17), scalar statistics outside their own declared ranges are missing. TitanSkies preserves raw values and reasons in `excludedStatistics` and checks only available statistics. The file's attributes govern the audit. For example, the [guide's power minimum table](https://www.ospo.noaa.gov/resources/documents/PUG/GS%20Series%20416-R-PUG-L2%20Plus-0349%20Vol%205%20v3.0%20final.pdf#page=494) lists 75–50,000 MW, while the audited files specify 0–200,000 MW. A zero power minimum therefore remains a numerical claim under this policy.
 - Eligibility (confirmed against the files' own `cell_methods` metadata and NOAA ABI documentation): fire classes are Mask 10–15 and 30–35. Temperature/Area statistics use DQF 0 with Mask 10/30. Power uses DQF 0 with Mask 10, 13, 14, 30, 33, 34. The Power population additionally carries NOAA's "adjacent region has sufficient non-fire clear pixels" condition in its metadata, which TitanSkies cannot recompute from this file alone; it is recorded as an assumption, not verified.
 - Missing (`_FillValue`), invalid (outside declared `valid_range`), valid packed zero, clipped (at `valid_range` bound), saturated-mask, and qualified values are distinguished throughout. Only present values enter recomputation.
+- If a variable declares only `valid_min` or `valid_max`, only that limit applies. An excluded statistic records the undeclared end of `validRange` as JSON `null`.
 
 ## Layer B reduction (why we never encode millions of pixels)
 
@@ -26,34 +29,55 @@ For a quantity with pixel intervals and claimed statistics, TitanSkies:
 2. Requires a witness pixel attaining the claimed minimum band and one attaining the maximum band.
 3. Computes the exact achievable-sum set as the union, over witness pairs, of per-pair achievable sum intervals (each pair fixes its two witnesses into their bands and leaves the rest free in their clipped intervals). The claimed mean is consistent iff its band intersects this union.
 
-This encoding is exact: for any fixed witness pair the achievable sum set is a single interval (continuous box), and every satisfying assignment has some witness pair, so the union over pairs is precisely the achievable set. The exported SMT-LIB contains aggregate variables (`true_minimum`, `true_maximum`, `true_sum`), band constraints, and the pair disjunction over the sum. If witness-pair enumeration would exceed the contract cap, the solver falls back to a labelled aggregate relaxation: UNSAT remains sound (a relaxation of an unsatisfiable exact problem is unsatisfiable), while SAT is reported as compatible *under the aggregate relaxation* with `reduction: "aggregate"` in the evidence. Property-based tests compare the reduced encoding against an explicit per-pixel Z3 encoding on randomized small cases (`tests/python/fire/test_verification.py`).
+For a fixed witness pair, all achievable sums form one interval. Every solution has a witness for each claimed extremum, so the union over pairs covers exactly the achievable sums. Statistics that are unavailable impose no constraints. The exported SMT-LIB uses aggregate variables (`true_minimum`, `true_maximum`, `true_sum`), bands and a disjunction over sums.
 
-Empty populations: no eligible pixels plus any reported statistic is UNSAT; no eligible pixels and no reported statistics is vacuously SAT (reported as compatible with an empty population, never as evidence of fire).
+If the number of witness pairs exceeds the cap, TitanSkies uses a less restrictive aggregate check (`reduction: "aggregate"`). Every solution of the exact problem satisfies the relaxed constraints. If the relaxed check is UNSAT, the exact problem is also UNSAT. A relaxed SAT result establishes compatibility only under the relaxation. [Property tests](../tests/python/fire/test_verification.py) compare the exact reduction with an explicit per-pixel Z3 encoding on randomized small cases.
+
+If the reported count disagrees with the usable population, the count failure stands and the arithmetic check returns UNKNOWN. The same guard applies when the count is missing and an eligible pixel is unavailable. A nonempty population with no usable summary statistics is also UNKNOWN. SAT applies only to the statistics in `checkedStats`.
+
+An empty population with no numerical claims is vacuously SAT. Numerical extrema over an empty population yield UNSAT under the mathematical definition of minimum and maximum. Report these separately from disagreements with positive observations because an undocumented empty-set convention could explain them.
 
 ## Mandatory regression (derived, never hard-coded)
 
-File `OR_ABI-L2-FDCC-M6_G19_s20261450936183_...nc`, SHA-256 `63b8c63e…b01`. The pipeline derives: one eligible pixel (row 1204, col 421, Mask 30, DQF 0; lat/lon via the GOES fixed-grid ellipsoid intersection) with Temperature 649.302607 K vs reported mean/maximum 649.324585 K (diff 0.022 K < quantum/2 0.0275 K) and reported minimum 0 K; Area 7658.8 m² vs reported 7628.96 m² and minimum 0 m²; Power 65.222672 MW vs reported 65.222672 MW and minimum 0 MW. Layer B therefore returns SAT for pixel+mean+maximum, UNSAT when the minimum is added, and SAT again for the synthetic control replacing the minimum with the mean — for each quantity. Reproduce with:
+The regression file `OR_ABI-L2-FDCC-M6_G19_s20261450936183_...nc` (SHA-256 `63b8c63e…b01`) contains one eligible pixel at row 1204, column 421, with Mask 30 and DQF 0. The temperature and area minima are out of range. Their available means and maxima are compatible with 649.302607 K and 7,658.8 m² after rounding. For power, the pixel, mean and maximum all agree at 65.222672 MW. Adding the reported 0 MW minimum makes that quantity alone UNSAT.
+
+Run these commands to reproduce and replay the findings.
 
 ```sh
 scripts/run_python.sh scripts/fire.py fetch --regression
-scripts/run_python.sh scripts/fire.py audit .cache/fire/OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc --out /tmp/fire-audit
-scripts/run_python.sh scripts/fire.py replay /tmp/fire-audit/evidence/evidence-*.json   # verification records
+out=$(mktemp -d)
+scripts/run_python.sh scripts/fire.py audit .cache/fire/OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc --out "$out"
+for record in "$out"/evidence/evidence-*.json; do
+  scripts/run_python.sh scripts/fire.py replay "$record"
+done
 ```
 
 ## Evidence records and replay
 
-Every validation failure and every non-SAT verification result produces a sealed record (`ingest/fire/evidence.py`): source URL/SHA-256, satellite/product, scan timestamps, rule ID and versions, validator Git revision, raw and decoded values with units, pixel coordinates with Mask/DQF, reported and recomputed statistics, assumptions/tolerances/aggregates, the SMT-LIB constraint (verification) or rule expression (validation), solver name/version/result, a human explanation, and `digest` = SHA-256 of canonical JSON (sorted keys, compact separators, fractions as `num/den`). Replay verifies the digest (tamper-evident against alteration of a record) and re-solves the embedded SMT-LIB — integrity and self-consistency of the record. The digest is unkeyed, so replay does not by itself prove a record's provenance; to re-derive a finding from source, fetch the file by its recorded SHA-256 and re-audit it, then compare digests.
+Each validation failure and each non-SAT verification result has a [sealed JSON record](../ingest/fire/evidence.py) with the source and its SHA-256, scan times, rule and policy versions, validator revision, relevant measurements, exclusions, assumptions and explanation. The record's digest covers canonical JSON without the digest field. It detects changes but cannot authenticate the source. To reproduce a finding, verify the source file's SHA-256 and audit the same bytes under the recorded policy.
+
+Replay always checks the digest first. For a solver query it also runs the recorded SMT-LIB. SAT and UNSAT must reproduce exactly. A timeout, solver error or solver UNKNOWN makes no mathematical claim, so replay can return a different solver result. Validation rules and checks skipped for incomplete populations or unavailable statistics have no formula to solve. Their replay returns `replayedStatus: null`. For these records `matches: true` confirms the digest only. Replay also ignores empty queries written by older versions for skipped checks.
+
+Use a fresh output directory per audit. The CLI leaves earlier exports in place when given an existing directory.
 
 ## Historical benchmark
 
-`scripts/fire.py backfill --start … --end … [--max-scans N]` audits a bounded, resumable range (JSONL checkpoint; nothing is published) and reports, per quantity, how many scans with positive decoded minima reported a zero (or −9, for Area) minimum. The May 25–31, 2026 reference from the earlier investigation (2,016 scans; Temperature 1,904/1,904 zero, Power 1,947/1,947 zero, Area 1,858 zero + 46 at −9) is embedded **only** as `historicalReference` in the report for comparison — never in audit logic. Differences should be investigated via source hashes, extraction policy versions, and archive revisions, not assumed away. A full week is ~2,016 small files (~0.5 MB each); run it deliberately, e.g. overnight, with `--max-scans` for subsets. Default CI never runs it.
+`scripts/fire.py backfill --start … --end … [--max-scans N]` audits a bounded range without publishing it. Resume rows and worker checkpoints are specific to the interpretation version. A policy change recomputes previous decisions. The historical reference records raw v1 counts for comparison only. The v2 report separates unavailable minima from in-range zeros among scans with positive decoded minima.
 
-Validated locally during development: May 25, 09:00–11:00 UTC (36 scans) reproduced Temperature 35/35, Power 36/36, Area 35/35 reported-zero minima among positive-decoded-minimum scans.
+The v2 rerun covered all 2,016 original GOES-19 CONUS scans from May 25–31, 2026 UTC. Source SHA-256 hashes matched the earlier backfill. The table separates scans with no usable measurements from checks of available values.
+
+| Quantity | Compatible with at least one checked statistic | Contradictory with eligible readings | Inconclusive with eligible readings | No eligible readings |
+| --- | ---: | ---: | ---: | ---: |
+| Temperature | 1,472 | 0 | 432 | 112 |
+| Area | 1,803 | 0 | 101 | 112 |
+| Power | 0 | 1,947 | 0 | 69 |
+
+All 1,947 nonempty power checks became compatible when the minimum was omitted. All 69 empty power populations reported zero for both extrema. In 46 of the 101 inconclusive area cases, the reported count included one or two more pixels than had usable area values. The other 55 lacked usable summary statistics. Temperature and area minima were unavailable throughout the week.
 
 ## Limitations
 
-- Interpretation policy v1 is an explicit, versioned assumption set. If NOAA documentation or file metadata changes the eligible populations, bump the policy version; old evidence remains interpretable under its recorded version.
-- Tolerances bound packing and float32 rounding/summation only. They do not model NOAA's internal geolocation, background estimation, or adjacent-region test (see Power caveat above).
+- Interpretation policy v2 is an explicit, versioned assumption set. If NOAA documentation or file metadata changes the eligible populations, bump the policy version; old evidence remains interpretable under its recorded version.
+- Intervals and tolerances account for packing, clipping and float32 rounding and summation. They do not model NOAA's internal geolocation, background estimation, or adjacent-region test (see Power caveat above).
 - Layer A bounded-sequence proofs cover sequences up to the stated length universally; the inductive one-step lemmas cover the step properties for arbitrary states. Together with exhaustive finite-domain checks they are strong evidence, but they are not a mechanized induction over unbounded sequences in a proof assistant.
 - S3 listings are eventually consistent; late/revised objects are handled by creation-time ordering and re-audit on new keys, but a scan may briefly appear unavailable before its object lands.
 - Solver timeouts (default 30 s/quantity from the contract) surface as TIMEOUT, never as a verdict.

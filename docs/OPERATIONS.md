@@ -40,11 +40,13 @@ The default Compose services are `web` and `fire-ingest`. `fire-ingest` polls `n
 
 Operational notes:
 
-- A contradiction (UNSAT) is a successful audit and is published like any other result. Corrupt inputs become `unavailable` scan entries; a failed publication never moves `fire/latest.json`.
+- A contradiction (UNSAT) is a successful audit. A corrupt scan is marked `unavailable`. The worker publishes only if at least one successful scan remains after retention. On a first run with only corrupt scans, check the checkpoint and status file. There is no pointer yet.
+- Unavailable scans remain in the timeline when other scans succeed. Only successful audits count toward `scansAnalysed`, freshness and the latest verification results. An idle poll can initialize or prune the checkpoint without publishing a manifest.
+- When the interpretation changes, the worker starts a separate set of decisions for the new policy. It keeps the last publication visible until a new scan has been audited successfully or a valid current-policy checkpoint can be restored. While the upgrade is pending, the dashboard flags the older policy. Freshness and verification counts describe the active publication. Ingestion counters describe the latest attempt, whose outcome can be `pending_interpretation` or `failed`.
 - `docker compose run --rm fire-ingest fire-ingest-once` performs one polling pass (also `npm run ingest:fire:once` on a host checkout).
-- Hosted (Vercel) deployments run the same worker as the bearer‑authenticated `/api/fire` Cron function every five minutes; there the checkpoint lives in Blob at `fire/checkpoint.json` and downloads use `/tmp` cache. Failures return 500 and preserve the last healthy pointer.
+- Hosted deployments expose the same worker at the bearer-authenticated `/api/fire` endpoint. The [checked-in Cron schedule](../vercel.json) is effectively paused. See the [Vercel notes](VERCEL.md#fire-verification-viewer-firev1) before expecting regular updates. The checkpoint lives in Blob at `fire/checkpoint.json` and downloads use a temporary cache.
 - The discovery lookback window (24 h) plus `max_new_scans` per pass bounds catch-up work; newest scans are processed first.
-- To backfill history without publishing, use `scripts/fire.py backfill` (see [`FIRE_VERIFICATION.md`](FIRE_VERIFICATION.md)); keep its cache and JSONL checkpoint outside Git.
+- To backfill history without publishing, use `scripts/run_python.sh scripts/fire.py backfill` (see [`FIRE_VERIFICATION.md`](FIRE_VERIFICATION.md)); keep its cache and JSONL checkpoint outside Git.
 - Rollback to the v8 forecasting product: redeploy the prior image, or run `docker compose --profile legacy up -d ingest` with the legacy UI restored by reverting the cutover change. The v8 `context/` namespace is untouched by fire publication.
 
 ## Troubleshooting (fire)

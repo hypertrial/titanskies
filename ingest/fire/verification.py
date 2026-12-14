@@ -61,8 +61,8 @@ class ProofResult:
 class ConsistencyResult:
     quantity: str
     status: str
-    solver_name: str
-    solver_version: str
+    solver_name: str | None
+    solver_version: str | None
     smtlib: str
     checked_stats: tuple[str, ...]
     reduction: str
@@ -230,20 +230,13 @@ def check_quantity_consistency(
     n = len(intervals)
     aggregates: dict[str, str] = {"count": str(n)}
 
-    solver = z3.Solver()
-    mn = z3.Real("true_minimum")
-    mx = z3.Real("true_maximum")
-    total = z3.Real("true_sum")
-
     if n > 0 and not checked:
-        solver.add(z3.BoolVal(True))
-        smtlib = solver.to_smt2()
         return ConsistencyResult(
             quantity=quantity,
             status=UNKNOWN,
-            solver_name="z3",
-            solver_version=version,
-            smtlib=smtlib,
+            solver_name=None,
+            solver_version=None,
+            smtlib="",
             checked_stats=checked,
             reduction="none",
             aggregates=aggregates,
@@ -251,6 +244,10 @@ def check_quantity_consistency(
             detail="no reported statistics were checked (all missing/fill or excluded)",
         )
 
+    solver = z3.Solver()
+    mn = z3.Real("true_minimum")
+    mx = z3.Real("true_maximum")
+    total = z3.Real("true_sum")
     if n == 0:
         reduction = "empty"
         if checked:
@@ -491,17 +488,30 @@ def check_observation_consistency(
     results: dict[str, ConsistencyResult] = {}
     for name, policy in contract.policy.quantities.items():
         values = observation.eligible_values(name, policy.eligible_mask, policy.eligible_dqf)
+        reported_stats = observation.reported[name]
+        population_issue = observation.incomplete_population_reason(name, policy.eligible_mask, policy.eligible_dqf)
+        if population_issue is not None:
+            results[name] = ConsistencyResult(
+                quantity=name,
+                status=UNKNOWN,
+                solver_name=None,
+                solver_version=None,
+                smtlib="",
+                checked_stats=(),
+                reduction="incomplete",
+                aggregates={"reported_count": str(reported_stats.count), "usable_count": str(len(values))},
+                detail=f"{population_issue}; no statistics checked",
+            )
+            continue
         intervals = [
             (value.interval_lo, value.interval_hi) for value in values if value.interval_lo is not None and value.interval_hi is not None
         ]
         decoded_points = [value.decoded for value in values if value.decoded is not None]
-        reported_stats = observation.reported[name]
         reported: dict[str, Fraction | None] = {
-            "minimum": reported_stats.minimum,
-            "maximum": reported_stats.maximum,
-            "mean": reported_stats.mean,
+            "minimum": reported_stats.valid_stat("minimum"),
+            "maximum": reported_stats.valid_stat("maximum"),
+            "mean": reported_stats.valid_stat("mean"),
         }
-        meta = observation.variables[name]
         tolerances: dict[str, Fraction] = {}
         if decoded_points:
             point_stats = {
@@ -513,7 +523,6 @@ def check_observation_consistency(
                 reported_value = reported[stat]
                 if reported_value is not None:
                     tolerances[stat] = stat_tolerance(
-                        meta,
                         point,
                         reported_value,
                         is_mean=stat == "mean",

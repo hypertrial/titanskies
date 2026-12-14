@@ -8,10 +8,10 @@ from typing import Any
 
 import z3
 
-from ingest.fire.observations import ScanObservation
+from ingest.fire.observations import ReportedStats, ScanObservation
 from ingest.fire.policies import FireContract, format_fraction
 from ingest.fire.validation import FAIL, ValidationReport
-from ingest.fire.verification import ERROR, SAT, TIMEOUT, UNSAT, ConsistencyResult, run_solver
+from ingest.fire.verification import ERROR, SAT, TIMEOUT, UNKNOWN, UNSAT, ConsistencyResult, run_solver
 
 EVIDENCE_SCHEMA_VERSION = 1
 MAX_PIXELS_IN_EVIDENCE = 200
@@ -24,6 +24,21 @@ def canonical_json_bytes(payload: Any) -> bytes:
 
 def _fraction_text(value: Fraction | None) -> str | None:
     return format_fraction(value) if value is not None else None
+
+
+def excluded_statistics(stats: ReportedStats) -> dict[str, Any]:
+    """Keep the original encoding separate from usable numerical claims."""
+    excluded = {}
+    for stat in ("minimum", "mean", "maximum"):
+        if stats.valid_stat(stat) is not None:
+            continue
+        bounds = getattr(stats, f"{stat}_valid_range")
+        excluded[stat] = {
+            "raw": getattr(stats, f"{stat}_raw"),
+            "reason": getattr(stats, f"{stat}_status"),
+            "validRange": [_fraction_text(bound) for bound in bounds] if bounds is not None else None,
+        }
+    return excluded
 
 
 def _pixel_entries(observation: ScanObservation, quantity: str, contract: FireContract) -> tuple[list[dict[str, Any]], int]:
@@ -98,10 +113,16 @@ def _verification_explanation(result: ConsistencyResult, observation: ScanObserv
         TIMEOUT: "inconclusive (solver timeout)",
         ERROR: "inconclusive (solver error)",
     }.get(result.status, "inconclusive (solver unknown)")
-    stats = ", ".join(result.checked_stats) or "no statistics"
+    if result.reduction == "incomplete":
+        return f"The {result.quantity} pixel population is incomplete. Arithmetic checks are inconclusive. {result.detail}"
+    if not result.checked_stats:
+        return f"No usable {result.quantity} summary statistics were available to check. This result is inconclusive."
+    stats = ", ".join(result.checked_stats)
+    if result.reduction == "empty":
+        return f"The file reports {result.quantity} statistics ({stats}) for an empty set of eligible pixels."
     return (
         f"For {result.quantity}, the reported {stats} are {word} with the decoded pixel intervals "
-        f"in this file under {observation.product_id} packing/rounding tolerances. "
+        f"in this file after accounting for {observation.product_id} clipping and rounding. "
         f"Reduction: {result.reduction}. A consistency result does not establish whether a real-world fire occurred."
     )
 
@@ -132,6 +153,7 @@ def build_evidence(
                 "findingKind": "validation",
                 "rule": {"id": rule.rule_id, "quantity": rule.quantity, "status": rule.status},
                 "quantity": quantity,
+                "excludedStatistics": excluded_statistics(observation.reported[quantity]) if rule.quantity else {},
                 "reported": {"value": rule.reported},
                 "recomputed": {"value": rule.recomputed},
                 "tolerance": rule.tolerance,
@@ -165,6 +187,7 @@ def build_evidence(
                 "rule": {"id": VERIFICATION_RULE_ID, "quantity": quantity, "status": result.status},
                 "quantity": quantity,
                 "units": contract.policy.quantity(quantity).units,
+                "excludedStatistics": excluded_statistics(reported_stats),
                 "reported": {
                     "count": reported_stats.count,
                     "minimum": _fraction_text(reported_stats.minimum),
@@ -187,8 +210,13 @@ def build_evidence(
                     "aggregates": result.aggregates,
                     "tolerances": result.tolerances,
                 },
-                "constraint": {"smtlib": result.smtlib},
-                "solver": {"name": result.solver_name, "version": result.solver_version, "result": result.status, "detail": result.detail},
+                "constraint": {"smtlib": result.smtlib} if result.smtlib else {},
+                "solver": {
+                    "name": result.solver_name,
+                    "version": result.solver_version,
+                    "result": result.status,
+                    "detail": result.detail,
+                },
                 "explanation": _verification_explanation(result, observation),
             }
         )
@@ -231,6 +259,22 @@ def replay_evidence(payload: dict[str, Any], *, solver_timeout_seconds: int = 30
             replayed_status=None,
             matches=True,
             detail="validation finding: digest verified (no solver formula to replay)",
+        )
+    # Older records included an empty solver query here. Solving it returns
+    # SAT regardless of the data, even though the audit checked no claims.
+    assumptions = payload.get("assumptions")
+    if (
+        expected == UNKNOWN
+        and isinstance(assumptions, dict)
+        and assumptions.get("checkedStats") == []
+        and assumptions.get("reduction") in ("none", "incomplete")
+    ):
+        return ReplayResult(
+            digest_valid=True,
+            expected_status=expected,
+            replayed_status=None,
+            matches=True,
+            detail="Digest verified. No statistics were checked, so the result remains inconclusive.",
         )
     smtlib = (payload.get("constraint") or {}).get("smtlib") or ""
     if not isinstance(smtlib, str) or not smtlib:

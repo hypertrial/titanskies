@@ -7,8 +7,8 @@ from typing import Any
 
 from ingest.fire.decoder import decode_file
 from ingest.fire.download import sha256_file
-from ingest.fire.evidence import build_evidence
-from ingest.fire.observations import ScanObservation
+from ingest.fire.evidence import build_evidence, excluded_statistics
+from ingest.fire.observations import CLIPPED, ScanObservation
 from ingest.fire.policies import FireContract, format_fraction
 from ingest.fire.validation import ValidationReport, validate_observation
 from ingest.fire.verification import ConsistencyResult, check_observation_consistency
@@ -65,6 +65,11 @@ def build_scan_summary(outcome: AuditOutcome, contract: FireContract) -> dict[st
         verification = outcome.consistency[name]
         quantities[name] = {
             "units": policy.units,
+            "excludedStatistics": excluded_statistics(reported),
+            "checkedStats": list(verification.checked_stats),
+            "possiblyClippedPixels": sum(
+                value.classification == CLIPPED for value in observation.eligible_values(name, policy.eligible_mask, policy.eligible_dqf)
+            ),
             "reported": {
                 "count": reported.count,
                 "minimum": _fraction_text(reported.minimum),
@@ -89,7 +94,7 @@ def build_scan_summary(outcome: AuditOutcome, contract: FireContract) -> dict[st
     findings = [
         {"rule": rule.rule_id, "quantity": rule.quantity, "status": rule.status, "message": rule.message}
         for rule in outcome.validation.rules
-        if rule.status == "fail"
+        if rule.status == "fail" or (rule.status == "unknown" and rule.rule_id == contract.rule_ids[8])
     ]
     # Only UNSAT is a contradiction; UNKNOWN/TIMEOUT/ERROR are inconclusive.
     contradictions = [
@@ -98,6 +103,7 @@ def build_scan_summary(outcome: AuditOutcome, contract: FireContract) -> dict[st
     return {
         "kind": "fire-scan-summary",
         "schemaVersion": 1,
+        "interpretationId": contract.policy.policy_id,
         "source": {
             "url": observation.source_url,
             "sha256": observation.sha256,

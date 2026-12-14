@@ -5,12 +5,14 @@ import os
 from fractions import Fraction
 from pathlib import Path
 
+import netCDF4
+import numpy as np
 import pytest
 
 from ingest.fire.decoder import decode_file
 from ingest.fire.observations import ScanObservation
 from ingest.fire.policies import FireContract, load_contract
-from ingest.fire.validation import FAIL, PASS, RuleResult, ValidationReport, validate_observation
+from ingest.fire.validation import FAIL, PASS, UNKNOWN, RuleResult, ValidationReport, validate_observation
 from tests.python.fire.fixtures import singleton_pixel, write_synthetic_netcdf
 
 REGRESSION_SHA256 = "63b8c63e315f15def5ba14592ec51e400de6d2cc161908edf168e4a587bdeb01"
@@ -65,11 +67,18 @@ def test_synthetic_contradictory_reported_minima_fail() -> None:
         contract, observation = _decode(path)
     report = validate_observation(observation, contract)
     assert report.status == FAIL
+    for quantity in ("temperature", "area"):
+        stats = observation.reported[quantity]
+        assert stats.minimum is None and stats.minimum_raw == "0.0"
+        assert stats.minimum_status == "out_of_range"
+        assert _rule(report, "minimum", quantity)[0].status == UNKNOWN
+        range_rules = _rule(report, "declared-valid-ranges", quantity)
+        assert any(rule.status == UNKNOWN and "0.0" in rule.message for rule in range_rules)
+    assert observation.reported["power"].minimum == 0
+    assert observation.reported["power"].minimum_status == "valid"
+    assert _rule(report, "minimum", "power")[0].status == FAIL
     for quantity in ("temperature", "area", "power"):
-        minimum_rules = _rule(report, "minimum", quantity)
-        assert minimum_rules and minimum_rules[0].status == FAIL
-        mean_rules = _rule(report, "mean", quantity)
-        assert mean_rules and mean_rules[0].status == PASS
+        assert _rule(report, "mean", quantity)[0].status == PASS
 
 
 def test_empty_population_and_dqf_exclusion() -> None:
@@ -99,7 +108,7 @@ def test_packed_zero_missing_and_clipped_are_distinct() -> None:
         path = write_synthetic_netcdf(Path(tmp) / "scan.nc", pixels)
         _, observation = _decode(path)
     first, second = observation.pixels
-    assert first.values["temperature"].classification == "qualified"
+    assert first.values["temperature"].classification == "clipped"
     assert first.values["temperature"].decoded == Fraction(400)
     assert float(first.values["power"].decoded or 0) == 0.0
     assert first.values["power"].classification == "zero"
@@ -144,8 +153,13 @@ def test_real_regression_file_derives_contradiction() -> None:
     assert abs(float(temp) - 649.302607) < 1e-4
     assert abs(float(area) - 7658.799973) < 1e-3
     assert abs(float(power) - 65.222672) < 1e-5
+    for quantity in ("temperature", "area"):
+        assert observation.reported[quantity].minimum is None
+        assert observation.reported[quantity].minimum_raw == "0.0"
+        assert observation.reported[quantity].minimum_status == "out_of_range"
+        assert _rule(report, "minimum", quantity)[0].status == UNKNOWN
+    assert _rule(report, "minimum", "power")[0].status == FAIL
     for quantity in ("temperature", "area", "power"):
-        assert _rule(report, "minimum", quantity)[0].status == FAIL
         assert _rule(report, "mean", quantity)[0].status == PASS
         assert _rule(report, "maximum", quantity)[0].status == PASS
 
@@ -159,3 +173,105 @@ def test_nonfinite_power_pixel_is_invalid_not_a_crash() -> None:
     value = observation.pixels[0].values["power"]
     assert value.classification == "invalid"
     assert value.decoded is None
+
+
+@pytest.mark.parametrize("stat", ["minimum", "mean", "maximum"])
+def test_summary_outside_range_is_missing_without_losing_original_value(tmp_path: Path, stat: str) -> None:
+    path = write_synthetic_netcdf(tmp_path / "out-of-range.nc", [singleton_pixel()], reported_override={"temperature": {stat: 0.0}})
+    contract, observation = _decode(path)
+    reported = observation.reported["temperature"]
+    assert getattr(reported, stat) is None
+    assert getattr(reported, stat + "_raw") == "0.0"
+    assert getattr(reported, stat + "_status") == "out_of_range"
+    assert getattr(reported, stat + "_valid_range") == (Fraction(600), Fraction(1200))
+    report = validate_observation(observation, contract)
+    assert _rule(report, stat, "temperature")[0].status == UNKNOWN
+
+
+@pytest.mark.parametrize(
+    ("attribute", "limit", "expected_range"),
+    [("valid_min", 700, ["700", None]), ("valid_max", 600, [None, "600"])],
+)
+def test_one_sided_metadata_preserves_only_declared_bounds(
+    tmp_path: Path, attribute: str, limit: int, expected_range: list[str | None]
+) -> None:
+    from ingest.fire.evidence import excluded_statistics
+
+    path = write_synthetic_netcdf(tmp_path / "one-sided.nc", [singleton_pixel()])
+    with netCDF4.Dataset(path, "a") as dataset:
+        minimum = dataset["minimum_fire_temperature"]
+        minimum.delncattr("valid_range")
+        minimum.setncattr(attribute, np.float32(limit))
+        pixel = dataset["Power"]
+        pixel.delncattr("valid_range")
+        pixel.setncattr("valid_max", np.float32(10))
+    contract, observation = _decode(path)
+    temperature = observation.reported["temperature"]
+    assert temperature.minimum is None and temperature.minimum_status == "out_of_range"
+    assert excluded_statistics(temperature)["minimum"]["validRange"] == expected_range
+    assert _rule(validate_observation(observation, contract), "minimum", "temperature")[0].status == UNKNOWN
+    assert observation.pixels[0].values["power"].classification == "invalid"
+
+
+def test_summary_fill_and_zero_have_distinct_meanings(tmp_path: Path) -> None:
+    path = write_synthetic_netcdf(
+        tmp_path / "fill.nc",
+        [singleton_pixel()],
+        reported_override={"temperature": {"minimum": None}, "power": {"minimum": 0.0}},
+    )
+    contract, observation = _decode(path)
+    assert observation.reported["temperature"].minimum is None
+    assert observation.reported["temperature"].minimum_status == "fill"
+    assert observation.reported["power"].minimum == 0
+    assert observation.reported["power"].minimum_status == "valid"
+    report = validate_observation(observation, contract)
+    assert _rule(report, "minimum", "temperature")[0].status == UNKNOWN
+    assert _rule(report, "minimum", "power")[0].status == FAIL
+
+
+def test_area_lower_boundary_allows_clipping_without_hiding_impossible_mean(tmp_path: Path) -> None:
+    from ingest.fire.verification import SAT, UNSAT, check_observation_consistency
+
+    pixels = [singleton_pixel(row=1, col=1, area_raw=0), singleton_pixel(row=1, col=2, area_raw=66)]
+    for mean, expected in ((4500.0, SAT), (9000.0, UNSAT)):
+        path = write_synthetic_netcdf(
+            tmp_path / f"area-{mean}.nc",
+            pixels,
+            reported_override={"area": {"minimum": 0.0, "mean": mean}},
+        )
+        contract, observation = _decode(path)
+        assert observation.pixels[0].values["area"].classification == "clipped"
+        assert check_observation_consistency(observation, contract)["area"].status == expected
+        mean_rule = _rule(validate_observation(observation, contract), "mean", "area")[0]
+        assert mean_rule.status == (PASS if expected == SAT else FAIL), mean_rule.message
+
+
+def test_upper_boundary_may_be_clipped_but_bounded_pixels_still_constrain_mean(tmp_path: Path) -> None:
+    from ingest.fire.verification import SAT, UNSAT, check_observation_consistency
+
+    pixels = [singleton_pixel(row=1, col=1, temp_raw=65530), singleton_pixel(row=1, col=2, temp_raw=4500)]
+    low_value = 4500 * float(np.float32(0.05493667)) + 400
+    for mean, maximum, expected in ((3000.0, 6000.0 - low_value, SAT), (3000.0, 8000.0, UNSAT)):
+        path = write_synthetic_netcdf(
+            tmp_path / f"upper-{maximum}.nc",
+            pixels,
+            reported_override={"temperature": {"mean": mean, "maximum": maximum}},
+        )
+        with netCDF4.Dataset(path, "a") as dataset:
+            for key in ("minimum", "mean", "maximum"):
+                dataset[key + "_fire_temperature"].valid_range = np.array([0, 1e8], dtype=np.float32)
+        contract, observation = _decode(path)
+        assert observation.pixels[0].values["temperature"].classification == "clipped"
+        assert check_observation_consistency(observation, contract)["temperature"].status == expected
+
+
+def test_missing_count_is_not_treated_as_a_real_negative_count(tmp_path: Path) -> None:
+    path = write_synthetic_netcdf(
+        tmp_path / "count-fill.nc",
+        [singleton_pixel()],
+        reported_override={"power": {"count": None}},
+    )
+    contract, observation = _decode(path)
+    assert observation.reported["power"].count is None
+    report = validate_observation(observation, contract)
+    assert _rule(report, "recomputed-count", "power")[0].status == UNKNOWN

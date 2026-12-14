@@ -14,7 +14,7 @@ export async function fetchJson<T>(url: string, { allowHttpError = false } = {})
     clearTimeout(deadline);
   }
 }
-import { fireStatusUrl, isFireEvidence, isFireManifest, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary } from "./schema";
+import { fireStatusUrl, isFireEvidence, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFireManifest } from "./schema";
 import type { FireManifest, FirePointer, FireScanDetails, FireScanEntry, FireStatus } from "./types";
 
 export function firePointerUrl(): string {
@@ -44,8 +44,8 @@ export async function loadFirePublication(pointerUrl: string = firePointerUrl())
   const origin = new URL(pointerResponse.url || pointerUrl, pointerUrl.startsWith("http") ? pointerUrl : "http://localhost").origin;
   const pointer: unknown = await pointerResponse.json();
   if (!isFirePointerShape(pointer, origin)) throw new Error("Invalid fire pointer");
-  const manifestValue = await fetchJson<unknown>(pointer.manifestUrl);
-  if (!isFireManifest(manifestValue)) throw new Error("Invalid fire manifest");
+  const manifest = parseFireManifest(await fetchJson<unknown>(pointer.manifestUrl));
+  if (!manifest) throw new Error("Invalid fire manifest");
   let status: FireStatus | null = null;
   const statusUrl = fireStatusUrl(pointer.manifestUrl);
   if (statusUrl) {
@@ -56,7 +56,7 @@ export async function loadFirePublication(pointerUrl: string = firePointerUrl())
       status = null;
     }
   }
-  return { pointer, manifest: manifestValue, status, origin };
+  return { pointer, manifest, status, origin };
 }
 
 export async function loadScanDetails(entry: FireScanEntry, origin?: string): Promise<FireScanDetails> {

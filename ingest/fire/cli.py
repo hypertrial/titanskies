@@ -56,7 +56,7 @@ def _cmd_audit(args: argparse.Namespace) -> int:
     contract = load_contract()
     revision = git_revision(args.git_rev)
     path = _resolve_local_or_url(args.target, contract, Path(args.cache_dir), args.expected_sha256)
-    source_url = args.target if args.target.startswith("https://") else path.as_uri()
+    source_url = args.target if args.target.startswith("https://") else path.resolve().as_uri()
     outcome = audit_path(path, source_url=source_url, contract=contract, git_revision=revision, expected_sha256=args.expected_sha256)
     summary = build_scan_summary(outcome, contract)
     if args.out:
@@ -203,7 +203,7 @@ def build_parser() -> argparse.ArgumentParser:
     prove.add_argument("--out", default=None)
     prove.set_defaults(func=_cmd_prove)
 
-    replay = sub.add_parser("replay", help="Verify an evidence record digest and re-solve its SMT-LIB")
+    replay = sub.add_parser("replay", help="Verify an evidence record digest and re-solve its SMT-LIB when available")
     replay.add_argument("evidence")
     replay.set_defaults(func=_cmd_replay)
 

@@ -1,8 +1,8 @@
 # TitanSkies project notes
 
-TitanSkies is a self-hosted North American wildfire-smoke forecast, air-quality
-observation, and reported-wildfire explorer. This checkout is the product
-application. Follow `AGENTS.md` and preserve the repository invariants below.
+TitanSkies checks the internal consistency of satellite fire observation files.
+This checkout contains the dashboard, ingestion worker and legacy v8 pipeline.
+Follow `AGENTS.md` and preserve the repository invariants below.
 Keep credentials and local operational state out of this public repository.
 
 ## Invariants
@@ -28,12 +28,12 @@ Keep credentials and local operational state out of this public repository.
 ## Fire verification invariants (fire/v1)
 
 - `fire/v1` has its own namespace, contract (`shared/fire-contract-v1.json`), and atomic
-  pointer (`fire/latest.json`); never-pointing a fire publish at the v8 pointer or vice
+  pointer (`fire/latest.json`). Never point a fire publish at the v8 pointer or vice
   versa. Legacy v8 ingest/contract remain isolated for rollback behind the Compose
   `legacy` profile; the default UI is the fire investigation dashboard.
 - Read raw packed NetCDF values before scaling; decode with exact rational arithmetic.
-  Interpretation policy `fire-interpretation-v1` (Mask/DQF eligibility per quantity) is
-  versioned in the contract — bump its version rather than editing semantics silently.
+  Interpretation policy `fire-interpretation-v2` covers scalar validity, pixel clipping
+  and Mask/DQF eligibility. Bump the policy version for any change in semantics.
 - Solver outcomes SAT / UNSAT / UNKNOWN / TIMEOUT / ERROR are never conflated. Evidence
   records are digest-sealed (SHA-256 over canonical JSON) and must replay independently.
 - Never commit fetched FDCC files, backfill outputs, or evidence generated from live

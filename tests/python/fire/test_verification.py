@@ -79,7 +79,7 @@ def test_singleton_consistency_sat_without_min_and_unsat_with_min() -> None:
     }
     contract, observation = _decode_synthetic([singleton_pixel()], override)
     full = check_observation_consistency(observation, contract)
-    assert all(result.status == UNSAT for result in full.values())
+    assert {name: result.status for name, result in full.items()} == {"temperature": SAT, "area": SAT, "power": UNSAT}
     without_min = check_observation_consistency(observation, contract, check_stats=("mean", "maximum"))
     assert all(result.status == SAT for result in without_min.values())
     assert all(result.reduction == "witness-pairs" for result in without_min.values())
@@ -186,7 +186,7 @@ def test_real_regression_layer_b() -> None:
     contract = load_contract()
     observation = decode_file(path, source_url=path.as_uri(), sha256=REGRESSION_SHA256, contract=contract)
     full = check_observation_consistency(observation, contract)
-    assert all(result.status == UNSAT for result in full.values())
+    assert {name: result.status for name, result in full.items()} == {"temperature": SAT, "area": SAT, "power": UNSAT}
     without_min = check_observation_consistency(observation, contract, check_stats=("mean", "maximum"))
     assert all(result.status == SAT for result in without_min.values())
     # Synthetic control on the real pixel: minimum := mean restores SAT.

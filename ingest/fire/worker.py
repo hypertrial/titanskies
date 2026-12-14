@@ -117,19 +117,23 @@ def _health_payload(
     skipped: int,
     error: str | None = None,
 ) -> dict[str, Any]:
+    analysed = [entry for entry in entries if entry.get("status") == "ok"]
     starts = [
-        parsed for entry in entries if (parsed := _parse_iso(entry.get("scanStart")) if isinstance(entry.get("scanStart"), str) else None)
+        parsed for entry in analysed if (parsed := _parse_iso(entry.get("scanStart")) if isinstance(entry.get("scanStart"), str) else None)
     ]
     latest = max(starts) if starts else None
     is_stale = latest is None or (now - latest) > timedelta(minutes=contract.stale_after_minutes)
     latest_entry_status: dict[str, Any] = {}
-    if entries:
+    if analysed:
 
         def _entry_instant(item: dict[str, Any]) -> datetime | None:
             raw = item.get("scanStart")
             return _parse_iso(raw if isinstance(raw, str) else None)
 
-        newest = max(entries, key=lambda item: (_entry_instant(item) or datetime.min.replace(tzinfo=UTC), str(item.get("scanStart") or "")))
+        newest = max(
+            analysed,
+            key=lambda item: (_entry_instant(item) or datetime.min.replace(tzinfo=UTC), str(item.get("scanStart") or "")),
+        )
         latest_entry_status = newest.get("verification") or {}
     return {
         "version": 1,
@@ -149,10 +153,10 @@ def _health_payload(
             "skipped": skipped,
         },
         "verification": {
-            "scansAnalysed": len(entries),
-            "contradictions": sum(len(entry.get("contradictions") or []) for entry in entries),
+            "scansAnalysed": len(analysed),
+            "contradictions": sum(len(entry.get("contradictions") or []) for entry in analysed),
             "inconclusive": sum(
-                1 for entry in entries for value in (entry.get("verification") or {}).values() if value not in {"SAT", "UNSAT"}
+                1 for entry in analysed for value in (entry.get("verification") or {}).values() if value not in {"SAT", "UNSAT"}
             ),
             "latestByQuantity": latest_entry_status,
         },
@@ -186,6 +190,9 @@ def run_fire_ingest(
         return {"ok": True, "skipped": True, "reason": "fire ingest already running"}
     discovered = processed = failed = skipped = attempted = 0
     checkpoint: dict[str, Any] = _fresh_checkpoint()
+    persist_error: str | None = None
+    # Status describes the visible publication, not unpublished checkpoint work.
+    active_entries: list[dict[str, Any]] = []
     try:
         if checkpoint_path is None and checkpoint_store_path is None:
             raise ValueError("run_fire_ingest requires checkpoint_path or checkpoint_store_path")
@@ -194,6 +201,11 @@ def run_fire_ingest(
             if checkpoint_store_path is not None
             else _load_checkpoint(checkpoint_path)  # type: ignore[arg-type]
         )
+        # A checkpoint from a prior policy contains decisions we must recompute.
+        checkpoint_changed = checkpoint.get("interpretationId") != contract.policy.policy_id
+        if checkpoint_changed:
+            checkpoint = _fresh_checkpoint()
+            checkpoint["interpretationId"] = contract.policy.policy_id
 
         def _persist_checkpoint() -> str | None:
             """Best-effort checkpoint write; returns an error string on failure.
@@ -227,13 +239,20 @@ def run_fire_ingest(
                     return parsed
             return None
 
-        for _key in [k for k, rec in list(processed_map.items()) if (stamp := _record_stamp(rec)) is not None and stamp < _cutoff]:
+        expired_keys = [k for k, rec in list(processed_map.items()) if (stamp := _record_stamp(rec)) is not None and stamp < _cutoff]
+        for _key in expired_keys:
             del processed_map[_key]
+        if checkpoint_changed or expired_keys:
+            persist_error = _persist_checkpoint()
         previous_manifest, previous_path = load_previous_fire_manifest(store, contract)
+        if previous_manifest is not None:
+            active_entries = [dict(entry) for entry in previous_manifest.get("scans") or [] if isinstance(entry, dict)]
+        previous_product = (previous_manifest or {}).get("product")
+        same_policy = isinstance(previous_product, dict) and previous_product.get("interpretation") == contract.policy.policy_id
         entries: list[dict[str, Any]] = []
         if isinstance(checkpoint.get("entries"), list) and checkpoint["entries"]:
             entries = [dict(entry) for entry in checkpoint["entries"] if isinstance(entry, dict)]
-        elif previous_manifest is not None:
+        elif previous_manifest is not None and same_policy:
             entries = [dict(entry) for entry in previous_manifest.get("scans") or []]
         objects = discover_window(
             contract,
@@ -301,8 +320,11 @@ def run_fire_ingest(
                         "sha256": None,
                         "error": str(error)[:500],
                         "summaryPath": None,
+                        "summaryUrl": None,
                         "pointsPaths": [],
+                        "pointsUrls": [],
                         "evidencePaths": [],
+                        "evidenceUrls": [],
                         "contradictions": [],
                     },
                 )
@@ -316,14 +338,18 @@ def run_fire_ingest(
                 }
                 checkpoint["entries"] = entries
                 checkpoint["dirty"] = True
-            _persist_checkpoint()
+            persist_error = _persist_checkpoint()
 
-        outcome_name = "ok" if failed == 0 else "partial"
         pointer = None
-        persist_error: str | None = None
-        if checkpoint.get("dirty") or previous_manifest is None:
-            manifest = build_manifest(entries, contract, generated_at=iso_utc(moment))
+        # Readiness applies to the retained publication, since trimming may
+        # remove an older success from an otherwise failed-only candidate.
+        manifest = build_manifest(entries, contract, generated_at=iso_utc(moment))
+        has_success = manifest["counts"]["scansAnalysed"] > 0
+        awaiting_upgrade = previous_manifest is not None and not same_policy and not has_success
+        outcome_name = "pending_interpretation" if awaiting_upgrade else ("ok" if failed == 0 else "partial")
+        if has_success and (checkpoint.get("dirty") or previous_manifest is None or not same_policy):
             pointer = publish_manifest(store, manifest, contract, now_iso=iso_utc(moment))
+            active_entries = manifest["scans"]
             checkpoint["dirty"] = False
             checkpoint["entries"] = manifest["scans"]
             persist_error = _persist_checkpoint()
@@ -340,7 +366,7 @@ def run_fire_ingest(
                 _health_payload(
                     contract,
                     now=moment,
-                    entries=entries,
+                    entries=active_entries,
                     outcome=outcome_name,
                     discovered=discovered,
                     processed=processed,
@@ -362,13 +388,21 @@ def run_fire_ingest(
         }
     except Exception as error:  # noqa: BLE001
         try:
+            # A publication failure can occur after the pointer write. Read it
+            # again so status describes whichever manifest is actually visible.
+            try:
+                active_manifest, _ = load_previous_fire_manifest(store, contract)
+                if active_manifest is not None:
+                    active_entries = [dict(entry) for entry in active_manifest.get("scans") or [] if isinstance(entry, dict)]
+            except Exception:  # noqa: BLE001 - preserve the last known publication
+                pass
             write_fire_status(
                 store,
                 contract,
                 _health_payload(
                     contract,
                     now=moment,
-                    entries=list(checkpoint.get("entries") or []),
+                    entries=active_entries,
                     outcome="failed",
                     discovered=discovered,
                     processed=processed,
@@ -382,6 +416,7 @@ def run_fire_ingest(
         return {
             "ok": False,
             "error": str(error)[:500],
+            **({"checkpointPersistError": persist_error} if persist_error else {}),
             "discovered": discovered,
             "processed": processed,
             "failed": failed,

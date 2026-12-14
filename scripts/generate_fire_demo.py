@@ -46,8 +46,8 @@ def main(argv: list[str] | None = None) -> int:
         (
             _scan_times(9, 31),
             [
-                fixtures.singleton_pixel(row=1, col=2, temp_raw=1000, area_raw=10, power=10.0),
-                fixtures.singleton_pixel(row=2, col=3, temp_raw=3000, area_raw=30, power=30.0),
+                fixtures.singleton_pixel(row=1, col=2, temp_raw=4000, area_raw=10, power=10.0),
+                fixtures.singleton_pixel(row=2, col=3, temp_raw=6000, area_raw=30, power=30.0),
             ],
             None,
         ),
@@ -62,9 +62,9 @@ def main(argv: list[str] | None = None) -> int:
         for index, ((start, end), pixels, override) in enumerate(scenarios):
             fixtures.START = start
             fixtures.END = end
-            name = f"demo-scan-{index}.nc"
-            path = fixtures.write_synthetic_netcdf(Path(tmp) / name, pixels, reported_override=override)
-            source_url = f"https://noaa-goes19.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/{name}"
+            name = f"demo-{contract.product_id}-{index}.nc"
+            path = fixtures.write_synthetic_netcdf(Path(tmp) / name, pixels, dataset_name=name, reported_override=override)
+            source_url = f"urn:titanskies:demo:{name}"
             outcome = audit_path(path, source_url=source_url, contract=contract, git_revision="demo")
             entries.append(publish_scan_assets(store, outcome, contract))
 

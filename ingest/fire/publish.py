@@ -46,7 +46,7 @@ def _eligible_points(outcome: AuditOutcome, contract: FireContract) -> list[dict
         values: dict[str, Any] = {}
         for quantity in quantity_names:
             value = pixel.values.get(quantity)
-            values[quantity] = format_fraction(value.decoded) if value is not None and value.decoded is not None else None
+            values[quantity] = format_fraction(value.decoded) if value is not None and value.present and value.decoded is not None else None
         points.append(
             {
                 "row": pixel.row,
@@ -146,8 +146,25 @@ def build_manifest(entries: list[dict[str, Any]], contract: FireContract, *, gen
                 return (0, raw)
         return (0, "")
 
-    ordered = sorted(entries, key=sort_key, reverse=True)[: contract.retained_scans]
-    contradictions = sum(len(entry.get("contradictions") or []) for entry in ordered)
+    ordered = []
+    for entry in sorted(entries, key=sort_key, reverse=True)[: contract.retained_scans]:
+        normalized = dict(entry)
+        if normalized.get("status") == "unavailable":
+            # Older checkpoints omitted URL arrays for unavailable scans.
+            # They carry no published assets or verification results.
+            normalized.update(
+                summaryPath=None,
+                summaryUrl=None,
+                pointsPaths=[],
+                pointsUrls=[],
+                evidencePaths=[],
+                evidenceUrls=[],
+                contradictions=[],
+            )
+            normalized.pop("verification", None)
+        ordered.append(normalized)
+    analysed = [entry for entry in ordered if entry.get("status") == "ok"]
+    contradictions = sum(len(entry.get("contradictions") or []) for entry in analysed)
     return {
         "version": contract.version,
         "contractVersion": contract.contract_version,
@@ -158,7 +175,7 @@ def build_manifest(entries: list[dict[str, Any]], contract: FireContract, *, gen
             "interpretation": contract.policy.policy_id,
             "interpretationVersion": contract.policy.version,
         },
-        "counts": {"scansAnalysed": len(ordered), "contradictions": contradictions},
+        "counts": {"scansAnalysed": len(analysed), "contradictions": contradictions},
         "scans": ordered,
     }
 

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { loadFirePublication, loadScanDetails } from "@/data/fire/client";
-import { formatStatValue } from "@/data/fire/schema";
+import { FIRE_INTERPRETATION, formatStatValue } from "@/data/fire/schema";
 import type {
   FireEvidence,
   FireManifest,
@@ -28,6 +28,12 @@ function fmtUtc(value: string | null): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
   return `${date.toISOString().slice(0, 10)} ${date.toISOString().slice(11, 19)} UTC`;
+}
+
+function ingestionLabel(status: FireStatus | null, manifest: FireManifest | null): string {
+  if (!status) return manifest ? "published" : "—";
+  if (status.freshness.isStale) return "stale";
+  return status.outcome === "pending_interpretation" ? "upgrade pending" : status.outcome;
 }
 
 function statusClass(status: string): string {
@@ -64,6 +70,10 @@ function ScanBadge({ entry }: { entry: FireScanEntry }) {
   if (entry.contradictions.length > 0) {
     return <span className="fire-pill fire-pill--bad">{entry.contradictions.length} contradiction{entry.contradictions.length > 1 ? "s" : ""}</span>;
   }
+  if (entry.validationStatus === "fail") return <span className="fire-pill fire-pill--warn">validation issue</span>;
+  if (entry.validationStatus === "unknown" || FIRE_QUANTITIES.some((name) => entry.verification?.[name] !== "SAT")) {
+    return <span className="fire-pill fire-pill--muted">incomplete</span>;
+  }
   return <span className="fire-pill fire-pill--ok">compatible</span>;
 }
 
@@ -86,7 +96,7 @@ export function FireExplorer() {
         setManifest(loaded.manifest);
         setPublicationOrigin(loaded.origin);
         setStatus(loaded.status);
-        const first = loaded.manifest.scans.find((scan) => scan.scanStart);
+        const first = loaded.manifest.scans.find((scan) => scan.status === "ok" && scan.scanStart);
         setSelectedStart(first?.scanStart ?? null);
       })
       .catch((loadError: unknown) => {
@@ -105,6 +115,7 @@ export function FireExplorer() {
   useEffect(() => {
     if (!selectedEntry || !selectedEntry.summaryUrl) {
       setDetails(null);
+      setDetailsError(null);
       return;
     }
     let cancelled = false;
@@ -127,10 +138,14 @@ export function FireExplorer() {
   }, [selectedEntry, publicationOrigin]);
 
   const summary = details?.summary ?? null;
+  const synthetic = summary?.source.url.startsWith("urn:titanskies:demo:");
   const evidence: FireEvidence | undefined = details?.evidence.find(
     (record) => record.findingKind === "verification" && record.quantity === quantity,
   );
-  const latestStart = manifest?.scans[0]?.scanStart ?? status?.freshness.latestScanStart ?? null;
+  const noArithmeticCheck = evidence?.solver.result === "UNKNOWN"
+    && Array.isArray(evidence.assumptions?.checkedStats) && evidence.assumptions.checkedStats.length === 0;
+  const analysed = manifest?.scans.filter((entry) => entry.status === "ok");
+  const latestStart = analysed?.[0]?.scanStart ?? null;
 
   return (
     <main className="fire-explorer">
@@ -150,7 +165,7 @@ export function FireExplorer() {
           </div>
           <div>
             <dt>Scans analysed</dt>
-            <dd>{manifest ? manifest.counts.scansAnalysed : "—"}</dd>
+            <dd>{analysed?.length ?? "—"}</dd>
           </div>
           <div>
             <dt>Contradictions</dt>
@@ -158,10 +173,16 @@ export function FireExplorer() {
           </div>
           <div>
             <dt>Ingestion</dt>
-            <dd>{status ? (status.freshness.isStale ? "stale" : status.outcome) : (manifest ? "published" : "—")}</dd>
+            <dd>{ingestionLabel(status, manifest)}</dd>
           </div>
         </dl>
       </header>
+
+      {manifest && manifest.product.interpretation !== FIRE_INTERPRETATION && (
+        <p role="status" className="fire-panel">
+          These results use a different interpretation policy. The current policy is {FIRE_INTERPRETATION}.
+        </p>
+      )}
 
       {error && (
         <section className="fire-panel" role="alert">
@@ -185,7 +206,7 @@ export function FireExplorer() {
                     onClick={() => setSelectedStart(entry.scanStart)}
                   >
                     <span>{fmtUtc(entry.scanStart)}</span>
-                    <span className="fire-scan-meta">{entry.firePixelCount} pixels</span>
+                    {entry.status === "ok" && <span className="fire-scan-meta">{entry.firePixelCount} pixels</span>}
                     <ScanBadge entry={entry} />
                   </button>
                 </li>
@@ -207,11 +228,13 @@ export function FireExplorer() {
               {summary && (
                 <>
                   <p className="fire-source-line">
-                    <a href={summary.source.url}>{summary.source.datasetName || summary.source.url}</a>
+                    {synthetic ? "Synthetic demo scan" : (
+                      <a href={summary.source.url}>{summary.source.datasetName || summary.source.url}</a>
+                    )}
                     {" · SHA-256 "}
                     <code>{summary.source.sha256.slice(0, 16)}…</code>
                     {" · "}
-                    {summary.firePixelCount} eligible fire pixel{summary.firePixelCount === 1 ? "" : "s"}
+                    {summary.firePixelCount} fire pixel{summary.firePixelCount === 1 ? "" : "s"}
                   </p>
                   <FireMap points={details?.points ?? []} selectedPoint={selectedPoint} onSelectPoint={setSelectedPoint} />
                 </>
@@ -240,7 +263,7 @@ export function FireExplorer() {
                     <thead>
                       <tr>
                         <th scope="col">Statistic</th>
-                        <th scope="col">NOAA reported</th>
+                        <th scope="col">{synthetic ? "Demo reported" : "NOAA reported"}</th>
                         <th scope="col">TitanSkies recomputed</th>
                         <th scope="col">Validation</th>
                       </tr>
@@ -253,7 +276,7 @@ export function FireExplorer() {
                             <th scope="row">
                               {stat} ({item.units})
                             </th>
-                            <td>{formatStatValue(item.reported[stat])}</td>
+                            <td>{item.reported[stat] === null ? "Unavailable" : formatStatValue(item.reported[stat])}</td>
                             <td>{formatStatValue(item.recomputed[stat])}</td>
                             <td>
                               <span className={statusClass(item.validation[stat])}>{item.validation[stat]}</span>
@@ -284,14 +307,21 @@ export function FireExplorer() {
                   </table>
                 </div>
 
+                {(summary.quantities[quantity].possiblyClippedPixels ?? 0) > 0 && (
+                  <p className="fire-source-line">
+                    Some pixels reached a storage limit. The table uses the stored values, while the check allows
+                    for the original values to have been clipped.
+                  </p>
+                )}
                 <div className="fire-evidence" aria-labelledby="fire-evidence-heading">
                   <h3 id="fire-evidence-heading">Finding: {QUANTITY_LABELS[quantity]}</h3>
                   {evidence ? (
                     <>
                       <p>{evidence.explanation}</p>
                       <p>
-                        Rule <code>{evidence.rule.id}</code> · Solver {evidence.solver.name ?? "—"}{" "}
-                        {evidence.solver.version ?? ""} · Result <strong>{evidence.solver.result}</strong>
+                        Rule <code>{evidence.rule.id}</code>
+                        {!noArithmeticCheck && evidence.solver.name && <> · Solver {evidence.solver.name} {evidence.solver.version}</>}
+                        {" · Result "}<strong>{evidence.solver.result}</strong>
                       </p>
                       <div className="fire-actions">
                         <button
@@ -300,7 +330,7 @@ export function FireExplorer() {
                         >
                           Download evidence JSON
                         </button>
-                        {evidence.constraint.smtlib && (
+                        {!noArithmeticCheck && evidence.constraint.smtlib && (
                           <button
                             type="button"
                             onClick={() => downloadText(`evidence-${evidence.digest.slice(0, 12)}.smt2`, evidence.constraint.smtlib ?? "", "text/plain")}
@@ -308,12 +338,14 @@ export function FireExplorer() {
                             Download SMT-LIB
                           </button>
                         )}
-                        <a href={summary.source.url}>Original NOAA file</a>
+                        {!synthetic && <a href={summary.source.url}>Original NOAA file</a>}
                       </div>
                       <p className="fire-replay-hint">
-                        Replay independently: download the evidence, then run{" "}
-                        <code>scripts/run_python.sh scripts/fire.py replay evidence.json</code>. SAT means compatible under
-                        the stated packing assumptions; UNSAT means contradictory under those assumptions.
+                        Download the evidence JSON and run{" "}
+                        <code>scripts/run_python.sh scripts/fire.py replay evidence-{evidence.digest.slice(0, 12)}.json</code>.{" "}
+                        {noArithmeticCheck
+                          ? "No arithmetic check ran. Replay verifies the evidence digest."
+                          : "Replay verifies the digest and runs the recorded constraints again."}
                       </p>
                     </>
                   ) : details?.evidenceUnavailable ? (
@@ -326,11 +358,14 @@ export function FireExplorer() {
                       The formal check for {QUANTITY_LABELS[quantity]} is UNSAT (contradictory), but no evidence record
                       for this quantity was included in the loaded assets.
                     </p>
+                  ) : summary.quantities[quantity].verification !== "SAT" ? (
+                    <p>The check for {QUANTITY_LABELS[quantity]} was inconclusive.</p>
+                  ) : summary.quantities[quantity].recomputed.count === 0 ? (
+                    <p>No eligible measurements were available for {QUANTITY_LABELS[quantity]}.</p>
                   ) : (
                     <p>
-                      No formal contradiction for {QUANTITY_LABELS[quantity]} in this scan. Compatible means the reported
-                      statistics can coexist with the decoded measurements under the stated tolerances — it does not prove
-                      whether a real-world fire occurred.
+                      The available {QUANTITY_LABELS[quantity]} statistics agree with the pixel data within the allowed
+                      ranges. Unavailable statistics were excluded. This does not prove a fire occurred.
                     </p>
                   )}
                 </div>
@@ -386,7 +421,7 @@ export function FireExplorer() {
                     <h3>Validation findings</h3>
                     <ul className="fire-findings">
                       {summary.findings.map((finding) => (
-                        <li key={`${finding.rule}-${finding.quantity ?? "all"}`}>
+                        <li key={`${finding.rule}-${finding.quantity ?? "all"}-${finding.message}`}>
                           <code>{finding.rule}</code> {finding.message}
                         </li>
                       ))}

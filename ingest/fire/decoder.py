@@ -19,8 +19,10 @@ from ingest.fire.observations import (
     PixelValue,
     ReportedStats,
     ScanObservation,
+    ValidRange,
     VariableMeta,
     fraction_exact,
+    outside_range,
 )
 from ingest.fire.policies import FireContract
 
@@ -41,16 +43,32 @@ def _attr_fraction(var: Any, name: str) -> Fraction | None:
     return fraction_exact(value)
 
 
-def _variable_meta(var: Any, name: str) -> VariableMeta:
-    scale = _attr_fraction(var, "scale_factor")
-    offset = _attr_fraction(var, "add_offset") or Fraction(0)
-    valid_min: Fraction | None = None
-    valid_max: Fraction | None = None
+def _is_missing_scalar(var: Any, value: float) -> bool:
+    for name in ("_FillValue", "missing_value"):
+        if name not in var.ncattrs():
+            continue
+        for item in np.asarray(var.getncattr(name)).reshape(-1):
+            if math.isfinite(float(item)) and fraction_exact(item) == fraction_exact(value):
+                return True
+    return False
+
+
+def _valid_range(var: Any) -> ValidRange | None:
     if "valid_range" in var.ncattrs():
         valid = var.getncattr("valid_range")
         if len(valid) >= 2:
-            valid_min = fraction_exact(valid[0])
-            valid_max = fraction_exact(valid[1])
+            return fraction_exact(valid[0]), fraction_exact(valid[1])
+    minimum = _attr_fraction(var, "valid_min")
+    maximum = _attr_fraction(var, "valid_max")
+    if minimum is None and maximum is None:
+        return None
+    return minimum, maximum
+
+
+def _variable_meta(var: Any, name: str) -> VariableMeta:
+    scale = _attr_fraction(var, "scale_factor")
+    offset = _attr_fraction(var, "add_offset") or Fraction(0)
+    valid_min, valid_max = _valid_range(var) or (None, None)
     return VariableMeta(
         name=name,
         dtype=str(var.dtype),
@@ -74,17 +92,28 @@ def _classify(meta: VariableMeta, raw_value: Any) -> PixelValue:
             return PixelValue(meta.name, raw_text, None, None, None, INVALID)
         scale = meta.scale_factor if meta.scale_factor is not None else Fraction(1)
         decoded = Fraction(raw_int) * scale + meta.add_offset
-        if meta.valid_min is not None and meta.valid_max is not None:
-            if Fraction(raw_int) < meta.valid_min or Fraction(raw_int) > meta.valid_max:
-                return PixelValue(meta.name, raw_text, decoded, None, None, INVALID)
+        if outside_range(Fraction(raw_int), (meta.valid_min, meta.valid_max)):
+            return PixelValue(meta.name, raw_text, decoded, None, None, INVALID)
         half = meta.interval_half_width(decoded)
-        if meta.valid_max is not None and Fraction(raw_int) == meta.valid_max:
+        lower_boundary = meta.valid_min is not None and Fraction(raw_int) == meta.valid_min
+        upper_boundary = meta.valid_max is not None and Fraction(raw_int) == meta.valid_max
+        lo, hi = decoded - half, decoded + half
+        # The encoded boundary can represent an out-of-range retrieval clipped
+        # by the producer. All three fire quantities are nonnegative.
+        if lower_boundary and decoded == 0 and scale > 0:
+            classification = ZERO
+            lo = Fraction(0)
+        elif lower_boundary or upper_boundary:
             classification = CLIPPED
+            if lower_boundary == (scale > 0):
+                lo = min(lo, Fraction(0))
+            else:
+                hi = max(hi, fraction_exact(np.finfo(np.float32).max))
         elif decoded == 0:
             classification = ZERO
         else:
             classification = QUALIFIED
-        return PixelValue(meta.name, raw_text, decoded, decoded - half, decoded + half, classification)
+        return PixelValue(meta.name, raw_text, decoded, lo, hi, classification)
     raw_float = float(np.float32(raw_value))
     raw_text = repr(raw_float)
     if not math.isfinite(raw_float):
@@ -92,17 +121,21 @@ def _classify(meta: VariableMeta, raw_value: Any) -> PixelValue:
     if meta.fill_value is not None and fraction_exact(raw_float) == meta.fill_value:
         return PixelValue(meta.name, raw_text, None, None, None, MISSING)
     decoded = fraction_exact(raw_float)
-    if meta.valid_min is not None and meta.valid_max is not None:
-        if decoded < meta.valid_min or decoded > meta.valid_max:
-            return PixelValue(meta.name, raw_text, decoded, None, None, INVALID)
+    if outside_range(decoded, (meta.valid_min, meta.valid_max)):
+        return PixelValue(meta.name, raw_text, decoded, None, None, INVALID)
     half = meta.interval_half_width(decoded)
+    lo, hi = decoded - half, decoded + half
     if meta.valid_max is not None and decoded == meta.valid_max:
         classification = CLIPPED
+        hi = max(hi, fraction_exact(np.finfo(np.float32).max))
+    elif meta.valid_min is not None and decoded == meta.valid_min and decoded > 0:
+        classification = CLIPPED
+        lo = Fraction(0)
     elif decoded == 0:
         classification = ZERO
     else:
         classification = QUALIFIED
-    return PixelValue(meta.name, raw_text, decoded, decoded - half, decoded + half, classification)
+    return PixelValue(meta.name, raw_text, decoded, lo, hi, classification)
 
 
 def _fixed_grid_latlon(
@@ -143,23 +176,22 @@ def _fixed_grid_latlon(
     return lat, lon
 
 
-def _scalar_reported(dataset: Any, var_name: str) -> tuple[Fraction | None, str | None, tuple[Fraction, Fraction] | None]:
+def _scalar_reported(dataset: Any, var_name: str) -> tuple[Fraction | None, str | None, ValidRange | None, str]:
     if var_name not in dataset.variables:
-        return None, None, None
+        return None, None, None, "absent"
     var = dataset.variables[var_name]
     var.set_auto_maskandscale(False)
     raw_value = float(np.asarray(var[...]).reshape(-1)[0]) if var.size else float("nan")
+    valid_range = _valid_range(var)
+    raw_text = repr(raw_value)
     if not math.isfinite(raw_value):
-        return None, repr(raw_value), None
-    fill = _attr_fraction(var, "_FillValue")
-    valid_range: tuple[Fraction, Fraction] | None = None
-    if "valid_range" in var.ncattrs():
-        valid = var.getncattr("valid_range")
-        if len(valid) >= 2:
-            valid_range = (fraction_exact(valid[0]), fraction_exact(valid[1]))
-    if fill is not None and fraction_exact(raw_value) == fill:
-        return None, repr(raw_value), valid_range
-    return fraction_exact(np.float32(raw_value).item()), repr(float(np.float32(raw_value))), valid_range
+        return None, raw_text, valid_range, "nonfinite"
+    value = fraction_exact(raw_value)
+    if _is_missing_scalar(var, raw_value):
+        return None, raw_text, valid_range, "fill"
+    if outside_range(value, valid_range):
+        return None, raw_text, valid_range, "out_of_range"
+    return value, raw_text, valid_range, "valid"
 
 
 def _scalar_count(dataset: Any, var_name: str) -> int | None:
@@ -172,6 +204,13 @@ def _scalar_count(dataset: Any, var_name: str) -> int | None:
     except (ValueError, IndexError, TypeError):
         return None
     if not math.isfinite(value):
+        return None
+    if _is_missing_scalar(var, value):
+        return None
+    valid_range = _valid_range(var)
+    if outside_range(fraction_exact(value), valid_range):
+        return None
+    if value < 0 or not value.is_integer():
         return None
     return int(value)
 
@@ -259,9 +298,9 @@ def decode_file(path: Path, *, source_url: str, sha256: str, contract: FireContr
                 )
         reported: dict[str, ReportedStats] = {}
         for name, policy in contract.policy.quantities.items():
-            minimum, minimum_raw, minimum_range = _scalar_reported(dataset, policy.reported_minimum)
-            maximum, maximum_raw, maximum_range = _scalar_reported(dataset, policy.reported_maximum)
-            mean, mean_raw, mean_range = _scalar_reported(dataset, policy.reported_mean)
+            minimum, minimum_raw, minimum_range, minimum_status = _scalar_reported(dataset, policy.reported_minimum)
+            maximum, maximum_raw, maximum_range, maximum_status = _scalar_reported(dataset, policy.reported_maximum)
+            mean, mean_raw, mean_range, mean_status = _scalar_reported(dataset, policy.reported_mean)
             reported[name] = ReportedStats(
                 quantity=name,
                 units=policy.units,
@@ -275,6 +314,9 @@ def decode_file(path: Path, *, source_url: str, sha256: str, contract: FireContr
                 minimum_valid_range=minimum_range,
                 maximum_valid_range=maximum_range,
                 mean_valid_range=mean_range,
+                minimum_status=minimum_status,
+                maximum_status=maximum_status,
+                mean_status=mean_status,
             )
         global_attributes = {
             key: str(dataset.getncattr(key))

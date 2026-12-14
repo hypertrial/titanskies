@@ -16,6 +16,17 @@ QUALIFIED = "qualified"
 PRESENT_CLASSIFICATIONS = frozenset({CLIPPED, ZERO, QUALIFIED})
 
 
+ValidRange = tuple[Fraction | None, Fraction | None]
+
+
+def outside_range(value: Fraction, bounds: ValidRange | None) -> bool:
+    """Check only the bounds declared by the file."""
+    if bounds is None:
+        return False
+    lower, upper = bounds
+    return (lower is not None and value < lower) or (upper is not None and value > upper)
+
+
 def fraction_exact(value: Any) -> Fraction:
     """Exact rational for a finite int/float32-representable numeric value.
 
@@ -107,9 +118,22 @@ class ReportedStats:
     minimum_raw: str | None = None
     maximum_raw: str | None = None
     mean_raw: str | None = None
-    minimum_valid_range: tuple[Fraction, Fraction] | None = None
-    maximum_valid_range: tuple[Fraction, Fraction] | None = None
-    mean_valid_range: tuple[Fraction, Fraction] | None = None
+    minimum_valid_range: ValidRange | None = None
+    maximum_valid_range: ValidRange | None = None
+    mean_valid_range: ValidRange | None = None
+    minimum_status: str = "valid"
+    maximum_status: str = "valid"
+    mean_status: str = "valid"
+
+    def valid_stat(self, name: str) -> Fraction | None:
+        """Return a statistic only when it is valid under its own metadata."""
+        value: Fraction | None = getattr(self, name)
+        valid_range: ValidRange | None = getattr(self, f"{name}_valid_range")
+        if value is None or getattr(self, f"{name}_status") != "valid":
+            return None
+        if outside_range(value, valid_range):
+            return None
+        return value
 
 
 @dataclass(frozen=True)
@@ -142,3 +166,19 @@ class ScanObservation:
             if value is not None and value.present and value.decoded is not None:
                 result.append(value)
         return result
+
+    def incomplete_population_reason(self, quantity: str, eligible_mask: frozenset[int], eligible_dqf: frozenset[int]) -> str | None:
+        usable = len(self.eligible_values(quantity, eligible_mask, eligible_dqf))
+        count = self.reported[quantity].count
+        if count is not None:
+            if count != usable:
+                return f"reported count {count} does not match {usable} usable pixels"
+            return None
+        if any(
+            pixel.mask in eligible_mask
+            and pixel.dqf in eligible_dqf
+            and (pixel.values.get(quantity) is None or not pixel.values[quantity].present)
+            for pixel in self.pixels
+        ):
+            return "reported count is unavailable and an eligible pixel is missing or invalid"
+        return None

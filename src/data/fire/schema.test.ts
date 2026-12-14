@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { isIso } from "../contextSchema";
-import { fireStatusUrl, isFireManifest, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFractionValue } from "./schema";
+import { fireStatusUrl, isFireManifest, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFireManifest, parseFractionValue } from "./schema";
 
 const demoRoot = join(process.cwd(), "public", "demo");
 const pointer = JSON.parse(readFileSync(join(demoRoot, "fire/latest.json"), "utf8")) as Record<string, unknown>;
@@ -33,8 +33,12 @@ describe("fire schema", () => {
     expect(contradictionScan).toBeTruthy();
     expect(isFireSummary(summary)).toBe(true);
     const quantities = (summary as { quantities: Record<string, { verification: string; validation: { minimum: string } }> }).quantities;
-    expect(quantities.temperature.verification).toBe("UNSAT");
-    expect(quantities.temperature.validation.minimum).toBe("fail");
+    expect(quantities.temperature.verification).toBe("SAT");
+    expect(quantities.temperature.validation.minimum).toBe("unknown");
+    expect(quantities.area.validation.minimum).toBe("unknown");
+    expect(quantities.power.verification).toBe("UNSAT");
+    expect(quantities.power.validation.minimum).toBe("fail");
+    expect(contradictionScan?.contradictions.map((item) => item.quantity)).toEqual(["power"]);
   });
 
   it("derives the status URL from a manifest URL", () => {
@@ -46,6 +50,18 @@ describe("fire schema", () => {
   it("rejects summaries with null findings entries", () => {
     expect(isFireSummary({ ...summary, findings: [null] })).toBe(false);
     expect(isFireSummary(summary)).toBe(true);
+  });
+
+  it("allows older summaries and rejects impossible clipped pixel counts", () => {
+    if (!isFireSummary(summary)) throw new Error("Expected the demo scan summary");
+    const copy = structuredClone(summary);
+    const power = copy.quantities.power;
+    delete power.possiblyClippedPixels;
+    expect(isFireSummary(copy)).toBe(true);
+    for (const count of [-1, 0.5, (power.recomputed.count ?? 0) + 1]) {
+      power.possiblyClippedPixels = count;
+      expect(isFireSummary(copy)).toBe(false);
+    }
   });
 
   it("rejects points assets with non-string quantity values", () => {
@@ -85,5 +101,17 @@ describe("fire schema", () => {
     expect(isFireManifest({ version: "fire/v2", scans: [] })).toBe(false);
     expect(isFireManifest(null)).toBe(false);
     expect(isFirePointerShape({ version: 8, manifestPath: "context/manifests/0123456789abcdef0123.json" })).toBe(false);
+  });
+
+  it("repairs missing URLs only on old unavailable entries with no assets", () => {
+    const unavailable = {
+      status: "unavailable", sourceUrl: "https://example.org/scan.nc", scanStart: "2026-05-25T09:46:18Z",
+      summaryPath: null, pointsPaths: [], evidencePaths: [], contradictions: [],
+    };
+    const parsed = parseFireManifest({ ...manifest, scans: [unavailable, ...scans] });
+    expect(parsed?.scans[0]).toMatchObject({ summaryUrl: null, pointsUrls: [], evidenceUrls: [] });
+    expect(parsed?.scans.slice(1)).toEqual(scans);
+    expect(parseFireManifest({ ...manifest, scans: [{ ...unavailable, status: "ok" }] })).toBeNull();
+    expect(parseFireManifest({ ...manifest, scans: [{ ...scans[0], pointsUrls: [] }] })).toBeNull();
   });
 });

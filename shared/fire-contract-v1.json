@@ -21,9 +21,9 @@
   },
   "bounds": { "west": -145, "south": 10, "east": -45, "north": 72 },
   "interpretation": {
-    "id": "fire-interpretation-v1",
-    "version": 1,
-    "basis": "NOAA ABI L2+ Fire/Hot Spot Characterization file metadata: per-variable cell_methods restrict Temperature/Area statistics to good-quality fire pixels (DQF 0, Mask 10 good or 30 temporally-filtered good) and Power statistics to good-quality good/high/medium probability fire pixels (DQF 0, Mask 10, 13, 14, 30, 33, 34). Fire classes overall are Mask 10-15 and 30-35.",
+    "id": "fire-interpretation-v2",
+    "version": 2,
+    "basis": "Use each file's CF-1.7 fill values and valid ranges. Exclude missing summary fields from arithmetic. Allow for clipping at pixel encoding limits per GOES-R PUG Volume 5, sections 4.7 and 5.20.5. Apply the file's cell_methods with DQF 0 and Mask 10 or 30 for temperature and area, plus 13, 14, 33 and 34 for power. Power assumes the adjacent clear-pixel test was satisfied because it cannot be reconstructed from the file.",
     "fireMaskClasses": [10, 11, 12, 13, 14, 15, 30, 31, 32, 33, 34, 35],
     "quantities": {
       "temperature": {
@@ -65,7 +65,7 @@
     }
   },
   "validation": {
-    "ruleSetVersion": 1,
+    "ruleSetVersion": 2,
     "rules": [
       "FIRE-VAL-001-product-identity",
       "FIRE-VAL-002-file-integrity-sha256",

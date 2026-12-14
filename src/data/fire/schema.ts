@@ -7,12 +7,14 @@ import type {
   FirePointsAsset,
   FireStatus,
   FireSummary,
+  FractionStats,
   RuleStatus,
 } from "./types";
 
 export const FIRE_MANIFEST_RE = /^fire\/manifests\/[0-9a-f]{20}\.json$/;
 export const FIRE_ASSET_RE = /^fire\/assets\/[0-9a-f]{20}\/[a-z0-9][a-z0-9-]*\.json$/;
 const RULE_STATUSES = new Set(["pass", "fail", "unknown", "not_applicable"]);
+export const FIRE_INTERPRETATION = contract.interpretation.id;
 
 /** Parse an exact fraction string ("num/den", integer, or decimal) to a display number. */
 export function parseFractionValue(value: string | null | undefined): number | null {
@@ -41,7 +43,7 @@ function isFractionText(value: unknown): boolean {
   return value === null || (typeof value === "string" && value.length > 0 && parseFractionValue(value) !== null);
 }
 
-function isFractionStats(value: unknown): boolean {
+function isFractionStats(value: unknown): value is FractionStats {
   return isRecord(value)
     && (value.count === null || Number.isInteger(value.count))
     && isFractionText(value.minimum)
@@ -85,8 +87,18 @@ function urlMatchesPath(url: unknown, path: unknown): boolean {
 }
 
 function urlsMatchPaths(urls: unknown, paths: unknown): boolean {
-  return !Array.isArray(paths) || !Array.isArray(urls) || paths.length !== urls.length
-    || paths.every((path, index) => urlMatchesPath(urls[index], path));
+  return Array.isArray(paths) && Array.isArray(urls) && paths.length === urls.length
+    && paths.every((path, index) => urlMatchesPath(urls[index], path));
+}
+
+/** Earlier publications omitted URL fields on unavailable scans. */
+export function parseFireManifest(value: unknown): FireManifest | null {
+  if (!isRecord(value) || !Array.isArray(value.scans) || value.scans.length > contract.assetBudgets.retainedScans) return null;
+  const scans = value.scans.map((entry: unknown) => isRecord(entry) && entry.status === "unavailable"
+    ? { summaryUrl: null, pointsUrls: [], evidenceUrls: [], ...entry }
+    : entry);
+  const manifest = { ...value, scans };
+  return isFireManifest(manifest) ? manifest : null;
 }
 
 export function isFireManifest(value: unknown): value is FireManifest {
@@ -116,6 +128,11 @@ export function isFireSummary(value: unknown): value is FireSummary {
   for (const quantity of ["temperature", "area", "power"]) {
     const item = value.quantities[quantity];
     if (!isRecord(item) || !isFractionStats(item.reported) || !isFractionStats(item.recomputed)) return false;
+    const clipped = item.possiblyClippedPixels;
+    if (clipped !== undefined && (
+      typeof clipped !== "number" || !Number.isInteger(clipped) || clipped < 0
+      || item.recomputed.count === null || clipped > item.recomputed.count
+    )) return false;
     if (!isRecord(item.validation)) return false;
     for (const stat of ["count", "minimum", "mean", "maximum"]) {
       if (!RULE_STATUSES.has(item.validation[stat] as RuleStatus)) return false;
@@ -123,6 +140,7 @@ export function isFireSummary(value: unknown): value is FireSummary {
     if (typeof item.verification !== "string") return false;
   }
   return isRecord(value.source)
+    && typeof value.source.url === "string"
     && typeof value.source.sha256 === "string"
     && Array.isArray(value.findings)
     && value.findings.every((finding) => isRecord(finding)

@@ -42,7 +42,7 @@ def discover_range(
     return [seen[key] for key in sorted(seen)]
 
 
-def _load_resume_rows(resume_path: Path | None) -> tuple[dict[str, dict[str, Any]], set[str]]:
+def _load_resume_rows(resume_path: Path | None, interpretation_id: str) -> tuple[dict[str, dict[str, Any]], set[str]]:
     """Return completed rows and keys whose last recorded attempt errored.
 
     Later lines win, so a retried key supersedes its earlier error row.
@@ -59,7 +59,7 @@ def _load_resume_rows(resume_path: Path | None) -> tuple[dict[str, dict[str, Any
             row = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if isinstance(row, dict) and isinstance(row.get("key"), str):
+        if isinstance(row, dict) and row.get("interpretationId") == interpretation_id and isinstance(row.get("key"), str):
             if row.get("error"):
                 rows.pop(row["key"], None)
                 retry_keys.add(row["key"])
@@ -100,12 +100,15 @@ def _audit_object(
         quantities[name] = {
             "recomputedMinimum": _fraction_or_none(recomputed_minimum),
             "reportedMinimum": _fraction_or_none(reported_minimum),
+            "reportedMinimumRaw": observation.reported[name].minimum_raw,
+            "reportedMinimumMissing": reported_minimum is None,
             "decodedMinimumPositive": bool(recomputed_minimum is not None and recomputed_minimum > 0),
             "reportedMinimumZero": bool(reported_minimum == 0),
             "reportedMinimumMinusNine": bool(reported_minimum == -9),
         }
     return {
         "key": obj.key,
+        "interpretationId": contract.policy.policy_id,
         "url": obj.url,
         "sha256": observation.sha256,
         "scanStart": observation.scan_start,
@@ -127,10 +130,11 @@ def summarize_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
         entry: dict[str, Any] = {
             "positiveDecodedMinima": len(positive),
             "reportedZeroMinimum": sum(1 for row in positive if row["quantities"][quantity].get("reportedMinimumZero")),
+            "missingMinimum": sum(1 for row in positive if row["quantities"][quantity].get("reportedMinimumMissing")),
         }
         if quantity == "area":
             entry["reportedMinusNine"] = sum(1 for row in positive if row["quantities"][quantity].get("reportedMinimumMinusNine"))
-            entry["reportedOther"] = len(positive) - entry["reportedZeroMinimum"] - entry["reportedMinusNine"]
+            entry["reportedOther"] = len(positive) - entry["reportedZeroMinimum"] - entry["reportedMinusNine"] - entry["missingMinimum"]
         summary[quantity] = entry
     return summary
 
@@ -158,7 +162,7 @@ def backfill_range(
         return start.astimezone(UTC) <= started <= end.astimezone(UTC)
 
     objects = [obj for obj in objects if _in_range(obj)]
-    rows_by_key, retry_keys = _load_resume_rows(resume_path)
+    rows_by_key, retry_keys = _load_resume_rows(resume_path, contract.policy.policy_id)
     if resume_path is not None:
         resume_path.parent.mkdir(parents=True, exist_ok=True)
     resume_handle = resume_path.open("a", encoding="utf-8") if resume_path is not None else None
@@ -181,6 +185,7 @@ def backfill_range(
             except Exception as error:  # noqa: BLE001 - record and continue the sweep
                 row = {
                     "key": obj.key,
+                    "interpretationId": contract.policy.policy_id,
                     "url": obj.url,
                     "sha256": None,
                     "scanStart": None,
@@ -200,6 +205,7 @@ def backfill_range(
     return {
         "kind": "fire-backfill-report",
         "schemaVersion": 1,
+        "interpretationId": contract.policy.policy_id,
         "range": {
             "start": start.astimezone(UTC).isoformat().replace("+00:00", "Z"),
             "end": end.astimezone(UTC).isoformat().replace("+00:00", "Z"),
