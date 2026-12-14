@@ -17,5 +17,5 @@ test("fire demo shows contradiction, evidence downloads, and pixel table", async
   expect(download.suggestedFilename()).toMatch(/\.smt2$/);
 
   await expect(page.getByRole("table").first()).toContainText("minimum");
-  await expect(page.getByText(/does not prove a fire occurred|does not establish whether a real-world fire occurred/)).toBeVisible();
+  await expect(page.getByText(/does not prove a fire occurred|does not establish whether a real-world fire occurred/).first()).toBeVisible();
 });
