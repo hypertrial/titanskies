@@ -72,6 +72,7 @@ The default test suite runs fully offline (synthetic NetCDF fixtures are generat
 ## Architecture
 
 - `ingest/fire/` — discovery, download, raw NetCDF decoder (exact rational arithmetic), deterministic validation, Z3 verification (algorithm proofs + observation consistency), evidence, atomic publication, polling worker, historical backfill.
+- `shared/fire-contract-v2.json` — hosted hourly publication layout. Run `scripts/run_python.sh scripts/benchmark_fire.py` for offline payload and cost checks.
 - `shared/fire-contract-v1.json` — versioned `fire/v1` contract: interpretation policy (`fire-interpretation-v2`), rule IDs, budgets, suffixes, solver timeouts. GOES-19 is registered in `shared/data-sources.json`.
 - `src/data/fire/`, `src/components/fire/` — typed client/schema and the investigation dashboard (map, UTC timeline, health, reported-vs-recomputed tables, evidence panel with downloads).
 - `src/server/firePublicationContract.ts`, `app/api/fire-data` — pointer/manifest validation and the read-only hosted path (local files or Vercel Blob redirect), fail-closed like v8.
@@ -86,7 +87,7 @@ The former smoke-forecast/AQI product (contract v8: 37 hours, eight providers) i
 
 ## Read-only HTTP interfaces
 
-- `GET /api/fire-data` returns the current `fire/v1` pointer (local validation or Blob redirect).
+- `GET /api/fire-data` returns the local `fire/v1` pointer or redirects to the hosted `fire/v2` pointer. The [hosted dashboard](docs/VERCEL.md) updates hourly with five-minute observations. It loads 12 scans first and retrieves earlier days and evidence on demand.
 - `GET /data/fire/...` streams only allowlisted, hash-verified fire JSON beneath `TITANSKIES_DATA_DIR`; traversal, symlinks, oversized bodies, and wrong hashes fail closed.
 - `GET /api/healthz` is a process liveness probe. Fire publication health is `scripts/check-publication.py --fire` (Compose healthcheck).
 

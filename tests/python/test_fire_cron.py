@@ -65,7 +65,7 @@ def test_fire_cron_get_runs_once(monkeypatch: pytest.MonkeyPatch) -> None:
     assert len(calls) == 1
 
 
-def test_fire_run_uses_blob_checkpoint_in_blob_mode(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
+def test_fire_run_uses_hourly_worker_in_blob_mode(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     captured: dict[str, Any] = {}
 
     def fake_run(_store: Any, _contract: Any, **kwargs: Any) -> dict[str, Any]:
@@ -73,21 +73,46 @@ def test_fire_run_uses_blob_checkpoint_in_blob_mode(monkeypatch: pytest.MonkeyPa
         return {"ok": True}
 
     class FakeStore:
-        pass
+        def get_authoritative_json(self, _path: str) -> None:
+            return None
+
+        def list_prefix(self, _path: str) -> list[str]:
+            return []
 
     monkeypatch.setattr("ingest.local_store.open_store", lambda _settings: FakeStore())
-    monkeypatch.setattr("ingest.fire.worker.run_fire_ingest", fake_run)
+    monkeypatch.setattr("ingest.fire.worker.run_hourly_ingest", fake_run)
+    for name in ("FIRE_BUDGET_SECRET", "FIRE_BUDGET_ID", "FIRE_PROJECT_ID", "FIRE_TEAM_ID"):
+        monkeypatch.setenv(name, "test")
+    monkeypatch.setenv("VERCEL_ENV", "production")
+    monkeypatch.setenv("FIRE_INGEST_ENABLED", "true")
     settings = Settings(
         storage_backend="blob",
         blob_token="t" * 20,
         blob_store_id="store",
         public_blob_base_url="https://store.public.blob.vercel-storage.com",
     )
+    monkeypatch.delenv("TITANSKIES_GIT_REV", raising=False)
+    assert not fire_api._run(settings)["ok"] and not captured
+    monkeypatch.setenv("TITANSKIES_GIT_REV", "a" * 40)
     result = fire_api._run(settings)
+    metrics = json.loads(capsys.readouterr().out)
+    assert metrics["kind"] == "fire" and "cpuSeconds" in metrics and "storageWrites" in metrics
+    assert captured["git_revision"] == "a" * 40
     assert result == {"ok": True}
-    assert captured["checkpoint_store_path"] == "fire/checkpoint.json"
-    assert "checkpoint_path" not in captured or captured.get("checkpoint_path") is None
+    assert "checkpoint_path" not in captured
     assert str(captured["cache_dir"]).startswith("/tmp")
+
+
+@pytest.mark.parametrize(("environment", "expected"), [("preview", "disabled"), ("production", None)])
+def test_hosted_local_backend_cannot_run_ingestion(monkeypatch: pytest.MonkeyPatch, environment: str, expected: str | None) -> None:
+    monkeypatch.setenv("VERCEL_ENV", environment)
+    monkeypatch.setenv("FIRE_INGEST_ENABLED", "true")
+    monkeypatch.setattr("ingest.local_store.open_store", lambda _settings: pytest.fail("unexpected store access"))
+    result = fire_api._run(Settings(storage_backend="local"))
+    if expected:
+        assert result == {"ok": True, "outcome": expected}
+    else:
+        assert result == {"ok": False, "error": "hosted ingestion requires Blob"}
 
 
 def test_worker_store_backed_checkpoint_roundtrip(tmp_path: Any) -> None:
@@ -108,3 +133,19 @@ def test_worker_store_backed_checkpoint_roundtrip(tmp_path: Any) -> None:
     assert json.loads(saved)["version"] == 1
     second = run_fire_ingest(store, contract, **kwargs)
     assert second["ok"] is True
+
+
+def test_deployment_has_one_hourly_cron_and_no_legacy_runtime() -> None:
+    import tomllib
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    config = json.loads((root / "vercel.json").read_text())
+    assert config["crons"] == [{"path": "/api/fire", "schedule": "10 * * * *"}]
+    assert set(config["functions"]) == {"api/fire.py", "api/fire_budget.py"}
+    assert config["functions"]["api/fire.py"]["maxDuration"] == 360
+    assert not (root / "api/context.py").exists()
+    project = tomllib.loads((root / "pyproject.toml").read_text())["project"]
+    for name in ("pillow", "eccodes", "tifffile"):
+        assert not any(dep.lower().startswith(name) for dep in project["dependencies"])
+        assert any(dep.lower().startswith(name) for dep in project["optional-dependencies"]["legacy"])

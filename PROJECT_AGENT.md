@@ -18,14 +18,20 @@ Keep credentials and local operational state out of this public repository.
 - Missing values are unavailable, never zero. A provider failure must not erase
   healthy providers; retain only validated last-good source assets and the last
   valid publication.
-- Keep local deployments read-only over HTTP. The hosted `/api/context`
-  endpoint is Vercel-Cron-only and must fail closed without its bearer secret.
+- Keep local deployments read-only over HTTP. The hosted `/api/fire`
+  endpoint requires a bearer secret, production Blob storage and an enabled
+  budget guard. Only signed project budget events may pause ingestion.
   Validate all served paths against traversal, symlink escape, size, and MIME
   allowlists.
 - Never commit secrets or fetched live datasets. Register and document every
   runtime data host and its provider terms.
 
-## Fire verification invariants (fire/v1)
+## Fire verification invariants
+
+- Hosted `fire/v2` uses `shared/fire-contract-v2.json` for pagination and
+  `fire/v2/latest.json` for publication. It shares the v1 science policy.
+  Keep v2 cleanup confined to its own immutable manifests and assets.
+  Retain the current and previous generations and allow for cached readers.
 
 - `fire/v1` has its own namespace, contract (`shared/fire-contract-v1.json`), and atomic
   pointer (`fire/latest.json`). Never point a fire publish at the v8 pointer or vice

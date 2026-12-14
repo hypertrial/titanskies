@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 import json
+import logging
+import time
 import uuid
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from ingest.fire.discovery import discover_window
+from ingest.fire.discovery import ObjectInfo, discover_window, hourly_prefix, list_prefix
 from ingest.fire.download import creation_from_key, download_object, scan_start_from_key, sha256_file
 from ingest.fire.pipeline import audit_path
 from ingest.fire.policies import FireContract
@@ -24,6 +26,251 @@ from ingest.store import FrameStore
 
 FIRE_LOCK_PATH = "fire/ingest.lock"
 MAX_ATTEMPTS = 3
+LOGGER = logging.getLogger(__name__)
+
+
+def run_hourly_ingest(
+    store: FrameStore,
+    contract: FireContract,
+    *,
+    cache_dir: Path,
+    git_revision: str,
+    now: datetime | None = None,
+    lister: Callable[..., Any] | None = None,
+    downloader: Callable[..., Any] | None = None,
+    stop_requested: Callable[[], bool] | None = None,
+    time_budget_seconds: float = 300,
+    max_new_scans: int = 24,
+) -> dict[str, Any]:
+    """Audit a bounded batch and preserve the prior publication on failure."""
+    from ingest.fire.paged import CONFIG, cleanup, load_publication, publish_publication, publish_scan, retained_entries
+
+    moment = now or datetime.now(UTC)
+    stale_minutes = int(CONFIG["staleAfterMinutes"])
+    started = time.monotonic()
+    lease = store.acquire_lease("fire/v2/ingest.lock", uuid.uuid4().hex, moment, moment + timedelta(seconds=420))
+    if lease is None:
+        return {"ok": True, "skipped": True, "reason": "fire ingest already running"}
+    processed = failed = skipped = 0
+    entries: list[dict[str, Any]] = []
+    checkpoint: dict[str, Any] = {}
+    previous_path: str | None = None
+    try:
+        active, previous_path = load_publication(store, contract)
+        if active and (active.get("product") or {}).get("interpretation") == contract.policy.policy_id:
+            entries = list(active.get("scans") or [])
+        visible_entries = list(entries)
+
+        def suspended() -> bool:
+            if stop_requested is None:
+                return False
+            try:
+                return stop_requested()
+            except Exception:  # noqa: BLE001 - budget control fails closed
+                return True
+
+        def paused() -> dict[str, Any]:
+            health = _health_payload(
+                contract,
+                now=moment,
+                entries=visible_entries,
+                outcome="paused",
+                discovered=0,
+                processed=0,
+                failed=0,
+                skipped=0,
+            )
+            health["freshness"]["staleAfterMinutes"] = stale_minutes
+            latest = _parse_iso(health["freshness"]["latestScanStart"])
+            health["freshness"]["isStale"] = latest is None or moment - latest > timedelta(minutes=stale_minutes)
+            try:
+                store.put_json("fire/v2/status.json", health, cache_seconds=60, overwrite=True)
+            except Exception:  # noqa: BLE001 - published pointer remains valid
+                pass
+            return {"ok": True, "outcome": "paused", "processed": 0, "pointer": None}
+
+        if suspended():
+            return paused()
+        payload = store.get_authoritative_json("fire/v2/checkpoint.json")
+        if isinstance(payload, dict) and payload.get("interpretationId") == contract.policy.policy_id:
+            checkpoint = payload
+        done_value = checkpoint.get("done")
+        done: dict[str, Any] = dict(done_value) if isinstance(done_value, dict) else {}
+        # Rebuild deduplication from published source identities after a lost checkpoint.
+        for entry in entries:
+            url = entry.get("sourceUrl")
+            if entry.get("status") == "ok" and isinstance(url, str) and url.startswith(contract.archive_base_url + "/"):
+                done.setdefault(url.removeprefix(contract.archive_base_url + "/"), {"sha256": entry.get("sha256"), "etag": None})
+        pending_value = checkpoint.get("pending")
+        pending: dict[str, Any] = dict(pending_value) if isinstance(pending_value, dict) else {}
+        last_reconcile = _parse_iso(checkpoint.get("reconciledAt")) if isinstance(checkpoint.get("reconciledAt"), str) else None
+        list_fn = lister or (lambda policy, prefix: list_prefix(policy, prefix, timeout_seconds=8, retries=0))
+        cutoff = moment - timedelta(hours=48)
+        cursor_value = checkpoint.get("reconcileCursor")
+        cursor = _parse_iso(cursor_value) if isinstance(cursor_value, str) else None
+        if cursor is None and (last_reconcile is None or moment - last_reconcile >= timedelta(days=1)):
+            cursor = moment.replace(minute=0, second=0, microsecond=0) - timedelta(hours=2)
+        cutoff_hour = cutoff.replace(minute=0, second=0, microsecond=0)
+
+        def discover_hour(hour: datetime) -> None:
+            for obj in list_fn(contract, hourly_prefix(hour, contract)):
+                scan_time = scan_start_from_key(obj.key)
+                if scan_time is None or scan_time < cutoff:
+                    continue
+                previous = done.get(obj.key)
+                if isinstance(previous, dict) and previous.get("etag") is not None and previous.get("etag") == obj.etag:
+                    continue
+                existing = pending.get(obj.key)
+                attempts = existing.get("attempts", 0) if isinstance(existing, dict) and existing.get("etag") == obj.etag else 0
+                pending[obj.key] = {
+                    "size": obj.size,
+                    "etag": obj.etag,
+                    "last_modified": obj.last_modified,
+                    "url": obj.url,
+                    "attempts": attempts,
+                }
+
+        # Remember failed current prefixes, since the rolling window moves hourly.
+        retry_hours = checkpoint.get("failedHours")
+        retry_hours = retry_hours if isinstance(retry_hours, list) else []
+        failed_hours = {
+            parsed.replace(minute=0, second=0, microsecond=0)
+            for stamp in retry_hours
+            if isinstance(stamp, str)
+            if (parsed := _parse_iso(stamp)) is not None and parsed >= cutoff_hour
+        }
+        recent = [moment.replace(minute=0, second=0, microsecond=0) - timedelta(hours=index) for index in (0, 1)]
+        to_list = recent + [hour for hour in sorted(failed_hours, reverse=True) if hour not in recent][:4]
+        for hour in to_list:
+            try:
+                discover_hour(hour)
+                failed_hours.discard(hour)
+            except Exception:  # noqa: BLE001 - the next poll retries discovery
+                failed += 1
+                failed_hours.add(hour)
+        checkpoint["failedHours"] = [iso_utc(hour) for hour in sorted(failed_hours, reverse=True)]
+        if cursor is not None:
+            for _ in range(2):
+                if cursor < cutoff_hour or time.monotonic() - started >= max(0, time_budget_seconds - 90):
+                    break
+                try:
+                    discover_hour(cursor)
+                except Exception:  # noqa: BLE001 - retain the cursor for the next poll
+                    failed += 1
+                    break
+                cursor -= timedelta(hours=1)
+            if cursor < cutoff_hour:
+                cursor = None
+                checkpoint["reconciledAt"] = iso_utc(moment)
+            checkpoint["reconcileCursor"] = iso_utc(cursor) if cursor else None
+        download_fn = downloader or (lambda url, dest, policy: download_object(url, dest, policy, timeout_seconds=15, retries=0))
+        keys = sorted(pending, reverse=True)
+
+        def attempts_for(key: str) -> int:
+            value = pending.get(key)
+            return int(value.get("attempts", 0)) if isinstance(value, dict) else 0
+
+        keys.sort(key=attempts_for)
+        for key in keys[:max_new_scans]:
+            if suspended():
+                return paused()
+            if time.monotonic() - started >= max(0, time_budget_seconds - 140):
+                break
+            item = pending[key]
+            destination = cache_dir / Path(key).name
+            try:
+                if not isinstance(item, dict):
+                    raise ValueError("invalid pending object")
+                obj = ObjectInfo(
+                    key=key, size=int(item["size"]), etag=str(item["etag"]), last_modified=str(item["last_modified"]), url=str(item["url"])
+                )
+                if obj.url != f"{contract.archive_base_url}/{key}":
+                    raise ValueError("invalid pending URL")
+                cache_dir.mkdir(parents=True, exist_ok=True)
+                path, _ = download_fn(obj.url, destination, contract)
+                outcome = audit_path(path, source_url=obj.url, contract=contract, git_revision=git_revision)
+                entry = publish_scan(store, outcome, contract)
+                creation = creation_from_key(key)
+                entry["creationTime"] = (
+                    creation.isoformat(timespec="milliseconds").replace("+00:00", "Z") if creation else outcome.observation.created
+                )
+                _upsert_entry(entries, entry)
+                done[key] = {"sha256": outcome.observation.sha256, "etag": obj.etag}
+                pending.pop(key, None)
+                processed += 1
+            except Exception:  # noqa: BLE001 - retry on later invocations
+                failed += 1
+                if isinstance(item, dict):
+                    item["attempts"] = int(item.get("attempts", 0)) + 1
+            finally:
+                try:
+                    destination.unlink(missing_ok=True)
+                except OSError:
+                    pass
+        entries = retained_entries(entries, contract) if entries else []
+        # Store only keys in the discovery window, including pending retries.
+        done = {k: v for k, v in done.items() if (stamp := scan_start_from_key(k)) is not None and stamp >= cutoff}
+        pending = {k: v for k, v in pending.items() if (stamp := scan_start_from_key(k)) is not None and stamp >= cutoff}
+        pointer = None
+        if suspended():
+            return paused()
+        if processed:
+            pointer = publish_publication(store, entries, contract, now_iso=iso_utc(moment), previous_path=previous_path)
+        checkpoint_error: str | None = None
+        outcome_name = (
+            "recovering" if pending or failed_hours or (not visible_entries and cursor is not None) else ("partial" if failed else "ok")
+        )
+        health = _health_payload(
+            contract,
+            now=moment,
+            entries=entries,
+            outcome=outcome_name,
+            discovered=len(pending) + processed,
+            processed=processed,
+            failed=failed,
+            skipped=skipped,
+        )
+        health["freshness"]["staleAfterMinutes"] = stale_minutes
+        latest = _parse_iso(health["freshness"]["latestScanStart"])
+        health["freshness"]["isStale"] = latest is None or moment - latest > timedelta(minutes=stale_minutes)
+        try:
+            store.put_json("fire/v2/status.json", health, cache_seconds=60, overwrite=True)
+        except Exception:  # noqa: BLE001 - status is advisory
+            pass
+        cleaned_at = _parse_iso(checkpoint.get("cleanedAt")) if isinstance(checkpoint.get("cleanedAt"), str) else None
+        if (
+            pointer
+            and (cleaned_at is None or moment - cleaned_at >= timedelta(days=1))
+            and time.monotonic() - started < time_budget_seconds - 45
+        ):
+            try:
+                with store.operation_budget(30):
+                    cleanup(store, contract, now=moment, expected_path=pointer["manifestPath"])
+                checkpoint["cleanedAt"] = iso_utc(moment)
+            except Exception:  # noqa: BLE001 - housekeeping never invalidates a publication
+                pass
+        checkpoint.update(version=2, interpretationId=contract.policy.policy_id, done=done, pending=pending, updatedAt=iso_utc(moment))
+        try:
+            store.put_json("fire/v2/checkpoint.json", checkpoint, cache_seconds=60, overwrite=True)
+        except Exception as error:  # noqa: BLE001 - publication remains valid and recoverable
+            checkpoint_error = str(error)[:500]
+            LOGGER.warning("fire checkpoint persistence failed")
+        return {
+            "ok": failed == 0,
+            "outcome": outcome_name,
+            "processed": processed,
+            "failed": failed,
+            "pending": len(pending),
+            "pointer": pointer,
+            **({"checkpointPersistError": checkpoint_error} if checkpoint_error else {}),
+        }
+    except Exception as error:  # noqa: BLE001 - preserve the last publication
+        return {"ok": False, "error": str(error)[:500], "processed": processed, "failed": failed}
+    finally:
+        try:
+            store.release_lease(lease)
+        except Exception:  # noqa: BLE001
+            pass
 
 
 def _fresh_checkpoint() -> dict[str, Any]:

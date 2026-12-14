@@ -95,6 +95,8 @@ class LocalFrameStore:
         check_operation_deadline()
         path = self._path(pathname, allow_final_symlink=overwrite)
         if path.exists() and not overwrite:
+            if pathname.startswith("fire/v2/") and self.get_bytes(pathname, max_bytes=len(data)) != data:
+                raise ValueError("immutable fire asset conflict")
             return self.url_for(pathname)
         path.parent.mkdir(parents=True, exist_ok=True)
         descriptor, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)

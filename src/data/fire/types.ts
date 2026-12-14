@@ -28,20 +28,22 @@ export interface FireScanEntry {
   pointsUrls: string[];
   evidencePaths: string[];
   evidenceUrls: string[];
+  verificationEvidence?: Partial<Record<FireQuantity, string>>;
   error?: string;
 }
 
 export interface FireManifest {
-  version: "fire/v1";
+  version: "fire/v1" | "fire/v2";
   contractVersion: number;
   generatedAt: string;
   product: { id: string; satellite: string; interpretation: string; interpretationVersion: number };
   counts: { scansAnalysed: number; contradictions: number };
   scans: FireScanEntry[];
+  history?: { day: string; path: string; count: number }[];
 }
 
 export interface FirePointer {
-  version: "fire/v1";
+  version: "fire/v1" | "fire/v2";
   manifestPath: string;
   manifestUrl: string;
   updatedAt: string;

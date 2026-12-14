@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
@@ -61,19 +62,25 @@ def _eligible_points(outcome: AuditOutcome, contract: FireContract) -> list[dict
     return points
 
 
-def publish_scan_assets(store: FrameStore, outcome: AuditOutcome, contract: FireContract) -> dict[str, Any]:
+def publish_scan_assets(
+    store: FrameStore,
+    outcome: AuditOutcome,
+    contract: FireContract,
+    *,
+    put: Callable[[FrameStore, FireContract, str, Any, int], tuple[str, str]] = put_fire_asset,
+) -> dict[str, Any]:
     """Publish immutable summary/points/evidence assets; no pointer moved yet."""
     observation = outcome.observation
     sha12 = observation.sha256[:12]
     summary = build_scan_summary(outcome, contract)
-    summary_path, summary_url = put_fire_asset(store, contract, f"scan-{sha12}.json", summary, contract.scan_json_bytes)
+    summary_path, summary_url = put(store, contract, f"scan-{sha12}.json", summary, contract.scan_json_bytes)
     points = _eligible_points(outcome, contract)
     points_paths: list[str] = []
     points_urls: list[str] = []
     for start in range(0, max(len(points), 1), POINTS_PER_ASSET):
         chunk = points[start : start + POINTS_PER_ASSET]
         payload = {"count": len(chunk), "total": len(points), "points": chunk}
-        path, url = put_fire_asset(store, contract, f"points-{sha12}-{start // POINTS_PER_ASSET}.json", payload, contract.scan_json_bytes)
+        path, url = put(store, contract, f"points-{sha12}-{start // POINTS_PER_ASSET}.json", payload, contract.scan_json_bytes)
         points_paths.append(path)
         points_urls.append(url)
         if len(points) <= POINTS_PER_ASSET:
@@ -82,7 +89,7 @@ def publish_scan_assets(store: FrameStore, outcome: AuditOutcome, contract: Fire
     evidence_urls: list[str] = []
     for record in outcome.evidence:
         digest = str(record.get("digest", sha12))[:12]
-        path, url = put_fire_asset(store, contract, f"evidence-{digest}.json", record, contract.json_bytes)
+        path, url = put(store, contract, f"evidence-{digest}.json", record, contract.json_bytes)
         evidence_paths.append(path)
         evidence_urls.append(url)
     # Only UNSAT is a contradiction; UNKNOWN/TIMEOUT/ERROR are inconclusive.

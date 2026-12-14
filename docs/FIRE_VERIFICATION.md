@@ -81,3 +81,7 @@ All 1,947 nonempty power checks became compatible when the minimum was omitted. 
 - Layer A bounded-sequence proofs cover sequences up to the stated length universally; the inductive one-step lemmas cover the step properties for arbitrary states. Together with exhaustive finite-domain checks they are strong evidence, but they are not a mechanized induction over unbounded sequences in a proof assistant.
 - S3 listings are eventually consistent; late/revised objects are handled by creation-time ordering and re-audit on new keys, but a scan may briefly appear unavailable before its object lands.
 - Solver timeouts (default 30 s/quantity from the contract) surface as TIMEOUT, never as a verdict.
+
+## Hosted publication
+
+The [paged format](../shared/fire-contract-v2.json) changes delivery only. Both formats use the [same quantity policies and validation rules](../shared/fire-contract-v1.json). Hosted scans reference immutable summary, point and evidence files by relative path. The quantity selector requests only the relevant verification evidence. Use the record's source digest and revision for independent replay. History counts include all retained scans, including those on unloaded pages.

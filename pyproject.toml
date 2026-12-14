@@ -6,16 +6,18 @@ license = "MIT"
 requires-python = ">=3.12,<3.14"
 dependencies = [
   "numpy>=2.0,<3",
-  "Pillow>=11.0",
   "requests>=2.32",
-  "eccodes>=2.43",
-  "eccodeslib==2.48.0.26",
-  "tifffile>=2024.1.0",
   "netCDF4>=1.7,<2",
   "z3-solver>=4.13,<4.15",
 ]
 
 [project.optional-dependencies]
+legacy = [
+  "Pillow>=11.0",
+  "eccodes>=2.43",
+  "eccodeslib==2.48.0.26",
+  "tifffile>=2024.1.0",
+]
 dev = [
   "mypy>=1.18,<2",
   "packaging>=24.2",

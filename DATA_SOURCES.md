@@ -6,7 +6,7 @@ The primary product audits NOAA GOES-19 ABI Fire/Hot Spot Characterization files
 
 > TitanSkies uses preliminary observations that may be delayed, incomplete, inaccurate, retained from an earlier update, or unavailable. Mathematical consistency or contradiction in a file does not establish whether a real-world fire occurred. It is not an emergency alert or medical service. Check source timestamps and official guidance before acting.
 
-The authoritative machine-readable inventory is [`shared/data-sources.json`](shared/data-sources.json). It records owners, runtime host allowlists, attribution, terms, credentials, transformations, freshness limits, and review dates. `python scripts/check_public_release.py` checks that all eight v8 sources plus GOES-19 (fire/v1) are registered and that runtime data URLs use only those declared government hosts.
+The authoritative machine-readable inventory is [`shared/data-sources.json`](shared/data-sources.json). It records owners, runtime host allowlists, attribution, terms, credentials, transformations, freshness limits, and review dates. `python scripts/check_public_release.py` checks that all eight v8 sources plus GOES-19 (local fire/v1 and hosted fire/v2) are registered and that runtime data URLs use only those declared government hosts.
 
 | Source | Product role | Terms and attribution | Credentials |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ The authoritative machine-readable inventory is [`shared/data-sources.json`](sha
 | ECCC AQHI | Canadian AQHI observations | Open Government Licence – Canada; attribute ECCC | None |
 | WFIGS | U.S. reported wildfire incidents | U.S. government public data; item-specific provider terms apply | None |
 | CWFIS | Canadian reported wildfire incidents | Open Government Licence – Canada; attribute NRCan/CWFIS | None |
-| NOAA GOES-19 ABI (`ABI-L2-FDCC`) | Fire/hot-spot characterization observations audited for internal consistency (fire/v1) | U.S. public-domain NOAA data; no endorsement implied | None |
+| NOAA GOES-19 ABI (`ABI-L2-FDCC`) | Fire/hot-spot characterization observations audited for internal consistency (local fire/v1 and hosted fire/v2) | U.S. public-domain NOAA data; no endorsement implied | None |
 
 Legacy v8 note: forecasts are model guidance, not observations. WFIGS and CWFIS incidents do not prove plume origin. Station readings apply only at monitor locations. AirNow AQI remains provider-reported. TitanSkies calculates U.S. EPA NowCast AQI for B.C. ENV and SINAICA PM2.5 concentrations. AQHI remains a separate Canadian scale and is never converted to AQI.
 
