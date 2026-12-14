@@ -9,7 +9,6 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_PERF_DIAGNOSTICS: process.env.NEXT_PUBLIC_PERF_DIAGNOSTICS ?? "0",
   },
-  transpilePackages: ["three", "@react-three/fiber", "@react-three/drei"],
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   async redirects() {
     return [{ source: "/fire", destination: "/", permanent: true }];

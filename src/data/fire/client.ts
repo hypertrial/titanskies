@@ -1,4 +1,19 @@
-import { fetchJson } from "../contextClient";
+export async function fetchJson<T>(url: string, { allowHttpError = false } = {}): Promise<T> {
+  const controller = new AbortController();
+  const deadline = setTimeout(() => controller.abort(), 15_000);
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok && !allowHttpError) throw new Error(`Failed to fetch ${url}`);
+    const type = response.headers?.get?.("content-type") ?? "";
+    if (type.includes("text/html")) throw new Error("Unexpected HTML response");
+    return await response.json() as T;
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error("Current data request timed out. Please try again.");
+    throw error;
+  } finally {
+    clearTimeout(deadline);
+  }
+}
 import { fireStatusUrl, isFireEvidence, isFireManifest, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary } from "./schema";
 import type { FireManifest, FirePointer, FireScanDetails, FireScanEntry, FireStatus } from "./types";
 

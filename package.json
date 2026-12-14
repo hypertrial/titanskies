@@ -42,12 +42,9 @@
     "ingest:legacy:once": "./scripts/run_python.sh scripts/watch_context.py --once"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.4.2",
     "next": "16.5.1",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "three": "^0.180.0"
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
