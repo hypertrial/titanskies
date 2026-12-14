@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   agentRules: false,
+  experimental: {
+    // next dev otherwise appends an agent-upgrade block to AGENTS.md,
+    // dirtying the checkout and failing the release verification gate.
+    agentUpgrade: false,
+  },
   poweredByHeader: false,
   output: process.env.VERCEL ? undefined : "standalone",
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
