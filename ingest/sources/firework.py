@@ -16,7 +16,7 @@ from ingest.forecast_native_cache import GeographicGrid, NativeField
 from ingest.forecast_palette import KG_PER_UG
 from ingest.forecast_raster import BASE_RASTER_GRID, RasterGrid
 from ingest.perf import timed_provider_phase
-from ingest.sources.context_http import firework_bytes, get
+from ingest.sources.context_http import FIREWORK_HOSTS, firework_bytes, get
 from ingest.sources.context_raster import validated_png
 
 FIREWORK_URL = "https://www.weather.gc.ca/firework/"
@@ -236,6 +236,7 @@ def fetch_firework_native_hour(settings: Settings, model_run: str, valid: str) -
 def discover_firework(settings: Settings) -> tuple[str, list[str]]:
     capabilities = get(
         settings.firework_wms_url,
+        hosts=FIREWORK_HOSTS,
         params={
             "SERVICE": "WMS",
             "REQUEST": "GetCapabilities",

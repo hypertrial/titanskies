@@ -8,6 +8,7 @@ export const MANIFEST_PATH = new RegExp(`^context/manifests/(${ASSET_HASH})\\.js
 export const ASSET_PATH = new RegExp(`^context/assets/${ASSET_HASH}/${ASSET_NAME}\\.(?:json|png)$`);
 
 export const JSON_MAX_BYTES = Math.max(contract.assetBudgets.jsonBytes, contract.assetBudgets.monitorJsonBytes);
+export const CONTEXT_JSON_MAX_BYTES = contract.assetBudgets.jsonBytes;
 export const PNG_MAX_BYTES = contract.assetBudgets.rasterBytes;
 
 export type PublishedContextPointer = {

@@ -205,6 +205,18 @@ def fetch(
     raise last_error or RuntimeError("request failed")
 
 
+def _content_length_exceeds(value: str, max_bytes: int) -> bool:
+    """True only for a parsable Content-Length above the cap.
+
+    Malformed values are ignored: streamed byte counting still enforces
+    max_bytes, so a bad header cannot crash the fetch or bypass the cap.
+    """
+    try:
+        return int(value) > max_bytes
+    except (TypeError, ValueError):
+        return False
+
+
 def _request(
     url: str,
     *,
@@ -268,7 +280,7 @@ def _request(
                     )
                 allowed_host(response.url, hosts)
                 content_length = response.headers.get("Content-Length")
-                if content_length and int(content_length) > max_bytes:
+                if content_length and _content_length_exceeds(content_length, max_bytes):
                     raise RuntimeError(f"response exceeds {max_bytes} bytes")
                 chunks: list[bytes] = []
                 size = 0

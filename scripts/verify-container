@@ -14,7 +14,7 @@ project=titanskies-verify-$$
 version=verify-$$
 port=${TITANSKIES_VERIFY_PORT:-18080}
 cleanup() {
-  TITANSKIES_VERSION=$version TITANSKIES_PORT=$port CONTEXT_SOURCE=demo \
+  TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
     compose --project-name "$project" down --volumes --remove-orphans >/dev/null 2>&1 || true
 }
 trap cleanup EXIT HUP INT TERM
@@ -23,25 +23,31 @@ if [ "${GITHUB_ACTIONS:-}" = true ]; then
   docker buildx build --pull --load \
     --cache-from type=gha --cache-to type=gha,mode=max \
     --tag "ghcr.io/hypertrial/titanskies:$version" .
-  TITANSKIES_VERSION=$version TITANSKIES_PORT=$port CONTEXT_SOURCE=demo \
-    compose --project-name "$project" up --detach --no-build
 else
   TITANSKIES_VERSION=$version compose --project-name "$project" build --pull
-  TITANSKIES_VERSION=$version TITANSKIES_PORT=$port CONTEXT_SOURCE=demo \
-    compose --project-name "$project" up --detach
 fi
+
+# Seed the data volume with the bundled synthetic fire demo (hermetic: no
+# live NOAA calls), then start only the web service against it.
+TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
+  compose --project-name "$project" run --rm --no-deps -T fire-ingest \
+    .venv/bin/python scripts/seed_fire_demo.py
+TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
+  compose --project-name "$project" up --detach --no-build web
 
 . scripts/lib/wait-for-health.sh
 check_web_health() {
-  TITANSKIES_VERSION=$version TITANSKIES_PORT=$port CONTEXT_SOURCE=demo \
+  TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
     compose --project-name "$project" exec --no-TTY web node -e \
-      "Promise.all([fetch('http://127.0.0.1:8080/api/healthz'),fetch('http://127.0.0.1:8080/api/context-health?expectedVersion=8')]).then(r=>process.exit(r.every(x=>x.ok)?0:1)).catch(()=>process.exit(1))"
+      "Promise.all([fetch('http://127.0.0.1:8080/api/healthz'),fetch('http://127.0.0.1:8080/api/fire-data')]).then(r=>process.exit(r.every(x=>x.ok)?0:1)).catch(()=>process.exit(1))"
 }
 if ! wait_for_health check_web_health; then
-  compose --project-name "$project" logs web ingest >&2
+  compose --project-name "$project" logs web fire-ingest >&2
   exit 1
 fi
-python_version=$(TITANSKIES_VERSION=$version TITANSKIES_PORT=$port CONTEXT_SOURCE=demo \
+TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
+  compose --project-name "$project" exec --no-TTY web .venv/bin/python scripts/check-publication.py --fire
+python_version=$(TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
   compose --project-name "$project" exec --no-TTY web .venv/bin/python --version)
 case "${python_version#Python }" in
   3.12*) ;;
@@ -52,4 +58,3 @@ case "${python_version#Python }" in
 esac
 docker image inspect "ghcr.io/hypertrial/titanskies:$version" --format '{{.Architecture}}' >/dev/null
 printf 'container and Compose smoke passed\n'
-

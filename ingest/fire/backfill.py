@@ -42,10 +42,15 @@ def discover_range(
     return [seen[key] for key in sorted(seen)]
 
 
-def _load_resume_rows(resume_path: Path | None) -> dict[str, dict[str, Any]]:
+def _load_resume_rows(resume_path: Path | None) -> tuple[dict[str, dict[str, Any]], set[str]]:
+    """Return completed rows and keys whose last recorded attempt errored.
+
+    Later lines win, so a retried key supersedes its earlier error row.
+    """
     rows: dict[str, dict[str, Any]] = {}
+    retry_keys: set[str] = set()
     if resume_path is None or not resume_path.is_file():
-        return rows
+        return rows, retry_keys
     for line in resume_path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line:
@@ -55,8 +60,13 @@ def _load_resume_rows(resume_path: Path | None) -> dict[str, dict[str, Any]]:
         except json.JSONDecodeError:
             continue
         if isinstance(row, dict) and isinstance(row.get("key"), str):
-            rows[row["key"]] = row
-    return rows
+            if row.get("error"):
+                rows.pop(row["key"], None)
+                retry_keys.add(row["key"])
+            else:
+                rows[row["key"]] = row
+                retry_keys.discard(row["key"])
+    return rows, retry_keys
 
 
 def _fraction_or_none(value: Fraction | None) -> str | None:
@@ -70,10 +80,13 @@ def _audit_object(
     cache_dir: Path,
     git_revision: str,
     downloader: Callable[..., tuple[Path, str]] | None,
+    force_download: bool = False,
 ) -> dict[str, Any]:
     destination = cache_dir / Path(obj.key).name
     cache_dir.mkdir(parents=True, exist_ok=True)
-    if destination.is_file() and obj.size and destination.stat().st_size == obj.size:
+    if force_download and destination.is_file():
+        destination.unlink()
+    if not force_download and destination.is_file() and obj.size and destination.stat().st_size == obj.size:
         path = destination
     else:
         download_fn = downloader or (lambda url, dest, contract_arg: download_object(url, dest, contract_arg))
@@ -136,7 +149,7 @@ def backfill_range(
 ) -> dict[str, Any]:
     """Audit every discovered scan in [start, end], resumably, with a report."""
     objects = discover_range(contract, start=start, end=end, lister=lister)
-    rows_by_key = _load_resume_rows(resume_path)
+    rows_by_key, retry_keys = _load_resume_rows(resume_path)
     if resume_path is not None:
         resume_path.parent.mkdir(parents=True, exist_ok=True)
     resume_handle = resume_path.open("a", encoding="utf-8") if resume_path is not None else None
@@ -148,7 +161,14 @@ def backfill_range(
             if max_scans is not None and processed_new >= max_scans:
                 break
             try:
-                row = _audit_object(obj, contract, cache_dir=cache_dir, git_revision=git_revision, downloader=downloader)
+                row = _audit_object(
+                    obj,
+                    contract,
+                    cache_dir=cache_dir,
+                    git_revision=git_revision,
+                    downloader=downloader,
+                    force_download=obj.key in retry_keys,
+                )
             except Exception as error:  # noqa: BLE001 - record and continue the sweep
                 row = {
                     "key": obj.key,

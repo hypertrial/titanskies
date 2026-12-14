@@ -39,6 +39,7 @@ VERCEL_ADAPTER_FILES = {
     "ingest/auth.py",
     "ingest/blob_store.py",
     "ingest/config.py",
+    "ingest/context_contracts.py",
     "scripts/check_public_release.py",
     "src/server/blobData.ts",
     "vercel.json",

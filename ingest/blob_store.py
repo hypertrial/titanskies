@@ -14,7 +14,7 @@ import requests
 from requests.adapters import HTTPAdapter
 
 from ingest.config import Settings
-from ingest.http import USER_AGENT
+from ingest.http import USER_AGENT, _content_length_exceeds
 from ingest.perf import bounded_timeout, current_metrics, record_storage
 from ingest.store import (
     DEFAULT_GET_MAX_BYTES,
@@ -127,7 +127,7 @@ def _retrying_request(
 
 def _read_limited(response: requests.Response, max_bytes: int) -> bytes:
     content_length = response.headers.get("Content-Length")
-    if content_length and int(content_length) > max_bytes:
+    if content_length and _content_length_exceeds(content_length, max_bytes):
         raise RuntimeError(f"blob response exceeds {max_bytes} bytes")
     chunks: list[bytes] = []
     size = 0
@@ -202,6 +202,8 @@ class BlobFrameStore:
                 record_storage("read")
                 return None
             response.raise_for_status()
+            if 300 <= response.status_code < 400:
+                raise RuntimeError(f"unexpected Blob response status {response.status_code}")
             body = _read_limited(response, max_bytes)
             record_storage("read", bytes_in=len(body))
             return body
@@ -274,6 +276,8 @@ class BlobFrameStore:
             if response.status_code == 404:
                 return None
             response.raise_for_status()
+            if 300 <= response.status_code < 400:
+                raise RuntimeError(f"unexpected Blob response status {response.status_code}")
             value = json.loads(_read_limited(response, 2 * 1024 * 1024))
             if not isinstance(value, dict):
                 raise ValueError("invalid authoritative JSON")

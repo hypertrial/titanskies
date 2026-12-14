@@ -42,6 +42,21 @@ describe("local publication reader", () => {
     await expect(readLocalDataFile(["context", "latest.xml"])).resolves.toBeNull();
   });
 
+  it("enforces the 750KB json budget on manifests but the monitor budget on assets", async () => {
+    const directory = await createDataDir();
+    const oversized = JSON.stringify({ padding: "x".repeat(800_000) });
+    const digest = createHash("sha256").update(oversized).digest("hex").slice(0, 20);
+    await mkdir(path.join(directory, "context/manifests"), { recursive: true });
+    await mkdir(path.join(directory, `context/assets/${digest}`), { recursive: true });
+    await writeFile(path.join(directory, `context/manifests/${digest}.json`), oversized, "utf8");
+    await writeFile(path.join(directory, `context/assets/${digest}/monitors.json`), oversized, "utf8");
+    await expect(readLocalDataFile(["context", "manifests", `${digest}.json`])).resolves.toBeNull();
+    await expect(readLocalDataFile(["context", "assets", digest, "monitors.json"])).resolves.toMatchObject({
+      contentType: "application/json",
+      immutable: true,
+    });
+  });
+
   it("rejects traversal, symlinks, directories, and oversized files", async () => {
     const directory = await createDataDir();
     await mkdir(path.join(directory, "context/manifests"), { recursive: true });

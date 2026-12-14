@@ -1567,3 +1567,4 @@ button:focus-visible, input:focus-visible, a:focus-visible, dialog:focus-visible
 .fire-findings li { margin-bottom: var(--space-1); overflow-wrap: anywhere; }
 .fire-footer { max-width: 1440px; margin: var(--space-4) auto 0; }
 @media (max-width: 900px) { .fire-layout { grid-template-columns: 1fr; } .fire-explorer { padding: var(--space-3); } }
+.fire-map-point:focus { stroke: #ffffff; stroke-width: 2.5; outline: none; }

@@ -35,21 +35,19 @@ export default defineConfig({
       NEXT_PUBLIC_CONTEXT_URL: "/demo/context/latest.json",
       NEXT_PUBLIC_FIRE_URL: "/demo/fire/latest.json",
     },
-    // Static demo JSON is served as soon as Next is listening. Waiting on `/`
-    // compiles the globe page (three + r3f + drei) and can exceed 2 minutes.
-    url: `${e2eBaseUrl}/demo/context/latest.json`,
+    // Static demo JSON is served as soon as Next is listening.
+    url: `${e2eBaseUrl}/demo/fire/latest.json`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
   projects: [
     {
       name: "chromium",
-      testIgnore: /mobile-webkit\.spec\.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "mobile-webkit",
-      testMatch: /mobile-webkit\.spec\.ts/,
+      testMatch: /fire-demo\.spec\.ts$/,
       use: { ...devices["iPhone 13"] },
     },
   ],

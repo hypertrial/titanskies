@@ -60,6 +60,8 @@ class FireContract:
     discovery_lookback_hours: int
     stale_after_minutes: int
     max_download_bytes: int
+    download_timeout_seconds: int
+    max_retries: int
     manifest_json_bytes: int
     scan_json_bytes: int
     json_bytes: int
@@ -125,6 +127,8 @@ def load_contract(path: Path | None = None) -> FireContract:
         discovery_lookback_hours=int(ingest["discoveryLookbackHours"]),
         stale_after_minutes=int(ingest["staleAfterMinutes"]),
         max_download_bytes=int(ingest["maxDownloadBytes"]),
+        download_timeout_seconds=int(ingest.get("downloadTimeoutSeconds", 120)),
+        max_retries=int(ingest.get("maxRetries", 2)),
         manifest_json_bytes=int(budgets["manifestJsonBytes"]),
         scan_json_bytes=int(budgets["scanJsonBytes"]),
         json_bytes=int(budgets["jsonBytes"]),

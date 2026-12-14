@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { blobBaseUrl, blobManifestValid, isBlobContextPointer } from "./blobData";
 
@@ -12,6 +12,14 @@ describe("Blob publication validation", () => {
     "https://store.public.blob.vercel-storage.com/path",
     "https://blob.vercel-storage.com.attacker.example",
   ])("rejects unsafe base URL %s", (value) => expect(blobBaseUrl(value)).toBeNull());
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("requires the exact configured Blob store when BLOB_STORE_ID is set", () => {
+    vi.stubEnv("BLOB_STORE_ID", "mystore");
+    expect(blobBaseUrl("https://mystore.public.blob.vercel-storage.com")).toBe("https://mystore.public.blob.vercel-storage.com");
+    expect(blobBaseUrl("https://otherstore.public.blob.vercel-storage.com")).toBeNull();
+  });
 
   it("checks pointer origin, content hash, and asset origin", () => {
     const value = { version: 8, textureUrl: `${base}/context/assets/0123456789abcdef0123/best.png` };

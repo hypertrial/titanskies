@@ -168,9 +168,12 @@ def _scalar_count(dataset: Any, var_name: str) -> int | None:
     var = dataset.variables[var_name]
     var.set_auto_maskandscale(False)
     try:
-        return int(np.asarray(var[...]).reshape(-1)[0])
-    except (ValueError, IndexError):
+        value = float(np.asarray(var[...]).reshape(-1)[0])
+    except (ValueError, IndexError, TypeError):
         return None
+    if not math.isfinite(value):
+        return None
+    return int(value)
 
 
 def _iso_from_t(dataset: Any) -> str | None:
@@ -180,7 +183,9 @@ def _iso_from_t(dataset: Any) -> str | None:
     var.set_auto_maskandscale(False)
     try:
         seconds = float(np.asarray(var[...]).reshape(-1)[0])
-    except (ValueError, IndexError):
+    except (ValueError, IndexError, TypeError):
+        return None
+    if not math.isfinite(seconds):
         return None
     moment = EPOCH + timedelta(seconds=seconds)
     return moment.isoformat(timespec="milliseconds").replace("+00:00", "Z")

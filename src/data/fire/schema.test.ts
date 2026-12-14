@@ -42,6 +42,11 @@ describe("fire schema", () => {
     expect(fireStatusUrl("/elsewhere.json")).toBe("");
   });
 
+  it("rejects summaries with null findings entries", () => {
+    expect(isFireSummary({ ...summary, findings: [null] })).toBe(false);
+    expect(isFireSummary(summary)).toBe(true);
+  });
+
   it("rejects points assets with non-string quantity values", () => {
     expect(isFirePointsAsset({
       count: 1,
@@ -53,6 +58,11 @@ describe("fire schema", () => {
       total: 1,
       points: [{ row: 0, col: 0, lat: 1, lon: 2, mask: 10, dqf: 0, values: { temperature: "5", area: "1", power: null } }],
     })).toBe(true);
+    expect(isFirePointsAsset({
+      count: 1,
+      total: 1,
+      points: [{ row: 0, col: 0, lat: 1, lon: 2, mask: {}, dqf: 0, values: { temperature: "5", area: "1", power: "1" } }],
+    })).toBe(false);
   });
 
   it("rejects malformed manifests", () => {

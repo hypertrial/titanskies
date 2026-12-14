@@ -28,8 +28,14 @@ def object_url(contract: FireContract, key: str) -> str:
     return f"{contract.archive_base_url}/{key.lstrip('/')}"
 
 
-def _timestamp_from_match(match: re.Match[str]) -> datetime:
+def _timestamp_from_match(match: re.Match[str]) -> datetime | None:
     year, day_of_year, hour, minute, second, tenths = (int(group) for group in match.groups())
+    # Validate ranges instead of letting timedelta roll invalid fields over
+    # into a plausible-looking wrong date.
+    leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+    max_day_of_year = 366 if leap else 365
+    if not (1 <= day_of_year <= max_day_of_year and hour <= 23 and minute <= 59 and second <= 59):
+        return None
     base = datetime(year, 1, 1, tzinfo=UTC)
     return base + timedelta(days=day_of_year - 1, hours=hour, minutes=minute, seconds=second, microseconds=tenths * 100000)
 
@@ -50,16 +56,16 @@ def download_object(
     contract: FireContract,
     *,
     expected_sha256: str | None = None,
-    timeout_seconds: int = 120,
-    retries: int = 2,
+    timeout_seconds: int | None = None,
+    retries: int | None = None,
 ) -> tuple[Path, str]:
     """Download via the shared secure HTTP client; verify SHA-256 when given."""
     data = fetch(
         url,
         hosts=frozenset({contract.host}),
-        timeout=timeout_seconds,
+        timeout=contract.download_timeout_seconds if timeout_seconds is None else timeout_seconds,
         max_bytes=contract.max_download_bytes,
-        retries=retries,
+        retries=contract.max_retries if retries is None else retries,
     )
     digest = sha256_bytes(data)
     if expected_sha256 is not None and digest != expected_sha256:

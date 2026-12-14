@@ -106,6 +106,8 @@ export function FireExplorer() {
       return;
     }
     let cancelled = false;
+    setDetails(null);
+    setSelectedPoint(null);
     setDetailsError(null);
     loadScanDetails(selectedEntry)
       .then((loaded) => {

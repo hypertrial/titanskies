@@ -31,6 +31,7 @@ COPY --from=build --chown=node:node /app/scripts/run-web.mjs /app/scripts/run-we
 COPY --from=build --chown=node:node /app/scripts/run_python.sh /app/scripts/run_python.sh
 COPY --from=build --chown=node:node /app/scripts/watch_context.py /app/scripts/watch_context.py
 COPY --from=build --chown=node:node /app/scripts/watch_fire.py /app/scripts/watch_fire.py
+COPY --from=build --chown=node:node /app/scripts/seed_fire_demo.py /app/scripts/seed_fire_demo.py
 COPY --from=build --chown=node:node /app/scripts/check-publication.py /app/scripts/check-publication.py
 COPY --from=build --chown=node:node /app/shared /app/shared
 USER node

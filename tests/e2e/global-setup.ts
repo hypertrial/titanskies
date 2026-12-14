@@ -10,8 +10,8 @@ export default async function globalSetup() {
   try {
     const page = await browser.newPage();
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 120_000 });
-    await page.getByTestId("loading-state").waitFor({ state: "hidden", timeout: 120_000 });
-    await page.locator("canvas").waitFor({ state: "visible", timeout: 120_000 });
+    await page.getByRole("heading", { name: "Satellite data verification" }).waitFor({ state: "visible", timeout: 120_000 });
+    await page.getByRole("button", { name: /2026-05-25 09:36:18 UTC/ }).waitFor({ state: "visible", timeout: 120_000 });
   } finally {
     await browser.close();
   }

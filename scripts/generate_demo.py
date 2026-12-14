@@ -46,8 +46,9 @@ def main() -> None:
         print("demo publication present")
         return
 
-    if out.exists():
-        shutil.rmtree(out)
+    # Scope regeneration to the v8 context tree: public/demo also carries the
+    # fire/v1 demo publication, which this generator must not delete.
+    shutil.rmtree(out / "context", ignore_errors=True)
     settings = Settings(
         context_source="demo",
         local_frame_dir=out,

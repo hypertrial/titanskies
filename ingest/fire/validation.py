@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from fractions import Fraction
 
 from ingest.fire.observations import INVALID, MISSING, ScanObservation, VariableMeta, float32_half_ulp
@@ -64,9 +64,12 @@ def _parse_time(value: str | None) -> datetime | None:
     if not value:
         return None
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         return None
+    # File attributes are untrusted: normalize naive timestamps to UTC so
+    # comparisons never mix naive and aware datetimes.
+    return parsed if parsed.tzinfo is not None else parsed.replace(tzinfo=UTC)
 
 
 def stat_tolerance(meta: VariableMeta, recomputed: Fraction, reported: Fraction, *, is_mean: bool, count: int) -> Fraction:
@@ -212,7 +215,7 @@ def validate_observation(
     start = _parse_time(observation.scan_start)
     end = _parse_time(observation.scan_end)
     sensing = _parse_time(observation.sensing_time)
-    timestamps_ok = bool(start is not None and end is not None and start < end and (sensing is None or start <= sensing <= end))
+    timestamps_ok = bool(start is not None and end is not None and sensing is not None and start < end and start <= sensing <= end)
     results.append(
         RuleResult(
             rules[3],
@@ -238,19 +241,20 @@ def validate_observation(
     results.append(RuleResult(rules[5], None, PASS if dqf_ok else FAIL, f"fire-pixel DQF values within declared 0..5: {dqf_ok}"))
 
     for name, policy in contract.policy.quantities.items():
-        bad_refs = tuple(
-            f"{pixel.row}:{pixel.col}"
+        bad_pixels = [
+            pixel
             for pixel in observation.pixels
             if pixel.mask in policy.eligible_mask
             and pixel.dqf in policy.eligible_dqf
             and pixel.values[name].classification in {MISSING, INVALID}
-        )[:20]
+        ]
+        bad_refs = tuple(f"{pixel.row}:{pixel.col}" for pixel in bad_pixels)[:20]
         results.append(
             RuleResult(
                 rules[6],
                 name,
                 FAIL if bad_refs else PASS,
-                f"{name}: eligible-mask/DQF pixels with missing/invalid values: {len(bad_refs)}"
+                f"{name}: eligible-mask/DQF pixels with missing/invalid values: {len(bad_pixels)}"
                 + (f" first={','.join(bad_refs)}" if bad_refs else ""),
                 pixel_refs=bad_refs,
             )

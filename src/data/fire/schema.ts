@@ -80,7 +80,9 @@ export function isFireManifest(value: unknown): value is FireManifest {
     && typeof entry.status === "string"
     && (entry.scanStart === null || isIso(entry.scanStart))
     && typeof entry.sourceUrl === "string"
-    && (entry.summaryPath === null || isAssetPath(entry.summaryPath))
+    && (entry.summaryPath === null || entry.summaryPath === undefined || isAssetPath(entry.summaryPath))
+    && (entry.summaryUrl === null || entry.summaryUrl === undefined || typeof entry.summaryUrl === "string")
+    && (entry.firePixelCount === undefined || entry.firePixelCount === null || (typeof entry.firePixelCount === "number" && Number.isInteger(entry.firePixelCount) && entry.firePixelCount >= 0))
     && isAssetPathList(entry.pointsPaths)
     && isAssetPathList(entry.evidencePaths)
     && isStringList(entry.pointsUrls)
@@ -99,7 +101,14 @@ export function isFireSummary(value: unknown): value is FireSummary {
     }
     if (typeof item.verification !== "string") return false;
   }
-  return isRecord(value.source) && typeof value.source.sha256 === "string" && Array.isArray(value.findings);
+  return isRecord(value.source)
+    && typeof value.source.sha256 === "string"
+    && Array.isArray(value.findings)
+    && value.findings.every((finding) => isRecord(finding)
+      && typeof finding.rule === "string"
+      && typeof finding.message === "string"
+      && (finding.quantity === null || typeof finding.quantity === "string")
+      && typeof finding.status === "string");
 }
 
 export function isFirePointsAsset(value: unknown): value is FirePointsAsset {
@@ -110,6 +119,8 @@ export function isFirePointsAsset(value: unknown): value is FirePointsAsset {
     && value.points.every((point) => isRecord(point)
       && Number.isInteger(point.row)
       && Number.isInteger(point.col)
+      && Number.isInteger(point.mask)
+      && Number.isInteger(point.dqf)
       && (point.lat === null || (typeof point.lat === "number" && Number.isFinite(point.lat)))
       && (point.lon === null || (typeof point.lon === "number" && Number.isFinite(point.lon)))
       && isRecord(point.values)

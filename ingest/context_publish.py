@@ -17,6 +17,7 @@ from ingest.context_contracts import (
     CONTEXT_JSON_BUDGET_BYTES,
     CONTEXT_RASTER_BUDGET_BYTES,
     MONITOR_JSON_BUDGET_BYTES,
+    _require_asset_url,
     iso_utc,
     validate_context_manifest,
 )
@@ -113,6 +114,8 @@ def _blob_store(store: FrameStore) -> bool:
 
 
 def put_asset(store: FrameStore, name: str, data: bytes, content_type: str, budget: int | None = None) -> str:
+    if not _ASSET_NAME.fullmatch(name):
+        raise ValueError(f"invalid asset name {name!r}")
     limit = budget if budget is not None else (CONTEXT_RASTER_BUDGET_BYTES if content_type == "image/png" else CONTEXT_JSON_BUDGET_BYTES)
     if len(data) > limit:
         raise ValueError(f"{name} exceeds {limit} bytes")
@@ -219,22 +222,43 @@ def seed_asset_memo(store: FrameStore, previous: dict[str, Any] | None, *, worke
 
 
 def previous_context(store: FrameStore) -> tuple[dict[str, Any] | None, str | None]:
+    """Load the previous publication only if pointer and manifest fully validate.
+
+    Mirrors the TS serving layer and scripts/check-publication.py: pointer
+    version, manifest URL, updatedAt, and the manifest filename digest must
+    all match the stored bytes before the manifest is trusted as last-good.
+    """
     pointer = load_json(store, CONTEXT_LATEST_PATH)
-    if not pointer:
+    if not pointer or not isinstance(pointer, dict):
         return None, None
     path = pointer.get("manifestPath")
     if not isinstance(path, str) or not _MANIFEST_PATH.fullmatch(path):
         return None, None
     try:
-        previous = load_json(store, path)
-        if previous is not None:
-            validate_context_manifest(previous)
+        if pointer.get("version") != 8:
+            return None, path
+        manifest_url = pointer.get("manifestUrl")
+        if not isinstance(manifest_url, str) or not (manifest_url == path or manifest_url.endswith(f"/{path}")):
+            return None, path
+        updated_at = pointer.get("updatedAt")
+        if not isinstance(updated_at, str):
+            return None, path
+        datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
+        encoded = store.get_bytes(path, max_bytes=CONTEXT_JSON_BUDGET_BYTES)
+        if encoded is None:
+            return None, path
+        digest = path.split("/")[2][: -len(".json")]
+        if hashlib.sha256(encoded).hexdigest()[:20] != digest:
+            return None, path
+        previous = json.loads(encoded.decode("utf-8"))
+        validate_context_manifest(previous)
         return previous, path
-    except ValueError:
+    except (ValueError, TypeError, UnicodeDecodeError):
         return None, path
 
 
 _ASSET_PATH = re.compile(r"^context/assets/[0-9a-f]{20}/[A-Za-z0-9._-]+$")
+_ASSET_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*\.(?:json|png)$")
 _MANIFEST_PATH = re.compile(r"^context/manifests/[0-9a-f]{20}\.json$")
 
 
@@ -282,6 +306,12 @@ def publish_integrated_frames(store: FrameStore, frames: list[dict[str, Any]]) -
 
 def publish_integrated_frame(store: FrameStore, frame: dict[str, Any]) -> dict[str, Any]:
     if frame.get("textureUrl") and frame.get("sourceMaskUrl") and "texturePng" not in frame:
+        _require_asset_url(frame.get("textureUrl"), "reused texture")
+        _require_asset_url(frame.get("sourceMaskUrl"), "reused source mask")
+        for tile in frame.get("detailTiles") or []:
+            if isinstance(tile, dict):
+                _require_asset_url(tile.get("textureUrl"), "reused detail texture")
+                _require_asset_url(tile.get("sourceMaskUrl"), "reused detail source mask")
         metrics = current_metrics()
         if metrics and frame.get("detailTiles"):
             metrics.increment("detail_tiles_reused", len(frame["detailTiles"]))

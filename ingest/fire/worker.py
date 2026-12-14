@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from ingest.fire.discovery import discover_window
-from ingest.fire.download import download_object, scan_start_from_key, sha256_file
+from ingest.fire.download import creation_from_key, download_object, scan_start_from_key, sha256_file
 from ingest.fire.pipeline import audit_path
 from ingest.fire.policies import FireContract
 from ingest.fire.publish import (
@@ -31,7 +31,7 @@ def _load_checkpoint(path: Path) -> dict[str, Any]:
         return {"version": 1, "processed": {}, "entries": [], "dirty": True}
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return {"version": 1, "processed": {}, "entries": [], "dirty": True}
     if not isinstance(payload, dict):
         return {"version": 1, "processed": {}, "entries": [], "dirty": True}
@@ -50,10 +50,23 @@ def _write_checkpoint(path: Path, payload: dict[str, Any], *, now: datetime) -> 
 
 
 def _upsert_entry(entries: list[dict[str, Any]], entry: dict[str, Any]) -> None:
+    """Upsert by scanStart, keeping the newest creation revision.
+
+    Objects are processed newest-first for freshness, so a plain
+    last-write-wins upsert would let an older revision overwrite the newest
+    one. Compare creationTime (ISO strings sort chronologically at equal
+    precision) and keep the later revision; missing means earliest.
+    """
     scan_start = entry.get("scanStart")
     for index, existing in enumerate(entries):
         if existing.get("scanStart") == scan_start and scan_start is not None:
-            entries[index] = entry
+            new_creation = _parse_iso(entry.get("creationTime") if isinstance(entry.get("creationTime"), str) else None)
+            old_creation = _parse_iso(existing.get("creationTime") if isinstance(existing.get("creationTime"), str) else None)
+            if new_creation is not None and old_creation is not None:
+                if new_creation >= old_creation:
+                    entries[index] = entry
+            elif str(entry.get("creationTime") or "") >= str(existing.get("creationTime") or ""):
+                entries[index] = entry
             return
     entries.append(entry)
 
@@ -147,13 +160,17 @@ def run_fire_ingest(
     # checkpoint does not grow without bound over months of polling.
     _lookback = lookback_hours if lookback_hours is not None else contract.discovery_lookback_hours
     _cutoff = moment - timedelta(hours=_lookback + 48)
-    for _key in [
-        k
-        for k, rec in list(processed_map.items())
-        if isinstance(rec, dict)
-        and (parsed := _parse_iso(rec.get("scanStart") if isinstance(rec.get("scanStart"), str) else None)) is not None
-        and parsed < _cutoff
-    ]:
+
+    def _record_stamp(rec: Any) -> datetime | None:
+        if not isinstance(rec, dict):
+            return None
+        for field in ("processedAt", "scanStart"):
+            value = rec.get(field)
+            if isinstance(value, str) and (parsed := _parse_iso(value)) is not None:
+                return parsed
+        return None
+
+    for _key in [k for k, rec in list(processed_map.items()) if (stamp := _record_stamp(rec)) is not None and stamp < _cutoff]:
         del processed_map[_key]
     try:
         previous_manifest, previous_path = load_previous_fire_manifest(store, contract)
@@ -182,27 +199,33 @@ def run_fire_ingest(
                 skipped += 1
                 continue
             attempts = int(record.get("attempts") or 0) + 1 if isinstance(record, dict) else 1
+            downloaded_digest: str | None = None
             try:
                 destination = cache_dir / Path(obj.key).name
                 cache_dir.mkdir(parents=True, exist_ok=True)
                 expected_sha = record.get("sha256") if isinstance(record, dict) else None
+                previously_failed = isinstance(record, dict) and record.get("status") == "failed"
                 if (
-                    destination.is_file()
+                    not previously_failed
+                    and destination.is_file()
                     and obj.size
                     and destination.stat().st_size == obj.size
                     and (not isinstance(expected_sha, str) or sha256_file(destination) == expected_sha)
                 ):
                     path = destination
                 else:
-                    path, _digest = download_fn(obj.url, destination, contract)
+                    path, downloaded_digest = download_fn(obj.url, destination, contract)
                 outcome = audit_path(path, source_url=obj.url, contract=contract, git_revision=git_revision)
                 entry = publish_scan_assets(store, outcome, contract)
+                creation = creation_from_key(obj.key)
+                entry["creationTime"] = iso_utc(creation) if creation is not None else outcome.observation.created
                 _upsert_entry(entries, entry)
                 processed_map[obj.key] = {
                     "status": "ok",
                     "sha256": outcome.observation.sha256,
                     "attempts": attempts,
                     "scanStart": entry.get("scanStart"),
+                    "processedAt": iso_utc(moment),
                 }
                 checkpoint["entries"] = entries
                 checkpoint["dirty"] = True
@@ -210,10 +233,12 @@ def run_fire_ingest(
             except Exception as error:  # noqa: BLE001 - one bad object must not stop the sweep
                 failed += 1
                 scan_start = scan_start_from_key(obj.key)
+                creation = creation_from_key(obj.key)
                 _upsert_entry(
                     entries,
                     {
                         "status": "unavailable",
+                        "creationTime": iso_utc(creation) if creation is not None else None,
                         "scanStart": iso_utc(scan_start) if scan_start else None,
                         "sourceUrl": obj.url,
                         "sha256": None,
@@ -224,7 +249,14 @@ def run_fire_ingest(
                         "contradictions": [],
                     },
                 )
-                processed_map[obj.key] = {"status": "failed", "attempts": attempts, "error": str(error)[:500]}
+                processed_map[obj.key] = {
+                    "status": "failed",
+                    "attempts": attempts,
+                    "error": str(error)[:500],
+                    "sha256": downloaded_digest,
+                    "scanStart": iso_utc(scan_start) if scan_start else None,
+                    "processedAt": iso_utc(moment),
+                }
                 checkpoint["entries"] = entries
                 checkpoint["dirty"] = True
             _write_checkpoint(checkpoint_path, checkpoint, now=moment)

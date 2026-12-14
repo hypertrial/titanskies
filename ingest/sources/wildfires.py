@@ -9,7 +9,7 @@ from PIL import Image
 
 from ingest.config import Settings
 from ingest.context_contracts import CONTEXT_HEIGHT, CONTEXT_WIDTH, DISPLAY_BOUNDS, FIREWORK_BBOX, in_display_bounds, iso_utc
-from ingest.sources.context_http import get
+from ingest.sources.context_http import CWFIS_HOSTS, WFIGS_HOSTS, get
 from ingest.sources.context_raster import clip_ring, image_png, validated_png
 
 WFIGS_URL = "https://data-nifc.opendata.arcgis.com/"
@@ -47,6 +47,7 @@ def _arcgis_feature_pages(url: str, params: dict[str, Any], *, out_fields: str, 
     while True:
         payload = get(
             url,
+            hosts=WFIGS_HOSTS,
             params={
                 **params,
                 "outFields": out_fields,
@@ -267,7 +268,7 @@ def fetch_cwfis(
         "srsName": "EPSG:4326",
         "CQL_FILTER": f"record_end AFTER {iso_utc(now)} AND fire_was_prescribed = 0",
     }
-    payload = get(settings.cwfis_url, params=params).json()
+    payload = get(settings.cwfis_url, hosts=CWFIS_HOSTS, params=params).json()
     incidents, rings = parse_cwfis(payload)
     observed: datetime | None
     try:

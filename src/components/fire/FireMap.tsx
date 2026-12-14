@@ -31,7 +31,7 @@ export function FireMap({
     <figure className="fire-map">
       <svg
         viewBox="0 0 1000 620"
-        role="img"
+        role="group"
         aria-label={`Map of ${plottable.length} eligible fire pixels for the selected GOES-19 scan`}
         className="fire-map-svg"
       >
@@ -54,7 +54,16 @@ export function FireMap({
               stroke={isSelected ? "#ffffff" : "transparent"}
               strokeWidth={isSelected ? 2 : 0}
               className="fire-map-point"
+              tabIndex={0}
+              role="button"
+              aria-label={`Select pixel row ${point.row}, column ${point.col}`}
               onClick={() => onSelectPoint(point)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onSelectPoint(point);
+                }
+              }}
             >
               <title>{`Row ${point.row}, col ${point.col} — mask ${point.mask}, DQF ${point.dqf}`}</title>
             </circle>

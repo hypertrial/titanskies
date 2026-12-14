@@ -3,6 +3,7 @@ import path from "node:path";
 
 import {
   ASSET_PATH,
+  CONTEXT_JSON_MAX_BYTES,
   JSON_MAX_BYTES,
   MANIFEST_PATH,
   PNG_MAX_BYTES,
@@ -35,6 +36,9 @@ function maxBytesFor(pathname: string, contentType: string): number {
   if (pathname.startsWith("fire/manifests/")) return FIRE_MANIFEST_MAX_BYTES;
   if (pathname.startsWith("fire/assets/")) return FIRE_SCAN_MAX_BYTES;
   if (pathname.startsWith("fire/")) return FIRE_JSON_MAX_BYTES;
+  if (pathname.startsWith("context/manifests/") || /^context\/(?:latest|status)\.json$/.test(pathname)) {
+    return CONTEXT_JSON_MAX_BYTES;
+  }
   return contentType === "application/json" ? JSON_MAX_BYTES : PNG_MAX_BYTES;
 }
 

@@ -4,12 +4,16 @@
 
 ```sh
 curl -fsS http://127.0.0.1:8080/api/healthz
-curl -sS http://127.0.0.1:8080/api/context-health?expectedVersion=8
+curl -sS http://127.0.0.1:8080/api/fire-data                  # fire/v1 pointer (default deployment)
 docker compose logs web fire-ingest
 scripts/run_python.sh scripts/check-publication.py --fire   # fire/v1 pointer, manifest hash, assets, freshness
+# Legacy v8 only (requires the legacy profile; not part of the default deployment):
+# docker compose --profile legacy up -d ingest
+# curl -sS http://127.0.0.1:8080/api/context-health?expectedVersion=8
+# docker compose --profile legacy logs ingest
 ```
 
-HTTP 503 is expected during first-start initialization. `degraded` with HTTP 200 means a valid publication remains usable but one or more providers failed, became stale, or were retained. AirNow `unavailable` is expected when `AIRNOW_API_KEY` is empty. The health heartbeat expires after twice `CONTEXT_WATCH_SECONDS`, with a 30-minute minimum. `COMPOSE_CONCURRENCY` (1-4, default 1) parallelizes v8 frame composition; raise it only after `scripts/benchmark_context.py` shows a wall-time win under the 768 MiB RSS cap.
+HTTP 503 from `/api/fire-data` is expected during first-start initialization (before the first fire publication). Fire freshness is reported independently in `fire/status.json` (`freshness`/`ingestion`/`verification`) and enforced by the `fire-ingest` Compose healthcheck (`check-publication.py --fire`, 30-minute minimum window). Legacy v8 semantics (only under `--profile legacy`): HTTP 503 during initialization; `degraded` with HTTP 200 means a valid v8 publication remains usable but a provider failed, went stale, or was retained; AirNow `unavailable` is expected when `AIRNOW_API_KEY` is empty; the v8 heartbeat expires after twice `CONTEXT_WATCH_SECONDS` (30-minute minimum). `COMPOSE_CONCURRENCY` (1-4, default 1) parallelizes legacy v8 frame composition; raise it only after `scripts/benchmark_context.py` shows a wall-time win under the 768 MiB RSS cap.
 
 ## Backup and recovery
 
@@ -26,7 +30,7 @@ docker compose up -d
 
 For reproducible deployments, set `TITANSKIES_VERSION=vX.Y.Z`. For exact digest pinning, replace the image reference with `ghcr.io/hypertrial/titanskies@sha256:...` in an operator Compose override file.
 
-Before an update, record the running digest. Keep the old image until `/api/healthz` succeeds and `/api/context-health` reports a valid v8 publication. Roll back by restoring the prior immutable tag or digest and running `docker compose up -d` again. Publication and cache volumes remain independent of the image.
+Before an update, record the running digest. Keep the old image until `/api/healthz` succeeds, `/api/fire-data` returns a valid fire/v1 pointer, and `scripts/check-publication.py --fire` passes. Roll back by restoring the prior immutable tag or digest and running `docker compose up -d` again. Publication and cache volumes remain independent of the image.
 
 Vercel rollback promotes the recorded prior deployment or reverts the private wrapper repository's public-core submodule pin. Blob publications are immutable and must not be deleted or rewritten during rollback.
 
@@ -50,10 +54,10 @@ Operational notes:
 
 ## Troubleshooting
 
-- `initializing`: run a single ingest and inspect `docker compose logs ingest`. Demo mode can confirm the application without network access.
-- stale forecast: verify outbound HTTPS/DNS access to registered hosts and available volume space.
-- one failed provider: leave the publication intact; source isolation is expected. Check the provider's official status and retry later.
-- permission errors: web needs read-only access to the publication volume; ingest needs write access to publication and cache volumes.
+- `initializing`: run a single ingest (`docker compose run --rm fire-ingest fire-ingest-once`) and inspect `docker compose logs fire-ingest`. Demo mode (`npm run dev:fire-demo`) can confirm the application without network access.
+- stale fire publication: verify outbound HTTPS/DNS access to `noaa-goes19.s3.amazonaws.com` and available volume space.
+- legacy v8 (profile only): one failed provider leaves the v8 publication intact by design (source isolation); check the provider's official status and retry later.
+- permission errors: web needs read-only access to the publication volume; the ingest/fire-ingest workers need write access to publication and cache volumes.
 - low space: preserve publication data, clear only cache, then rerun ingest. Recommended persistent capacity is 1 GiB minimum.
 
 Never log or publish credentials. Do not manually edit a manifest or pointer; regenerate through ingest.

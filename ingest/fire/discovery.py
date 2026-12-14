@@ -74,8 +74,10 @@ def list_prefix(contract: FireContract, prefix: str, *, timeout_seconds: int = 6
         )
         objects, next_token, truncated = parse_list_page(data, contract)
         yield from objects
-        if not truncated or not next_token:
+        if not truncated:
             return
+        if not next_token:
+            raise ValueError("truncated S3 listing without continuation token")
         token = next_token
 
 

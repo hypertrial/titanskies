@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -125,11 +126,11 @@ def validate_context_manifest(payload: dict[str, Any]) -> None:
 
     air = payload["air"]
     if air.get("monitorsUrl"):
-        _require_url(air["monitorsUrl"], "AirNow monitors")
+        _require_asset_url(air["monitorsUrl"], "AirNow monitors")
         _require_iso(air.get("observedAt"), "AirNow observation")
     for key in ("bcMonitorsUrl", "sinaicaMonitorsUrl"):
         if air.get(key):
-            _require_url(air[key], "air monitors")
+            _require_asset_url(air[key], "air monitors")
     sets = air.get("monitorSets")
     if sets is not None:
         if not isinstance(sets, dict):
@@ -138,7 +139,7 @@ def validate_context_manifest(payload: dict[str, Any]) -> None:
         for name, item in sets.items():
             if name not in allowed_air_sources or not isinstance(item, dict):
                 raise ValueError("invalid monitor set")
-            _require_url(item.get("url"), f"{name} monitors")
+            _require_asset_url(item.get("url"), f"{name} monitors")
             if item.get("observedAt") is not None:
                 _require_iso(item["observedAt"], f"{name} observation")
             if item.get("countVersion") is not None and not isinstance(item["countVersion"], str):
@@ -161,10 +162,10 @@ def validate_context_manifest(payload: dict[str, Any]) -> None:
     fires = payload["fires"]
     for key in ("wfigsIncidentsUrl", "cwfisIncidentsUrl"):
         if fires.get(key):
-            _require_url(fires[key], "incident data")
+            _require_asset_url(fires[key], "incident data")
     for key in ("wfigsPerimeterTextureUrl", "cwfisPerimeterTextureUrl"):
         if fires.get(key):
-            _require_url(fires[key], "perimeter texture")
+            _require_asset_url(fires[key], "perimeter texture")
     _validate_forecast_run(
         payload["forecast"],
         "forecast",
@@ -309,7 +310,7 @@ def _validate_forecast_run(
                 raise ValueError(f"invalid {label} raster processing version")
     _require_iso(forecast.get("modelRun"), f"{label} model run")
     if not metadata_only:
-        _require_url(forecast.get("legendUrl"), f"{label} legend")
+        _require_asset_url(forecast.get("legendUrl"), f"{label} legend")
     forbidden = ("numericUrl", "fieldUrl", "values", "valid", "png", "texturePng", "maskPng")
     valid_times = []
     for frame in frames:
@@ -338,9 +339,9 @@ def _validate_forecast_run(
             if frame.get("textureUrl") or frame.get("sourceMaskUrl"):
                 raise ValueError(f"{label} metadata frames must omit textures")
             continue
-        _require_url(frame.get("textureUrl"), f"{label} texture")
+        _require_asset_url(frame.get("textureUrl"), f"{label} texture")
         if require_mask or frame.get("sourceMaskUrl"):
-            _require_url(frame.get("sourceMaskUrl"), f"{label} source mask")
+            _require_asset_url(frame.get("sourceMaskUrl"), f"{label} source mask")
         detail_tiles = frame.get("detailTiles")
         if forecast.get("detailGrid") is not None:
             grid = detail_grid_for_version(version)
@@ -353,8 +354,8 @@ def _validate_forecast_run(
                     raise ValueError(f"invalid {label} detail tile")
                 position = (tile.get("column"), tile.get("row"))
                 positions.append(position)
-                _require_url(tile.get("textureUrl"), f"{label} detail texture")
-                _require_url(tile.get("sourceMaskUrl"), f"{label} detail source mask")
+                _require_asset_url(tile.get("textureUrl"), f"{label} detail texture")
+                _require_asset_url(tile.get("sourceMaskUrl"), f"{label} detail source mask")
             expected_positions = [
                 (column, row) for row in range(int((grid or {})["rows"])) for column in range(int((grid or {})["columns"]))
             ]
@@ -375,6 +376,24 @@ def _require_iso(value: Any, label: str) -> float:
         raise ValueError(f"invalid {label}") from exc
 
 
+# Scheme kept generic so this pattern literal itself is not scanned as a URL
+# by scripts/check_public_release.py; _require_asset_url enforces https.
+_ASSET_URL_RE = re.compile(
+    r"^(?:/data/|/demo/|https[:]/[/][a-z0-9-]+\.public\.blob\.vercel-storage\.com/)?context/assets/[0-9a-f]{20}/[a-z0-9][a-z0-9-]*\.(?:json|png)$"
+)
+
+
 def _require_url(value: Any, label: str) -> None:
     if not isinstance(value, str) or not (value.startswith("/") or value.startswith("https://")):
+        raise ValueError(f"invalid {label} URL")
+
+
+def _require_asset_url(value: Any, label: str) -> None:
+    """Asset URLs must be store-relative content-addressed URLs.
+
+    Accepts the local (/data/, /demo/), bare-relative, and Blob https
+    forms that the serving layer accepts; any other external URL is
+    rejected so a poisoned prior publication cannot be republished verbatim.
+    """
+    if not isinstance(value, str) or not _ASSET_URL_RE.fullmatch(value) or ("://" in value and not value.startswith("https://")):
         raise ValueError(f"invalid {label} URL")

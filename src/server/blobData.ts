@@ -17,7 +17,10 @@ export function blobBaseUrl(value = process.env.PUBLIC_BLOB_BASE_URL): string | 
   try {
     const url = new URL(value.trim());
     if (url.protocol !== "https:" || url.username || url.password || url.port || url.search || url.hash) return null;
-    if (!url.hostname.toLowerCase().endsWith(BLOB_HOST_SUFFIX) || (url.pathname !== "/" && url.pathname !== "")) return null;
+    const hostname = url.hostname.toLowerCase();
+    const storeId = process.env.BLOB_STORE_ID?.trim().toLowerCase();
+    if (storeId ? hostname !== `${storeId}.public${BLOB_HOST_SUFFIX}` : !hostname.endsWith(BLOB_HOST_SUFFIX)) return null;
+    if (url.pathname !== "/" && url.pathname !== "") return null;
     return url.origin;
   } catch {
     return null;

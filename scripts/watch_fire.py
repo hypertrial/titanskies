@@ -36,13 +36,16 @@ def main(argv: list[str] | None = None) -> int:
 
     while True:
         started = time.monotonic()
-        result = run_fire_ingest(
-            store,
-            contract,
-            cache_dir=cache_dir,
-            checkpoint_path=checkpoint_path,
-            git_revision=git_revision(),
-        )
+        try:
+            result = run_fire_ingest(
+                store,
+                contract,
+                cache_dir=cache_dir,
+                checkpoint_path=checkpoint_path,
+                git_revision=git_revision(),
+            )
+        except Exception as error:  # noqa: BLE001 - the polling loop must survive a bad pass
+            result = {"ok": False, "error": str(error)[:500]}
         print(json.dumps(result, indent=2), flush=True)
         if args.once:
             return 0 if result.get("ok") else 1

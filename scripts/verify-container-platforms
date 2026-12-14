@@ -55,24 +55,24 @@ for arch in arm64 amd64; do
   docker run --rm --platform "$platform" \
     --read-only --cap-drop ALL --security-opt no-new-privileges:true \
     --tmpfs /tmp:rw,noexec,nosuid,size=256m \
-    --env CONTEXT_SOURCE=demo \
     --volume "$data_volume:/var/lib/titanskies" \
     --volume "$cache_volume:/var/cache/titanskies" \
-    "$image" ingest-once
+    "$image" .venv/bin/python scripts/seed_fire_demo.py
 
   docker run --detach --name "$web_container" --platform "$platform" \
     --read-only --cap-drop ALL --security-opt no-new-privileges:true \
     --tmpfs /tmp:rw,noexec,nosuid,size=256m \
-    --env CONTEXT_SOURCE=demo \
     --volume "$data_volume:/var/lib/titanskies:ro" \
     "$image" web >/dev/null
 
   if ! wait_for_health docker exec "$web_container" node -e \
-    "Promise.all([fetch('http://127.0.0.1:8080/api/healthz'),fetch('http://127.0.0.1:8080/api/context-health?expectedVersion=8')]).then(r=>process.exit(r.every(x=>x.ok)?0:1)).catch(()=>process.exit(1))"; then
+    "Promise.all([fetch('http://127.0.0.1:8080/api/healthz'),fetch('http://127.0.0.1:8080/api/fire-data')]).then(r=>process.exit(r.every(x=>x.ok)?0:1)).catch(()=>process.exit(1))"; then
     docker logs "$web_container" >&2 || true
     echo "$platform health smoke failed" >&2
     exit 1
   fi
+
+  docker exec "$web_container" .venv/bin/python scripts/check-publication.py --fire
 
   cleanup_platform "$arch"
   printf '%s build and health smoke passed\n' "$platform"
