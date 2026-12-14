@@ -68,3 +68,71 @@ describe("paged fire data", () => {
     await expect(loadHistoryPage({ ...manifest.history[0], path: "https://evil.test/history.json" }, origin)).rejects.toThrow();
   });
 });
+
+describe("overview and lazy detail loading", () => {
+  it("validates overview identity and rejects a different publication", async () => {
+    const { loadFireOverview } = await import("./client");
+    const findings = ["power", "temperature", "area"].flatMap((quantity) => ["minimum", "mean", "maximum"].map((stat) => ({ quantity, stat, failed: 0, comparable: 0 })));
+    const value = { version: 1, interpretation: "fire-interpretation-v2", quantity: "power", stat: "minimum", findings, pending: 1,
+      rows: [[Date.parse(scan.scanStart), "???", "?", null, null]] };
+    const overviewManifest = { ...manifest, counts: { scansAnalysed: 1, contradictions: 0 }, history: [],
+      product: { id: "test", satellite: "G19", interpretation: "fire-interpretation-v2", interpretationVersion: 2 },
+      scans: [{ ...scan, summaryUrl: origin + "/" + scan.summaryPath, pointsUrls: [], evidenceUrls: [] }], overviewPath: asset + "overview.json" };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ status: 200, ok: true, json: async () => value })));
+    expect(await loadFireOverview(overviewManifest as never, origin)).toEqual(value);
+    await expect(loadFireOverview({ ...overviewManifest, product: { ...overviewManifest.product, interpretation: "other" } } as never, origin)).rejects.toThrow("Invalid fire overview");
+    await expect(loadFireOverview({ ...overviewManifest, overviewPath: "https://evil.test/overview.json" } as never, origin)).rejects.toThrow("Overview unavailable");
+    const populated = { ...overviewManifest, scans: [{ ...overviewManifest.scans[0],
+      verification: { power: "UNSAT", temperature: "SAT", area: "SAT" },
+      comparison: [[1, "fuu", 0, 12, null, null, null, null], [0, "nnn", null, null, null, null, null, null],
+        [0, "nnn", null, null, null, null, null, null]] }] };
+    value.pending = 0;
+    value.findings[0].failed = value.findings[0].comparable = 1;
+    value.rows[0] = [Date.parse(scan.scanStart), "UNN", "f", 0, 12];
+    expect(await loadFireOverview(populated as never, origin)).toEqual(value);
+    value.rows[0][4] = 100;
+    await expect(loadFireOverview(populated as never, origin)).rejects.toThrow("Invalid fire overview");
+    value.rows[0][4] = 12;
+    const historical = { ...populated, counts: manifest.counts, history: manifest.history };
+    value.rows.push([Date.parse("2026-05-24T09:00:00Z"), "NNN", "n", null, null]);
+    expect(await loadFireOverview(historical as never, origin)).toEqual(value);
+    value.rows[1][0] = Date.parse("2026-05-23T09:00:00Z");
+    await expect(loadFireOverview(historical as never, origin)).rejects.toThrow("Invalid fire overview history");
+  });
+
+  it("loads validation evidence only on explicit request and checks the source digest", async () => {
+    const { loadScanEvidence } = await import("./client");
+    const path = asset + "evidence-1.json";
+    const path2 = asset + "evidence-2.json";
+    const record = (kind: string, sha256: string) => ({ digest: "b".repeat(64), findingKind: kind, quantity: "power", rule: { id: "test" },
+      source: { sha256 }, explanation: "test", solver: {}, constraint: {} });
+    const entry = { ...scan, sha256: "a".repeat(64), evidencePaths: [path, path2], evidenceUrls: [origin + "/" + path, origin + "/" + path2],
+      verificationEvidence: { power: path } };
+    const mock = vi.fn(async (url: string) => ({ status: 200, ok: true, json: async () => record(url.endsWith("1.json") ? "verification" : "validation", "a".repeat(64)) }));
+    vi.stubGlobal("fetch", mock);
+    expect(await loadScanEvidence(entry as never, origin, "power")).toHaveLength(1);
+    expect(mock).toHaveBeenCalledTimes(1);
+    expect(await loadScanEvidence(entry as never, origin, "power", true)).toHaveLength(2);
+    vi.stubGlobal("fetch", vi.fn(async () => ({ status: 200, ok: true, json: async () => record("verification", "c".repeat(64)) })));
+    await expect(loadScanEvidence(entry as never, origin, "power")).rejects.toThrow("Invalid fire evidence");
+  });
+});
+
+describe("pixel chunks", () => {
+  it("rejects incomplete or inconsistent assets and accepts complete chunks", async () => {
+    const { loadScanPoints } = await import("./client");
+    const point = (row: number) => ({ row, col: 0, lat: 1, lon: 2, mask: 10, dqf: 0, values: { temperature: "5", area: "1", power: "2" } });
+    const urls = [origin + "/a.json", origin + "/b.json"];
+    const entry = { ...scan, firePixelCount: 2, pointsUrls: urls };
+    const payloads = [{ count: 1, total: 2, points: [point(1)] }, { count: 1, total: 2, points: [point(2)] }];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ status: 200, ok: true, json: async () => payloads[urls.indexOf(url)] })));
+    expect(await loadScanPoints(entry as never, origin)).toHaveLength(2);
+    payloads[1] = { count: 1, total: 3, points: [point(2)] };
+    await expect(loadScanPoints(entry as never, origin)).rejects.toThrow("Incomplete fire points");
+    payloads[1] = { count: 2, total: 2, points: [point(2)] };
+    await expect(loadScanPoints(entry as never, origin)).rejects.toThrow("Invalid fire points");
+    payloads[1] = { count: 1, total: 2, points: [point(1)] };
+    await expect(loadScanPoints(entry as never, origin)).rejects.toThrow("Incomplete fire points");
+    await expect(loadScanPoints({ ...entry, pointsUrls: [urls[0]] } as never, origin)).rejects.toThrow("Incomplete fire points");
+  });
+});

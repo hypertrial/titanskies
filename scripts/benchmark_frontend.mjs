@@ -86,10 +86,22 @@ async function scrollResults(page) {
 
 async function openFirePage(page) {
   await page.goto(baseURL);
-  await page.getByRole("heading", { name: "Satellite data verification" }).waitFor({ state: "visible" });
-  await page.getByRole("button", { name: /2026-05-25 09:36:18 UTC/ }).click();
-  await page.getByRole("button", { name: "Fire radiative power" }).click();
-  await page.getByText("UNSAT").first().waitFor({ state: "visible" });
+  await page.getByRole("heading", { level: 1, name: /1 of 2 comparable scans/ }).waitFor();
+  await page.getByRole("group", { name: /by scan/ }).getByRole("button", { name: /25 May 09:36 UTC/ }).click();
+  const power = page.locator(".quantity").filter({ hasText: "Contradictory" });
+  await power.locator("summary").click();
+  await power.getByRole("table").waitFor();
+  const metrics = await page.evaluate(() => {
+    const root = document.querySelector(".fire-explorer");
+    const downloads = performance.getEntriesByType("resource").map(entry => new URL(entry.name).pathname);
+    return {
+      overflow: root.scrollWidth - root.clientWidth,
+      unexpected: downloads.filter(url => /\/(points-|evidence-|geo\/|history\.json)/.test(url)),
+    };
+  });
+  if (metrics.overflow > 1 || metrics.unexpected.length) {
+    throw new Error(`Unexpected dashboard layout or downloads: ${JSON.stringify(metrics)}`);
+  }
 }
 
 let browser;

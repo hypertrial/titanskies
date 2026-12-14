@@ -3,6 +3,19 @@ export const FIRE_QUANTITIES: FireQuantity[] = ["temperature", "area", "power"];
 
 export type RuleStatus = "pass" | "fail" | "unknown" | "not_applicable";
 export type VerificationStatus = "SAT" | "UNSAT" | "UNKNOWN" | "TIMEOUT" | "ERROR";
+export type FireStat = "minimum" | "mean" | "maximum";
+/** Quantity order is power, temperature, area. Values are display-only approximations. */
+export type FireComparison = [number | null, string, number | null, number | null, number | null, number | null, number | null, number | null];
+export type FireOverviewRow = [number, string, string, number | null, number | null];
+export interface FireOverview {
+  version: 1;
+  interpretation: string;
+  quantity: FireQuantity;
+  stat: FireStat;
+  findings: { quantity: FireQuantity; stat: FireStat; failed: number; comparable: number }[];
+  pending: number;
+  rows: FireOverviewRow[];
+}
 
 export interface FractionStats {
   count: number | null;
@@ -30,6 +43,7 @@ export interface FireScanEntry {
   evidenceUrls: string[];
   verificationEvidence?: Partial<Record<FireQuantity, string>>;
   error?: string;
+  comparison?: [FireComparison, FireComparison, FireComparison];
 }
 
 export interface FireManifest {
@@ -40,6 +54,7 @@ export interface FireManifest {
   counts: { scansAnalysed: number; contradictions: number };
   scans: FireScanEntry[];
   history?: { day: string; path: string; count: number }[];
+  overviewPath?: string;
 }
 
 export interface FirePointer {
@@ -57,11 +72,14 @@ export interface QuantitySummary {
   validation: { count: RuleStatus; minimum: RuleStatus; mean: RuleStatus; maximum: RuleStatus };
   verification: string;
   verificationReduction: string;
+  checkedStats?: FireStat[];
+  excludedStatistics?: Record<string, unknown>;
 }
 
 export interface FireSummary {
   kind: string;
   schemaVersion: number;
+  interpretationId?: string;
   source: {
     url: string;
     sha256: string;

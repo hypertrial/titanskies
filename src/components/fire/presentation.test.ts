@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import type { FireOverview, FireOverviewRow, QuantitySummary } from "@/data/fire/types";
+import { brief, comparisonIssue, finding, formatPair, historyBins, recent, slotMs, verdict } from "./presentation";
+
+const now = Date.parse("2026-12-14T20:06:17.800Z");
+const base: FireOverview = {
+  version: 1, interpretation: "fire-interpretation-v2", quantity: "power", stat: "minimum", pending: 0,
+  findings: [{quantity:"power",stat:"minimum",comparable:2,failed:1}],
+  rows: [[now, "USS", "f", 0, 21.483], [now-slotMs, "SSS", "p", 8, 8]],
+};
+
+describe("dashboard interpretation", () => {
+  it("only attributes an individual discrepancy to a conclusive comparison", () => {
+    const result = finding(base);
+    expect(result.title).toContain("1 of 2 comparable scans");
+    expect(result.detail).toContain("0 MW");
+    expect(result.detail).toContain("21.483 MW");
+    expect(comparisonIssue(base.rows[0], "power")).toBeNull();
+    expect(comparisonIssue(base.rows[1], "power")).toBeNull();
+    for (const [status, flag, reason] of [["ISS", "u", "Inconclusive"], ["TSS","p","timed out"], ["ESS","f","error"],
+      ["XSS","f","No eligible"], ["NSS","n","No eligible"], ["???","?","pending"], ["SSS","f","No conclusive"]]) {
+      expect(comparisonIssue([now,status,flag,0,9], "power")).toContain(reason);
+    }
+    expect(comparisonIssue([now,"SSS","u",null,9],"power")).toContain("unavailable");
+  });
+
+  it("reports joint, empty, pending and inconclusive cases individually", () => {
+    const state = (code: string) => finding({...base,findings:[],rows:[[now,code,"u",null,null]]});
+    expect(state("USS").title).toContain("conflict");
+    expect(state("XNN").empty).toBe(1);
+    expect(state("NNN").title).toContain("No comparable");
+    expect(state("ITE").incomplete).toBe(3);
+    expect(state("SIS").title).toContain("completed checks");
+    expect(finding({...base,findings:[],rows:[[now,"???","?",null,null]], pending:1}).title).toContain("restored");
+  });
+
+  it("keeps partially observed hours and gaps separate at UTC boundaries", () => {
+    const rows: FireOverviewRow[] = [[now,"SSS","p",1,1],[now-2*slotMs,"UTX","f",0,2],
+      [now-575*slotMs,"N??","n",null,null],[now-576*slotMs,"USS","f",0,8]];
+    expect(recent({...base,rows})).toHaveLength(3);
+    const bins = historyBins(rows,12);
+    expect(bins).toHaveLength(48);
+    expect(bins[47].counts).toEqual([[1,1,0,0,10],[1,0,1,0,10],[1,1,0,0,10]]);
+    expect(bins[0].counts[0]).toEqual([0,0,0,1,11]);
+    expect(historyBins(rows,1)[574].counts[0]).toEqual([0,0,0,0,1]);
+  });
+
+  it("keeps rounding, exclusions and solver status distinct", () => {
+    expect(formatPair(0,0.00001)[1]).not.toBe("0");
+    const [a,b] = formatPair(1.00001,1.00002);
+    expect(a).not.toEqual(b);
+    expect(formatPair(68.56773376464844,68.56773435152493)).toEqual(["68.5677338", "68.5677344"]);
+    const close = finding({...base,rows:[[now,"USS","f",1.00001,1.00002]]});
+    expect(close.detail).toContain("1.00001 MW");
+    expect(close.detail).toContain("1.00002 MW");
+    const sample: QuantitySummary = {
+      verification: "SAT", verificationReduction: "aggregate", units: "K", checkedStats: ["maximum"],
+      reported: { count: 8, minimum: null, mean:null, maximum:"622" },
+      recomputed: { count: 8, minimum:"400", mean:"511", maximum:"622" },
+      validation: { count:"pass",minimum:"unknown",mean:"unknown",maximum:"pass" },
+    };
+    expect(brief(sample,"K")).toBe("1 of 3 statistics checked");
+    expect(verdict(sample)).toBe("Consistent");
+    expect(verdict({...sample,checkedStats:[]})).toBe("Unavailable");
+    expect(verdict({...sample,verification:"TIMEOUT"})).toContain("timed out");
+    expect(verdict({...sample,verification:"ERROR"})).toContain("error");
+  });
+});

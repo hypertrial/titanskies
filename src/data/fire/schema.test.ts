@@ -64,6 +64,38 @@ describe("fire schema", () => {
     }
   });
 
+  it("rejects malformed display fields while allowing absent older optional fields", () => {
+    if (!isFireSummary(summary)) throw new Error("Expected the demo scan summary");
+    for (const bad of [undefined, null, -1, 0.5, Number.MAX_SAFE_INTEGER + 1, "1", {}]) {
+      expect(isFireSummary({ ...summary, firePixelCount: bad })).toBe(false);
+    }
+    const copy = structuredClone(summary);
+    const quantity = copy.quantities.power;
+    delete quantity.checkedStats;
+    delete quantity.excludedStatistics;
+    expect(isFireSummary(copy)).toBe(true);
+    expect(isFireSummary({ ...copy, source: { ...copy.source, datasetName: {} } })).toBe(false);
+    expect(isFireSummary({ ...copy, source: { ...copy.source, scanStart: {} } })).toBe(false);
+    for (const malformed of ["minimum", {}, ["minimum", "minimum"], ["other"]]) {
+      expect(isFireSummary({ ...copy, quantities: { ...copy.quantities, power: { ...quantity, checkedStats: malformed } } })).toBe(false);
+    }
+    for (const malformed of ["unavailable", [], { minimum: { reason: {} } }]) {
+      expect(isFireSummary({ ...copy, quantities: { ...copy.quantities, power: { ...quantity, excludedStatistics: malformed } } })).toBe(false);
+    }
+    expect(isFireSummary({ ...copy, quantities: { ...copy.quantities, power: { ...quantity, verificationReduction: {} } } })).toBe(false);
+    expect(isFireSummary({ ...copy, quantities: { ...copy.quantities, power: { ...quantity, recomputed: { ...quantity.recomputed, count: -1 } } } })).toBe(false);
+  });
+
+  it("rejects evidence fields that cannot be rendered as text", async () => {
+    const { isFireEvidence } = await import("./schema");
+    const record = { digest: "b".repeat(64), findingKind: "verification", rule: { id: "rule" }, source: {}, explanation: "test", solver: {}, constraint: {} };
+    expect(isFireEvidence(record)).toBe(true);
+    expect(isFireEvidence({ ...record, solver: { result: {} } })).toBe(false);
+    expect(isFireEvidence({ ...record, solver: { name: [] } })).toBe(false);
+    expect(isFireEvidence({ ...record, constraint: { smtlib: {} } })).toBe(false);
+    expect(isFireEvidence({ ...record, validator: { gitRevision: {} } })).toBe(false);
+  });
+
   it("rejects points assets with non-string quantity values", () => {
     expect(isFirePointsAsset({
       count: 1,
@@ -132,5 +164,28 @@ describe("version 2 publication", () => {
     expect(parseFireManifest({ ...value, history: [{ day: "2026-02-31", path: prefix + "history.json", count: 1 }] }, "https://store.example/")).toBeNull();
     expect(parseFireManifest({ ...value, history: [{ day: "2026-05-24", path: prefix + "history.json", count: 577 }] }, "https://store.example/")).toBeNull();
     expect(isFirePointerShape({ version: "fire/v1", manifestPath: "fire/v2/manifests/0123456789abcdef0123.json", manifestUrl: "/fire/v2/manifests/0123456789abcdef0123.json", updatedAt: "2026-01-01T00:00:00Z" })).toBe(false);
+  });
+});
+
+describe("compact overview validation", () => {
+  it("rejects malformed or duplicate timeline rows and impossible findings", async () => {
+    const { isFireOverview } = await import("./schema");
+    const findings = ["power", "temperature", "area"].flatMap((quantity) => ["minimum", "mean", "maximum"].map((stat) => ({ quantity, stat, failed: quantity === "power" && stat === "minimum" ? 1 : 0, comparable: quantity === "power" && stat === "minimum" ? 1 : 0 })));
+    const row = [1780000000000, "USI", "f", 0, 4];
+    const value = { version: 1, interpretation: "fire-interpretation-v2", quantity: "power", stat: "minimum", findings, pending: 0, rows: [row] };
+    expect(isFireOverview(value)).toBe(true);
+    expect(isFireOverview({ ...value, rows: [row, row] })).toBe(false);
+    expect(isFireOverview({ ...value, rows: [[1780000000000, "UQQ", "f", 0, 4]] })).toBe(false);
+    expect(isFireOverview({ ...value, rows: [[1780000000000, "USI", "f", 0, Infinity]] })).toBe(false);
+    expect(isFireOverview({ ...value, rows: [[1780000000000, "USI", "f", 0, null]] })).toBe(false);
+    expect(isFireOverview({ ...value, findings: findings.map((item, index) => index ? item : { ...item, failed: 2, comparable: 1 }) })).toBe(false);
+    expect(isFireOverview({ ...value, findings: findings.map((item, index) => index === 1 ? findings[0] : item) })).toBe(false);
+    expect(isFireOverview({ ...value, findings: findings.map((item, index) => index ? item : { ...item, failed: 0 }) })).toBe(false);
+    expect(isFireOverview({ ...value, pending: 1 })).toBe(false);
+    expect(isFireOverview({ ...value, rows: [[8640000000000001, "USI", "f", 0, 4]] })).toBe(false);
+    expect(isFireOverview({ ...value, rows: [[1780000000000, "USI", "?", null, null]] })).toBe(false);
+    const pending = { ...value, rows: [[1780000000000, "?IT", "?", null, null]], pending: 1,
+      findings: findings.map((item) => ({ ...item, failed: 0, comparable: 0 })) };
+    expect(isFireOverview(pending)).toBe(true);
   });
 });

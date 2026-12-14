@@ -6,6 +6,7 @@
   "historyGrouping": "UTC day",
   "staleAfterMinutes": 90,
   "publishMinutes": 60,
+  "overviewMaxBytes": 60000,
   "namespace": {
     "manifests": "fire/v2/manifests",
     "assets": "fire/v2/assets",

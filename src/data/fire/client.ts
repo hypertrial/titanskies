@@ -1,5 +1,6 @@
-import { fireStatusUrl, isFireEvidence, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFireManifest, parseFireScans } from "./schema";
-import type { FireManifest, FirePointer, FireScanDetails, FireScanEntry, FireStatus } from "./types";
+import { overviewRow } from "./overview";
+import { fireStatusUrl, isFireEvidence, isFireOverview, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFireManifest, parseFireScans } from "./schema";
+import type { FireManifest, FireOverview, FirePoint, FirePointer, FireScanDetails, FireScanEntry, FireStatus, FireSummary } from "./types";
 
 async function fetchBounded(url: string, init?: RequestInit): Promise<{ status: number; ok: boolean; url: string; value: unknown }> {
   const controller = new AbortController();
@@ -66,6 +67,58 @@ function sameOriginUrl(url: string, origin: string): boolean {
   }
 }
 
+/** Load the overview only from the same immutable publication origin. */
+export async function loadFireOverview(manifest: FireManifest, origin: string): Promise<FireOverview> {
+  const path = manifest.overviewPath;
+  if (!path || !/^fire\/v2\/assets\/[0-9a-f]{20}\/overview\.json$/.test(path)) throw new Error("Overview unavailable.");
+  const value = await fetchJson<unknown>(new URL(path, origin + "/").href);
+  if (!isFireOverview(value) || value.interpretation !== manifest.product.interpretation
+    || value.rows.length !== manifest.counts.scansAnalysed
+    || manifest.scans.some((scan, i) => !scan.scanStart ||
+      overviewRow(scan, value.quantity, value.stat).some((field, j) => field !== value.rows[i]?.[j]))) {
+    throw new Error("Invalid fire overview.");
+  }
+  // Every older point must resolve to a published day without loading its page.
+  const days = new Map(manifest.history?.map(page => [page.day, page.count]));
+  for (const [ms] of value.rows.slice(manifest.scans.length)) {
+    const day = new Date(ms).toISOString().slice(0, 10);
+    const remaining = days.get(day);
+    if (!remaining) throw new Error("Invalid fire overview history.");
+    days.set(day, remaining - 1);
+  }
+  return value;
+}
+
+function checkedAssetUrl(url: string, origin?: string): string {
+  if (origin && !sameOriginUrl(url, origin)) throw new Error("Invalid fire asset URL origin");
+  return url;
+}
+
+export async function loadScanSummary(entry: FireScanEntry, origin?: string): Promise<FireSummary | null> {
+  if (!entry.summaryUrl) return null;
+  const value = await fetchJson<unknown>(checkedAssetUrl(entry.summaryUrl, origin));
+  if (!isFireSummary(value) || (entry.sha256 && value.source.sha256 !== entry.sha256)) throw new Error("Invalid fire scan summary");
+  return value;
+}
+
+export async function loadScanPoints(entry: FireScanEntry, origin?: string): Promise<FirePoint[]> {
+  const groups = await Promise.all(entry.pointsUrls.map(async (url) => {
+    const value = await fetchJson<unknown>(checkedAssetUrl(url, origin));
+    if (!isFirePointsAsset(value) || value.count !== value.points.length || value.count < 0 || value.total < value.count) {
+      throw new Error("Invalid fire points asset");
+    }
+    return value;
+  }));
+  const points = groups.flatMap((group) => group.points);
+  if (groups.some((group) => group.total !== groups[0].total)
+    || (groups.length > 0 && groups[0].total !== points.length)
+    || (entry.firePixelCount != null && entry.firePixelCount !== points.length)
+    || new Set(points.map((point) => `${point.row}:${point.col}`)).size !== points.length) {
+    throw new Error("Incomplete fire points assets");
+  }
+  return points;
+}
+
 export async function loadFirePublication(pointerUrl: string = firePointerUrl()): Promise<LoadedFirePublication> {
   let pointerResponse = await fetchBounded(pointerUrl, { cache: "no-store" });
   if (pointerResponse.status === 404 && pointerUrl === "/api/fire-data") {
@@ -91,37 +144,24 @@ export async function loadFirePublication(pointerUrl: string = firePointerUrl())
 }
 
 export async function loadScanDetails(entry: FireScanEntry, origin?: string): Promise<FireScanDetails> {
-  const checkUrl = (url: string): string => {
-    if (origin && !sameOriginUrl(url, origin)) throw new Error("Invalid fire asset URL origin");
-    return url;
-  };
-  const summaryPromise = entry.summaryUrl
-    ? fetchJson<unknown>(checkUrl(entry.summaryUrl)).then((value) => {
-        if (!isFireSummary(value)) throw new Error("Invalid fire scan summary");
-        return value;
-      })
-    : Promise.resolve(null);
-  const pointsPromise = Promise.all(entry.pointsUrls.map(async (url) => {
-    const value = await fetchJson<unknown>(checkUrl(url));
-    if (!isFirePointsAsset(value)) throw new Error("Invalid fire points asset");
-    return value.points;
-  })).then((groups) => ({ points: groups.flat(), unavailable: false }), () => ({ points: [] as FireScanDetails["points"], unavailable: entry.pointsUrls.length > 0 }));
+  const summaryPromise = loadScanSummary(entry, origin);
+  const pointsPromise = loadScanPoints(entry, origin).then((points) => ({ points, unavailable: false }), () => ({ points: [] as FireScanDetails["points"], unavailable: entry.pointsUrls.length > 0 }));
   const [summary, pointsResult] = await Promise.all([summaryPromise, pointsPromise]);
   return { summary, points: pointsResult.points, evidence: [], evidenceUnavailable: false, pointsUnavailable: pointsResult.unavailable };
 }
 
-export async function loadScanEvidence(entry: FireScanEntry, origin: string | undefined, quantity: string): Promise<FireScanDetails["evidence"]> {
+export async function loadScanEvidence(entry: FireScanEntry, origin: string | undefined, quantity: string, includeValidation = false): Promise<FireScanDetails["evidence"]> {
   const selectedPath = entry.verificationEvidence?.[quantity as keyof typeof entry.verificationEvidence];
-  const evidenceUrls = entry.verificationEvidence
+  const evidenceUrls = entry.verificationEvidence && !includeValidation
     ? (selectedPath && origin && /^fire\/v2\/assets\/[0-9a-f]{20}\/[a-z0-9][a-z0-9-]*\.json$/.test(selectedPath)
       ? [new URL(selectedPath, origin + "/").href] : [])
     : entry.evidenceUrls;
   return Promise.all(evidenceUrls.map(async (url) => {
     if (origin && !sameOriginUrl(url, origin)) throw new Error("Invalid fire asset URL origin");
     const value = await fetchJson<unknown>(url);
-    if (!isFireEvidence(value)) throw new Error("Invalid fire evidence asset");
+    if (!isFireEvidence(value) || (entry.sha256 && value.source.sha256 !== entry.sha256)) throw new Error("Invalid fire evidence asset");
     return value;
-  }));
+  })).then((records) => records.filter((record) => record.quantity === quantity));
 }
 
 export async function loadHistoryPage(page: { day: string; path: string; count: number }, origin: string): Promise<FireScanEntry[]> {

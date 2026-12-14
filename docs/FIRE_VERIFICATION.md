@@ -60,6 +60,14 @@ Replay always checks the digest first. For a solver query it also runs the recor
 
 Use a fresh output directory per audit. The CLI leaves earlier exports in place when given an existing directory.
 
+## Reading the dashboard
+
+The headline uses the newest 576 five-minute UTC slots, including the slot containing the latest observation. Coverage counts occupied slots. For each of the nine quantity and statistic pairs, a scan is comparable if it has eligible readings, two numeric values, a conclusive quantity result and an individual pass or confirmed failure. A failure counts only when the individual validation fails **and** the quantity result is UNSAT. A passed statistic can coexist with a contradiction elsewhere in the same scan. The largest failure count leads. Ties use power, temperature, area, then minimum, mean, maximum within each quantity.
+
+The paired plot shows that leading statistic for a two-hour window. A line joins two values from the same observation. The stored pixel calculation can differ from a compatible reported value because the check allows for precision and clipping. The plot leaves gaps for unavailable or inconclusive comparisons. Rounded chart values never determine a verdict.
+
+The history shows the result of the entire quantity check for each scan. A mixed hour shows its outcomes in proportion to their counts. Open it for five-minute results. Empty populations with numeric claims and joint contradictions without a specific failed statistic cannot supply a numerical discrepancy for the headline. A count mismatch can leave the arithmetic inconclusive. An unavailable statistic is omitted from its own comparison, and other statistics can still be checked.
+
 ## Historical benchmark
 
 `scripts/fire.py backfill --start … --end … [--max-scans N]` audits a bounded range without publishing it. Resume rows and worker checkpoints are specific to the interpretation version. A policy change recomputes previous decisions. The historical reference records raw v1 counts for comparison only. The v2 report separates unavailable minima from in-range zeros among scans with positive decoded minima.
@@ -84,4 +92,4 @@ All 1,947 nonempty power checks became compatible when the minimum was omitted. 
 
 ## Hosted publication
 
-The [paged format](../shared/fire-contract-v2.json) changes delivery only. Both formats use the [same quantity policies and validation rules](../shared/fire-contract-v1.json). Hosted scans reference immutable summary, point and evidence files by relative path. The quantity selector requests only the relevant verification evidence. Use the record's source digest and revision for independent replay. History counts include all retained scans, including those on unloaded pages.
+The [paged format](../shared/fire-contract-v2.json) changes delivery only. Both formats use the [same quantity policies and validation rules](../shared/fire-contract-v1.json). Hosted scans reference immutable summary, point and evidence files by relative path. The overview derives display values from audited summaries. Older publications without this overview show the coverage of the loaded observations. **Methodology and evidence** requests verification evidence for the selected quantity. Validation records are available separately. Use the record's source digest and revision for independent replay.

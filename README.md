@@ -8,7 +8,9 @@ TitanSkies is a self-hostable platform for **continuous verification of satellit
 
 In the GOES-19 scan at 09:36:18.3 UTC on May 25, 2026, the only eligible fire pixel has 65.222672 MW of radiative power. The mean and maximum match that reading, but the minimum is 0 MW. A single reading cannot have two different extrema. The raw temperature and area minima fall outside their fields' valid ranges, so TitanSkies treats both as unavailable. Their means and maxima agree within the encoding precision.
 
-Select **Fire radiative power** in the synthetic 09:36 demo scan. Download the evidence JSON, save it as `evidence.json`, and replay it offline. The separate SMT-LIB download contains the solver query. Checks without a numerical claim have only a digest to verify.
+The dashboard leads with the most frequent individual discrepancy and the number of comparable scans. Select a point in the two-hour plot or use the hour picker below the 48-hour verification history and choose a five-minute observation to inspect a scan. Expand a measurement to see the reported values, calculations and eligible pixel count. The optional geographic view links each mapped pixel to its measurements.
+
+Select the synthetic 09:36 demo scan and expand **Fire power**. Open **Methodology and evidence**, download the evidence JSON, save it as `evidence.json`, and replay it offline. The separate SMT-LIB download contains the solver query. Checks without a numerical claim have only a digest to verify.
 
 ```sh
 scripts/run_python.sh scripts/fire.py replay evidence.json
@@ -74,7 +76,7 @@ The default test suite runs fully offline (synthetic NetCDF fixtures are generat
 - `ingest/fire/` — discovery, download, raw NetCDF decoder (exact rational arithmetic), deterministic validation, Z3 verification (algorithm proofs + observation consistency), evidence, atomic publication, polling worker, historical backfill.
 - `shared/fire-contract-v2.json` — hosted hourly publication layout. Run `scripts/run_python.sh scripts/benchmark_fire.py` for offline payload and cost checks.
 - `shared/fire-contract-v1.json` — versioned `fire/v1` contract: interpretation policy (`fire-interpretation-v2`), rule IDs, budgets, suffixes, solver timeouts. GOES-19 is registered in `shared/data-sources.json`.
-- `src/data/fire/`, `src/components/fire/` — typed client/schema and the investigation dashboard (map, UTC timeline, health, reported-vs-recomputed tables, evidence panel with downloads).
+- `src/data/fire/`, `src/components/fire/` — typed client, SVG comparison plot, verification history, scan details, optional map and evidence downloads.
 - `src/server/firePublicationContract.ts`, `app/api/fire-data` — pointer/manifest validation and the read-only hosted path (local files or Vercel Blob redirect), fail-closed like v8.
 
 ## Data and licensing
@@ -87,7 +89,7 @@ The former smoke-forecast/AQI product (contract v8: 37 hours, eight providers) i
 
 ## Read-only HTTP interfaces
 
-- `GET /api/fire-data` returns the local `fire/v1` pointer or redirects to the hosted `fire/v2` pointer. The [hosted dashboard](docs/VERCEL.md) updates hourly with five-minute observations. It loads 12 scans first and retrieves earlier days and evidence on demand.
+- `GET /api/fire-data` returns the local `fire/v1` pointer or redirects to the hosted `fire/v2` pointer. The [hosted dashboard](docs/VERCEL.md) updates hourly with five-minute observations. A compact overview covers the retained scans. The browser requests older detail pages, pixels, boundaries and evidence on demand.
 - `GET /data/fire/...` streams only allowlisted, hash-verified fire JSON beneath `TITANSKIES_DATA_DIR`; traversal, symlinks, oversized bodies, and wrong hashes fail closed.
 - `GET /api/healthz` is a process liveness probe. Fire publication health is `scripts/check-publication.py --fire` (Compose healthcheck).
 

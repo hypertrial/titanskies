@@ -10,7 +10,7 @@ export default async function globalSetup() {
       const response = await fetch(url, { redirect: "follow" });
       if (response.ok) {
         const body = await response.text();
-        if (!body.includes("Satellite data verification")) {
+        if (!body.includes("TitanSkies")) {
           throw new Error("e2e homepage warmup returned unexpected content");
         }
         return;

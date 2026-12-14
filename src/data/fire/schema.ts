@@ -11,6 +11,7 @@ import type {
   FireScanEntry,
   FractionStats,
   RuleStatus,
+  FireOverview,
 } from "./types";
 
 export const FIRE_MANIFEST_RE = /^fire\/(?:v2\/)?manifests\/[0-9a-f]{20}\.json$/;
@@ -47,7 +48,7 @@ function isFractionText(value: unknown): boolean {
 
 function isFractionStats(value: unknown): value is FractionStats {
   return isRecord(value)
-    && (value.count === null || Number.isInteger(value.count))
+    && (value.count === null || (Number.isSafeInteger(value.count) && Number(value.count) >= 0))
     && isFractionText(value.minimum)
     && isFractionText(value.mean)
     && isFractionText(value.maximum);
@@ -59,6 +60,71 @@ function isAssetPath(value: unknown): boolean {
 
 function isStringList(value: unknown): boolean {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+function isComparison(value: unknown): boolean {
+  return Array.isArray(value) && value.length === 3 && value.every((item) =>
+    Array.isArray(item) && item.length === 8
+    && Number.isInteger(item[0]) && item[0] >= 0
+    && typeof item[1] === "string" && /^[pfun]{3}$/.test(item[1])
+    && item.slice(2).every((n: unknown) => n === null || (typeof n === "number" && Number.isFinite(n))));
+}
+
+export function isFireOverview(value: unknown): value is FireOverview {
+  if (!isRecord(value) || value.version !== 1 || typeof value.interpretation !== "string"
+    || typeof value.quantity !== "string" || !["power", "temperature", "area"].includes(value.quantity)
+    || typeof value.stat !== "string" || !["minimum", "mean", "maximum"].includes(value.stat)
+    || !Number.isInteger(value.pending) || Number(value.pending) < 0
+    || !Array.isArray(value.rows) || value.rows.length > contract.assetBudgets.retainedScans
+    || !Array.isArray(value.findings) || value.findings.length !== 9) return false;
+  let previous = Infinity;
+  for (const row of value.rows) {
+    if (!Array.isArray(row) || row.length !== 5 || !Number.isSafeInteger(row[0]) || Math.abs(row[0]) > 8_640_000_000_000_000 || row[0] >= previous
+      || typeof row[1] !== "string" || !/^[SUITENX?]{3}$/.test(row[1])
+      || typeof row[2] !== "string" || !/^[pfun?]$/.test(row[2])
+      || !row.slice(3).every((n: unknown) => n === null || (typeof n === "number" && Number.isFinite(n)))
+      || (row[2] === "?" && (row[3] !== null || row[4] !== null || /[SUNX]/.test(row[1])))) return false;
+    previous = row[0];
+  }
+  const seen = new Set<string>();
+  let previousRank: [number, number, number] | null = null;
+  const quantities = ["power", "temperature", "area"];
+  const stats = ["minimum", "mean", "maximum"];
+  for (const finding of value.findings) {
+    if (!isRecord(finding) || typeof finding.quantity !== "string" || !quantities.includes(finding.quantity)
+      || typeof finding.stat !== "string" || !stats.includes(finding.stat)
+      || !Number.isInteger(finding.failed) || !Number.isInteger(finding.comparable)
+      || Number(finding.failed) < 0 || Number(finding.failed) > Number(finding.comparable)
+      || Number(finding.comparable) > value.rows.length) return false;
+    const key = `${finding.quantity}:${finding.stat}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    const rank: [number, number, number] = [-Number(finding.failed), quantities.indexOf(String(finding.quantity)), stats.indexOf(String(finding.stat))];
+    if (previousRank && (rank[0] < previousRank[0] || (rank[0] === previousRank[0] && (rank[1] < previousRank[1]
+      || (rank[1] === previousRank[1] && rank[2] < previousRank[2]))))) return false;
+    previousRank = rank;
+  }
+  const leader = value.findings[0];
+  if (!isRecord(leader) || value.quantity !== leader.quantity || value.stat !== leader.stat) return false;
+  const newest = value.rows[0]?.[0];
+  const cutoff = typeof newest === "number" ? (Math.floor(newest / 300_000) - 575) * 300_000 : 0;
+  const quantityIndex = quantities.indexOf(String(value.quantity));
+  let pending = 0;
+  let comparable = 0;
+  let failed = 0;
+  for (const row of value.rows) {
+    const outcome = row[1][quantityIndex];
+    const code = row[2];
+    // A numerical pass or failure for a nonempty population always has both values.
+    if ((outcome === "S" || outcome === "U") && "pf".includes(code) && (row[3] === null || row[4] === null)) return false;
+    if (row[0] < cutoff) continue;
+    if (row[2] === "?") { pending++; continue; }
+    if ((outcome !== "S" && outcome !== "U") || !"pf".includes(code)
+      || row[3] === null || row[4] === null || (code === "f" && outcome !== "U")) continue;
+    comparable++;
+    if (code === "f") failed++;
+  }
+  return value.pending === pending && leader.failed === failed && leader.comparable === comparable;
 }
 
 export function isFirePointerShape(value: unknown, expectedOrigin?: string): value is FirePointer {
@@ -118,6 +184,7 @@ function isFireScan(entry: unknown, version: "fire/v1" | "fire/v2"): boolean {
       && Object.entries(entry.verificationEvidence).every(([key, path]) =>
         ["temperature", "area", "power"].includes(key) && asset(path)
         && Array.isArray(entry.evidencePaths) && entry.evidencePaths.includes(path))))
+    && (entry.comparison === undefined || isComparison(entry.comparison))
     && (entry.summaryPath == null || asset(entry.summaryPath))
     && (entry.summaryUrl == null || typeof entry.summaryUrl === "string")
     && (entry.firePixelCount == null || (typeof entry.firePixelCount === "number" && Number.isInteger(entry.firePixelCount) && entry.firePixelCount >= 0))
@@ -144,6 +211,8 @@ export function isFireManifest(value: unknown): value is FireManifest {
   if (!isRecord(value.product) || typeof value.product.id !== "string") return false;
   if (!Array.isArray(value.scans) || value.scans.length > (value.version === "fire/v2" ? v2.headScans : contract.assetBudgets.retainedScans)) return false;
   if (value.version === "fire/v2") {
+    if (value.overviewPath !== undefined && (typeof value.overviewPath !== "string"
+      || !/^fire\/v2\/assets\/[0-9a-f]{20}\/overview\.json$/.test(value.overviewPath))) return false;
     if (!Array.isArray(value.history) || value.history.length > contract.assetBudgets.retainedScans) return false;
     const days = new Set<string>();
     let total = value.scans.length;
@@ -161,7 +230,8 @@ export function isFireManifest(value: unknown): value is FireManifest {
 }
 
 export function isFireSummary(value: unknown): value is FireSummary {
-  if (!isRecord(value) || value.kind !== "fire-scan-summary" || !isRecord(value.quantities)) return false;
+  if (!isRecord(value) || value.kind !== "fire-scan-summary" || !isRecord(value.quantities)
+    || !Number.isSafeInteger(value.firePixelCount) || Number(value.firePixelCount) < 0) return false;
   for (const quantity of ["temperature", "area", "power"]) {
     const item = value.quantities[quantity];
     if (!isRecord(item) || !isFractionStats(item.reported) || !isFractionStats(item.recomputed)) return false;
@@ -174,11 +244,20 @@ export function isFireSummary(value: unknown): value is FireSummary {
     for (const stat of ["count", "minimum", "mean", "maximum"]) {
       if (!RULE_STATUSES.has(item.validation[stat] as RuleStatus)) return false;
     }
-    if (typeof item.verification !== "string") return false;
+    if (typeof item.verification !== "string" || !["SAT", "UNSAT", "UNKNOWN", "TIMEOUT", "ERROR"].includes(item.verification)) return false;
+    if (item.verificationReduction != null && typeof item.verificationReduction !== "string") return false;
+    if (item.checkedStats != null && (!Array.isArray(item.checkedStats)
+      || item.checkedStats.some((stat: unknown) => typeof stat !== "string" || !["minimum", "mean", "maximum"].includes(stat))
+      || new Set(item.checkedStats).size !== item.checkedStats.length)) return false;
+    if (item.excludedStatistics != null && (!isRecord(item.excludedStatistics)
+      || Object.values(item.excludedStatistics).some((entry) => !isRecord(entry)
+        || (entry.reason != null && typeof entry.reason !== "string")))) return false;
   }
   return isRecord(value.source)
     && typeof value.source.url === "string"
     && typeof value.source.sha256 === "string"
+    && (value.source.datasetName == null || typeof value.source.datasetName === "string")
+    && (value.source.scanStart == null || isIso(value.source.scanStart))
     && Array.isArray(value.findings)
     && value.findings.every((finding) => isRecord(finding)
       && typeof finding.rule === "string"
@@ -215,7 +294,13 @@ export function isFireEvidence(value: unknown): value is FireEvidence {
     && isRecord(value.source)
     && typeof value.explanation === "string"
     && isRecord(value.solver)
-    && isRecord(value.constraint);
+    && (value.solver.result == null || typeof value.solver.result === "string")
+    && (value.solver.name == null || typeof value.solver.name === "string")
+    && (value.solver.version == null || typeof value.solver.version === "string")
+    && isRecord(value.constraint)
+    && (value.constraint.smtlib == null || typeof value.constraint.smtlib === "string")
+    && (value.assumptions == null || isRecord(value.assumptions))
+    && (value.validator == null || (isRecord(value.validator) && (value.validator.gitRevision == null || typeof value.validator.gitRevision === "string")));
 }
 
 export function isFireStatus(value: unknown): value is FireStatus {

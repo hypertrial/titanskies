@@ -47,17 +47,28 @@ Expired pending scans are discarded before download. When the interpretation
 changes, the worker keeps the old publication readable until a new audit
 succeeds. It excludes earlier results from the new generation.
 
-A new generation writes immutable scan files, UTC-day pages and a compact index
+A new generation writes immutable scan files, UTC-day pages, a plot overview and a compact index
 before replacing `fire/v2/latest.json`. The head carries up to 12 observations
 and totals for up to 576 retained scans. Scan assets are limited to 400 MiB.
 Daily cleanup protects the current and previous generation. It only deletes
 allowlisted v2 objects unreferenced at two checks at least 23 hours apart.
 The local v1 and legacy v8 namespaces remain separate.
 
+Each new scan carries a compact comparison derived from its audited summary.
+The worker also reads up to 24 older summaries per run, prioritizing recent
+scans. Missing comparisons appear as pending. The worker can rebuild a damaged
+overview from the retained entries without downloading or auditing new NOAA data.
+The same pause, interpretation and runtime checks apply to recovery.
+
 The browser follows `/api/fire-data` to the v2 pointer. While it is missing,
 `/api/fire-data?version=1` provides the previous snapshot. The browser checks
 freshness against the newest observation even if the last status said healthy.
-Expect a stale label after 90 minutes. It loads evidence and history on demand.
+Expect a stale label after 90 minutes. The initial data consists of the pointer,
+status, head, overview and selected summary. Detailed history pages, evidence,
+pixels and map boundaries load on demand. The browser checks the
+overview against the head's measurements and outcomes and the number of older
+scans indexed for each UTC day. If the overview is missing or disagrees, the
+dashboard identifies the limited coverage and keeps individual scans accessible.
 Pointer requests time out after 15 seconds. Initial load failures receive
 bounded retries. Use **Retry evidence** to retry a failed evidence request.
 
@@ -84,15 +95,20 @@ Run `scripts/run_python.sh scripts/benchmark_fire.py` with synthetic data, or
 add `--files DIRECTORY` with 24 consecutive standard FDCC files ending near
 an hour boundary. This runs the worker on local storage with a seeded full
 timeline and a separate cold recovery batch. It reports local CPU, elapsed time,
-storage calls and initial JSON bytes. Network latency and production cold starts
-require live measurement.
+storage calls and initial JSON bytes. The synthetic 576-scan benchmark used
+16,693 bytes for the head and 27,223 bytes for the overview, with 47,171 bytes
+of initial JSON overall. The respective benchmark limits are 25 KB, 60 KB and
+100 KB. Network latency and production cold starts require live measurement.
 
 The [model](../scripts/benchmark_fire.py) reserves $1 for builds and at least
 10 CPU seconds, 60 wall seconds at 2 GB, 100 advanced operations and 1.5 MB of
-storage reads per hourly run over 31 days. It budgets at least 100 KB per initial
-data load, one extra 50 KB evidence record on 20% of visits and a 400 KB history
-page on 10%. It prices origin transfer on all modeled Blob reads. The expected
-10,000 visits cost about $2.25 monthly and 50,000 visits about $3.03 using the
+storage reads per hourly run over 31 days. It allows for 24 reads of saved
+summaries per run, at least 100 KB of initial data per visit and a 50 KB
+evidence record on 20% of visits. It also budgets for a 400 KB history page,
+100 KB of pixel data and 652 KB of map boundaries, each on 10% of visits.
+It conservatively prices the static boundaries alongside Blob delivery and
+includes origin transfer. The model estimates about $2.34 monthly for
+10,000 visits and $3.48 for 50,000 visits before the Pro credit using the
 [listed rates](https://vercel.com/pricing) and available shared Pro edge and
 transfer allowances. Reprice when regional rates, interaction patterns or shared
 usage change. The stress case can activate the $3 ingestion pause.

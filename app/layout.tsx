@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./fire.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("http://127.0.0.1:8080"),
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#02070c",
+  themeColor: "#07121b",
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
 };

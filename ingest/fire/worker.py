@@ -43,7 +43,7 @@ def run_hourly_ingest(
     max_new_scans: int = 24,
 ) -> dict[str, Any]:
     """Audit a bounded batch and preserve the prior publication on failure."""
-    from ingest.fire.paged import CONFIG, cleanup, load_publication, publish_publication, publish_scan, retained_entries
+    from ingest.fire.paged import CONFIG, cleanup, load_publication, publish_publication, publish_scan, recover_comparison, retained_entries
 
     moment = now or datetime.now(UTC)
     stale_minutes = int(CONFIG["staleAfterMinutes"])
@@ -59,6 +59,7 @@ def run_hourly_ingest(
         active, previous_path = load_publication(store, contract)
         visible_entries = list(active["scans"]) if active else []
         same_policy = bool(active and active["product"]["interpretation"] == contract.policy.policy_id)
+        overview_needs_repair = bool(same_policy and active and active.get("_overviewRepairNeeded"))
         if same_policy:
             entries = list(visible_entries)
 
@@ -208,12 +209,36 @@ def run_hourly_ingest(
                 except OSError:
                     pass
         entries = retained_entries(entries, contract) if entries else []
+        # Older publications have no compact comparison. Recover at most 24
+        # immutable summaries per run and spread retries around bad assets.
+        attempts_value = checkpoint.get("comparisonRecoveryAttempts")
+        attempts = dict(attempts_value) if isinstance(attempts_value, dict) else {}
+        missing = [entry for entry in entries if "comparison" not in entry]
+        missing_paths = {entry["summaryPath"] for entry in missing}
+        attempts = {k: v for k, v in attempts.items() if k in missing_paths and type(v) is int and v >= 0}
+        missing.sort(key=lambda entry: attempts.get(entry["summaryPath"], 0))
+        recovered = 0
+        for entry in missing[:24]:
+            if suspended():
+                return paused()
+            if time.monotonic() - started >= max(0, time_budget_seconds - 45):
+                break
+            path = entry["summaryPath"]
+            try:
+                with store.operation_budget(2):
+                    entry["comparison"] = recover_comparison(store, entry, contract)
+                attempts.pop(path, None)
+                recovered += 1
+            except Exception:  # noqa: BLE001 - retry without blocking publication
+                attempts[path] = attempts.get(path, 0) + 1
+        checkpoint["comparisonRecoveryAttempts"] = attempts
         # Store only keys in the discovery window, including pending retries.
         done = {k: v for k, v in done.items() if (stamp := scan_start_from_key(k)) is not None and stamp >= cutoff}
         pointer = None
         if suspended():
             return paused()
-        if processed:
+        repair_within_budget = overview_needs_repair and time.monotonic() - started < max(0, time_budget_seconds - 45)
+        if processed or recovered or repair_within_budget:
             pointer = publish_publication(store, entries, contract, now_iso=iso_utc(moment), previous_path=previous_path)
         if not pointer:
             entries = visible_entries

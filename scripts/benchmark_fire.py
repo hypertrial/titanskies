@@ -101,14 +101,15 @@ def run(folder: Path, files: list[Path], warm: bool) -> dict[str, Any]:
     assert manifest and path
     latest = manifest["scans"][0]
     head = len(store.get_bytes(path) or b"")
-    initial = head + sum(
-        len(store.get_bytes(p) or b"")
-        for p in ("fire/v2/latest.json", "fire/v2/status.json", latest["summaryPath"], *latest["pointsPaths"])
+    overview = len(store.get_bytes(manifest["overviewPath"]) or b"")
+    initial = (
+        head + sum(len(store.get_bytes(p) or b"") for p in ("fire/v2/latest.json", "fire/v2/status.json", latest["summaryPath"])) + overview
     )
     return {
         "processed": result["processed"],
         "retained": len(manifest["scans"]),
         "headBytes": head,
+        "overviewBytes": overview,
         "initialDataBytes": initial,
         "noaaRequests": requests,
         "noaaBytes": sum(f.stat().st_size for f in files),
@@ -123,13 +124,16 @@ def monthly(usage: dict[str, Any], visits: int) -> dict[str, float]:
     cpu = max(10, usage["cpuSeconds"])
     advanced = max(100, usage["storageWrites"] + usage["storageLists"] + 10)
     initial = max(100000, usage["initialDataBytes"])
-    # 20% of visits request a 50 KB record, 10% request a 400 KB page.
-    blob_gb = (visits * (initial + 50000) + runs * max(1500000, usage["storageReadBytes"])) / 1e9
+    # 20% read evidence; 10% each load a history page, points and geography.
+    extras = 0.2 * 50_000 + 0.1 * 400_000 + 0.1 * 100_000 + 0.1 * 652_000
+    # Include the 24 bounded legacy-summary reads in each run conservatively.
+    migration_bytes = 24 * 5_000
+    blob_gb = (visits * (initial + extras) + runs * max(1500000, usage["storageReadBytes"] + migration_bytes)) / 1e9
     costs = {
         "cpu": cpu * runs / 3600 * 0.128,
         "memory": seconds * 2 * runs / 3600 * 0.0106,
         "functionCalls": (runs + visits) * 0.60 / 1e6,
-        "blobOperations": (advanced * runs * 5 + (visits * 6 + runs * 15) * 0.40) / 1e6,
+        "blobOperations": (advanced * runs * 5 + (visits * 7.5 + runs * (15 + 24)) * 0.40) / 1e6,
         "blobStorage": 1 * 0.023,
         "blobDelivery": blob_gb * 0.05,
         "originTransfer": blob_gb * 0.06,
@@ -154,6 +158,7 @@ def main() -> None:
         if (
             warm["retained"] != 576
             or warm["headBytes"] >= 25000
+            or warm["overviewBytes"] >= 60000
             or warm["initialDataBytes"] >= 100000
             or warm["cpuSeconds"] > 10
             or warm["elapsedSeconds"] > 60

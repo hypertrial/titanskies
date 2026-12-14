@@ -9,10 +9,10 @@ export default function NotFound() {
           <Image src="/brand/logo-icon.png" alt="" width={28} height={28} priority unoptimized />
           <span><strong>TitanSkies</strong><small>Data Verification</small></span>
         </div>
-        <p className="eyebrow">TitanSkies Satellite Data Verification · 404</p>
-        <h1 id="not-found-title">This page isn’t here.</h1>
-        <p>The address may be outdated. Return to the satellite data verification dashboard to keep exploring current GOES-19 fire observation audits.</p>
-        <Link className="fallback-action" href="/">Return to the verification dashboard</Link>
+        <p className="eyebrow">Error 404</p>
+        <h1 id="not-found-title">Page not found</h1>
+        <p>Check the address or return to the latest satellite observations.</p>
+        <Link className="fallback-action" href="/">Back to dashboard</Link>
       </section>
     </main>
   );

@@ -7,6 +7,7 @@ from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
+from ingest.fire.overview import comparison_from_summary
 from ingest.fire.pipeline import AuditOutcome, build_scan_summary
 from ingest.fire.policies import FireContract, format_fraction
 from ingest.store import FrameStore
@@ -107,6 +108,7 @@ def publish_scan_assets(
         "validationStatus": outcome.validation.status,
         "contradictions": contradictions,
         "verification": {name: result.status for name, result in outcome.consistency.items()},
+        "comparison": comparison_from_summary(summary),
         "summaryPath": summary_path,
         "summaryUrl": summary_url,
         "pointsPaths": points_paths,
