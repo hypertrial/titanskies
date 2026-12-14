@@ -246,12 +246,18 @@ def replay_evidence(payload: dict[str, Any], *, solver_timeout_seconds: int = 30
     solver = z3.Solver()
     solver.add(parsed)
     status, detail = run_solver(solver, int(solver_timeout_seconds * 1000))
+    # A recorded inconclusive outcome (TIMEOUT/ERROR/UNKNOWN) asserts no
+    # logical claim, so any replay outcome is consistent with it; only
+    # SAT/UNSAT records must reproduce exactly. This keeps replay verdicts
+    # from depending on the replaying machine's solver timing.
+    inconclusive = {"UNKNOWN", "TIMEOUT", "ERROR"}
+    matches = (status == expected) or (expected in inconclusive)
     return ReplayResult(
         digest_valid=True,
         expected_status=expected if isinstance(expected, str) else None,
         replayed_status=status,
-        matches=status == expected,
-        detail=detail,
+        matches=matches,
+        detail=detail if status == expected else f"recorded={expected} replayed={status}; {detail}",
     )
 
 

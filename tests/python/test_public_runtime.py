@@ -232,7 +232,7 @@ def test_previous_publication_is_reused_only_for_matching_mode_and_valid_assets(
         result = run_context_ingest(settings, NOW)
     assert not result["ok"] and captured == [None]
 
-    settings = Settings(context_source="demo", local_frame_dir=tmp_path, local_cache_dir=tmp_path / "cache")
+    settings = Settings(context_source="demo", local_frame_dir=tmp_path, local_cache_dir=tmp_path / "cache", data_url_prefix="/demo")
     captured.clear()
     with patch(
         "ingest.context_pipeline.demo_manifest",
@@ -246,7 +246,7 @@ def test_previous_publication_is_reused_only_for_matching_mode_and_valid_assets(
     first_url = next(_asset_urls(manifest))
     first_asset = tmp_path / ("context/assets/" + first_url.split("context/assets/", 1)[1])
     first_asset.write_bytes(b"corrupt")
-    settings = Settings(context_source="demo", local_frame_dir=tmp_path, local_cache_dir=tmp_path / "cache")
+    settings = Settings(context_source="demo", local_frame_dir=tmp_path, local_cache_dir=tmp_path / "cache", data_url_prefix="/demo")
     captured.clear()
     with patch(
         "ingest.context_pipeline.demo_manifest",

@@ -17,7 +17,7 @@ Production requires these server-side variables:
 
 `PUBLIC_BLOB_BASE_URL` must be the HTTPS origin of the selected Vercel Blob store. Blob mode refuses to start when any required storage setting is missing or malformed. `BLOB_READ_WRITE_TOKEN`, `CRON_SECRET`, and provider credentials must never use a `NEXT_PUBLIC_` name.
 
-Preview deployments set `STORAGE_BACKEND=local`, `CONTEXT_SOURCE=demo`, and `NEXT_PUBLIC_CONTEXT_URL=/demo/context/latest.json`. Do not assign Blob credentials, provider keys, or `CRON_SECRET` to Preview. Without a valid Cron secret, `/api/context` fails closed with HTTP 401; preview rendering reads only bundled synthetic data.
+Preview deployments set `STORAGE_BACKEND=local`, `CONTEXT_SOURCE=demo`, `NEXT_PUBLIC_CONTEXT_URL=/demo/context/latest.json`, and `NEXT_PUBLIC_FIRE_URL=/demo/fire/latest.json` (or `TITANSKIES_DATA_DIR=public/demo`). Do not assign Blob credentials, provider keys, or `CRON_SECRET` to Preview. Without a valid Cron secret, `/api/context` fails closed with HTTP 401; preview rendering reads only bundled synthetic data.
 
 ## Cutover and rollback
 

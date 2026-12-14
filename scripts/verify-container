@@ -39,7 +39,7 @@ TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
 check_web_health() {
   TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
     compose --project-name "$project" exec --no-TTY web node -e \
-      "Promise.all([fetch('http://127.0.0.1:8080/api/healthz'),fetch('http://127.0.0.1:8080/api/fire-data')]).then(r=>process.exit(r.every(x=>x.ok)?0:1)).catch(()=>process.exit(1))"
+      "(async()=>{const h=await fetch('http://127.0.0.1:8080/api/healthz');const p=await (await fetch('http://127.0.0.1:8080/api/fire-data')).json();const m=await (await fetch('http://127.0.0.1:8080'+p.manifestUrl)).json();const a=await fetch('http://127.0.0.1:8080'+m.scans[0].summaryUrl);process.exit(h.ok&&m.scans.length>0&&a.ok?0:1)})().catch(()=>process.exit(1))"
 }
 if ! wait_for_health check_web_health; then
   compose --project-name "$project" logs web fire-ingest >&2

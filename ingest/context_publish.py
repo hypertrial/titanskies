@@ -237,8 +237,7 @@ def previous_context(store: FrameStore) -> tuple[dict[str, Any] | None, str | No
     try:
         if pointer.get("version") != 8:
             return None, path
-        manifest_url = pointer.get("manifestUrl")
-        if not isinstance(manifest_url, str) or not (manifest_url == path or manifest_url.endswith(f"/{path}")):
+        if pointer.get("manifestUrl") != store.url_for(path):
             return None, path
         updated_at = pointer.get("updatedAt")
         if not isinstance(updated_at, str):

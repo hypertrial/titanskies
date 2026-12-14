@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { isIso } from "../contextSchema";
 import { fireStatusUrl, isFireManifest, isFirePointsAsset, isFirePointerShape, isFireStatus, isFireSummary, parseFractionValue } from "./schema";
 
 const demoRoot = join(process.cwd(), "public", "demo");
@@ -63,6 +64,21 @@ describe("fire schema", () => {
       total: 1,
       points: [{ row: 0, col: 0, lat: 1, lon: 2, mask: {}, dqf: 0, values: { temperature: "5", area: "1", power: "1" } }],
     })).toBe(false);
+  });
+
+  it("strict ISO validation rejects rolled-over and prose dates", () => {
+    expect(isIso("2026-02-31T00:00:00Z")).toBe(false);
+    expect(isIso("Jan 1 2026")).toBe(false);
+    expect(isIso("2026-01-01")).toBe(true);
+    expect(isIso("2026-01-01T00:00:00Z")).toBe(true);
+  });
+
+  it("pointer validation enforces the expected origin", () => {
+    const path = "fire/manifests/0123456789abcdef0123.json";
+    const at = (manifestUrl: string) => ({ version: "fire/v1", manifestPath: path, manifestUrl, updatedAt: "2026-01-01T00:00:00Z" });
+    expect(isFirePointerShape(at(`https://evil.example/${path}`), "https://store.public.blob.vercel-storage.com")).toBe(false);
+    expect(isFirePointerShape(at(`https://store.public.blob.vercel-storage.com/${path}`), "https://store.public.blob.vercel-storage.com")).toBe(true);
+    expect(isFirePointerShape(at(`/${path}`), "https://store.public.blob.vercel-storage.com")).toBe(true);
   });
 
   it("rejects malformed manifests", () => {

@@ -34,6 +34,7 @@ def _run(settings: Settings) -> dict[str, Any]:
             cache_dir=cache_dir,
             checkpoint_store_path=FIRE_CHECKPOINT_STORE_PATH,
             git_revision=revision,
+            lease_seconds=300,
         )
     return run_fire_ingest(
         store,
@@ -41,6 +42,7 @@ def _run(settings: Settings) -> dict[str, Any]:
         cache_dir=settings.local_cache_dir / "fire",
         checkpoint_path=settings.local_frame_dir / "fire-checkpoint.json",
         git_revision=revision,
+        lease_seconds=300,
     )
 
 

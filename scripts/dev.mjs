@@ -7,8 +7,8 @@ import { devConfiguration } from "./dev_mode.mjs";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const refreshOnce = process.argv.includes("--refresh-once");
 
-function runPythonWatch(args, env = process.env) {
-  return spawn(path.join(repoRoot, "scripts/run_python.sh"), ["scripts/watch_fire.py", ...args], {
+function runPythonWatch(args, env = process.env, script = "scripts/watch_fire.py") {
+  return spawn(path.join(repoRoot, "scripts/run_python.sh"), [script, ...args], {
     cwd: repoRoot,
     stdio: "inherit",
     env,
@@ -16,7 +16,7 @@ function runPythonWatch(args, env = process.env) {
 }
 
 if (refreshOnce) {
-  const child = runPythonWatch(["--once"]);
+  const child = runPythonWatch(["--once"], process.env, "scripts/watch_context.py");
   child.on("error", (error) => {
     console.error(error);
     process.exit(1);

@@ -195,7 +195,11 @@ printf '%s\n' "$builder" | grep -q 'linux/arm64' || fail "Buildx lacks linux/arm
 if [ "$mode" = verify ]; then
   command -v npm >/dev/null 2>&1 || fail "npm is required"
   npm run verify:release
-  [ -z "$(git status --porcelain --untracked-files=all)" ] || fail "release gates changed the checkout"
+  dirty="$(git status --porcelain --untracked-files=all)"
+  if [ -n "$dirty" ]; then
+    printf '%s\n' "$dirty" >&2
+    fail "release gates changed the checkout"
+  fi
   verify_remote_tag
   verify_main_history
   if [ -n "${GITHUB_OUTPUT:-}" ]; then

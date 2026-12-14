@@ -180,7 +180,20 @@ const AQHI_COUNT_VERSION = "eccc-aqhi-latest-v1";
 export const MONITOR_MATCH_METERS = 150;
 export const LOCAL_FRESH_MS = 2 * 60 * 60 * 1000;
 
-export const isIso = (value: unknown): value is string => typeof value === "string" && Number.isFinite(Date.parse(value));
+const ISOpattern = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
+export const isIso = (value: unknown): value is string => {
+  if (typeof value !== "string") return false;
+  const match = ISOpattern.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]); const month = Number(match[2]); const day = Number(match[3]);
+  const hour = match[4] === undefined ? 0 : Number(match[4]);
+  const minute = match[5] === undefined ? 0 : Number(match[5]);
+  const second = match[6] === undefined ? 0 : Number(match[6]);
+  if (hour > 23 || minute > 59 || second > 59) return false;
+  const roundtrip = new Date(Date.UTC(year, month - 1, day));
+  return roundtrip.getUTCFullYear() === year && roundtrip.getUTCMonth() === month - 1 && roundtrip.getUTCDate() === day
+    && Number.isFinite(Date.parse(value));
+};
 export const isUrl = (value: unknown): value is string => typeof value === "string" && (value.startsWith("/") || value.startsWith("https://"));
 export const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 const sameJson = (left: unknown, right: unknown): boolean => Object.is(left, right)
@@ -229,7 +242,8 @@ function isSupportedV4Outlook(run: ForecastRun, version: number): boolean {
 
 function isCanonicalV7Outlook(run: ForecastRun, generatedAt: string): boolean {
   if (run.integratedStatus === "unavailable" || run.frames.length === 0) return true;
-  const generated = new Date(generatedAt);
+  // Anchor to the run's modelRun so retained runs keep their frame window.
+  const generated = new Date(run.modelRun ?? generatedAt);
   generated.setUTCMinutes(0, 0, 0);
   const start = generated.getTime();
   return run.frames.every((frame, index) => Date.parse(frame.validTime) === start + index * 3_600_000);

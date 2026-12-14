@@ -135,8 +135,16 @@ def validate_fire_manifest(manifest: Any, contract: FireContract) -> None:
 
 
 def build_manifest(entries: list[dict[str, Any]], contract: FireContract, *, generated_at: str) -> dict[str, Any]:
-    def sort_key(entry: dict[str, Any]) -> str:
-        return str(entry.get("scanStart") or "")
+    def sort_key(entry: dict[str, Any]) -> tuple[int, str]:
+        raw = entry.get("scanStart")
+        if isinstance(raw, str) and raw:
+            try:
+                parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+                stamp = int(parsed.timestamp()) if parsed.tzinfo is not None else 0
+                return (stamp, raw)
+            except ValueError:
+                return (0, raw)
+        return (0, "")
 
     ordered = sorted(entries, key=sort_key, reverse=True)[: contract.retained_scans]
     contradictions = sum(len(entry.get("contradictions") or []) for entry in ordered)

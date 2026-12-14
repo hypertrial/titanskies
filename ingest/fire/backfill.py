@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from ingest.fire.discovery import ObjectInfo, hourly_prefix
-from ingest.fire.download import download_object
+from ingest.fire.download import download_object, scan_start_from_key
 from ingest.fire.pipeline import audit_path
 from ingest.fire.policies import FireContract, format_fraction
 
@@ -149,6 +149,15 @@ def backfill_range(
 ) -> dict[str, Any]:
     """Audit every discovered scan in [start, end], resumably, with a report."""
     objects = discover_range(contract, start=start, end=end, lister=lister)
+
+    # discover_range walks whole hours; drop objects outside the exact range.
+    def _in_range(obj: ObjectInfo) -> bool:
+        started = scan_start_from_key(obj.key)
+        if started is None:
+            return True
+        return start.astimezone(UTC) <= started <= end.astimezone(UTC)
+
+    objects = [obj for obj in objects if _in_range(obj)]
     rows_by_key, retry_keys = _load_resume_rows(resume_path)
     if resume_path is not None:
         resume_path.parent.mkdir(parents=True, exist_ok=True)

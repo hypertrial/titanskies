@@ -100,3 +100,24 @@ def test_put_asset_rejects_non_ts_grammar_names(tmp_path: Path) -> None:
 def test_per_provider_hosts_reject_cross_provider_urls() -> None:
     with pytest.raises(ValueError, match="blocked host"):
         get("https://services3.arcgis.com/evil", hosts=FIREWORK_HOSTS)
+
+
+def test_previous_context_rejects_foreign_manifest_urls(tmp_path: Path) -> None:
+    store = LocalFrameStore(tmp_path)
+    shutil.copytree(DEMO_ROOT / "context", tmp_path / "context")
+    pointer = json.loads((tmp_path / "context/latest.json").read_text(encoding="utf-8"))
+    pointer["manifestUrl"] = f"https://evil.example/{pointer['manifestPath']}"
+    store.put_json("context/latest.json", pointer, cache_seconds=60, overwrite=True)
+    previous, previous_path = previous_context(store)
+    assert previous is None and previous_path == pointer["manifestPath"]
+
+
+def test_sinaica_stale_rate_is_clamped(monkeypatch: pytest.MonkeyPatch) -> None:
+    from ingest.config import Settings
+
+    monkeypatch.setenv("SINAICA_STALE_RATE", "nan")
+    assert Settings.from_env().sinaica_stale_rate == 0.85
+    monkeypatch.setenv("SINAICA_STALE_RATE", "85")
+    assert Settings.from_env().sinaica_stale_rate == 1.0
+    monkeypatch.setenv("SINAICA_STALE_RATE", "0.25")
+    assert Settings.from_env().sinaica_stale_rate == 0.25

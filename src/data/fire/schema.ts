@@ -61,14 +61,32 @@ function isStringList(value: unknown): boolean {
   return Array.isArray(value) && value.every((item) => typeof item === "string");
 }
 
-export function isFirePointerShape(value: unknown): value is FirePointer {
+export function isFirePointerShape(value: unknown, expectedOrigin?: string): value is FirePointer {
   if (!isRecord(value)) return false;
-  return value.version === "fire/v1"
-    && typeof value.manifestPath === "string"
-    && FIRE_MANIFEST_RE.test(value.manifestPath)
-    && typeof value.manifestUrl === "string"
-    && (value.manifestUrl === value.manifestPath || value.manifestUrl.endsWith(`/${value.manifestPath}`))
-    && isIso(value.updatedAt);
+  if (value.version !== "fire/v1"
+    || typeof value.manifestPath !== "string"
+    || !FIRE_MANIFEST_RE.test(value.manifestPath)
+    || typeof value.manifestUrl !== "string"
+    || !isIso(value.updatedAt)) return false;
+  if (expectedOrigin) {
+    let resolved: URL;
+    try {
+      resolved = new URL(value.manifestUrl, expectedOrigin);
+    } catch {
+      return false;
+    }
+    return resolved.origin === expectedOrigin && resolved.pathname.endsWith(`/${value.manifestPath}`);
+  }
+  return value.manifestUrl === value.manifestPath || value.manifestUrl.endsWith(`/${value.manifestPath}`);
+}
+
+function urlMatchesPath(url: unknown, path: unknown): boolean {
+  return typeof url === "string" && typeof path === "string" && (url === path || url.endsWith(`/${path}`));
+}
+
+function urlsMatchPaths(urls: unknown, paths: unknown): boolean {
+  return !Array.isArray(paths) || !Array.isArray(urls) || paths.length !== urls.length
+    || paths.every((path, index) => urlMatchesPath(urls[index], path));
 }
 
 export function isFireManifest(value: unknown): value is FireManifest {
@@ -87,6 +105,9 @@ export function isFireManifest(value: unknown): value is FireManifest {
     && isAssetPathList(entry.evidencePaths)
     && isStringList(entry.pointsUrls)
     && isStringList(entry.evidenceUrls)
+    && (entry.summaryPath == null || entry.summaryUrl == null || urlMatchesPath(entry.summaryUrl, entry.summaryPath))
+    && urlsMatchPaths(entry.pointsUrls, entry.pointsPaths)
+    && urlsMatchPaths(entry.evidenceUrls, entry.evidencePaths)
     && Array.isArray(entry.contradictions));
 }
 

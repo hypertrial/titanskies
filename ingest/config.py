@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 from dataclasses import dataclass
@@ -62,12 +63,19 @@ def _env_int(name: str, default: int, minimum: int, maximum: int) -> int:
     return min(maximum, max(minimum, value))
 
 
-def _env_float(name: str, default: float) -> float:
+def _env_float(name: str, default: float, minimum: float | None = None, maximum: float | None = None) -> float:
     raw = os.environ.get(name)
     try:
-        return default if raw is None or not raw.strip() else float(raw)
+        value = default if raw is None or not raw.strip() else float(raw)
     except ValueError as exc:
         raise ValueError(f"{name} must be a number") from exc
+    if not math.isfinite(value):
+        return default
+    if minimum is not None:
+        value = max(minimum, value)
+    if maximum is not None:
+        value = min(maximum, value)
+    return value
 
 
 def watch_limits() -> tuple[int, int, int]:
@@ -184,7 +192,7 @@ class Settings:
             sinaica_graph_url=os.environ.get("SINAICA_GRAPH_URL", cls.sinaica_graph_url),
             sinaica_concurrency=_env_int("SINAICA_CONCURRENCY", 4, 1, 8),
             sinaica_min_stations=_env_int("SINAICA_MIN_STATIONS", 8, 1, 500),
-            sinaica_stale_rate=_env_float("SINAICA_STALE_RATE", 0.85),
+            sinaica_stale_rate=_env_float("SINAICA_STALE_RATE", 0.85, 0.0, 1.0),
             wfigs_incidents_url=os.environ.get("WFIGS_INCIDENTS_URL", cls.wfigs_incidents_url),
             wfigs_perimeters_url=os.environ.get("WFIGS_PERIMETERS_URL", cls.wfigs_perimeters_url),
             cwfis_url=os.environ.get("CWFIS_URL", cls.cwfis_url),

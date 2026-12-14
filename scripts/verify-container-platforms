@@ -66,7 +66,7 @@ for arch in arm64 amd64; do
     "$image" web >/dev/null
 
   if ! wait_for_health docker exec "$web_container" node -e \
-    "Promise.all([fetch('http://127.0.0.1:8080/api/healthz'),fetch('http://127.0.0.1:8080/api/fire-data')]).then(r=>process.exit(r.every(x=>x.ok)?0:1)).catch(()=>process.exit(1))"; then
+    "(async()=>{const h=await fetch('http://127.0.0.1:8080/api/healthz');const p=await (await fetch('http://127.0.0.1:8080/api/fire-data')).json();const m=await (await fetch('http://127.0.0.1:8080'+p.manifestUrl)).json();const a=await fetch('http://127.0.0.1:8080'+m.scans[0].summaryUrl);process.exit(h.ok&&m.scans.length>0&&a.ok?0:1)})().catch(()=>process.exit(1))"; then
     docker logs "$web_container" >&2 || true
     echo "$platform health smoke failed" >&2
     exit 1

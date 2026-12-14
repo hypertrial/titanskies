@@ -235,6 +235,22 @@ def check_quantity_consistency(
     mx = z3.Real("true_maximum")
     total = z3.Real("true_sum")
 
+    if n > 0 and not checked:
+        solver.add(z3.BoolVal(True))
+        smtlib = solver.to_smt2()
+        return ConsistencyResult(
+            quantity=quantity,
+            status=UNKNOWN,
+            solver_name="z3",
+            solver_version=version,
+            smtlib=smtlib,
+            checked_stats=checked,
+            reduction="none",
+            aggregates=aggregates,
+            tolerances=tolerance_text,
+            detail="no reported statistics were checked (all missing/fill or excluded)",
+        )
+
     if n == 0:
         reduction = "empty"
         if checked:

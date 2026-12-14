@@ -70,6 +70,7 @@ function ScanBadge({ entry }: { entry: FireScanEntry }) {
 export function FireExplorer() {
   const [manifest, setManifest] = useState<FireManifest | null>(null);
   const [status, setStatus] = useState<FireStatus | null>(null);
+  const [publicationOrigin, setPublicationOrigin] = useState<string | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [selectedStart, setSelectedStart] = useState<string | null>(null);
   const [details, setDetails] = useState<FireScanDetails | null>(null);
@@ -83,6 +84,7 @@ export function FireExplorer() {
       .then((loaded) => {
         if (cancelled) return;
         setManifest(loaded.manifest);
+        setPublicationOrigin(loaded.origin);
         setStatus(loaded.status);
         const first = loaded.manifest.scans.find((scan) => scan.scanStart);
         setSelectedStart(first?.scanStart ?? null);
@@ -109,7 +111,7 @@ export function FireExplorer() {
     setDetails(null);
     setSelectedPoint(null);
     setDetailsError(null);
-    loadScanDetails(selectedEntry)
+    loadScanDetails(selectedEntry, publicationOrigin)
       .then((loaded) => {
         if (!cancelled) {
           setDetails(loaded);
@@ -122,7 +124,7 @@ export function FireExplorer() {
     return () => {
       cancelled = true;
     };
-  }, [selectedEntry]);
+  }, [selectedEntry, publicationOrigin]);
 
   const summary = details?.summary ?? null;
   const evidence: FireEvidence | undefined = details?.evidence.find(

@@ -19,6 +19,8 @@ describe("Blob publication validation", () => {
     vi.stubEnv("BLOB_STORE_ID", "mystore");
     expect(blobBaseUrl("https://mystore.public.blob.vercel-storage.com")).toBe("https://mystore.public.blob.vercel-storage.com");
     expect(blobBaseUrl("https://otherstore.public.blob.vercel-storage.com")).toBeNull();
+    vi.stubEnv("BLOB_STORE_ID", "store_mystore");
+    expect(blobBaseUrl("https://mystore.public.blob.vercel-storage.com")).toBe("https://mystore.public.blob.vercel-storage.com");
   });
 
   it("checks pointer origin, content hash, and asset origin", () => {

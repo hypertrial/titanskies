@@ -34,8 +34,7 @@ async function ready() {
 }
 
 async function sample(page, label, durationMs = 2500, interaction = null) {
-  const interactionPromise = interaction ? interaction() : Promise.resolve();
-  const result = await page.evaluate(async (duration) => {
+  const sampling = page.evaluate(async (duration) => {
     const deltas = [];
     let longestTask = 0;
     let last = performance.now();
@@ -66,14 +65,18 @@ async function sample(page, label, durationMs = 2500, interaction = null) {
       longestMainThreadTaskMs: longestTask,
     };
   }, durationMs);
+  await page.waitForTimeout(300);
+  const interactionPromise = interaction ? interaction() : Promise.resolve();
+  const result = await sampling;
   await interactionPromise;
+  if (!result.frames || result.frames < 10) throw new Error(`${label} sampled only ${result.frames ?? 0} frames; refusing to pass an empty measurement`);
   return { label, ...result };
 }
 
 async function scrollResults(page) {
   await page.evaluate(async () => {
     const scroller = document.querySelector(".fire-explorer");
-    if (!scroller) return;
+    if (!scroller) throw new Error("fire explorer scroller not found");
     for (let step = 0; step < 6; step += 1) {
       scroller.scrollTop += 220;
       await new Promise((resolve) => setTimeout(resolve, 120));

@@ -39,6 +39,8 @@ def _parse_checkpoint(text: str | None) -> dict[str, Any]:
         return _fresh_checkpoint()
     if not isinstance(payload, dict):
         return _fresh_checkpoint()
+    if not isinstance(payload.get("processed", {}), dict) or not isinstance(payload.get("entries", []), list):
+        return _fresh_checkpoint()
     payload.setdefault("processed", {})
     payload.setdefault("entries", [])
     payload.setdefault("dirty", True)
@@ -71,8 +73,17 @@ def _upsert_entry(entries: list[dict[str, Any]], entry: dict[str, Any]) -> None:
     precision) and keep the later revision; missing means earliest.
     """
     scan_start = entry.get("scanStart")
+    scan_instant = _parse_iso(scan_start if isinstance(scan_start, str) else None)
     for index, existing in enumerate(entries):
-        if existing.get("scanStart") == scan_start and scan_start is not None:
+        existing_instant = _parse_iso(existing.get("scanStart") if isinstance(existing.get("scanStart"), str) else None)
+
+        def _trunc(moment: datetime | None) -> datetime | None:
+            return moment.replace(microsecond=0) if moment is not None else None
+
+        same_scan = (_trunc(scan_instant) is not None and _trunc(scan_instant) == _trunc(existing_instant)) or (
+            scan_start is not None and existing.get("scanStart") == scan_start
+        )
+        if same_scan and scan_start is not None:
             new_creation = _parse_iso(entry.get("creationTime") if isinstance(entry.get("creationTime"), str) else None)
             old_creation = _parse_iso(existing.get("creationTime") if isinstance(existing.get("creationTime"), str) else None)
             if new_creation is not None and old_creation is not None:
@@ -113,7 +124,12 @@ def _health_payload(
     is_stale = latest is None or (now - latest) > timedelta(minutes=contract.stale_after_minutes)
     latest_entry_status: dict[str, Any] = {}
     if entries:
-        newest = max(entries, key=lambda item: str(item.get("scanStart") or ""))
+
+        def _entry_instant(item: dict[str, Any]) -> datetime | None:
+            raw = item.get("scanStart")
+            return _parse_iso(raw if isinstance(raw, str) else None)
+
+        newest = max(entries, key=lambda item: (_entry_instant(item) or datetime.min.replace(tzinfo=UTC), str(item.get("scanStart") or "")))
         latest_entry_status = newest.get("verification") or {}
     return {
         "version": 1,
@@ -154,6 +170,7 @@ def run_fire_ingest(
     checkpoint_store_path: str | None = None,
     lookback_hours: int | None = None,
     max_new_scans: int = 24,
+    lease_seconds: int = 1800,
     lister: Callable[..., Any] | None = None,
     downloader: Callable[..., tuple[Path, str]] | None = None,
 ) -> dict[str, Any]:
@@ -164,41 +181,54 @@ def run_fire_ingest(
     `fire/latest.json` pointer away from the last healthy manifest.
     """
     moment = now or datetime.now(UTC)
-    lease = store.acquire_lease(FIRE_LOCK_PATH, uuid.uuid4().hex, moment, moment + timedelta(seconds=1800))
+    lease = store.acquire_lease(FIRE_LOCK_PATH, uuid.uuid4().hex, moment, moment + timedelta(seconds=max(60, lease_seconds)))
     if lease is None:
         return {"ok": True, "skipped": True, "reason": "fire ingest already running"}
-    discovered = processed = failed = skipped = 0
-    if checkpoint_path is None and checkpoint_store_path is None:
-        raise ValueError("run_fire_ingest requires checkpoint_path or checkpoint_store_path")
-    checkpoint = (
-        _parse_checkpoint(store.get_text(checkpoint_store_path)) if checkpoint_store_path is not None else _load_checkpoint(checkpoint_path)  # type: ignore[arg-type]
-    )
-
-    def _persist_checkpoint() -> None:
-        if checkpoint_store_path is not None:
-            checkpoint["updatedAt"] = iso_utc(moment)
-            store.put_json(checkpoint_store_path, checkpoint, cache_seconds=0, overwrite=True)
-        elif checkpoint_path is not None:
-            _write_checkpoint(checkpoint_path, checkpoint, now=moment)
-
-    processed_map: dict[str, Any] = checkpoint["processed"]
-    # Prune dedup state older than the discovery window (+48h grace) so the
-    # checkpoint does not grow without bound over months of polling.
-    _lookback = lookback_hours if lookback_hours is not None else contract.discovery_lookback_hours
-    _cutoff = moment - timedelta(hours=_lookback + 48)
-
-    def _record_stamp(rec: Any) -> datetime | None:
-        if not isinstance(rec, dict):
-            return None
-        for field in ("processedAt", "scanStart"):
-            value = rec.get(field)
-            if isinstance(value, str) and (parsed := _parse_iso(value)) is not None:
-                return parsed
-        return None
-
-    for _key in [k for k, rec in list(processed_map.items()) if (stamp := _record_stamp(rec)) is not None and stamp < _cutoff]:
-        del processed_map[_key]
+    discovered = processed = failed = skipped = attempted = 0
+    checkpoint: dict[str, Any] = _fresh_checkpoint()
     try:
+        if checkpoint_path is None and checkpoint_store_path is None:
+            raise ValueError("run_fire_ingest requires checkpoint_path or checkpoint_store_path")
+        checkpoint = (
+            _parse_checkpoint(store.get_text(checkpoint_store_path))
+            if checkpoint_store_path is not None
+            else _load_checkpoint(checkpoint_path)  # type: ignore[arg-type]
+        )
+
+        def _persist_checkpoint() -> str | None:
+            """Best-effort checkpoint write; returns an error string on failure.
+
+            Publication correctness never depends on the checkpoint (it is
+            rebuildable from the previous manifest), so a persist failure must
+            not turn a successful publish into a failed run.
+            """
+            try:
+                if checkpoint_store_path is not None:
+                    checkpoint["updatedAt"] = iso_utc(moment)
+                    store.put_json(checkpoint_store_path, checkpoint, cache_seconds=0, overwrite=True)
+                elif checkpoint_path is not None:
+                    _write_checkpoint(checkpoint_path, checkpoint, now=moment)
+                return None
+            except Exception as persist_error:  # noqa: BLE001
+                return str(persist_error)[:500]
+
+        processed_map: dict[str, Any] = checkpoint["processed"]
+        # Prune dedup state older than the discovery window (+48h grace) so the
+        # checkpoint does not grow without bound over months of polling.
+        _lookback = lookback_hours if lookback_hours is not None else contract.discovery_lookback_hours
+        _cutoff = moment - timedelta(hours=_lookback + 48)
+
+        def _record_stamp(rec: Any) -> datetime | None:
+            if not isinstance(rec, dict):
+                return None
+            for field in ("processedAt", "scanStart"):
+                value = rec.get(field)
+                if isinstance(value, str) and (parsed := _parse_iso(value)) is not None:
+                    return parsed
+            return None
+
+        for _key in [k for k, rec in list(processed_map.items()) if (stamp := _record_stamp(rec)) is not None and stamp < _cutoff]:
+            del processed_map[_key]
         previous_manifest, previous_path = load_previous_fire_manifest(store, contract)
         entries: list[dict[str, Any]] = []
         if isinstance(checkpoint.get("entries"), list) and checkpoint["entries"]:
@@ -215,7 +245,7 @@ def run_fire_ingest(
         download_fn = downloader or (lambda url, dest, contract_arg: download_object(url, dest, contract_arg))
         # Newest first: freshness matters more than draining the lookback backlog.
         for obj in reversed(objects):
-            if processed >= max_new_scans:
+            if attempted >= max_new_scans:
                 break
             record = processed_map.get(obj.key)
             if isinstance(record, dict) and record.get("status") == "ok":
@@ -225,6 +255,7 @@ def run_fire_ingest(
                 skipped += 1
                 continue
             attempts = int(record.get("attempts") or 0) + 1 if isinstance(record, dict) else 1
+            attempted += 1
             downloaded_digest: str | None = None
             try:
                 destination = cache_dir / Path(obj.key).name
@@ -265,7 +296,7 @@ def run_fire_ingest(
                     {
                         "status": "unavailable",
                         "creationTime": iso_utc(creation) if creation is not None else None,
-                        "scanStart": iso_utc(scan_start) if scan_start else None,
+                        "scanStart": scan_start.isoformat(timespec="milliseconds").replace("+00:00", "Z") if scan_start else None,
                         "sourceUrl": obj.url,
                         "sha256": None,
                         "error": str(error)[:500],
@@ -289,12 +320,15 @@ def run_fire_ingest(
 
         outcome_name = "ok" if failed == 0 else "partial"
         pointer = None
+        persist_error: str | None = None
         if checkpoint.get("dirty") or previous_manifest is None:
             manifest = build_manifest(entries, contract, generated_at=iso_utc(moment))
             pointer = publish_manifest(store, manifest, contract, now_iso=iso_utc(moment))
             checkpoint["dirty"] = False
             checkpoint["entries"] = manifest["scans"]
-            _persist_checkpoint()
+            persist_error = _persist_checkpoint()
+            if persist_error is not None:
+                checkpoint["dirty"] = True
             keep = {pointer["manifestPath"]}
             if previous_path:
                 keep.add(previous_path)
@@ -318,6 +352,7 @@ def run_fire_ingest(
             pass
         return {
             "ok": failed == 0,
+            **({"checkpointPersistError": persist_error} if persist_error else {}),
             "outcome": outcome_name,
             "discovered": discovered,
             "processed": processed,

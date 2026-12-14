@@ -77,7 +77,12 @@ def check_fire_publication() -> bool:
         if encoded is None or hashlib.sha256(encoded).hexdigest()[:20] != match.group(1):
             return False
         manifest = json.loads(encoded)
-        if not isinstance(manifest, dict) or manifest.get("version") != "fire/v1" or not isinstance(manifest.get("scans"), list):
+        if (
+            not isinstance(manifest, dict)
+            or manifest.get("version") != "fire/v1"
+            or not isinstance(manifest.get("scans"), list)
+            or not manifest["scans"]
+        ):
             return False
         urls: set[tuple[str, str]] = set()
 
@@ -95,6 +100,8 @@ def check_fire_publication() -> bool:
                         visit(child)
 
         visit(manifest)
+        if not urls:
+            return False
         for asset_path, expected_hash in urls:
             asset = store.get_bytes(asset_path, max_bytes=FIRE_SCAN_BUDGET)
             if asset is None or hashlib.sha256(asset).hexdigest()[:20] != expected_hash:

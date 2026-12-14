@@ -5,7 +5,7 @@ import json
 import os
 import subprocess
 import sys
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -40,14 +40,14 @@ def git_revision(explicit: str | None = None) -> str:
     return revision if result.returncode == 0 and revision else "unknown"
 
 
-def _resolve_local_or_url(target: str, contract: FireContract, cache_dir: Path) -> Path:
+def _resolve_local_or_url(target: str, contract: FireContract, cache_dir: Path, expected_sha256: str | None = None) -> Path:
     if target.startswith("https://"):
         cache_dir.mkdir(parents=True, exist_ok=True)
         name = Path(target.split("?")[0]).name or "scan.nc"
         destination = cache_dir / name
-        if destination.is_file():
+        if destination.is_file() and (expected_sha256 is None or sha256_file(destination) == expected_sha256):
             return destination
-        downloaded, _ = download_object(target, destination, contract)
+        downloaded, _ = download_object(target, destination, contract, expected_sha256=expected_sha256)
         return downloaded
     return Path(target)
 
@@ -55,7 +55,7 @@ def _resolve_local_or_url(target: str, contract: FireContract, cache_dir: Path) 
 def _cmd_audit(args: argparse.Namespace) -> int:
     contract = load_contract()
     revision = git_revision(args.git_rev)
-    path = _resolve_local_or_url(args.target, contract, Path(args.cache_dir))
+    path = _resolve_local_or_url(args.target, contract, Path(args.cache_dir), args.expected_sha256)
     source_url = args.target if args.target.startswith("https://") else path.as_uri()
     outcome = audit_path(path, source_url=source_url, contract=contract, git_revision=revision, expected_sha256=args.expected_sha256)
     summary = build_scan_summary(outcome, contract)
@@ -71,6 +71,10 @@ def _cmd_audit(args: argparse.Namespace) -> int:
             if smtlib:
                 (evidence_dir / f"{stem}.smt2").write_text(smtlib if smtlib.endswith("\n") else smtlib + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, sort_keys=True))
+    if args.expected_sha256:
+        mismatch = any(rule.rule_id.startswith("FIRE-VAL-002") and rule.status == "fail" for rule in outcome.validation.rules)
+        if mismatch:
+            return 1
     return 0
 
 
@@ -146,6 +150,8 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
 
 def _parse_moment(value: str) -> datetime:
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
     if "T" not in value:
         return parsed.replace(hour=0, minute=0, second=0, microsecond=0)
     return parsed

@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import tempfile
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
@@ -279,3 +280,233 @@ def test_seed_fire_demo_produces_valid_local_publication(tmp_path: Path) -> None
     assert health.returncode == 0, health.stderr
     pointer = json.loads((tmp_path / "fire" / "latest.json").read_text(encoding="utf-8"))
     assert pointer["manifestUrl"].startswith("/data/fire/manifests/")
+
+
+def test_retained_manifest_validates_across_hour_boundary() -> None:
+    import json as _json
+
+    from ingest.context_contracts import validate_context_manifest
+
+    root = Path(__file__).resolve().parents[3]
+    pointer = _json.loads((root / "public/demo/context/latest.json").read_text(encoding="utf-8"))
+    manifest = _json.loads((root / "public/demo" / pointer["manifestPath"]).read_text(encoding="utf-8"))
+    # Retained republishing keeps the original modelRun frame window while
+    # generatedAt advances to the next hourly run.
+    manifest["generatedAt"] = "2024-07-15T21:00:00Z"
+    manifest["forecast"]["integratedStatus"] = "retained"
+    manifest["forecasts"]["best"]["integratedStatus"] = "retained"
+    validate_context_manifest(manifest)
+
+
+def test_fail_then_success_yields_single_manifest_entry(tmp_path: Path) -> None:
+    good = write_synthetic_netcdf(tmp_path / "good.nc", [singleton_pixel()])
+    contract = load_contract()
+    obj = ObjectInfo(key=OLDER_KEY, size=good.stat().st_size, etag='"x"', last_modified="", url=f"{contract.archive_base_url}/{OLDER_KEY}")
+    calls = {"count": 0}
+
+    def flaky(_url: str, dest: Path, _contract: Any) -> tuple[Path, str]:
+        calls["count"] += 1
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if calls["count"] == 1:
+            dest.write_bytes(b"x" * good.stat().st_size)
+        else:
+            shutil.copyfile(good, dest)
+        return dest, _sha(dest)
+
+    store = LocalFrameStore(tmp_path / "data")
+    kwargs = {"lister": lambda _c, _p: [obj], "downloader": flaky}
+    assert _run(tmp_path, store, {}, **kwargs)["failed"] == 1
+    assert _run(tmp_path, store, {}, **kwargs)["ok"] is True
+    manifest = _manifest(store)
+    assert manifest["counts"]["scansAnalysed"] == 1
+    assert manifest["scans"][0]["status"] == "ok"
+
+
+def test_malformed_checkpoint_types_recover(tmp_path: Path) -> None:
+    store = LocalFrameStore(tmp_path / "data")
+    checkpoint = tmp_path / "data" / "fire-checkpoint.json"
+    checkpoint.parent.mkdir(parents=True, exist_ok=True)
+    checkpoint.write_text(json.dumps({"version": 1, "processed": [], "entries": [], "dirty": True}))
+    first = _run(tmp_path, store, {})
+    assert first["ok"] is True
+    second = _run(tmp_path, store, {})
+    assert second.get("skipped") is not True
+
+
+def test_max_new_scans_bounds_failures_too(tmp_path: Path) -> None:
+    contract = load_contract()
+    garbage = tmp_path / "garbage.nc"
+    garbage.write_bytes(b"not netcdf")
+    objs = [
+        ObjectInfo(
+            key=f"ABI-L2-FDCC/2026/145/09/f{i}.nc",
+            size=garbage.stat().st_size,
+            etag='"x"',
+            last_modified="",
+            url=f"{contract.archive_base_url}/ABI-L2-FDCC/2026/145/09/f{i}.nc",
+        )
+        for i in range(6)
+    ]
+    calls = {"count": 0}
+
+    def downloader(_url: str, dest: Path, _contract: Any) -> tuple[Path, str]:
+        calls["count"] += 1
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(garbage, dest)
+        return dest, _sha(dest)
+
+    store = LocalFrameStore(tmp_path / "data")
+    result = _run(tmp_path, store, {}, lister=lambda _c, _p: objs, downloader=downloader, max_new_scans=2)
+    assert result["failed"] == 2
+    assert calls["count"] == 2
+
+
+def test_post_publish_checkpoint_failure_does_not_fail_run(tmp_path: Path) -> None:
+    good = write_synthetic_netcdf(tmp_path / "good.nc", [singleton_pixel()])
+    contract = load_contract()
+    obj = ObjectInfo(key=OLDER_KEY, size=good.stat().st_size, etag='"x"', last_modified="", url=f"{contract.archive_base_url}/{OLDER_KEY}")
+
+    class FlakyStore(LocalFrameStore):
+        def put_json(self, pathname: str, payload: Any, **kwargs: Any) -> str:
+            if pathname == "fire/checkpoint.json" and isinstance(payload, dict) and payload.get("dirty") is False:
+                raise RuntimeError("simulated Blob checkpoint failure after publish")
+            return super().put_json(pathname, payload, **kwargs)
+
+    store = FlakyStore(tmp_path / "data")
+    result = _run(
+        tmp_path,
+        store,
+        {},
+        lister=lambda _c, _p: [obj],
+        downloader=lambda _u, dest, _c: (dest.parent.mkdir(parents=True, exist_ok=True), shutil.copyfile(good, dest), (dest, _sha(dest)))[
+            2
+        ],
+        checkpoint_store_path="fire/checkpoint.json",
+    )
+    assert result["ok"] is True
+    assert "checkpointPersistError" in result
+    assert store.get_text("fire/latest.json") is not None
+
+
+def test_backfill_naive_moments_are_utc() -> None:
+    from ingest.fire.cli import _parse_moment
+
+    parsed = _parse_moment("2026-05-25")
+    offset = parsed.utcoffset()
+    assert parsed.tzinfo is not None and offset is not None and offset.total_seconds() == 0
+    assert _parse_moment("2026-05-25T02:00:00").hour == 2
+
+
+def test_cli_audit_sha_mismatch_exits_nonzero(tmp_path: Path) -> None:
+    from ingest.fire.cli import main
+
+    path = write_synthetic_netcdf(tmp_path / "scan.nc", [singleton_pixel()])
+    assert main(["audit", str(path), "--expected-sha256", "0" * 64]) == 1
+    assert main(["audit", str(path), "--expected-sha256", _sha(path)]) == 0
+
+
+def test_evidence_replay_inconclusive_family_matches() -> None:
+    from ingest.fire.evidence import build_evidence, replay_evidence
+    from ingest.fire.pipeline import audit_path
+    from ingest.fire.verification import TIMEOUT, ConsistencyResult
+
+    contract = load_contract()
+    with tempfile.TemporaryDirectory() as tmp:
+        path = write_synthetic_netcdf(Path(tmp) / "scan.nc", [singleton_pixel()])
+        outcome = audit_path(path, source_url=path.as_uri(), contract=contract, git_revision="test")
+    timeout_result = ConsistencyResult(
+        quantity="temperature",
+        status=TIMEOUT,
+        solver_name="z3",
+        solver_version="test",
+        smtlib="(assert true)",
+        checked_stats=("minimum",),
+        reduction="aggregate",
+    )
+    observation = outcome.observation
+    records = build_evidence(
+        observation,
+        contract,
+        outcome.validation,
+        {"temperature": timeout_result, "area": outcome.consistency["area"], "power": outcome.consistency["power"]},
+        git_revision="test",
+    )
+    record = next(r for r in records if r["findingKind"] == "verification")
+    replay = replay_evidence(record)
+    assert replay.matches is True
+
+
+def test_zero_checked_stats_is_unknown_not_sat() -> None:
+    from fractions import Fraction
+
+    from ingest.fire.verification import UNKNOWN, check_quantity_consistency
+
+    result = check_quantity_consistency(
+        quantity="temperature",
+        intervals=[(Fraction(0), Fraction(1))],
+        reported={"minimum": None, "mean": None, "maximum": None},
+        tolerances={},
+    )
+    assert result.status == UNKNOWN
+    assert result.checked_stats == ()
+
+
+def test_fire_demo_generation_is_deterministic(tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[3]
+    outputs: list[Path] = []
+    for _ in range(2):
+        out = tmp_path / f"demo{len(outputs)}"
+        proc = subprocess.run(
+            [sys.executable, str(root / "scripts" / "generate_fire_demo.py"), "--output", str(out)],
+            capture_output=True,
+            text=True,
+            cwd=root,
+            check=False,
+        )
+        assert proc.returncode == 0, proc.stderr
+        outputs.append(out / "fire")
+    for relative in ["latest.json", "status.json"]:
+        assert (outputs[0] / relative).read_bytes() == (outputs[1] / relative).read_bytes()
+    manifests_a = sorted(p.name for p in (outputs[0] / "manifests").glob("*.json"))
+    manifests_b = sorted(p.name for p in (outputs[1] / "manifests").glob("*.json"))
+    assert manifests_a == manifests_b and len(manifests_a) == 1
+
+
+def test_healthcheck_rejects_empty_scans_manifest(tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[3]
+    data_dir = tmp_path / "data"
+    (data_dir / "fire" / "manifests").mkdir(parents=True)
+    (data_dir / "fire" / "assets").mkdir(parents=True)
+    manifest = {
+        "version": "fire/v1",
+        "contractVersion": 1,
+        "generatedAt": "2026-12-14T00:00:00Z",
+        "product": {"id": "ABI-L2-FDCC"},
+        "counts": {"scansAnalysed": 0, "contradictions": 0},
+        "scans": [],
+    }
+    encoded = json.dumps(manifest, separators=(",", ":"), sort_keys=True).encode()
+    digest = hashlib.sha256(encoded).hexdigest()[:20]
+    manifest_path = f"fire/manifests/{digest}.json"
+    (data_dir / manifest_path).write_bytes(encoded)
+    now = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+    (data_dir / "fire" / "latest.json").write_text(
+        json.dumps({"version": "fire/v1", "manifestPath": manifest_path, "manifestUrl": f"/data/{manifest_path}", "updatedAt": now})
+    )
+    (data_dir / "fire" / "status.json").write_text(json.dumps({"version": 1, "updatedAt": now, "outcome": "ok"}))
+    env = {"TITANSKIES_DATA_DIR": str(data_dir), "PATH": "/usr/bin:/bin:/usr/local/bin"}
+    proc = subprocess.run(
+        [sys.executable, str(root / "scripts" / "check-publication.py"), "--fire"],
+        capture_output=True,
+        text=True,
+        env=env,
+        cwd=root,
+        check=False,
+    )
+    assert proc.returncode == 1

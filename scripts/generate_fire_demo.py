@@ -68,7 +68,9 @@ def main(argv: list[str] | None = None) -> int:
             outcome = audit_path(path, source_url=source_url, contract=contract, git_revision="demo")
             entries.append(publish_scan_assets(store, outcome, contract))
 
-    now = datetime.now(UTC)
+    # Fixed timestamp: demo output must be byte-identical across runs so
+    # scripts/verify-demo can gate on git cleanliness.
+    now = datetime(2026, 5, 25, 9, 41, 18, 300000, tzinfo=UTC)
     manifest = build_manifest(entries, contract, generated_at=iso_utc(now))
     pointer = publish_manifest(store, manifest, contract, now_iso=iso_utc(now))
     contradictions = sum(len(entry.get("contradictions") or []) for entry in manifest["scans"])
@@ -89,6 +91,12 @@ def main(argv: list[str] | None = None) -> int:
             "verification": {"scansAnalysed": len(entries), "contradictions": contradictions, "latestByQuantity": {}},
         },
     )
+    # Prune orphan manifests from previous generations.
+    manifests_dir = Path(args.output) / "fire" / "manifests"
+    current_manifest = Path(pointer["manifestPath"]).name
+    for stale in manifests_dir.glob("*.json"):
+        if stale.name != current_manifest:
+            stale.unlink()
     print(f"fire demo published: {pointer['manifestPath']} scans={len(entries)} contradictions={contradictions}")
     return 0
 

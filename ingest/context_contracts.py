@@ -218,7 +218,10 @@ def _require_canonical_outlook(generated_at: str, run: dict[str, Any], horizon: 
     frames = run.get("frames", [])
     if run.get("integratedStatus") == "unavailable" or not frames:
         return
-    start = datetime.fromisoformat(generated_at.replace("Z", "+00:00")).replace(minute=0, second=0, microsecond=0)
+    # Anchor to the run's own modelRun, not generatedAt: retained runs keep
+    # their original canonical frame window when republished by a later run.
+    anchor = run.get("modelRun") or generated_at
+    start = datetime.fromisoformat(str(anchor).replace("Z", "+00:00")).replace(minute=0, second=0, microsecond=0)
     expected = [iso_utc(start + timedelta(hours=hour)) for hour in range(horizon + 1)]
     actual = [frame.get("validTime") for frame in frames]
     if actual != expected:

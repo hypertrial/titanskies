@@ -23,7 +23,7 @@ npm run generate:fire-demo   # regenerates the committed synthetic demo publicat
 npm run dev:fire-demo
 ```
 
-Open <http://127.0.0.1:8080>: three synthetic scans (compatible multi-pixel, singleton contradiction, empty) demonstrate the full workflow.
+Open <http://127.0.0.1:3000> (Next dev default port): three synthetic scans (compatible multi-pixel, singleton contradiction, empty) demonstrate the full workflow.
 
 ## Quick start — live continuous ingestion (Docker Compose)
 

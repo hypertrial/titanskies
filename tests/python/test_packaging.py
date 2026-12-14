@@ -60,6 +60,12 @@ def test_package_versions_match() -> None:
     package_version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
     pyproject_version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
     assert package_version == pyproject_version == __version__
+    uv_lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    uv_version = next(pkg["version"] for pkg in uv_lock["package"] if pkg["name"] == "titanskies")
+    assert uv_version == package_version
+    npm_lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
+    assert npm_lock["version"] == package_version
+    assert npm_lock["packages"][""]["version"] == package_version
 
 
 def test_native_distribution_assets_are_absent() -> None:

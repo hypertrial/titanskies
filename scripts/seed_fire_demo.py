@@ -36,7 +36,7 @@ def _encode(payload: Any) -> bytes:
 
 
 def main() -> int:
-    candidates = [ROOT / ".next" / "standalone" / "public" / "demo" / "fire", ROOT / "public" / "demo" / "fire"]
+    candidates = [ROOT / "public" / "demo" / "fire", ROOT / ".next" / "standalone" / "public" / "demo" / "fire"]
     source = next((candidate for candidate in candidates if candidate.is_dir()), None)
     if source is None:
         print(f"fire demo not found in {candidates}", file=sys.stderr)
