@@ -53,8 +53,8 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             "and reconciled counts. The product guide treats zero as unavailable."
         )
     else:
-        status = "inconclusive"
-        reason = "Zero-minimum positivity test does not establish a contradiction or full consistency."
+        status = "consistent" if minimum > 0 and positive else "inconclusive"
+        reason = "Only the sign of the minimum is checked against a uniformly positive grid."
     findings = [
         {
             "rule": "fire_power_zero_minimum",
@@ -90,7 +90,10 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             with netCDF4.Dataset(paths[0]) as ds:
                 array = np.ma.asarray(ds[field][:])
                 eligible = (~np.ma.getmaskarray(array)) & (np.asarray(ds["DQF"][:]) == 0) & np.isin(ds["Mask"][:], mask_classes)
-                x = np.asarray(array)[eligible].astype(np.float64)
+                variable = ds[field]
+                variable.set_auto_maskandscale(False)
+                encoded = np.asarray(variable[:])[eligible]
+                x = encoded.astype(np.float64) * float(getattr(variable, "scale_factor", 1)) + float(getattr(variable, "add_offset", 0))
                 population = int(x.size)
                 c = ds[f"total_number_of_pixels_with_fire_{suffix}"][:]
                 reported_population = None if np.ma.is_masked(c) else int(c)

@@ -143,6 +143,14 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             return result
         if reference_grid is None:
             reference_grid = grid
+            lat, lon = grid
+            if (
+                lat.shape != (70,)
+                or lon.shape != (100,)
+                or not np.allclose(lat, np.arange(70) * 0.1 + 25.05, atol=1e-4, rtol=0)
+                or not np.allclose(lon, np.arange(100) * 0.1 - 96.95, atol=1e-4, rtol=0)
+            ):
+                raise ValueError("Returned coordinates do not match the Gulf Coast study region")
         elif not all(np.array_equal(a, b) for a, b in zip(reference_grid, grid, strict=True)):
             result.append({"rule": "imerg.grid", "status": "inconclusive", "reason": "Half-hour coordinates differ.", "details": {}})
             return result
@@ -164,7 +172,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
         if values.shape != shape:
             result.append({"rule": "imerg.accumulation", "status": "inconclusive", "reason": "Subset shapes differ.", "details": {}})
             return result
-        valid = np.isfinite(values)
+        valid = np.isfinite(values) & (values >= 0)
         total += np.where(valid, values * 0.5, 0)
         counts += valid
         day = stamp.date().isoformat()
@@ -257,6 +265,23 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             if values.shape != total.shape or units.strip().lower() not in ("mm/hr", "mm/h", "mm hr-1", "mm h-1"):
                 raise ValueError("Monthly shape or units do not match the half-hour product")
             valid = complete & np.isfinite(values)
+            if values.shape not in ((70, 100), (100, 70)):
+                raise ValueError("Unexpected IMERG orientation")
+            longitude_axis = 1 if values.shape[1] == 100 else 0
+            holdout = np.indices(values.shape)[longitude_axis] >= 80
+            for phase, group in (("screen", ~holdout), ("holdout", holdout)):
+                selected = group & valid
+                delta = total[selected] - values[selected] * 696
+                result.append(
+                    dict(
+                        rule="imerg.block." + phase,
+                        status="exploratory" if delta.size else "unavailable",
+                        reason="Spatial diagnostic in the same month. Calibration caps can change totals.",
+                        details={"cells": int(delta.size)},
+                        calculated=float(np.mean(np.abs(delta))) if delta.size else None,
+                        units="mm",
+                    )
+                )
             residual = total[valid] - values[valid] * 696
             result.append(
                 {

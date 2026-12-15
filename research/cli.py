@@ -35,6 +35,9 @@ def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Local NOAA research. No publication endpoints.")
     sub = p.add_subparsers(dest="cmd", required=True)
     from .audit import ACTIONS
+    from .pilot.cli import register
+
+    register(sub, positive)
 
     audit = sub.add_parser("audit", help="Separate local rollout audit, runs at full speed on battery")
     audit.add_argument("action", choices=ACTIONS)
@@ -154,7 +157,11 @@ def main() -> None:
         raise SystemExit("At most 32 workers are supported")
     while True:
         root = storage.current()
-        if args.cmd == "audit":
+        if args.cmd == "pilot":
+            from .pilot.cli import execute as execute_pilot
+
+            result = execute_pilot(root, args)
+        elif args.cmd == "audit":
             from .audit import execute as execute_audit
 
             result = execute_audit(root, args.action, args.workers)

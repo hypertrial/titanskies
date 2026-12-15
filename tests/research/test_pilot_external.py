@@ -92,10 +92,10 @@ def test_imerg_complete_leap_month_compares_regional_mean(monkeypatch):
     paths.append(Path("GPM_3IMERGDF.07_3B-DAY.MS.MRG.3IMERG.20240201-S000000-E235959.V07B.HDF5.nc4"))
 
     def read(path, independent, field="precipitation"):
-        return np.array([[2.0 if "3IMERGM" in str(path) else 1.0]]), "mm/hr"
+        return np.full((70, 100), 2.0 if "3IMERGM" in str(path) else 1.0), "mm/hr"
 
     monkeypatch.setattr(imerg, "_read", read)
-    monkeypatch.setattr(imerg, "_coordinates", lambda path, independent: (np.array([1]), np.array([2])))
+    monkeypatch.setattr(imerg, "_coordinates", lambda path, independent: (np.arange(70) * 0.1 + 25.05, np.arange(100) * 0.1 - 96.95))
     result = {r["rule"]: r for r in imerg.analyze(paths)}
     assert result["imerg.coverage"]["status"] == "consistent"
     assert result["imerg.daily_diagnostic"]["details"]["matched_days"] == 1
@@ -104,11 +104,11 @@ def test_imerg_complete_leap_month_compares_regional_mean(monkeypatch):
     assert result["imerg.capped_ratio_diagnostic"]["details"]["limited_cells"] == 0
 
     def capped_read(path, independent, field="precipitation"):
-        return np.array([[10.0 if "3IMERGM" in str(path) else 1.0]]), "mm/hr"
+        return np.full((70, 100), 10.0 if "3IMERGM" in str(path) else 1.0), "mm/hr"
 
     monkeypatch.setattr(imerg, "_read", capped_read)
     capped = {r["rule"]: r for r in imerg.analyze(paths)}["imerg.capped_ratio_diagnostic"]
-    assert capped["details"]["limited_cells"] == 1
+    assert capped["details"]["limited_cells"] == 7000
     assert capped["details"]["max_absolute_residual_mm"] == 1392
 
 

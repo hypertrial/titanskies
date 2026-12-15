@@ -6,19 +6,21 @@ from collections import defaultdict
 from datetime import datetime
 from importlib import import_module
 from pathlib import Path
+from typing import Any
 
 from research.protocol import ROOT, digest, sha, timestamp
+
 from .sampling import GOES, TARGETS, rank
 from .transfer import source_path
 
 
-def policy():
+def policy() -> str:
     files = [Path(__file__), ROOT / "uv.lock", *(ROOT / "research" / f for f in ("independent.py", "fire.py", "fire_rules.py"))]
     files.extend(Path(__file__).with_name(p + ".py") for p in (*TARGETS, "overlap"))
     return digest([sha(p) for p in files])
 
 
-def validate(path, asset):
+def validate(path: Path, asset: dict) -> dict:
     import netCDF4
 
     with netCDF4.Dataset(path) as ds:
@@ -37,24 +39,29 @@ def validate(path, asset):
         return {"site": getattr(ds, "production_site", None), "versions": versions}
 
 
-def agree(left, right):
+def agree(left: dict, right: dict | None) -> bool:
     if not right or left["status"] != right["status"] or left.get("units") != right.get("units"):
         return False
     if left["status"] == "candidate":
         return all(left.get(k) == right.get(k) for k in ("reported", "calculated", "details"))
     if left.get("reported") != right.get("reported"):
         return False
-    a, b = left.get("calculated"), right.get("calculated")
-    if a != b and (a is None or b is None or not math.isclose(a, b, rel_tol=2**-20)):
-        return False
-    # Numerical screening tolerance never promotes a contradiction.
-    for k, v in left.get("details", {}).items():
-        if isinstance(v, int) and v != right.get("details", {}).get(k):
-            return False
-    return True
+    return equivalent(left.get("calculated"), right.get("calculated")) and equivalent(left.get("details", {}), right.get("details", {}))
 
 
-def combine(first, second):
+def equivalent(a: Any, b: Any) -> bool:
+    """Compare every numeric diagnostic, reserving exact equality for proof claims."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        keys = a.keys() - {"reader"}
+        return keys == b.keys() - {"reader"} and all(equivalent(a[k], b[k]) for k in keys)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(equivalent(x, y) for x, y in zip(a, b, strict=True))
+    if isinstance(a, float) and isinstance(b, float):
+        return math.isclose(a, b, rel_tol=2**-20)
+    return bool(a == b)
+
+
+def combine(first: list[dict], second: list[dict]) -> list[dict]:
     rows = {x["rule"]: x for x in second}
     if len(rows) != len(second) or len(set(x["rule"] for x in first)) != len(first):
         raise ValueError("Ambiguous rule")
@@ -64,7 +71,12 @@ def combine(first, second):
         other = rows.pop(row["rule"], None)
         row["agreement"] = agree(row, other)
         if row["status"] == "candidate":
-            if row["agreement"] and row["rule"] in {"fire_power_zero_minimum", "landsat.clear_bit"}:
+            if row["agreement"] and row["rule"] in {
+                "fire_power_zero_minimum",
+                "landsat.clear_bit",
+                "landsat.pixel.preserved",
+                "landsat.radsat.preserved",
+            }:
                 row["status"] = "contradiction"
             else:
                 row["status"] = "inconclusive"
@@ -80,7 +92,7 @@ def combine(first, second):
     return checks
 
 
-def base(u, state="pending", error=""):
+def base(u: dict, state: str = "pending", error: str = "") -> dict:
     return {
         **{k: u[k] for k in ("id", "product", "phase", "stratum")},
         "names": [x["name"] for x in u["assets"]],
@@ -91,7 +103,7 @@ def base(u, state="pending", error=""):
     }
 
 
-def analyze(folder, u, hashes):
+def analyze(folder: Path, u: dict, hashes: list[str]) -> dict:
     record = base(u, "done")
     paths = [source_path(folder, n) for n in record["names"]]
     if [sha(p) for p in paths] != hashes:
@@ -103,12 +115,16 @@ def analyze(folder, u, hashes):
     first = fn(paths)
     second = fn(paths, independent=True)
     record["checks"] = combine(first, second)
+    if u["product"] == "landsat" and not all(a.get("provider_sha256") == h for a, h in zip(u["assets"], hashes, strict=True)):
+        for check in record["checks"]:
+            if check["status"] == "contradiction":
+                check.update(status="exploratory", reason="Source identity lacks independent provider checksum confirmation.")
     record["independent"] = second
     json.dumps(record, allow_nan=False)
     return record
 
 
-def signal(c):
+def signal(c: dict) -> bool:
     if not c["agreement"]:
         return False
     if c["status"] == "contradiction":
@@ -122,13 +138,19 @@ def signal(c):
         return c["details"].get("quantization_nonoverlap", 0) > 0
     if rule in ("winds.vector_count", "cloud.binary", "cloud.total") or rule.startswith("cloud.count.") or rule.endswith("_count"):
         return c.get("reported") != c.get("calculated")
-    return rule.endswith("_parent_link") or rule == "flash_time_order"
+    if rule == "viirs.duplicate_records":
+        return bool(c["details"]["duplicates"])
+    if rule == "viirs.power":
+        return bool(c["details"]["negative_values"])
+    if rule.startswith("landsat."):
+        return bool(c.get("reported"))
+    return rule.endswith(("_parent_link", "_id_unique")) or rule in ("flash_time_order", "flash_event_time_bounds")
 
 
-def expand(plan, records):
-    hits = defaultdict(set)
+def expand(plan: dict, records: list[dict]) -> list[dict]:
+    hits: dict[tuple[str, str], set[str]] = defaultdict(set)
     proven = set()
-    affected = defaultdict(list)
+    affected: dict[tuple[str, str], list[str]] = defaultdict(list)
     for r in records:
         if r["phase"] != "screen" or "historical" in r["stratum"]:
             continue
@@ -139,7 +161,7 @@ def expand(plan, records):
                 affected[key].append(r["stratum"])
                 if c["status"] == "contradiction":
                     proven.add(key)
-    selected = []
+    selected: list[dict] = []
     for product, target in TARGETS.items():
         tags = {t for k, ids in hits.items() if k[0] == product and (len(ids) >= 3 or k in proven) for t in affected[k]}
         if not tags:

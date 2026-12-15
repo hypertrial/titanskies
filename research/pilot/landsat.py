@@ -61,7 +61,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
         ]
     result = []
     for name, a, b in (("pixel", arrays[0], arrays[2]), ("radsat", arrays[1], arrays[3])):
-        count = sum(int(x != y) for x, y in zip(a.flat, b.flat, strict=True)) if independent else int(np.count_nonzero(a != b))
+        count = int(a.size - (a == b).sum()) if independent else int(np.count_nonzero(a != b))
         result.append(
             {
                 "rule": "landsat." + name + ".preserved",
@@ -89,7 +89,10 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
     good = (qa & 1) == 0
     clear = (qa & (1 << 6)) != 0
     expect = (qa & ((1 << 1) | (1 << 3))) == 0
-    count = int(np.count_nonzero(good & (clear != expect)))
+    if independent:
+        count = int((((qa % 2) == 0) & (((qa // 64) % 2) != ((qa & 10) == 0))).sum())
+    else:
+        count = int(np.count_nonzero(good & (clear != expect)))
     result.append(
         {
             "rule": "landsat.clear_bit",

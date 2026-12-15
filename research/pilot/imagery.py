@@ -66,6 +66,15 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             value = attrs.get(name, default)
             return np.asarray(value).item() if value is not None and np.asarray(value).size == 1 else value
 
+        for axis in ("x", "y"):
+            for key in ("scale_factor", "add_offset"):
+                if attr(rad[axis], key) != attr(image[axis], key):
+                    return [dict(rule="imagery.transform", status="inconclusive", reason="Grid scaling differs.", details={"band": band})]
+
+        def coefficient(key, direction):
+            value = scalar(key)
+            return float(np.nextafter(np.float32(value), np.float32(direction * np.inf)))
+
         input_step = abs(float(attr(a, "scale_factor", 1))) if np.issubdtype(a.dtype, np.integer) else 0.0
         output_step = abs(float(attr(b, "scale_factor", 1))) if np.issubdtype(b.dtype, np.integer) else 0.0
         count, maximum, total, outside, bounded = 0, 0.0, 0.0, 0, 0
@@ -101,12 +110,15 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
                 low_input, high_input = av - input_step / 2, av + input_step / 2
 
-                def transform(v):
+                def transform(v, direction):
                     if band <= 6:
-                        return scalar("kappa0") * v
-                    return (scalar("planck_fk2") / np.log1p(scalar("planck_fk1") / v) - scalar("planck_bc1")) / scalar("planck_bc2")
+                        return coefficient("kappa0", direction) * v
+                    return (
+                        coefficient("planck_fk2", direction) / np.log1p(coefficient("planck_fk1", -direction) / v)
+                        - coefficient("planck_bc1", -direction)
+                    ) / coefficient("planck_bc2", -direction)
 
-                lower, upper = transform(low_input), transform(high_input)
+                lower, upper = transform(low_input, -1), transform(high_input, 1)
             bounded_mask &= np.isfinite(lower) & np.isfinite(upper)
             outside += int(
                 np.count_nonzero(
@@ -124,8 +136,8 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
         return [
             dict(
                 rule="imagery.transform",
-                status="exploratory",
-                reason="Residuals require packing, clipping and coefficient uncertainty analysis.",
+                status="exploratory" if outside else "inconclusive" if not bounded else "consistent",
+                reason="Interior pixels only under the stated rounding and calibration model. This does not verify physical accuracy.",
                 calculated=maximum,
                 units="reflectance" if band <= 6 else "K",
                 details={
@@ -133,7 +145,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                     "pixels": count,
                     "empirical_interval_pixels": bounded,
                     "outside_empirical_interval": outside,
-                    "interval_assumptions": "nearest rounding, no clipping, fixed coefficients; excludes endpoints, not a proof",
+                    "interval_assumptions": "nearest rounding, interior codes, one float32 neighbor for coefficients",
                     "mean_absolute_residual": total / count,
                     "reader": "h5py" if independent else "netCDF4",
                 },
