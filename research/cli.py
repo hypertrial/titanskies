@@ -34,6 +34,11 @@ def utc(value: str) -> datetime:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Local NOAA research. No publication endpoints.")
     sub = p.add_subparsers(dest="cmd", required=True)
+    from .audit import ACTIONS
+
+    audit = sub.add_parser("audit", help="Separate local rollout audit, runs at full speed on battery")
+    audit.add_argument("action", choices=ACTIONS)
+    audit.add_argument("--workers", type=positive, default=6)
     for command in ("doctor", "freeze", "import-survey", "progress"):
         sub.add_parser(command)
     for command in (
@@ -149,7 +154,11 @@ def main() -> None:
         raise SystemExit("At most 32 workers are supported")
     while True:
         root = storage.current()
-        if args.cmd == "doctor":
+        if args.cmd == "audit":
+            from .audit import execute as execute_audit
+
+            result = execute_audit(root, args.action, args.workers)
+        elif args.cmd == "doctor":
             parent = root if root.exists() else CACHE.parents[1]
             result = dict(
                 root=str(root),

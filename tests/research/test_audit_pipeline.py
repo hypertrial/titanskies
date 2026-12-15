@@ -1,0 +1,107 @@
+import gzip
+import json
+from datetime import UTC, datetime
+
+import duckdb
+import pytest
+from research.audit_receipt import receipt
+from research.protocol import digest
+
+from research import audit, audit_sampling, audit_store, audit_worker, cli, storage, supervisor
+from tests.research.test_audit_sampling import _object
+
+
+def test_audit_only_runs_on_battery(tmp_path, monkeypatch):
+    monkeypatch.setattr(storage, "ac_power", lambda: False)
+    monkeypatch.setattr(storage, "safe", lambda path, amount: True)
+    assert "audit" not in supervisor.LONG_COMMANDS and "run" in supervisor.LONG_COMMANDS
+    assert cli.parser().parse_args(["audit", "run"]).action == "run"
+    audit_worker.ensure_space(tmp_path)
+    assert not storage.work_ready(tmp_path, 1)
+    monkeypatch.setattr(storage, "safe", lambda path, amount: False)
+    with pytest.raises(RuntimeError, match="reserve"):
+        audit_worker.ensure_space(tmp_path)
+
+
+def test_completion_receipt_rejects_partial_and_unprocessed(tmp_path, monkeypatch):
+    plan = {"seed": "a", "releases": [], "end": "2025-05-22"}
+    db = audit_sampling._ledger(tmp_path)
+    db.execute("insert into manifest values (?,?)", ("releases", digest(dict(kind="releases", plan=plan))))
+    db.commit()
+    with pytest.raises(ValueError, match="Listing"):
+        receipt(tmp_path, "releases", plan, [])
+    monkeypatch.setattr(audit_sampling, "_tasks", lambda *args: set())
+    with pytest.raises(ValueError, match="downloads"):
+        receipt(tmp_path, "releases", plan, [])
+    audit_sampling._insert(db, "releases", [_object(0)], "screen", "band0")
+    db.execute("update samples set sha='abc'")
+    db.commit()
+    with pytest.raises(ValueError, match="analysis"):
+        receipt(tmp_path, "releases", plan, [])
+    db.close()
+
+
+def test_expansion_stops_at_frozen_end(tmp_path, monkeypatch):
+    db = audit_sampling._ledger(tmp_path)
+    seen = []
+
+    def list_day(db, sat, prod, day):
+        seen.append(day)
+        return [_object(0)]
+
+    monkeypatch.setattr(audit_sampling, "_list", list_day)
+    end = datetime(2025, 5, 7, tzinfo=UTC)
+    audit_sampling._expansions(db, "releases", [dict(utc=end.isoformat(), satellite="G18", product="ABI-L2-FDCC")], end)
+    assert max(seen) < end
+    assert db.execute("select count(*) from samples").fetchone()[0] == 0
+    db.close()
+
+
+def test_store_preserves_previous_database_on_tampering(tmp_path, monkeypatch):
+    monkeypatch.setattr(storage, "safe", lambda *args: True)
+    db = audit_worker.ledger(tmp_path)
+    study = "releases"
+    policy = audit_worker.engine(study)
+    for i in (1, 2):
+        url = _object(0, revision=i)[0]
+        row = dict(
+            study=study,
+            policy=policy,
+            url=url,
+            sha=str(i),
+            phase="screen",
+            satellite="G18",
+            product="ABI-L2-FDCC",
+            start_utc="2025-05-07T00:00:00Z",
+            end_utc="2025-05-07T00:00:03Z",
+            created=f"2025-05-07T00:00:0{i}Z",
+            evidence=[],
+            source_versions={},
+            reader_agreement=True,
+            original_checks=[],
+            fields=[dict(quantity="power", stat="minimum", raw=i, status="exploratory")],
+            diagnostics=[dict(quantity="power", stat="singleton_equality", status="exploratory")],
+        )
+        db.execute(
+            "insert into results values(?,?,?,?,?,?,?)",
+            (study, url, str(i), "screen", policy, digest(row), gzip.compress(json.dumps(row).encode())),
+        )
+    db.commit()
+    audit_store.build(tmp_path, tmp_path)
+    with duckdb.connect(str(tmp_path / "audit.duckdb"), read_only=True) as d:
+        assert d.execute("select raw from fields").fetchall() == [(2.0,)]
+        assert d.execute("select count(*) from diagnostics").fetchone() == (2,)
+    db.execute("update results set seal='tampered'")
+    db.commit()
+    with pytest.raises(ValueError, match="integrity"):
+        audit_store.build(tmp_path, tmp_path)
+    with duckdb.connect(str(tmp_path / "audit.duckdb"), read_only=True) as d:
+        assert d.execute("select raw from fields").fetchall() == [(2.0,)]
+    db.close()
+
+
+def test_no_false_baseline_pass():
+    with duckdb.connect() as db:
+        db.execute("""create table fields(study varchar,quantity varchar,stat varchar,phase varchar,status varchar)""")
+        with pytest.raises(ValueError, match="before_consistent"):
+            audit.validate_counts(db, {"before_consistent": 1})
