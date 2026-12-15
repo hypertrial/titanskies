@@ -199,6 +199,12 @@ def obtain(folder: Path, asset: dict[str, Any], limit: int = INITIAL, import_dir
             fetch(folder, asset["url"], asset["size"], output=temp, limit=limit, etag=asset.get("etag"))
         size = temp.stat().st_size
         h = sha(temp)
+        if import_dir:
+            sidecar = original.with_name(name + ".sha256")
+            if sidecar.exists() and (
+                sidecar.is_symlink() or sidecar.stat().st_size > 1024 or (sidecar.read_text().strip().split() or [""])[0].lower() != h
+            ):
+                raise Blocked("Local checksum mismatch")
         if row and h != row[0]:
             raise Blocked("Source bytes changed")
         if asset.get("etag") and size != asset["size"]:

@@ -198,7 +198,7 @@ def run(
                 continue
             if not product or p == product:
                 stage(folder, controls(folder, version, plan, done, p), done, version, workers, local)
-        if product in (None, "viirs", "overlap"):
+        if local is None and product in (None, "viirs", "overlap"):
             completed = [u for u in extra if u["product"] == "viirs" and done.get(u["id"], {}).get("state") == "done"]
             if completed and len(completed) == 100:
                 stage(folder, overlap_units(folder, completed), done, version, workers)

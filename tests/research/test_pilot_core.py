@@ -35,7 +35,7 @@ def test_failed_eviction_keeps_ledger_consistent(tmp_path, monkeypatch):
     transfer.initialize(tmp_path)
     monkeypatch.setattr(transfer.storage, "safe", lambda *args: True)
     monkeypatch.setattr(transfer, "RETAIN", 4)
-    name = "routine.nc"
+    name = "OR_routine.nc"
     path = transfer.source_path(tmp_path, name)
     path.parent.mkdir(parents=True)
     path.write_bytes(b"abc")
@@ -129,3 +129,45 @@ def test_completed_empty_response_does_not_spend_byte_allowance(tmp_path, monkey
         transfer.fetch(tmp_path, "https://noaa-goes19.s3.amazonaws.com/x", 100, limit=100)
     with transfer.connect(tmp_path) as db:
         assert transfer.usage(db) == 0
+
+
+def test_import_does_not_initiate_online_pairing(tmp_path, monkeypatch):
+    from research.pilot import catalog
+
+    units = [dict(id=str(i), product="viirs", phase="screen", assets=[]) for i in range(100)]
+    done = {u["id"]: dict(state="done") for u in units}
+    monkeypatch.setattr(runner, "ledger", lambda *args: done)
+    monkeypatch.setattr(runner, "saved_external", lambda *args: units)
+    monkeypatch.setattr(runner, "enrich", lambda f, p, e: p)
+    monkeypatch.setattr(runner, "controls", lambda *args: [])
+    monkeypatch.setattr(catalog, "overlap_units", lambda *args: pytest.fail("Local imports must stay offline"))
+    assert runner.run(tmp_path, {"units": []}, "v1", 1, "viirs", tmp_path) == done
+
+
+def test_local_import_digest_is_checked_before_registration(tmp_path):
+    transfer.initialize(tmp_path)
+    name = "swath.nc"
+    item = dict(name=name, size=128)
+    (tmp_path / name).write_bytes(b"\x89HDF\r\n\x1a\n")
+    (tmp_path / (name + ".sha256")).write_text("0" * 64)
+    with pytest.raises(transfer.Blocked, match="checksum"):
+        transfer.obtain(tmp_path, item, import_dir=tmp_path)
+    assert not transfer.source_path(tmp_path, name).exists()
+
+
+def test_disagreement_in_nested_counts_is_detected():
+    row = dict(rule="viirs.mask_classes", status="exploratory", details={"counts": {"7": 1024}})
+    other = dict(row, details={"counts": {"7": 1025}})
+    assert not engine.agree(row, other)
+
+
+def test_status_does_not_promote_missing_primary_inputs(tmp_path):
+    from research.pilot.cli import summarize
+
+    transfer.initialize(tmp_path)
+    records = [
+        dict(product=p, phase="screen", state="done", error="", checks=[dict(rule="placeholder", agreement=True, status="unavailable")])
+        for p, n in sampling.TARGETS.items()
+        for _ in range(n)
+    ]
+    assert not summarize(tmp_path, records, "v1")["complete"]
