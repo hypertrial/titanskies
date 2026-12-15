@@ -9,7 +9,7 @@ from typing import Any
 
 from .archive import write_once
 from .pairing import compare_snapshot
-from .protocol import CUTS, FIRE, digest, freeze
+from .protocol import CUTS, FIRE, digest, freeze, sha
 from .reporting import report
 from .reproduction import integrity
 from .study import assess, check_survey
@@ -70,8 +70,19 @@ def pairs(root: Path, study: str, count: int = 20) -> dict[str, Any]:
     }
 
 
+def _check_policy(snap: Path, study: str) -> str:
+    policy = engine(study)
+    with db_open(snap / "research.duckdb", True) as db:
+        runs = db.execute("select study,policy from study_runs").fetchall()
+        observed = db.execute("select distinct study,policy from observations").fetchall()
+    if runs != [(study, policy)] or observed != runs:
+        raise ValueError("Snapshot does not match the requested study and current policy")
+    return policy
+
+
 def generate(root: Path, study: str, *, paired: bool = False) -> dict[str, Any]:
     snap = latest(root, study)
+    _check_policy(snap, study)
     out = snap / "report"
     summary = json.loads((snap / "summary.json").read_bytes())
     prefix = ""
@@ -117,6 +128,8 @@ def generate(root: Path, study: str, *, paired: bool = False) -> dict[str, Any]:
 def finalize(root: Path, study: str) -> dict[str, Any]:
     """Fail closed on partial runs. Keep the report available for diagnosis."""
     snap = latest(root, study)
+    policy = _check_policy(snap, study)
+    fingerprints = (sha(snap / "research.duckdb"), sha(snap / "summary.json"))
     audit = integrity(root, study)
     replication = check_survey(root) if study == "survey" else None
     report_info = generate(root, study, paired=study == "may-2025")
@@ -136,12 +149,18 @@ def finalize(root: Path, study: str) -> dict[str, Any]:
             review = db.execute("""select count(*),count(*) filter(where metadata->>'independent_agreement'='true')
                    from observations group by satellite,product""").fetchall()
             passed = passed and len(review) == 12 and all(n == k == 100 for n, k in review)
-    if latest(root, study) != snap:
+    if (
+        latest(root, study) != snap
+        or policy != engine(study)
+        or fingerprints != (sha(snap / "research.duckdb"), sha(snap / "summary.json"))
+    ):
         raise RuntimeError("Study changed during validation")
     result = dict(
         passed=passed,
         study=study,
-        policy=engine(study),
+        policy=policy,
+        database_sha256=fingerprints[0],
+        summary_sha256=fingerprints[1],
         snapshot_id=snap.name,
         integrity=audit,
         replication=replication,
