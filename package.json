@@ -5,7 +5,7 @@
   "license": "MIT",
   "description": "GOES-19 satellite fire-observation verification: continuous internal-consistency audits with reproducible formal evidence.",
   "engines": {
-    "node": "22.x"
+    "node": "^22.13.0"
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",

@@ -20,6 +20,8 @@ Formal guarantees, tolerances, and limitations are specified in [`docs/FIRE_VERI
 
 ## Quick start — offline demo (no network)
 
+Use Node.js 22.13 or later in the 22.x series, Python 3.12 and uv. Initial dependency installation requires network access unless the packages are cached.
+
 ```sh
 npm ci
 uv sync --all-extras
