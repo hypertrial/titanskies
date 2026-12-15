@@ -63,6 +63,10 @@ def make_snapshot(root: Path) -> tuple[dict, Path]:
         "insert into observations values (?,?,?,?,?,?,?,?)",
         [oid, study, URL, source_hash, "records/packet.json.gz", digest(packet), engine(study), "revision"],
     )
+    db.execute(
+        "create table source_objects(object_index bigint,url varchar,etag varchar,size bigint,sha256 varchar,state varchar,error varchar)"
+    )
+    db.execute("insert into source_objects values(?,?,?,?,?,?,?)", [1, URL, "etag", 9, source_hash, "done", None])
     db.execute("create table evidence_records(id varchar,digest varchar)")
     db.execute("insert into evidence_records values (?,?)", [oid, evidence["digest"]])
     db.close()
@@ -109,3 +113,80 @@ def test_source_recomputation_compares_complete_result(tmp_path, monkeypatch):
     monkeypatch.setattr(fire, "analyze", lambda *args: {"checks": [], "pixels": [], "metadata": {}, "evidence": []})
     with pytest.raises(ValueError, match="Recomputed"):
         reproduction.replay(tmp_path, "fire-history", packet["id"], source=True)
+
+
+def test_export_includes_quarantined_inventory_source_and_validation(tmp_path):
+    make_snapshot(tmp_path)
+    snap = tmp_path / "warehouse/fire-history/snapshot"
+    bad_sha = hashlib.sha256(b"quarantined source").hexdigest()
+    bad = raw(tmp_path, bad_sha)
+    bad.parent.mkdir(parents=True, exist_ok=True)
+    bad.write_bytes(b"quarantined source")
+    bad_url = URL.replace("c20251271803041.nc", "c20251271803042.nc")
+    db = duckdb.connect(str(snap / "research.duckdb"))
+    db.execute("insert into source_objects values(?,?,?,?,?,?,?)", [2, bad_url, "etag2", 18, bad_sha, "quarantine", "bad file"])
+    db.close()
+    _validate_snapshot(snap)
+    output = tmp_path / "complete.tar.gz"
+    result = reproduction.export(tmp_path, "fire-history", output, include_raw=True)
+    assert result["inventoried_sources"] == 2
+    with tarfile.open(output) as tar:
+        names = tar.getnames()
+        assert str(bad.relative_to(tmp_path)) in names
+        assert "snapshot/validation.json" in names and "snapshot/validation.sha256" in names
+        assert "code/research/fire.py" in names and "code/uv.lock" in names
+        contents = tar.extractfile("source-inventory.jsonl")
+        assert contents is not None
+        inventory = [json.loads(line) for line in contents]
+        assert any(item["url"] == bad_url and item["sha256"] == bad_sha and item["state"] == "quarantine" for item in inventory)
+    bad.unlink()
+    with pytest.raises(FileNotFoundError, match="Inventoried source"):
+        reproduction.export(tmp_path, "fire-history", tmp_path / "missing-quarantine.tar.gz", include_raw=True)
+
+
+def test_rejects_destination_inside_input_and_low_space(tmp_path, monkeypatch):
+    make_snapshot(tmp_path)
+    with pytest.raises(ValueError, match="outside all input"):
+        reproduction.export(tmp_path, "fire-history", tmp_path / "warehouse/fire-history/snapshot/report/package.tar.gz")
+    monkeypatch.setattr(reproduction.shutil, "disk_usage", lambda _: type("Disk", (), {"free": reproduction.RESERVE})())
+    with pytest.raises(RuntimeError, match="40 GiB reserve"):
+        reproduction.export(tmp_path, "fire-history", tmp_path / "exports/a.tar.gz")
+    assert not (tmp_path / "exports").exists()
+
+
+def test_rejects_damaged_validation(tmp_path):
+    make_snapshot(tmp_path)
+    snap = tmp_path / "warehouse/fire-history/snapshot"
+    (snap / "validation.json").write_text('{"passed": true}')
+    (snap / "validation.sha256").write_text("wrong")
+    with pytest.raises(ValueError, match="validation digest"):
+        reproduction.export(tmp_path, "fire-history", tmp_path / "invalid.tar.gz")
+
+
+def _validate_snapshot(snap):
+    (snap / "summary.json").write_text("{}")
+    saved = dict(
+        passed=False,
+        study="fire-history",
+        snapshot_id=snap.name,
+        database_sha256=reproduction.sha(snap / "research.duckdb"),
+        summary_sha256=reproduction.sha(snap / "summary.json"),
+    )
+    (snap / "validation.json").write_text(json.dumps(saved))
+    (snap / "validation.sha256").write_text(digest(saved))
+
+
+@pytest.mark.parametrize("target", ["database", "summary"])
+def test_reject_changes_since_snapshot_validation(tmp_path, target):
+    make_snapshot(tmp_path)
+    snap = tmp_path / "warehouse/fire-history/snapshot"
+    _validate_snapshot(snap)
+    if target == "database":
+        with duckdb.connect(str(snap / "research.duckdb")) as db:
+            db.execute("create table edited as select 1")
+    else:
+        (snap / "summary.json").write_text('{"observations":42}')
+    with pytest.raises(ValueError, match="Saved validation"):
+        reproduction.integrity(tmp_path, "fire-history")
+    with pytest.raises(ValueError, match="Saved validation"):
+        reproduction.export(tmp_path, "fire-history", tmp_path / "export.tar.gz")

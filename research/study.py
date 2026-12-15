@@ -18,6 +18,14 @@ from .warehouse import db_open, engine, latest, read_packet
 Row = dict[str, Any]
 
 
+def discovery_population(row: dict[str, str]) -> int:
+    """Legacy totals included invalid non-fill pixels, which the study excludes."""
+    count, invalid = int(row["all_power_count"]), int(row["all_power_invalid"])
+    if not 0 <= invalid <= count:
+        raise ValueError("Invalid discovery population accounting")
+    return count - invalid
+
+
 def check_survey(root: Path, folder: Path = SURVEY) -> Row:
     """Check original input coverage, exact rational summaries and the original SMT records."""
     location = latest(root, "survey")
@@ -47,7 +55,7 @@ def check_survey(root: Path, folder: Path = SURVEY) -> Row:
             result = read_packet(root, dict(id=oid, sha=h, path=bundle, seal=seal))
             seen.add(h)
             meta = result["metadata"]
-            if h in grid and int(grid[h]["all_power_count"]) != meta["whole_grid_count"]:
+            if h in grid and discovery_population(grid[h]) != meta["whole_grid_count"]:
                 errors.append({"sha": h, "field": "whole_grid_count"})
             if h in original:
                 legacy = meta["legacy"]
@@ -79,6 +87,11 @@ def check_survey(root: Path, folder: Path = SURVEY) -> Row:
         matches_manifest=matched,
         differences=errors,
     )
+    summary["invalid_nonfill"] = [
+        {"sha256": h, "nonfill": int(r["all_power_count"]), "invalid": int(r["all_power_invalid"]), "valid": discovery_population(r)}
+        for h, r in grid.items()
+        if int(r["all_power_invalid"])
+    ]
     write_once(location / "replication.json", json.dumps(summary, indent=2).encode())
     return summary
 

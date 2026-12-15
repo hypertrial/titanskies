@@ -32,3 +32,13 @@ def test_explicit_denominators_crossing_controls_and_sensitivity():
     assert out["crossing"] == 1 and out["excluding_crossing"]["before"]["comparable"] == 1
     assert out["controls"]["28"]["total"] == 1 and out["controls"]["-28"]["fraction"] is None
     assert outcomes([])["comparable"] == 0
+
+
+def test_discovery_counts_separate_invalid_nonfill_values():
+    import pytest
+    from research.study import discovery_population
+
+    assert discovery_population(dict(all_power_count="7", all_power_invalid="7")) == 0
+    assert discovery_population(dict(all_power_count="8", all_power_invalid="1")) == 7
+    with pytest.raises(ValueError):
+        discovery_population(dict(all_power_count="3", all_power_invalid="4"))
