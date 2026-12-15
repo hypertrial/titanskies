@@ -8,6 +8,8 @@ _MODULES = {
     "SSTF": "temperature",
     "ACHAF": "cloud",
     "ACHTF": "cloud",
+    "AODF": "aerosol_rain",
+    "RRQPEF": "aerosol_rain",
 }
 PRODUCTS = frozenset(_MODULES)
 
