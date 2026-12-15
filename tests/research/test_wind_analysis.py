@@ -139,3 +139,25 @@ def test_synthetic_report_replay_and_stale_export(tmp_path: Path, monkeypatch: p
         db.execute("update samples set error='changed'")
     with pytest.raises(ValueError, match="advanced"):
         report.export(root)
+
+
+def test_timestamp_delta_keeps_observation_excluded(tmp_path: Path) -> None:
+    root = tmp_path / "study"
+    meta = dict(name="timing.nc", end="20242760001007")
+    source = acquire.location(root, meta)
+    source.parent.mkdir(parents=True)
+    with netCDF4.Dataset(source, "w") as ds:
+        ds.time_coverage_end = "2024-10-02T00:01:00.8Z"
+    import sqlite3
+
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.row_factory = sqlite3.Row
+        row = db.execute(
+            "select 'quarantined' as state,'time_coverage_end' as error,1 as resident,? as meta,? as raw_sha",
+            (json.dumps(meta), hashlib.sha256(source.read_bytes()).hexdigest()),
+        ).fetchone()
+        assert report.end_delta_ms(root, row) == 100
+        assert row["state"] == "quarantined"
+        source.write_bytes(b"changed")
+        with pytest.raises(ValueError, match="Changed timestamp"):
+            report.end_delta_ms(root, row)

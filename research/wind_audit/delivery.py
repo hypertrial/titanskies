@@ -203,25 +203,45 @@ def render(out: Path, summary: dict, rows: list[dict]) -> None:
                 continue
             surplus = sum(r["reported"] > r["stored"] for r in subset)
             duplicates = sum((r.get("duplicate_groups") or 0) > 0 for r in subset)
-            conflicting = sum(r.get("conflicts") or 0 for r in subset)
+            stage = "Reserved dates" if phase == "confirm" else "Screening dates"
             highlights.append(
-                f"{phase.capitalize()} {period} October 3. {surplus:,} of {len(subset):,} files had a count surplus, "
-                f"{duplicates:,} had duplicate groups and {conflicting:,} groups contained different winds."
+                f"{stage} {period} October 3, 2024 showed a count surplus in {surplus:,} of {len(subset):,} files. "
+                f"{duplicates:,} files contained duplicate groups."
             )
     for phase in ("screen", "confirm"):
         conflicts_in_phase = [r for r in summary.get("conflict_examples", []) if r["phase"] == phase]
         if conflicts_in_phase:
             maximum = max(r["max_difference_m_s"] for r in conflicts_in_phase)
             times = len({r["start"] for r in conflicts_in_phase})
+            phase_label = "reserved" if phase == "confirm" else "screening"
+            start_label = "one scan time" if times == 1 else f"{times} scan times"
+            count = sum(r["conflicts"] for r in conflicts_in_phase)
             highlights.append(
-                f"The {phase} set contained different winds at identical keys in {len(conflicts_in_phase)} "
-                f"files across {times} distinct start times. The largest vector difference was {maximum:.3f} m/s."
+                f"We found {count:,} groups with different winds at identical positions and pressures in "
+                f"{len(conflicts_in_phase)} {phase_label} "
+                f"files spanning {start_label}. The largest vector difference was {maximum:.3f} m/s."
             )
+    grids = [r for r in summary.get("grid_effects", []) if r[0] == "confirm" and r[1] == "before"]
+    if grids:
+        _, _, total, maximum, changed, _ = grids[0]
+        highlights.append(
+            f"In {changed:,} of {total:,} reserved pre-release files with duplicates, keeping the first vector changed "
+            f"at least one 0.5° cell average by 1 m/s or more. The largest simulated change was {maximum:.2f} m/s."
+        )
     overview = (
         f"The study is {status.lower()}. {len(done):,} files analyzed, "
         f"{len(eligible):,} eligible for the primary comparison. " + " ".join(highlights)
     )
-    caution = (
+    conclusion = ""
+    paired = [r for r in summary.get("effects", []) if r.get("phase") == "confirm" and r.get("difference") is not None]
+    if paired and all(
+        any(r["metric"] == metric and sign * r["difference"] > 0 for r in paired) for metric, sign in (("surplus", 1), ("duplicates", -1))
+    ):
+        conclusion = (
+            "The timing supports a count taken before duplicate removal. The order of operations remains unconfirmed. "
+            "Use the published rows for vector counts and check how duplicate records weight grid averages. "
+        )
+    caution = conclusion + (
         "Count results depend on the interpretation of final-file metadata. "
         "Duplicate and grid comparisons are exploratory and do not establish forecast harm or a software defect."
     )
@@ -299,19 +319,33 @@ keys.forEach(k=>document.getElementById(k).addEventListener('change',update));up
         f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atmospheric Wind Investigation</title><style>body{{font:16px system-ui;max-width:1050px;margin:auto;padding:1rem;color:#142b3a}}img{{max-width:100%;height:auto}}figure{{margin:1rem 0}}details{{padding:.8rem;background:#eef4f6;margin:.6rem 0}}#filtered{{max-height:15rem;overflow:auto}}select{{font:inherit}}figcaption{{font-weight:600}}</style><h1>Atmospheric Wind Investigation</h1><p><strong>{esc(overview)}</strong></p><p>{esc(caution)}</p><p>Study phases include {esc(phase_text)}. Confirmation is reported separately from discovery and screening.</p><details open><summary>Coverage and Limitations</summary><ul>{limits_html}</ul></details><details><summary>Results by Phase</summary><ul>{phase_details}</ul></details>{interactive}<details><summary>Matched Effects and Uncertainty</summary><ul>{effects_html}</ul></details><main>{body}</main></html>""",  # noqa: E501
         encoding="utf-8",
     )
-    fig = plt.figure(figsize=(8.5, 11))
-    text = (
-        "Atmospheric Wind Investigation\n\n"
-        + overview
-        + "\n\n"
-        + caution
-        + "\n\nStudy Phases\n"
-        + phase_text
-        + "\n\nCoverage and Limitations\n"
-        + "\n".join("• " + item for item in limitations[:8])
+    fig = plt.figure(figsize=(8.5, 11), facecolor="#ffffff")
+    fig.text(0.075, 0.94, "TitanSkies   /   GOES Derived Motion Winds", color="#266e78", fontsize=11, weight="bold")
+    fig.text(0.075, 0.89, "Atmospheric Wind Integrity", color="#102f43", fontsize=23, weight="bold")
+    fig.text(
+        0.075,
+        0.848,
+        f"{status} coverage   •   {len(done):,} files analyzed   •   {len(eligible):,} comparable files",
+        color="#40576a",
+        fontsize=10,
     )
-    text = "\n".join(textwrap.fill(line, width=85) for line in text.split("\n"))
-    fig.text(0.08, 0.93, text, va="top", fontsize=min(10, 480 / max(1, len(text.splitlines()))))
+    top = 0.798
+    for heading, paragraphs in (
+        ("What Changed", highlights[:4]),
+        ("Individual Winds and Grid Averages", highlights[4:]),
+        ("Interpretation", [caution]),
+        ("Coverage and Limitations", limitations[:6]),
+    ):
+        if not paragraphs:
+            continue
+        fig.text(0.075, top, heading, color="#145962", fontsize=12, weight="bold", va="top")
+        top -= 0.028
+        for paragraph in paragraphs:
+            wrapped = textwrap.fill(paragraph, width=99)
+            fig.text(0.075, top, wrapped, va="top", fontsize=9, color="#19354b", linespacing=1.25)
+            top -= 0.0154 * (wrapped.count("\n") + 1) + 0.006
+        top -= 0.014
+    fig.text(0.075, 0.034, "Local research   /   See the technical report for assumptions and time windows.", fontsize=8, color="#557283")
     fig.savefig(out / "Decision Summary.pdf")
     plt.close(fig)
     names = [r["name"] for r in summary.get("conflict_examples", [])[:3]] + [r["name"] for r in summary.get("extremes", [])[:2]]

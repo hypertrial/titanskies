@@ -8,13 +8,15 @@ import sqlite3
 import tempfile
 from collections import Counter, defaultdict
 from contextlib import closing
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import duckdb
+import h5py
 
 from research import storage
-from research.protocol import digest, sha
+from research.protocol import digest, sha, timestamp
 
 from . import analysis, engine, supplement
 from .design import validate
@@ -114,16 +116,24 @@ def estimates(rows: list[dict]) -> dict:
     dates = analysis.changes(rows)
     pilot = analysis.counts([r for r in rows if r["cohort"] == "pilot"])
     limitations = [
+        "Only one weekday is shared by the frozen confirmation periods. Below three matched days, no interval is estimated.",
         "The exact-output count test assumes disjoint layers and complete, valid good-quality rows. "
         "Hidden prefilter populations remain possible.",
         "Duplicate removal is simulated on observed groups. A missing direction or the producer’s actual "
         "choice cannot be recovered from a mean.",
         "Soundings use five regional launch sites without drift correction. Matches may repeat across files and are not independent.",
         "Only Helene and Milton tracks are used. Excluding files with storm observations is a sensitivity check.",
-        "Only one weekday is shared by the frozen confirmation periods. Below three matched days, no interval is estimated.",
     ]
     unavailable = sum(r["state"] != "done" for r in rows)
-    if unavailable:
+    offsets = Counter(str(r["end_delta_ms"]) for r in rows if r.get("end_delta_ms") is not None)
+    if len(offsets) == 1 and sum(offsets.values()) == unavailable:
+        delta = int(next(iter(offsets)))
+        limitations.insert(
+            0,
+            f"{unavailable:,} files were excluded. Their internal end time differed from the "
+            f"filename by {delta:+d} milliseconds in every case.",
+        )
+    elif unavailable:
         limitations.insert(
             0, f"{unavailable:,} observations are unfinished, unavailable or quarantined. See observations.csv for each reason."
         )
@@ -137,6 +147,7 @@ def estimates(rows: list[dict]) -> dict:
             rows and not unavailable and linked and any(r["sonde_n"] for r in rows) and any(r["phase"] == "confirm" for r in rows)
         ),
         limitations=limitations,
+        end_offsets_ms=dict(offsets),
         pilot=pilot,
         phase_versions=analysis.groups([r for r in rows if r["phase"] != "discovery"], ("phase", "sat", "version")),
         conflict_examples=[
@@ -313,6 +324,26 @@ def neighbors(rows: list[dict]) -> list[dict]:
     return hits
 
 
+def end_delta_ms(root: Path, record: sqlite3.Row) -> int | None:
+    """Report a timing discrepancy without relaxing the locked identity rule."""
+    from .acquire import location
+
+    if record["state"] != "quarantined" or record["error"] != "time_coverage_end" or not record["resident"]:
+        return None
+    meta = json.loads(record["meta"])
+    path = location(root, meta)
+    if sha(path) != record["raw_sha"]:
+        raise ValueError("Changed timestamp source")
+    try:
+        with h5py.File(path) as dataset:
+            end = dataset.attrs["time_coverage_end"]
+            if isinstance(end, bytes):
+                end = end.decode()
+            return round((datetime.fromisoformat(end.replace("Z", "+00:00")) - timestamp(meta["end"])).total_seconds() * 1000)
+    except (AttributeError, KeyError, ValueError, TypeError):
+        return None
+
+
 def report(root: Path) -> dict:
     from .delivery import render
 
@@ -334,6 +365,7 @@ def report(root: Path) -> dict:
             if obj and obj["policy"] != version:
                 raise ValueError("Changed evidence version")
             row = analysis.flatten(record, obj)
+            row["end_delta_ms"] = end_delta_ms(root, record)
             rows.append(row)
             if not analysis.comparable(row):
                 continue
