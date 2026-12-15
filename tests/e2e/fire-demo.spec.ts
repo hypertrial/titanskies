@@ -9,42 +9,46 @@ const contradictory = source.scans.find((scan: { contradictions: unknown[] }) =>
 const empty = source.scans[0];
 const compatible = source.scans[2];
 const at = (value: string) => String(Date.parse(value));
-const selectScan = (page: Page, time: string) => page.getByLabel("Scan time in UTC").selectOption(at(time));
+const selectScan = (page: Page, time: string) => page.getByLabel("Scan Time in UTC").selectOption(at(time));
 const disclosure = (page: Page, text: string) => page.locator("details").filter({ has: page.locator("summary", { hasText: text }) }).first();
 
 test("demo presents empty, compatible, and contradictory results with reproducible evidence", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", request => requests.push(new URL(request.url()).pathname));
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 comparable scans");
-  await expect(page.getByText("Synthetic demo", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("Latest example of this discrepancy")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Minimum Fire Power Differs in 1 of 2 Comparable Scans");
+  await expect(page.getByRole("group", { name: "Minimum Fire Power Coverage" })).toBeVisible();
+  await expect(page.getByText("48 Hours Ending", { exact: false })).toBeVisible();
+  await page.locator("summary", { hasText: "Measurement Coverage" }).click();
+  await expect(page.getByRole("table", { name: "Comparable Scans by Statistic" })).toBeVisible();
+  await expect(page.getByText("Synthetic Demo", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Latest Example of This Discrepancy")).toBeVisible();
   expect(requests.some(path => path.includes("/points-") || path.includes("/evidence-") || path.startsWith("/geo/"))).toBe(false);
 
   await selectScan(page, contradictory.scanStart);
   await expect(page.getByText("Contradictory").first()).toBeVisible();
-  const power = disclosure(page, "Fire power");
+  const power = disclosure(page, "Fire Power");
   await power.locator("summary").click();
   const comparison = power.getByRole("table");
   await expect(comparison).toContainText("65.223");
   await expect(comparison).toContainText("Differs");
   await expect(page.getByText(/cannot confirm whether a fire occurred/i)).toBeVisible();
 
-  await page.locator("summary", { hasText: "Methodology and evidence" }).click();
-  await expect(page.getByText(/Formal check · UNSAT/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Download evidence JSON" })).toBeVisible();
+  await page.locator("summary", { hasText: "Methodology and Evidence" }).click();
+  await expect(page.getByText(/Formal Check · UNSAT/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Download Evidence JSON" })).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download SMT-LIB" }).click();
   expect((await download).suggestedFilename()).toMatch(/\.smt2$/);
-  await page.locator("summary", { hasText: "Source file and metadata" }).click();
-  await expect(page.getByText("Synthetic demo scan").last()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Original NOAA file" })).toHaveCount(0);
+  await page.locator("summary", { hasText: "Source File and Metadata" }).click();
+  await expect(page.getByText("Synthetic Demo Scan").last()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Original NOAA File" })).toHaveCount(0);
 
   await selectScan(page, compatible.scanStart);
   await expect(page.getByText("Consistent").first()).toBeVisible();
   await selectScan(page, empty.scanStart);
-  await expect(page.getByText("Unavailable measurements (3)")).toBeVisible();
-  await page.getByText("Unavailable measurements (3)").click();
+  await expect(page.getByText("Unavailable Measurements (3)")).toBeVisible();
+  await page.getByText("Unavailable Measurements (3)").click();
   await expect(page.getByText("No fire pixels detected in this scan.")).toBeVisible();
 });
 
@@ -56,18 +60,21 @@ test("pixel and geographic exploration load on demand and share a selection", as
   await expect(page.getByText("Contradictory").first()).toBeVisible();
   expect(requests.some(path => path.includes("/points-") || path.startsWith("/geo/"))).toBe(false);
 
-  await page.locator("summary", { hasText: "Individual measurements" }).click();
-  await expect(page.getByRole("table", { name: /Pixel measurements/i })).toBeVisible();
+  await page.locator("summary", { hasText: "Individual Measurements" }).click();
+  await expect(page.getByRole("table", { name: /Pixel Measurements/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Previous Page" })).toHaveCount(0);
   expect(requests.filter(path => path.includes("/points-")).length).toBeGreaterThan(0);
   expect(requests.some(path => path.startsWith("/geo/"))).toBe(false);
-  await page.getByRole("table", { name: /Pixel measurements/i }).getByRole("button").first().click();
-  await expect(page.getByText(/Selected pixel/).first()).toBeVisible();
-  await page.locator("summary", { hasText: "Geographic distribution" }).click();
-  await expect(page.getByLabel("Map measurement")).toBeVisible();
+  await page.getByRole("table", { name: /Pixel Measurements/i }).getByRole("button").first().click();
+  await expect(page.getByText(/Selected Pixel/).first()).toBeVisible();
+  await page.locator("summary", { hasText: "Geographic Distribution" }).click();
+  await expect(page.getByLabel("Map Measurement")).toBeVisible();
+  await expect(page.getByRole("img", { name: /Geographic Distribution of \d+ Plottable Pixel\. Use the pixel controls or table to select a measurement\./ })).toBeVisible();
+  await expect(page.getByText(/Exact Value/).first()).toBeVisible();
   await expect.poll(() => requests.some(path => path.startsWith("/geo/"))).toBe(true);
-  await expect(page.getByText(/Selected pixel/)).toHaveCount(2);
-  await page.getByLabel("Map measurement").selectOption("temperature");
-  await expect(page.getByLabel("Table measurement")).toHaveValue("temperature");
+  await expect(page.getByText(/Selected Pixel/)).toHaveCount(2);
+  await page.getByLabel("Map Measurement").selectOption("temperature");
+  await expect(page.getByLabel("Table Measurement")).toHaveValue("temperature");
 });
 
 /** Exercise a real v2 shape while serving immutable synthetic assets from the demo. */
@@ -163,64 +170,64 @@ async function mockPaged(page: Page, options: { failEvidence?: boolean; failOver
 test("v2 loads overview first and fetches historical details and evidence on request", async ({ page }) => {
   const { requests, historical } = await mockPaged(page, { failEvidence: true, slowHistory: true });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 comparable scans");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 Comparable Scans");
   await expect(page.getByText("Contradictory").first()).toBeVisible();
   expect(requests.some(path => path.endsWith("/overview.json"))).toBe(true);
   expect(requests.some(path => path.endsWith("/history.json") || path.includes("/points-") || path.includes("/evidence-"))).toBe(false);
 
-  await page.locator("summary", { hasText: "Methodology and evidence" }).click();
-  await expect(page.getByRole("button", { name: "Retry evidence" })).toBeVisible();
-  await page.getByRole("button", { name: "Retry evidence" }).click();
-  await expect(page.getByRole("button", { name: "Download evidence JSON" })).toBeVisible();
+  await page.locator("summary", { hasText: "Methodology and Evidence" }).click();
+  await expect(page.getByRole("button", { name: "Retry Evidence" })).toBeVisible();
+  await page.getByRole("button", { name: "Retry Evidence" }).click();
+  await expect(page.getByRole("button", { name: "Download Evidence JSON" })).toBeVisible();
   expect(requests.filter(path => path.includes("/evidence-")).length).toBe(2);
 
   await selectScan(page, historical.scanStart);
   await expect(page.getByText("Contradictory").first()).toBeVisible();
   await expect.poll(() => requests.filter(path => path.endsWith("/history.json")).length).toBe(1);
-  await page.getByRole("button", { name: "Latest scan", exact: true }).click();
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(contradictory.scanStart));
+  await page.getByRole("button", { name: "Latest Scan", exact: true }).click();
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(contradictory.scanStart));
 });
 
 test("the newest discrepancy outside the head is shown without fetching its details", async ({ page }) => {
   const { requests, head, recent, historical } = await mockPaged(page, { historicalExample: true });
   await page.goto("/");
   const headline = page.getByRole("heading", { level: 1 });
-  await expect(headline).toContainText("1 of 2 comparable scans");
-  await expect(page.getByText("Latest example of this discrepancy")).toBeVisible();
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(historical.scanStart));
-  await expect(page.getByRole("figure", { name: "Reported and calculated values" })).toContainText("24 May");
+  await expect(headline).toContainText("1 of 2 Comparable Scans");
+  await expect(page.getByText("Latest Example of This Discrepancy")).toBeVisible();
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(historical.scanStart));
+  await expect(page.getByRole("figure", { name: "Reported and Calculated Values" })).toContainText("24 May");
   expect(requests.some(path => path.endsWith("/history.json") || path === "/" + historical.summaryPath)).toBe(false);
 
-  await page.getByRole("button", { name: "View observation details" }).click();
+  await page.getByRole("button", { name: "View Observation Details" }).click();
   await expect.poll(() => requests.filter(path => path.endsWith("/history.json")).length).toBe(1);
   await expect(page.locator("#scan-results").getByText("Contradictory").first()).toBeVisible();
-  await expect(headline).toContainText("1 of 2 comparable scans");
+  await expect(headline).toContainText("1 of 2 Comparable Scans");
 
   await selectScan(page, recent.scanStart);
   await expect(page.locator("#scan-results").getByText("Consistent").first()).toBeVisible();
-  await expect(headline).toContainText("1 of 2 comparable scans");
+  await expect(headline).toContainText("1 of 2 Comparable Scans");
   await selectScan(page, head.scanStart);
-  await expect(page.getByText("Unavailable measurements (3)")).toBeVisible();
-  await expect(headline).toContainText("1 of 2 comparable scans");
+  await expect(page.getByText("Unavailable Measurements (3)")).toBeVisible();
+  await expect(headline).toContainText("1 of 2 Comparable Scans");
 });
 
 test("an unavailable overview never turns a selected scan into an aggregate headline", async ({ page }) => {
   const { recent } = await mockPaged(page, { failOverview: true });
   await page.goto("/");
   const headline = page.getByRole("heading", { level: 1 });
-  await expect(headline).toContainText("Comparison history could not be loaded");
+  await expect(headline).toContainText("Comparison History Could Not Be Loaded");
   await selectScan(page, recent.scanStart);
   await expect(page.locator("#scan-results").getByText("Consistent").first()).toBeVisible();
-  await expect(headline).toContainText("Comparison history could not be loaded");
+  await expect(headline).toContainText("Comparison History Could Not Be Loaded");
 });
 
 test("verification history separates pending comparisons from absent scans", async ({ page }) => {
   await mockPaged(page, { pendingHistory: true });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 2 comparable scans");
-  const history = page.getByRole("figure", { name: "Verification history" });
-  await expect(history.getByText("Comparison pending", { exact: true })).toBeVisible();
-  await expect(history.getByText("No scan available", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 2 Comparable Scans");
+  const history = page.getByRole("figure", { name: "Verification History" });
+  await expect(history.getByText("Comparison Pending", { exact: true })).toBeVisible();
+  await expect(history.getByText("No Scan Available", { exact: true })).toBeVisible();
   await expect(history.getByText("Unavailable", { exact: true })).toBeVisible();
 });
 
@@ -229,22 +236,22 @@ test("a failed overview is recoverable without losing the current scan", async (
   await page.goto("/");
   await expect(page.getByText(/Complete history unavailable/)).toBeVisible();
   await expect(page.getByText("Contradictory").first()).toBeVisible();
-  await expect(page.getByText("History not loaded or scan missing", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Retry history" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 comparable scans");
+  await expect(page.getByText("History Not Loaded or Scan Missing", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Retry History" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 Comparable Scans");
   await expect(page.getByText(/Complete history unavailable/)).toHaveCount(0);
-  await expect(page.getByText("No scan available", { exact: true })).toBeVisible();
-  await expect(page.getByText("History not loaded or scan missing", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("No Scan Available", { exact: true })).toBeVisible();
+  await expect(page.getByText("History Not Loaded or Scan Missing", { exact: true })).toHaveCount(0);
 });
 
 test("mobile layout keeps the main result accessible without page overflow", async ({ page }) => {
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 comparable scans");
-    await expect(page.getByLabel("Scan time in UTC")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 Comparable Scans");
+    await expect(page.getByLabel("Scan Time in UTC")).toBeVisible();
     await expect(page.locator(".scan-checks > details")).toHaveCount(3);
-    await expect(page.getByRole("group", { name: /by scan/ })).toBeAttached();
+    await expect(page.getByRole("group", { name: /by Scan/ })).toBeAttached();
     const dimensions = await page.evaluate(() => {
       const main = document.querySelector("main")!;
       const heading = document.querySelector("h1")!;
@@ -265,24 +272,24 @@ test("plot and history keep the selected scan in sync", async ({ page }) => {
   const { recent, historical } = await mockPaged(page, { slowHistory: true });
   await page.setViewportSize({ width: 1024, height: 900 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 comparable scans");
-  const plot = page.getByRole("group", { name: /by scan/ });
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 Comparable Scans");
+  const plot = page.getByRole("group", { name: /by Scan/ });
   await plot.getByRole("button", { name: /25 May 09:31 UTC/ }).click();
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(recent.scanStart));
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(recent.scanStart));
   await expect(page.getByText("Consistent").first()).toBeVisible();
-  const history = page.getByRole("group", { name: /Verification results by time/ });
+  const history = page.getByRole("group", { name: /Verification Results by Time/ });
   await history.getByRole("button", { name: /24 May.*fire power 1 contradictory/i }).click();
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(historical.scanStart));
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(historical.scanStart));
   await expect(page.getByText("Contradictory").first()).toBeVisible();
-  await page.getByRole("button", { name: "Latest scan", exact: true }).click();
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(contradictory.scanStart));
+  await page.getByRole("button", { name: "Latest Scan", exact: true }).click();
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(contradictory.scanStart));
 });
 
 test("a solver timeout remains an inconclusive result", async ({ page }) => {
   await mockPaged(page, { timeout: true });
   await page.goto("/");
   const temperature = disclosure(page, "Temperature");
-  await expect(temperature).toContainText("Inconclusive — timed out");
+  await expect(temperature).toContainText("Inconclusive — Timed Out");
   await temperature.locator("summary").click();
   await expect(temperature).toContainText("The solver reached its time limit. There is no verdict.");
 });
@@ -298,8 +305,8 @@ test("an older interpretation remains labelled while its scan can still be inspe
   await page.goto("/");
   await expect(page.getByText(/different interpretation policy/)).toBeVisible();
   await selectScan(page, contradictory.scanStart);
-  await page.locator("summary", { hasText: "Individual measurements" }).click();
-  const table = page.getByRole("table", { name: /Pixel measurements/i });
+  await page.locator("summary", { hasText: "Individual Measurements" }).click();
+  const table = page.getByRole("table", { name: /Pixel Measurements/i });
   await expect(table).toContainText("Unknown");
 });
 
@@ -317,9 +324,9 @@ test("legacy evidence with no arithmetic check does not offer a solver query", a
   await page.goto("/");
   await selectScan(page, contradictory.scanStart);
   await expect(page.getByText("Contradictory").first()).toBeVisible();
-  await page.locator("summary", { hasText: "Methodology and evidence" }).click();
+  await page.locator("summary", { hasText: "Methodology and Evidence" }).click();
   await expect(page.getByText(/Replay verifies the record digest only/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Download evidence JSON" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Download Evidence JSON" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Download SMT-LIB" })).toHaveCount(0);
 });
 
@@ -330,22 +337,22 @@ test("the initial publication can be retried after a network failure", async ({ 
     return route.continue();
   });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Satellite data unavailable" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Satellite Data Unavailable" })).toBeVisible();
   await expect(page.getByText("Check your connection and try again.")).toBeVisible();
   await page.getByRole("button", { name: "Retry", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 comparable scans");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 Comparable Scans");
 });
 
 test("a delayed historical response cannot replace a newer selection", async ({ page }) => {
   const { recent, historical } = await mockPaged(page, { slowHistory: true });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 comparable scans");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 Comparable Scans");
   await selectScan(page, historical.scanStart);
   await selectScan(page, recent.scanStart);
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(recent.scanStart));
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(recent.scanStart));
   await expect(page.getByText("Consistent").first()).toBeVisible();
   await page.waitForTimeout(500);
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(recent.scanStart));
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(recent.scanStart));
   await expect(page.getByText("Consistent").first()).toBeVisible();
 });
 
@@ -355,10 +362,10 @@ test("scan details clear while the newly selected scan is loading", async ({ pag
   await page.goto("/");
   await expect(page.getByText("Contradictory").first()).toBeVisible();
   await selectScan(page, recent.scanStart);
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(recent.scanStart));
-  await expect(page.getByText("Loading comparison…")).toBeVisible();
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(recent.scanStart));
+  await expect(page.getByText("Loading Comparison…")).toBeVisible();
   await expect(page.locator("#scan-results").getByText("Contradictory")).toHaveCount(0);
-  await expect(page.locator("section[aria-label='Investigate scan']")).toHaveCount(0);
+  await expect(page.locator("section[aria-label='Investigate Scan']")).toHaveCount(0);
   releaseRecentSummary();
   await expect(page.getByText("Consistent").first()).toBeVisible();
 });
@@ -367,15 +374,15 @@ test("an expired manual selection returns to automatic selection with a notice",
   await page.clock.install({ time: new Date("2026-05-25T10:00:00Z") });
   const { head, historical, expireHistorical } = await mockPaged(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 comparable scans");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 Comparable Scans");
   await selectScan(page, historical.scanStart);
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(historical.scanStart));
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(historical.scanStart));
   await expect(page.getByText("Contradictory").first()).toBeVisible();
   expireHistorical();
   await page.clock.fastForward("01:01:00");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 comparable scans");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 Comparable Scans");
   await expect(page.getByText(/Complete history unavailable/)).toHaveCount(0);
-  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(head.scanStart));
+  await expect(page.getByLabel("Scan Time in UTC")).toHaveValue(at(head.scanStart));
   await expect(page.getByText("The selected observation is no longer available. Showing an automatically selected observation.")).toBeVisible();
   await expect(page.getByText("This scan is unavailable.")).toHaveCount(0);
   await expect(page.locator("#scan-results").getByText("Contradictory")).toBeVisible();
@@ -385,37 +392,71 @@ test("an expired manual selection returns to automatic selection with a notice",
 test("a missing page offers keyboard navigation back to the dashboard", async ({ page, browserName }) => {
   const response = await page.goto("/missing");
   expect(response?.status()).toBe(404);
-  const back = page.getByRole("link", { name: "Back to dashboard" });
+  const back = page.getByRole("link", { name: "Back to Dashboard" });
   await expect(back).toBeVisible();
   if (browserName === "webkit") await back.focus();
   else await page.keyboard.press("Tab");
   await expect(back).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 comparable scans");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 Comparable Scans");
 });
 
 test("the legacy fire address redirects to the dashboard", async ({ page }) => {
   await page.goto("/fire");
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 comparable scans");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 Comparable Scans");
 });
 
 test("the history hour selector opens and closes a populated interval", async ({ page }) => {
   await mockPaged(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 comparable scans");
-  const picker = page.getByLabel("Inspect an hour in UTC");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 Comparable Scans");
+  const picker = page.getByLabel("Inspect an Hour in UTC");
   const options = picker.locator("option:not([disabled])");
   await expect.poll(() => options.count()).toBeGreaterThan(1);
   const lastValue = await options.last().getAttribute("value");
   expect(lastValue).toBeTruthy();
   await picker.selectOption(lastValue!);
-  const close = page.getByRole("button", { name: "Close hour" });
+  const close = page.getByRole("button", { name: "Close Hour" });
   await expect(close).toBeVisible();
   await expect(page.locator(".hour-grid")).toBeVisible();
   await close.click();
   await expect(close).toHaveCount(0);
   await expect(page.locator(".hour-grid")).toHaveCount(0);
   await expect(picker).toBeFocused();
+});
+
+test("chart tooltips dismiss and opening the active hour preserves the exact scan", async ({ page }) => {
+  await page.goto("/");
+  const picker = page.getByLabel("Scan Time in UTC");
+  await expect(picker).toHaveValue(at(contradictory.scanStart));
+  for (const selector of [".plot-item", ".history-bin"]) {
+    const active = page.locator(selector + "[aria-pressed=true]");
+    await active.hover();
+    await expect(page.locator(".plot-tip")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".plot-tip")).toHaveCount(0);
+  }
+  await page.locator(".history-bin[aria-pressed=true]").press("Enter");
+  await expect(page.locator(".hour-grid [aria-pressed=true]")).toHaveText("09:36");
+  await expect(picker).toHaveValue(at(contradictory.scanStart));
+  await page.getByRole("button", { name: "Latest Scan", exact: true }).click();
+  await expect(picker).toBeFocused();
+  await expect(picker).toHaveValue(at(empty.scanStart));
+});
+
+test("a single mapped pixel can be selected directly", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("summary", { hasText: "Geographic Distribution" }).click();
+  await expect(page.getByLabel("Map Measurement")).toHaveCSS("background-image", /url\(/);
+  await expect(page.getByText(/Showing 1 of 1 pixel\./)).toBeVisible();
+  const controls = page.getByRole("group", { name: "Map Pixel Controls" });
+  await controls.getByRole("button", { name: "Select Pixel", exact: true }).press("Enter");
+  await expect(page.getByRole("button", { name: "Clear Selection" })).toBeFocused();
+  await expect(page.getByText(/Selected Pixel/).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next Pixel" })).toHaveCount(0);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Select Pixel", exact: true })).toBeFocused();
+  await expect(page.getByText(/Selected Pixel/)).toHaveCount(0);
 });

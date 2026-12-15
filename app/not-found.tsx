@@ -10,9 +10,9 @@ export default function NotFound() {
           <span><strong>TitanSkies</strong><small>Data Verification</small></span>
         </div>
         <p className="eyebrow">Error 404</p>
-        <h1 id="not-found-title">Page not found</h1>
+        <h1 id="not-found-title">Page Not Found</h1>
         <p>Check the address or return to the latest satellite observations.</p>
-        <Link className="fallback-action" href="/">Back to dashboard</Link>
+        <Link className="fallback-action" href="/">Back to Dashboard</Link>
       </section>
     </main>
   );

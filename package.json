@@ -36,6 +36,7 @@
     "benchmark:frontend": "NEXT_PUBLIC_FIRE_URL=/demo/fire/latest.json NEXT_PUBLIC_PERF_DIAGNOSTICS=1 npm run build && node scripts/benchmark_frontend.mjs",
     "benchmark:frontend:run": "node scripts/benchmark_frontend.mjs",
     "benchmark:frontend:hardware": "NEXT_PUBLIC_FIRE_URL=/demo/fire/latest.json NEXT_PUBLIC_PERF_DIAGNOSTICS=1 npm run build && node scripts/benchmark_frontend.mjs --require-hardware",
+    "check:titles": "vitest run app/title-case.test.ts",
     "check:public": "./scripts/run_python.sh scripts/check_public_release.py",
     "verify:release": "./scripts/verify_release.sh",
     "ingest:legacy": "./scripts/run_python.sh scripts/watch_context.py",

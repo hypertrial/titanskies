@@ -86,8 +86,8 @@ async function scrollResults(page) {
 
 async function openFirePage(page) {
   await page.goto(baseURL);
-  await page.getByRole("heading", { level: 1, name: /1 of 2 comparable scans/ }).waitFor();
-  await page.getByRole("group", { name: /by scan/ }).getByRole("button", { name: /25 May 09:36 UTC/ }).click();
+  await page.getByRole("heading", { level: 1, name: /1 of 2 Comparable Scans/ }).waitFor();
+  await page.getByRole("group", { name: /by Scan/ }).getByRole("button", { name: /25 May 09:36 UTC/ }).click();
   const power = page.locator(".quantity").filter({ hasText: "Contradictory" });
   await power.locator("summary").click();
   await power.getByRole("table").waitFor();

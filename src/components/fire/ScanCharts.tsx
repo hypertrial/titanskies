@@ -14,6 +14,20 @@ function useWidth() {
   return { ref, width };
 }
 
+// A mouse tooltip can cover the plot while focus is outside the chart.
+function useChartTip() {
+  const [target, setTarget] = useState<number | null>(null);
+  useEffect(() => {
+    if (target === null) return;
+    function dismiss(event: globalThis.KeyboardEvent) {
+      if (event.key === "Escape") setTarget(null);
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [target]);
+  return [target, setTarget] as const;
+}
+
 function tickLabel(n: number) {
   return Math.abs(n) >= 1e6 ? number(n / 1e6, 1) + "M" : Math.abs(n) >= 1e3 ? number(n / 1000, 1) + "k" : number(n, 4);
 }
@@ -39,7 +53,7 @@ interface Selection {
 
 export function ComparisonPlot({ overview, rows, selected, choose, latest }: Selection & { overview: FireOverview; latest: () => void }) {
   const { ref, width } = useWidth();
-  const [hover, setHover] = useState<number | null>(null);
+  const [hover, setHover] = useChartTip();
   const newest = slot(rows[0][0]);
   const selectedRow = rows.find(row => row[0] === selected);
   const section = selectedRow ? Math.max(0, Math.floor((newest - slot(selected)) / 24)) : 0;
@@ -76,19 +90,19 @@ export function ComparisonPlot({ overview, rows, selected, choose, latest }: Sel
     const [rep, calc] = formatPair(row[3], row[4]);
     return dateTime(row[0]) + " · Reported " + rep + " · Calculated " + calc + " (" + unit + ")";
   };
-  return <figure className="comparison" aria-label="Reported and calculated values">
+  return <figure className="comparison" aria-label="Reported and Calculated Values">
     <figcaption className="chart-heading">
       <h2>{title} ({unit})</h2>
       <div className={"plot-navigation " + styles.navigation}>
-        <button type="button" className="step-btn" disabled={!before} aria-label="Previous two hours" onClick={() => before && choose(before[0])}>‹</button>
+        <button type="button" className="step-btn" disabled={!before} aria-label="Previous Two Hours" onClick={() => before && choose(before[0])}>‹</button>
         <span>{day(from)} · {clock(from)}–{day(to) !== day(from) ? day(to) + " " : ""}{clock(to)} UTC</span>
-        <button type="button" className="step-btn" disabled={!next} aria-label="Next two hours" onClick={() => next && choose(next[0])}>›</button>
-        <button type="button" className="latest-btn" disabled={section === 0} onClick={latest}>Latest window</button>
+        <button type="button" className="step-btn" disabled={!next} aria-label="Next Two Hours" onClick={() => next && choose(next[0])}>›</button>
+        <button type="button" className="latest-btn" disabled={section === 0} onClick={latest}>Latest Window</button>
       </div>
     </figcaption>
-    {anyComparable && <div className="series-key"><span>Reported in file</span><span>Calculated from pixels</span></div>}
+    {anyComparable && <div className="series-key"><span>Reported in File</span><span>Calculated from Pixels</span></div>}
     <div ref={ref} className="chart-canvas" onPointerLeave={() => setHover(null)}>
-      {anyComparable && width > 0 && <svg width={width} height={bottom + 30} role="group" aria-label={title + " by scan. Use arrow keys to select a scan."}>
+      {anyComparable && width > 0 && <svg width={width} height={bottom + 30} role="group" aria-label={title + " by Scan. Use arrow keys to select a scan."}>
         {points.length > 0 && ticks.map((t, i) => <g key={i}>
           <line x1={left} x2={width - 1} y1={y(t)} y2={y(t)} stroke="var(--line)" />
           <text x={left - 10} y={y(t) + 4} textAnchor="end">{tickLabel(t)}</text>
@@ -107,6 +121,8 @@ export function ComparisonPlot({ overview, rows, selected, choose, latest }: Sel
           return <g role="button" key={ms} className="plot-item" aria-label={description(r)}
             aria-pressed={isSelected} tabIndex={isSelected || (!selectedRow && ms === to) ? 0 : -1}
             onPointerEnter={e => { if (e.pointerType === "mouse") setHover(ms); }}
+            onFocus={e => { if (e.currentTarget.matches(":focus-visible")) setHover(ms); }}
+            onBlur={() => setHover(null)}
             onClick={() => { choose(ms); setHover(null); }}
             onKeyDown={e => {
               if (e.key === " " || e.key === "Enter") { e.preventDefault(); choose(ms); }
@@ -127,7 +143,7 @@ export function ComparisonPlot({ overview, rows, selected, choose, latest }: Sel
           </g>;
         })}
       </svg>}
-      {!points.length && (anyComparable ? <span className="chart-empty">No comparable measurements in this window</span>
+      {!points.length && (anyComparable ? <span className="chart-empty">No Comparable Measurements in This Window</span>
         : <p className={styles.empty} role="status">{overview.pending ? "Comparable measurements are not yet available. Comparison history is being restored." : "No comparable measurements are available in the retained history."}</p>)}
       {inspected && <div className="plot-tip" style={{ left: Math.max(0, Math.min(width - 210, x(inspected[0]) - 105)) }}>
         <strong>{dateTime(inspected[0])}</strong>
@@ -135,7 +151,7 @@ export function ComparisonPlot({ overview, rows, selected, choose, latest }: Sel
       </div>}
     </div>
     {!selectedRow && <p className="plot-message" role="status">The selected scan is outside the available plot. Showing the latest window.</p>}
-    {selectedRow && comparisonIssue(selectedRow,overview.quantity) && <p className="plot-message" role="status">{comparisonIssue(selectedRow,overview.quantity)} for the selected scan.</p>}
+    {selectedRow && comparisonIssue(selectedRow,overview.quantity) && <p className="plot-message" role="status">{comparisonIssue(selectedRow,overview.quantity)} for the Selected Scan</p>}
   </figure>;
 }
 
@@ -144,7 +160,7 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
   const { ref, width } = useWidth();
   const pattern = useId();
   const picker = useRef<HTMLSelectElement>(null);
-  const [hover, setHover] = useState<number | null>(null);
+  const [hover, setHover] = useChartTip();
   const [drill, setDrill] = useState<number | null>(null);
   const labelWidth = width < 500 ? 82 : 115;
   const size = width - labelWidth >= 576 * 2 ? 1 : 12;
@@ -153,21 +169,21 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
   const x = (i: number) => labelWidth + step * i;
   const active = bins.findIndex(b => b.rows.some(r => r[0] === selected));
   const bin = bins[hover ?? active];
-  const keyLabels = partial ? [...outcomeLabels.slice(0, -1), "History not loaded or scan missing"] : outcomeLabels;
-  const describe = (index: number) => {
-    const b = bins[index];
-    return quantities.map((q, qi) => labels[q] + " " + b.counts[qi].map((n, k) => n ? n + " " + keyLabels[k].toLowerCase() : "").filter(Boolean).join(", "));
-  };
+  const keyLabels = partial ? [...outcomeLabels.slice(0, -1), "History Not Loaded or Scan Missing"] : outcomeLabels;
+  const totals = (index: number, qi: number) =>
+    bins[index].counts[qi].map((n, k) => n ? n + " " + keyLabels[k] : "").filter(Boolean).join(", ");
+  const describe = (index: number) => quantities.map((q, qi) => labels[q] + " " + totals(index, qi));
   function open(i: number) {
     const b = bins[i];
     if (!b?.rows.length) return;
     setDrill(b.start);
-    choose(b.rows[0][0]);
+    setHover(null);
+    if (i !== active) choose(b.rows[0][0]);
   }
   const selectedBin = bins[active];
   const expanded = !!selectedBin && drill === selectedBin.start && size !== 1;
   const scanLabel = (codes: string) => quantities.map((q,i) =>
-    labels[q] + " " + outcomeLabels[outcomeIndex(codes[i])].toLowerCase()).join(" · ");
+    labels[q] + " " + outcomeLabels[outcomeIndex(codes[i])]).join(" · ");
   const selectedCodes = selectedBin?.rows.find(row => row[0] === selected)?.[1];
   const focusIndex = active < 0 ? bins.length - 1 : active;
   const axisLabel = (h: number) => {
@@ -176,12 +192,12 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
     const time = bins[h * 12 / size].start * slotMs;
     return day(time) + " " + clock(time);
   };
-  return <figure className="history" aria-label="Verification history">
-    <figcaption className="chart-heading"><h2>Verification history</h2>
-      <span>48 hours ending {dateTime(rows[0][0])}</span>
+  return <figure className="history" aria-label="Verification History">
+    <figcaption className="chart-heading"><h2>Verification History</h2>
+      <span>48 Hours Ending {dateTime(rows[0][0])}</span>
     </figcaption>
     <div ref={ref} className="chart-canvas" onPointerLeave={() => setHover(null)}>
-      {width > 0 && <svg width={width} height={111} role="group" aria-label="Verification results by time. Choose an interval to inspect its scans.">
+      {width > 0 && <svg width={width} height={111} role="group" aria-label="Verification Results by Time. Choose an interval to inspect its scans.">
         <defs>
           <pattern id={pattern} patternUnits="userSpaceOnUse" width="5" height="5">
             <path d="M0 5 5 0" stroke="var(--beam)" strokeWidth="1" />
@@ -198,7 +214,10 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
         {quantities.map((q, qi) => <text key={q} x="0" y={19 + qi * 28}>{labels[q]}</text>)}
         {bins.map((b, i) => <g key={b.start} role="button" tabIndex={i === focusIndex ? 0 : -1} aria-pressed={i === active}
           aria-label={dateTime(b.start * slotMs) + ". " + describe(i).join(". ")} aria-disabled={!b.rows.length}
+          aria-expanded={size === 1 || !b.rows.length ? undefined : expanded && active === i}
           className="history-bin" onPointerEnter={e => { if (e.pointerType === "mouse") setHover(i); }}
+          onFocus={e => { if (e.currentTarget.matches(":focus-visible")) setHover(i); }}
+          onBlur={() => setHover(null)}
           onClick={() => open(i)}
           onKeyDown={e => {
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
@@ -206,8 +225,8 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
               const dir = e.key === "Home" || e.key === "ArrowRight" ? 1 : -1;
               while (bins[j] && !bins[j].rows.length) j += dir;
               if (!bins[j]) return;
-              e.currentTarget.parentElement?.querySelectorAll<SVGGElement>(".history-bin")[j]?.focus();
               open(j);
+              e.currentTarget.parentElement?.querySelectorAll<SVGGElement>(".history-bin")[j]?.focus();
             });
           }}>
           {b.counts.map((counts, qi) => {
@@ -234,18 +253,20 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
     <div className={"history-key " + styles.historyKey}>{keyLabels.map((s, i) => <span key={s}><i className={i === 4 ? styles.pending : i === 5 ? styles.missing : undefined} style={{ backgroundColor: i < 4 ? fills[i] : undefined }} />{s}</span>)}</div>
     {size !== 1 && <div className="hour-picker">
       <label>Hour
-        <select ref={picker} aria-label="Inspect an hour in UTC" value={expanded ? active : ""}
+        <select ref={picker} aria-label="Inspect an Hour in UTC" value={expanded ? active : ""}
           onChange={event => open(Number(event.target.value))}>
-          <option value="" disabled>Choose an hour</option>
+          <option value="" disabled>Choose an Hour</option>
           {bins.map((b,i) => b.rows.length > 0 &&
             <option key={b.start} value={i}>{dateTime(b.start * slotMs)}</option>)}
         </select>
       </label>
-      {expanded && <button type="button" aria-label="Close hour" onClick={() => { setDrill(null); picker.current?.focus(); }}>Close</button>}
+      {expanded && <button type="button" aria-label="Close Hour" onClick={() => { setDrill(null); picker.current?.focus(); }}>Close</button>}
     </div>}
     {expanded && selectedCodes && <div className="hour-scans">
-      {describe(active).map(line => <p key={line}>{line}</p>)}
-      <p className="indicator-key">Indicators from left to right · Power, temperature, area</p>
+      <div className="hour-totals">{quantities.map((q, i) => <p key={q}>
+        <strong>{labels[q]}</strong> <span>{totals(active, i)}</span>
+      </p>)}</div>
+      <p className="indicator-key">Indicators from Left to Right · Power, Temperature, Area</p>
       <div className="hour-grid">{selectedBin.rows.slice().reverse().map(([ms,codes]) =>
         <button key={ms} type="button" onClick={() => choose(ms)} aria-pressed={ms === selected}
           aria-label={dateTime(ms) + " · " + scanLabel(codes)}>
@@ -254,7 +275,7 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
             <i key={q} data-state={outcomeIndex(codes[i])} className={outcomeIndex(codes[i]) === 4 ? styles.pending : undefined} style={{ backgroundColor: outcomeIndex(codes[i]) < 4 ? fills[outcomeIndex(codes[i])] : undefined }} />)}</span>
         </button>)}</div>
       <p role="status"><strong>{clock(selected)} UTC</strong> · {scanLabel(selectedCodes)}</p>
-      <a href="#scan-results">View selected results</a>
+      <a href="#scan-results">View Selected Results</a>
     </div>}
   </figure>;
 }

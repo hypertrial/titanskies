@@ -36,8 +36,19 @@
   max-width: 100%;
   cursor: pointer;
 }
+.fire-page select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23a4bac8' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-position: right 9px center;
+  background-size: 14px;
+  background-repeat: no-repeat;
+  padding-right: 29px;
+}
+@media (forced-colors: active) {
+  .fire-page select { appearance: auto; background-image: none; }
+}
 .fire-page button:disabled { opacity: .48; cursor: default; }
-.fire-page select:hover, .fire-page button:enabled:hover { background: var(--panel-soft); }
+.fire-page select:hover, .fire-page button:enabled:hover { background-color: var(--panel-soft); }
 .fire-page :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .masthead, .chart-heading, .scan-picker, .fire-footer {
   display: flex;
@@ -65,7 +76,7 @@
 .coverage { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 3px 0; font-size: 14px; color: var(--muted); }
 .coverage span:not(:last-child)::after { content: "·"; padding: 0 9px; }
 .more-issues { margin-top: 6px; }
-.more-issues summary { color: var(--cyan); }
+.more-issues summary { color: var(--cyan); min-height: 28px; width: fit-content; padding-block: 4px; }
 .more-issues p { font-size: 14px; margin-top: 4px; }
 .fire-page .comparison { padding: 0 0 18px; }
 .plot-navigation, .chart-heading > span { font-size: 13px; color: var(--muted); }
@@ -110,9 +121,19 @@
 .plot-tip strong { display: block; margin-bottom: 4px; }
 .history-tip { top: -72px; width: min(100%, 284px); }
 #scan-results { border-top: 1px solid var(--line); scroll-margin-top: 8px; }
-.scan-picker { font-weight: 600; padding: 12px 0; }
+.scan-picker { justify-content: flex-start; font-weight: 600; padding: 8px 0 12px; }
 .scan-picker select { font-size: 14px; }
-.scan-picker span { color: var(--muted); font-size: 14px; font-weight: 400; }
+.observation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.example-label { color: var(--cyan); font-weight: 600; }
 .fire-disclosure { border-top: 1px solid var(--line); }
 .fire-disclosure > summary {
   list-style: none;
@@ -169,10 +190,13 @@
 .hour-grid i[data-state="0"] { border-radius: 50%; width: 7px; height: 7px; }
 .hour-grid i[data-state="1"] { background-image: repeating-linear-gradient(45deg, transparent 0 2px, #07121b99 2px 3px); }
 .hour-grid i[data-state="2"] { transform: rotate(45deg); width: 7px; height: 7px; }
+.hour-totals p { display: grid; grid-template-columns: 94px 1fr; gap: 8px; padding: 3px 0; }
+.hour-totals strong { font-weight: 550; color: var(--ink); }
 .hour-scans .indicator-key { margin-top: 10px; }
 @media (max-width: 420px) {
   .hour-picker, .hour-picker label { gap: 5px; font-size: 13px; }
-  .hour-picker select, .hour-picker button { padding-inline: 5px; }
+  .hour-picker select { padding-left: 6px; }
+  .hour-picker button { padding-inline: 8px; }
 }
 .hour-scans p[role="status"] { color: var(--ink); font-size: 14px; }
 .hour-scans a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -218,11 +242,12 @@
   .coverage span:not(:last-child)::after { content: none; }
   .coverage span:first-child { border-right: 1px solid var(--line-strong); padding-right: 12px; }
   .fire-page .comparison { padding-bottom: 11px; }
+  .comparison .chart-heading { gap: 8px; }
   .fire-page .latest-btn { padding-inline: 8px; }
   .fire-page .latest-btn:disabled { display: none; }
   .scan-picker { gap: 5px; padding: 8px 0; }
   .scan-picker label { gap: 6px; font-size: 14px; min-width: 0; }
-  .scan-picker span { font-size: 12px; }
+  .observation-meta { font-size: 12px; padding-top: 8px; }
   .scan-picker select { font-size: 13px; min-width: 0; width: 171px; padding-left: 6px; }
   .fire-disclosure > summary { font-size: 15px; gap: 2px 6px; }
   .measurement, .verdict { font-size: 13px; }
@@ -250,9 +275,6 @@
   border-bottom: 1px solid var(--line);
 }
 .measurement-coverage th:first-child { text-align: left; }
-.fire-page .example-label { margin-top: 8px; color: var(--cyan); font-size: 14px; font-weight: 600; }
-.scan-picker { justify-content: flex-start; }
-.scan-picker span { margin-left: auto; }
 .scan-picker button { font-size: 13px; }
 .deferred-comparison { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .deferred-comparison p { color: var(--muted); }
@@ -260,5 +282,5 @@
 @media (max-width: 540px) {
   .measurement-coverage table, .fire-page .example-label, .more-issues summary { font-size: 13px; }
   .scan-picker button { font-size: 12px; padding-inline: 8px; }
-  .scan-picker span { margin-left: 0; }
+
 }

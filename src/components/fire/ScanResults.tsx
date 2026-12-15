@@ -51,13 +51,13 @@ export function Results({ summary, order, leader, statistic, onChoose }: {
         <div className="expanded-check">
           <p><Explanation item={item} /> {item.recomputed.count ?? "No"} of {summary.firePixelCount} fire pixels had usable {labels[q].toLowerCase()} readings.</p>
           <table className="statistics">
-            <caption className="sr-only">{labels[q]} in {unit}, file and pixel comparison</caption>
+            <caption className="sr-only">{labels[q]} in {unit}, File and Pixel Comparison</caption>
             <thead><tr><th scope="col">Statistic ({unit})</th><th scope="col">Reported</th><th scope="col">Calculated</th><th scope="col">Check</th></tr></thead>
             <tbody>{([...statistics, "count"] as const).map(s => {
               const reported = s === "count" ? item.reported.count : parseFractionValue(item.reported[s]);
               const recomputed = s === "count" ? item.recomputed.count : parseFractionValue(item.recomputed[s]);
               const [a,b] = formatPair(reported,recomputed);
-              return <tr key={s}><th scope="row">{s === "count" ? "Pixel count" : capital(s) + " (" + unit + ")"}</th>
+              return <tr key={s}><th scope="row">{s === "count" ? "Pixel Count" : capital(s) + " (" + unit + ")"}</th>
                 <td data-field="Reported">{a}</td><td data-field="Calculated">{b}</td>
                 <td data-result={item.validation[s]}>{validationLabels[item.validation[s]]}</td>
               </tr>;
@@ -74,7 +74,7 @@ export function Results({ summary, order, leader, statistic, onChoose }: {
   return <div className="scan-checks">
     {visible.map(measurement)}
     {unavailable.length > 0 && <details className="fire-disclosure">
-      <summary>Unavailable measurements ({unavailable.length})</summary>
+      <summary>Unavailable Measurements ({unavailable.length})</summary>
       <div className="expanded-check">
         <p>{summary.firePixelCount === 0 ? "No fire pixels detected in this scan." : "No qualifying readings are available for " + unavailable.map(q => labels[q].toLowerCase()).join(", ") + "."}</p>
         {unavailable.map(measurement)}
@@ -101,11 +101,11 @@ function EvidenceRecord({ record }: {record: FireEvidence}) {
     <p>{record.rule.id} · {record.solver.result}{record.solver.name && !skipped && " · " + record.solver.name + " " + record.solver.version}</p>
     {skipped && <p>No arithmetic check ran. Replay verifies the record digest only.</p>}
     <div className="evidence-actions">
-      <button type="button" onClick={() => save(name+".json", JSON.stringify(record,null,2), "application/json")}>Download evidence JSON</button>
+      <button type="button" onClick={() => save(name+".json", JSON.stringify(record,null,2), "application/json")}>Download Evidence JSON</button>
       {formula && <button type="button" onClick={() => save(name+".smt2", formula, "text/plain")}>Download SMT-LIB</button>}
     </div>
     <p>Replay offline with <code>scripts/run_python.sh scripts/fire.py replay {name}.json</code></p>
-    {record.validator?.gitRevision && <p>Validator revision <code>{record.validator.gitRevision}</code></p>}
+    {record.validator?.gitRevision && <p>Validator Revision <code>{record.validator.gitRevision}</code></p>}
     <p>Evidence SHA-256 <code>{record.digest}</code></p>
   </div>;
 }
@@ -133,25 +133,25 @@ export function Methods({ summary, policy, quantity, evidence, error, loading, l
   }
   return <>
     <details className="fire-disclosure" onToggle={e => { if (e.currentTarget.open && !picked) request(target); }}>
-      <summary>Methodology and evidence</summary>
+      <summary>Methodology and Evidence</summary>
       <div className="methods">
         <p>We compare the file’s statistics with measurements from eligible pixels. The checks account for packing, rounding and clipping. Missing values are excluded. The headline counts only conclusive comparisons of the same statistic over 48 hours ending at the newest available scan.</p>
         <p>Power assumes that surrounding clear pixels meet NOAA’s eligibility condition. This file alone cannot verify that condition. A contradiction does not identify its cause.</p>
-        <p>Interpretation <code>{policy}</code>. <a href="https://github.com/hypertrial/titanskies/blob/main/docs/FIRE_VERIFICATION.md">Read the verification method</a></p>
+        <p>Interpretation <code>{policy}</code>. <a href="https://github.com/hypertrial/titanskies/blob/main/docs/FIRE_VERIFICATION.md">Read the Verification Method</a></p>
         <label>Evidence for <select value={target} onChange={e => request(e.target.value as FireQuantity)}>
           {quantities.map(q => <option key={q} value={q}>{labels[q]}</option>)}
         </select></label>
-        <p>Formal check · {summary.quantities[target].verification} · {summary.quantities[target].verificationReduction}</p>
+        <p>Formal Check · {summary.quantities[target].verification} · {summary.quantities[target].verificationReduction}</p>
         {summary.quantities[target].verification === "SAT" ? <p>No contradiction record is generated for a consistent result.</p>
-          : loading ? <p role="status">Loading evidence…</p>
-          : error ? <p role="alert">Evidence unavailable. <button type="button" onClick={() => request(target,includeValidation)}>Retry evidence</button></p>
+          : loading ? <p role="status">Loading Evidence…</p>
+          : error ? <p role="alert">Evidence unavailable. <button type="button" onClick={() => request(target,includeValidation)}>Retry Evidence</button></p>
           : record ? <EvidenceRecord record={record} />
-          : <p>No verification record available. <button type="button" onClick={() => request(target)}>Load evidence</button></p>}
-        {summary.findings.length > 0 && <details><summary>Validation findings ({summary.findings.length})</summary>
+          : <p>No verification record available. <button type="button" onClick={() => request(target)}>Load Evidence</button></p>}
+        {summary.findings.length > 0 && <details><summary>Validation Findings ({summary.findings.length})</summary>
           <ul>{summary.findings.map((item,i) => <li key={i}><code>{item.rule}</code> {item.message}</li>)}</ul>
           {summary.findings.some(item => item.quantity === target && item.status === "fail") && <>
             <button type="button" disabled={loading} onClick={() => request(target,true)}>
-              {includeValidation && error ? "Retry validation records" : "Load validation records for " + labels[target].toLowerCase()}
+              {includeValidation && error ? "Retry Validation Records" : "Load Validation Records for " + labels[target]}
             </button>
             {includeValidation && evidence?.filter(r => r.findingKind === "validation" && r.quantity === target).map(r =>
               <EvidenceRecord key={r.digest} record={r} />)}
@@ -160,12 +160,12 @@ export function Methods({ summary, policy, quantity, evidence, error, loading, l
       </div>
     </details>
     <details className="fire-disclosure">
-      <summary>Source file and metadata</summary>
+      <summary>Source File and Metadata</summary>
       <div className="methods">
-        <p>{synthetic ? "Synthetic demo scan" : "NOAA GOES-19 · ABI-L2-FDCC"} · {summary.source.scanStart}</p>
+        <p>{synthetic ? "Synthetic Demo Scan" : "NOAA GOES-19 · ABI-L2-FDCC"} · {summary.source.scanStart}</p>
         <p>{summary.source.datasetName}</p>
         <p>SHA-256 <code>{summary.source.sha256}</code></p>
-        {!synthetic && summary.source.url.startsWith("https://noaa-goes19.s3.amazonaws.com/") && <a href={summary.source.url}>Original NOAA file</a>}
+        {!synthetic && summary.source.url.startsWith("https://noaa-goes19.s3.amazonaws.com/") && <a href={summary.source.url}>Original NOAA File</a>}
       </div>
     </details>
   </>;

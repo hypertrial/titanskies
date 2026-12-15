@@ -26,26 +26,28 @@ describe("dashboard interpretation", () => {
   });
   it("only attributes an individual discrepancy to a conclusive comparison", () => {
     const result = finding(base);
-    expect(result.title).toContain("1 of 2 comparable scans");
+    expect(result.title).toContain("1 of 2 Comparable Scans");
+    expect(finding({ ...base, rows: base.rows.slice(0, 1), findings: [{ ...base.findings[0], comparable: 1 }] }).title)
+      .toBe("Minimum Fire Power Differs in 1 of 1 Comparable Scan");
     expect(result.detail).toContain("0 MW");
     expect(result.detail).toContain("21.483 MW");
     expect(comparisonIssue(base.rows[0], "power")).toBeNull();
     expect(comparisonIssue(base.rows[1], "power")).toBeNull();
-    for (const [status, flag, reason] of [["ISS", "u", "Inconclusive"], ["TSS","p","timed out"], ["ESS","f","error"],
-      ["XSS","f","No eligible"], ["NSS","n","No eligible"], ["???","?","pending"], ["SSS","f","No conclusive"]]) {
+    for (const [status, flag, reason] of [["ISS", "u", "Inconclusive"], ["TSS","p","Timed Out"], ["ESS","f","Error"],
+      ["XSS","f","No Eligible"], ["NSS","n","No Eligible"], ["???","?","Pending"], ["SSS","f","No Conclusive"]]) {
       expect(comparisonIssue([now,status,flag,0,9], "power")).toContain(reason);
     }
-    expect(comparisonIssue([now,"SSS","u",null,9],"power")).toContain("unavailable");
+    expect(comparisonIssue([now,"SSS","u",null,9],"power")).toContain("Unavailable");
   });
 
   it("reports joint, empty, pending and inconclusive cases individually", () => {
     const state = (code: string) => finding({...base,findings:[],rows:[[now,code,"u",null,null]]});
-    expect(state("USS").title).toContain("conflict");
+    expect(state("USS").title).toContain("Conflict");
     expect(state("XNN").empty).toBe(1);
-    expect(state("NNN").title).toContain("No comparable");
+    expect(state("NNN").title).toContain("No Comparable");
     expect(state("ITE").incomplete).toBe(3);
-    expect(state("SIS").title).toContain("completed checks");
-    expect(finding({...base,findings:[],rows:[[now,"???","?",null,null]], pending:1}).title).toContain("restored");
+    expect(state("SIS").title).toContain("Completed Checks");
+    expect(finding({...base,findings:[],rows:[[now,"???","?",null,null]], pending:1}).title).toContain("Restored");
   });
 
   it("keeps partially observed hours and gaps separate at UTC boundaries", () => {
@@ -74,11 +76,11 @@ describe("dashboard interpretation", () => {
       recomputed: { count: 8, minimum:"400", mean:"511", maximum:"622" },
       validation: { count:"pass",minimum:"unknown",mean:"unknown",maximum:"pass" },
     };
-    expect(brief(sample,"K")).toBe("1 of 3 statistics checked");
+    expect(brief(sample,"K")).toBe("1 of 3 Statistics Checked");
     expect(verdict(sample)).toBe("Consistent");
     expect(verdict({...sample,checkedStats:[]})).toBe("Unavailable");
-    expect(verdict({...sample,verification:"TIMEOUT"})).toContain("timed out");
-    expect(verdict({...sample,verification:"ERROR"})).toContain("error");
+    expect(verdict({...sample,verification:"TIMEOUT"})).toContain("Timed Out");
+    expect(verdict({...sample,verification:"ERROR"})).toContain("Error");
   });
 
   it("shows the requested statistic when multiple statistics disagree", () => {

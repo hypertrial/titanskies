@@ -7,7 +7,7 @@
 .coastline { stroke: var(--muted); stroke-opacity: .75; stroke-width: 1; }
 .border { stroke: var(--muted); stroke-opacity: .6; stroke-width: .8; }
 .region { stroke: var(--muted); stroke-opacity: .3; stroke-width: .6; }
-.coordinates { fill: var(--muted); font-size: 15px; pointer-events: none; }
+.coordinates { fill: var(--ink); font-size: 26px; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .point { cursor: pointer; }
 .eligible { fill: var(--cyan); stroke: var(--bg); stroke-width: 1; }
 .other { stroke: var(--accent); stroke-width: 2; }
@@ -18,8 +18,8 @@
 .legend span { display: inline-flex; gap: 6px; align-items: center; }
 .dot { width: 9px; height: 9px; background: var(--cyan); border-radius: 50%; }
 .cross { color: var(--accent); font-style: normal; font-size: 19px; line-height: 1; }
-.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.filter select, .button { color: var(--ink); background: var(--panel-strong); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; min-height: 40px; font: inherit; }
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.button { color: var(--ink); background: var(--panel-strong); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; min-height: 40px; font: inherit; }
 .button:hover:not(:disabled) { border-color: var(--accent); }
 .detail { display: grid; gap: 3px; margin: 14px 0; padding: 12px 14px; border-left: 2px solid var(--cyan); color: var(--muted); overflow-wrap: anywhere; }
 .detail strong { color: var(--ink); }
@@ -33,6 +33,10 @@
 .link[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
 @media (max-width: 620px) {
   .map { min-height: 185px; }
+  .coordinates { font-size: 38px; }
+  .eligible { r: 16px; }
+  .selectedPoint { r: 28px; }
+  .other { stroke-width: 3; }
   .table, .table tbody, .table tr, .table td, .table th { display: block; }
   .table thead { display: none; }
   .table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; border-bottom: 1px solid var(--line); padding: 10px 0; }

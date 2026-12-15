@@ -4,7 +4,7 @@ import type { FireOverview, FireOverviewRow, FireQuantity, FireStat, QuantitySum
 
 export const quantities = OVERVIEW_QUANTITIES;
 export const statistics = OVERVIEW_STATS;
-export const labels = { power: "Fire power", temperature: "Temperature", area: "Fire area" };
+export const labels = { power: "Fire Power", temperature: "Temperature", area: "Fire Area" };
 export const units = { power: "MW", area: "m²", temperature: "K" };
 export const slotMs = 300_000;
 export const slot = (ms: number) => Math.floor(ms / slotMs);
@@ -13,17 +13,17 @@ const utcDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short
 export const day = (ms: number) => utcDate.format(ms);
 export const dateTime = (ms: number) => day(ms) + " " + clock(ms) + " UTC";
 export const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-export const metric = (quantity: FireQuantity, stat: FireStat) => capital(stat) + " " + labels[quantity].toLowerCase();
+export const metric = (quantity: FireQuantity, stat: FireStat) => capital(stat) + " " + labels[quantity];
 
 export function comparisonIssue(row: FireOverviewRow, quantity: FireQuantity) {
   const status = row[1][quantities.indexOf(quantity)];
-  if (status === "X" || status === "N") return "No eligible measurements";
-  if (status === "?" || row[2] === "?") return "Comparison pending";
-  if (status === "T") return "Check timed out";
-  if (status === "E") return "Verification error";
-  if (status === "I") return "Inconclusive check";
-  if (row[3] === null || row[4] === null) return "Measurement unavailable";
-  return isComparableRow(row, quantity) ? null : "No conclusive comparison";
+  if (status === "X" || status === "N") return "No Eligible Measurements";
+  if (status === "?" || row[2] === "?") return "Comparison Pending";
+  if (status === "T") return "Check Timed Out";
+  if (status === "E") return "Verification Error";
+  if (status === "I") return "Inconclusive Check";
+  if (row[3] === null || row[4] === null) return "Measurement Unavailable";
+  return isComparableRow(row, quantity) ? null : "No Conclusive Comparison";
 }
 
 export function number(value: number | null, digits = 3) {
@@ -45,29 +45,29 @@ export function verdict(item: QuantitySummary) {
   switch (item.verification) {
     case "UNSAT": return "Contradictory";
     case "SAT": return item.recomputed.count === 0 || item.checkedStats?.length === 0 ? "Unavailable" : "Consistent";
-    case "TIMEOUT": return "Inconclusive — timed out";
-    case "ERROR": return "Inconclusive — verification error";
+    case "TIMEOUT": return "Inconclusive — Timed Out";
+    case "ERROR": return "Inconclusive — Verification Error";
     default: return "Inconclusive";
   }
 }
 
 export function brief(item: QuantitySummary, unit: string, preferred?: FireStat) {
   if (item.verification === "UNKNOWN" && item.validation.count === "fail") {
-    return number(item.reported.count) + " reported, " + number(item.recomputed.count) + " usable pixels";
+    return number(item.reported.count) + " Reported, " + number(item.recomputed.count) + (item.recomputed.count === 1 ? " Usable Pixel" : " Usable Pixels");
   }
   if (item.recomputed.count === 0) {
-    return item.verification === "UNSAT" ? "Statistics reported without eligible readings" : "No eligible measurements";
+    return item.verification === "UNSAT" ? "Statistics Reported Without Eligible Readings" : "No Eligible Measurements";
   }
   if (item.verification === "UNSAT") {
     const order = preferred ? [preferred, ...statistics.filter(s => s !== preferred)] : statistics;
     const stat = order.find(key => item.validation[key] === "fail" && item.reported[key] != null && item.recomputed[key] != null);
-    if (!stat) return "Statistics cannot all agree";
+    if (!stat) return "Statistics Cannot All Agree";
     const [a, b] = formatPair(parseFractionValue(item.reported[stat]), parseFractionValue(item.recomputed[stat]));
     return capital(stat) + " · " + a + " vs " + b + " " + unit;
   }
-  if (item.verification === "TIMEOUT" || item.verification === "ERROR") return "Check did not finish";
+  if (item.verification === "TIMEOUT" || item.verification === "ERROR") return "Check Did Not Finish";
   const count = item.checkedStats?.length ?? statistics.filter(stat => ["pass", "fail"].includes(item.validation[stat])).length;
-  return count + " of 3 statistics checked";
+  return count + " of 3 Statistics Checked";
 }
 
 export function recent(overview: FireOverview) {
@@ -100,10 +100,10 @@ export function finding(overview: FireOverview) {
   const empty = rows.filter(r => r[1].includes("X")).length;
   const incomplete = rows.reduce((sum, r) => sum + [...r[1]].filter(code => "ITE".includes(code)).length, 0);
   const extra = overview.findings.slice(1).filter(f => f.failed > 0);
-  let title = "No comparable measurements yet";
+  let title = "No Comparable Measurements Yet";
   let detail = "The available scans do not contain enough information for a comparison.";
   if (primary?.failed) {
-    title = metric(primary.quantity, primary.stat) + " differs in " + primary.failed + " of " + primary.comparable + " comparable scans";
+    title = metric(primary.quantity, primary.stat) + " Differs in " + primary.failed + " of " + primary.comparable + (primary.comparable === 1 ? " Comparable Scan" : " Comparable Scans");
     const pairs = rows.filter(r => r[1][qi] === "U" && r[2] === "f" && !comparisonIssue(r, primary.quantity));
     const unit = units[primary.quantity];
     const precise = pairs.some(r => r[3] !== r[4] && number(r[3]) === number(r[4]));
@@ -119,25 +119,25 @@ export function finding(overview: FireOverview) {
       detail = prefix + range(3) + ". " + (identical ? "The pixels give " : "Values calculated from pixels range from ") + range(4) + ".";
     } else detail = "Reported values disagree with the eligible measurements in the same files.";
   } else if (inconsistent) {
-    title = "The statistics conflict in " + inconsistent + (inconsistent === 1 ? " scan" : " scans");
+    title = "The Statistics Conflict in " + inconsistent + (inconsistent === 1 ? " Scan" : " Scans");
     detail = "The reported statistics cannot all agree with the readings. No single statistic explains the conflict.";
   } else if (empty) {
-    title = "Statistics reported without eligible measurements";
+    title = "Statistics Reported Without Eligible Measurements";
     detail = "The file may use a special value for an empty set. These cases are counted separately.";
   } else if (overview.pending) {
-    title = "Comparison history is being restored";
+    title = "Comparison History Is Being Restored";
     detail = "You can inspect individual scans while older comparisons are recovered.";
   } else if (rows.some(row => row[1].includes("S"))) {
-    title = "No contradictions in the completed checks";
+    title = "No Contradictions in the Completed Checks";
     detail = "The statistics we could check agree with the eligible readings within the allowed precision.";
   } else if (incomplete) {
-    title = "The checks are inconclusive";
+    title = "The Checks Are Inconclusive";
     detail = "There is no conclusive comparison in this window. Open an individual scan for the reason.";
   }
   return { title, detail, empty, incomplete, extra, inconsistent, rows };
 }
 
-export const outcomeLabels = ["Consistent", "Contradictory", "Inconclusive", "Unavailable", "Comparison pending", "No scan available"];
+export const outcomeLabels = ["Consistent", "Contradictory", "Inconclusive", "Unavailable", "Comparison Pending", "No Scan Available"];
 export const outcomeIndex = (code: string) => {
   if (code === "S") return 0;
   if (code === "U" || code === "X") return 1;

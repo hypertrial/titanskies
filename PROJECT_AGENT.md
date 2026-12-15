@@ -5,6 +5,23 @@ This checkout contains the dashboard, ingestion worker and legacy v8 pipeline.
 Follow `AGENTS.md` and preserve the repository invariants below.
 Keep credentials and local operational state out of this public repository.
 
+## Chicago Title Case
+
+Use Chicago title case (18th edition) throughout the app, including dynamic
+headlines, headings, controls, navigation, chart and table labels, short status
+labels, and matching accessible names. Keep explanatory sentences in sentence
+case. Preserve brand names, scientific units, acronyms, identifiers, and data.
+
+Capitalize the first and last words and principal words, including verbs and
+prepositions of five or more letters. Lowercase interior articles, short prepositions,
+“and”, “but”, “or”, “nor”, “for”, “as”, and infinitive “to”. Apply these rules to hyphenated
+terms and use context for particles such as “Out” in “Check Timed Out”.
+Examples include “Minimum Fire Power Differs in 28 of 28 Comparable Scans” and
+“Scans Without Eligible Measurements”. Write the correct text in source.
+Avoid CSS case conversion. Extend the title-case tests for new dynamic copy.
+
+Run `npm run check:titles` before submitting UI changes. CI runs it through `npm test`.
+
 ## Invariants
 
 - Preserve the v8 publication contract and atomic publish sequence: immutable

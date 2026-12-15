@@ -8,7 +8,7 @@ const WEST = -145;
 const EAST = -45;
 const SOUTH = 10;
 const NORTH = 72;
-const MAX_RENDERED = 2500;
+export const MAX_RENDERED = 2500;
 
 type Lines = number[][][];
 export interface FireGeography {
@@ -45,6 +45,7 @@ export function FireMap({
 }) {
   const clip = useId();
   const plottable = points.filter(isPlottable);
+  const omitted = points.length - plottable.length;
   const rendered = plottable.slice(0, MAX_RENDERED);
   const geographyPaths = useMemo(() => geography ? {
     coasts: paths(geography.coastlines),
@@ -72,7 +73,7 @@ export function FireMap({
     <figure className={styles.figure}>
       <svg viewBox="0 0 1000 620" className={styles.map} role="img"
         onClick={selectNearest}
-        aria-label={`Geographic distribution of ${plottable.length} plottable pixels. Use the pixel controls or table to select a measurement.`}>
+        aria-label={`Geographic Distribution of ${plottable.length} Plottable Pixel${plottable.length === 1 ? "" : "s"}. Use the pixel controls or table to select a measurement.`}>
         <defs><clipPath id={clip}><rect width="1000" height="620" /></clipPath></defs>
         <g clipPath={`url(#${clip})`}>
           {geographyPaths && <>
@@ -85,20 +86,22 @@ export function FireMap({
             const isSelected = selectedPoint?.row === point.row && selectedPoint.col === point.col;
             return <g key={`${point.row}:${point.col}`} className={styles.point}>
               {status === true
-                ? <circle cx={projectX(point.lon!)} cy={projectY(point.lat!)} r="5" className={styles.eligible} />
-                : <path d={`M${projectX(point.lon!) - 4} ${projectY(point.lat!) - 4}l8 8m-8 0l8 -8`} className={styles.other} />}
-              {isSelected && <circle cx={projectX(point.lon!)} cy={projectY(point.lat!)} r="10" className={styles.selectedPoint} />}
-              <title>{`Row ${point.row}, column ${point.col}`}</title>
+                ? <circle cx={projectX(point.lon!)} cy={projectY(point.lat!)} r="10" className={styles.eligible} />
+                : <path d={`M${projectX(point.lon!) - 8} ${projectY(point.lat!) - 8}l16 16m-16 0l16 -16`} className={styles.other} />}
+              {isSelected && <circle cx={projectX(point.lon!)} cy={projectY(point.lat!)} r="19" className={styles.selectedPoint} />}
+              <title>{`Row ${point.row}, Column ${point.col}`}</title>
             </g>;
           })}
         </g>
         <g aria-hidden="true" className={styles.coordinates}>
-          <text x="8" y="18">72°N</text><text x="8" y="606">10°N</text>
-          <text x="8" y="40">145°W</text><text x="992" y="40" textAnchor="end">45°W</text>
+          <text x="8" y="42">72°N</text><text x="8" y="606">10°N</text>
+          <text x="8" y="86">145°W</text><text x="992" y="86" textAnchor="end">45°W</text>
         </g>
       </svg>
       <figcaption className={styles.caption}>
-        Showing {rendered.length.toLocaleString()} of {points.length.toLocaleString()} pixels. {points.length - plottable.length > 0 && `${(points.length - plottable.length).toLocaleString()} have missing coordinates or lie outside this view. `}
+        Showing {rendered.length.toLocaleString()} of {points.length.toLocaleString()} {points.length === 1 ? "pixel" : "pixels"}.{" "}
+        {omitted === 1 ? "One pixel has missing coordinates or lies outside this view. "
+          : omitted > 1 && `${omitted.toLocaleString()} pixels have missing coordinates or lie outside this view. `}
         {plottable.length > rendered.length && "Additional pixels are available in the measurement table. "}
         Coastlines and borders from Natural Earth.
       </figcaption>
