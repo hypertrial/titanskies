@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import math
 import re
+from datetime import datetime
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -18,8 +19,8 @@ import numpy as np
 import z3
 
 from ingest.fire.evidence import evidence_digest
-from research.fire import _validate_noaa_identity
 from research.products import product_spec
+from research.protocol import parse
 
 _PRODUCT = re.compile(r"(?:^|/)ABI-L2-(LSTF|SSTF|ACHAF|ACHTF|AODF|RRQPEF)(?:/|-)")
 
@@ -237,7 +238,15 @@ def analyze(path: Path, url: str, sha256: str, revision: str, independent: bool)
         if f"ABI-L2-{product}-" not in name or platform not in {"G16", "G17", "G18", "G19"}:
             raise ValueError("product identity mismatch")
         if url.startswith("https://noaa-goes"):
-            _validate_noaa_identity(url, name, platform, f"ABI-L2-{product}", dataset)
+            if url.rsplit("/", 1)[-1] != name:
+                raise ValueError("NOAA observation identity mismatch")
+            sat, kind, *times = parse(url)
+            values = [
+                datetime.fromisoformat(str(getattr(dataset, field)))
+                for field in ("time_coverage_start", "time_coverage_end", "date_created")
+            ]
+            if sat != platform or kind != f"ABI-L2-{product}" or times != values:
+                raise ValueError("NOAA timestamp or product identity mismatch")
         versions = {
             f"{group}.{key}": str(dataset.variables[group].getncattr(key))
             for group in ("algorithm_product_version_container", "processing_parm_version_container")
