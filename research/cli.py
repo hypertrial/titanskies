@@ -14,7 +14,17 @@ def main() -> None:
     sub.add_parser("import-survey")
     for command in ("inventory", "fetch", "status"):
         sub.add_parser(command).add_argument("study", choices=STUDIES)
+    for command in ("process", "snapshot"):
+        sub.add_parser(command).add_argument("study", choices=STUDIES)
     args = parser.parse_args()
+    if args.cmd in ("process", "snapshot"):
+        from .warehouse import process, snapshot
+
+        if args.cmd == "process":
+            process(CACHE, args.study)
+        else:
+            print(json.dumps(snapshot(CACHE, args.study)))
+        return
     if args.cmd in ("inventory", "fetch", "status", "import-survey"):
         from . import archive
 
