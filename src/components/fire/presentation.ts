@@ -1,5 +1,5 @@
 import { parseFractionValue } from "@/data/fire/schema";
-import { OVERVIEW_QUANTITIES, OVERVIEW_STATS } from "@/data/fire/overview";
+import { isComparableRow, OVERVIEW_QUANTITIES, OVERVIEW_STATS } from "@/data/fire/overview";
 import type { FireOverview, FireOverviewRow, FireQuantity, FireStat, QuantitySummary } from "@/data/fire/types";
 
 export const quantities = OVERVIEW_QUANTITIES;
@@ -23,8 +23,7 @@ export function comparisonIssue(row: FireOverviewRow, quantity: FireQuantity) {
   if (status === "E") return "Verification error";
   if (status === "I") return "Inconclusive check";
   if (row[3] === null || row[4] === null) return "Measurement unavailable";
-  if (row[2] !== "p" && !(row[2] === "f" && status === "U")) return "No conclusive comparison";
-  return null;
+  return isComparableRow(row, quantity) ? null : "No conclusive comparison";
 }
 
 export function number(value: number | null, digits = 3) {
@@ -52,7 +51,7 @@ export function verdict(item: QuantitySummary) {
   }
 }
 
-export function brief(item: QuantitySummary, unit: string) {
+export function brief(item: QuantitySummary, unit: string, preferred?: FireStat) {
   if (item.verification === "UNKNOWN" && item.validation.count === "fail") {
     return number(item.reported.count) + " reported, " + number(item.recomputed.count) + " usable pixels";
   }
@@ -60,7 +59,8 @@ export function brief(item: QuantitySummary, unit: string) {
     return item.verification === "UNSAT" ? "Statistics reported without eligible readings" : "No eligible measurements";
   }
   if (item.verification === "UNSAT") {
-    const stat = statistics.find(key => item.validation[key] === "fail" && item.reported[key] != null && item.recomputed[key] != null);
+    const order = preferred ? [preferred, ...statistics.filter(s => s !== preferred)] : statistics;
+    const stat = order.find(key => item.validation[key] === "fail" && item.reported[key] != null && item.recomputed[key] != null);
     if (!stat) return "Statistics cannot all agree";
     const [a, b] = formatPair(parseFractionValue(item.reported[stat]), parseFractionValue(item.recomputed[stat]));
     return capital(stat) + " · " + a + " vs " + b + " " + unit;
@@ -74,6 +74,22 @@ export function recent(overview: FireOverview) {
   if (!overview.rows.length) return [];
   const firstSlot = slot(overview.rows[0][0]) - 575;
   return overview.rows.filter(row => slot(row[0]) >= firstSlot);
+}
+
+// Each analysed scan contributes once to the headline statistic's denominator breakdown.
+export function coverageCounts(rows: FireOverviewRow[], quantity: FireQuantity) {
+  const counts = { comparable: 0, empty: 0, unavailable: 0, inconclusive: 0, pending: 0 };
+  const index = quantities.indexOf(quantity);
+  for (const row of rows) {
+    const status = row[1][index];
+    if (row[2] === "?" || status === "?") counts.pending++;
+    else if (status === "X" || status === "N") counts.empty++;
+    else if (isComparableRow(row, quantity)) counts.comparable++;
+    else if ("ITE".includes(status)) counts.inconclusive++;
+    else if (row[3] === null || row[4] === null || row[2] === "n") counts.unavailable++;
+    else counts.inconclusive++;
+  }
+  return counts;
 }
 
 export function finding(overview: FireOverview) {
@@ -121,11 +137,12 @@ export function finding(overview: FireOverview) {
   return { title, detail, empty, incomplete, extra, inconsistent, rows };
 }
 
-export const outcomeLabels = ["Consistent", "Contradictory", "Inconclusive", "Unavailable", "Missing scan"];
+export const outcomeLabels = ["Consistent", "Contradictory", "Inconclusive", "Unavailable", "Comparison pending", "No scan available"];
 export const outcomeIndex = (code: string) => {
   if (code === "S") return 0;
   if (code === "U" || code === "X") return 1;
   if ("ITE".includes(code) && code) return 2;
+  if (code === "?") return 4;
   return 3;
 };
 
@@ -139,7 +156,7 @@ export function historyBins(rows: FireOverviewRow[], size: number) {
   return bins.map(bin => {
     const missing = size - new Set(bin.rows.map(r => slot(r[0]))).size;
     const counts = quantities.map((_, i) => {
-      const totals = [0, 0, 0, 0, missing];
+      const totals = [0, 0, 0, 0, 0, missing];
       for (const row of bin.rows) totals[outcomeIndex(row[1][i])]++;
       return totals;
     });

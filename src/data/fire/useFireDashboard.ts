@@ -3,12 +3,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import v2Contract from "../../../shared/fire-contract-v2.json";
 import { firePointerUrl, loadFireOverview, loadFirePublication, loadHistoryPage, loadScanEvidence, loadScanPoints, loadScanSummary, shouldRefreshFire } from "./client";
-import { deriveFireOverview, summaryComparison } from "./overview";
+import { defaultOverviewSelection, deriveFireOverview, summaryComparison } from "./overview";
 import type { FireComparison, FireEvidence, FireManifest, FireOverview, FirePoint, FireQuantity, FireScanEntry, FireStatus, FireSummary } from "./types";
 
 type HistoryPage = NonNullable<FireManifest["history"]>[number];
 const message = (error: unknown) => error instanceof Error ? error.message : "Unable to load fire data.";
 const scanTime = (scan: FireScanEntry) => scan.scanStart ? Date.parse(scan.scanStart) : NaN;
+const hasInlineOverview = (manifest: FireManifest) => manifest.version === "fire/v1" && manifest.scans.length === manifest.counts.scansAnalysed
+  && manifest.scans.every(scan => scan.status === "ok" && !!scan.comparison && scan.scanStart !== null);
 
 /** Read-only dashboard state. Published assets are fetched only on demand. */
 export function useFireDashboard() {
@@ -25,7 +27,9 @@ export function useFireDashboard() {
   const [entries, setEntries] = useState<FireScanEntry[]>([]);
   const [comparisons, setComparisons] = useState(new Map<string, [FireComparison, FireComparison, FireComparison]>());
   const [selectedTime, setSelectedTime] = useState<number | null>(null);
+  const [selectionKind, setSelectionKind] = useState<"example" | "comparable" | "latest" | "manual">("latest");
   const [selectionError, setSelectionError] = useState<string | null>(null);
+  const [selectionLoading, setSelectionLoading] = useState(false);
   const [selectionNotice, setSelectionNotice] = useState<string | null>(null);
   const [activeDetails, setActiveDetails] = useState<string | null>(null);
   const [summary, setSummary] = useState<FireSummary | null>(null);
@@ -41,6 +45,7 @@ export function useFireDashboard() {
   const [historyError, setHistoryError] = useState<string | null>(null);
   const [historyPaths, setHistoryPaths] = useState<string[]>([]);
   const [overviewAttempt, setOverviewAttempt] = useState(0);
+  const [automaticAttempt, setAutomaticAttempt] = useState(0);
   const [summaryAttempt, setSummaryAttempt] = useState(0);
   const [refreshAttempt, setRefreshAttempt] = useState(0);
 
@@ -50,7 +55,7 @@ export function useFireDashboard() {
   const overviewGeneration = useRef(0);
   const evidenceGeneration = useRef(0);
   const requestedTime = useRef<number | null>(null);
-  const followingLatest = useRef(true);
+  const selectionMode = useRef<"automatic" | "manual" | "latest">("automatic");
   const manifestRef = useRef<FireManifest | null>(null);
   const originRef = useRef<string | undefined>(undefined);
   const entriesRef = useRef<FireScanEntry[]>([]);
@@ -90,16 +95,18 @@ export function useFireDashboard() {
 
   const selectScan = useCallback((ms: number, fallbackToLatest = false) => {
     if (!Number.isFinite(ms) || Math.abs(ms) > 8_640_000_000_000_000) return;
-    followingLatest.current = false;
+    if (!fallbackToLatest) { selectionMode.current = "manual"; setSelectionKind("manual"); }
     if (!fallbackToLatest) setSelectionNotice(null);
     if (requestedTime.current === ms && entriesRef.current.some((entry) => scanTime(entry) === ms)) {
       setSelectionError(null);
+      setSelectionLoading(false);
       return;
     }
     requestedTime.current = ms;
     const request = ++selectionGeneration.current;
     setSelectedTime(ms);
     setSelectionError(null);
+    setSelectionLoading(false);
     setSelectionNotice(null);
     if (entriesRef.current.some((entry) => scanTime(entry) === ms)) return;
     const day = new Date(ms).toISOString().slice(0, 10);
@@ -109,13 +116,16 @@ export function useFireDashboard() {
         setSelectionError(null);
         setSelectionNotice(text);
         const first = entriesRef.current.find((entry) => entry.status === "ok" && Number.isFinite(scanTime(entry)));
-        followingLatest.current = true;
+        selectionMode.current = "automatic";
         requestedTime.current = first ? scanTime(first) : null;
         setSelectedTime(requestedTime.current);
+        setSelectionKind("latest");
+        setAutomaticAttempt(n => n + 1);
       } else setSelectionError(text);
     };
-    const unavailableText = fallbackToLatest ? "The selected observation is no longer available. Showing the latest observation." : "This observation is no longer available.";
+    const unavailableText = fallbackToLatest ? "The selected observation is no longer available. Showing an automatically selected observation." : "This observation is no longer available.";
     if (!page) { unavailable(unavailableText); return; }
+    setSelectionLoading(true);
     void historyPage(page).then((scans) => {
       if (!live.current || request !== selectionGeneration.current) return;
       addEntries(scans);
@@ -123,17 +133,19 @@ export function useFireDashboard() {
       if (!scans.some((entry) => scanTime(entry) === ms)) unavailable(unavailableText);
     }).catch((err: unknown) => {
       if (live.current && request === selectionGeneration.current) setSelectionError(message(err));
-    });
+    }).finally(() => { if (live.current && request === selectionGeneration.current) setSelectionLoading(false); });
   }, [addEntries, historyPage]);
 
   const goLatest = useCallback(() => {
-    followingLatest.current = true;
+    selectionMode.current = "latest";
+    setSelectionKind("latest");
     const first = entriesRef.current.find((entry) => entry.status === "ok" && Number.isFinite(scanTime(entry)));
     const next = first ? scanTime(first) : null;
     if (requestedTime.current !== next) selectionGeneration.current++;
     requestedTime.current = next;
     setSelectedTime(next);
     setSelectionError(null);
+    setSelectionLoading(false);
     setSelectionNotice(null);
   }, []);
 
@@ -164,12 +176,17 @@ export function useFireDashboard() {
       setHistoryError(null);
       setHistoryLoading(false);
       const first = next.scans.find((entry) => entry.status === "ok" && Number.isFinite(scanTime(entry)));
-      if (followingLatest.current || requestedTime.current === null) {
-        const time = first ? scanTime(first) : null;
+      if (selectionMode.current === "automatic" || selectionMode.current === "latest" || requestedTime.current === null) {
+        // Wait for the authoritative overview before choosing an automatic example.
+        // This avoids fetching a recent summary that will immediately be replaced.
+        const awaitOverview = selectionMode.current === "automatic" && (!!next.overviewPath || hasInlineOverview(next));
+        const time = !awaitOverview && first ? scanTime(first) : null;
         requestedTime.current = time;
         selectionGeneration.current++;
         setSelectedTime(time);
+        setSelectionKind("latest");
         setSelectionError(null);
+        setSelectionLoading(false);
       } else {
         // Resolve an earlier selection against the new generation, which may contain a revised scan.
         selectScan(requestedTime.current, true);
@@ -209,7 +226,15 @@ export function useFireDashboard() {
     void loadFireOverview(manifest, origin).then((result) => {
       if (live.current && request === overviewGeneration.current) setPublishedOverview({ path: manifest.overviewPath!, value: result });
     }).catch((err: unknown) => {
-      if (live.current && request === overviewGeneration.current) setOverviewError(message(err));
+      if (live.current && request === overviewGeneration.current) {
+        setOverviewError(message(err));
+        if (selectionMode.current === "automatic" && requestedTime.current === null) {
+          const first = entriesRef.current.find((entry) => entry.status === "ok" && Number.isFinite(scanTime(entry)));
+          requestedTime.current = first ? scanTime(first) : null;
+          setSelectedTime(requestedTime.current);
+          setSelectionKind("latest");
+        }
+      }
     }).finally(() => { if (live.current && request === overviewGeneration.current) setOverviewLoading(false); });
   }, [manifest, origin, overviewAttempt]);
 
@@ -284,22 +309,42 @@ export function useFireDashboard() {
       .finally(() => { if (live.current && run === generation.current) setHistoryLoading(false); });
   }, [nextPage, historyLoading, historyPage, addEntries]);
 
-  const overview = useMemo(() => publishedOverview && publishedOverview.path === manifest?.overviewPath ? publishedOverview.value :
+  const completeV1 = !!manifest && hasInlineOverview(manifest);
+  const inlineOverview = useMemo(() => completeV1 && manifest ? deriveFireOverview(manifest.scans, manifest.product.interpretation) : null,
+    [manifest, completeV1]);
+  const overview = useMemo(() => publishedOverview && publishedOverview.path === manifest?.overviewPath ? publishedOverview.value : inlineOverview ??
     (manifest ? deriveFireOverview(entries.map((entry) => entry.comparison || !entry.summaryUrl || !comparisons.has(entry.summaryUrl)
       ? entry : { ...entry, comparison: comparisons.get(entry.summaryUrl) }), manifest.product.interpretation) : null),
-  [publishedOverview, entries, manifest, comparisons]);
+  [publishedOverview, inlineOverview, entries, manifest, comparisons]);
+  const overviewPublished = !!inlineOverview || (!!publishedOverview && publishedOverview.path === manifest?.overviewPath);
+  useEffect(() => {
+    if (!overviewPublished || !overview || selectionMode.current !== "automatic") return;
+    const choice = defaultOverviewSelection(overview);
+    if (!choice) return;
+    if (requestedTime.current !== choice.time) selectionGeneration.current++;
+    requestedTime.current = choice.time;
+    setSelectedTime(choice.time);
+    setSelectionKind(choice.kind);
+    setSelectionError(null);
+    setSelectionLoading(false);
+  }, [overview, overviewPublished, automaticAttempt]);
+  const detailsDeferred = selectedTime !== null && !selected && !selectionError && !selectionLoading;
+  const loadSelectedDetails = useCallback(() => {
+    if (selectedTime !== null) selectScan(selectedTime);
+  }, [selectScan, selectedTime]);
   const latest = manifest?.scans.find((scan) => scan.status === "ok" && scan.scanStart);
   const detailsCurrent = detailIdentity !== null && detailIdentity === activeDetails;
   const currentSummary = detailsCurrent ? summary : null;
   const demo = firePointerUrl().startsWith("/demo/") || !!currentSummary?.source.url.startsWith("urn:titanskies:demo:");
   const stale = !demo && !!latest?.scanStart && clock - Date.parse(latest.scanStart) > (manifest?.version === "fire/v2" ? v2Contract.staleAfterMinutes : status?.freshness.staleAfterMinutes ?? v2Contract.staleAfterMinutes) * 60_000;
 
-  return { manifest, status, overview, overviewError, overviewLoading, error, loading, stale, demo, selected, selectedTime,
+  return { manifest, status, overview, overviewPublished, overviewError, overviewLoading, error, loading, stale, demo, selected, selectedTime,
+    selectionKind, detailsDeferred, loadSelectedDetails,
     summary: currentSummary, summaryError: detailsCurrent ? summaryError : null,
     summaryLoading: detailsCurrent ? summaryLoading : !!selected?.summaryUrl,
     points: detailsCurrent ? points : null, pointsError: detailsCurrent ? pointsError : null, pointsLoading: detailsCurrent && pointsLoading,
     evidence: detailsCurrent ? evidence : null, evidenceError: detailsCurrent ? evidenceError : null, evidenceLoading: detailsCurrent && evidenceLoading,
-    selectScan, goLatest, loadPoints, loadEvidence, selectionError, selectionNotice, loadMore, hasMore: !!nextPage, historyLoading, historyError,
+    selectScan, goLatest, loadPoints, loadEvidence, selectionError, selectionLoading, selectionNotice, loadMore, hasMore: !!nextPage, historyLoading, historyError,
     retry: () => setRefreshAttempt((n) => n + 1), retryOverview: () => setOverviewAttempt((n) => n + 1),
     retrySummary: () => setSummaryAttempt((n) => n + 1) };
 }

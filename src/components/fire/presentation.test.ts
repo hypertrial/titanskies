@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { FireOverview, FireOverviewRow, QuantitySummary } from "@/data/fire/types";
-import { brief, comparisonIssue, finding, formatPair, historyBins, recent, slotMs, verdict } from "./presentation";
+import { brief, comparisonIssue, coverageCounts, finding, formatPair, historyBins, recent, slotMs, verdict } from "./presentation";
 
 const now = Date.parse("2026-12-14T20:06:17.800Z");
 const base: FireOverview = {
@@ -10,6 +10,20 @@ const base: FireOverview = {
 };
 
 describe("dashboard interpretation", () => {
+  it("accounts for each scanned observation exactly once in statistic coverage", () => {
+    const rows: FireOverviewRow[] = [
+      [now, "USS", "f", 0, 21.717],
+      [now-slotMs, "SSS", "p", 20.329, 20.329],
+      [now-2*slotMs, "XNN", "f", 0, null],
+      [now-3*slotMs, "NNN", "n", null, null],
+      [now-4*slotMs, "SSS", "n", null, 2],
+      [now-5*slotMs, "ISS", "u", null, null],
+      [now-6*slotMs, "???", "?", null, null],
+    ];
+    const counts = coverageCounts(rows, "power");
+    expect(counts).toEqual({ comparable: 2, empty: 2, unavailable: 1, inconclusive: 1, pending: 1 });
+    expect(Object.values(counts).reduce((sum, count) => sum + count, 0)).toBe(rows.length);
+  });
   it("only attributes an individual discrepancy to a conclusive comparison", () => {
     const result = finding(base);
     expect(result.title).toContain("1 of 2 comparable scans");
@@ -40,9 +54,10 @@ describe("dashboard interpretation", () => {
     expect(recent({...base,rows})).toHaveLength(3);
     const bins = historyBins(rows,12);
     expect(bins).toHaveLength(48);
-    expect(bins[47].counts).toEqual([[1,1,0,0,10],[1,0,1,0,10],[1,1,0,0,10]]);
-    expect(bins[0].counts[0]).toEqual([0,0,0,1,11]);
-    expect(historyBins(rows,1)[574].counts[0]).toEqual([0,0,0,0,1]);
+    expect(bins[47].counts).toEqual([[1,1,0,0,0,10],[1,0,1,0,0,10],[1,1,0,0,0,10]]);
+    expect(bins[0].counts[0]).toEqual([0,0,0,1,0,11]);
+    expect(bins[0].counts[1]).toEqual([0,0,0,0,1,11]);
+    expect(historyBins(rows,1)[574].counts[0]).toEqual([0,0,0,0,0,1]);
   });
 
   it("keeps rounding, exclusions and solver status distinct", () => {
@@ -64,5 +79,15 @@ describe("dashboard interpretation", () => {
     expect(verdict({...sample,checkedStats:[]})).toBe("Unavailable");
     expect(verdict({...sample,verification:"TIMEOUT"})).toContain("timed out");
     expect(verdict({...sample,verification:"ERROR"})).toContain("error");
+  });
+
+  it("shows the requested statistic when multiple statistics disagree", () => {
+    const power: QuantitySummary = {
+      verification: "UNSAT", verificationReduction: "aggregate", units: "MW", checkedStats: ["minimum", "mean"],
+      reported: { count: 2, minimum: "0", mean: "10", maximum: null },
+      recomputed: { count: 2, minimum: "2", mean: "15", maximum: null },
+      validation: { count: "pass", minimum: "fail", mean: "fail", maximum: "unknown" },
+    };
+    expect(brief(power, "MW", "mean")).toBe("Mean · 10 vs 15 MW");
   });
 });

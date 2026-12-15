@@ -69,6 +69,13 @@ pixels and map boundaries load on demand. The browser checks the
 overview against the head's measurements and outcomes and the number of older
 scans indexed for each UTC day. If the overview is missing or disagrees, the
 dashboard identifies the limited coverage and keeps individual scans accessible.
+The finding and coverage use only the validated overview or a complete v1
+manifest with inline comparisons. Browsing a scan cannot change those totals.
+The initial selection is the latest numerical discrepancy for the leading
+statistic, then the latest comparable pair, then the latest available scan.
+When the example is outside the head, the plot uses the overview alone until
+the reader requests details. The latest observation still controls freshness.
+Pending comparisons, empty populations, and missing time slots are separate.
 Pointer requests time out after 15 seconds. Initial load failures receive
 bounded retries. Use **Retry evidence** to retry a failed evidence request.
 
