@@ -9,6 +9,11 @@ from research.protocol import digest as seal
 from research import storage
 
 
+@pytest.fixture(autouse=True)
+def no_power_wait(monkeypatch):
+    monkeypatch.setattr(storage, "wait_power", lambda: None)
+
+
 def test_safe_rejects_missing_or_substituted_volume(tmp_path, monkeypatch):
     monkeypatch.setattr(storage, "CONFIG", tmp_path / "config.json")
     archive = tmp_path / "external"
@@ -113,3 +118,19 @@ def test_unrelated_marker_rejected(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="unrelated"):
         storage.migrate(target, True)
     assert (target / storage.MARKER).read_text() == "unrelated"
+
+
+def test_battery_telemetry_takes_priority_over_incorrect_pmset_header(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from research import archive
+
+    monkeypatch.setattr(archive, "power", lambda: True)
+    monkeypatch.setattr(storage, "safe", lambda path, required: True)
+    battery = SimpleNamespace(power_plugged=False)
+    monkeypatch.setattr(storage.psutil, "sensors_battery", lambda: battery)
+    assert not storage.ac_power()
+    assert not storage.work_ready(tmp_path, 1)
+    assert storage.work_ready(tmp_path, 0)
+    battery.power_plugged = True
+    assert storage.work_ready(tmp_path, 1)

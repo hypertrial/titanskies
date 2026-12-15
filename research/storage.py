@@ -14,9 +14,12 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 from collections.abc import Iterator
 from pathlib import Path
+
+import psutil
 
 from .protocol import CACHE
 
@@ -50,6 +53,27 @@ def current() -> Path:
         return CACHE
     cfg = json.loads(CONFIG.read_text())
     return Path(cfg["root"])
+
+
+def ac_power() -> bool:
+    """On macOS the restricted pmset header can disagree with battery telemetry."""
+    from .archive import power
+
+    battery = psutil.sensors_battery()
+    if battery is not None and not battery.power_plugged:
+        return False
+    return power()
+
+
+def wait_power() -> None:
+    while not ac_power():
+        print("Paused on battery. Waiting for AC power.", flush=True)
+        time.sleep(30)
+
+
+def work_ready(root: Path, required: int = 0) -> bool:
+    # Zero-byte ledger opens must remain available for progress reads.
+    return safe(root, required) and (required == 0 or ac_power())
 
 
 def safe(root: Path, required: int = 0) -> bool:
@@ -187,7 +211,9 @@ def _migrate(destination: Path, execute: bool) -> dict:
         _atomic_json(migration_path, migration)
     if not marker_path.exists():
         marker_path.write_text(marker)
-    for src in files:
+    for index, src in enumerate(files):
+        if index % 100 == 0:
+            wait_power()
         if marker_path.read_text() != marker or volume_uuid(destination) != volume:
             raise RuntimeError("Destination volume changed during migration")
         dst = destination / src.relative_to(source)
@@ -234,6 +260,7 @@ def compact(root: Path, required: int = 0) -> dict:
             group by o.sha having sum(case when r.protected<>0 then 1 else 0 end)=0
             and not exists (select 1 from objects x where x.sha=o.sha and x.study<>'environmental-pilot')""").fetchall()
         for digest, size in rows:
+            wait_power()
             if removed >= required:
                 break
             # A result must exist for every reference, and no protected result may exist.

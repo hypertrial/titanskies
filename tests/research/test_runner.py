@@ -56,6 +56,7 @@ def test_synthetic_scale_exercise_never_counts_invented_results(tmp_path, monkey
     from research.scale import exercise
 
     monkeypatch.setattr(storage, "CONFIG", tmp_path / "absent")
+    monkeypatch.setattr(storage, "wait_power", lambda: None)
     monkeypatch.setattr(archive, "wait_ready", lambda root: None)
     monkeypatch.setattr(archive, "RESERVE", 0)
     monkeypatch.setattr(archive, "volume_guard", None)

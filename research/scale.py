@@ -8,7 +8,7 @@ from contextlib import closing
 from pathlib import Path
 from typing import Any
 
-from . import archive, history
+from . import archive, history, storage
 
 
 def exercise(root: Path, n: int = 1_000_000) -> dict[str, Any]:
@@ -22,6 +22,7 @@ def exercise(root: Path, n: int = 1_000_000) -> dict[str, Any]:
         with closing(archive.connect(folder)) as db:
             # All generated rows are operational and explicitly unresolved.
             for i in range(0, n, 10000):
+                storage.wait_power()
                 archive.wait_ready(root)
                 with db:
                     seed(db, i, min(i + 10000, n))

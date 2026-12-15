@@ -150,9 +150,9 @@ def main() -> None:
             result = dict(
                 root=str(root),
                 free_bytes=shutil.disk_usage(parent).free if root == CACHE or root.exists() else None,
-                ac=archive.power(),
+                ac=storage.ac_power(),
                 configured=storage.CONFIG.exists(),
-                ready=storage.safe(root),
+                ready=storage.work_ready(root, 2**30),
                 reserve_bytes=archive.RESERVE,
             )
         elif args.cmd == "benchmark":
@@ -180,3 +180,7 @@ def main() -> None:
         if not getattr(args, "every_hours", None):
             break
         time.sleep(args.every_hours * 3600)
+
+
+if __name__ == "__main__":
+    main()

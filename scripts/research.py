@@ -5,6 +5,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 if __name__ == "__main__":
-    from research.cli import main
+    from research.supervisor import invoke
 
-    main()
+    raise SystemExit(invoke(sys.argv[1:]))

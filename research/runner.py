@@ -121,14 +121,16 @@ def run(root: Path, study: str, workers: int) -> Result:
     else:
         raise ValueError("Use backfill for historical data")
     warehouse.process(root, study, workers=workers)
+    archive.wait_ready(root)
     warehouse.snapshot(root, study)
+    archive.wait_ready(root)
     return finalize(root, study)
 
 
 def coordinate(root: Path, study: str, job: Callable[[], Result]) -> Result:
     if root == CACHE and not storage.CONFIG.exists():
         root.mkdir(parents=True, exist_ok=True)
-    archive.volume_guard = storage.safe
+    archive.volume_guard = storage.work_ready
     with owner(root, study):
         while True:
             archive.wait_ready(root)

@@ -171,7 +171,7 @@ def _run(root: Path, selected: list[Window], *, refresh: bool = False, workers: 
     if not storage.CONFIG.exists() or root != storage.current():
         raise RuntimeError("A configured, verified external archive is required")
     if archive.volume_guard is None:
-        archive.volume_guard = storage.safe
+        archive.volume_guard = storage.work_ready
     archive.wait_ready(root)
     _gate(root)
     if workers < 1 or workers > 32:
@@ -270,6 +270,8 @@ def _checkpoint_locked(root: Path) -> dict[str, Any]:
             rows = db.execute("select rowid,* from objects not indexed where rowid>? order by rowid limit 1000", (cursor,)).fetchall()
             if not rows:
                 break
+            if len(rows) == 1000:
+                storage.wait_power()
             with db:
                 for row in rows:
                     if row["study"] != STUDY:
@@ -309,6 +311,8 @@ def _checkpoint_locked(root: Path) -> dict[str, Any]:
             ).fetchall()
             if not rows:
                 break
+            if len(rows) == 1000:
+                storage.wait_power()
             with db:
                 for row in rows:
                     if row["study"] != STUDY or row["policy"] != policy:
