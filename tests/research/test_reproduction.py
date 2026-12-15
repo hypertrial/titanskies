@@ -187,4 +187,6 @@ def test_reject_changes_since_snapshot_validation(tmp_path, target):
     else:
         (snap / "summary.json").write_text('{"observations":42}')
     with pytest.raises(ValueError, match="Saved validation"):
+        reproduction.integrity(tmp_path, "fire-history")
+    with pytest.raises(ValueError, match="Saved validation"):
         reproduction.export(tmp_path, "fire-history", tmp_path / "export.tar.gz")

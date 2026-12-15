@@ -27,9 +27,9 @@ def exercise(root: Path, n: int = 1_000_000) -> dict[str, Any]:
                 with db:
                     seed(db, i, min(i + 10000, n))
             loaded = time.monotonic()
-            first = history.progress(folder)
+            first = history._checkpoint(folder)
             indexed = time.monotonic()
-            again = history.progress(folder)
+            again = history._checkpoint(folder)
             completed = time.monotonic()
             if first != again or first["verified"] or first["unresolved"] != n or first["revisions"]:
                 raise RuntimeError("Synthetic counts changed on resume")

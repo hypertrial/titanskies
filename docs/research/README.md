@@ -42,7 +42,9 @@ Repeating a run resumes acquisition and processing and writes a new snapshot. A 
 .venv/bin/python scripts/research.py export may-2025
 ```
 
-Use retry after diagnosis. Failed downloads are retried once per resumed run after bounded HTTP retries. Quarantined or evicted inputs require the corresponding explicit flag. The retained hash must match when the same archived input is reacquired. Run the study again after requeueing. Study validation replays evidence and rehashes available inputs. It returns a nonzero status on an incomplete study. A snapshot, export, or successful integrity check alone does not establish study completion. The selected snapshot lives under the ignored research directory in `warehouse/<study>/<snapshot>/`. Open `report/index.html` locally. Use an exact ID or hash from the observations CSV with `replay <study> <identifier> --source`.
+For a single command after inventory, use `process <study> --follow`. It fetches pending inputs first, then processes the local queue under the same study lock. It exits when that queue is exhausted. It does not wait for a separate fetch process.
+
+Use retry after diagnosis. Failed downloads are retried once per resumed run after bounded HTTP retries. Quarantined or evicted inputs require the corresponding explicit flag. The retained hash must match when the same archived input is reacquired. Run the study again after requeueing. A restored environmental file counts toward the budget once. If the current policy already has a sealed result, the runner checks the bundle and input hash before returning the file to completed status. Study validation replays evidence and rehashes available inputs. It returns a nonzero status on an incomplete study. A snapshot, export, or successful integrity check alone does not establish study completion. The selected snapshot lives under the ignored research directory in `warehouse/<study>/<snapshot>/`. Open `report/index.html` locally. Use an exact ID or hash from the observations CSV with `replay <study> <identifier> --source`.
 
 ## Scope of the Comparisons
 

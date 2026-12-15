@@ -62,7 +62,7 @@ def parser() -> argparse.ArgumentParser:
         if command == "inventory":
             op.add_argument("--refresh", action="store_true")
         if command == "process":
-            op.add_argument("--follow", action="store_true")
+            op.add_argument("--follow", action="store_true", help="Fetch pending inventory before processing it")
         if command == "report":
             op.add_argument("--paired", action="store_true")
         if command == "replay":
@@ -116,9 +116,13 @@ def execute(root: Path, args: argparse.Namespace) -> dict[str, Any]:
         runner.prepare(root)
         archive.inventory(root, study, refresh=args.refresh)
     elif cmd == "fetch":
-        archive.acquire(root, study)
+        runner.acquire(root, study)
     elif cmd == "process":
-        warehouse.process(root, study, workers=args.workers, follow=args.follow)
+        if args.follow:
+            runner.acquire(root, study)
+        else:
+            runner.reconcile(root, study)
+        warehouse.process(root, study, workers=args.workers)
     elif cmd == "snapshot":
         return warehouse.snapshot(root, study)
     elif cmd in ("report", "verify", "replay", "export", "finalize"):

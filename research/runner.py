@@ -51,16 +51,10 @@ def retry(root: Path, study: str, *, quarantine: bool = False, evicted: bool = F
         for r in db.execute(
             "select rowid,* from objects where study=? and state in (" + ",".join("?" for _ in states) + ")", (study, *states)
         ):
-            if r["state"] == "evicted" and not evicted:
-                continue
             h = r["sha"]
             path = archive.raw(root, h) if h else None
             if path and path.is_file() and sha(path) == h:
                 state = "ready"
-                if db.execute(
-                    "select 1 from results where study=? and url=? and etag=? and policy=?", (study, r["url"], r["etag"], policy)
-                ).fetchone():
-                    state = "done"
             else:
                 state = "pending"
             db.execute(
@@ -69,6 +63,65 @@ def retry(root: Path, study: str, *, quarantine: bool = False, evicted: bool = F
             db.execute("update objects set state=?,updated=?,error=null where rowid=?", (state, time.time(), r["rowid"]))
             replacements += 1
         return replacements
+
+
+def reconcile(root: Path, study: str) -> None:
+    """Recover the interrupted transition from a restored raw input to an existing result."""
+    policy = warehouse.engine(study)
+    with closing(archive.connect(root)) as db, db:
+        warehouse.init(db)
+        rows = db.execute(
+            """select o.rowid as idx,o.sha,r.* from objects o join results r using(study,url,etag)
+         where o.study=? and o.state='ready' and r.policy=?""",
+            (study, policy),
+        ).fetchall()
+        for row in rows:
+            packet = warehouse.read_packet(root, row)
+            if packet.get("policy") != policy or sha(archive.raw(root, row["sha"])) != row["sha"]:
+                raise ValueError("Restored input or verification policy mismatch")
+            db.execute("update objects set state='done' where rowid=?", (row["idx"],))
+
+
+def acquire(root: Path, study: str) -> None:
+    # Restores already carry a hash. Charge the bytes once, only if absent on disk.
+    if study == "environmental-pilot":
+        with closing(archive.connect(root)) as db:
+            restores = db.execute(
+                """select rowid,* from objects where study=? and state='pending'
+                and sha is not null""",
+                (study,),
+            ).fetchall()
+            if restores:
+                resident = {
+                    h: size
+                    for h, size in db.execute("select sha,max(size) from objects where study=? and sha is not null group by sha", (study,))
+                    if archive.raw(root, h).is_file()
+                }
+                used = sum(resident.values())
+                budget = (40 if root == CACHE else 250) * 1024**3
+                for item in restores:
+                    archive.wait_ready(root)
+                    h = item["sha"]
+                    if h not in resident and used + item["size"] > budget:
+                        raise RuntimeError("Non-fire budget reached. Compact before resuming.")
+                    if h in resident and sha(archive.raw(root, h)) == h:
+                        error = None
+                        attempted = 0
+                    else:
+                        _, error = archive.download(root, item)
+                        attempted = 1
+                    with db:
+                        db.execute(
+                            "update objects set state=?,error=?,attempts=attempts+?,updated=? where rowid=?",
+                            ("error" if error else "ready", error, attempted, time.time(), item["rowid"]),
+                        )
+                    if error:
+                        raise RuntimeError(f"Failed to restore archived input: {error}")
+                    if h not in resident:
+                        resident[h] = item["size"]
+                        used += item["size"]
+    archive.acquire(root, study)
+    reconcile(root, study)
 
 
 def state(root: Path, study: str) -> Result:
@@ -107,7 +160,7 @@ def run(root: Path, study: str, workers: int) -> Result:
         prepare(root)
         archive.inventory(root, study)
         retry(root, study)
-        archive.acquire(root, study)
+        acquire(root, study)
         if study == "environmental-pilot":
             with closing(archive.connect(root)) as db:
                 warehouse.init(db)

@@ -83,8 +83,32 @@ def _verified(root: Path, row: dict[str, Any], check_raw: bool = True) -> tuple[
     return packet, exists
 
 
+def _validate_snapshot(snap: Path, study: str) -> dict[str, str]:
+    validation_json = snap / "validation.json"
+    validation_hash = snap / "validation.sha256"
+    if validation_json.exists() != validation_hash.exists():
+        raise ValueError("Snapshot validation file pair is incomplete")
+    sealed_files: dict[str, str] = {}
+    if validation_json.exists():
+        record = json.loads(validation_json.read_text())
+        if not isinstance(record, dict) or digest(record) != validation_hash.read_text().strip():
+            raise ValueError("Snapshot validation digest mismatch")
+        database_hash, summary_hash = record.get("database_sha256"), record.get("summary_sha256")
+        if not isinstance(database_hash, str) or not isinstance(summary_hash, str):
+            raise ValueError("Saved validation lacks snapshot hashes")
+        sealed_files = {"research.duckdb": database_hash, "summary.json": summary_hash}
+        if (
+            record.get("snapshot_id") != snap.name
+            or record.get("study") != study
+            or any(not (snap / name).is_file() or sha(snap / name) != h for name, h in sealed_files.items())
+        ):
+            raise ValueError("Saved validation does not match the snapshot")
+    return sealed_files
+
+
 def integrity(root: Path, study: str) -> dict[str, Any]:
     """Check each snapshot bundle, its evidence and every locally present input."""
+    _validate_snapshot(_snapshot(root, study), study)
     observations = evidence_count = inputs = missing_inputs = 0
     for row in _rows(root, study):
         packet, exists = _verified(root, row)
@@ -235,22 +259,7 @@ def export(root: Path, study: str, output: Path | None = None, *, include_raw: b
         ancestor = ancestor.parent
     # Incompressible input plus generous per-file and inventory overhead. The
     # manifest and inventory temporary files also live on this same volume.
-    validation_json = snap / "validation.json"
-    validation_hash = snap / "validation.sha256"
-    if validation_json.exists() != validation_hash.exists():
-        raise ValueError("Snapshot validation file pair is incomplete")
-    if validation_json.exists() and digest(json.loads(validation_json.read_text())) != validation_hash.read_text().strip():
-        raise ValueError("Snapshot validation digest mismatch")
-    sealed_files: dict[str, str] = {}
-    if validation_json.exists():
-        record = json.loads(validation_json.read_text())
-        sealed_files = {"research.duckdb": record.get("database_sha256"), "summary.json": record.get("summary_sha256")}
-        if (
-            record.get("snapshot_id") != snap.name
-            or record.get("study") != study
-            or any(not (snap / name).is_file() or sha(snap / name) != h for name, h in sealed_files.items())
-        ):
-            raise ValueError("Saved validation does not match the snapshot")
+    sealed_files = _validate_snapshot(snap, study)
     estimate = 64 * 1024**2
     for path, _, _, _ in _export_files(root, study, snap, include_raw):
         size = path.stat().st_size
