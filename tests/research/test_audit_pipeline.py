@@ -105,3 +105,47 @@ def test_no_false_baseline_pass():
         db.execute("""create table fields(study varchar,quantity varchar,stat varchar,phase varchar,status varchar)""")
         with pytest.raises(ValueError, match="before_consistent"):
             audit.validate_counts(db, {"before_consistent": 1})
+
+
+def test_original_survey_hash_or_identity_is_discovery(tmp_path, monkeypatch):
+    from research.protocol import identity
+
+    monkeypatch.setattr(storage, "safe", lambda *args: True)
+    db = audit_worker.ledger(tmp_path)
+    study = "releases"
+    policy = audit_worker.engine(study)
+    for i in (1, 2, 3):
+        url = _object(i)[0]
+        row = dict(
+            study=study,
+            policy=policy,
+            url=url,
+            sha=str(i),
+            phase="screen",
+            satellite="G18",
+            product="ABI-L2-FDCC",
+            start_utc=f"2025-05-07T0{i}:00:00Z",
+            end_utc=f"2025-05-07T0{i}:00:03Z",
+            created=f"2025-05-07T0{i}:00:04Z",
+            evidence=[],
+            source_versions={},
+            reader_agreement=True,
+            original_checks=[],
+            fields=[dict(quantity="power", stat="minimum", raw=i, status="exploratory")],
+            diagnostics=[dict(quantity="power", stat="singleton_equality", status="exploratory")],
+        )
+        db.execute(
+            "insert into results values(?,?,?,?,?,?,?)",
+            (study, url, str(i), "screen", policy, digest(row), gzip.compress(json.dumps(row).encode())),
+        )
+    db.commit()
+    db.close()
+    prior = [[identity(_object(1)[0]), "2"]]
+    audit.save(tmp_path / "protocol.json", dict(data=prior, prior_hash=digest(prior)))
+    audit_store.build(tmp_path, tmp_path)
+    with duckdb.connect(str(tmp_path / "audit.duckdb"), read_only=True) as d:
+        assert d.execute("select sha,phase from fields order by sha").fetchall() == [
+            ("1", "discovery"),
+            ("2", "discovery"),
+            ("3", "screen"),
+        ]

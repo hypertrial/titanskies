@@ -67,16 +67,32 @@ def packets(folder: Path, studies: tuple[str, ...] = STUDIES, check: bool = True
                 yield d, seal
 
 
+def discovery(root: Path) -> tuple[set[str], set[str]]:
+    source = root / "protocol.json"
+    if not source.exists():
+        return set(), set()
+    data = json.loads(source.read_bytes())
+    rows = data["data"]
+    if digest(rows) != data["prior_hash"]:
+        raise ValueError("Discovery registry changed")
+    return {row[0] for row in rows}, {row[1] for row in rows}
+
+
 def events(folder: Path, study: str) -> list[dict]:
     """Discover potential step changes without accessing reserved outcomes."""
     daily: dict[Any, Any] = defaultdict(lambda: defaultdict(list))
     environmental: dict[Any, Any] = defaultdict(lambda: defaultdict(list))
+    prior, hashes = discovery(folder.parent)
     result = {}
     with closing(ledger(folder)) as db:
         phase = "screen" if study == "releases" else "matched"
         latest: dict[str, tuple[str, bytes]] = {}
-        for url, blob in db.execute("select url,data from results where study=? and policy=? and phase=?", (study, engine(study), phase)):
+        for url, h, blob in db.execute(
+            "select url,sha,data from results where study=? and policy=? and phase=?", (study, engine(study), phase)
+        ):
             key = identity(url)
+            if key in prior or h in hashes:
+                continue
             if key not in latest or parse(url)[4] > parse(latest[key][0])[4]:
                 latest[key] = (url, blob)
         for url, blob in latest.values():
@@ -112,6 +128,7 @@ def events(folder: Path, study: str) -> list[dict]:
 def build(root: Path, folder: Path, studies: tuple[str, ...] = STUDIES) -> dict:
     """Stage flat rows on disk. Keep the previous database intact on failure."""
     ensure_space(root)
+    prior, hashes = discovery(root)
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         target = Path(tmp) / "audit.duckdb"
         data = Path(tmp) / "fields.csv"
@@ -140,6 +157,8 @@ def build(root: Path, folder: Path, studies: tuple[str, ...] = STUDIES) -> dict:
             writer = csv.writer(f)
             writer.writerow(COLUMNS)
             for d, seal in packets(folder, studies):
+                if d["study"] == "releases" and (identity(d["url"]) in prior or d["sha"] in hashes):
+                    d["phase"] = "discovery"
                 totals[d["study"]] += 1
                 if totals[d["study"]] % 512 == 0:
                     ensure_space(root)

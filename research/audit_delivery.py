@@ -524,12 +524,15 @@ def _verify_dir(out: Path) -> dict:
             raise ValueError("Invalid manifest path")
         listed.add(path)
         source = out / path
-        if source.is_symlink() or not source.is_file() or _hash(source) != expected:
+        if not source.resolve().is_relative_to(out.resolve()) or source.is_symlink() or not source.is_file() or _hash(source) != expected:
             raise ValueError(f"Package hash mismatch: {path}")
     actual = {p.relative_to(out) for p in out.rglob("*") if p.is_file() and p.name != "SHA256SUMS"}
     if listed != actual:
         raise ValueError("Package file inventory differs from manifest")
-    result = subprocess.run([sys.executable, str(out / "reproduce.py")], cwd=out, capture_output=True, text=True, check=False)
+    trusted = Path(__file__).with_name("audit_replay.py").resolve()
+    if (out / "reproduce.py").read_bytes() != trusted.read_bytes():
+        raise ValueError("Untrusted replay implementation")
+    result = subprocess.run([sys.executable, "-I", str(trusted), str(out.resolve())], cwd=out, capture_output=True, text=True, check=False)
     examples = json.loads((out / "examples.json").read_text())
     return {
         "passed": result.returncode == 0 and bool(examples),

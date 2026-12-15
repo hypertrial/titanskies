@@ -50,7 +50,7 @@ def inspect(path: Path) -> dict:
 
 
 def main() -> int:
-    base = Path(__file__).resolve().parent
+    base = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent
     manifest = json.loads((base / "examples.json").read_text())
     if not manifest:
         print("No examples available for replay", file=sys.stderr)
@@ -59,7 +59,21 @@ def main() -> int:
         relative = Path(row["file"])
         if relative.is_absolute() or ".." in relative.parts:
             raise ValueError("Invalid example path")
+        if not (base / relative).resolve().is_relative_to(base) or (base / relative).is_symlink():
+            raise ValueError("Example escapes the package")
         actual = inspect(base / relative)
+        if relative.stem != actual["sha256"]:
+            raise ValueError("File and digest differ")
+        if row["source"]["status"] == "contradictory" and row["source"]["quantity"] == "power" and row["source"]["stat"] == "minimum":
+            minimum = actual["scalars"]["minimum_fire_radiative_power"]
+            count = actual["scalars"]["total_number_of_pixels_with_fire_radiative_power"]
+            grid = actual["grid"]
+            if minimum != 0 or not 0 < count <= grid["count"] or not grid["minimum"] > 0:
+                raise ValueError("Expected a positive grid with a reported zero minimum")
+            if count == grid["count"] == 1:
+                for stat in ("maximum", "mean"):
+                    if actual["scalars"].get(stat + "_fire_radiative_power", grid["minimum"]) != grid["minimum"]:
+                        raise ValueError("Single-pixel example differs from the reported mean or maximum")
         if actual != row["observed"]:
             raise ValueError(f"Example differs from manifest: {relative}")
         print(json.dumps({"file": str(relative), **actual}, allow_nan=False))

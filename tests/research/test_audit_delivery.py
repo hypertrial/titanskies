@@ -109,3 +109,17 @@ def test_complete_study_requires_may_example_coverage(tmp_path: Path, monkeypatc
     with pytest.raises(ValueError, match="Missing May satellite"):
         package(root, folder, {"partial": False})
     assert not (folder / "noaa-briefing").exists()
+
+
+def test_replay_does_not_trust_replaced_script(tmp_path: Path, monkeypatch):
+    root, folder = _fixture(tmp_path)
+    monkeypatch.setattr("research.audit_delivery._pdf", lambda path, *args: path.write_bytes(b"test"))
+    package(root, folder, {})
+    out = folder / "noaa-briefing"
+    script = out / "reproduce.py"
+    original = sha(script)
+    script.write_text("raise SystemExit(0)")
+    manifest = out / "SHA256SUMS"
+    manifest.write_text(manifest.read_text().replace(original, sha(script)))
+    with pytest.raises(ValueError, match="Untrusted"):
+        verify(root, folder, {})

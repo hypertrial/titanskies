@@ -270,6 +270,7 @@ def coverage(folder: Path) -> dict:
     with closing(ledger(folder)) as db:
         db.execute("create table if not exists excluded(study text,url text,sha text,detail text,primary key(study,url))")
         result["quarantine"] = [dict(url=u, sha=h, detail=json.loads(d)) for u, h, d in db.execute("select url,sha,detail from excluded")]
+        db.execute("create index if not exists resolved_inputs on results(url,sha,policy)")
         if "selected" in result:
             db.execute("attach database ? as inventory", (str(folder / "acquisition.db"),))
             result["unresolved"] = db.execute(
@@ -318,7 +319,7 @@ def summary(root: Path, folder: Path, plan: dict, partial: bool = False) -> dict
         for kind in ("environment", "releases"):
             if read(folder / f"{kind}-events.json") != receipt(folder, kind, plan, audit_store.events(folder, kind)):
                 raise ValueError("Study has changed; rerun " + kind)
-    audit_store.build(root, folder)
+    audit_store.build(root, folder, (MAY, PILOT) if partial else audit_store.STUDIES)
     with warehouse.db_open(folder / "audit.duckdb", True) as db:
         validate_counts(db, base)
         analysis = audit_analysis.analyze(db, plan)
