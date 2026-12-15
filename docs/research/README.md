@@ -2,6 +2,16 @@
 
 Run from the public checkout with Python 3.12 and `uv sync --frozen --all-extras`. Use `uv run --extra research python scripts/research.py doctor` to inspect local capacity. No hosted configuration or credentials are required. Keep the research cache, reports, and all live evidence out of Git.
 
+## Dependency Updates and Existing Studies
+
+The research engine includes the SHA-256 of `uv.lock` in its policy identifier.
+After a dependency update, status for the new policy may show zero processed files even when
+a previous run finished. Preserve the original snapshots, receipts, outputs and Git revision.
+The lockfile used for the original rollout audit is available at `ce9a91e:uv.lock`.
+Use `audit verify` to replay an existing briefing offline without rebuilding the study.
+Keep the original evidence under its original policy. A fresh analysis under the updated
+dependencies requires separate results and a new validation run.
+
 ## Protocol
 
 Freeze the protocol before looking at new outcomes. The replication study imports the four original local survey manifests from `.cache/fire/local-survey`. The manifests identify prior observations even when a revision has changed. The input files and generated data remain local. The general archive tools can be used independently of the pilot.

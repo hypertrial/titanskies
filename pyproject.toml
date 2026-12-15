@@ -21,7 +21,7 @@ research = [
   "psutil>=7,<8",
 ]
 legacy = [
-  "Pillow>=11.0",
+  "Pillow>=13.0.0",
   "eccodes>=2.43",
   "eccodeslib==2.48.0.26",
   "tifffile>=2024.1.0",
@@ -31,6 +31,12 @@ dev = [
   "packaging>=24.2",
   "pytest>=8.3",
   "ruff>=0.13",
+]
+
+[tool.uv]
+constraint-dependencies = [
+  "certifi>=2026.10.18",
+  "urllib3>=2.8.0",
 ]
 
 [tool.mypy]
