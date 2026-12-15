@@ -13,7 +13,11 @@ def findings(records: list[dict]) -> list[str]:
         return [c for r in records if r["state"] == "done" for c in r["checks"] if c["rule"] == rule and c.get("agreement")]
 
     lines = []
-    winds = [c for c in checks("winds.vector_count") if "total_records" in c.get("details", {})]
+    winds = [
+        c
+        for c in checks("winds.vector_count")
+        if c["status"] in ("consistent", "exploratory") and c.get("reported") is not None and "total_records" in c.get("details", {})
+    ]
     if winds:
         excess = [c["reported"] - c["details"]["total_records"] for c in winds if c["reported"] > c["details"]["total_records"]]
         lines.append(
@@ -24,10 +28,13 @@ def findings(records: list[dict]) -> list[str]:
     if fire:
         n = sum(c["status"] == "contradiction" for c in fire)
         m = sum(c["status"] in ("contradiction", "consistent") for c in fire)
-        lines.append(
-            f"Fire. {n:,} of {m:,} comparable scans reported zero despite a positive power grid. "
-            f"{len(fire) - m:,} others were inconclusive. The stricter guide excludes zero."
-        )
+        if m:
+            lines.append(
+                f"Fire. {n:,} of {m:,} comparable scans reported zero despite a positive power grid. "
+                f"{len(fire) - m:,} others were inconclusive. The stricter guide excludes zero."
+            )
+        else:
+            lines.append(f"Fire. No scans were comparable among {len(fire):,} agreed checks.")
     dates = timing(records)
     if dates:
         from datetime import datetime
@@ -42,26 +49,46 @@ def findings(records: list[dict]) -> list[str]:
         lines.append(
             "Zero minima by scan start: " + ", ".join(parts) + " the scheduled May 21 cutoffs. Timing alone cannot establish cause."
         )
-    images = checks("imagery.transform")
+    images = [c for c in checks("imagery.transform") if c["status"] in ("consistent", "exploratory")]
     if images:
         pixels = sum(c.get("details", {}).get("empirical_interval_pixels", 0) for c in images)
         outside = sum(c.get("details", {}).get("outside_empirical_interval", 0) for c in images)
-        lines.append(
-            f"Imagery. {outside:,} of {pixels:,} interior pixels fell outside the modeled packing intervals. This tests conversion only."
-        )
-    links = checks("event_parent_link") + checks("group_parent_link")
+        if pixels:
+            lines.append(
+                f"Imagery. {outside:,} of {pixels:,} interior pixels fell outside the modeled packing intervals. "
+                "This tests conversion only."
+            )
+    links = [c for c in checks("event_parent_link") + checks("group_parent_link") if c["status"] in ("consistent", "exploratory")]
     if links:
         lines.append(
             f"Lightning. {sum(c['status'] == 'exploratory' for c in links)} of {len(links)} link checks flagged missing parents "
             "or childless groups or flashes. Energy and timing diagnostics remain preliminary."
         )
-    classes = [c for r in records for c in r.get("checks", []) if c.get("rule", "").startswith("cloud.count.") and c.get("agreement")]
+    classes = [
+        c
+        for r in records
+        if r.get("state") == "done"
+        for c in r.get("checks", [])
+        if c.get("rule", "").startswith("cloud.count.") and c.get("agreement") and c["status"] in ("consistent", "exploratory")
+    ]
     if classes:
         pixels = sum(c.get("calculated") or 0 for c in classes)
         lines.append(
             f"Clouds. {sum(c['status'] == 'consistent' for c in classes)} of {len(classes)} category totals matched across "
             f"{pixels:,} classified pixels."
         )
+    for label, rule in (
+        ("Landsat", "landsat.pixel.preserved"),
+        ("IMERG", "imerg.monthly_diagnostic"),
+        ("VIIRS", "viirs.mask_records"),
+    ):
+        compared = [c for c in checks(rule) if c["status"] in ("consistent", "exploratory", "contradiction")]
+        if compared:
+            counts = Counter(c["status"] for c in compared)
+            lines.append(
+                f"{label}. {len(compared):,} comparable checks, including {counts['contradiction']:,} contradictions and "
+                f"{counts['exploratory']:,} exploratory results."
+            )
     return lines
 
 
@@ -71,14 +98,29 @@ def pages(directory: Path, records: list[dict], summary: dict, labels: dict, ran
 
     def page(pdf: PdfPages, title: str, sections: list[tuple[str, list[str]]]) -> None:
         fig = plt.figure(figsize=(8.5, 11))
-        fig.text(0.08, 0.94, "TITANSKIES    /    LOCAL RESEARCH", fontsize=9, color="#126661", weight="bold")
-        fig.text(0.08, 0.895, title, fontsize=19, weight="bold", color="#132f47")
-        y = 0.855
+        y = 0.0
+
+        def new_page() -> None:
+            nonlocal fig, y
+            if y:
+                fig.text(0.08, 0.03, "Preliminary investigation   /   " + str(summary.get("policy", ""))[:16], size=8, color="#42556b")
+                pdf.savefig(fig)
+                plt.close(fig)
+                fig = plt.figure(figsize=(8.5, 11))
+            fig.text(0.08, 0.94, "TITANSKIES    /    LOCAL RESEARCH", fontsize=9, color="#126661", weight="bold")
+            fig.text(0.08, 0.895, title, fontsize=19, weight="bold", color="#132f47")
+            y = 0.855
+
+        new_page()
         for name, body in sections:
+            if y < 0.11:
+                new_page()
             fig.text(0.08, y, name, fontsize=12, weight="bold", color="#126661")
             y -= 0.025
             for line in body:
                 for part in wrap(line, 94):
+                    if y < 0.07:
+                        new_page()
                     fig.text(0.08, y, part, fontsize=9.5, color="#132f47")
                     y -= 0.017
                 y -= 0.006

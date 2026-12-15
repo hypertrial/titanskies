@@ -18,7 +18,7 @@ from research.protocol import digest, sha
 from .catalog import external
 from .engine import analyze, base, expand
 from .sampling import GOES, rank
-from .transfer import INITIAL, TEMP, TOTAL, Blocked, connect, obtain, room, source_path
+from .transfer import INITIAL, TEMP, TOTAL, Blocked, check_import, connect, obtain, room, source_path
 
 
 def ledger(folder: Path, version: str) -> dict[str, dict]:
@@ -75,10 +75,16 @@ def batches(units: list[dict], width: int) -> Iterator[list[dict]]:
 
 
 def stage(folder: Path, units: list[dict], done: dict, version: str, workers: int, local: Path | None = None) -> None:
+    if local:
+        # A repeated import must not silently ignore different bytes or a bad sidecar.
+        for u in units:
+            record = done.get(u["id"], {})
+            if record.get("state") == "done" and u["assets"]:
+                restore(folder, u, record, local)
     pending = [u for u in units if done.get(u["id"], {}).get("state") not in ("done", "quarantined")]
     if not pending:
         return
-    blocked = set()
+    blocked = ""
     width = min(workers, os.cpu_count() or 1, max(1, int(psutil.virtual_memory().available / (1.5 * 2**30))))
     with (
         ThreadPoolExecutor(workers) as pool,
@@ -87,36 +93,39 @@ def stage(folder: Path, units: list[dict], done: dict, version: str, workers: in
         for batch in batches(pending, workers * 4):
             if not storage.safe(folder.parent, 1 << 27):
                 raise Blocked("Reserve or volume identity")
-            inputs = {a["name"]: a for u in batch for a in u["assets"] if u["product"] not in blocked}
+            inputs = {a["name"]: a for u in batch for a in u["assets"]}
             with connect(folder) as db:
-                new = sum(
-                    a["size"] for n, a in inputs.items() if not db.execute("select 1 from files where name=? and resident", (n,)).fetchone()
-                )
+                cached = {
+                    n
+                    for n in inputs
+                    if db.execute("select 1 from files where name=? and resident", (n,)).fetchone() and source_path(folder, n).is_file()
+                }
+            new = sum(a["size"] for n, a in inputs.items() if n not in cached and not blocked and (not local or (local / n).is_file()))
             room(folder, new, inputs)
             limit = TOTAL if batch[0]["phase"] == "expansion" else INITIAL
             results = {}
             for name, a in inputs.items():
-                if local and not (local / name).exists() and not source_path(folder, name).exists():
+                if local and not (local / name).exists() and name not in cached:
                     results[name] = "Local source missing"
-                elif a.get("sat") or local or source_path(folder, name).is_file():
+                elif a.get("sat") or local or name in cached or blocked:
                     continue
                 else:
                     # One request per provider before scheduling bulk authenticated work.
                     result = download((folder, a, limit, None))
                     results[name] = result
-                    if result == "Sign-in or local import required":
-                        blocked.add(batch[0]["product"])
-                        break
-                    if len(result) == 64:
-                        break
-            if not blocked:
-                missing = [a for n, a in inputs.items() if n not in results]
-                results.update(
-                    zip([a["name"] for a in missing], pool.map(download, [(folder, a, limit, local) for a in missing]), strict=True)
-                )
+                    if result in (
+                        "Sign-in or local import required",
+                        "Provider request failed",
+                        "Provider requested deferred retry",
+                        "Transfer allowance exhausted",
+                    ):
+                        blocked = result
+                    break
+            missing = [a for n, a in inputs.items() if n not in results and (not blocked or n in cached)]
+            results.update(zip([a["name"] for a in missing], pool.map(download, [(folder, a, limit, local) for a in missing]), strict=True))
             tasks = []
             for u in batch:
-                hashes = [results.get(a["name"], "Sign-in or local import required") for a in u["assets"]]
+                hashes = [results.get(a["name"], blocked or "No transfer result") for a in u["assets"]]
                 err = next((h for h in hashes if len(h) != 64), None)
                 if err:
                     r = base(u, "blocked", err)
@@ -134,6 +143,33 @@ def stage(folder: Path, units: list[dict], done: dict, version: str, workers: in
                     record["hashes"] = [results[n] for n in record["names"]]
                 save(folder, version, record)
                 done[u["id"]] = record
+
+
+def restore(folder: Path, unit: dict, record: dict, local: Path | None = None) -> None:
+    """Reacquire a missing or evicted input without replacing its sealed outcome."""
+    assets = unit["assets"]
+    if record.get("state") != "done" or record["names"] != [a["name"] for a in assets]:
+        raise ValueError("Expected a completed observation")
+    if local:
+        supplied = []
+        for a, h in zip(assets, record["hashes"], strict=True):
+            original = local / a["name"]
+            if original.exists() or original.is_symlink():
+                check_import(original, h, a["size"])
+                supplied.append(a)
+        if not supplied:
+            return
+        assets = supplied
+    with connect(folder) as db:
+        for name, h in zip(record["names"], record["hashes"], strict=True):
+            if not db.execute("select 1 from files where name=? and sha=?", (name, h)).fetchone():
+                raise ValueError("Source ledger does not match the sealed outcome")
+        needed = sum(a["size"] for a in assets if not db.execute("select 1 from files where name=? and resident", (a["name"],)).fetchone())
+    if not storage.safe(folder.parent, sum(a["size"] for a in assets if not source_path(folder, a["name"]).exists())):
+        raise Blocked("Reserve or volume identity")
+    room(folder, needed, record["names"])
+    for asset in assets:
+        obtain(folder, asset, TOTAL, local)
 
 
 def saved_external(folder: Path) -> list[dict]:

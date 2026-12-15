@@ -95,6 +95,7 @@ def test_imerg_complete_leap_month_compares_regional_mean(monkeypatch):
         return np.full((70, 100), 2.0 if "3IMERGM" in str(path) else 1.0), "mm/hr"
 
     monkeypatch.setattr(imerg, "_read", read)
+    monkeypatch.setattr(imerg, "_time_matches", lambda path, independent, start, end: True)
     monkeypatch.setattr(imerg, "_coordinates", lambda path, independent: (np.arange(70) * 0.1 + 25.05, np.arange(100) * 0.1 - 96.95))
     result = {r["rule"]: r for r in imerg.analyze(paths)}
     assert result["imerg.coverage"]["status"] == "consistent"
@@ -110,6 +111,64 @@ def test_imerg_complete_leap_month_compares_regional_mean(monkeypatch):
     capped = {r["rule"]: r for r in imerg.analyze(paths)}["imerg.capped_ratio_diagnostic"]
     assert capped["details"]["limited_cells"] == 7000
     assert capped["details"]["max_absolute_residual_mm"] == 1392
+
+    def missing_read(path, independent, field="precipitation"):
+        return np.full((70, 100), -9999.0 if "3IMERGM" in str(path) or "3IMERGDF" in str(path) else 1.0), "mm/hr"
+
+    monkeypatch.setattr(imerg, "_read", missing_read)
+    unavailable = {r["rule"]: r for r in imerg.analyze(paths)}
+    assert unavailable["imerg.daily_diagnostic"]["status"] == "unavailable"
+    assert unavailable["imerg.monthly_diagnostic"]["status"] == "unavailable"
+    assert unavailable["imerg.monthly_diagnostic"]["details"]["comparable_cells"] == 0
+    assert unavailable["imerg.capped_ratio_diagnostic"]["status"] == "unavailable"
+
+    monkeypatch.setattr(imerg, "_time_matches", lambda path, independent, start, end: "S003000" not in str(path))
+    mismatch = {r["rule"]: r for r in imerg.analyze(paths)}
+    assert mismatch["imerg.coverage"]["status"] == "inconclusive"
+    assert "imerg.monthly_diagnostic" not in mismatch
+
+
+def test_imerg_embedded_cf_time_matches_named_interval_for_both_readers(tmp_path):
+    from datetime import UTC, datetime, timedelta
+
+    path = tmp_path / "granule.nc4"
+    with netCDF4.Dataset(path, "w") as ds:
+        grid = ds.createGroup("Grid")
+        grid.createDimension("time", 1)
+        time = grid.createVariable("time", "f8", ("time",), fill_value=-9999)
+        time.units = "minutes since 2024-02-01 00:00:00"
+        time[:] = [15]
+    start = datetime(2024, 2, 1, tzinfo=UTC)
+    for independent in (False, True):
+        assert imerg._time_matches(path, independent, start, start + timedelta(minutes=30))
+        assert not imerg._time_matches(path, independent, start + timedelta(minutes=30), start + timedelta(minutes=60))
+    with netCDF4.Dataset(path, "a") as ds:
+        ds.groups["Grid"]["time"][:] = [-9999]
+    for independent in (False, True):
+        assert not imerg._time_matches(path, independent, start, start + timedelta(days=1))
+
+
+def test_imerg_packed_cf_time_scales_and_checks_raw_fill(tmp_path):
+    from datetime import UTC, datetime, timedelta
+
+    path = tmp_path / "packed.nc4"
+    with netCDF4.Dataset(path, "w") as ds:
+        grid = ds.createGroup("Grid")
+        grid.createDimension("time", 1)
+        time = grid.createVariable("time", "i2", ("time",), fill_value=-9999)
+        time.units = "minutes since 2024-02-01 00:00:00"
+        time.scale_factor = 2.0
+        time.add_offset = 5.0
+        time[:] = [15]
+    start = datetime(2024, 2, 1, tzinfo=UTC) + timedelta(minutes=15)
+    for independent in (False, True):
+        assert imerg._time_matches(path, independent, start, start + timedelta(minutes=1))
+    with netCDF4.Dataset(path, "a") as ds:
+        time = ds.groups["Grid"]["time"]
+        time.set_auto_maskandscale(False)
+        time[:] = [-9999]
+    for independent in (False, True):
+        assert not imerg._time_matches(path, independent, start, start + timedelta(days=1))
 
 
 def test_viirs_handles_both_index_conventions(tmp_path):

@@ -1,13 +1,14 @@
 """Exploratory checks of GOES lightning relationships and packed energies."""
 
 from pathlib import Path
+from typing import Any
 
 import h5py
 import netCDF4
 import numpy as np
 
 
-def _attribute(dataset, name, unsigned, signed_dtype, raw_dtype):
+def _attribute(dataset: Any, name: str, unsigned: bool, signed_dtype: np.dtype, raw_dtype: np.dtype) -> Any:
     value = dataset.attrs[name]
     if unsigned:
         value = np.asarray(value, dtype=signed_dtype).view(raw_dtype)
@@ -77,7 +78,7 @@ def _read(path: Path, independent: bool) -> dict:
     return result
 
 
-def _uncertainty(path: Path, name: str, independent: bool):
+def _uncertainty(path: Path, name: str, independent: bool) -> tuple[np.ndarray, np.ndarray]:
     """Return per-value quantization bounds. Boundary values may be clipped."""
     if independent:
         with h5py.File(path, "r") as h:
@@ -113,7 +114,7 @@ def _uncertainty(path: Path, name: str, independent: bool):
     return interval, clipped
 
 
-def _indexed_sums(ids, targets, weights, independent):
+def _indexed_sums(ids: np.ndarray, targets: np.ndarray, weights: np.ndarray, independent: bool) -> tuple[np.ndarray, np.ndarray]:
     """Aggregate child weights into unique parent positions."""
     if independent:
         positions = {value: index for index, value in enumerate(ids.tolist())}
@@ -139,7 +140,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
         raise ValueError("lightning requires preceding, central, and following files")
     data = _read(paths[1], independent)
     neighbors = [_read(paths[0], independent), _read(paths[2], independent)]
-    results = []
+    results: list[dict] = []
     for entity in ("event", "group", "flash"):
         name = entity + "_id"
         if name in data:
@@ -163,6 +164,8 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             continue
         a, am = data[key]
         b, bm = data[pk]
+        excluded_children = int(am.size - np.count_nonzero(am))
+        excluded_parents = int(bm.size - np.count_nonzero(bm))
         a, b = a[am], b[bm]
         missing = int(np.count_nonzero(~np.isin(a, b)))
         orphans = int(np.count_nonzero(~np.isin(b, a)))
@@ -171,10 +174,16 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
         results.append(
             {
                 "rule": child + "_parent_link",
-                "status": "consistent" if not missing and not orphans else "exploratory",
-                "reason": "Parent and child identifiers reconcile within this file."
-                if not missing and not orphans
-                else "Unmatched IDs require version, filtering, and file-boundary review.",
+                "status": "inconclusive"
+                if excluded_children or excluded_parents or not len(a) or not len(b)
+                else "exploratory"
+                if missing or orphans
+                else "consistent",
+                "reason": "Some identifiers are missing or the population is empty."
+                if excluded_children or excluded_parents or not len(a) or not len(b)
+                else "Unmatched IDs require version, filtering, and file-boundary review."
+                if missing or orphans
+                else "Parent and child identifiers reconcile within this file.",
                 "reported": int(len(a)),
                 "calculated": missing,
                 "units": "records",
@@ -182,6 +191,8 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                     "missing_parents": missing,
                     "childless_parents": orphans,
                     "parents": int(len(b)),
+                    "excluded_child_ids": excluded_children,
+                    "excluded_parent_ids": excluded_parents,
                     "unmatched_ids_also_present_in_neighbor_files": neighbor_matches,
                     "neighbor_matches_are_diagnostic_only": True,
                 },

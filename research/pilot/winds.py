@@ -7,6 +7,8 @@ import h5py
 import netCDF4
 import numpy as np
 
+from .scalars import scalar
+
 
 def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
     if len(paths) != 1:
@@ -40,7 +42,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             "reader": "h5py" if independent else "netCDF4",
             "layers": np.asarray(layer).astype(int).tolist(),
         }
-        results = [
+        results: list[dict] = [
             dict(
                 rule="winds.vector_count",
                 status="consistent" if reported == calculated else "exploratory",
@@ -71,14 +73,23 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             for suffix, value in stats:
                 key = suffix + "_wind_speed"
                 if key in (f if independent else f.variables):
-                    scalar = np.ma.asarray(f[key][()])
-                    if not np.ma.is_masked(scalar) and np.isfinite(scalar).all():
+                    value_reported = scalar(f[key], independent)
+                    if value_reported is None:
+                        results.append(
+                            dict(
+                                rule="winds.speed." + suffix,
+                                status="unavailable",
+                                reason="Published speed is missing or invalid.",
+                                details={},
+                            )
+                        )
+                    else:
                         results.append(
                             dict(
                                 rule="winds.speed." + suffix,
                                 status="exploratory",
                                 reason="Population, packing, and rounding require review.",
-                                reported=float(scalar.item()),
+                                reported=float(value_reported),
                                 calculated=value,
                                 units="m/s",
                                 details=details,
@@ -139,15 +150,15 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                             )
                         )
         if "wind_speed_outlier_count" in keys:
-            outlier = int(np.asarray(f["wind_speed_outlier_count"][()]).item())
+            raw = scalar(f["wind_speed_outlier_count"], independent)
             out = int(np.count_nonzero(good & ((rawspeed < 3) | (rawspeed > 155))))
             results.append(
                 dict(
                     rule="winds.outliers",
-                    status="exploratory" if outlier != out else "inconclusive",
+                    status="unavailable" if raw is None else "exploratory" if int(raw) != out else "inconclusive",
                     reason="Published good-quality speeds outside 3 to 155 m/s. Pre-publication filtering is unobservable.",
-                    reported=outlier,
-                    calculated=out,
+                    reported=int(raw) if raw is not None else None,
+                    calculated=out if raw is not None else None,
                 )
             )
         quality_field = f["DQF"]

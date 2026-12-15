@@ -62,3 +62,67 @@ def test_imagery_visible_conversion_and_quality_filter(tmp_path: Path) -> None:
         row = imagery.analyze([radiance, image], independent)[0]
         assert row["calculated"] == 0
         assert row["details"]["pixels"] == 1
+
+
+def test_missing_published_scalars_are_unavailable_to_both_readers(tmp_path: Path) -> None:
+    cloud = tmp_path / "cloud.nc"
+    with netCDF4.Dataset(cloud, "w") as f:
+        f.createDimension("y", 1)
+        f.createDimension("x", 1)
+        mask = f.createVariable("ACM", "u1", ("y", "x"))
+        mask.flag_values = [0, 1, 2, 3]
+        mask[:] = [[0]]
+        f.createVariable("total_number_of_cloud_mask_points", "i4", (), fill_value=-1)
+    wind = tmp_path / "wind.nc"
+    with netCDF4.Dataset(wind, "w") as f:
+        f.createDimension("n", 1)
+        f.createDimension("layer", 1)
+        f.createVariable("wind_speed", "f4", ("n",))[:] = [4]
+        f.createVariable("DQF", "u1", ("n",))[:] = [0]
+        f.createVariable("number_of_wind_vectors_in_atmospheric_layer", "i4", ("layer",))[:] = [1]
+        f.createVariable("wind_speed_outlier_count", "i4", (), fill_value=-1)
+        f.createVariable("minimum_wind_speed", "f4", (), fill_value=-1)
+    for independent in (False, True):
+        cloud_rows = {r["rule"]: r for r in clouds.analyze([cloud], independent)}
+        wind_rows = {r["rule"]: r for r in winds.analyze([wind], independent)}
+        assert cloud_rows["cloud.total"]["status"] == "unavailable"
+        assert wind_rows["winds.outliers"]["status"] == "unavailable"
+        assert wind_rows["winds.speed.minimum"]["status"] == "unavailable"
+
+
+def test_imagery_missing_coefficient_is_unavailable(tmp_path: Path) -> None:
+    suffix = "M1-M6C01_G19_s20251421800282_e20251421800339_c20251421800380.nc"
+    radiance, image = tmp_path / ("OR_ABI-L1b-Rad" + suffix), tmp_path / ("OR_ABI-L2-CMIP" + suffix)
+    for path, field in ((radiance, "Rad"), (image, "CMI")):
+        with netCDF4.Dataset(path, "w") as f:
+            f.createDimension("y", 1)
+            f.createDimension("x", 1)
+            f.createVariable("x", "f4", ("x",))[:] = [1]
+            f.createVariable("y", "f4", ("y",))[:] = [1]
+            f.createVariable(field, "f4", ("y", "x"))[:] = [[2]]
+            if field == "Rad":
+                f.createVariable("kappa0", "f4", (), fill_value=-1)
+    for independent in (False, True):
+        assert imagery.analyze([radiance, image], independent)[0]["status"] == "unavailable"
+
+
+def test_imagery_infrared_coefficients_work_for_both_readers(tmp_path: Path) -> None:
+    import numpy as np
+
+    suffix = "M1-M6C07_G19_s20251421800282_e20251421800339_c20251421800380.nc"
+    radiance, image = tmp_path / ("OR_ABI-L1b-Rad" + suffix), tmp_path / ("OR_ABI-L2-CMIP" + suffix)
+    expected = (2 / np.log1p(1 / 2) - 0.5) / 0.25
+    for path, field, value in ((radiance, "Rad", 2), (image, "CMI", expected)):
+        with netCDF4.Dataset(path, "w") as f:
+            f.createDimension("y", 1)
+            f.createDimension("x", 1)
+            f.createVariable("x", "f4", ("x",))[:] = [1]
+            f.createVariable("y", "f4", ("y",))[:] = [1]
+            f.createVariable(field, "f4", ("y", "x"))[:] = [[value]]
+            if field == "Rad":
+                for name, coefficient in (("planck_fk1", 1), ("planck_fk2", 2), ("planck_bc1", 0.5), ("planck_bc2", 0.25)):
+                    f.createVariable(name, "f4", ())[:] = coefficient
+    for independent in (False, True):
+        row = imagery.analyze([radiance, image], independent)[0]
+        assert row["details"]["pixels"] == 1
+        assert row["calculated"] < 0.00001

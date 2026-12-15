@@ -11,7 +11,7 @@ from urllib.parse import urlencode
 
 from research.protocol import digest
 
-from .catalog import MIB, SITES, asset
+from .catalog import MIB, SITES, asset, swath
 from .sampling import rank, unit
 
 
@@ -116,8 +116,14 @@ def reserves(folder: Path, units: list[dict[str, Any]], product: str) -> list[di
                     candidates.append(candidate)
     selected: list[dict[str, Any]] = []
     used = set(existing_names)
+    seen = {swath(a["name"]) for u in units if u["product"] == "viirs" for a in u["assets"]}
     for item in sorted(candidates, key=lambda u: rank(u["id"])):
         names = {a["name"] for a in item["assets"]}
+        if product == "viirs":
+            key = swath(item["assets"][0]["name"])
+            if key in seen:
+                continue
+            seen.add(key)
         if not names & used:
             selected.append(item)
             used.update(names)

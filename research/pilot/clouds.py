@@ -6,6 +6,8 @@ import h5py
 import netCDF4
 import numpy as np
 
+from .scalars import scalar
+
 NAMES = ("clear", "probably_clear", "probably_cloudy", "cloudy")
 
 
@@ -46,17 +48,18 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                 for index in range(4):
                     counts[index] += int(np.count_nonzero(values == index))
             unknown += int(np.count_nonzero(~np.isin(values, [0, 1, 2, 3, 255])))
-        results = []
+        results: list[dict] = []
         for index, name in enumerate(NAMES):
             field = "number_of_" + name + "_pixels"
             if field not in (f if independent else f.variables):
                 continue
-            raw = np.ma.asarray(f[field][()])
-            if np.ma.is_masked(raw):
+            raw = scalar(f[field], independent)
+            if raw is None:
+                results.append(
+                    dict(rule="cloud.count." + name, status="unavailable", reason="Published count is missing or invalid.", details={})
+                )
                 continue
-            reported = int(raw.item())
-            if independent and "_FillValue" in f[field].attrs and reported == np.asarray(f[field].attrs["_FillValue"]).item():
-                continue
+            reported = int(raw)
             calculated = counts[index]
             results.append(
                 dict(
@@ -75,12 +78,18 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             field = "percent_" + name + "_pixels"
             if field not in keys or denominator == 0:
                 continue
-            raw = np.ma.asarray(f[field][()])
-            if np.ma.is_masked(raw) or not np.isfinite(raw).all():
+            raw = scalar(f[field], independent)
+            if raw is None:
+                results.append(
+                    dict(
+                        rule="cloud.proportion." + name,
+                        status="unavailable",
+                        reason="Published proportion is missing or invalid.",
+                        details={},
+                    )
+                )
                 continue
-            value = float(raw.item())
-            if independent and "_FillValue" in f[field].attrs and value == np.asarray(f[field].attrs["_FillValue"]).item():
-                continue
+            value = float(raw)
             results.append(
                 dict(
                     rule="cloud.proportion." + name,
@@ -93,17 +102,21 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                 )
             )
         if "total_number_of_cloud_mask_points" in keys:
-            total = int(np.asarray(f["total_number_of_cloud_mask_points"][()]).item())
-            results.append(
-                dict(
-                    rule="cloud.total",
-                    status="consistent" if total == denominator and not unknown else "exploratory",
-                    reason="Four-class denominator compared to published points.",
-                    reported=total,
-                    calculated=denominator,
-                    units="pixels",
+            raw = scalar(f["total_number_of_cloud_mask_points"], independent)
+            if raw is None:
+                results.append(dict(rule="cloud.total", status="unavailable", reason="Published total is missing or invalid.", details={}))
+            else:
+                total = int(raw)
+                results.append(
+                    dict(
+                        rule="cloud.total",
+                        status="consistent" if total == denominator and not unknown else "exploratory",
+                        reason="Four-class denominator compared to published points.",
+                        reported=total,
+                        calculated=denominator,
+                        units="pixels",
+                    )
                 )
-            )
         if comparable:
             results.append(
                 dict(

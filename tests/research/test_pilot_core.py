@@ -163,6 +163,7 @@ def test_disagreement_in_nested_counts_is_detected():
 
 def test_status_does_not_promote_missing_primary_inputs(tmp_path):
     from research.pilot.cli import summarize
+    from research.pilot.priorities import assess
 
     transfer.initialize(tmp_path)
     records = [
@@ -171,3 +172,145 @@ def test_status_does_not_promote_missing_primary_inputs(tmp_path):
         for _ in range(n)
     ]
     assert not summarize(tmp_path, records, "v1")["complete"]
+    assert assess(records) == {}
+
+
+def test_doctor_handles_a_clean_checkout(tmp_path, monkeypatch):
+    from argparse import Namespace
+
+    from research.pilot import cli
+
+    root = tmp_path / ".cache" / "research"
+    monkeypatch.setattr(cli.storage, "CACHE", root)
+    assert cli.execute(root, Namespace(action="doctor"))["free"] > 0
+    assert not root.exists()
+
+
+def test_reimport_checks_both_cache_and_supplied_bytes(tmp_path):
+    import h5py
+
+    transfer.initialize(tmp_path)
+    item = dict(name="swath.nc", size=16384)
+    supplied = tmp_path / item["name"]
+    supplied.write_bytes(b"\x89HDF\r\n\x1a\n")
+    with pytest.raises(transfer.Blocked, match="Unreadable"):
+        transfer.obtain(tmp_path, item, import_dir=tmp_path)
+    with h5py.File(supplied, "w") as h5:
+        h5["FireMask"] = [[9]]
+    cached = transfer.source_path(tmp_path, item["name"])
+    victim = tmp_path / "existing"
+    victim.write_bytes(b"untouched")
+    cached.with_suffix(".nc.part").symlink_to(victim)
+    h = transfer.obtain(tmp_path, item, import_dir=tmp_path)
+    assert victim.read_bytes() == b"untouched"
+    supplied.with_suffix(".nc.sha256").write_text("0" * 64)
+    with pytest.raises(transfer.Blocked, match="checksum"):
+        transfer.obtain(tmp_path, item, import_dir=tmp_path)
+    supplied.write_bytes(b"\x89HDFanother file")
+    record = {"state": "done", "hashes": [h], "names": [item["name"]]}
+    with pytest.raises(transfer.Blocked, match="bytes changed"):
+        runner.stage(tmp_path, [{"id": "a", "assets": [item]}], {"a": record}, "v1", 1, tmp_path)
+    assert sha(cached) == h
+
+
+def test_offline_import_can_restore_completed_input(tmp_path, monkeypatch):
+    transfer.initialize(tmp_path)
+    monkeypatch.setattr(transfer.storage, "safe", lambda *args: True)
+    monkeypatch.setattr(transfer, "fetch", lambda *a, **kw: pytest.fail("Unexpected network call"))
+    asset = dict(name="metadata.json", size=200)
+    (tmp_path / asset["name"]).write_text('{"scene": 4}')
+    h = transfer.obtain(tmp_path, asset, import_dir=tmp_path)
+    unit = sampling.unit("landsat", [asset], "site")
+    record = dict(engine.base(unit, "done"), hashes=[h])
+    path = transfer.source_path(tmp_path, asset["name"])
+    path.unlink()
+    runner.stage(tmp_path, [unit], {record["id"]: record}, "v1", 1, tmp_path)
+    assert sha(path) == h
+
+
+def test_evicted_input_requires_original_digest(tmp_path, monkeypatch):
+    transfer.initialize(tmp_path)
+    monkeypatch.setattr(transfer.storage, "safe", lambda *args: True)
+    name = "OR_routine.nc"
+    item = dict(name=name, size=10, sat="G19", url="https://noaa-goes19.s3.amazonaws.com/x")
+    unit = sampling.unit("winds", [item], "season")
+    original = tmp_path / name
+    original.write_bytes(b"CDFinput")
+    h = transfer.obtain(tmp_path, item, import_dir=tmp_path)
+    record = dict(engine.base(unit, "done"), hashes=[h])
+    path = transfer.source_path(tmp_path, name)
+    path.unlink()
+    with transfer.connect(tmp_path) as db:
+        db.execute("update files set resident=0")
+
+    def fetch(folder, url, size, *, output, **kwargs):
+        output.write_bytes(content)
+
+    monkeypatch.setattr(transfer, "fetch", fetch)
+    content = b"CDFchanged"
+    with pytest.raises(transfer.Blocked, match="bytes changed"):
+        runner.restore(tmp_path, unit, record)
+    assert not path.exists()
+    content = original.read_bytes()
+    runner.restore(tmp_path, unit, record)
+    assert sha(path) == h
+    with transfer.connect(tmp_path) as db:
+        assert db.execute("select resident from files").fetchone()[0] == 1
+
+
+@pytest.mark.parametrize("reason", ["Provider request failed", "Sign-in or local import required", "Provider requested deferred retry"])
+def test_provider_outage_probes_once_and_preserves_cache(tmp_path, monkeypatch, reason):
+    transfer.initialize(tmp_path)
+    monkeypatch.setattr(transfer.storage, "safe", lambda *args: True)
+    units = [sampling.unit("viirs", [dict(name=str(i), size=1)], "day") for i in range(9)]
+    cached = transfer.source_path(tmp_path, "8")
+    cached.parent.mkdir(parents=True)
+    cached.write_bytes(b"x")
+    with transfer.connect(tmp_path) as db:
+        db.execute("insert into files values('8',?,1,0,0,1)", (sha(cached),))
+    requested = []
+
+    def download(args):
+        name = args[1]["name"]
+        requested.append(name)
+        return reason if name != "8" else "Cached input failed integrity check"
+
+    monkeypatch.setattr(runner, "download", download)
+    done = {}
+    runner.stage(tmp_path, units, done, "v1", 1)
+    assert requested == ["0", "8"]
+    assert all(done[u["id"]]["error"] == reason for u in units[:-1])
+    assert done[units[-1]["id"]]["error"] == "Cached input failed integrity check"
+
+
+def test_orphaned_file_still_requires_a_reservation(tmp_path, monkeypatch):
+    transfer.initialize(tmp_path)
+    monkeypatch.setattr(transfer.storage, "safe", lambda *args: True)
+    unit = sampling.unit("viirs", [dict(name="source.nc", size=50)], "day")
+    path = transfer.source_path(tmp_path, "source.nc")
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"unregistered")
+    monkeypatch.setattr(transfer, "RETAIN", 49)
+    with pytest.raises(transfer.Blocked, match="Retained"):
+        runner.stage(tmp_path, [unit], {}, "v1", 1)
+    assert path.read_bytes() == b"unregistered"
+
+
+def test_sparse_comparisons_do_not_receive_full_reader_credit():
+    from research.pilot.priorities import assess
+
+    result = dict(rule="winds.vector_count", status="unavailable", agreement=True)
+    record = dict(product="winds", phase="screen", state="done", checks=[result])
+    scores = assess([record] * 599 + [dict(record, checks=[dict(result, status="consistent")])])
+    assert scores["winds"]["verification"]["score"] == 2
+    assert "1/600" in scores["winds"]["verification"]["reason"]
+
+
+def test_landsat_pixel_conflicts_are_distinct_from_summary_conflicts():
+    from research.pilot.priorities import assess
+
+    result = dict(rule="landsat.pixel.preserved", status="contradiction", agreement=True)
+    record = dict(product="landsat", phase="screen", state="done", checks=[result])
+    scores = assess([record] * 20)
+    assert "Individual quality flags" in scores["landsat"]["impact"]["reason"]
+    assert "unverified" in scores["landsat"]["impact"]["reason"]

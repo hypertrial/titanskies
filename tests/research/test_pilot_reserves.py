@@ -35,3 +35,52 @@ def test_absent_cache_and_other_product_do_not_fetch(tmp_path: Path) -> None:
     sample = unit("landsat", [dict(name="sample")], "LC08/site0")
     assert reserves(tmp_path, [sample], "landsat") == []
     assert reserves(tmp_path, [sample], "imerg") == []
+
+
+def test_viirs_fallback_preserves_requested_and_actual_dates_without_leakage(tmp_path, monkeypatch):
+    from datetime import datetime
+
+    from research.pilot import catalog, cli
+
+    def granules(folder, sensor, version, day, end, **kwargs):
+        if day == "2026-07-13":
+            return []
+        date = datetime.fromisoformat(day).strftime("%Y%j")
+        # A held day can be returned by a neighboring screening query, and
+        # multiple catalog revisions of the same observation are possible.
+        days = [date, "2026195"] if day == "2025-05-09" else [date]
+        return [
+            {"links": [{"href": f"https://data.lpdaac.earthdatacloud.nasa.gov/{sensor}.A{d}.{i:04}.002.{revision}.nc"}]}
+            for d in days
+            for i in range(5)
+            for revision in ("2026002000000", "2026001000000")
+        ]
+
+    monkeypatch.setattr(catalog, "granules", granules)
+    units = catalog.viirs(tmp_path)
+    names = [u["assets"][0]["name"] for u in units]
+    assert len({catalog.swath(n) for n in names}) == len(units) == 100
+    assert all(n.endswith(".2026002000000.nc") for n in names)
+    fallback = [cli.source_entry(u) for u in units if cli.source_entry(u)["fallback"]]
+    assert len(fallback) == 10
+    assert all(u["phase"] == "holdout" and u["acquisition_utc"].startswith("2026-07-14") for u in fallback)
+
+
+def test_imerg_does_not_drop_an_incomplete_daily_inventory(tmp_path, monkeypatch):
+    import pytest
+    from research.pilot import catalog
+    from research.pilot.transfer import Blocked
+
+    def granules(folder, product, version, day, end, **kwargs):
+        count = 48 if product.endswith("HH") else int(day != "2024-02-29")
+        return [
+            {
+                "title": f"3IMERG.{day.replace('-', '')}-S{i // 2:02}{i % 2 * 30:02}00-E.V07B.HDF5",
+                "links": [{"href": "https://opendap.earthdata.nasa.gov/collections/test/granules/one"}],
+            }
+            for i in range(count)
+        ]
+
+    monkeypatch.setattr(catalog, "granules", granules)
+    with pytest.raises(Blocked, match="3IMERGDF: 28"):
+        catalog.imerg(tmp_path)

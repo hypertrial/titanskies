@@ -2,18 +2,28 @@ from pathlib import Path
 
 import netCDF4
 import numpy as np
+import pytest
 from research.pilot import fire, lightning
 
 
-def create_fire(path: Path, minimum: float, value: float, count: int = 1) -> None:
+def create_fire(path: Path, minimum: float, value: float, count: int = 1, dtype: str = "f4") -> None:
     with netCDF4.Dataset(path, "w") as d:
         d.createDimension("y", 1)
         d.createDimension("x", 1)
         p = d.createVariable("Power", "f4", ("y", "x"), fill_value=-999)
-        p.valid_range = np.array([0, 1000], dtype="f4")
+        p.units = "MW"
+        p.valid_range = np.array([0, 200000], dtype="f4")
         p[:] = [[value]]
         for name, v in (("Mask", 10), ("DQF", 0)):
             d.createVariable(name, "i1", ("y", "x"))[:] = [[v]]
+        d["Mask"].flag_values = np.array([10, 13, 14, 30, 33, 34], dtype="i1")
+        d["Mask"].flag_meanings = (
+            "good_fire_pixel high_probability_fire_pixel medium_probability_fire_pixel "
+            "temporally_filtered_good_fire_pixel temporally_filtered_high_probability_fire_pixel "
+            "temporally_filtered_medium_probability_fire_pixel"
+        )
+        d["DQF"].flag_values = np.array([0, 1], dtype="i1")
+        d["DQF"].flag_meanings = "good_quality_fire_pixel_qf good_quality_fire_free_land_pixel_qf"
         for name in ("Temp", "Area"):
             v = d.createVariable(name, "f4", ("y", "x"), fill_value=-999)
             v.valid_range = np.array([0, 1000], dtype="f4")
@@ -21,7 +31,16 @@ def create_fire(path: Path, minimum: float, value: float, count: int = 1) -> Non
         for suffix in ("radiative_power", "temperature", "area"):
             d.createVariable("total_number_of_pixels_with_fire_" + suffix, "i4")[:] = count
             for stat in ("minimum", "mean", "maximum"):
-                d.createVariable(stat + "_fire_" + suffix, "f4")[:] = minimum
+                kind = dtype if (stat, suffix) == ("minimum", "radiative_power") else "f4"
+                d.createVariable(stat + "_fire_" + suffix, kind)[:] = minimum
+        population = f"({d['Mask'].flag_meanings} where adjacent region has sufficient non-fire, clear pixels only)"
+        m = d["minimum_fire_radiative_power"]
+        m.units = "MW"
+        m.valid_range = np.array([0, 200000], dtype=dtype)
+        m.cell_methods = "area: minimum " + population
+        c = d["total_number_of_pixels_with_fire_radiative_power"]
+        c.units = "count"
+        c.cell_methods = "area: sum " + population
 
 
 def test_fire_positive_grid_and_unreconciled_population(tmp_path: Path) -> None:
@@ -32,6 +51,26 @@ def test_fire_positive_grid_and_unreconciled_population(tmp_path: Path) -> None:
     create_fire(path, 0, 100, count=2)
     assert fire.analyze([path])[0]["status"] == "inconclusive"
     assert fire.analyze([path], independent=True)[0]["status"] == "inconclusive"
+
+
+@pytest.mark.parametrize("change", ["integer", "packed", "units", "method", "range", "flags"])
+def test_fire_sign_test_requires_documented_float_claim(tmp_path: Path, change: str) -> None:
+    path = tmp_path / "fire.nc"
+    create_fire(path, 0, 0.25, dtype="i4" if change == "integer" else "f4")
+    with netCDF4.Dataset(path, "a") as d:
+        m = d["minimum_fire_radiative_power"]
+        if change == "packed":
+            m.scale_factor = 0.01
+        if change == "units":
+            m.delncattr("units")
+        if change == "method":
+            d["total_number_of_pixels_with_fire_radiative_power"].cell_methods = "area: sum"
+        if change == "range":
+            m.valid_range = np.array([0, 0], dtype="f4")
+        if change == "flags":
+            d["DQF"].flag_meanings = "other good_quality_fire_pixel_qf"
+    for independent in (False, True):
+        assert fire.analyze([path], independent)[0]["status"] == "inconclusive"
 
 
 def create_glm(path: Path, broken: bool) -> None:

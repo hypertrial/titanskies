@@ -16,7 +16,7 @@ from .transfer import source_path
 
 def policy() -> str:
     files = [Path(__file__), ROOT / "uv.lock", *(ROOT / "research" / f for f in ("independent.py", "fire.py", "fire_rules.py"))]
-    files.extend(Path(__file__).with_name(p + ".py") for p in (*TARGETS, "overlap"))
+    files.extend(Path(__file__).with_name(p + ".py") for p in (*TARGETS, "overlap", "scalars"))
     return digest([sha(p) for p in files])
 
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import h5py
 import netCDF4
@@ -15,7 +16,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
         raise ValueError("VIIRS requires one original swath")
     with h5py.File(paths[0], "r") if independent else netCDF4.Dataset(paths[0]) as h:
 
-        def find(name: str):
+        def find(name: str) -> Any:
             if independent:
                 found = []
                 h.visititems(
@@ -23,7 +24,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                 )
                 return found[0] if len(found) == 1 else None
 
-            def walk(group):
+            def walk(group: Any) -> Any:
                 if name in group.variables:
                     return group.variables[name]
                 for child in group.groups.values():

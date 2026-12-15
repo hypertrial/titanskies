@@ -83,50 +83,70 @@ def granules(folder: Any, sn: Any, v: Any, start: Any, end: Any, **opts: Any) ->
     )["feed"]["entry"]
 
 
+def swath(name: str) -> tuple[str, datetime]:
+    match = re.fullmatch(r"(VNP14IMG|VJ114IMG)\.A(\d{7})\.(\d{4})\.002\.\d+\.nc", name)
+    if not match:
+        raise ValueError("Unexpected VIIRS granule")
+    return match[1], datetime.strptime(match[2] + match[3], "%Y%j%H%M")
+
+
 def viirs(folder: Any) -> Any:
+    days = (
+        "2025-05-09",
+        "2025-05-18",
+        "2025-05-22",
+        "2025-05-27",
+        "2025-08-01",
+        "2025-11-04",
+        "2026-01-20",
+        "2026-04-15",
+        "2026-07-13",
+        "2026-10-23",
+    )
     result = []
-    for sensor in ("VNP14IMG", "VJ114IMG"):
-        for i, day in enumerate(
-            (
-                "2025-05-09",
-                "2025-05-18",
-                "2025-05-22",
-                "2025-05-27",
-                "2025-08-01",
-                "2025-11-04",
-                "2026-01-20",
-                "2026-04-15",
-                "2026-07-13",
-                "2026-10-23",
-            )
-        ):
-            rows = granules(folder, sensor, "002", day, day, page_size=100, bounding_box="-127,24,-67,51")
-            if len(rows) < 5:
-                for delta in (1, -1, 7, -7, 14, -14, 28, -28, 42, -42):
-                    other = (datetime.fromisoformat(day) + timedelta(days=delta)).date().isoformat()
-                    rows = rows + granules(folder, sensor, "002", other, other, page_size=100, bounding_box="-127,24,-67,51")
-                    if len(rows) >= 5:
-                        break
+    used = set()
+    held = {days[3], days[8]}
+    # Allocate withheld days for both sensors before allowing fallback in screening.
+    for i in (3, 8, 0, 1, 2, 4, 5, 6, 7, 9):
+        day = days[i]
+        hold = i in (3, 8)
+        for sensor in ("VNP14IMG", "VJ114IMG"):
+            choices: dict[tuple[str, datetime], dict[str, Any]] = {}
+            for delta in (0, 1, -1, 7, -7, 14, -14, 28, -28, 42, -42):
+                other = (datetime.fromisoformat(day) + timedelta(days=delta)).date().isoformat()
+                if not hold and other in held:
+                    continue
+                for row in granules(folder, sensor, "002", other, other, page_size=100, bounding_box="-127,24,-67,51"):
+                    for link in row.get("links", []):
+                        href = link.get("href", "")
+                        if not (href.startswith("https://") and href.endswith(".nc") and sensor in href):
+                            continue
+                        source = asset(href, 128 * MIB)
+                        key = swath(source["name"])
+                        actual = key[1].date().isoformat()
+                        if (
+                            key[0] == sensor
+                            and key not in used
+                            and (hold or actual not in held)
+                            and (key not in choices or choices[key]["name"] < source["name"])
+                        ):
+                            choices[key] = source
+                if len(choices) >= 5:
+                    break
             buckets: list[list[dict[str, Any]]] = [[], []]
-            for row in rows:
-                match = re.search(r"A(\d{7})\.(\d{4})\.002", row["title"])
-                href = next(
-                    (
-                        x["href"]
-                        for x in row.get("links", [])
-                        if x["href"].startswith("https://") and x["href"].endswith(".nc") and sensor in x["href"]
-                    ),
-                    None,
-                )
-                if match and href:
-                    hour = int(match[2][:2])
-                    buckets[int(13 <= hour <= 23)].append(asset(href, 128 * MIB))
+            for (_, stamp), source in choices.items():
+                buckets[int(stamp.hour >= 13)].append(source)
             for b in buckets:
                 b.sort(key=lambda a: rank(a["name"]))
             for j in range(5):
                 pool = buckets[(i + j) % 2] or buckets[1 - (i + j) % 2]
                 if pool:
-                    result.append(unit("viirs", [pool.pop()], sensor + "/" + day, i in (3, 8)))
+                    source = pool.pop()
+                    key = swath(source["name"])
+                    used.add(key)
+                    if hold:
+                        held.add(key[1].date().isoformat())
+                    result.append(unit("viirs", [source], sensor + "/" + day, hold))
     return result
 
 
@@ -161,8 +181,6 @@ def imerg(folder: Any) -> Any:
 
         with ThreadPoolExecutor(3) as pool:
             items = [a for group in pool.map(subset, range(1, 2 if product.endswith("GM") else 30)) for a in group]
-        if product.endswith("DF") and len(items) != 29:
-            continue
         if len(items) != {"GPM_3IMERGHH": 1392, "GPM_3IMERGDF": 29, "GPM_3IMERGM": 1}[product]:
             raise Blocked(f"{product}: {len(items)} compatible granules")
         inputs.extend(items)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import h5py
 import netCDF4
@@ -13,23 +14,57 @@ import numpy as np
 _STAMP = re.compile(r"\.202402(\d\d)-S(\d{6})-")
 
 
+def _time_matches(path: Path, independent: bool, start: datetime, end: datetime) -> bool:
+    """Check the embedded CF time falls inside the named granule's interval."""
+    if independent:
+        with h5py.File(path, "r") as h:
+            var = h["Grid/time"]
+            raw = np.asarray(var[...]).reshape(-1)
+            if raw.size != 1 or not np.isfinite(raw[0]):
+                return False
+            for key in ("_FillValue", "missing_value"):
+                if key in var.attrs and np.isin(raw[0], np.asarray(var.attrs[key])).item():
+                    return False
+            value = float(raw[0]) * float(np.asarray(var.attrs.get("scale_factor", 1)).item()) + float(
+                np.asarray(var.attrs.get("add_offset", 0)).item()
+            )
+            units = var.attrs.get("units", "")
+            calendar = var.attrs.get("calendar", "standard")
+    else:
+        with netCDF4.Dataset(path) as h:
+            var = h.groups["Grid"].variables["time"]
+            raw = np.ma.asarray(var[:]).reshape(-1)
+            if raw.size != 1 or np.ma.is_masked(raw[0]):
+                return False
+            value = float(raw[0])
+            units = getattr(var, "units", "")
+            calendar = getattr(var, "calendar", "standard")
+    units = units.decode() if isinstance(units, bytes) else str(units)
+    calendar = calendar.decode() if isinstance(calendar, bytes) else str(calendar)
+    if not np.isfinite(value) or calendar not in ("standard", "gregorian", "proleptic_gregorian"):
+        return False
+    date = np.asarray(netCDF4.num2date([value], units, calendar=calendar)).item()
+    observed = datetime(date.year, date.month, date.day, date.hour, date.minute, date.second, date.microsecond, tzinfo=UTC)
+    return start <= observed < end
+
+
 def _coordinates(path: Path, independent: bool) -> tuple[np.ndarray, np.ndarray]:
     result = {}
     if independent:
         with h5py.File(path, "r") as h:
 
-            def visit(key, obj):
+            def visit_dataset(key: str, obj: Any) -> None:
                 name = key.rsplit("/", 1)[-1]
                 if isinstance(obj, h5py.Dataset) and name in ("lat", "lon"):
                     if name in result:
                         raise ValueError("Ambiguous coordinate")
                     result[name] = np.asarray(obj[:])
 
-            h.visititems(visit)
+            h.visititems(visit_dataset)
     else:
         with netCDF4.Dataset(path) as h:
 
-            def visit(group):
+            def visit(group: Any) -> None:
                 for name in ("lat", "lon"):
                     if name in group.variables:
                         if name in result:
@@ -68,7 +103,7 @@ def _read(path: Path, independent: bool, field: str = "precipitation") -> tuple[
     else:
         with netCDF4.Dataset(path) as h:
 
-            def find(group):
+            def find(group: Any) -> Any:
                 if field in group.variables:
                     return group.variables[field]
                 for child in group.groups.values():
@@ -105,7 +140,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
     missing = len(expected - observed)
     extra = len(observed - expected)
     duplicates = len(timed) - len(observed)
-    result = [
+    result: list[dict] = [
         {
             "rule": "imerg.coverage",
             "status": "consistent" if not (missing or extra or duplicates) else "inconclusive",
@@ -137,9 +172,12 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             )
             return result
         try:
+            if not _time_matches(path, independent, stamp, stamp + timedelta(minutes=30)):
+                raise ValueError("Half-hour embedded time does not match filename")
             grid = _coordinates(path, independent)
-        except (ValueError, OSError) as exc:
-            result.append({"rule": "imerg.grid", "status": "inconclusive", "reason": str(exc), "details": {}})
+        except (ValueError, OSError, KeyError, OverflowError) as exc:
+            result[0]["status"] = "inconclusive"
+            result.append({"rule": "imerg.input", "status": "inconclusive", "reason": str(exc), "details": {}})
             return result
         if reference_grid is None:
             reference_grid = grid
@@ -173,6 +211,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             result.append({"rule": "imerg.accumulation", "status": "inconclusive", "reason": "Subset shapes differ.", "details": {}})
             return result
         valid = np.isfinite(values) & (values >= 0)
+        assert total is not None and counts is not None
         total += np.where(valid, values * 0.5, 0)
         counts += valid
         day = stamp.date().isoformat()
@@ -191,22 +230,27 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                     uncal_count = np.zeros(shape, dtype=np.int32)
                 raw_valid = np.isfinite(raw_values) & (raw_values >= 0)
                 uncal_total += np.where(raw_valid, raw_values * 0.5, 0)
+                assert uncal_count is not None
                 uncal_count += raw_valid
             except (ValueError, OSError):
                 uncal_available = False
+    assert total is not None and counts is not None and reference_grid is not None
     complete = counts == 1392
     daily_paths = [Path(p) for p in paths if "3IMERGDF" in Path(p).name]
     daily_matches = 0
     daily_comparable = 0
     daily_max_error = 0.0
     for daily in daily_paths:
-        stamp = _STAMP.search(daily.name)
-        if stamp is None or stamp.group(2) != "000000" or "V07" not in daily.name:
+        daily_stamp = _STAMP.search(daily.name)
+        if daily_stamp is None or daily_stamp.group(2) != "000000" or "V07" not in daily.name:
             continue
-        day = "2024-02-" + stamp.group(1)
+        day = "2024-02-" + daily_stamp.group(1)
         if day not in daily_totals:
             continue
         try:
+            date = datetime.fromisoformat(day).replace(tzinfo=UTC)
+            if not _time_matches(daily, independent, date, date + timedelta(days=1)):
+                continue
             grid = _coordinates(daily, independent)
             values, units = _read(daily, independent)
             if not all(np.array_equal(a, b) for a, b in zip(reference_grid, grid, strict=True)):
@@ -220,18 +264,18 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                 factor = 1.0
             else:
                 continue
-            valid = (daily_counts[day] == 48) & np.isfinite(values)
+            valid = (daily_counts[day] == 48) & np.isfinite(values) & (values >= 0)
             residual = daily_totals[day][valid] - values[valid] * factor
             daily_matches += 1
             daily_comparable += int(valid.sum())
             if residual.size:
                 daily_max_error = max(daily_max_error, float(np.max(np.abs(residual))))
-        except (OSError, ValueError):
+        except (OSError, ValueError, KeyError, OverflowError):
             continue
     result.append(
         {
             "rule": "imerg.daily_diagnostic",
-            "status": "exploratory" if daily_matches else "unavailable",
+            "status": "exploratory" if daily_comparable else "unavailable",
             "reason": "Daily aggregation diagnostic requires matching versions and valid grids.",
             "units": "mm",
             "details": {
@@ -245,7 +289,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
     result.append(
         {
             "rule": "imerg.accumulation",
-            "status": "exploratory",
+            "status": "exploratory" if complete.any() else "unavailable",
             "reason": "Half-hour rates integrated over complete cells. Matching grid and calibration limits remain to be verified.",
             "units": "mm",
             "details": {
@@ -258,13 +302,15 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
     monthly = [Path(p) for p in paths if "3IMERGM" in Path(p).name and "202402" in Path(p).name]
     if len(monthly) == 1:
         try:
+            if not _time_matches(monthly[0], independent, start, datetime(2024, 3, 1, tzinfo=UTC)):
+                raise ValueError("Monthly embedded time does not match February 2024")
             grid = _coordinates(monthly[0], independent)
             if not all(np.array_equal(a, b) for a, b in zip(reference_grid, grid, strict=True)):
                 raise ValueError("Monthly grid coordinates differ from half-hour grid")
             values, units = _read(monthly[0], independent)
             if values.shape != total.shape or units.strip().lower() not in ("mm/hr", "mm/h", "mm hr-1", "mm h-1"):
                 raise ValueError("Monthly shape or units do not match the half-hour product")
-            valid = complete & np.isfinite(values)
+            valid = complete & np.isfinite(values) & (values >= 0)
             if values.shape not in ((70, 100), (100, 70)):
                 raise ValueError("Unexpected IMERG orientation")
             longitude_axis = 1 if values.shape[1] == 100 else 0
@@ -286,7 +332,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             result.append(
                 {
                     "rule": "imerg.monthly_diagnostic",
-                    "status": "exploratory",
+                    "status": "exploratory" if residual.size else "unavailable",
                     "reason": "Calibration ratio limits of 0.2 to 3 may legitimately cause differences.",
                     "units": "mm",
                     "details": {
@@ -296,7 +342,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                     },
                 }
             )
-            if uncal_available:
+            if uncal_available and uncal_count is not None and uncal_total is not None:
                 valid_ratio = valid & (uncal_count == 1392) & (uncal_total > 0) & (values >= 0)
                 gauge = values[valid_ratio] * 696
                 uncal = uncal_total[valid_ratio]
@@ -306,7 +352,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                 result.append(
                     {
                         "rule": "imerg.capped_ratio_diagnostic",
-                        "status": "exploratory",
+                        "status": "exploratory" if error.size else "unavailable",
                         "reason": "Reconstruction assumes precipitationUncal is the documented pre-gauge input.",
                         "units": "mm",
                         "details": {
@@ -325,7 +371,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                         "details": {},
                     }
                 )
-        except (ValueError, OSError) as exc:
+        except (ValueError, OSError, KeyError, OverflowError) as exc:
             result.append({"rule": "imerg.monthly_diagnostic", "status": "inconclusive", "reason": str(exc), "details": {}})
     else:
         result.append(

@@ -2,10 +2,13 @@
 
 import re
 from pathlib import Path
+from typing import Any
 
 import h5py
 import netCDF4
 import numpy as np
+
+from .scalars import scalar
 
 
 def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
@@ -28,7 +31,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             ]
         if independent:
             # h5py does not perform NetCDF packing automatically.
-            def decode(v, values):
+            def decode(v: Any, values: Any) -> np.ndarray:
                 raw = np.asarray(values)
                 result = raw.astype(float)
                 if "_FillValue" in v.attrs:
@@ -41,10 +44,10 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                 )
         else:
 
-            def decode(v, values):
+            def decode(v: Any, values: Any) -> np.ndarray:
                 return np.asarray(np.ma.asarray(values, dtype=float).filled(np.nan), dtype=float)
 
-        def read_block(variable, start):
+        def read_block(variable: Any, start: int) -> np.ndarray:
             sl = slice(start, start + 256)
             if independent:
                 return decode(variable, variable[sl])
@@ -58,10 +61,26 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                 valid, raw.astype("f8") * float(getattr(variable, "scale_factor", 1)) + float(getattr(variable, "add_offset", 0)), np.nan
             )
 
-        def scalar(name):
-            return float(np.asarray(rad[name][()]).item())
+        names = ("kappa0",) if band <= 6 else ("planck_fk1", "planck_fk2", "planck_bc1", "planck_bc2")
+        coefficients = {}
+        for name in names:
+            value = scalar(rad[name], independent) if name in (rad if independent else rad.variables) else None
+            if value is not None:
+                coefficients[name] = float(value)
+        if len(coefficients) != len(names) or any(coefficients[name] <= 0 for name in names if name != "planck_bc1"):
+            return [
+                dict(
+                    rule="imagery.transform",
+                    status="unavailable",
+                    reason="Calibration coefficients are missing or invalid.",
+                    details={"band": band},
+                )
+            ]
 
-        def attr(v, name, default=None):
+        def coefficient_value(name: str) -> float:
+            return coefficients[name]
+
+        def attr(v: Any, name: str, default: Any = None) -> Any:
             attrs = v.attrs if independent else {name: getattr(v, name)} if hasattr(v, name) else {}
             value = attrs.get(name, default)
             return np.asarray(value).item() if value is not None and np.asarray(value).size == 1 else value
@@ -71,8 +90,8 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
                 if attr(rad[axis], key) != attr(image[axis], key):
                     return [dict(rule="imagery.transform", status="inconclusive", reason="Grid scaling differs.", details={"band": band})]
 
-        def coefficient(key, direction):
-            value = scalar(key)
+        def coefficient(key: str, direction: int) -> float:
+            value = coefficient_value(key)
             return float(np.nextafter(np.float32(value), np.float32(direction * np.inf)))
 
         input_step = abs(float(attr(a, "scale_factor", 1))) if np.issubdtype(a.dtype, np.integer) else 0.0
@@ -83,13 +102,16 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             bv = read_block(b, start)
             with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
                 if band <= 6:
-                    predicted = scalar("kappa0") * av
+                    predicted = coefficient_value("kappa0") * av
                 elif independent:
-                    predicted = (scalar("planck_fk2") / (np.log(av + scalar("planck_fk1")) - np.log(av)) - scalar("planck_bc1")) / scalar(
-                        "planck_bc2"
-                    )
+                    predicted = (
+                        coefficient_value("planck_fk2") / (np.log(av + coefficient_value("planck_fk1")) - np.log(av))
+                        - coefficient_value("planck_bc1")
+                    ) / coefficient_value("planck_bc2")
                 else:
-                    predicted = (scalar("planck_fk2") / np.log1p(scalar("planck_fk1") / av) - scalar("planck_bc1")) / scalar("planck_bc2")
+                    predicted = (
+                        coefficient_value("planck_fk2") / np.log1p(coefficient_value("planck_fk1") / av) - coefficient_value("planck_bc1")
+                    ) / coefficient_value("planck_bc2")
             eligible = np.isfinite(predicted) & np.isfinite(bv) & (av > 0)
             for source in (rad, image):
                 if "DQF" in (source if independent else source.variables):
@@ -110,7 +132,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
             with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
                 low_input, high_input = av - input_step / 2, av + input_step / 2
 
-                def transform(v, direction):
+                def transform(v: np.ndarray, direction: int) -> np.ndarray:
                     if band <= 6:
                         return coefficient("kappa0", direction) * v
                     return (

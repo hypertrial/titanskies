@@ -32,6 +32,19 @@ LABELS = {
 }
 
 
+def comparable_core_checks(checks: list[dict], product: str, rule: str) -> list[dict]:
+    """Only show numeric comparisons with independent agreement in core figures."""
+    return [
+        c
+        for c in checks
+        if c["product"] == product
+        and c["rule"] == rule
+        and c["phase"] != "expansion"
+        and c.get("agreement") is True
+        and c.get("status") in ("consistent", "exploratory", "contradiction")
+    ]
+
+
 def report(folder: Path, records: list[dict], summary: dict) -> dict:
     """Write an offline report and flat, typed exports without interpreting anomalies as defects."""
     out, results = folder / "report", folder / "results"
@@ -156,7 +169,7 @@ def report(folder: Path, records: list[dict], summary: dict) -> dict:
             )
 
     def options(vals: Any) -> str:
-        return "".join(f'<option value="{esc(v)}">{esc(v)}</option>' for v in sorted(v for v in vals if v))
+        return "".join(f'<option value="{esc(v)}">{esc(v)}</option>' for v in sorted({v for v in vals if v}))
 
     coverage = "".join(
         f"<tr><td>{esc(LABELS[p])}</td><td>{counts[p].get('done', 0)}</td><td>{esc(summary.get('targets', {}).get(p, '—'))}</td><td>{sum(v for k, v in counts[p].items() if k != 'done')}</td><td>{expansions[p]}</td></tr>"  # noqa: E501
@@ -185,7 +198,7 @@ def report(folder: Path, records: list[dict], summary: dict) -> dict:
     from .findings import pages, timeline
 
     headline = "".join(f"<li>{esc(text)}</li>" for text in product_findings([r for r in records if r.get("phase") != "expansion"]))
-    document = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Satellite Verification Pilot</title><style>body{{overflow-wrap:anywhere;font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#172333}}table{{border-collapse:collapse;width:100%;font-size:.9rem}}td,th{{border-bottom:1px solid #ccc;text-align:left;padding:.5rem;overflow-wrap:anywhere}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}select,input{{max-width:90%;margin:.4rem;padding:.4rem}}.scroll{{overflow:auto}}[hidden]{{display:none}}</style></head><body><h1>Satellite Verification Pilot</h1><p>{"Complete" if summary.get("complete") else "Partial"} study. Observation counts and individual comparison counts are reported separately. A discrepancy does not establish its cause or an operational impact.</p><h2>Core Findings</h2><ul>{headline}</ul><p><a href="Figures.pdf">Figures</a> · <a href="Executive-Summary.pdf">Decision Summary</a> · <a href="Technical-Report.pdf">Technical Report</a></p><h2>Observation Coverage</h2><div class="scroll"><table><thead><tr><th>Product</th><th>Completed</th><th>Target</th><th>Other States</th><th>Expansion Completed</th></tr></thead><tbody>{coverage}</tbody></table></div><p>Comparison outcomes {esc(dict(status))}. Source access issues {errors}.</p>{rank_html}<h2>Evidence and Results</h2><p>Run <code>.venv/bin/python scripts/research.py pilot verify</code> to check retained evidence. Individual detail shows filenames and hashes. An evicted input may require reacquisition.</p><label>Product <select id="product"><option value="">All Products</option>{options(r.get("product") for r in records)}</select></label><label>Phase <select id="phase"><option value="">All Phases</option>{options(r.get("phase") for r in records)}</select></label><label>Outcome <select id="status"><option value="">All Outcomes</option>{options([*(c.get("status") for c in checks), *(r.get("state") for r in records if not r.get("checks"))])}</select></label><label>Search <input id="search" type="search" placeholder="Filename, ID, or rule"></label><button id="prev">Previous</button><button id="next">Next</button><span id="page"></span><div class="scroll"><table><thead><tr><th>Product</th><th>Phase</th><th>Outcome</th><th>Comparison</th><th>Observation ID</th></tr></thead><tbody id="records"></tbody></table></div><script>const source={data}; const fields=['product','phase','status']; let page=0; function filter(reset=false){{if(reset)page=0;const matches=source.filter(row=>{{return !fields.some(f=>document.getElementById(f).value && !row.includes('data-'+f+'=\"'+document.getElementById(f).value+'\"')) && row.toLowerCase().includes(document.getElementById('search').value.toLowerCase())}});const pages=Math.max(1,Math.ceil(matches.length/100));page=Math.min(page,pages-1);document.getElementById('records').innerHTML=matches.slice(page*100,page*100+100).join('');document.getElementById('page').textContent=` Page ${{page+1}} of ${{pages}} (${{matches.length}} comparisons) `;}} fields.forEach(f=>document.getElementById(f).addEventListener('change',()=>filter(true)));document.getElementById('search').addEventListener('input',()=>filter(true));document.getElementById('prev').onclick=()=>{{page=Math.max(0,page-1);filter()}};document.getElementById('next').onclick=()=>{{page++;filter()}};filter();</script></body></html>"""  # noqa: E501
+    document = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Satellite Verification Pilot</title><style>body{{overflow-wrap:anywhere;font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#172333}}table{{border-collapse:collapse;width:100%;font-size:.9rem}}td,th{{border-bottom:1px solid #ccc;text-align:left;padding:.5rem;overflow-wrap:anywhere}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}select,input{{max-width:90%;margin:.4rem;padding:.4rem}}.scroll{{overflow:auto}}[hidden]{{display:none}}</style></head><body><h1>Satellite Verification Pilot</h1><p>{"Complete" if summary.get("complete") else "Partial"} study. Observation counts and individual comparison counts are reported separately. A discrepancy does not establish its cause or an operational impact.</p><h2>Core Findings</h2><ul>{headline}</ul><p><a href="Figures.pdf">Figures</a> · <a href="Executive-Summary.pdf">Decision Summary</a> · <a href="Technical-Report.pdf">Technical Report</a></p><h2>Observation Coverage</h2><div class="scroll"><table><thead><tr><th>Product</th><th>Completed</th><th>Target</th><th>Other States</th><th>Expansion Completed</th></tr></thead><tbody>{coverage}</tbody></table></div><p>Comparison outcomes {esc(dict(status))}. Source access issues {errors}.</p>{rank_html}<h2>Evidence and Results</h2><p>Run <code>.venv/bin/python scripts/research.py pilot verify</code> to check retained evidence. Individual detail shows filenames and hashes. An evicted input may require reacquisition.</p><label>Product <select id="product"><option value="">All Products</option>{options(r.get("product") for r in records)}</select></label><label>Phase <select id="phase"><option value="">All Phases</option>{options(r.get("phase") for r in records)}</select></label><label>Outcome <select id="status"><option value="">All Outcomes</option>{options([*(c.get("status") for c in checks), *(r.get("state") for r in records if not r.get("checks"))])}</select></label><label>Search <input id="search" type="search" placeholder="Filename, ID, or rule"></label><button id="prev">Previous</button><button id="next">Next</button><span id="page"></span><div class="scroll"><table><thead><tr><th>Product</th><th>Phase</th><th>Outcome</th><th>Comparison</th><th>Observation ID</th></tr></thead><tbody id="records"></tbody></table></div><script>const source={data}; const fields=['product','phase','status']; const controls=Object.fromEntries(fields.map(f=>[f,document.getElementById(f)])); const search=document.getElementById('search'); const table=document.getElementById('records'); const pageLabel=document.getElementById('page'); let page=0, matches=source; function show(){{const pages=Math.max(1,Math.ceil(matches.length/100));page=Math.min(page,pages-1);table.innerHTML=matches.slice(page*100,page*100+100).join('');pageLabel.textContent=` Page ${{page+1}} of ${{pages}} (${{matches.length}} result rows) `;}} function filter(){{page=0;const selected=fields.map(f=>[f,controls[f].value]).filter(([,v])=>v);const query=search.value.toLowerCase();matches=source.filter(row=>selected.every(([f,v])=>row.includes('data-'+f+'="'+v+'"')) && (!query || row.toLowerCase().includes(query)));show();}} fields.forEach(f=>controls[f].addEventListener('change',filter));search.addEventListener('input',filter);document.getElementById('prev').onclick=()=>{{page=Math.max(0,page-1);show()}};document.getElementById('next').onclick=()=>{{page++;show()}};show();</script></body></html>"""  # noqa: E501
     (out / "index.html").write_text(document, encoding="utf-8")
 
     def number(value: Any) -> float | None:
@@ -210,7 +223,7 @@ def report(folder: Path, records: list[dict], summary: dict) -> dict:
         timeline(pdf, records)
         for p in PRODUCTS:
             rule, xlabel, ylabel, unit = chart_rules[p]
-            selected = [c for c in checks if c["product"] == p and c["rule"] == rule]
+            selected = comparable_core_checks(checks, p, rule)
             points: list[tuple[Any, Any, Any]] = []
             for c in selected:
                 details = json.loads(c["details"])
@@ -253,7 +266,7 @@ def report(folder: Path, records: list[dict], summary: dict) -> dict:
             fig.text(
                 0.1,
                 0.01,
-                f"Rule: {rule} • {len(points)} comparable records / {len(selected)} checks. Exploratory unless independently proved.",
+                f"Rule: {rule} • {len(points)} plotted / {len(selected)} independently agreed core checks. Exploratory unless proved.",
                 fontsize=7,
             )
             fig.tight_layout(rect=(0, 0.04, 1, 1))

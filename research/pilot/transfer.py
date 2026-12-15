@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sqlite3
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -148,7 +150,10 @@ def fetch(folder: Path, url: str, cap: int, *, limit: int = INITIAL, output: Pat
 def source_path(folder: Path, name: str) -> Path:
     if not name or Path(name).name != name or name in {".", ".."}:
         raise ValueError("Invalid source name")
-    return folder / "archive" / hashlib.sha256(name.encode()).hexdigest()[:2] / name
+    path = folder / "archive" / hashlib.sha256(name.encode()).hexdigest()[:2] / name
+    if any(part.is_symlink() for part in (folder, path.parent.parent, path.parent, path)):
+        raise Blocked("Archive link rejected")
+    return path
 
 
 def room(folder: Path, needed: int, active: Any = ()) -> None:
@@ -160,6 +165,8 @@ def room(folder: Path, needed: int, active: Any = ()) -> None:
         if used + needed <= RETAIN:
             return
         rows = db.execute("select name,sha,size from files where resident and done and not protected order by rowid").fetchall()
+        if used + needed - RETAIN > sum(size for name, _, size in rows if name not in active and name.startswith("OR_")):
+            raise Blocked("Retained pilot allowance exhausted")
         for name, h, size in rows:
             if name in active or not name.startswith("OR_"):
                 continue
@@ -174,19 +181,63 @@ def room(folder: Path, needed: int, active: Any = ()) -> None:
     raise Blocked("Retained pilot allowance exhausted")
 
 
+def check_import(original: Path, expected: str, cap: int) -> None:
+    if original.is_symlink() or not original.is_file() or original.stat().st_size > cap:
+        raise Blocked("Local source missing or oversized")
+    if sha(original) != expected:
+        raise Blocked("Source bytes changed")
+    sidecar = original.with_name(original.name + ".sha256")
+    if sidecar.is_symlink():
+        raise Blocked("Local checksum link rejected")
+    if sidecar.exists():
+        if (
+            not sidecar.is_file()
+            or sidecar.stat().st_size > 1024
+            or (sidecar.read_bytes().split() or [b""])[0].lower() != expected.encode()
+        ):
+            raise Blocked("Local checksum mismatch")
+
+
+def validate_container(path: Path, name: str) -> None:
+    """Reject unreadable provider inputs before binding a frozen name to its bytes."""
+    try:
+        suffix = Path(name).suffix.lower()
+        if suffix == ".json":
+            if not isinstance(json.loads(path.read_bytes()), dict):
+                raise ValueError
+        elif suffix in (".tif", ".tiff"):
+            import tifffile
+
+            with tifffile.TiffFile(path) as tif:
+                if not tif.pages or not tif.pages[0].shape:
+                    raise ValueError
+        elif suffix in (".nc", ".nc4"):
+            import h5py
+
+            with h5py.File(path, "r") as h:
+                if not len(h):
+                    raise ValueError
+        else:
+            raise ValueError
+    except (OSError, ValueError, IndexError, TypeError) as exc:
+        raise Blocked("Unreadable provider input") from exc
+
+
 def obtain(folder: Path, asset: dict[str, Any], limit: int = INITIAL, import_dir: Path | None = None) -> str:
     name = asset["name"]
     path = source_path(folder, name)
     with connect(folder) as db:
         row = db.execute("select sha,size from files where name=?", (name,)).fetchone()
-    if path.is_symlink() or path.parent.is_symlink() or path.parent.parent.is_symlink():
-        raise Blocked("Archive link rejected")
     if row and path.exists():
         if path.stat().st_size != row[1] or sha(path) != row[0]:
             raise Blocked("Cached input failed integrity check")
+        if import_dir and (import_dir / name).exists():
+            check_import(import_dir / name, row[0], asset["size"])
         return row[0]
     path.parent.mkdir(exist_ok=True, parents=True)
-    temp = path.with_suffix(path.suffix + ".part")
+    fd, filename = tempfile.mkstemp(dir=path.parent, suffix=".part")
+    os.close(fd)
+    temp = Path(filename)
     try:
         if import_dir:
             import shutil
@@ -200,11 +251,7 @@ def obtain(folder: Path, asset: dict[str, Any], limit: int = INITIAL, import_dir
         size = temp.stat().st_size
         h = sha(temp)
         if import_dir:
-            sidecar = original.with_name(name + ".sha256")
-            if sidecar.exists() and (
-                sidecar.is_symlink() or sidecar.stat().st_size > 1024 or (sidecar.read_text().strip().split() or [""])[0].lower() != h
-            ):
-                raise Blocked("Local checksum mismatch")
+            check_import(original, h, asset["size"])
         if row and h != row[0]:
             raise Blocked("Source bytes changed")
         if asset.get("etag") and size != asset["size"]:
@@ -214,10 +261,14 @@ def obtain(folder: Path, asset: dict[str, Any], limit: int = INITIAL, import_dir
             with temp.open("rb") as f:
                 if hashlib.file_digest(f, "md5").hexdigest() != checksum.lower():
                     raise Blocked("Source checksum mismatch")
-        with temp.open("rb") as f:
-            magic = f.read(8)
-        if not magic.startswith((b"\x89HDF", b"CDF", b"II", b"MM", b"{")):
-            raise Blocked("Unexpected file type")
+        if asset.get("sat"):
+            with temp.open("rb") as f:
+                if not f.read(8).startswith((b"\x89HDF", b"CDF")):
+                    raise Blocked("Unexpected GOES file type")
+        else:
+            validate_container(temp, name)
+        if not row and path.exists() and sha(path) != h:
+            raise Blocked("Unregistered archive file differs from the source")
         temp.replace(path)
         with connect(folder) as db:
             db.execute("insert into files values(?,?,?,0,0,1) on conflict(name) do update set resident=1", (name, h, size))

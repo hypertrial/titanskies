@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 import h5py
 import netCDF4
@@ -9,12 +10,12 @@ import numpy as np
 from pyproj import CRS, Transformer
 
 
-def _read(path, names, independent):
+def _read(path: Path, names: set[str], independent: bool) -> tuple[dict, dict]:
     if independent:
         with h5py.File(path, "r") as f:
             found = {}
 
-            def visit(key, obj):
+            def visit_dataset(key: str, obj: Any) -> None:
                 if isinstance(obj, h5py.Dataset) and key.rsplit("/", 1)[-1] in names:
                     name = key.rsplit("/", 1)[-1]
                     if name in found:
@@ -28,14 +29,14 @@ def _read(path, names, independent):
                     a += float(np.asarray(obj.attrs.get("add_offset", 0)).flat[0])
                     found[name] = a
 
-            f.visititems(visit)
+            f.visititems(visit_dataset)
             proj = f.get("goes_imager_projection")
             attrs = dict(proj.attrs) if proj is not None else {}
             return found, attrs
     with netCDF4.Dataset(path) as f:
         found = {}
 
-        def visit(group):
+        def visit(group: Any) -> None:
             for name in names:
                 if name in group.variables:
                     if name in found:
@@ -116,7 +117,7 @@ def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
     classes = goes["Mask"][rr, cc]
     eligible = np.isin(quality, [0, 1])
     fire = np.isin(classes, [10, 11, 12, 13, 14, 15, 30, 31, 32, 33, 34, 35])
-    pairs = {}
+    pairs: dict[tuple[int, int], list[float]] = {}
     if "FP_power" in viirs and "Power" in goes and viirs["FP_power"].size == valid.size:
         for i, j, power in zip(rr[eligible & fire], cc[eligible & fire], viirs["FP_power"].ravel()[valid][eligible & fire], strict=True):
             pairs.setdefault((i, j), []).append(power)
