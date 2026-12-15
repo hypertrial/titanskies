@@ -68,3 +68,5 @@ Keep at least 40 GiB free. The local non-fire budget is 40 GiB and the configure
 ```
 
 The example path stands for an existing empty directory on a selected external drive. The benchmark measures a synthetic inventory and resumed checkpoint. It contributes zero real comparisons. The external runner requires a validated May snapshot, a verified archive and enough room for the next stage. Full backfill covers GOES-16 through GOES-19 up to the last complete UTC day. It is resumable at monthly boundaries and inside a month. Recent refresh is a foreground command. Repetition stops when that command stops. No scheduler is installed. See [storage](storage.md) and [history](history.md) for operating details.
+
+See [Local Rollout Audit](ROLLOUT_AUDIT.md) for the separately versioned follow-up and its battery policy.
