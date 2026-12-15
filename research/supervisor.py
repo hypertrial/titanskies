@@ -5,7 +5,7 @@ import signal
 import subprocess
 import sys
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, Never
 
 from . import storage
 from .protocol import ROOT
@@ -32,7 +32,23 @@ LONG_COMMANDS = frozenset(
 )
 
 
+def _cancel(signum: int, frame: Any) -> Never:
+    raise SystemExit(128 + signum)
+
+
 def watch(child: Any) -> int:
+    """Translate terminal closure and termination into a normal cleanup path."""
+    saved = {sig: signal.getsignal(sig) for sig in (signal.SIGTERM, signal.SIGHUP)}
+    try:
+        for sig in saved:
+            signal.signal(sig, _cancel)
+        return _watch(child)
+    finally:
+        for sig, handler in saved.items():
+            signal.signal(sig, handler)
+
+
+def _watch(child: Any) -> int:
     """The child owns a new session. Never signal the caller's process group."""
     paused = False
     try:
