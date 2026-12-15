@@ -27,6 +27,9 @@ def examples(rows: list[dict]) -> list[dict]:
     for r in eligible:
         if r["cohort"] == "pilot" and (r["gap"] == 1 or (r["gap"] > 0 and r["qc_reported"] != "compatible")):
             chosen[r["name"]] = r
+    # Preserve conflicting channels from the same acquisition, not just the largest one.
+    for row in sorted((r for r in eligible if r["conflicts"]), key=lambda r: (-r["max_difference_m_s"], r["name"]))[:12]:
+        chosen[row["name"]] = row
     # Include large pre-transition gaps, even when duplicates also remain visible.
     anomalies = sorted((r for r in eligible if r["cohort"] == "before" and r["gap"] > 0), key=lambda r: (-r["gap"], r["name"]))[:6]
     for anomaly in anomalies:
@@ -135,6 +138,13 @@ def estimates(rows: list[dict]) -> dict:
         ),
         limitations=limitations,
         pilot=pilot,
+        phase_versions=analysis.groups([r for r in rows if r["phase"] != "discovery"], ("phase", "sat", "version")),
+        conflict_examples=[
+            {k: r[k] for k in ("name", "phase", "cohort", "conflicts", "max_difference_m_s", "grid_max", "start")}
+            for r in rows
+            if analysis.comparable(r) and r["conflicts"]
+        ],
+        quarantines=dict(Counter(r["error"] for r in rows if r["state"] == "quarantined")),
         periods=periods,
         extremes=[
             {k: r[k] for k in ("name", "version", "cohort", "stored", "reported", "gap", "duplicate_groups", "formal")}
@@ -180,9 +190,36 @@ def technical(out: Path, summary: dict) -> None:
         "would support that explanation. Exact processing order, tie-breaking and the provenance of any "
         "unreported vectors require direct evidence.",
         "",
+        "## Duplicate Keys and Different Vectors",
+        "",
+        "The following observations include different speed or direction at the same published position and pressure. "
+        "Three bands at the same time count as three files and one acquisition. "
+        "Removing even identical rows can change a cell average by changing the weight of a location.",
+        "",
+        "| File | Phase | Groups | Largest Vector Difference (m/s) | Largest Simulated 0.5° Cell Change (m/s) |",
+        "|---|---|---:|---:|---:|",
+        *[
+            f"| `{r['name']}` | {r['phase']} | {r['conflicts']} | {r['max_difference_m_s']:.5g} | {r['grid_max']} |"
+            for r in summary["conflict_examples"][:50]
+        ],
+        "",
+        "## Count Results by Observed Product Version",
+        "",
+        "| Phase | Satellite | Version | Eligible | Surpluses | Files with Duplicates | Quality Fractions Fit Only Reported¹ |",
+        "|---|---|---|---:|---:|---:|---:|",
+        *[
+            f"| {r['phase']} | {r['sat']} | {r['version']} | {r['eligible']} | {r['surplus']} | {r['duplicates']} | "
+            f"{r['qc_reported_only']} |"
+            for r in summary["phase_versions"]
+            if r["eligible"]
+        ],
+        "",
+        "¹ Positive gaps whose reported population fits all binary32 fractions and whose retained population cannot do so "
+        "under the exhaustive-category interpretation.",
+        "",
         "## Largest Surpluses Before the Scheduled Change",
         "",
-        "These examples merit separate review. They precede the scheduled release, so the release alone cannot explain them.",
+        "Examine these observations separately because they predate the scheduled release.",
         "",
         *[
             f"- `{r['name']}` ({r['version']}) reports {r['reported']:,} and stores {r['stored']:,} good winds."

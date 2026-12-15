@@ -54,7 +54,7 @@ def expand(root: Path) -> dict:
             if row["phase"] != "screen" or row["state"] != "done" or not meta["latest"]:
                 continue
             for reason in reasons(meta, unpack(row)):
-                key = (reason, meta["sat"])
+                key = (reason, meta["sat"], meta["band"] if reason == "conflict" else "")
                 incumbent = triggers[key].get(row["day"])
                 if not incumbent or digest([SEED, row["name"]]) < digest([SEED, incumbent["name"]]):
                     triggers[key][row["day"]] = meta
@@ -67,7 +67,7 @@ def expand(root: Path) -> dict:
         proposed: list[dict] = []
         skipped: Counter[str] = Counter()
         failures = []
-        for (reason, sat), days in sorted(triggers.items()):
+        for (reason, sat, _channel), days in sorted(triggers.items()):
             for day in sorted(days, key=lambda d: digest([SEED, d]))[:3]:
                 r = days[day]
                 hour = int(r["start"][7:9])

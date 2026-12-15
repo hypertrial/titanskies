@@ -208,6 +208,15 @@ def render(out: Path, summary: dict, rows: list[dict]) -> None:
                 f"{phase.capitalize()} {period} October 3. {surplus:,} of {len(subset):,} files had a count surplus, "
                 f"{duplicates:,} had duplicate groups and {conflicting:,} groups contained different winds."
             )
+    for phase in ("screen", "confirm"):
+        conflicts_in_phase = [r for r in summary.get("conflict_examples", []) if r["phase"] == phase]
+        if conflicts_in_phase:
+            maximum = max(r["max_difference_m_s"] for r in conflicts_in_phase)
+            times = len({r["start"] for r in conflicts_in_phase})
+            highlights.append(
+                f"The {phase} set contained different winds at identical keys in {len(conflicts_in_phase)} "
+                f"files across {times} distinct start times. The largest vector difference was {maximum:.3f} m/s."
+            )
     overview = (
         f"The study is {status.lower()}. {len(done):,} files analyzed, "
         f"{len(eligible):,} eligible for the primary comparison. " + " ".join(highlights)
@@ -305,7 +314,9 @@ keys.forEach(k=>document.getElementById(k).addEventListener('change',update));up
     fig.text(0.08, 0.93, text, va="top", fontsize=min(10, 480 / max(1, len(text.splitlines()))))
     fig.savefig(out / "Decision Summary.pdf")
     plt.close(fig)
-    examples = "\n".join(f"- {x}" for x in summary.get("examples", [])[:6]) or "- No examples supplied."
+    names = [r["name"] for r in summary.get("conflict_examples", [])[:3]] + [r["name"] for r in summary.get("extremes", [])[:2]]
+    names = [name for name in names if name in summary.get("examples", [])]
+    examples = "\n".join(f"- {x}" for x in list(dict.fromkeys(names + summary.get("examples", [])))[:7]) or "- No examples supplied."
     (out / "NOAA Briefing - Unsent.md").write_text(
         "# Atmospheric Wind Investigation\n\nDRAFT — UNSENT\n\n"
         + overview
