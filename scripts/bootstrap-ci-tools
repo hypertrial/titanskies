@@ -4,7 +4,11 @@ set -eu
 cd "$(dirname "$0")/.."
 
 npm ci
-uv sync --frozen --all-extras
+if [ "${MINIMAL_CI:-}" = true ]; then
+  uv sync --frozen --extra dev
+else
+  uv sync --frozen --all-extras
+fi
 
 if ! command -v gitleaks >/dev/null 2>&1; then
   version=8.30.1

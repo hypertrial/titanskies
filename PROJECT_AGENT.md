@@ -74,8 +74,12 @@ Wrappers (do not rewrite without a dedicated ticket):
 - Fast: `npm test`, `npm run lint`, `npm run typecheck`
 - Completion: also `npm run build`
 
-Pull requests and `main` run `scripts/verify-checks` only. Weekly `heavy.yml`,
-or a manual dispatch of it, runs Playwright e2e and the container smokes.
+Pull requests and pushes to `main` run one lightweight `checks` job with the
+production dependency audit, public and secret checks, TypeScript, Vitest and
+focused workflow, fire contract, hourly ingestion, cron and budget tests.
+Run `scripts/verify-checks` before pushing. Manual CI and the weekly or manually
+dispatched hosted Heavy workflow run that command plus the research suite.
+Heavy also runs Playwright e2e and the container smokes.
 `npm run verify:release` remains the public-release gate and starts only when
 `release.yml` is dispatched on the annotated tag. Additional completion
 checks named by those workflows include:

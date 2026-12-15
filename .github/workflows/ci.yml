@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -23,5 +23,25 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - run: ./scripts/verify-checks
-      - run: ./scripts/run_python.sh -m pytest tests/research -q
+        env:
+          MINIMAL_CI: ${{ github.event_name != 'workflow_dispatch' }}
+      - name: Check public files, dependencies and secrets
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          npm run audit:prod
+          npm run check:public
+          gitleaks git --redact --log-opts="--all"
+      - name: Check dashboard and hourly publication
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          npm run typecheck
+          npm test
+          ./scripts/run_python.sh -m pytest -q \
+            tests/python/test_workflows.py tests/python/test_ci_bootstrap.py \
+            tests/python/fire/test_contract.py tests/python/fire/test_hourly.py \
+            tests/python/test_fire_budget.py tests/python/test_fire_cron.py
+      - name: Run full checks on demand
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          ./scripts/verify-checks
+          ./scripts/run_python.sh -m pytest tests/research -q

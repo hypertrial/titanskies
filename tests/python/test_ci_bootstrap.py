@@ -51,6 +51,7 @@ def _bootstrap_environment(tmp_path: Path, system: str, machine: str) -> tuple[d
     )
     env = {
         **os.environ,
+        "MINIMAL_CI": "false",
         "FAKE_LOG": str(log),
         "GITHUB_PATH": str(github_path),
         "PATH": f"{fake_bin}:/bin:/usr/bin",
@@ -89,6 +90,7 @@ def test_ci_bootstrap_selects_and_checks_exact_archive(tmp_path: Path, system: s
 
     assert result.returncode == 0, result.stderr
     commands = log.read_text(encoding="utf-8")
+    assert "uv sync --frozen --all-extras" in commands
     assert f"/v8.30.1/{archive}" in commands
     assert f"{checksum}  {tmp_path / 'runner-temp/titanskies-tools' / archive}" in commands
     assert "tar -xzf" in commands
@@ -117,3 +119,13 @@ def test_ci_bootstrap_rejects_unsupported_runner_before_download(tmp_path: Path)
     assert result.returncode != 0
     assert "Unsupported Gitleaks bootstrap platform" in result.stderr
     assert "curl " not in log.read_text(encoding="utf-8")
+
+
+def test_minimal_ci_installs_only_core_and_dev(tmp_path: Path) -> None:
+    env, log, _ = _bootstrap_environment(tmp_path, "Linux", "x86_64")
+    env.update(MINIMAL_CI="true", SKIP_PLAYWRIGHT="1", SKIP_DOCKER="1")
+    subprocess.run([str(SCRIPT)], cwd=ROOT, env=env, check=True)
+    commands = log.read_text()
+    assert "uv sync --frozen --extra dev" in commands
+    assert "--all-extras" not in commands
+    assert "npx playwright" not in commands and "docker info" not in commands

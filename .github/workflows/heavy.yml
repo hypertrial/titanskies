@@ -34,6 +34,8 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           playwright: "true"
+      - run: ./scripts/verify-checks
+      - run: ./scripts/run_python.sh -m pytest tests/research -q
       - run: ./scripts/verify-web
 
   containers:

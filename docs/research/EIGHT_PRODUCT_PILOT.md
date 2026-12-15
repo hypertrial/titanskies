@@ -73,4 +73,4 @@ Core figures include independently agreed comparable results only. Empty or inco
 
 ## Validation
 
-Run `scripts/verify-fast`, `.venv/bin/python -m pytest tests/research -q`, `.venv/bin/python -m mypy research/pilot`, `.venv/bin/ruff check research/pilot tests/research/test_pilot*.py` and the two offline replay commands. Tests use synthetic inputs and require no NASA or USGS account. CI also runs `scripts/verify-checks`.
+Run `scripts/verify-fast`, `.venv/bin/python -m pytest tests/research -q`, `.venv/bin/python -m mypy research/pilot`, `.venv/bin/ruff check research/pilot tests/research/test_pilot*.py` and the two offline replay commands. Tests use synthetic inputs and require no NASA or USGS account. Manual CI and the weekly hosted Heavy workflow run `scripts/verify-checks` and the research suite. Routine PR and push checks skip research tests.

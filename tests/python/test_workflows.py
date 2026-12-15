@@ -27,12 +27,14 @@ def test_all_third_party_actions_are_pinned_to_full_commit_shas() -> None:
     assert all(re.fullmatch(r"[^@]+@[0-9a-f]{40}", action) for action in actions if not action.startswith("./"))
 
 
-def test_ci_is_the_fast_check_only() -> None:
+def test_ci_is_minimal_except_on_manual_dispatch() -> None:
     ci = _workflow("ci.yml")
     setup = (ROOT / ".github/actions/setup/action.yml").read_text(encoding="utf-8")
     assert "permissions:\n  contents: read\n" in ci
     assert "pull_request:" in ci and "branches: [main]" in ci
     assert "workflow_dispatch:" in ci
+    group = next(line for line in ci.splitlines() if line.strip().startswith("group:"))
+    assert "${{ github.event_name }}" in group and "${{ github.ref }}" in group
     assert "schedule:" not in ci
     assert "inputs:" not in ci
     assert "mac_label" not in ci
@@ -42,7 +44,22 @@ def test_ci_is_the_fast_check_only() -> None:
     assert ci.index("actions/checkout@") < ci.index("./.github/actions/setup")
     assert ci.count("runs-on:") == 1
     assert ci.count("actions/checkout@") == 1
-    assert ci.count("./scripts/verify-checks") == 1
+    routine, manual = ci.split("      - name: Run full checks on demand")
+    assert "MINIMAL_CI: ${{ github.event_name != 'workflow_dispatch' }}" in routine
+    assert routine.count("if: github.event_name != 'workflow_dispatch'") == 2
+    for command in ("npm run audit:prod", "npm run check:public", "gitleaks git", "npm run typecheck", "npm test", "test_fire_budget.py"):
+        assert command in routine
+    assert set(re.findall(r"tests/python/[\w/]+\.py", routine)) == {
+        "tests/python/test_workflows.py",
+        "tests/python/test_ci_bootstrap.py",
+        "tests/python/fire/test_contract.py",
+        "tests/python/fire/test_hourly.py",
+        "tests/python/test_fire_budget.py",
+        "tests/python/test_fire_cron.py",
+    }
+    assert "if: github.event_name == 'workflow_dispatch'" in manual
+    for command in ("./scripts/verify-checks", "pytest tests/research"):
+        assert command not in routine and command in manual
     assert "./scripts/verify-web" not in ci
     assert "./scripts/verify-containers" not in ci
     assert "./scripts/verify_release.sh" not in ci
@@ -75,7 +92,8 @@ def test_heavy_runs_web_and_containers_weekly_and_mac_only_when_dispatched() -> 
     assert heavy.count("./scripts/verify-web") == 1
     assert heavy.count("./scripts/verify-containers") == 1
     assert heavy.count("./scripts/verify_release.sh") == 1
-    assert "./scripts/verify-checks" not in heavy
+    assert heavy.count("./scripts/verify-checks") == 1
+    assert heavy.count("pytest tests/research") == 1
     assert "always() && !cancelled()" not in heavy
     assert "needs:" not in heavy
     assert "\n  verify-mac:\n" in heavy
