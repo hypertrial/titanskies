@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastReviewed": "2026-12-14",
+  "lastReviewed": "2026-12-15",
   "packages": {
     "colorama": {
       "license": "BSD-3-Clause",
@@ -29,6 +29,26 @@
     "z3-solver": {
       "license": "MIT",
       "source": "https://github.com/Z3Prover/z3/blob/master/LICENSE.txt"
+    },
+    "cycler": {
+      "license": "BSD-3-Clause",
+      "source": "cycler-0.12.1.dist-info/LICENSE"
+    },
+    "duckdb": {
+      "license": "MIT",
+      "source": "duckdb-2.0.1.dist-info/licenses/LICENSE"
+    },
+    "kiwisolver": {
+      "license": "BSD-3-Clause",
+      "source": "kiwisolver-1.5.1.dist-info/licenses/LICENSE"
+    },
+    "scipy": {
+      "license": "BSD-3-Clause",
+      "source": "scipy-1.18.1.dist-info/LICENSE.txt (project license, see wheel for bundled library notices)"
+    },
+    "matplotlib": {
+      "license": "LicenseRef-Matplotlib",
+      "source": "https://matplotlib.org/stable/project/license.html"
     }
   }
 }

@@ -24,3 +24,4 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: ./scripts/verify-checks
+      - run: ./scripts/run_python.sh -m pytest tests/research -q

@@ -24,6 +24,7 @@ OPEN_LICENSES = {
     "CC0-1.0",
     "ISC",
     "LGPL-3.0-or-later",
+    "LicenseRef-Matplotlib",  # Matplotlib-specific PSF-based license, see license-overrides.json.
     "MIT",
     "MIT-0",
     "MIT-CMU",
