@@ -18,7 +18,7 @@ test("demo presents empty, compatible, and contradictory results with reproducib
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 comparable scans");
   await expect(page.getByText("Synthetic demo", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText("No eligible measurements").first()).toBeVisible();
+  await expect(page.getByText("Latest example of this discrepancy")).toBeVisible();
   expect(requests.some(path => path.includes("/points-") || path.includes("/evidence-") || path.startsWith("/geo/"))).toBe(false);
 
   await selectScan(page, contradictory.scanStart);
@@ -43,7 +43,9 @@ test("demo presents empty, compatible, and contradictory results with reproducib
   await selectScan(page, compatible.scanStart);
   await expect(page.getByText("Consistent").first()).toBeVisible();
   await selectScan(page, empty.scanStart);
-  await expect(page.getByText("No eligible measurements").first()).toBeVisible();
+  await expect(page.getByText("Unavailable measurements (3)")).toBeVisible();
+  await page.getByText("Unavailable measurements (3)").click();
+  await expect(page.getByText("No fire pixels detected in this scan.")).toBeVisible();
 });
 
 test("pixel and geographic exploration load on demand and share a selection", async ({ page }) => {
@@ -69,7 +71,7 @@ test("pixel and geographic exploration load on demand and share a selection", as
 });
 
 /** Exercise a real v2 shape while serving immutable synthetic assets from the demo. */
-async function mockPaged(page: Page, options: { failEvidence?: boolean; failOverview?: boolean; slowHistory?: boolean; slowRecentSummary?: boolean; timeout?: boolean } = {}) {
+async function mockPaged(page: Page, options: { failEvidence?: boolean; failOverview?: boolean; slowHistory?: boolean; slowRecentSummary?: boolean; timeout?: boolean; historicalExample?: boolean; pendingHistory?: boolean } = {}) {
   const assets: Record<string, unknown> = {};
   let counter = 0;
   const convert = (path: string) => {
@@ -90,7 +92,7 @@ async function mockPaged(page: Page, options: { failEvidence?: boolean; failOver
     }));
     return entry;
   };
-  const head = scan(contradictory);
+  const head = scan(options.historicalExample ? empty : contradictory);
   if (options.timeout) {
     const summary = assets["/" + head.summaryPath] as { quantities: { temperature: { verification: string; verificationReduction: string; checkedStats: string[] } } };
     summary.quantities.temperature.verification = "TIMEOUT";
@@ -99,26 +101,29 @@ async function mockPaged(page: Page, options: { failEvidence?: boolean; failOver
     head.verification = { ...head.verification, temperature: "TIMEOUT" };
   }
   const recent = scan(compatible);
+  if (options.pendingHistory) delete recent.comparison;
   const historical = { ...scan(contradictory), scanStart: "2026-05-24T09:36:18.300Z" };
   const historyPath = "fire/v2/assets/000000000000000000fe/history.json";
   const overviewPath = "fire/v2/assets/000000000000000000ff/overview.json";
   const manifestPath = "fire/v2/manifests/00000000000000000000.json";
   assets["/" + historyPath] = { version: "fire/v2", day: "2026-05-24", scans: [historical] };
   const findings = ["power", "temperature", "area"].flatMap(quantity => ["minimum", "mean", "maximum"].map(stat => ({
-    quantity, stat, failed: quantity === "power" && stat === "minimum" ? 2 : 0,
-    comparable: quantity === "power" ? 3 : 1,
+    quantity, stat, failed: quantity === "power" && stat === "minimum" ? (options.historicalExample ? 1 : 2) : 0,
+    comparable: quantity === "power" ? (options.historicalExample || options.pendingHistory ? 2 : 3) : 1,
   })));
   const overview = {
-    version: 1, interpretation: source.product.interpretation, quantity: "power", stat: "minimum", findings, pending: 0,
+    version: 1, interpretation: source.product.interpretation, quantity: "power", stat: "minimum", findings, pending: options.pendingHistory ? 1 : 0,
     rows: [
-      [Date.parse(head.scanStart), options.timeout ? "UTS" : "USS", "f", 0, 65.22267150878906],
-      [Date.parse(recent.scanStart), "SSS", "p", 10, 10],
+      options.historicalExample ? [Date.parse(head.scanStart), "NNN", "n", null, null]
+        : [Date.parse(head.scanStart), options.timeout ? "UTS" : "USS", "f", 0, 65.22267150878906],
+      options.pendingHistory ? [Date.parse(recent.scanStart), "???", "?", null, null]
+        : [Date.parse(recent.scanStart), "SSS", "p", 10, 10],
       [Date.parse(historical.scanStart), "USS", "f", 0, 65.22267150878906],
     ],
   };
   assets["/" + overviewPath] = overview;
   assets["/" + manifestPath] = { ...source, version: "fire/v2", contractVersion: 2,
-    counts: { scansAnalysed: 3, contradictions: 2 }, scans: [head, recent], overviewPath,
+    counts: { scansAnalysed: 3, contradictions: options.historicalExample ? 1 : 2 }, scans: [head, recent], overviewPath,
     history: [{ day: "2026-05-24", path: historyPath, count: 1 }] };
   const requests: string[] = [];
   let releaseRecentSummary: () => void = () => {};
@@ -172,8 +177,51 @@ test("v2 loads overview first and fetches historical details and evidence on req
   await selectScan(page, historical.scanStart);
   await expect(page.getByText("Contradictory").first()).toBeVisible();
   await expect.poll(() => requests.filter(path => path.endsWith("/history.json")).length).toBe(1);
-  await page.getByRole("button", { name: "Latest", exact: true }).click();
+  await page.getByRole("button", { name: "Latest scan", exact: true }).click();
   await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(contradictory.scanStart));
+});
+
+test("the newest discrepancy outside the head is shown without fetching its details", async ({ page }) => {
+  const { requests, head, recent, historical } = await mockPaged(page, { historicalExample: true });
+  await page.goto("/");
+  const headline = page.getByRole("heading", { level: 1 });
+  await expect(headline).toContainText("1 of 2 comparable scans");
+  await expect(page.getByText("Latest example of this discrepancy")).toBeVisible();
+  await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(historical.scanStart));
+  await expect(page.getByRole("figure", { name: "Reported and calculated values" })).toContainText("24 May");
+  expect(requests.some(path => path.endsWith("/history.json") || path === "/" + historical.summaryPath)).toBe(false);
+
+  await page.getByRole("button", { name: "View observation details" }).click();
+  await expect.poll(() => requests.filter(path => path.endsWith("/history.json")).length).toBe(1);
+  await expect(page.locator("#scan-results").getByText("Contradictory").first()).toBeVisible();
+  await expect(headline).toContainText("1 of 2 comparable scans");
+
+  await selectScan(page, recent.scanStart);
+  await expect(page.locator("#scan-results").getByText("Consistent").first()).toBeVisible();
+  await expect(headline).toContainText("1 of 2 comparable scans");
+  await selectScan(page, head.scanStart);
+  await expect(page.getByText("Unavailable measurements (3)")).toBeVisible();
+  await expect(headline).toContainText("1 of 2 comparable scans");
+});
+
+test("an unavailable overview never turns a selected scan into an aggregate headline", async ({ page }) => {
+  const { recent } = await mockPaged(page, { failOverview: true });
+  await page.goto("/");
+  const headline = page.getByRole("heading", { level: 1 });
+  await expect(headline).toContainText("Comparison history could not be loaded");
+  await selectScan(page, recent.scanStart);
+  await expect(page.locator("#scan-results").getByText("Consistent").first()).toBeVisible();
+  await expect(headline).toContainText("Comparison history could not be loaded");
+});
+
+test("verification history separates pending comparisons from absent scans", async ({ page }) => {
+  await mockPaged(page, { pendingHistory: true });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 2 comparable scans");
+  const history = page.getByRole("figure", { name: "Verification history" });
+  await expect(history.getByText("Comparison pending", { exact: true })).toBeVisible();
+  await expect(history.getByText("No scan available", { exact: true })).toBeVisible();
+  await expect(history.getByText("Unavailable", { exact: true })).toBeVisible();
 });
 
 test("a failed overview is recoverable without losing the current scan", async ({ page }) => {
@@ -181,12 +229,12 @@ test("a failed overview is recoverable without losing the current scan", async (
   await page.goto("/");
   await expect(page.getByText(/Complete history unavailable/)).toBeVisible();
   await expect(page.getByText("Contradictory").first()).toBeVisible();
-  await expect(page.getByText("Unloaded or missing", { exact: true })).toBeVisible();
+  await expect(page.getByText("History not loaded or scan missing", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Retry history" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("2 of 3 comparable scans");
   await expect(page.getByText(/Complete history unavailable/)).toHaveCount(0);
-  await expect(page.getByText("Missing scan", { exact: true })).toBeVisible();
-  await expect(page.getByText("Unloaded or missing", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("No scan available", { exact: true })).toBeVisible();
+  await expect(page.getByText("History not loaded or scan missing", { exact: true })).toHaveCount(0);
 });
 
 test("mobile layout keeps the main result accessible without page overflow", async ({ page }) => {
@@ -226,7 +274,7 @@ test("plot and history keep the selected scan in sync", async ({ page }) => {
   await history.getByRole("button", { name: /24 May.*fire power 1 contradictory/i }).click();
   await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(historical.scanStart));
   await expect(page.getByText("Contradictory").first()).toBeVisible();
-  await page.getByRole("button", { name: "Latest", exact: true }).click();
+  await page.getByRole("button", { name: "Latest scan", exact: true }).click();
   await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(contradictory.scanStart));
 });
 
@@ -315,7 +363,7 @@ test("scan details clear while the newly selected scan is loading", async ({ pag
   await expect(page.getByText("Consistent").first()).toBeVisible();
 });
 
-test("a pinned scan that expires after publication refresh returns to the latest with a notice", async ({ page }) => {
+test("an expired manual selection returns to automatic selection with a notice", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-05-25T10:00:00Z") });
   const { head, historical, expireHistorical } = await mockPaged(page);
   await page.goto("/");
@@ -328,7 +376,7 @@ test("a pinned scan that expires after publication refresh returns to the latest
   await expect(page.getByRole("heading", { level: 1 })).toContainText("1 of 2 comparable scans");
   await expect(page.getByText(/Complete history unavailable/)).toHaveCount(0);
   await expect(page.getByLabel("Scan time in UTC")).toHaveValue(at(head.scanStart));
-  await expect(page.getByText("The selected observation is no longer available. Showing the latest observation.")).toBeVisible();
+  await expect(page.getByText("The selected observation is no longer available. Showing an automatically selected observation.")).toBeVisible();
   await expect(page.getByText("This scan is unavailable.")).toHaveCount(0);
   await expect(page.locator("#scan-results").getByText("Contradictory")).toBeVisible();
 });

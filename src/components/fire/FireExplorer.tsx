@@ -7,7 +7,7 @@ import type { FireQuantity } from "@/data/fire/types";
 import { ComparisonPlot, History } from "./ScanCharts";
 import { Methods, Results, priority } from "./ScanResults";
 import { PixelExplorer } from "./PixelExplorer";
-import { dateTime, finding, metric, recent, slot } from "./presentation";
+import { comparisonIssue, coverageCounts, dateTime, finding, formatPair, labels, metric, quantities, recent, slot, statistics, units } from "./presentation";
 
 type Dashboard = ReturnType<typeof useFireDashboard>;
 
@@ -15,18 +15,42 @@ function Summary({ data }: { data: Dashboard }) {
   const overview = data.overview;
   const result = useMemo(() => overview && finding(overview), [overview]);
   if (!overview || !result || data.overviewLoading) return <h1>Loading scan results…</h1>;
-  const partial = !!data.manifest && data.manifest.counts.scansAnalysed > overview.rows.length;
-  const coverage = new Set(result.rows.map(row => slot(row[0]))).size;
+  if (!data.overviewPublished) {
+    const legacy = data.manifest?.version === "fire/v1";
+    return <section className="finding" aria-live="polite">
+      <h1>{legacy ? "Individual scan results" : data.overviewError
+        ? "Comparison history could not be loaded" : "Comparison history is being restored"}</h1>
+      <p>{data.manifest?.counts.scansAnalysed} scans analysed. Select a scan to inspect its measurements.
+        {" "}Only loaded comparisons appear in the plot.</p>
+    </section>;
+  }
+  const counts = coverageCounts(result.rows, overview.quantity);
+  const slots = new Set(result.rows.map(row => slot(row[0]))).size;
   return <section className="finding" aria-live="polite">
     <h1>{result.title}</h1>
     <p>{result.detail}</p>
-    <div className="coverage">
-      <span>{partial ? "Loaded history" : "Last 48 hours"}</span>
-      <span>{coverage} of 576 scans available</span>
-      {overview.pending > 0 && <span>{overview.pending} awaiting comparison data</span>}
-      {result.incomplete > 0 && <span>{result.incomplete} inconclusive {result.incomplete === 1 ? "check" : "checks"}</span>}
-      {result.empty > 0 && <span>{result.empty} {result.empty === 1 ? "scan reports" : "scans report"} statistics without readings</span>}
+    <div className="coverage" aria-label={metric(overview.quantity, overview.stat) + " coverage"}>
+      <span>{result.rows.length} scans analysed</span>
+      {counts.comparable > 0 && <span>{counts.comparable} comparable</span>}
+      {counts.empty > 0 && <span>{counts.empty} without eligible readings</span>}
+      {counts.unavailable > 0 && <span>{counts.unavailable} missing or excluded statistics</span>}
+      {counts.inconclusive > 0 && <span>{counts.inconclusive} inconclusive</span>}
+      {counts.pending > 0 && <span>{counts.pending} pending</span>}
     </div>
+    <details className="more-issues measurement-coverage">
+      <summary>Measurement coverage</summary>
+      <p>{slots} of 576 five-minute slots contain scans in the last 48 hours.
+        {" "}The breakdown above covers {metric(overview.quantity, overview.stat).toLowerCase()}.</p>
+      <table>
+        <caption>Comparable scans by statistic</caption>
+        <thead><tr><th scope="col">Measurement</th><th scope="col">Min</th><th scope="col">Mean</th><th scope="col">Max</th></tr></thead>
+        <tbody>{quantities.map(q => <tr key={q}><th scope="row">{labels[q]}</th>
+          {statistics.map(stat => <td key={stat}>{overview.findings.find(f => f.quantity === q && f.stat === stat)?.comparable ?? "—"}</td>)}
+        </tr>)}</tbody>
+      </table>
+      {result.empty > 0 && <p>In {result.empty} {result.empty === 1 ? "scan" : "scans"}, the file reports a statistic without eligible readings.
+        {" "}A special value for an empty set could explain this. These cases are separate from numerical disagreements.</p>}
+    </details>
     {!!result.extra.length && <details className="more-issues">
       <summary>Other discrepancies ({result.extra.length})</summary>
       {result.extra.map(f => <p key={f.quantity + f.stat}>{metric(f.quantity, f.stat)} differs in {f.failed} of {f.comparable} comparable scans.</p>)}
@@ -46,23 +70,32 @@ function Details({ data, leader, onChoose }: { data: Dashboard; leader: FireQuan
     }
     return [...times].sort(([a],[b]) => b - a);
   }, [overview, manifest]);
+  const row = overview?.rows.find(r => r[0] === selectedTime);
+  const pair = row && overview && !comparisonIssue(row, overview.quantity) ? formatPair(row[3], row[4]) : null;
   return <section id="scan-results" tabIndex={-1} aria-label="Selected observation">
+    {data.selectionKind === "example" && <p className="example-label">Latest example of this discrepancy</p>}
+    {data.selectionKind === "comparable" && <p className="example-label">Latest comparable scan</p>}
     <div className="scan-picker">
       <label>Scan <select aria-label="Scan time in UTC" value={selectedTime ?? ""} onChange={e => {
         const ms = Number(e.target.value);
-        if (ms === overview?.rows[0]?.[0]) data.goLatest();
-        else data.selectScan(ms);
+        data.selectScan(ms);
       }}>
         {selectedTime === null && <option value="">Select a scan</option>}
         {available.map(([ms,label]) => <option key={ms} value={ms}>{label}</option>)}
       </select></label>
+      {selectedTime !== overview?.rows[0]?.[0] && overview?.rows.length ? <button type="button" onClick={data.goLatest}>Latest scan</button> : null}
       {summary && <span>{summary.firePixelCount} fire {summary.firePixelCount === 1 ? "pixel" : "pixels"}</span>}
     </div>
     {data.selectionNotice && <p className="notice" role="status">{data.selectionNotice}</p>}
     {selected?.status === "unavailable" ? <p role="status">This scan could not be audited.</p>
       : selectionError ? <p role="alert">This scan is unavailable. <button onClick={() => selectedTime && data.selectScan(selectedTime)}>Retry scan</button> <button onClick={data.goLatest}>Go to latest</button></p>
+      : data.detailsDeferred && overview ? <div className="deferred-comparison">
+        {pair && <p>{metric(overview.quantity, overview.stat)} · Reported <strong>{pair[0]} {units[overview.quantity]}</strong>
+          {" "}· Calculated <strong>{pair[1]} {units[overview.quantity]}</strong></p>}
+        <button type="button" onClick={data.loadSelectedDetails}>View observation details</button>
+      </div>
       : summaryError ? <p role="alert">Scan details could not be loaded. <button onClick={data.retrySummary}>Retry details</button></p>
-      : summary ? <Results key={selected?.sha256} summary={summary} order={priority(summary, leader)} onChoose={onChoose} />
+      : summary ? <Results key={selected?.sha256} summary={summary} order={priority(summary, leader)} leader={leader} statistic={overview?.stat} onChoose={onChoose} />
       : <p role="status">{selectedTime ? "Loading comparison…" : "Select an available scan to compare its measurements."}</p>}
   </section>;
 }
@@ -79,7 +112,7 @@ export function FireExplorer() {
   const latest = rows[0]?.[0];
   const paused = status?.outcome === "paused";
   const plotTime = selectedTime ?? latest;
-  const choose = (ms: number) => ms === latest ? data.goLatest() : data.selectScan(ms);
+  const choose = (ms: number) => data.selectScan(ms);
 
   return <main className="fire-explorer" aria-label="Satellite data verification">
     <div className="fire-page">
@@ -102,7 +135,7 @@ export function FireExplorer() {
         {overview && rows.length > 0 && <ComparisonPlot rows={rows} selected={plotTime} choose={choose} overview={overview} latest={data.goLatest} />}
         <Details data={data} leader={leader} onChoose={q => setPicked({scan,quantity:q})} />
         {rows.length > 0 && <History rows={rows} selected={plotTime} choose={choose}
-          partial={manifest.counts.scansAnalysed > (overview?.rows.length ?? 0)} />}
+          partial={!data.overviewPublished && manifest.counts.scansAnalysed > (overview?.rows.length ?? 0)} />}
         {data.hasMore && (!manifest.overviewPath || data.overviewError) &&
           <button type="button" disabled={data.historyLoading} onClick={data.loadMore}>{data.historyLoading ? "Loading earlier observations…" : "Load earlier observations"}</button>}
         {data.historyError && <p role="alert">Earlier observations could not be loaded. Try again.</p>}

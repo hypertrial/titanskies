@@ -5,6 +5,26 @@ export const OVERVIEW_QUANTITIES: FireQuantity[] = ["power", "temperature", "are
 export const OVERVIEW_STATS: FireStat[] = ["minimum", "mean", "maximum"];
 const CODES: Record<RuleStatus, string> = { pass: "p", fail: "f", unknown: "u", not_applicable: "n" };
 
+export function isComparableRow(row: FireOverviewRow, quantity: FireQuantity): boolean {
+  const outcome = row[1][OVERVIEW_QUANTITIES.indexOf(quantity)];
+  return (outcome === "S" || outcome === "U") && (row[2] === "p" || (row[2] === "f" && outcome === "U"))
+    && row[3] !== null && Number.isFinite(row[3]) && row[4] !== null && Number.isFinite(row[4]);
+}
+
+/** Choose a representative observation without fetching its historical detail. */
+export function defaultOverviewSelection(overview: FireOverview): { time: number; kind: "example" | "comparable" | "latest" } | null {
+  const index = OVERVIEW_QUANTITIES.indexOf(overview.quantity);
+  const first = overview.rows[0];
+  if (!first) return null;
+  const cutoff = (Math.floor(first[0] / 300_000) - 575) * 300_000;
+  const rows = overview.rows.filter(row => row[0] >= cutoff);
+  const discrepancy = rows.find(row => isComparableRow(row, overview.quantity) && row[1][index] === "U" && row[2] === "f");
+  if (discrepancy) return { time: discrepancy[0], kind: "example" };
+  const match = rows.find(row => isComparableRow(row, overview.quantity));
+  if (match) return { time: match[0], kind: "comparable" };
+  return { time: first[0], kind: "latest" };
+}
+
 /** Derive display values from the authoritative validation, never from rounded differences. */
 export function summaryComparison(summary: FireSummary): [FireComparison, FireComparison, FireComparison] {
   return OVERVIEW_QUANTITIES.map((name): FireComparison => {

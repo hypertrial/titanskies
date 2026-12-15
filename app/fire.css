@@ -219,6 +219,7 @@
   .coverage span:first-child { border-right: 1px solid var(--line-strong); padding-right: 12px; }
   .fire-page .comparison { padding-bottom: 11px; }
   .fire-page .latest-btn { padding-inline: 8px; }
+  .fire-page .latest-btn:disabled { display: none; }
   .scan-picker { gap: 5px; padding: 8px 0; }
   .scan-picker label { gap: 6px; font-size: 14px; min-width: 0; }
   .scan-picker span { font-size: 12px; }
@@ -234,4 +235,30 @@
   .statistics td[data-field]::before { content: attr(data-field); display: block; color: var(--muted); font-size: 12px; }
   .history .chart-heading { margin-bottom: 6px; }
   .history .chart-heading > span { font-size: 12px; }
+}
+
+.measurement-coverage table {
+  width: min(100%, 460px);
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.measurement-coverage caption { color: var(--muted); text-align: left; }
+.measurement-coverage :is(th,td) {
+  padding: 6px 0;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.measurement-coverage th:first-child { text-align: left; }
+.fire-page .example-label { margin-top: 8px; color: var(--cyan); font-size: 14px; font-weight: 600; }
+.scan-picker { justify-content: flex-start; }
+.scan-picker span { margin-left: auto; }
+.scan-picker button { font-size: 13px; }
+.deferred-comparison { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.deferred-comparison p { color: var(--muted); }
+.deferred-comparison strong { color: var(--ink); }
+@media (max-width: 540px) {
+  .measurement-coverage table, .fire-page .example-label, .more-issues summary { font-size: 13px; }
+  .scan-picker button { font-size: 12px; padding-inline: 8px; }
+  .scan-picker span { margin-left: 0; }
 }

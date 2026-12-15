@@ -1,6 +1,7 @@
 import { useId, useRef, useState, useEffect, useMemo, type KeyboardEvent } from "react";
 import type { FireOverview, FireOverviewRow } from "@/data/fire/types";
 import { clock, comparisonIssue, day, dateTime, formatPair, historyBins, labels, metric, number, outcomeIndex, outcomeLabels, quantities, slot, slotMs, units } from "./presentation";
+import styles from "./ScanCharts.module.css";
 
 function useWidth() {
   const ref = useRef<HTMLDivElement>(null);
@@ -51,6 +52,7 @@ export function ComparisonPlot({ overview, rows, selected, choose, latest }: Sel
   const title = metric(overview.quantity, overview.stat);
   const narrow = width < 540;
   const points = shown.flatMap(row => comparisonIssue(row,overview.quantity) ? [] : [row[3]!, row[4]!]);
+  const anyComparable = rows.some(row => !comparisonIssue(row, overview.quantity));
   const min = Math.min(0, ...points), max = Math.max(0, ...points);
   const step = tickStep(max - min);
   const lo = Math.floor(min / step);
@@ -77,16 +79,16 @@ export function ComparisonPlot({ overview, rows, selected, choose, latest }: Sel
   return <figure className="comparison" aria-label="Reported and calculated values">
     <figcaption className="chart-heading">
       <h2>{title} ({unit})</h2>
-      <div className="plot-navigation">
+      <div className={"plot-navigation " + styles.navigation}>
         <button type="button" className="step-btn" disabled={!before} aria-label="Previous two hours" onClick={() => before && choose(before[0])}>‹</button>
         <span>{day(from)} · {clock(from)}–{day(to) !== day(from) ? day(to) + " " : ""}{clock(to)} UTC</span>
         <button type="button" className="step-btn" disabled={!next} aria-label="Next two hours" onClick={() => next && choose(next[0])}>›</button>
-        <button type="button" className="latest-btn" disabled={selected === rows[0][0]} onClick={latest}>Latest</button>
+        <button type="button" className="latest-btn" disabled={section === 0} onClick={latest}>Latest window</button>
       </div>
     </figcaption>
-    <div className="series-key"><span>Reported in file</span><span>Calculated from pixels</span></div>
+    {anyComparable && <div className="series-key"><span>Reported in file</span><span>Calculated from pixels</span></div>}
     <div ref={ref} className="chart-canvas" onPointerLeave={() => setHover(null)}>
-      {width > 0 && <svg width={width} height={bottom + 30} role="group" aria-label={title + " by scan. Use arrow keys to select a scan."}>
+      {anyComparable && width > 0 && <svg width={width} height={bottom + 30} role="group" aria-label={title + " by scan. Use arrow keys to select a scan."}>
         {points.length > 0 && ticks.map((t, i) => <g key={i}>
           <line x1={left} x2={width - 1} y1={y(t)} y2={y(t)} stroke="var(--line)" />
           <text x={left - 10} y={y(t) + 4} textAnchor="end">{tickLabel(t)}</text>
@@ -125,7 +127,8 @@ export function ComparisonPlot({ overview, rows, selected, choose, latest }: Sel
           </g>;
         })}
       </svg>}
-      {!points.length && <span className="chart-empty">No values for this statistic in this window</span>}
+      {!points.length && (anyComparable ? <span className="chart-empty">No comparable measurements in this window</span>
+        : <p className={styles.empty} role="status">{overview.pending ? "Comparable measurements are not yet available. Comparison history is being restored." : "No comparable measurements are available in the retained history."}</p>)}
       {inspected && <div className="plot-tip" style={{ left: Math.max(0, Math.min(width - 210, x(inspected[0]) - 105)) }}>
         <strong>{dateTime(inspected[0])}</strong>
         {comparisonIssue(inspected,overview.quantity) ?? formatPair(inspected[3], inspected[4]).map((v,i) => <div key={i}>{i ? "Calculated" : "Reported"} <b>{v}{v === "Unavailable" ? "" : " " + unit}</b></div>)}
@@ -136,7 +139,7 @@ export function ComparisonPlot({ overview, rows, selected, choose, latest }: Sel
   </figure>;
 }
 
-const fills = ["var(--ok)", "var(--danger)", "var(--warning)", "var(--beam)"];
+const fills = ["var(--ok)", "var(--danger)", "var(--warning)", "var(--beam)", "var(--muted)"];
 export function History({ rows, selected, choose, partial }: Selection & { partial: boolean }) {
   const { ref, width } = useWidth();
   const pattern = useId();
@@ -150,7 +153,7 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
   const x = (i: number) => labelWidth + step * i;
   const active = bins.findIndex(b => b.rows.some(r => r[0] === selected));
   const bin = bins[hover ?? active];
-  const keyLabels = partial ? [...outcomeLabels.slice(0, -1), "Unloaded or missing"] : outcomeLabels;
+  const keyLabels = partial ? [...outcomeLabels.slice(0, -1), "History not loaded or scan missing"] : outcomeLabels;
   const describe = (index: number) => {
     const b = bins[index];
     return quantities.map((q, qi) => labels[q] + " " + b.counts[qi].map((n, k) => n ? n + " " + keyLabels[k].toLowerCase() : "").filter(Boolean).join(", "));
@@ -187,6 +190,10 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
             <rect width="6" height="6" fill="var(--danger)" />
             <path d="M0 0 L6 6" stroke="var(--bg)" strokeOpacity=".38" strokeWidth="1.25" />
           </pattern>
+          <pattern id={pattern + "-pending"} patternUnits="userSpaceOnUse" width="5" height="5">
+            <rect width="5" height="5" fill="var(--muted)" fillOpacity=".25" />
+            <circle cx="2.5" cy="2.5" r="1" fill="var(--muted)" />
+          </pattern>
         </defs>
         {quantities.map((q, qi) => <text key={q} x="0" y={19 + qi * 28}>{labels[q]}</text>)}
         {bins.map((b, i) => <g key={b.start} role="button" tabIndex={i === focusIndex ? 0 : -1} aria-pressed={i === active}
@@ -212,7 +219,7 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
               const y = startY;
               startY += h;
               return <rect key={k} x={x(i)} y={y} width={Math.max(1, step - (size === 1 ? 0 : 1.5))} height={h}
-                fill={k === 1 ? "url(#" + pattern + "-fail)" : fills[k] ?? "url(#" + pattern + ")"} rx={n === total && size > 1 ? 2 : 0} />;
+                fill={k === 1 ? "url(#" + pattern + "-fail)" : k === 4 ? "url(#" + pattern + "-pending)" : fills[k] ?? "url(#" + pattern + ")"} rx={n === total && size > 1 ? 2 : 0} />;
             });
           })}
           <rect className="bin-target" x={x(i)} y="1" width={step} height="82" fill="transparent" rx="2" />
@@ -224,7 +231,7 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
         <strong>{dateTime(bin.start * slotMs)}</strong>{describe(hover).map(line => <div key={line}>{line}</div>)}
       </div>}
     </div>
-    <div className="history-key">{keyLabels.map((s, i) => <span key={s}><i style={{ backgroundColor: fills[i] }} />{s}</span>)}</div>
+    <div className={"history-key " + styles.historyKey}>{keyLabels.map((s, i) => <span key={s}><i className={i === 4 ? styles.pending : i === 5 ? styles.missing : undefined} style={{ backgroundColor: i < 4 ? fills[i] : undefined }} />{s}</span>)}</div>
     {size !== 1 && <div className="hour-picker">
       <label>Hour
         <select ref={picker} aria-label="Inspect an hour in UTC" value={expanded ? active : ""}
@@ -244,7 +251,7 @@ export function History({ rows, selected, choose, partial }: Selection & { parti
           aria-label={dateTime(ms) + " · " + scanLabel(codes)}>
           {clock(ms)}
           <span aria-hidden="true">{quantities.map((q,i) =>
-            <i key={q} data-state={outcomeIndex(codes[i])} style={{ backgroundColor: fills[outcomeIndex(codes[i])] }} />)}</span>
+            <i key={q} data-state={outcomeIndex(codes[i])} className={outcomeIndex(codes[i]) === 4 ? styles.pending : undefined} style={{ backgroundColor: outcomeIndex(codes[i]) < 4 ? fills[outcomeIndex(codes[i])] : undefined }} />)}</span>
         </button>)}</div>
       <p role="status"><strong>{clock(selected)} UTC</strong> · {scanLabel(selectedCodes)}</p>
       <a href="#scan-results">View selected results</a>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { parseFractionValue } from "@/data/fire/schema";
-import type { FireEvidence, FireQuantity, FireSummary, QuantitySummary, RuleStatus } from "@/data/fire/types";
+import type { FireEvidence, FireQuantity, FireStat, FireSummary, QuantitySummary, RuleStatus } from "@/data/fire/types";
 import { labels, units, statistics, brief, capital, formatPair, verdict, quantities } from "./presentation";
 
 const validationLabels: Record<RuleStatus, string> = { pass: "Agrees", fail: "Differs", unknown: "Unchecked", not_applicable: "Unavailable" };
@@ -30,17 +30,22 @@ function Explanation({ item }: {item: QuantitySummary}) {
   return <>The available evidence is insufficient to reach a verdict.</>;
 }
 
-export function Results({ summary, order, onChoose }: {
-  summary: FireSummary; order: FireQuantity[]; onChoose: (quantity: FireQuantity) => void;
+export function Results({ summary, order, leader, statistic, onChoose }: {
+  summary: FireSummary; order: FireQuantity[]; leader: FireQuantity; statistic?: FireStat; onChoose: (quantity: FireQuantity) => void;
 }) {
-  return <div className="scan-checks">
-    {order.map(q => {
+  const unavailable = order.filter(q => {
+    const item = summary.quantities[q];
+    return item.recomputed.count === 0 && item.verification !== "UNSAT" && item.verification !== "TIMEOUT"
+      && item.verification !== "ERROR" && item.verificationReduction !== "incomplete";
+  });
+  const visible = order.filter(q => !unavailable.includes(q));
+  const measurement = (q: FireQuantity) => {
       const item = summary.quantities[q];
       const unit = units[q];
       return <details key={q} className="fire-disclosure quantity" onToggle={e => { if (e.currentTarget.open) onChoose(q); }}>
         <summary>
           <strong>{labels[q]}</strong>
-          <span className="measurement">{brief(item,unit)}</span>
+          <span className="measurement">{brief(item, unit, q === leader ? statistic : undefined)}</span>
           <span className="verdict" data-verdict={item.verification}>{verdict(item)}</span>
         </summary>
         <div className="expanded-check">
@@ -61,11 +66,20 @@ export function Results({ summary, order, onChoose }: {
           {(item.possiblyClippedPixels ?? 0) > 0 && <p>Some readings reached a storage limit. Calculated values use stored pixels. The check allows for clipping.</p>}
           {Object.entries(item.excludedStatistics ?? {}).map(([stat, value]) => {
             const reason = value && typeof value === "object" && "reason" in value ? String(value.reason) : "unavailable";
-            return <p key={stat}>{capital(stat)} excluded because the reported value {reason === "out_of_range" ? "falls outside its declared range" : "is unavailable"}.</p>;
+            return <p key={stat}>{capital(stat)} excluded because the reported value {reason === "out_of_range" ? "falls outside its declared range" : reason === "fill" || reason === "absent" ? "was not provided" : "is unavailable"}.</p>;
           })}
         </div>
       </details>;
-    })}
+  };
+  return <div className="scan-checks">
+    {visible.map(measurement)}
+    {unavailable.length > 0 && <details className="fire-disclosure">
+      <summary>Unavailable measurements ({unavailable.length})</summary>
+      <div className="expanded-check">
+        <p>{summary.firePixelCount === 0 ? "No fire pixels detected in this scan." : "No qualifying readings are available for " + unavailable.map(q => labels[q].toLowerCase()).join(", ") + "."}</p>
+        {unavailable.map(measurement)}
+      </div>
+    </details>}
   </div>;
 }
 

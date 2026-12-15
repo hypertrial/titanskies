@@ -90,12 +90,27 @@ export function isFireOverview(value: unknown): value is FireOverview {
   let previousRank: [number, number, number] | null = null;
   const quantities = ["power", "temperature", "area"];
   const stats = ["minimum", "mean", "maximum"];
+  const newest = value.rows[0]?.[0];
+  const cutoff = typeof newest === "number" ? (Math.floor(newest / 300_000) - 575) * 300_000 : 0;
+  const possible = quantities.map((_, index) => {
+    let comparable = 0;
+    let failed = 0;
+    for (const row of value.rows as FireOverview["rows"]) {
+      if (row[0] < cutoff) continue;
+      const outcome = row[1][index];
+      if (outcome === "S" || outcome === "U") comparable++;
+      if (outcome === "U") failed++;
+    }
+    return { comparable, failed };
+  });
   for (const finding of value.findings) {
     if (!isRecord(finding) || typeof finding.quantity !== "string" || !quantities.includes(finding.quantity)
       || typeof finding.stat !== "string" || !stats.includes(finding.stat)
       || !Number.isInteger(finding.failed) || !Number.isInteger(finding.comparable)
       || Number(finding.failed) < 0 || Number(finding.failed) > Number(finding.comparable)
       || Number(finding.comparable) > value.rows.length) return false;
+    const bounds = possible[quantities.indexOf(finding.quantity)];
+    if (Number(finding.comparable) > bounds.comparable || Number(finding.failed) > bounds.failed) return false;
     const key = `${finding.quantity}:${finding.stat}`;
     if (seen.has(key)) return false;
     seen.add(key);
@@ -106,8 +121,6 @@ export function isFireOverview(value: unknown): value is FireOverview {
   }
   const leader = value.findings[0];
   if (!isRecord(leader) || value.quantity !== leader.quantity || value.stat !== leader.stat) return false;
-  const newest = value.rows[0]?.[0];
-  const cutoff = typeof newest === "number" ? (Math.floor(newest / 300_000) - 575) * 300_000 : 0;
   const quantityIndex = quantities.indexOf(String(value.quantity));
   let pending = 0;
   let comparable = 0;

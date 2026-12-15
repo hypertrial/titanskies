@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deriveFireOverview, summaryComparison } from "./overview";
+import { defaultOverviewSelection, deriveFireOverview, summaryComparison } from "./overview";
 import type { FireComparison, FireScanEntry, FireSummary } from "./types";
 
 const cmp = (count: number, codes: string, a: number | null, b: number | null): FireComparison => [count, codes, a, b, null, null, null, null];
@@ -11,6 +11,32 @@ const scan = (time: string, status: string, comparison?: [FireComparison, FireCo
 const three = (power: FireComparison): [FireComparison, FireComparison, FireComparison] => [power, cmp(0, "nnn", null, null), cmp(0, "nnn", null, null)];
 
 describe("overview aggregation", () => {
+  it("selects a concrete discrepancy before a newer agreement, then falls back safely", () => {
+    const scans = [
+      scan("2026-05-25T10:00:00Z", "SAT", three(cmp(0, "nnn", null, null))),
+      scan("2026-05-25T09:55:00Z", "SAT", three(cmp(1, "puu", 2, 2))),
+      scan("2026-05-25T09:50:00Z", "UNSAT", three(cmp(1, "fuu", 0, 20.329))),
+      scan("2026-05-25T09:45:00Z", "UNSAT", three(cmp(0, "fuu", 0, null))),
+    ];
+    const overview = deriveFireOverview(scans, "fire-interpretation-v2");
+    expect(defaultOverviewSelection(overview)).toEqual({ time: Date.parse(scans[2].scanStart!), kind: "example" });
+    const agrees = deriveFireOverview(scans.filter((_, i) => i !== 2), "fire-interpretation-v2");
+    expect(defaultOverviewSelection(agrees)).toEqual({ time: Date.parse(scans[1].scanStart!), kind: "comparable" });
+    const empty = deriveFireOverview([scans[0], scans[3]], "fire-interpretation-v2");
+    expect(defaultOverviewSelection(empty)).toEqual({ time: Date.parse(scans[0].scanStart!), kind: "latest" });
+    expect(defaultOverviewSelection({ ...empty, rows: [] })).toBeNull();
+  });
+
+  it("ignores a discrepancy just outside the retained 48-hour slots", () => {
+    const newest = scan("2026-05-25T10:00:00Z", "SAT", three(cmp(1, "puu", 10, 10)));
+    const lastRetained = scan("2026-05-23T10:05:00Z", "UNSAT", three(cmp(1, "fuu", 0, 3)));
+    const expired = scan("2026-05-23T10:00:00Z", "UNSAT", three(cmp(1, "fuu", 0, 4)));
+    const policy = "fire-interpretation-v2";
+    expect(defaultOverviewSelection(deriveFireOverview([newest, lastRetained, expired], policy)))
+      .toEqual({ time: Date.parse(lastRetained.scanStart!), kind: "example" });
+    expect(defaultOverviewSelection(deriveFireOverview([newest, expired], policy)))
+      .toEqual({ time: Date.parse(newest.scanStart!), kind: "comparable" });
+  });
   it("counts only conclusive individual comparisons and separates empty populations", () => {
     const scans = [
       scan("2026-05-25T10:00:00Z", "UNSAT", three(cmp(1, "fuu", 0, 3))),

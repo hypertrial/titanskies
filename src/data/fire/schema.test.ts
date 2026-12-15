@@ -168,6 +168,26 @@ describe("version 2 publication", () => {
 });
 
 describe("compact overview validation", () => {
+  it("rejects nonleader finding counts inconsistent with verification outcomes", async () => {
+    const { isFireOverview } = await import("./schema");
+    const findings = ["power", "temperature", "area"].flatMap(quantity => ["minimum", "mean", "maximum"].map(stat => ({
+      quantity, stat, failed: quantity === "power" && stat === "minimum" ? 1 : 0,
+      comparable: quantity === "power" && stat === "minimum" ? 1 : 0,
+    })));
+    const value = { version: 1, interpretation: "fire-interpretation-v2", quantity: "power", stat: "minimum",
+      findings, pending: 0, rows: [[1780000000000, "USI", "f", 0, 4]] };
+    expect(isFireOverview(value)).toBe(true);
+    const amend = (quantity: string, stat: string, counts: { comparable: number; failed: number }) =>
+      findings.map(item => item.quantity === quantity && item.stat === stat ? { ...item, ...counts } : item);
+    expect(isFireOverview({ ...value, findings: amend("temperature", "minimum", { comparable: 1, failed: 0 }) })).toBe(true);
+    expect(isFireOverview({ ...value, findings: amend("area", "minimum", { comparable: 1, failed: 0 }) })).toBe(false);
+    expect(isFireOverview({ ...value, findings: amend("temperature", "minimum", { comparable: 1, failed: 1 }) })).toBe(false);
+    const newest = 1780000000000;
+    const old = newest - 576 * 300_000;
+    const oldOnly = { ...value, rows: [[newest, "UIN", "f", 0, 4], [old, "SSS", "p", 2, 2]] };
+    expect(isFireOverview(oldOnly)).toBe(true);
+    expect(isFireOverview({ ...oldOnly, findings: amend("temperature", "minimum", { comparable: 1, failed: 0 }) })).toBe(false);
+  });
   it("rejects malformed or duplicate timeline rows and impossible findings", async () => {
     const { isFireOverview } = await import("./schema");
     const findings = ["power", "temperature", "area"].flatMap((quantity) => ["minimum", "mean", "maximum"].map((stat) => ({ quantity, stat, failed: quantity === "power" && stat === "minimum" ? 1 : 0, comparable: quantity === "power" && stat === "minimum" ? 1 : 0 })));
