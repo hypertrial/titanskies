@@ -32,8 +32,6 @@ def register(sub: Any, positive: Callable[[str], int]) -> None:
 
 
 def ingest(root: Path, source: str, directory: Path) -> dict:
-    from .external import import_evidence
-
     if not source or not directory or not directory.is_dir() or directory.is_symlink():
         raise ValueError("Use --source and --directory with a local directory")
     design.validate(root)
@@ -75,7 +73,7 @@ def ingest(root: Path, source: str, directory: Path) -> dict:
                     record = supplement.late(root, path, item)
                     counts[record["comparison"]["status"]] += 1
                 else:
-                    import_evidence(root, path)
+                    supplement.import_checked(root, path, item)
                     counts["accepted"] += 1
     return dict(counts)
 

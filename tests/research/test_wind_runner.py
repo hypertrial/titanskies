@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from research.wind_audit import acquire, design, engine, store
+from research.wind_audit import acquire, design, engine, store, supplement
 
 
 @pytest.fixture
@@ -99,8 +99,15 @@ def test_local_import_checks_integrity_and_resumes(study: Path, tmp_path: Path) 
     source.write_bytes(content)
     with closing(store.connect(study)) as db:
         design.insert(db, [row])
-    assert acquire.get(study, row, source) == "ready"
-    assert acquire.get(study, row, source) == "ready"
+    with patch.object(store.storage, "safe", return_value=False):
+        assert acquire.get(study, row, source) == "invalid_import"
+    assert not acquire.location(study, row).exists()
+    with closing(store.connect(study)) as db:
+        assert db.execute("select retained from usage").fetchone()[0] == 0
+        assert tuple(db.execute("select resident,state from samples").fetchone()) == (0, "pending")
+    with patch.object(store.storage, "safe", return_value=True):
+        assert acquire.get(study, row, source) == "ready"
+        assert acquire.get(study, row, source) == "ready"
     with closing(store.connect(study)) as db:
         assert db.execute("select retained from usage").fetchone()[0] == len(content)
         assert db.execute("select raw_sha from samples").fetchone()[0] == hashlib.sha256(content).hexdigest()
@@ -125,3 +132,60 @@ def test_unfinished_transfer_remains_charged(study: Path) -> None:
     with closing(store.connect(study)) as db:
         assert db.execute("select transfer from usage").fetchone()[0] == 100
         assert db.execute("select completed from transfers").fetchone()[0] == 0
+
+
+def test_discovery_import_requires_original(study: Path, tmp_path: Path) -> None:
+    data = b"\x89HDF\r\n\x1a\noriginal"
+    row = dict(
+        observation(),
+        phase="discovery",
+        cohort="pilot",
+        day="2024-10-01",
+        prior_phase="screen",
+        size=len(data),
+        etag=hashlib.md5(data, usedforsecurity=False).hexdigest(),
+        prior_sha=hashlib.sha256(data).hexdigest(),
+    )
+    with closing(store.connect(study)) as db:
+        design.insert(db, [row])
+        source = tmp_path / "source.nc"
+        source.write_bytes(data)
+        original = acquire.location(study, row)
+        assert acquire.get(study, row, source) == "invalid_import"
+        assert not original.exists()
+        original.parent.mkdir(parents=True)
+        original.write_bytes(b"changed")
+        assert acquire.get(study, row, source) == "invalid_import"
+        assert original.read_bytes() == b"changed"
+        assert tuple(db.execute("select resident,state from samples").fetchone()) == (0, "pending")
+        original.write_bytes(data)
+        assert acquire.get(study, row, source) == "ready"
+
+
+def test_import_preserves_provenance_and_detects_changed_receipt(study: Path, tmp_path: Path) -> None:
+    name = "OR_ABI-L2-DMWF-M6C02_G18_s20242760000000_e20242760010000_c20242760011000.nc"
+    source = tmp_path / "source.bufr"
+    source.write_bytes(b"BUFRsynthetic")
+    manifest = tmp_path / "manifest.json"
+    key = hashlib.sha256(source.read_bytes()).hexdigest()
+    item = dict(type="bufr", observation=name, sha256=key, source_url="https://example.org/source", path=source.name)
+    manifest.write_text(json.dumps(item))
+    folder = study / "supplement" / "sample"
+    receipt = supplement.import_checked(folder, manifest, item)
+    assert supplement.import_checked(folder, manifest, item) == receipt
+    path = folder / "external/imports" / key / "receipt.json"
+    other = dict(item, source_url="https://example.org/different")
+    manifest.write_text(json.dumps(other))
+    with pytest.raises(ValueError, match="Conflicting import"):
+        supplement.import_checked(folder, manifest, other)
+    assert json.loads(path.read_bytes()) == receipt
+    with closing(store.connect(study)) as db:
+        db.execute("insert into samples(name,seal) values(?,?)", (name, "primary"))
+    result = dict(primary="primary", receipt=receipt, comparison={})
+    store.seal(folder / "comparison.json", result)
+    assert supplement.verified(study) == [result]
+    with pytest.raises(ValueError, match="Conflicting sealed"):
+        supplement.import_checked(folder, manifest, other)
+    path.write_text(json.dumps(other))
+    with pytest.raises(ValueError, match="Supplemental evidence changed"):
+        supplement.verified(study)

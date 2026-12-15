@@ -12,6 +12,7 @@ from pathlib import Path
 
 import psutil
 
+from research import storage
 from research.archive import write_once
 from research.pilot.transfer import source_path
 from research.protocol import sha
@@ -54,7 +55,10 @@ def retain(root: Path, r: dict, data: bytes, checksum: str) -> None:
         saved = db.execute("select resident,raw_sha from samples where name=?", (r["name"],)).fetchone()
         if not saved or (saved["raw_sha"] and saved["raw_sha"] != checksum):
             raise ValueError("Observation changed")
-        if "prior_phase" not in r:
+        if "prior_phase" in r:
+            if not path.is_file() or sha(path) != checksum:
+                raise ValueError("Missing or changed read-only discovery original")
+        else:
             if (
                 not saved["resident"]
                 and not db.execute(
@@ -66,6 +70,8 @@ def retain(root: Path, r: dict, data: bytes, checksum: str) -> None:
                 if sha(path) != checksum:
                     raise ValueError("Archive collision")
             else:
+                if not storage.safe(root.parent, max(GIB, len(data))):
+                    raise OSError("Disk reserve reached or volume missing")
                 write_once(path, data)
         db.execute("update samples set raw_sha=?, resident=1,state='ready',error=null where name=?", (checksum, r["name"]))
         db.commit()
