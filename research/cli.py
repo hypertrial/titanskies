@@ -16,7 +16,35 @@ def main() -> None:
         sub.add_parser(command).add_argument("study", choices=STUDIES)
     for command in ("process", "snapshot"):
         sub.add_parser(command).add_argument("study", choices=STUDIES)
+    for command in ("report", "verify", "replay", "export", "finalize"):
+        op = sub.add_parser(command)
+        op.add_argument("study", choices=STUDIES)
+        if command == "report":
+            op.add_argument("--paired", action="store_true")
+        if command == "replay":
+            op.add_argument("identifier")
+            op.add_argument("--source", action="store_true")
+        if command == "export":
+            op.add_argument("--include-raw", action="store_true")
     args = parser.parse_args()
+    if args.cmd in ("report", "verify", "replay", "export", "finalize"):
+        from .reproduction import export, integrity, replay
+        from .results import finalize, generate
+
+        if args.cmd == "report":
+            result = generate(CACHE, args.study, paired=args.paired)
+        elif args.cmd == "verify":
+            result = integrity(CACHE, args.study)
+        elif args.cmd == "replay":
+            result = replay(CACHE, args.study, args.identifier, args.source)
+        elif args.cmd == "export":
+            result = export(CACHE, args.study, include_raw=args.include_raw)
+        else:
+            result = finalize(CACHE, args.study)
+        print(json.dumps(result))
+        if result.get("passed") is False:
+            raise SystemExit(2)
+        return
     if args.cmd in ("process", "snapshot"):
         from .warehouse import process, snapshot
 
