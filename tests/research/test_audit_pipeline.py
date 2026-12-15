@@ -1,5 +1,6 @@
 import gzip
 import json
+import sqlite3
 from datetime import UTC, datetime
 
 import duckdb
@@ -9,6 +10,24 @@ from research.protocol import digest
 
 from research import audit, audit_sampling, audit_store, audit_worker, cli, storage, supervisor
 from tests.research.test_audit_sampling import _object
+
+
+def registry(root, rows):
+    frozen = dict(data=rows, prior_hash=digest(rows))
+    audit.save(root / "protocol.json", frozen)
+    with sqlite3.connect(root / "jobs.db") as db:
+        db.execute("create table runs(study,protocol)")
+        db.execute("insert into runs values(?,?)", ("may-2025", digest(frozen)))
+
+
+def test_discovery_exclusions_fail_closed(tmp_path):
+    with pytest.raises(ValueError, match="Missing frozen"):
+        audit_store.discovery(tmp_path)
+    registry(tmp_path, [["original", "sha"]])
+    changed = [["new", "hash"]]
+    audit.save(tmp_path / "protocol.json", dict(data=changed, prior_hash=digest(changed)))
+    with pytest.raises(ValueError, match="registry changed"):
+        audit_store.discovery(tmp_path)
 
 
 def test_audit_only_runs_on_battery(tmp_path, monkeypatch):
@@ -59,6 +78,7 @@ def test_expansion_stops_at_frozen_end(tmp_path, monkeypatch):
 
 def test_store_preserves_previous_database_on_tampering(tmp_path, monkeypatch):
     monkeypatch.setattr(storage, "safe", lambda *args: True)
+    registry(tmp_path, [["other", "other"]])
     db = audit_worker.ledger(tmp_path)
     study = "releases"
     policy = audit_worker.engine(study)
@@ -141,7 +161,7 @@ def test_original_survey_hash_or_identity_is_discovery(tmp_path, monkeypatch):
     db.commit()
     db.close()
     prior = [[identity(_object(1)[0]), "2"]]
-    audit.save(tmp_path / "protocol.json", dict(data=prior, prior_hash=digest(prior)))
+    registry(tmp_path, prior)
     audit_store.build(tmp_path, tmp_path)
     with duckdb.connect(str(tmp_path / "audit.duckdb"), read_only=True) as d:
         assert d.execute("select sha,phase from fields order by sha").fetchall() == [

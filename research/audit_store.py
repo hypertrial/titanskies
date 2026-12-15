@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import gzip
 import json
+import sqlite3
 import tempfile
 from collections import Counter, defaultdict
 from collections.abc import Iterator
@@ -70,10 +71,12 @@ def packets(folder: Path, studies: tuple[str, ...] = STUDIES, check: bool = True
 def discovery(root: Path) -> tuple[set[str], set[str]]:
     source = root / "protocol.json"
     if not source.exists():
-        return set(), set()
+        raise ValueError("Missing frozen discovery registry")
     data = json.loads(source.read_bytes())
     rows = data["data"]
-    if digest(rows) != data["prior_hash"]:
+    with closing(sqlite3.connect(f"file:{root / 'jobs.db'}?mode=ro", uri=True)) as original:
+        record = original.execute("select protocol from runs where study=?", [MAY]).fetchone()
+    if not rows or not record or record[0] != digest(data) or digest(rows) != data["prior_hash"]:
         raise ValueError("Discovery registry changed")
     return {row[0] for row in rows}, {row[1] for row in rows}
 
