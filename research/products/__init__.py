@@ -6,6 +6,8 @@ from typing import Any
 _MODULES = {
     "LSTF": "temperature",
     "SSTF": "temperature",
+    "ACHAF": "cloud",
+    "ACHTF": "cloud",
 }
 PRODUCTS = frozenset(_MODULES)
 
