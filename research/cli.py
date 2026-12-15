@@ -36,8 +36,10 @@ def parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="cmd", required=True)
     from .audit import ACTIONS
     from .pilot.cli import register
+    from .wind_audit.cli import register as register_winds
 
     register(sub, positive)
+    register_winds(sub, positive)
 
     audit = sub.add_parser("audit", help="Separate local rollout audit, runs at full speed on battery")
     audit.add_argument("action", choices=ACTIONS)
@@ -157,7 +159,11 @@ def main() -> None:
         raise SystemExit("At most 32 workers are supported")
     while True:
         root = storage.current()
-        if args.cmd == "pilot":
+        if args.cmd == "winds":
+            from .wind_audit.cli import execute as execute_winds
+
+            result = execute_winds(root, args)
+        elif args.cmd == "pilot":
             from .pilot.cli import execute as execute_pilot
 
             result = execute_pilot(root, args)

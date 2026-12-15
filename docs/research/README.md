@@ -2,6 +2,8 @@
 
 Run from the public checkout with Python 3.12 and `uv sync --frozen --all-extras`. Use `uv run --extra research python scripts/research.py doctor` to inspect local capacity. No hosted configuration or credentials are required. Keep the research cache, reports, and all live evidence out of Git.
 
+See the [Atmospheric Wind Integrity study](WIND_AUDIT.md) for the separate local GOES duplicate and layer-count audit.
+
 ## Dependency Updates and Existing Studies
 
 The research engine includes the SHA-256 of `uv.lock` in its policy identifier.
