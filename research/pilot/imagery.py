@@ -1,0 +1,141 @@
+"""Exploratory GOES radiance-to-imagery transformations."""
+
+import re
+from pathlib import Path
+
+import h5py
+import netCDF4
+import numpy as np
+
+
+def analyze(paths: list[Path], independent: bool = False) -> list[dict]:
+    if len(paths) != 2:
+        raise ValueError("imagery requires radiance and imagery files")
+    opener = h5py.File if independent else netCDF4.Dataset
+    with opener(str(paths[0]), "r") as rad, opener(str(paths[1]), "r") as image:
+        # Exact scan identifiers are needed because mesoscale sectors move.
+        identity = re.compile(r"M([12])-M\d+C(\d\d)_(G\d+)_(s\d+)_(e\d+)")
+        left, right = identity.search(paths[0].name), identity.search(paths[1].name)
+        if not left or not right or left.groups() != right.groups():
+            return [
+                dict(rule="imagery.transform", status="inconclusive", reason="Matching scan identity could not be established.", details={})
+            ]
+        band = int(left.group(2))
+        a, b = rad["Rad"], image["CMI"]
+        if a.shape != b.shape or not np.array_equal(rad["x"][:], image["x"][:]) or not np.array_equal(rad["y"][:], image["y"][:]):
+            return [
+                dict(rule="imagery.transform", status="inconclusive", reason="Grid coordinates or shape differ.", details={"band": band})
+            ]
+        if independent:
+            # h5py does not perform NetCDF packing automatically.
+            def decode(v, values):
+                raw = np.asarray(values)
+                result = raw.astype(float)
+                if "_FillValue" in v.attrs:
+                    result[raw == v.attrs["_FillValue"]] = np.nan
+                if "valid_range" in v.attrs:
+                    lo, hi = v.attrs["valid_range"]
+                    result[(result < lo) | (result > hi)] = np.nan
+                return result * float(np.asarray(v.attrs.get("scale_factor", 1)).item()) + float(
+                    np.asarray(v.attrs.get("add_offset", 0)).item()
+                )
+        else:
+
+            def decode(v, values):
+                return np.asarray(np.ma.asarray(values, dtype=float).filled(np.nan), dtype=float)
+
+        def read_block(variable, start):
+            sl = slice(start, start + 256)
+            if independent:
+                return decode(variable, variable[sl])
+            valid = ~np.ma.getmaskarray(variable[sl])
+            variable.set_auto_maskandscale(False)
+            raw = np.asarray(variable[sl])
+            variable.set_auto_maskandscale(True)
+            if raw.dtype.kind == "i" and str(getattr(variable, "_Unsigned", "")).lower() == "true":
+                raw = raw.view(raw.dtype.str.replace("i", "u"))
+            return np.where(
+                valid, raw.astype("f8") * float(getattr(variable, "scale_factor", 1)) + float(getattr(variable, "add_offset", 0)), np.nan
+            )
+
+        def scalar(name):
+            return float(np.asarray(rad[name][()]).item())
+
+        def attr(v, name, default=None):
+            attrs = v.attrs if independent else {name: getattr(v, name)} if hasattr(v, name) else {}
+            value = attrs.get(name, default)
+            return np.asarray(value).item() if value is not None and np.asarray(value).size == 1 else value
+
+        input_step = abs(float(attr(a, "scale_factor", 1))) if np.issubdtype(a.dtype, np.integer) else 0.0
+        output_step = abs(float(attr(b, "scale_factor", 1))) if np.issubdtype(b.dtype, np.integer) else 0.0
+        count, maximum, total, outside, bounded = 0, 0.0, 0.0, 0, 0
+        for start in range(0, a.shape[0], 256):
+            av = read_block(a, start)
+            bv = read_block(b, start)
+            with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+                if band <= 6:
+                    predicted = scalar("kappa0") * av
+                elif independent:
+                    predicted = (scalar("planck_fk2") / (np.log(av + scalar("planck_fk1")) - np.log(av)) - scalar("planck_bc1")) / scalar(
+                        "planck_bc2"
+                    )
+                else:
+                    predicted = (scalar("planck_fk2") / np.log1p(scalar("planck_fk1") / av) - scalar("planck_bc1")) / scalar("planck_bc2")
+            eligible = np.isfinite(predicted) & np.isfinite(bv) & (av > 0)
+            for source in (rad, image):
+                if "DQF" in (source if independent else source.variables):
+                    flags = np.ma.asarray(source["DQF"][start : start + 256])
+                    eligible &= np.asarray(flags.filled(255)) == 0
+            # Half-step intervals assume rounding to nearest and no clipping.
+            # Exclude encoded endpoints when a valid_range exists.
+            bounded_mask = eligible & (av > input_step / 2)
+            for variable, decoded, step in ((a, av, input_step), (b, bv, output_step)):
+                limits = attr(variable, "valid_range")
+                if limits is None or not step:
+                    bounded_mask &= False
+                    continue
+                offset = float(attr(variable, "add_offset", 0))
+                scale = float(attr(variable, "scale_factor", 1))
+                endpoints = np.asarray(limits, dtype=float) * scale + offset
+                bounded_mask &= (decoded > np.min(endpoints) + step) & (decoded < np.max(endpoints) - step)
+            with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+                low_input, high_input = av - input_step / 2, av + input_step / 2
+
+                def transform(v):
+                    if band <= 6:
+                        return scalar("kappa0") * v
+                    return (scalar("planck_fk2") / np.log1p(scalar("planck_fk1") / v) - scalar("planck_bc1")) / scalar("planck_bc2")
+
+                lower, upper = transform(low_input), transform(high_input)
+            bounded_mask &= np.isfinite(lower) & np.isfinite(upper)
+            outside += int(
+                np.count_nonzero(
+                    bounded_mask & ((bv + output_step / 2 < np.minimum(lower, upper)) | (bv - output_step / 2 > np.maximum(lower, upper)))
+                )
+            )
+            bounded += int(np.count_nonzero(bounded_mask))
+            residual = np.abs(predicted[eligible] - bv[eligible])
+            if residual.size:
+                maximum = max(maximum, float(np.max(residual)))
+                total += float(np.sum(residual))
+                count += int(residual.size)
+        if not count:
+            return [dict(rule="imagery.transform", status="inconclusive", reason="No comparable pixels.", details={"band": band})]
+        return [
+            dict(
+                rule="imagery.transform",
+                status="exploratory",
+                reason="Residuals require packing, clipping and coefficient uncertainty analysis.",
+                calculated=maximum,
+                units="reflectance" if band <= 6 else "K",
+                details={
+                    "band": band,
+                    "pixels": count,
+                    "empirical_interval_pixels": bounded,
+                    "outside_empirical_interval": outside,
+                    "interval_assumptions": "nearest rounding, no clipping, fixed coefficients; excludes endpoints, not a proof",
+                    "mean_absolute_residual": total / count,
+                    "reader": "h5py" if independent else "netCDF4",
+                },
+            )
+        ]
