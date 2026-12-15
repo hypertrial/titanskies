@@ -172,6 +172,16 @@ def _narrative(rows: list[dict[str, Any]], summary: dict) -> str:
     )
 
 
+def _coverage_note(summary: dict[str, Any]) -> str:
+    coverage = summary.get("coverage", {})
+    if "missing_daily_bands" not in coverage:
+        return "Daily sampling coverage has not been verified."
+    return (
+        f"Daily sampling windows without a selection: {len(coverage['missing_daily_bands']):,}. "
+        f"Quarantined files excluded from calculations: {len(coverage['quarantine']):,}."
+    )
+
+
 def _appendix(summary: dict) -> dict[str, list[str]]:
     """Give the offline viewer and the printable appendix the same evidence."""
     a = summary.get("analysis", {})
@@ -222,6 +232,7 @@ def _appendix(summary: dict) -> dict[str, list[str]]:
             "The zero-as-missing profile removes the numerical claim by assumption. It cannot establish a change in NOAA policy.",
         ],
         "Methods and Limits": [
+            _coverage_note(summary),
             "Each fraction counts contradictions among comparable minima. The original survey is excluded. GOES-19 delivery was interrupted during deployment. Scan starts determine periods. The study summary includes crossing-scan sensitivity and placebo controls.",
             "The later September 2025 guide is a retrospective sensitivity check. A zero is outside its power minimum range, while the sampled file attributes permit zero. Unavailable values remain visible as raw observations.",
             "The bootstrap resamples UTC days and omits the split deployment day. It measures variation within the observed period. A constant rate can give a zero-width interval. Samples cannot establish continuous coverage or a cause.",
@@ -235,6 +246,7 @@ def report(root: Path, folder: Path, summary: dict) -> dict:
     del root
     out = folder / "report"
     out.mkdir(parents=True, exist_ok=True)
+    (out / "figures.json").unlink(missing_ok=True)
     with _db(folder) as db:
         aggregate = _rows(
             db.execute("""select cast(start_utc as date)::varchar as "day", study, satellite, product, quantity, stat,
@@ -274,6 +286,7 @@ const counts={};const days={};const profile=document.getElementById('profile').v
 const body=document.getElementById('table');body.replaceChildren();for(const [key,value] of Object.entries(counts).sort()){const tr=document.createElement('tr');for(const v of [key.replaceAll('_',' ').replace(/(^| )([a-z])/g,m=>m.toUpperCase()),value.toLocaleString()]){const td=document.createElement('td');td.textContent=v;tr.append(td)}body.append(tr)}
 const svg=document.getElementById('chart');svg.replaceChildren();svg.setAttribute('viewBox','0 0 1000 260');const dates=Object.keys(days).filter(d=>days[d][1]).sort();if(!dates.length){svg.style.display="none";return}svg.style.display="block";
 const ns='http://www.w3.org/2000/svg',poly=document.createElementNS(ns,'polyline');poly.setAttribute('fill','none');poly.setAttribute('stroke','#9a262c');poly.setAttribute('stroke-width','3');poly.setAttribute('points',dates.map((d,i)=>(40+920*(Date.parse(d)-Date.parse(dates[0]))/Math.max(1,Date.parse(dates.at(-1))-Date.parse(dates[0])))+','+(230-200*days[d][0]/days[d][1])).join(' '));svg.append(poly);
+if(dates.length===1){const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx','40');dot.setAttribute('cy',230-200*days[dates[0]][0]/days[dates[0]][1]);dot.setAttribute('r','6');dot.setAttribute('fill','#9a262c');svg.append(dot)}
 for(const [x,y,t] of [[40,250,dates[0]],[800,250,dates[dates.length-1]],[3,34,'100%'],[8,232,'0%']]){const el=document.createElementNS(ns,'text');el.setAttribute('x',x);el.setAttribute('y',y);el.textContent=t;svg.append(el)}}draw();</script></body></html>"""
     import html
 
@@ -290,12 +303,25 @@ for(const [x,y,t] of [[40,250,dates[0]],[800,250,dates[dates.length-1]],[3,34,'1
     partial_banner = '<p role="alert"><strong>PARTIAL PREVIEW — STUDY INCOMPLETE</strong></p>' if summary.get("partial") else ""
     document = document.replace("PARTIAL", partial_banner, 1).replace("FINDINGS", html.escape(narrative), 1)
     (out / "index.html").write_text(document.replace("const data=DATA", "const data=" + _script_json(aggregate), 1))
+    (out / "figures.json").write_text(json.dumps(_figure_hashes(out), sort_keys=True))
     return {"path": str(out / "index.html"), "checks": total, "groups": len(aggregate), "figures": 6}
 
 
 def _hash(path: Path) -> str:
     with path.open("rb") as source:
         return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+def _figure_hashes(folder: Path) -> dict[str, str]:
+    return {f"figure-{i}.pdf": _hash(folder / f"figure-{i}.pdf") for i in range(1, 7)}
+
+
+def _validate_figures(report_dir: Path, summary: dict[str, Any]) -> None:
+    receipt = report_dir / "figures.json"
+    if not receipt.is_file() or json.loads((report_dir / "summary.json").read_text()) != summary:
+        raise ValueError("Missing or stale report, rerun report")
+    if json.loads(receipt.read_text()) != _figure_hashes(report_dir):
+        raise ValueError("Report figures changed, rerun report")
 
 
 def _pdf(path: Path, title: str, body: str) -> None:
@@ -485,7 +511,7 @@ The attached evidence does not establish that a fire occurred or prove the cause
         out / "Executive-Summary.pdf",
         "TitanSkies Satellite Statistics Audit",
         f"{partial_label}{narrative}\n\nPower minimum checks, excluding discovery\n{finding_text}\n\nExamples available: {len(examples)}. "
-        f"Missing inputs: {len(missing)}. The software cause is not established.",
+        f"{_coverage_note(summary)} The software cause is not established.",
     )
     sections = [
         partial_label + narrative,
@@ -501,10 +527,12 @@ The attached evidence does not establish that a fire occurred or prove the cause
             sections.extend([title, *lines])
     _pdf(out / "Technical-Report.pdf", "Technical Report", "\n\n".join(sections))
     report_dir = folder / "report"
+    if summary.get("partial") is False:
+        _validate_figures(report_dir, summary)
     if report_dir.exists():
         figures = out / "figures"
         figures.mkdir(exist_ok=True)
-        for pdf in sorted(report_dir.glob("figure-*.pdf")):
+        for pdf in (report_dir / f"figure-{i}.pdf" for i in range(1, 7)):
             shutil.copyfile(pdf, figures / pdf.name)
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
     (out / "SHA256SUMS").write_text("".join(f"{_hash(p)}  {p.relative_to(out)}\n" for p in files))

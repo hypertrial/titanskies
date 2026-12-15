@@ -95,3 +95,43 @@ def test_budget_cannot_be_bypassed(tmp_path, monkeypatch):
     monkeypatch.setattr(sampling.storage, "safe", lambda *_: False)
     with pytest.raises(RuntimeError, match="disk reserve"):
         list(sampling.acquire(root, folder, {"seed": "s", "end": "2025-05-08"}, "environment", []))
+
+
+def test_archived_studies_share_budget_and_exclude_seen_confirmation(tmp_path, monkeypatch):
+    from contextlib import closing
+
+    url, etag, size = _object(0)
+    env = url.replace("FDCC", "LSTF")
+    digest = "a" * 64
+    archive.write_once(archive.raw(tmp_path, digest), b"abc")
+    for suffix in ("001", "002"):
+        with closing(sampling._ledger(tmp_path / f"rollout-2-archive-{suffix}")) as db, db:
+            sampling._insert(db, "environment", [(env, etag, size)], "matched", "test")
+            sampling._insert(db, "releases", [_object(i) for i in (0, 6, 12, 18)], "screen", "test")
+            db.execute("update samples set sha=?", [digest])
+    monkeypatch.setattr(sampling, "CUTS", {"G18": sampling.CUTS["G18"]})
+    monkeypatch.setattr(sampling, "FIRE", {"ABI-L2-FDCC": 5})
+    monkeypatch.setattr(sampling, "_list", lambda *_: [_object(i) for i in (0, 6, 12, 18)])
+    with closing(sampling._ledger(tmp_path / "rollout-2")) as db:
+        assert sampling._nonfire_used(tmp_path, db) == size
+        sampling._releases(db, tmp_path, {"seed": "s", "end": "2025-05-22"})
+        assert {row[0] for row in db.execute("select distinct phase from samples")} == {"screen"}
+
+
+def test_archived_input_reused_at_budget_limit(tmp_path, monkeypatch):
+    import hashlib
+    from contextlib import closing
+
+    url, etag, size = _object(0)
+    row = (url.replace("FDCC", "LSTF"), etag, size)
+    digest = hashlib.sha256(b"abc").hexdigest()
+    archive.write_once(archive.raw(tmp_path, digest), b"abc")
+    with closing(sampling._ledger(tmp_path / "rollout-2-archive-001")) as db, db:
+        sampling._insert(db, "environment", [row], "matched", "test")
+        db.execute("update samples set sha=?", [digest])
+    monkeypatch.setattr(sampling, "NONFIRE_BUDGET", size)
+    monkeypatch.setattr(sampling, "_prefetch", lambda *_: None)
+    monkeypatch.setattr(sampling, "_environment", lambda db, *_: sampling._insert(db, "environment", [row], "matched", "test"))
+    monkeypatch.setattr(archive, "download", lambda *_: pytest.fail("Unexpected download"))
+    result = list(sampling.acquire(tmp_path, tmp_path / "rollout-2", {"end": "2025-05-08"}, "environment", []))
+    assert result[0]["sha"] == digest

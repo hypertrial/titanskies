@@ -9,6 +9,7 @@ from __future__ import annotations
 import sqlite3
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -72,6 +73,16 @@ def _latest(rows: list[tuple[str, str, int]]) -> list[tuple[str, str, int]]:
     for row in sorted(rows, key=lambda x: (parse(x[0])[-1], x[0], x[1])):
         by_id[identity(row[0])] = row
     return list(by_id.values())
+
+
+def _archived_samples(root: Path) -> Iterator[tuple[str, str, str, int]]:
+    """Account for earlier studies retained under the documented archive prefix."""
+    for folder in sorted(root.glob("rollout-2-archive-*")):
+        path = folder / "acquisition.db"
+        if not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+            raise ValueError(f"Archived study inventory unavailable: {folder}")
+        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            yield from db.execute("select distinct url,etag,sha,size from samples where sha is not null")
 
 
 def _existing_ids(root: Path, study: str) -> set[str]:
@@ -194,6 +205,7 @@ def _releases(db: sqlite3.Connection, root: Path, plan: dict[str, Any]) -> None:
     end = datetime.fromisoformat(plan["end"]).replace(tzinfo=UTC)
     start = datetime(2025, 5, 21, tzinfo=UTC)
     excluded = _existing_ids(root, "may-2025") | _existing_ids(root, "survey")
+    excluded.update(identity(url) for url, _, _, _ in _archived_samples(root))
     for day in _days(start, end):
         for satellite in CUTS:
             for product in FIRE:
@@ -258,6 +270,9 @@ def _nonfire_used(root: Path, db: sqlite3.Connection) -> int:
     for h, size, url in db.execute("SELECT DISTINCT sha,size,url FROM samples WHERE sha IS NOT NULL"):
         if parse(url)[1] in ENV and archive.raw(root, h).is_file():
             seen[h] = size
+    for url, _, h, size in _archived_samples(root):
+        if parse(url)[1] in ENV and archive.raw(root, h).is_file():
+            seen[h] = size
     return sum(seen.values())
 
 
@@ -287,13 +302,14 @@ def acquire(root: Path, folder: Path, plan: dict[str, Any], kind: str, events: l
         try:
             samples = db.execute("SELECT * FROM samples WHERE kind=? ORDER BY phase,stratum,url,etag", (kind,)).fetchall()
             used = _nonfire_used(root, db)
+            archived = {(url, etag): h for url, etag, h, _ in _archived_samples(root)}
             cached: dict[tuple[str, str], str] = {}
             pending: dict[tuple[str, str], dict[str, Any]] = {}
             for row in samples:
                 key = (row["url"], row["etag"])
                 if key in cached or key in pending:
                     continue
-                h = row["sha"]
+                h = row["sha"] or archived.get(key)
                 if not h and olddb:
                     prior = olddb.execute(
                         "SELECT sha FROM objects WHERE url=? AND etag=? AND sha IS NOT NULL AND state!='evicted' LIMIT 1",

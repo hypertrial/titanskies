@@ -250,8 +250,22 @@ def sample(root: Path, folder: Path, plan: dict, kind: str, workers: int) -> dic
             if not additions:
                 break
         with runner.owner(root, "audit-" + kind):
-            for _ in acquire(root, folder, plan, kind, additions):
-                pass
+            try:
+                for _ in acquire(root, folder, plan, kind, additions):
+                    pass
+            except RuntimeError as exc:
+                if "acquisition entries failed" not in str(exc):
+                    raise
+                with closing(sqlite3.connect(f"file:{folder / 'acquisition.db'}?mode=ro", uri=True)) as db:
+                    changed = db.execute(
+                        "select url from samples where kind=? and error in ('etag changed, refresh inventory','source changed') limit 1",
+                        [kind],
+                    ).fetchone()
+                if changed:
+                    raise RuntimeError(
+                        f"Frozen source changed: {changed[0]}. Preserve rollout-2 and start a new study as described in ROLLOUT_AUDIT.md."
+                    ) from exc
+                raise
         try:
             drain(root, folder, kind, workers)
         except RuntimeError as exc:
@@ -294,7 +308,7 @@ def validate_counts(db: duckdb.DuckDBPyConnection, base: dict) -> None:
 
 
 def summary(root: Path, folder: Path, plan: dict, partial: bool = False) -> dict:
-    from . import audit_analysis, audit_science, audit_store
+    from . import audit_analysis, audit_store
     from .audit_worker import ensure_space
 
     ensure_space(root)
@@ -317,8 +331,11 @@ def summary(root: Path, folder: Path, plan: dict, partial: bool = False) -> dict
         from .audit_receipt import receipt
 
         for kind in ("environment", "releases"):
-            if read(folder / f"{kind}-events.json") != receipt(folder, kind, plan, audit_store.events(folder, kind)):
+            recorded = read(folder / f"{kind}-events.json")
+            if recorded != receipt(folder, kind, plan, audit_store.events(folder, kind)):
                 raise ValueError("Study has changed; rerun " + kind)
+            if kind == "releases":
+                cov["missing_daily_bands"] = recorded["missing_daily_bands"]
     audit_store.build(root, folder, (MAY, PILOT) if partial else audit_store.STUDIES)
     with warehouse.db_open(folder / "audit.duckdb", True) as db:
         validate_counts(db, base)
@@ -347,7 +364,7 @@ def summary(root: Path, folder: Path, plan: dict, partial: bool = False) -> dict
         baseline=base,
         coverage=cov,
         analysis=analysis,
-        hypotheses=audit_science.hypotheses(),
+        hypotheses=audit_analysis.hypotheses(),
         releases=plan["releases"],
         sources=plan["sources"],
         partial=partial,
@@ -378,7 +395,7 @@ def deliver(root: Path, folder: Path, plan: dict, action: str) -> dict:
 
 
 def execute(root: Path, action: str, workers: int = 6) -> dict:
-    from .audit_science import hypotheses
+    from .audit_analysis import hypotheses
     from .audit_worker import ensure_space, local_rows, process
 
     folder = root / "rollout-2"

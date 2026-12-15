@@ -123,3 +123,21 @@ def test_replay_does_not_trust_replaced_script(tmp_path: Path, monkeypatch):
     manifest.write_text(manifest.read_text().replace(original, sha(script)))
     with pytest.raises(ValueError, match="Untrusted"):
         verify(root, folder, {})
+
+
+def test_report_requires_matching_summary_and_figures(tmp_path: Path):
+    from research.audit_delivery import _validate_figures
+
+    root, folder = _fixture(tmp_path)
+    summary = {"partial": False, "coverage": {"missing_daily_bands": ["band1"], "quarantine": []}}
+    directory = folder / "report"
+    with pytest.raises(ValueError, match="Missing or stale"):
+        _validate_figures(directory, summary)
+    report(root, folder, summary)
+    assert "Daily sampling windows without a selection: 1" in (directory / "index.html").read_text()
+    _validate_figures(directory, summary)
+    with pytest.raises(ValueError, match="stale"):
+        _validate_figures(directory, dict(summary, database="new"))
+    (directory / "figure-3.pdf").write_bytes(b"stale")
+    with pytest.raises(ValueError, match="figures changed"):
+        _validate_figures(directory, summary)

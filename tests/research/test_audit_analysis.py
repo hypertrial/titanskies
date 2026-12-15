@@ -78,6 +78,9 @@ def test_sustained_recovery_requires_separate_full_week_confirmation():
     transition = analyze(db, {"end": "2025-06-15"})["transitions"][0]
     assert transition["sustained_recovery"]["start"] == "2025-06-02"
     assert transition["sustained_recovery"]["confirmed"]
+    for day in (3, 9):
+        add(db, first + timedelta(days=day, hours=3), "contradictory", "discovery", study="releases")
+    assert analyze(db, {"end": "2025-06-15"})["transitions"][0]["sustained_recovery"]["subsequent_contradictions"] == 0
     # A later contradictory confirmation must invalidate the candidate.
     add(db, first + timedelta(days=4, hours=2), "contradictory", "confirmation", study="releases")
     assert analyze(db, {"end": "2025-06-15"})["transitions"][0]["sustained_recovery"] is None
@@ -172,3 +175,10 @@ def test_hypothesis_context_counts_area_sentinel_and_power_populations():
     assert groups["power_after"]["empty_zero"] == 1
     assert result["hypotheses"][0]["empirical_counts"]["post_area_minus_nine"] == 1
     json.dumps(result, allow_nan=False)
+
+
+def test_order_control_uses_the_whole_population():
+    from research.audit_analysis import hypotheses
+
+    for case in hypotheses()["cases"].values():
+        assert case["partition_order_control"] == [case["correct"]] * 2

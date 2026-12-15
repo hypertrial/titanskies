@@ -99,7 +99,7 @@ def test_store_preserves_previous_database_on_tampering(tmp_path, monkeypatch):
             source_versions={},
             reader_agreement=True,
             original_checks=[],
-            fields=[dict(quantity="power", stat="minimum", raw=i, status="exploratory")],
+            fields=[dict(quantity="power", stat="minimum", raw=i, status="unavailable", raw_classification="fill", guide_status="unknown")],
             diagnostics=[dict(quantity="power", stat="singleton_equality", status="exploratory")],
         )
         db.execute(
@@ -109,7 +109,7 @@ def test_store_preserves_previous_database_on_tampering(tmp_path, monkeypatch):
     db.commit()
     audit_store.build(tmp_path, tmp_path)
     with duckdb.connect(str(tmp_path / "audit.duckdb"), read_only=True) as d:
-        assert d.execute("select raw from fields").fetchall() == [(2.0,)]
+        assert d.execute("select raw,guide_status from fields").fetchall() == [(2.0, "unavailable")]
         assert d.execute("select count(*) from diagnostics").fetchone() == (2,)
     db.execute("update results set seal='tampered'")
     db.commit()
@@ -169,3 +169,18 @@ def test_original_survey_hash_or_identity_is_discovery(tmp_path, monkeypatch):
             ("2", "discovery"),
             ("3", "screen"),
         ]
+
+
+def test_changed_frozen_source_directs_operator_to_new_study(tmp_path, monkeypatch):
+    from contextlib import nullcontext
+
+    monkeypatch.setattr(audit.runner, "owner", lambda *_: nullcontext())
+    monkeypatch.setattr(audit_sampling, "_prefetch", lambda *_: None)
+    monkeypatch.setattr(audit_sampling, "_releases", lambda db, *_: audit_sampling._insert(db, "releases", [_object(0)], "screen", "test"))
+    monkeypatch.setattr(storage, "safe", lambda *_: True)
+    monkeypatch.setattr(audit.archive, "download", lambda *_: (None, "etag changed, refresh inventory"))
+    folder = tmp_path / "rollout-2"
+    with pytest.raises(RuntimeError, match="Frozen source changed.*new study"):
+        audit.sample(tmp_path, folder, {"end": "2025-05-08"}, "releases", 1)
+    with sqlite3.connect(folder / "acquisition.db") as db:
+        assert db.execute("select etag,sha from samples").fetchone() == (_object(0)[1], None)

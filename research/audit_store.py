@@ -193,6 +193,14 @@ def build(root: Path, folder: Path, studies: tuple[str, ...] = STUDIES) -> dict:
                         "units": c.get("attrs", {}).get("units"),
                         "original_status": original.get((c["quantity"], c["stat"])),
                     }
+                    # Version-one packets used unknown for both missing values and absent guide rules.
+                    if (
+                        d["study"] in (MAY, "releases")
+                        and c["stat"] in ("minimum", "maximum", "mean")
+                        and c.get("raw_classification") in ("absent", "fill", "nonfinite")
+                        and c.get("guide_status") == "unknown"
+                    ):
+                        record["guide_status"] = "unavailable"
                     writer.writerow([record.get(k) for k in COLUMNS])
         if not totals:
             raise ValueError("No current audit results")

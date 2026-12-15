@@ -77,3 +77,26 @@ Review `daily.json`, the Parquet diagnostics, version histories and sampling rec
 It does not run TitanSkies or prove software causation. The original solver evidence stays in the local warehouse.
 Always rerun verification after changes. No communication is sent.
 
+
+The report and briefing distinguish daily windows without a selection from files quarantined after acquisition.
+The study summary lists the affected windows under `coverage.missing_daily_bands` and the files under `coverage.quarantine`.
+A completed report records all six individual PDF hashes in `report/figures.json`.
+If the report is interrupted, stale or altered, rerun `audit report`, then `audit package` and `audit verify`.
+The previous briefing stays available until the replacement passes replay.
+
+## Frozen Inputs and Reanalysis
+
+Retries reuse successful daily inventories. A changed source hash or ETag can prevent recovery.
+If the originally listed bytes cannot be recovered, stop audit processes, rename the entire
+`rollout-2` directory to an unused sibling name such as `rollout-2-archive-001`, and leave the shared
+raw files and original snapshots in place. Run `audit freeze` and `audit run` for a new study.
+Review the new cutoff and inventory separately. Moving the old directory preserves its evidence.
+Keep each archived acquisition ledger in place under the `rollout-2-archive-*` prefix.
+The runner counts retained non-fire inputs from these ledgers once per hash against the shared cap
+and excludes previously downloaded observations from later confirmation samples.
+
+The derived analysis excludes discovery rows from recovery and relapse tests. For fire minima,
+maxima and means, it maps missing, fill and nonfinite values in the original sealed records
+to unavailable under the guide. Unknown remains available for statistics without a guide rule.
+The version 2 synthetic order control reduces both partitions of the same population.
+These transformations preserve the original packet hashes.

@@ -177,8 +177,7 @@ def _contrasts(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def _transitions(rows: list[dict[str, Any]], end: date | None) -> list[dict[str, Any]]:
     result = []
     for sat, product in sorted({(r["satellite"], r["product"]) for r in rows if r["phase"] != "discovery"}):
-        all_rr = [r for r in rows if r["satellite"] == sat and r["product"] == product]
-        rr = [r for r in all_rr if r["phase"] != "discovery"]
+        rr = [r for r in rows if r["satellite"] == sat and r["product"] == product and r["phase"] != "discovery"]
         conclusive = sorted((r for r in rr if r["status"] in {"consistent", "contradictory"}), key=lambda r: r["start_utc"])
         first_bad = next((r for r in conclusive if r["status"] == "contradictory"), None)
         prior = [r for r in conclusive if first_bad and r["start_utc"] < first_bad["start_utc"] and r["status"] == "consistent"]
@@ -208,7 +207,7 @@ def _transitions(rows: list[dict[str, Any]], end: date | None) -> list[dict[str,
                 statuses = [record["status"] for record in records]
                 return bool(statuses) and "consistent" in statuses and "contradictory" not in statuses
 
-            contradictory_week = any(r["status"] == "contradictory" and _utc(r["start_utc"]).date() in week for r in all_rr)
+            contradictory_week = any(r["status"] == "contradictory" and _utc(r["start_utc"]).date() in week for r in rr)
             if all(good(screen.get(d, [])) for d in week) and not contradictory_week:
                 confirmed = all(good(confirmation.get(d, [])) for d in week)
 
@@ -231,7 +230,7 @@ def _transitions(rows: list[dict[str, Any]], end: date | None) -> list[dict[str,
                     and screen_ids.isdisjoint(confirmation_ids)
                     and screen_hashes.isdisjoint(confirmation_hashes)
                 )
-                later_bad = sum(r["status"] == "contradictory" and _utc(r["start_utc"]).date() > week[-1] for r in all_rr)
+                later_bad = sum(r["status"] == "contradictory" and _utc(r["start_utc"]).date() > week[-1] for r in rr)
                 candidates.append(
                     {
                         "start": day.isoformat(),
@@ -425,3 +424,16 @@ def analyze(db: Any, plan: dict[str, Any]) -> dict[str, Any]:
             "Temporal association and toy models do not establish the producer's internal root cause.",
         ],
     }
+
+
+def hypotheses() -> dict[str, Any]:
+    """Keep the original packet policy frozen and correct its synthetic order control for reporting."""
+    from .audit_science import hypotheses as original
+
+    result = original()
+    result["version"] = 2
+    for case in result["cases"].values():
+        values = case["values"]
+        partitions = [min(part) for part in (values[::2], values[1::2]) if part]
+        case["partition_order_control"] = [min(order, default=None) for order in (partitions, partitions[::-1])]
+    return result
