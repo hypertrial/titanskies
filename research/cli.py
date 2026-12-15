@@ -11,7 +11,22 @@ def main() -> None:
     sub.add_parser("doctor")
     sub.add_parser("freeze")
     sub.add_parser("plan").add_argument("study", choices=STUDIES)
+    sub.add_parser("import-survey")
+    for command in ("inventory", "fetch", "status"):
+        sub.add_parser(command).add_argument("study", choices=STUDIES)
     args = parser.parse_args()
+    if args.cmd in ("inventory", "fetch", "status", "import-survey"):
+        from . import archive
+
+        if args.cmd == "import-survey":
+            archive.import_survey(CACHE)
+            args.study = "survey"
+        if args.cmd == "inventory":
+            archive.inventory(CACHE, args.study)
+        if args.cmd == "fetch":
+            archive.acquire(CACHE, args.study)
+        print(json.dumps(archive.status(archive.connect(CACHE), args.study)))
+        return
     if args.cmd == "doctor":
         print(
             json.dumps(
