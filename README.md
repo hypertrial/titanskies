@@ -75,6 +75,30 @@ scripts/verify-checks
 
 The default test suite runs fully offline (synthetic NetCDF fixtures are generated in-test). The real regression file test activates only when `TITANSKIES_FIRE_REGRESSION_FILE` points at a fetched copy.
 
+## Make commands
+
+We follow [Hypertrial Make v0.1.0](https://github.com/hypertrial/standards/blob/v0.1.0/standards/make.md).
+Run `make help` for this project's commands and prerequisites.
+
+| Command | Runs here |
+| --- | --- |
+| `make setup` | `npm ci`, `uv sync --frozen --all-extras` |
+| `make build` | `npm run build` |
+| `make test` | `npm test`, `pytest tests/python` |
+| `make lint` | `npx eslint .`, `ruff check` |
+| `make format` | `ruff format` on Python sources. No JavaScript formatter is configured. |
+| `make format-check` | `ruff format --check` on the same sources |
+| `make typecheck` | `npm run typecheck`, `mypy` |
+| `make check` | format-check, lint, typecheck and test |
+| `make verify` | `npm run check:public`, `gitleaks git`, `fire.py prove`, `fire.py prove --broken`, replay of the committed synthetic evidence |
+| `make audit` | `npm run audit:prod`, which needs npm registry access |
+| `make ci` | build, check, verify and audit, each once |
+| `make clean` | Removes Next.js, lint, test and Python caches. Keeps `node_modules`, `.venv`, `.cache` (fetched data) and `artifacts/`. |
+
+`make verify` checks four declared claims, all locally and without network access. The reducer obligations hold under Z3, and the broken control produces counterexamples. Each committed synthetic evidence record replays with a matching digest, and re-solves its SMT-LIB query where it has one. The public tree contains no credentials or local deployment state, and the git history has no gitleaks findings. It does not establish that any satellite file or fire is correct. Consistency is not ground truth. `gitleaks` must be on `PATH`, or `make verify` fails.
+
+Not run by `make`: Playwright end-to-end tests, Docker and Compose smokes, the research suite, live `fetch` and `backfill`, the regression file test (it needs a live download), and release verification. Hosted Heavy and release workflows cover these. `scripts/verify-demo` rewrites tracked demo files, so it stays out of `verify`.
+
 ## Architecture
 
 - `ingest/fire/` — discovery, download, raw NetCDF decoder (exact rational arithmetic), deterministic validation, Z3 verification (algorithm proofs + observation consistency), evidence, atomic publication, polling worker, historical backfill.
