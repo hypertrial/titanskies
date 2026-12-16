@@ -86,7 +86,8 @@ async function scrollResults(page) {
 
 async function openFirePage(page) {
   await page.goto(baseURL);
-  await page.getByRole("heading", { level: 1, name: /1 of 2 Comparable Scans/ }).waitFor();
+  await page.getByRole("region", { name: "Featured Result" }).getByText("1 of 2", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Explore Scans" }).click();
   await page.getByRole("group", { name: /by Scan/ }).getByRole("button", { name: /25 May 09:36 UTC/ }).click();
   const power = page.locator(".quantity").filter({ hasText: "Contradictory" });
   await power.locator("summary").click();

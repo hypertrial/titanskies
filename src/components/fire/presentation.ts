@@ -66,8 +66,8 @@ export function brief(item: QuantitySummary, unit: string, preferred?: FireStat)
     return capital(stat) + " · " + a + " vs " + b + " " + unit;
   }
   if (item.verification === "TIMEOUT" || item.verification === "ERROR") return "Check Did Not Finish";
-  const count = item.checkedStats?.length ?? statistics.filter(stat => ["pass", "fail"].includes(item.validation[stat])).length;
-  return count + " of 3 Statistics Checked";
+  const checked = item.checkedStats ?? statistics.filter(stat => ["pass", "fail"].includes(item.validation[stat]));
+  return checked.length ? checked.map(capital).join(", ") + " Checked" : "No Statistics Checked";
 }
 
 export function recent(overview: FireOverview) {
@@ -137,10 +137,12 @@ export function finding(overview: FireOverview) {
   return { title, detail, empty, incomplete, extra, inconsistent, rows };
 }
 
-export const outcomeLabels = ["Consistent", "Contradictory", "Inconclusive", "Unavailable", "Comparison Pending", "No Scan Available"];
+export const outcomeLabels = ["Consistent", "Contradictory", "Inconclusive", "Unavailable", "Comparison Pending", "No Scan Available", "Statistic Reported Without Eligible Readings", "No Eligible Readings"];
 export const outcomeIndex = (code: string) => {
   if (code === "S") return 0;
-  if (code === "U" || code === "X") return 1;
+  if (code === "U") return 1;
+  if (code === "X") return 6;
+  if (code === "N") return 7;
   if ("ITE".includes(code) && code) return 2;
   if (code === "?") return 4;
   return 3;
@@ -156,7 +158,7 @@ export function historyBins(rows: FireOverviewRow[], size: number) {
   return bins.map(bin => {
     const missing = size - new Set(bin.rows.map(r => slot(r[0]))).size;
     const counts = quantities.map((_, i) => {
-      const totals = [0, 0, 0, 0, 0, missing];
+      const totals = [0, 0, 0, 0, 0, missing, 0, 0];
       for (const row of bin.rows) totals[outcomeIndex(row[1][i])]++;
       return totals;
     });

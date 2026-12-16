@@ -1,6 +1,6 @@
 .body { padding: 0 0 18px; min-width: 0; line-height: 1.5; }
 .body p { margin: 8px 0 12px; }
-.explanation, .caption { color: var(--muted); }
+.caption { color: var(--muted); }
 .figure { margin: 12px 0; }
 .map { display: block; width: 100%; max-height: 560px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
 .map path { fill: none; vector-effect: non-scaling-stroke; }
@@ -14,7 +14,8 @@
 .selectedPoint { fill: none; stroke: var(--ink); stroke-width: 2; }
 .caption { margin-top: 8px; font-size: .85rem; }
 .legend, .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
-.legend { margin: 12px 0 0; color: var(--muted); font-size: .85rem; }
+.controls { margin-top: 12px; }
+.legend { margin: 12px 0; color: var(--muted); font-size: .85rem; }
 .legend span { display: inline-flex; gap: 6px; align-items: center; }
 .dot { width: 9px; height: 9px; background: var(--cyan); border-radius: 50%; }
 .cross { color: var(--accent); font-style: normal; font-size: 19px; line-height: 1; }
@@ -26,7 +27,7 @@
 .exact { font-size: .85rem; }
 .tableWrap { overflow-x: auto; margin: 12px 0; }
 .table { border-collapse: collapse; width: 100%; font-size: .88rem; }
-.table caption { text-align: left; color: var(--muted); margin-bottom: 8px; }
+
 .table th, .table td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; }
 .table thead th { color: var(--muted); font-weight: 500; }
 .link { border: 0; padding: 4px 0; background: transparent; color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
@@ -38,10 +39,10 @@
   .selectedPoint { r: 28px; }
   .other { stroke-width: 3; }
   .table, .table tbody, .table tr, .table td, .table th { display: block; }
-  .table thead { display: none; }
+  .table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; border-bottom: 1px solid var(--line); padding: 10px 0; }
   .table th, .table td { border: 0; padding: 0; overflow-wrap: anywhere; }
   .table th::before, .table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
-  .table caption { display: block; }
+
   .button, .filter select { min-height: 44px; }
 }

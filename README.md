@@ -8,9 +8,13 @@ TitanSkies is a self-hostable platform for **continuous verification of satellit
 
 In the GOES-19 scan at 09:36:18.3 UTC on May 25, 2026, the only eligible fire pixel has 65.222672 MW of radiative power. The mean and maximum match that reading, but the minimum is 0 MW. A single reading cannot have two different extrema. The raw temperature and area minima fall outside their fields' valid ranges, so TitanSkies treats both as unavailable. Their means and maxima agree within the encoding precision.
 
-The dashboard leads with the most frequent individual discrepancy and the number of comparable scans. Select a point in the two-hour plot or use the hour picker below the 48-hour verification history and choose a five-minute observation to inspect a scan. Use the left and right arrow keys on either chart to navigate and Escape to dismiss a tooltip. Opening the selected hour keeps the exact scan selected. Expand a measurement to see the reported values, calculations and eligible pixel count. The optional geographic view links each mapped pixel to its measurements.
+The header identifies NOAA’s GOES-19 weather satellite as the public source. The offline demo uses simulated readings and is labelled **Simulated Data**.
 
-Select the synthetic 09:36 demo scan and expand **Fire power**. Open **Methodology and evidence**, download the evidence JSON, save it as `evidence.json`, and replay it offline. The separate SMT-LIB download contains the solver query. Checks without a numerical claim have only a digest to verify.
+The dashboard opens with the latest example of the most frequent individual mismatch in the past 48 hours. The two figures compare the reported statistic with the value calculated from the same file’s usable readings. The frequency counts only scans where TitanSkies could check that statistic. When no such mismatch exists, the dashboard summarizes the available checks and their coverage.
+
+**Check the Evidence** shows the calculation, readings in ascending order, exclusions and other checks for the featured scan. **Explore Scans** opens the two-hour plot and 48-hour history. Select a point or choose an hour and a five-minute observation. Use the left and right arrow keys to navigate either chart and Escape to dismiss a tooltip. Browsing does not change the featured example. The map and measurements table share a pixel selection.
+
+In the offline demo, open **Check the Evidence** for the 09:36 UTC example. Expand **Methodology and Evidence**, download the evidence JSON, save it as `evidence.json`, and replay it offline. The separate SMT-LIB download contains the solver query. Checks without a numerical claim have only a digest to verify.
 
 ```sh
 scripts/run_python.sh scripts/fire.py replay evidence.json

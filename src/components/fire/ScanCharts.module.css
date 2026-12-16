@@ -17,3 +17,11 @@
 .historyKey .missing {
   background: repeating-linear-gradient(135deg, transparent 0 3px, var(--beam) 3px 4px);
 }
+
+.historyKey .emptyClaim, .emptyClaim {
+  background: repeating-linear-gradient(45deg, transparent 0 3px, var(--warning) 3px 4px), repeating-linear-gradient(-45deg, transparent 0 3px, var(--warning) 3px 4px);
+}
+
+.historyKey .noReadings, .noReadings {
+  background: var(--line-strong);
+}

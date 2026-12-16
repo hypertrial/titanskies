@@ -56,10 +56,10 @@ describe("dashboard interpretation", () => {
     expect(recent({...base,rows})).toHaveLength(3);
     const bins = historyBins(rows,12);
     expect(bins).toHaveLength(48);
-    expect(bins[47].counts).toEqual([[1,1,0,0,0,10],[1,0,1,0,0,10],[1,1,0,0,0,10]]);
-    expect(bins[0].counts[0]).toEqual([0,0,0,1,0,11]);
-    expect(bins[0].counts[1]).toEqual([0,0,0,0,1,11]);
-    expect(historyBins(rows,1)[574].counts[0]).toEqual([0,0,0,0,0,1]);
+    expect(bins[47].counts).toEqual([[1,1,0,0,0,10,0,0],[1,0,1,0,0,10,0,0],[1,0,0,0,0,10,1,0]]);
+    expect(bins[0].counts[0]).toEqual([0,0,0,0,0,11,0,1]);
+    expect(bins[0].counts[1]).toEqual([0,0,0,0,1,11,0,0]);
+    expect(historyBins(rows,1)[574].counts[0]).toEqual([0,0,0,0,0,1,0,0]);
   });
 
   it("keeps rounding, exclusions and solver status distinct", () => {
@@ -76,7 +76,7 @@ describe("dashboard interpretation", () => {
       recomputed: { count: 8, minimum:"400", mean:"511", maximum:"622" },
       validation: { count:"pass",minimum:"unknown",mean:"unknown",maximum:"pass" },
     };
-    expect(brief(sample,"K")).toBe("1 of 3 Statistics Checked");
+    expect(brief(sample,"K")).toBe("Maximum Checked");
     expect(verdict(sample)).toBe("Consistent");
     expect(verdict({...sample,checkedStats:[]})).toBe("Unavailable");
     expect(verdict({...sample,verification:"TIMEOUT"})).toContain("Timed Out");

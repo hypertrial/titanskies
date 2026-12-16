@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { parseFractionValue } from "@/data/fire/schema";
 import type { FireEvidence, FireQuantity, FireStat, FireSummary, QuantitySummary, RuleStatus } from "@/data/fire/types";
 import { labels, units, statistics, brief, capital, formatPair, verdict, quantities } from "./presentation";
@@ -31,7 +31,7 @@ function Explanation({ item }: {item: QuantitySummary}) {
 }
 
 export function Results({ summary, order, leader, statistic, onChoose }: {
-  summary: FireSummary; order: FireQuantity[]; leader: FireQuantity; statistic?: FireStat; onChoose: (quantity: FireQuantity) => void;
+  summary: FireSummary; order: FireQuantity[]; leader: FireQuantity; statistic?: FireStat; onChoose?: (quantity: FireQuantity) => void;
 }) {
   const unavailable = order.filter(q => {
     const item = summary.quantities[q];
@@ -42,7 +42,7 @@ export function Results({ summary, order, leader, statistic, onChoose }: {
   const measurement = (q: FireQuantity) => {
       const item = summary.quantities[q];
       const unit = units[q];
-      return <details key={q} className="fire-disclosure quantity" onToggle={e => { if (e.currentTarget.open) onChoose(q); }}>
+      return <details key={q} className="fire-disclosure quantity" onToggle={e => { if (e.currentTarget.open) onChoose?.(q); }}>
         <summary>
           <strong>{labels[q]}</strong>
           <span className="measurement">{brief(item, unit, q === leader ? statistic : undefined)}</span>
@@ -63,6 +63,7 @@ export function Results({ summary, order, leader, statistic, onChoose }: {
               </tr>;
             })}</tbody>
           </table>
+          {statistics.some(s => item.validation[s] === "pass" && item.reported[s] != null && item.recomputed[s] != null && parseFractionValue(item.reported[s]) !== parseFractionValue(item.recomputed[s])) && <p>Values can differ while still agreeing within the allowed precision and clipping.</p>}
           {(item.possiblyClippedPixels ?? 0) > 0 && <p>Some readings reached a storage limit. Calculated values use stored pixels. The check allows for clipping.</p>}
           {Object.entries(item.excludedStatistics ?? {}).map(([stat, value]) => {
             const reason = value && typeof value === "object" && "reason" in value ? String(value.reason) : "unavailable";
@@ -114,13 +115,15 @@ interface MethodsProps {
   summary: FireSummary;
   policy: string;
   quantity: FireQuantity;
-  loadEvidence: (q: FireQuantity, includeValidation?: boolean) => void;
-  evidence: FireEvidence[] | null;
-  error: string | null;
-  loading: boolean;
+  loadEvidence: (q: FireQuantity, includeValidation: boolean) => Promise<FireEvidence[]>;
 }
 
-export function Methods({ summary, policy, quantity, evidence, error, loading, loadEvidence }: MethodsProps) {
+// Mounted per scan, so a response from one scan cannot replace another's evidence.
+export function Methods({ summary, policy, quantity, loadEvidence }: MethodsProps) {
+  const [evidence, setEvidence] = useState<FireEvidence[] | null>(null);
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const generation = useRef(0);
   const [picked,setPicked] = useState<FireQuantity | null>(null);
   const [includeValidation,setIncludeValidation] = useState(false);
   const target = picked ?? quantity;
@@ -129,13 +132,21 @@ export function Methods({ summary, policy, quantity, evidence, error, loading, l
   function request(q: FireQuantity, validation = false) {
     setPicked(q);
     setIncludeValidation(validation);
-    if (validation || summary.quantities[q].verification !== "SAT") loadEvidence(q, validation);
+    const run = ++generation.current;
+    const needed = validation || summary.quantities[q].verification !== "SAT";
+    setEvidence(null);
+    setError(false);
+    setLoading(needed);
+    if (needed) void loadEvidence(q, validation).then(
+      records => { if (run === generation.current) setEvidence(records); },
+      () => { if (run === generation.current) setError(true); },
+    ).finally(() => { if (run === generation.current) setLoading(false); });
   }
   return <>
     <details className="fire-disclosure" onToggle={e => { if (e.currentTarget.open && !picked) request(target); }}>
       <summary>Methodology and Evidence</summary>
       <div className="methods">
-        <p>We compare the file’s statistics with measurements from eligible pixels. The checks account for packing, rounding and clipping. Missing values are excluded. The headline counts only conclusive comparisons of the same statistic over 48 hours ending at the newest available scan.</p>
+        <p>We compare the file’s statistics with measurements from eligible pixels. The checks account for packing, rounding and clipping. Missing values are excluded. The 48-hour count includes only conclusive comparisons of the same statistic, ending at the newest available scan.</p>
         <p>Power assumes that surrounding clear pixels meet NOAA’s eligibility condition. This file alone cannot verify that condition. A contradiction does not identify its cause.</p>
         <p>Interpretation <code>{policy}</code>. <a href="https://github.com/hypertrial/titanskies/blob/main/docs/FIRE_VERIFICATION.md">Read the Verification Method</a></p>
         <label>Evidence for <select value={target} onChange={e => request(e.target.value as FireQuantity)}>

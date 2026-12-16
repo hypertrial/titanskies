@@ -38,9 +38,6 @@ export function useFireDashboard() {
   const [points, setPoints] = useState<FirePoint[] | null>(null);
   const [pointsError, setPointsError] = useState<string | null>(null);
   const [pointsLoading, setPointsLoading] = useState(false);
-  const [evidence, setEvidence] = useState<FireEvidence[] | null>(null);
-  const [evidenceError, setEvidenceError] = useState<string | null>(null);
-  const [evidenceLoading, setEvidenceLoading] = useState(false);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [historyError, setHistoryError] = useState<string | null>(null);
   const [historyPaths, setHistoryPaths] = useState<string[]>([]);
@@ -53,7 +50,6 @@ export function useFireDashboard() {
   const generation = useRef(0);
   const selectionGeneration = useRef(0);
   const overviewGeneration = useRef(0);
-  const evidenceGeneration = useRef(0);
   const requestedTime = useRef<number | null>(null);
   const selectionMode = useRef<"automatic" | "manual" | "latest">("automatic");
   const manifestRef = useRef<FireManifest | null>(null);
@@ -238,6 +234,51 @@ export function useFireDashboard() {
     }).finally(() => { if (live.current && request === overviewGeneration.current) setOverviewLoading(false); });
   }, [manifest, origin, overviewAttempt]);
 
+  // Both views share immutable assets, but looking up the featured scan must
+  // never move the visitor's selection or cancel an in-flight navigation.
+  const policy = manifest?.product.interpretation;
+  const readSummary = useCallback((entry: FireScanEntry) => {
+    if (!entry.summaryUrl) return Promise.resolve(null);
+    const key = JSON.stringify([origin, entry.sha256, entry.summaryUrl, entry.scanStart, policy]);
+    return cache(summaryCache.current, key, async () => {
+      const summary = await loadScanSummary(entry, origin);
+      // Reject mismatches before caching so both views can retry a bad response.
+      if (!summary || (summary.interpretationId && summary.interpretationId !== policy)
+        || (summary.source.scanStart && Date.parse(summary.source.scanStart) !== scanTime(entry))) {
+        throw new Error("Summary does not match the observation");
+      }
+      // Older summaries without a timestamp can be inspected but cannot verify an example.
+      if (!summary.source.scanStart) summaryCache.current.delete(key);
+      return summary;
+    });
+  }, [cache, origin, policy]);
+  const readPoints = useCallback((entry: FireScanEntry) =>
+    cache(pointsCache.current, entry.sha256 + ":" + entry.pointsUrls.join("|"), () => loadScanPoints(entry, origin)),
+  [cache, origin]);
+  const readEvidence = useCallback((entry: FireScanEntry, quantity: FireQuantity, validation = false) => {
+    const key = JSON.stringify([entry.sha256, entry.scanStart, policy, quantity, validation, entry.evidenceUrls]);
+    return cache(evidenceCache.current, key, async () => {
+      const records = await loadScanEvidence(entry, origin, quantity, validation);
+      if (records.some(record => (record.source.scanStart && Date.parse(record.source.scanStart) !== scanTime(entry))
+        || (record.validator?.interpretationId && record.validator.interpretationId !== policy))) {
+        throw new Error("Evidence does not match the observation");
+      }
+      return records;
+    });
+  }, [cache, origin, policy]);
+  const readExample = useCallback(async (time: number) => {
+    let entry = manifest?.scans.find(scan => scanTime(scan) === time);
+    if (!entry) {
+      const day = new Date(time).toISOString().slice(0, 10);
+      const page = manifest?.history?.find(item => item.day === day);
+      if (page) entry = (await historyPage(page)).find(scan => scanTime(scan) === time);
+    }
+    if (!entry || entry.status !== "ok") throw new Error("Example unavailable");
+    const summary = await readSummary(entry);
+    if (!summary?.source.scanStart) throw new Error("Example summary unavailable");
+    return { entry, summary };
+  }, [manifest, historyPage, readSummary]);
+
   const selected = useMemo(() => entries.find((scan) => scanTime(scan) === selectedTime) ?? null, [entries, selectedTime]);
   const detailIdentity = selected && publicationIdentity !== null
     ? JSON.stringify([publicationIdentity, selectedTime, selected.sha256, selected.summaryUrl]) : null;
@@ -246,11 +287,9 @@ export function useFireDashboard() {
     const run = generation.current;
     setActiveDetails(detailIdentity);
     setSummary(null); setSummaryError(null); setPoints(null); setPointsError(null); setPointsLoading(false);
-    setEvidence(null); setEvidenceError(null); setEvidenceLoading(false); evidenceGeneration.current++;
     if (!selected?.summaryUrl) { setSummaryLoading(false); return; }
     setSummaryLoading(true);
-    const key = selected.summaryUrl;
-    void cache(summaryCache.current, key, () => loadScanSummary(selected, origin)).then((result) => {
+    void readSummary(selected).then((result) => {
       if (cancelled || run !== generation.current) return;
       setSummary(result);
       // A legacy entry can contribute a locally derived comparison once opened.
@@ -269,32 +308,17 @@ export function useFireDashboard() {
     }).catch((err: unknown) => { if (!cancelled && run === generation.current) setSummaryError(message(err)); })
       .finally(() => { if (!cancelled && run === generation.current) setSummaryLoading(false); });
     return () => { cancelled = true; };
-  }, [selected, origin, cache, summaryAttempt, manifest, detailIdentity]);
+  }, [selected, readSummary, summaryAttempt, manifest, detailIdentity]);
 
   const loadPoints = useCallback(() => {
     if (!selected || pointsLoading) return;
     const run = selectionGeneration.current, revision = generation.current;
-    const key = selected.pointsUrls.join("|");
     setPointsLoading(true); setPointsError(null);
-    void cache(pointsCache.current, key, () => loadScanPoints(selected, origin)).then((result) => {
+    void readPoints(selected).then((result) => {
       if (live.current && run === selectionGeneration.current && revision === generation.current) setPoints(result);
     }).catch((err: unknown) => { if (live.current && run === selectionGeneration.current && revision === generation.current) setPointsError(message(err)); })
       .finally(() => { if (live.current && run === selectionGeneration.current && revision === generation.current) setPointsLoading(false); });
-  }, [selected, origin, pointsLoading, cache]);
-
-  const loadEvidence = useCallback((quantity: FireQuantity, includeValidation = false) => {
-    if (!selected) return;
-    const run = ++evidenceGeneration.current, selection = selectionGeneration.current, revision = generation.current;
-    const key = `${selected.sha256}:${quantity}:${includeValidation}:${selected.evidenceUrls.join("|")}`;
-    setEvidence(null); setEvidenceLoading(true); setEvidenceError(null);
-    void cache(evidenceCache.current, key, () => loadScanEvidence(selected, origin, quantity, includeValidation)).then((result) => {
-      if (live.current && run === evidenceGeneration.current && selection === selectionGeneration.current && revision === generation.current) setEvidence(result);
-    }).catch((err: unknown) => {
-      if (live.current && run === evidenceGeneration.current && selection === selectionGeneration.current && revision === generation.current) setEvidenceError(message(err));
-    }).finally(() => {
-      if (live.current && run === evidenceGeneration.current && selection === selectionGeneration.current && revision === generation.current) setEvidenceLoading(false);
-    });
-  }, [selected, origin, cache]);
+  }, [selected, pointsLoading, readPoints]);
 
   const nextPage = manifest?.history?.find((page) => !historyPaths.includes(page.path));
   const loadMore = useCallback(() => {
@@ -343,8 +367,8 @@ export function useFireDashboard() {
     summary: currentSummary, summaryError: detailsCurrent ? summaryError : null,
     summaryLoading: detailsCurrent ? summaryLoading : !!selected?.summaryUrl,
     points: detailsCurrent ? points : null, pointsError: detailsCurrent ? pointsError : null, pointsLoading: detailsCurrent && pointsLoading,
-    evidence: detailsCurrent ? evidence : null, evidenceError: detailsCurrent ? evidenceError : null, evidenceLoading: detailsCurrent && evidenceLoading,
-    selectScan, goLatest, loadPoints, loadEvidence, selectionError, selectionLoading, selectionNotice, loadMore, hasMore: !!nextPage, historyLoading, historyError,
+    publicationIdentity, readExample, readPoints, readEvidence,
+    selectScan, goLatest, loadPoints, selectionError, selectionLoading, selectionNotice, loadMore, hasMore: !!nextPage, historyLoading, historyError,
     retry: () => setRefreshAttempt((n) => n + 1), retryOverview: () => setOverviewAttempt((n) => n + 1),
     retrySummary: () => setSummaryAttempt((n) => n + 1) };
 }

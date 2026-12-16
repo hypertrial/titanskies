@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { FIRE_INTERPRETATION, formatStatValue } from "@/data/fire/schema";
-import type { FirePoint, FireQuantity, FireSummary } from "@/data/fire/types";
+import type { FirePoint, FireQuantity } from "@/data/fire/types";
 import contract from "../../../shared/fire-contract-v1.json";
 
 import { FireMap, isPlottable, MAX_RENDERED, type FireGeography } from "./FireMap";
@@ -61,16 +61,15 @@ function PixelDetail({ point, quantity, policy }: { point: FirePoint; quantity: 
     <span>{LABELS[quantity]} {formatStatValue(point.values[quantity])} {point.values[quantity] !== null && UNITS[quantity]}
       {point.values[quantity] !== null && <> <span className={styles.exact}>(Exact Value <code>{point.values[quantity]}</code>)</span></>}
     </span>
-    <span>{result === "eligible" ? "Included in the Available Pixel Measurements" : result === "excluded" ? "Excluded by Mask or Quality Criteria" : result === "unavailable" ? "Measurement Unavailable" : "Eligibility Unavailable for This Interpretation"}</span>
-    {quantity === "power" && result === "eligible" && <span>The adjacent clear-pixel condition is assumed and cannot be verified from this file.</span>}
+    <span>{result === "eligible" ? "Eligible for This Check" : result === "excluded" ? "Excluded by Mask or Quality Criteria" : result === "unavailable" ? "Measurement Unavailable" : "Eligibility Unavailable for This Interpretation"}</span>
+    {quantity === "power" && result === "eligible" && <span>Nearby clear pixels are assumed.</span>}
   </div>;
 }
 
-export function PixelExplorer({ points, error, loadPoints, summary, quantity, policy }: {
+export function PixelExplorer({ points, error, loadPoints, quantity, policy }: {
   points: FirePoint[] | null;
   error: string | null;
   loadPoints: () => void;
-  summary: FireSummary;
   quantity: FireQuantity;
   policy: string;
 }) {
@@ -119,7 +118,6 @@ export function PixelExplorer({ points, error, loadPoints, summary, quantity, po
     <details className="fire-disclosure" onToggle={(event) => open(event, true)}>
       <summary>Geographic Distribution</summary>
       <div className={styles.body}>
-        <p className={styles.explanation}>Locations of fire pixels in this observation. Eligibility refers to the selected measurement.</p>
         {status}
         {points && points.length > 0 && <>
           <label className={styles.filter}>Map Measurement {quantityPicker}</label>
@@ -151,14 +149,12 @@ export function PixelExplorer({ points, error, loadPoints, summary, quantity, po
     <details className="fire-disclosure" onToggle={(event) => open(event, false)}>
       <summary>Individual Measurements</summary>
       <div className={styles.body}>
-        <p className={styles.explanation}>{summary.firePixelCount.toLocaleString()} {summary.firePixelCount === 1 ? "fire pixel was" : "fire pixels were"} recorded. A pixel qualifies for a calculation only when its class, quality flag and value meet the interpretation rules.</p>
         {status}
         {points && points.length > 0 && <>
           <label className={styles.filter}>Table Measurement {quantityPicker}</label>
           {selected && <PixelDetail point={selected} quantity={activeQuantity} policy={policy} />}
           <div className={styles.tableWrap}>
-            <table className={styles.table}>
-              <caption>Pixel Measurements. Select a row to inspect its location and exact value.</caption>
+            <table className={styles.table} aria-label="Pixel Measurements">
               <thead><tr><th>Pixel</th><th>Latitude</th><th>Longitude</th><th>Mask</th><th>Quality</th><th>{LABELS[activeQuantity]} ({UNITS[activeQuantity]})</th><th>Check Eligibility</th></tr></thead>
               <tbody>{points.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE).map((point) => {
                 const result = pixelEligibility(point, activeQuantity, policy);

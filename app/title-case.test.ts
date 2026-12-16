@@ -3,6 +3,7 @@ import { join } from "node:path";
 import ts from "typescript";
 import { expect, it } from "vitest";
 import type { QuantitySummary } from "@/data/fire/types";
+import { featuredExample } from "@/components/fire/featured";
 import { brief, verdict, comparisonIssue, finding, labels, metric, outcomeLabels, quantities, statistics } from "@/components/fire/presentation";
 
 // Chicago 18. Check display text without transforming names, units or scientific data.
@@ -90,10 +91,11 @@ it("enforces Chicago title case in app and component markup", () => {
 it("checks generated metric names, findings and history labels", () => {
   const titles = [...Object.values(labels), ...outcomeLabels];
   for (const quantity of quantities) for (const stat of statistics) {
-    titles.push(metric(quantity, stat), finding({
+    const sample = {
       version: 1, interpretation: "fire-interpretation-v2", quantity, stat, pending: 0,
       findings: [{ quantity, stat, comparable: 28, failed: 28 }], rows: [[0, "UUU", "f", 0, 20]],
-    }).title);
+    } satisfies Parameters<typeof finding>[0];
+    titles.push(metric(quantity, stat), finding(sample).title, featuredExample(sample, [])!.title);
   }
   for (const code of ["NNN", "XNN", "???", "USS", "SSS", "ITE", "TII", "EII"]) {
     const row: [number, string, string, null, null] = [0, code, code === "???" ? "?" : "u", null, null];
