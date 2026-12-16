@@ -14,3 +14,9 @@ labels, and matching accessible names. Keep explanatory sentences in sentence
 case. Preserve brand names, scientific units, acronyms, identifiers, and data.
 
 Run `npm run check:titles` before submitting UI changes. CI runs it through `npm test`.
+
+## Make commands
+
+Follow [Hypertrial Make v0.1.0](https://github.com/hypertrial/standards/blob/v0.1.0/standards/make.md).
+Read the local command mapping in README before running checks. Report required
+checks that failed, could not run or gave inconclusive results.

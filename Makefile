@@ -1,0 +1,68 @@
+# Hypertrial Make v0.1.0: https://github.com/hypertrial/standards/blob/v0.1.0/standards/make.md
+.DEFAULT_GOAL := help
+.PHONY: help setup build test lint format format-check typecheck check verify audit ci clean
+
+PY := ./scripts/run_python.sh
+PY_SOURCES := ingest api scripts tests/python
+
+help:
+	@echo 'TitanSkies make commands. Bare make runs help. help changes nothing and needs no setup.'
+	@echo 'Prerequisites: Node.js 22.13 or later, Python 3.12, uv. verify also needs gitleaks on PATH.'
+	@echo 'Commands:'
+	@echo '  setup         npm ci and uv sync --frozen --all-extras. Installs locked dependencies into node_modules and .venv.'
+	@echo '  build         npm run build. Writes the Next.js production build to .next.'
+	@echo '  test          npm test (Vitest, including title-case checks) and pytest tests/python. Offline.'
+	@echo '  lint          npx eslint . and ruff check. Writes only ruff cache.'
+	@echo '  format        ruff format on ingest, api, scripts and tests/python. Rewrites Python files. JS/TS has no configured formatter.'
+	@echo '  format-check  ruff format --check on the same Python files. Fails on any difference.'
+	@echo '  typecheck     npm run typecheck (next typegen, tsc) and mypy. Python is typed with mypy; TypeScript with tsc.'
+	@echo '  check         format-check, lint, typecheck and test.'
+	@echo '  verify        Declared claims, all local: six reducer proofs and negative control (Z3), committed synthetic demo evidence replay, public-release scan, gitleaks history scan.'
+	@echo '  audit         npm audit --omit=dev at high severity. Needs npm registry access.'
+	@echo '  ci            build, check, verify and audit, each once. Local gate; no deploy, publish, containers or credentials.'
+	@echo '  clean         Removes .next, lint and test caches, tsbuildinfo, next-env.d.ts and __pycache__. Keeps node_modules, .venv, .cache (fetched fire data) and artifacts.'
+	@echo 'Not run here: Playwright e2e, Docker smokes, verify-demo (rewrites tracked demo files), the research suite, live fire fetch and release verification. See README.md.'
+
+setup:
+	npm ci
+	uv sync --frozen --all-extras
+
+build:
+	npm run build
+
+test:
+	npm test
+	$(PY) -m pytest tests/python -q
+
+lint:
+	npx eslint .
+	$(PY) -m ruff check $(PY_SOURCES)
+
+format:
+	$(PY) -m ruff format $(PY_SOURCES)
+
+format-check:
+	$(PY) -m ruff format --check $(PY_SOURCES)
+
+typecheck:
+	npm run typecheck
+	$(PY) -m mypy
+
+check: format-check lint typecheck test
+
+verify:
+	npm run check:public
+	@command -v gitleaks >/dev/null 2>&1 || { echo 'verify: gitleaks is required on PATH.' >&2; exit 1; }
+	gitleaks git --redact --log-opts="--all"
+	$(PY) scripts/fire.py prove
+	$(PY) scripts/fire.py prove --broken
+	@for f in public/demo/fire/assets/*/evidence-*.json; do $(PY) scripts/fire.py replay "$$f" || exit 1; done
+
+audit:
+	npm run audit:prod
+
+ci: build check verify audit
+
+clean:
+	rm -rf .next .mypy_cache .pytest_cache .ruff_cache .eslintcache tsconfig.tsbuildinfo next-env.d.ts
+	find ingest api scripts tests -name __pycache__ -type d -prune -exec rm -rf {} +
