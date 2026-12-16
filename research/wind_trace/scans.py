@@ -181,10 +181,39 @@ def collect(root: Path, workers=4):
         rows = [r for result in pool.map(source, combinations) for r in result]
         rows = list({x["name"]: x for x in rows}.values())
         results = [r for r in pool.map(get, rows) if r]
+    # CONUS and full-disk retrievals can overlap. Challenge attribution for every
+    # prior count case, regardless of how many candidates that case produced.
+    controls = []
+    keys = {}
+    for x in prior(root):
+        if x["role"] in ("count", "speed"):
+            spec = parse(x["name"])
+            t = timestamp(spec["start"]).replace(minute=0, second=0, microsecond=0)
+            keys[(spec["sat"], t, spec["band"])] = x
+    for sat, t, band in keys:
+        key = f"alternative-{sat}-{t:%Y%m%d%H}-{band}.json"
+        target = root / "selection" / key
+        try:
+            if target.exists():
+                alt = store.load(target)
+            else:
+                opts = list(list_scans(root, sat, "ABI-L2-DMWF", t))
+                matches = [x for x in opts if x["band"] == band]
+                alt = max(matches, key=lambda x: x["created"])
+                store.seal(target, alt)
+            controls.append(dict(alt, phase="historical", role="alternative"))
+            store.issue(root, key)
+        except (OSError, ValueError, ET.ParseError) as exc:
+            store.issue(root, key, exc)
+    with ThreadPoolExecutor(min(workers, 4)) as pool:
+        alternatives = [r for r in pool.map(get, controls) if r]
+    store.save(root / "alternatives.json", alternatives)
     store.save(root / "goes.json", results)
     return dict(selected=len(rows), available=len(results), historical=len(prior(root)))
 
 
 def available(root):
     fresh = json.loads((root / "goes.json").read_bytes()) if (root / "goes.json").exists() else []
-    return prior(root) + fresh
+    controls = root / "alternatives.json"
+    alternatives = json.loads(controls.read_bytes()) if controls.exists() else []
+    return list({s["sha"]: s for s in [*alternatives, *prior(root), *fresh]}.values())
