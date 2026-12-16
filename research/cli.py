@@ -37,7 +37,9 @@ def parser() -> argparse.ArgumentParser:
     from .audit import ACTIONS
     from .pilot.cli import register
     from .wind_audit.cli import register as register_winds
+    from .wind_trace.cli import register as register_trace
 
+    register_trace(sub, positive)
     register(sub, positive)
     register_winds(sub, positive)
 
@@ -159,7 +161,11 @@ def main() -> None:
         raise SystemExit("At most 32 workers are supported")
     while True:
         root = storage.current()
-        if args.cmd == "winds":
+        if args.cmd == "wind-trace":
+            from .wind_trace.cli import execute as execute_trace
+
+            result = execute_trace(root, args)
+        elif args.cmd == "winds":
             from .wind_audit.cli import execute as execute_winds
 
             result = execute_winds(root, args)
