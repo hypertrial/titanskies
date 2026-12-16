@@ -32,11 +32,11 @@ STATIONS = {
 LEVELS = (850, 700, 500, 300)
 
 
-def sha(path):
+def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def get_fields(root: Path, day: str, init: int, lead: int):
+def get_fields(root: Path, day: str, init: int, lead: int) -> dict:
     base = f"https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.{day}/{init:02d}/atmos/gfs.t{init:02d}z.pgrb2.0p25.f{lead:03d}"
     folder = root / "experiment" / "gfs" / day / f"{init:02d}" / f"{lead:03d}"
     index = store.fetch(root, base + ".idx", folder / "index", 2 * store.MIB, group="experiment")
@@ -82,7 +82,7 @@ def get_fields(root: Path, day: str, init: int, lead: int):
     return result
 
 
-def sounding_rows(root, day):
+def sounding_rows(root: Path, day: str) -> list[tuple]:
     allrows = []
     receipts = []
     today = dt.datetime.now(dt.UTC).strftime("%Y%m%d")
@@ -145,7 +145,7 @@ def sounding_rows(root, day):
     return allrows
 
 
-def grid(fields, region, key):
+def grid(fields: dict, region: tuple, key: tuple) -> tuple:
     lat, lon, value = fields[key]
     south, north, west, east = region
     y = np.arange(south, north + 1, dtype=float)
@@ -158,7 +158,7 @@ def grid(fields, region, key):
     return y, x, out
 
 
-def wind_rows(goes, cycle, region, level):
+def wind_rows(goes: list[dict], cycle: float, region: tuple, level: int) -> list[dict]:
     rows = []
     seen = set()
     south, north, west, east = region
@@ -216,7 +216,7 @@ def wind_rows(goes, cycle, region, level):
     return rows
 
 
-def prepare(root: Path, goes: list[dict], day=None):
+def prepare(root: Path, goes: list[dict], day: str | None = None) -> list[dict]:
     if day is None:
         day = (dt.datetime.now(dt.UTC).date() - dt.timedelta(days=1)).strftime("%Y%m%d")
     root = Path(root).resolve()
@@ -269,7 +269,7 @@ def prepare(root: Path, goes: list[dict], day=None):
                 for name, obj in [("observations.json", observations), ("verification.json", verified)]:
                     (folder / name).write_text(json.dumps(obj, allow_nan=False))
 
-                def entry(name, current_folder=folder):
+                def entry(name: str, current_folder: Path = folder) -> dict:
                     p = current_folder / name
                     return dict(path=str(p.relative_to(root)), sha256=sha(p))
 

@@ -10,8 +10,10 @@ import sqlite3
 import tempfile
 import threading
 import time
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 
 import requests
@@ -43,11 +45,11 @@ LOCK = threading.Lock()
 _next_request = 0.0
 
 
-def now():
+def now() -> str:
     return datetime.now(UTC).isoformat()
 
 
-def save(p: Path, data):
+def save(p: Path, data: object) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=p.parent, delete=False) as f:
         f.write(json.dumps(data, sort_keys=True, allow_nan=False, separators=(",", ":")).encode())
@@ -56,7 +58,7 @@ def save(p: Path, data):
     os.replace(f.name, p)
 
 
-def seal(p: Path, data):
+def seal(p: Path, data: object) -> None:
     if p.exists():
         if load(p) != data:
             raise ValueError(f"Frozen record changed: {p.name}")
@@ -64,20 +66,20 @@ def seal(p: Path, data):
         save(p, dict(value=data, sha256=digest(data)))
 
 
-def load(p: Path):
+def load(p: Path) -> Any:
     o = json.loads(p.read_bytes())
     if digest(o["value"]) != o["sha256"]:
         raise ValueError(f"Seal failed: {p.name}")
     return o["value"]
 
 
-def inside(root: Path, p: Path):
+def inside(root: Path, p: Path) -> None:
     if root.is_symlink() or p.is_symlink() or not p.resolve().is_relative_to(root.resolve()) or p.absolute() != p.resolve():
         raise ValueError("Unsafe archive path")
 
 
 @contextlib.contextmanager
-def db(root: Path):
+def db(root: Path) -> Iterator[sqlite3.Connection]:
     if root.is_symlink() or not storage.safe(root.parent):
         raise OSError("Research volume or free-space reserve unavailable")
     root.mkdir(exist_ok=True)
@@ -92,7 +94,7 @@ def db(root: Path):
         yield con
 
 
-def issue(root, key, detail=None):
+def issue(root: Path, key: str, detail: object = None) -> None:
     with db(root) as con:
         if detail is None:
             con.execute("delete from issues where key=?", (key,))
@@ -100,7 +102,7 @@ def issue(root, key, detail=None):
             con.execute("insert or replace into issues values(?,?,?)", (key, str(detail)[:320], now()))
 
 
-def usage(root):
+def usage(root: Path) -> dict:
     with db(root) as con:
         by = dict(con.execute("select kind,sum(reserved) from transfers group by kind").fetchall())
         return dict(
@@ -111,7 +113,7 @@ def usage(root):
         )
 
 
-def size(root):
+def size(root: Path) -> int:
     total = 0
     for p in root.rglob("*"):
         try:
@@ -125,7 +127,7 @@ def size(root):
 _overhead = {}
 
 
-def guard(root, extra=0, temporary=0):
+def guard(root: Path, extra: int = 0, temporary: int = 0) -> None:
     if not 0 <= temporary <= TEMP or extra < 0 or not storage.safe(root.parent, extra + temporary):
         raise OSError("Study workspace or disk reserve unavailable")
     used = size(root)
@@ -136,7 +138,7 @@ def guard(root, extra=0, temporary=0):
         raise OSError("Retained study limit reached")
 
 
-def reserve(root, kind, url, n):
+def reserve(root: Path, kind: str, url: str, n: int) -> int:
     if kind not in GROUPS or not 0 < n <= 512 * MIB or not storage.safe(root.parent, n + GIB):
         raise OSError("Transfer or free-space limit")
     with db(root) as con:
@@ -155,11 +157,13 @@ def reserve(root, kind, url, n):
         if charged + n > GROUPS[kind] * GIB or occupied + inflight + n > 22 * GIB or (kind == "experiment" and group_size + n > 4 * GIB):
             raise OSError(f"{kind} budget exhausted")
         seq = con.execute("insert into transfers(kind,url,reserved,at) values(?,?,?,?)", (kind, url, n, now())).lastrowid
+        if seq is None:
+            raise RuntimeError("Missing transfer reservation")
         con.commit()
         return seq
 
 
-def _request(url, headers):
+def _request(url: str, headers: dict) -> requests.Response:
     global _next_request
     if urlsplit(url).hostname == "nomads.ncep.noaa.gov":
         with LOCK:
@@ -171,13 +175,13 @@ def _request(url, headers):
     return LOCAL.client.get(url, headers=headers, stream=True, allow_redirects=False, timeout=(10, 60))
 
 
-def check_url(url):
+def check_url(url: str) -> None:
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.netloc not in ALLOWED or parsed.fragment:
         raise ValueError("Unregistered URL")
 
 
-def fetch(root: Path, url: str, dest: Path, cap: int, *, span: tuple[int, int] | None = None, group="experiment") -> Path:
+def fetch(root: Path, url: str, dest: Path, cap: int, *, span: tuple[int, int] | None = None, group: str = "experiment") -> Path:
     check_url(url)
     inside(root, dest)
     dest.parent.mkdir(parents=True, exist_ok=True)

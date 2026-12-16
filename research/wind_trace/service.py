@@ -15,20 +15,20 @@ LABEL = "com.titanskies.wind-propagation-1"
 REPO = Path(__file__).resolve().parents[2]
 
 
-def _plist():
+def _plist() -> Path:
     return Path.home() / "Library" / "LaunchAgents" / (LABEL + ".plist")
 
 
-def _run(*args):
+def _run(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["launchctl", *args], capture_output=True, text=True, check=False)
 
 
-def _manifest():
+def _manifest() -> dict[str, str]:
     files = sorted((REPO / "research").rglob("*.py")) + [REPO / "scripts" / "research.py"]
     return {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}
 
 
-def _write_launcher(root, python):
+def _write_launcher(root: Path, python: Path) -> Path:
     service = root / "service"
     if service.is_symlink():
         raise ValueError("Unsafe service directory")
@@ -53,7 +53,7 @@ def _write_launcher(root, python):
     return launcher
 
 
-def refresh(root: Path):
+def refresh(root: Path) -> dict:
     """Atomically adopt reviewed code for the next wake without killing a running job."""
     root = root.resolve()
     config = plistlib.loads(_owned(root).read_bytes())
@@ -64,7 +64,7 @@ def refresh(root: Path):
     return {"refreshed": True, "label": LABEL}
 
 
-def install(root: Path):
+def install(root: Path) -> dict:
     root = root.resolve()
     if sys.platform != "darwin":
         raise OSError("launchd is available only on macOS")
@@ -108,7 +108,7 @@ def install(root: Path):
     return {"installed": True, "label": LABEL, "plist": str(plist)}
 
 
-def _owned(root):
+def _owned(root: Path) -> Path:
     receipt = root.resolve() / "service" / "launchd.json"
     if not receipt.is_file():
         raise ValueError("No study scheduler receipt")
@@ -121,7 +121,7 @@ def _owned(root):
     return plist
 
 
-def remove(root: Path):
+def remove(root: Path) -> dict:
     plist = _owned(root)
     data = plist.read_bytes()
     plist.unlink()  # A job can remove itself before bootout terminates its process.
@@ -133,7 +133,7 @@ def remove(root: Path):
     return {"removed": True, "label": LABEL}
 
 
-def status(root: Path):
+def status(root: Path) -> dict:
     try:
         plist = _owned(root)
     except (ValueError, OSError):

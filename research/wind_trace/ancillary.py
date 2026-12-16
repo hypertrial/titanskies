@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 
-def ncep(path, targets):
+def ncep(path: str, targets: dict) -> dict:
     import ncepbufr
 
     f = ncepbufr.open(path)
@@ -36,7 +36,7 @@ def ncep(path, targets):
     return values
 
 
-def secondary(path, targets):
+def secondary(path: Path, targets: dict) -> dict:
     from . import independent
 
     values = {}
@@ -58,7 +58,7 @@ def secondary(path, targets):
     return values
 
 
-def screen(root, summary, jobs, approved):
+def screen(root: Path, summary: dict, jobs: list[dict], approved: dict) -> list[dict]:
     import duckdb
 
     from . import store

@@ -14,7 +14,7 @@ import duckdb
 from . import live, scans, store
 
 
-def _program():
+def _program() -> str:
     source = Path(__file__).with_name("independent.py").read_text()
     source = source[: source.index("def compare(")]
     source = source.replace("import duckdb\n", "").replace("from . import store\n", "")
@@ -62,11 +62,11 @@ def _program():
     )
 
 
-def _digest(path):
+def _digest(path: Path) -> str:
     return store.sha(path)
 
 
-def export(root: Path):
+def export(root: Path) -> dict:
     jobs = {j["sha"]: j for j in live.saved_jobs(root)}
     images = {s["sha"]: s for s in scans.available(root)}
     ambiguity = root / "matches" / "cross-scan-ambiguity.parquet"
@@ -93,7 +93,7 @@ def export(root: Path):
                 ambiguous = db.execute(
                     "select count(*) from read_parquet(?) where bufr_sha=? and message=? and subset=?",
                     [str(ambiguity), job["sha"], row["message"], row["subset"]],
-                ).fetchone()[0]
+                ).fetchall()[0][0]
                 if not ambiguous:
                     selected = (job, image, row)
                     break
@@ -132,7 +132,7 @@ def export(root: Path):
     return {"status": "exported", "path": str(target), "sha256": _digest(target)}
 
 
-def verify(root: Path):
+def verify(root: Path) -> dict:
     archive = root / "evidence.zip"
     if not archive.is_file():
         return {"status": "unavailable", "reason": "Evidence archive unavailable"}

@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from . import live, store
 
 
-def validate(rec):
+def validate(rec: dict) -> dict:
     kind = rec["type"]
     allowed = {"type", "sha256", "source_url", "day", "hour", "system"}
     if kind == "bufr":
@@ -30,7 +30,7 @@ def validate(rec):
     return rec
 
 
-def ingest(root, source, receipt):
+def ingest(root: Path, source: Path, receipt: Path) -> dict:
     if not source or not receipt or source.is_symlink() or receipt.is_symlink() or not source.is_file():
         raise ValueError("Supply regular --source and --receipt files")
     rec = validate(json.loads(receipt.read_bytes()))
@@ -63,7 +63,7 @@ def ingest(root, source, receipt):
     return dict(status="imported", provenance="user-supplied", sha256=rec["sha256"])
 
 
-def jobs(root):
+def jobs(root: Path) -> list[dict]:
     base = live.saved_jobs(root)
     if (root / "controls.json").exists():
         base.extend(store.load(root / "controls.json"))
@@ -84,7 +84,7 @@ def jobs(root):
                     **{k: rec[k] for k in ("day", "hour", "system", "stream")},
                 )
             )
-    unique = {}
+    unique: dict[str, dict] = {}
     for job in base:
         unique.setdefault(job["sha"], job)
     return list(unique.values())

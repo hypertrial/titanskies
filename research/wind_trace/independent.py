@@ -7,6 +7,7 @@ the relevant descriptors, not a replacement general BUFR implementation.
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Iterator
 from pathlib import Path
 
 import duckdb
@@ -18,7 +19,7 @@ KEYS = "SAID CLATH CLONH PRLC WDIR WSPD YEAR MNTH DAYS HOUR MINU SECO".split()
 PROFILES = {30, 31, 32, 34, 39, 99}
 
 
-def tables(t, b, d):
+def tables(t: bytes, b: dict, d: dict) -> None:
     # NCEP DX layout: delayed tables A (67 bytes), B (112), D (71 + 6*n).
     pos = 1 + int(t[0]) * 67
     n = t[pos]
@@ -39,8 +40,9 @@ def tables(t, b, d):
         raise ValueError("Unsupported DX layout")
 
 
-def messages(path):
-    b, d = {}, {}
+def messages(path: Path) -> Iterator[tuple]:
+    b: dict = {}
+    d: dict = {}
     index = 0
     with path.open("rb") as f:
         while True:
@@ -84,7 +86,7 @@ def messages(path):
 
 
 class Reader:
-    def __init__(self, data, n, b, d):
+    def __init__(self, data: bytes, n: int, b: dict, d: dict) -> None:
         self.data = data
         self.n = n
         self.b = b
@@ -92,7 +94,7 @@ class Reader:
         self.pos = 0
         self.extra = 0
 
-    def take(self, width):
+    def take(self, width: int) -> int:
         i = self.pos
         self.pos += width
         j = (self.pos + 7) // 8
@@ -100,7 +102,7 @@ class Reader:
             raise ValueError("Truncated bit field")
         return (int.from_bytes(self.data[i // 8 : j]) >> (j * 8 - self.pos)) & ((1 << width) - 1)
 
-    def field(self, k, want=True):
+    def field(self, k: str, want: bool = True) -> np.ndarray | None:
         name, units, scale, ref, bits = self.b[k]
         width = bits + self.extra
         base = self.take(width)
@@ -125,8 +127,8 @@ class Reader:
             vals = np.full(self.n, base if base != (1 << width) - 1 else np.nan, dtype=float)
         return (vals + ref) * 10.0 ** (-scale)
 
-    def decode(self, key, subtype):
-        values = {}
+    def decode(self, key: str, subtype: int) -> dict:
+        values: dict[str, np.ndarray] = {}
         seq = iter(self.d[key])
         for k in seq:
             if k.startswith("201"):
@@ -135,7 +137,7 @@ class Reader:
                 if self.d[k] != ["101000", "031001"]:
                     raise ValueError("Unrecognized delayed replication")
                 count = self.field("031001")
-                if not np.isfinite(count).all() or np.ptp(count) or count[0] > 32:
+                if count is None or not np.isfinite(count).all() or np.ptp(count) or count[0] > 32:
                     raise ValueError("Inconsistent compressed repetitions")
                 fields = self.d[next(seq)]
                 for _ in range(int(count[0])):
@@ -160,7 +162,7 @@ class Reader:
         return values
 
 
-def vectors(p):
+def vectors(p: Path) -> Iterator[np.ndarray]:
     for msg, sub, n, b, d, key, data in messages(p):
         # Link tolerances are valid only for these scales in the source DX.
         scales = {"CLATH": 5, "CLONH": 5, "PRLC": -1, "WDIR": 0, "WSPD": 1, "SECO": 0}
@@ -175,7 +177,7 @@ def vectors(p):
             continue
         day = np.column_stack([a[k][use] for k in KEYS[6:9]]).astype(int)
         dates, inverse = np.unique(day, axis=0, return_inverse=True)
-        midnight = np.array([dt.datetime(*row, tzinfo=dt.UTC).timestamp() for row in dates])[inverse.reshape(-1)]
+        midnight = np.array([dt.datetime(row[0], row[1], row[2], tzinfo=dt.UTC).timestamp() for row in dates])[inverse.reshape(-1)]
         seconds = (a["HOUR"] * 3600 + a["MINU"] * 60 + a["SECO"])[use] + midnight
         band = a.get("CHNM", np.full(n, np.nan))[use]
         yield np.column_stack(
@@ -194,7 +196,7 @@ def vectors(p):
         )
 
 
-def compare(path, parquet):
+def compare(path: Path, parquet: Path) -> int:
     """Compare every selected row in order, including both sides' multiplicity."""
     n = 0
     with duckdb.connect(config={"threads": 2, "memory_limit": "800MB"}) as db:
@@ -213,7 +215,7 @@ def compare(path, parquet):
     return n
 
 
-def verify_file(root: Path, job):
+def verify_file(root: Path, job: dict) -> dict:
     path = Path(job["path"])
     table = root / "decoded" / (job["sha"] + ".parquet")
     out = root / "secondary" / (job["sha"] + ".json")

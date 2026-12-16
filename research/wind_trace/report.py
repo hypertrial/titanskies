@@ -7,17 +7,18 @@ import html
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Any
 
 import duckdb
 
 from . import ancillary, inputs, live, scans, store
 
 
-def read(p, fallback):
+def read(p: Path, fallback: Any) -> Any:
     return json.loads(p.read_bytes()) if p.is_file() else fallback
 
 
-def export_table(folder, name, rows):
+def export_table(folder: Path, name: str, rows: list[dict]) -> None:
     target = folder / (name + ".csv")
     if not rows:
         target.unlink(missing_ok=True)
@@ -35,13 +36,13 @@ def export_table(folder, name, rows):
         )
 
 
-def clocks(root, summary, images, approved):
+def clocks(root: Path, summary: dict, images: dict, approved: dict) -> list[dict]:
     """Count a source vector once across deliveries. Never pool historical and prospective results."""
     by_scan = defaultdict(list)
     for item in summary.get("results", []):
         if item.get("matched") and item.get("independent_reader_agreed") and item["bufr_sha"] in approved:
             by_scan[item["goes_sha"]].append(item)
-    records = []
+    records: list[dict] = []
     folder = root / "matches"
     if not by_scan:
         return records
@@ -71,7 +72,7 @@ def clocks(root, summary, images, approved):
                  countif(t<>t2),median(t-?) from selected
               """,
                 [files, start, (start + end) / 2, start],
-            ).fetchone()
+            ).fetchall()[0]
             records.append(
                 dict(
                     day=scan.get("day", "historical"),
@@ -92,7 +93,7 @@ def clocks(root, summary, images, approved):
     return records
 
 
-def inventory(root, plan, jobs):
+def inventory(root: Path, plan: dict, jobs: list[dict]) -> tuple[list[dict], dict]:
     received = {(j["day"], j["system"], j["hour"], j["stream"]): j for j in live.saved_jobs(root)}
     verified = {}
     coverage = []
@@ -136,7 +137,7 @@ def inventory(root, plan, jobs):
     return coverage, verified
 
 
-def cases(root, summary, images, verified, clocks):
+def cases(root: Path, summary: dict, images: dict, verified: dict, clocks: list[dict]) -> list[dict]:
     history = read(root / "history.json", [])
     previous = root.parent / "wind-followup-1" / "deficits.csv"
     if not previous.is_file():
@@ -174,7 +175,7 @@ def cases(root, summary, images, verified, clocks):
     return result
 
 
-def experiments(root, plan):
+def experiments(root: Path, plan: dict) -> list[dict]:
     rows = []
     for path in sorted((root / "experiment" / "cases").glob("*/*/*/*/results.json")):
         day, cycle, region, level = path.parts[-5:-1]
@@ -204,7 +205,7 @@ def experiments(root, plan):
     return rows
 
 
-def plot(folder, rows):
+def plot(folder: Path, rows: list[dict]) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -230,7 +231,7 @@ def plot(folder, rows):
     plt.close(fig)
 
 
-def run(root: Path, final=False):
+def run(root: Path, final: bool = False) -> dict:
     plan = live.freeze(root)
     folder = root / "report"
     folder.mkdir(exist_ok=True)
@@ -252,7 +253,7 @@ def run(root: Path, final=False):
     controls = [x["negative_control"] for x in pairs if "negative_control" in x]
     actual = [x for x in forecast if x["cohort"] == "study"]
     scored = [x for x in actual if x["paired_delta"] is not None and min(x["selected_start"], x["selected_midpoint"]) > 0]
-    systems = Counter()
+    systems: Counter[str] = Counter()
     for x in pairs:
         systems[x["system"]] += x.get("matched", 0)
     status = dict(

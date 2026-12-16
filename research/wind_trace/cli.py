@@ -5,9 +5,12 @@ from __future__ import annotations
 import fcntl
 import json
 import shutil
+from argparse import Namespace
 from collections import Counter
+from collections.abc import Callable
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import Any
 
 from research import storage
 
@@ -38,7 +41,7 @@ ACTIONS = (
 )
 
 
-def register(sub, positive):
+def register(sub: Any, positive: Callable) -> None:
     op = sub.add_parser("wind-trace", help="Trace GOES winds through operational observation files locally")
     op.add_argument("action", choices=ACTIONS)
     op.add_argument("--workers", type=positive, default=3)
@@ -48,11 +51,11 @@ def register(sub, positive):
     op.add_argument("--receipt", type=Path)
 
 
-def read(p, default):
+def read(p: Path, default: Any) -> Any:
     return json.loads(p.read_bytes()) if p.exists() else default
 
 
-def collect(root, workers):
+def collect(root: Path, workers: int) -> dict:
     from . import assimilation, history, scans
 
     store.guard(root, store.GIB)
@@ -69,7 +72,7 @@ def collect(root, workers):
     return result
 
 
-def decode(root, workers):
+def decode(root: Path, workers: int) -> dict:
     from . import decoder, independent, inputs, prep
 
     jobs = inputs.jobs(root)
@@ -97,7 +100,7 @@ def decode(root, workers):
     return dict(files=len(done), results=dict(Counter(x.get("independent_decoder") for x in done)), prep_files=len(profiled["records"]))
 
 
-def match(root, workers):
+def match(root: Path, workers: int) -> dict:
     from . import inputs, scans
     from . import match as matching
 
@@ -118,11 +121,11 @@ def match(root, workers):
     return {k: result[k] for k in ("comparisons", "matched", "cross_scan_ambiguous_bufr_records")}
 
 
-def experiments(root, plan, force=False):
+def experiments(root: Path, plan: dict, force: bool = False) -> dict:
     from . import experiment_inputs, scans
 
     today = str(datetime.now(UTC).date())
-    outcomes = {}
+    outcomes: dict[str, int | str] = {}
     for day in plan["days"]:
         if day >= today:
             break
@@ -142,11 +145,11 @@ def experiments(root, plan, force=False):
     return outcomes
 
 
-def finalize(root, plan, now):
+def finalize(root: Path, plan: dict, now: datetime) -> bool:
     return now >= datetime.fromisoformat(plan["deadline"])
 
 
-def pipeline(root, args, plan):
+def pipeline(root: Path, args: Namespace, plan: dict) -> dict:
     from . import assimilation, inputs, replay, report
 
     action = args.action
@@ -179,7 +182,7 @@ def pipeline(root, args, plan):
     stage = root / "progress.json"
     results = {}
 
-    def step(name, func):
+    def step(name: str, func: Callable) -> None:
         store.save(stage, dict(stage=name, at=store.now()))
         try:
             results[name] = func()
@@ -234,7 +237,7 @@ def pipeline(root, args, plan):
     return results
 
 
-def verify(root, expected_zip=None):
+def verify(root: Path, expected_zip: str | None = None) -> dict:
     from . import replay
 
     with store.db(root) as db:
@@ -251,7 +254,7 @@ def verify(root, expected_zip=None):
     return dict(files=len(files), changed=invalid, replay=evidence, passed=not invalid and evidence.get("status") == "verified")
 
 
-def execute(parent, args):
+def execute(parent: Path, args: Namespace) -> dict:
     if args.workers > 4:
         raise ValueError("Use up to four wind workers")
     root = parent / store.NAME

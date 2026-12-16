@@ -19,8 +19,8 @@ ARCHIVE = "https://www.ncei.noaa.gov/oa/prod-model/"
 CONTROL = "https://mghpcc-cache.nationalresearchplatform.org:8443/ncar/gdex/d735000/satwnd/2021/satwnd.20200615.tar.gz"
 
 
-def targets(root):
-    result = {}
+def targets(root: Path) -> dict:
+    result: dict = {}
     for x in scans.prior(root):
         if x["role"] not in ("gap", "speed", "count"):
             continue
@@ -31,7 +31,7 @@ def targets(root):
     return result
 
 
-def listing(root, day):
+def listing(root: Path, day: str) -> dict:
     prefix = "ncep-global-data-assimilation/access/" + day[:6] + "/" + day + "/"
     url = ARCHIVE + "?" + urlencode({"delimiter": "/", "prefix": prefix})
     p = store.fetch(root, url, root / "indices" / f"ncei-{day}.xml", 2 * store.MIB, group="metadata")
@@ -41,15 +41,18 @@ def listing(root, day):
     items = {}
     for x in tree.findall("{*}Contents"):
         key = x.findtext("{*}Key")
-        if not key.startswith(prefix) or "/" in key[len(prefix) :]:
+        size, etag = x.findtext("{*}Size"), x.findtext("{*}ETag")
+        if not size or not etag:
+            raise ValueError("Incomplete object metadata")
+        if not key or not key.startswith(prefix) or "/" in key[len(prefix) :]:
             raise ValueError("Unexpected GDAS key")
         name = key[len(prefix) :]
         if re.fullmatch(r"gdas\.t\d\dz\.(satwnd|satwhr)\.tm00\.bufr_d", name):
-            items[name] = (ARCHIVE + key, int(x.findtext("{*}Size")), x.findtext("{*}ETag").strip('"'))
+            items[name] = (ARCHIVE + key, int(size), etag.strip('"'))
     return items
 
 
-def control(root):
+def control(root: Path) -> list[dict]:
     if (root / "controls.json").exists():
         return store.load(root / "controls.json")
     tar = store.fetch(root, CONTROL, root / "historical" / "satwnd.20200615.tar.gz", 492456641, group="historical")
@@ -62,7 +65,10 @@ def control(root):
             match = re.fullmatch(r"gdas\.satwnd\.t(00|06|12|18)z\.20200615\.bufr", name)
             if not match:
                 raise ValueError(f"Unrecognized control name {name}")
-            data = f.extractfile(m).read(m.size)
+            stream = f.extractfile(m)
+            if stream is None:
+                raise ValueError("Missing NCAR member data")
+            data = stream.read(m.size)
             if len(data) != m.size or not data.startswith(b"BUFR"):
                 raise ValueError("Invalid NCAR member")
             p = root / "historical" / "2020-06-15" / name
@@ -85,7 +91,7 @@ def control(root):
     return saved
 
 
-def collect(root):
+def collect(root: Path) -> list[dict]:
     result = []
     for t, files in sorted(targets(root).items(), reverse=True):
         key = t.strftime("%Y%m%d")

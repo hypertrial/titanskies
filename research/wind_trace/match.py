@@ -26,11 +26,11 @@ def _digest(path: Path) -> str:
     return h.hexdigest()
 
 
-def _coords(lat, lon, pressure, speed, direction):
+def _coords(lat: np.ndarray, lon: np.ndarray, pressure: np.ndarray, speed: np.ndarray, direction: np.ndarray) -> np.ndarray:
     return np.column_stack((lat, (np.asarray(lon) + 180) % 360 - 180, pressure, speed, np.asarray(direction) % 360)) / SCALES
 
 
-def _indices(primary: dict, other: dict, window: float = 1800, omit: str | None = None):
+def _indices(primary: dict, other: dict, window: float = 1800, omit: str | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Find reciprocal unique vector matches with time used only as a broad search window."""
     a = _coords(*(primary[k] for k in ("lat", "lon", "pressure", "speed", "direction")))
     b = _coords(*(other[k] for k in ("lat", "lon", "pressure", "speed", "direction")))
@@ -65,7 +65,7 @@ def _indices(primary: dict, other: dict, window: float = 1800, omit: str | None 
     return i[unique], j[unique]
 
 
-def match_vectors(primary, other, window=1800, omit=None):
+def match_vectors(primary: dict, other: dict, window: float = 1800, omit: str | None = None) -> list[dict]:
     i, j = _indices(primary, other, window, omit)
     return [dict(primary_index=int(k), other_index=int(v)) for k, v in zip(i, j, strict=True)]
 
@@ -137,7 +137,7 @@ def run(root: Path, goes: list[dict], jobs: list[dict], workers: int = 4) -> dic
                 bounds_by_sha[job["sha"]] = con.execute("select min(time), max(time) from read_parquet(?)", [str(parquet)]).fetchone()
                 unknown_bands[job["sha"]] = con.execute(
                     "select count(*) from read_parquet(?) where band is null", [str(parquet)]
-                ).fetchone()[0]
+                ).fetchall()[0][0]
                 receipt = root / "secondary" / (job["sha"] + ".json")
                 secondary_by_sha[job["sha"]] = False
                 if receipt.exists():
@@ -421,7 +421,7 @@ def run(root: Path, goes: list[dict], jobs: list[dict], workers: int = 4) -> dic
     # A BUFR record that also matches another scan is not an unambiguous
     # observation-to-source link, even when each individual scan has a unique
     # candidate. Store the ambiguity ledger separately from per-scan evidence.
-    groups = {}
+    groups: dict[str, list[str]] = {}
     for item in results:
         if item.get("record_file"):
             groups.setdefault(item["bufr_sha"], []).append(str(out / item["record_file"]))
@@ -447,7 +447,7 @@ def run(root: Path, goes: list[dict], jobs: list[dict], workers: int = 4) -> dic
                     parts.append(str(part))
                 target = Path(scratch) / "combined.parquet"
                 con.execute("copy (select * from read_parquet(?)) to ? (format parquet, compression zstd)", [parts, str(target)])
-                ambiguous_count = con.execute("select count(*) from read_parquet(?)", [str(target)]).fetchone()[0]
+                ambiguous_count = con.execute("select count(*) from read_parquet(?)", [str(target)]).fetchall()[0][0]
                 ambiguity_sha = _digest(target)
                 target.replace(out / "cross-scan-ambiguity.parquet")
         finally:

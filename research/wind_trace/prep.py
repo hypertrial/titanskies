@@ -28,8 +28,8 @@ def run(root: Path) -> dict:
                 if cached.get("worker_sha") == worker_sha:
                     records.append(cached["record"])
                     continue
-            result = subprocess.run([str(python), str(worker), str(path)], capture_output=True, text=True, timeout=600, check=True)
-            data = json.loads(result.stdout.strip().splitlines()[-1])
+            process = subprocess.run([str(python), str(worker), str(path)], capture_output=True, text=True, timeout=600, check=True)
+            data = json.loads(process.stdout.strip().splitlines()[-1])
             record = dict(path=item["path"], sha256=item["sha"], status="screened", **data)
             records.append(record)
             payload = dict(worker_sha=worker_sha, record=record)

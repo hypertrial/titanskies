@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 import xml.etree.ElementTree as ET
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -20,7 +21,7 @@ from research.wind_audit.acquire import check
 from . import live, store
 
 
-def prior(root):
+def prior(root: Path) -> list[dict]:
     prior = root.parent / "wind-followup-1"
     if not (prior / "deficits.csv").exists():
         return []
@@ -29,7 +30,7 @@ def prior(root):
         return store.load(dest)
     selected = {}
 
-    def include(r, role):
+    def include(r: dict, role: str) -> None:
         n = r["name"]
         if n in selected:
             return
@@ -60,7 +61,7 @@ def prior(root):
     return rows
 
 
-def list_scans(root, sat, product, stamp):
+def list_scans(root: Path, sat: str, product: str, stamp: datetime) -> Iterator[dict]:
     base = "https://" + HOSTS[sat] + "/"
     prefix = product + stamp.strftime("/%Y/%j/%H/")
     url = base + "?" + urlencode({"list-type": "2", "prefix": prefix}, safe="/")
@@ -70,7 +71,10 @@ def list_scans(root, sat, product, stamp):
         raise ValueError("Incomplete or misdirected scan inventory")
     for el in tree.findall("{*}Contents"):
         key = el.findtext("{*}Key")
-        if not key.endswith(".nc"):
+        size, etag = el.findtext("{*}Size"), el.findtext("{*}ETag")
+        if not size or not etag:
+            raise ValueError("Incomplete object metadata")
+        if not key or not key.endswith(".nc"):
             continue
         name = key.split("/")[-1]
         r = parse(name)
@@ -81,11 +85,11 @@ def list_scans(root, sat, product, stamp):
             or timestamp(r["start"]).strftime("%Y%j%H") != stamp.strftime("%Y%j%H")
         ):
             raise ValueError("Scan identity mismatch")
-        yield dict(r, name=name, url=base + key, etag=el.findtext("{*}ETag").strip('"'), size=int(el.findtext("{*}Size")))
+        yield dict(r, name=name, url=base + key, etag=etag.strip('"'), size=int(size))
 
 
-def choose(rows, center):
-    buckets = {}
+def choose(rows: list[dict], center: datetime) -> Iterator[dict]:
+    buckets: dict[tuple, dict] = {}
     for r in rows:
         if r["band"] not in (("08",) if r["product"].endswith("V") else ("02", "08", "14")):
             continue
@@ -101,11 +105,11 @@ def choose(rows, center):
                 yield dict(v, neighbor=True)
 
 
-def collect(root: Path, workers=4):
+def collect(root: Path, workers: int = 4) -> dict:
     plan = live.freeze(root)
     now = datetime.now(UTC)
 
-    def source(key):
+    def source(key: tuple) -> list[dict]:
         day, h, sat, prod, phase, hourly = key
         t = datetime.fromisoformat(day).replace(tzinfo=UTC, hour=h)
         stamp = t if hourly else t - timedelta(hours=1)
@@ -138,7 +142,7 @@ def collect(root: Path, workers=4):
             store.issue(root, p.name, exc)
             return []
 
-    def get(r):
+    def get(r: dict) -> dict | None:
         p = root / "goes" / r["name"]
         try:
             store.fetch(root, r["url"], p, r["size"], group="images")
@@ -212,7 +216,7 @@ def collect(root: Path, workers=4):
     return dict(selected=len(rows), available=len(results), historical=len(prior(root)))
 
 
-def available(root):
+def available(root: Path) -> list[dict]:
     fresh = json.loads((root / "goes.json").read_bytes()) if (root / "goes.json").exists() else []
     controls = root / "alternatives.json"
     alternatives = json.loads(controls.read_bytes()) if controls.exists() else []

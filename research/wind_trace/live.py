@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -16,11 +17,11 @@ PRIMARY = ("satwnd", "satwhr")
 HOURS = (0, 6, 12, 18)
 
 
-def schedule(start: date):
+def schedule(start: date) -> list[str]:
     return [str(start + timedelta(days=i)) for i in range(8)]
 
 
-def freeze(root, first=None):
+def freeze(root: Path, first: date | None = None) -> dict:
     p = root / "plan.json"
     if p.exists():
         obj = store.load(p)
@@ -57,7 +58,7 @@ def freeze(root, first=None):
     return obj
 
 
-def expected(day, system):
+def expected(day: str, system: str) -> Iterator[tuple[str, int, str]]:
     for hour in range(24) if system == "rap" else HOURS:
         for stream in ("satwnd",) if system == "rap" else PRIMARY:
             yield f"{system}.t{hour:02d}z.{stream}.tm00.bufr_d", hour, stream
@@ -65,7 +66,7 @@ def expected(day, system):
             yield f"{system}.t06z.prepbufr" + (".tm00.nr" if system == "rap" else ".nr"), hour, "prepbufr"
 
 
-def listing(root, day, system, stamp):
+def listing(root: Path, day: str, system: str, stamp: str) -> set[str]:
     url = f"{BASE}/{system}.{day.replace('-', '')}/"
     p = root / "indices" / f"{day}-{system}-{stamp}.html"
     text = store.fetch(root, url, p, 2 * store.MIB, group="metadata").read_text(errors="replace")
@@ -75,7 +76,7 @@ def listing(root, day, system, stamp):
     return links
 
 
-def saved_jobs(root):
+def saved_jobs(root: Path) -> list[dict]:
     rows = []
     with store.db(root) as db:
         for r in db.execute("select * from files where kind in ('live','historical') order by path"):
@@ -89,7 +90,7 @@ def saved_jobs(root):
     return rows
 
 
-def collect(root: Path, workers=4, *, inventory=False):
+def collect(root: Path, workers: int = 4, *, inventory: bool = False) -> dict:
     plan = freeze(root)
     now = datetime.now(UTC)
     stamp = now.strftime("%Y%m%d%H")
@@ -116,7 +117,7 @@ def collect(root: Path, workers=4, *, inventory=False):
                     offered.append(name)
                     todo.append((stream == "prepbufr", day, system, hour, name))
 
-    def one(row):
+    def one(row: tuple) -> bool:
         _, day, system, _, name = row
         p = root / "raw" / day / name
         url = f"{BASE}/{system}.{day.replace('-', '')}/{name}"

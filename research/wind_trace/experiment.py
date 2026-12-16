@@ -9,13 +9,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Iterable
 from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import map_coordinates
 
 
-def analyze(background, obs, cycle, timestamp_key, window=1800.0, radius=1.5):
+def analyze(background: dict, obs: list[dict], cycle: float, timestamp_key: str, window: float = 1800.0, radius: float = 1.5) -> tuple:
     """Return objectively analyzed U/V fields and the selected row count.
 
     Background grid is regularly spaced, with 1-D lat/lon vectors and U/V grids.
@@ -58,7 +59,7 @@ def analyze(background, obs, cycle, timestamp_key, window=1800.0, radius=1.5):
     return u + accum_u / (1 + weight), v + accum_v / (1 + weight), count
 
 
-def advect(background, increments, hours):
+def advect(background: dict, increments: tuple, hours: int) -> tuple:
     """Backtrace increments using the fixed background flow, not a weather model."""
     lat, lon = np.asarray(background["lat"]), np.asarray(background["lon"])
     u, v = np.asarray(background["u"]), np.asarray(background["v"])
@@ -70,7 +71,7 @@ def advect(background, increments, hours):
     return tuple(map_coordinates(a, [iy, ix], order=1, mode="constant", cval=0) for a in increments)
 
 
-def score(background, increment, observations, valid_time, tolerance=1800):
+def score(background: dict, increment: tuple, observations: list[dict], valid_time: float, tolerance: float = 1800) -> dict:
     """Compare with independent verification records at the actual level time."""
     errors = []
     stations = []
@@ -102,9 +103,11 @@ def score(background, increment, observations, valid_time, tolerance=1800):
     }
 
 
-def paired_rmse_difference(background, b, c, observations, valid_time, tolerance=1800):
+def paired_rmse_difference(
+    background: dict, b: tuple, c: tuple, observations: list[dict], valid_time: float, tolerance: float = 1800
+) -> dict:
     """Bootstrap paired RMSE change by complete station, not individual levels."""
-    groups = {}
+    groups: dict[str, list] = {}
     lat, lon = background["lat"], background["lon"]
     for row in observations:
         station = row.get("station")
@@ -125,7 +128,7 @@ def paired_rmse_difference(background, b, c, observations, valid_time, tolerance
         return {"stations": 0, "rmse_difference": None, "station_bootstrap_95": None}
     values = [np.asarray(groups[name]) for name in sorted(groups)]
 
-    def difference(indices):
+    def difference(indices: Iterable[int]) -> float:
         sample = np.concatenate([values[i] for i in indices])
         return float(np.sqrt(np.mean(sample[:, 1])) - np.sqrt(np.mean(sample[:, 0])))
 
@@ -181,8 +184,8 @@ def run(root: Path, goes: list[dict], jobs: list[dict], workers: int = 4, *, man
         "E": ([r for r in observations if r.get("disputed") is False], "midpoint"),
         "F": (observations, "placebo"),
     }
-    results = {}
-    increments = {}
+    results: dict[str, dict] = {}
+    increments: dict[str, dict[int, tuple]] = {}
     for name, (rows, key) in scenarios.items():
         if name in ("D", "E") and any(r.get("disputed") is None for r in observations):
             results[name] = {"status": "unavailable", "reason": "Disputed-vector membership is unresolved."}
