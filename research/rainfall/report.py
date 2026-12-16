@@ -17,7 +17,7 @@ import duckdb
 
 from research.protocol import sha
 
-from . import analysis, diagnostics, downstream, evaluate, evidence, figures, pairing, pipeline, quality, store
+from . import analysis, diagnostics, downstream, evaluate, evidence, figures, footprint, pairing, pipeline, quality, store
 
 
 def write_table(out: Path, name: str, columns: list[str], rows: Iterable[Iterable[object]]) -> None:
@@ -155,6 +155,7 @@ def narrative(data: dict) -> list[tuple[str, str]]:
     gauges = sum(c["gauge"]["status"] == "available" for c in cases)
     held = f"That pattern repeated in {matched:,} of {hidden:,} held-out post-rollout scans. " if hidden else "Holdout pending. "
     gaps = sum(p["expected"] - p["listed"] for p in cov["phases"])
+    discrepancies = len(data["comparisons"]["count_anomalies"])
     return [
         (
             "What Changed on May 21, 2025?",
@@ -178,7 +179,7 @@ def narrative(data: dict) -> list[tuple[str, str]]:
         ),
         (
             "What Has Been Proved?",
-            "The file range and the raw average can conflict. Rounding can hide light rain in encoded zeros, "
+            f"{discrepancies:,} legacy files had unreconciled retrieval counts. Rounding can hide light rain in encoded zeros, "
             "so the precise eligible population remains uncertain. "
             "The earlier fire change coincided with this rollout. A shared defect remains unconfirmed.",
         ),
@@ -220,6 +221,19 @@ def page(out: Path, items: list[tuple[str, str]]) -> None:
 def web(out: Path, summary: dict, items: list[tuple[str, str]], names: list[str], rows: list[dict]) -> None:
     lines = "".join(f"<h2>{escape(t)}</h2><p>{escape(text)}</p>" for t, text in items)
     pictures = "".join(f'<img src="{name}" loading="lazy" alt="Rainfall Study Figure {i}">' for i, name in enumerate(names, 1))
+    rollout = summary["comparisons"].get("rollout", {})
+    if rollout:
+        checks = [v[side]["sensitivity"] for v in rollout.values() for side in ("before", "after")]
+        included = sum(x["scans"] for x in checks)
+        fits = sum(
+            x[side]["sensitivity"]["closest"].get(model, 0)
+            for x in rollout.values()
+            for side, model in (("before", "wet_mean"), ("after", "all_mean"))
+        )
+        lines += f"""<h2>Could Incomplete Scans Explain the Change?</h2>
+<p>An additional check excluded scans crossing deployment, scans outside eight to twelve minutes and those with
+fewer than 95% of the usual retrievals for their satellite. Of {included:,} remaining scans, {fits:,} followed
+the wet-before and all-pixel-after pattern. This check was added after inspecting unusual durations.</p>"""
     history = summary["comparisons"]["daily"]
     checked = sum(x["confirmation"]["scans"] for x in history.values())
     hit = sum(x["confirmation"]["all_closest"] for x in history.values())
@@ -228,6 +242,34 @@ def web(out: Path, summary: dict, items: list[tuple[str, str]], names: list[str]
 <p>In later daily confirmation samples, {hit:,} of {checked:,} legacy averages were closest to the calculation
 including dry locations. These are sampled dates. A gap between scans leaves intervening behavior unknown.
 Confirmation excludes discovery scans, scans crossing deployment and observations shared with the ground study.</p>"""
+    if summary["comparisons"].get("count_anomalies"):
+        lines += "<h2>Where Did the Retrieval Count Differ?</h2>"
+    for issue in summary["comparisons"].get("count_anomalies", [])[:3]:
+        if issue["reported"] is None:
+            continue
+        lines += f"""<p>{escape(issue["sat"])} at {escape(issue["start"][:19])} UTC reported {issue["reported"]:,.0f} successful retrievals.
+Both readers counted {issue["calculated"]:,} eligible pixels and {issue["all_nonfill_flags"]:,} non-fill quality flags.
+In an exploratory 48-hour check, {issue["adjacent_reconciled"]:,} of {issue["adjacent_scans"]:,} other available legacy files
+reconciled. A partial grid or a different counting stage could explain this discrepancy.</p>"""
+        for record in summary.get("footprints", []):
+            if record["url"] != issue["source"] or "RRQPE" not in record:
+                continue
+            gaps = {key: sum(b - a for a, b in record[key]["interior_missing_rows"]) for key in ("RRQPE", "DQF")}
+            lines += f"""<p>The rainfall grid contains {gaps["RRQPE"]:,} interior rows entirely filled with missing values.
+The quality grid contains {gaps["DQF"]:,}. Both readers independently reproduced the row counts.
+The <a href="summary.json">footprints section</a> includes the adjacent scans and the matching Enterprise product.</p>"""
+    july = summary["comparisons"].get("july_total", {})
+    if july:
+        dates = " ".join(
+            f"{sat} last used the fill marker at {x['last_fill'][:19]} UTC and first stored a nonfinite value at "
+            f"{x['first_nonfinite'][:19]} UTC."
+            for sat, x in july.items()
+            if x["clean_break"]
+        )
+        lines += f"""<h2>Did a Usable Total Return?</h2><p>{dates}
+These are bounds from available July 2026 scans. Both values mean the total is unavailable.
+NOAA's <a href="{summary["comparisons"]["july_reference"]}">July migration notice</a> lists this product.
+Timing alone cannot establish the cause.</p>"""
     flags = summary["flags"]
     bad = sum(x["good_bad_over_one"] for x in flags.values())
     total = sum(x["comparable"] for x in flags.values())
@@ -246,6 +288,14 @@ the comparison. See <a href="flags.csv">quality counts and denominators</a>.</p>
 without a failed retrieval. In {optimal:,} files the optimal percentage matches the share with every quality bit clear.
 This interpretation was developed using early matched examples. It does not resolve the legacy statistics.
 <a href="measurements.csv">Compare both interpretations</a>.</p>"""
+    exclusions = summary.get("excluded_rates", [])
+    if exclusions:
+        bad = [p for row in exclusions for p in row["pixels"]]
+        clean = sum(p[3] == 0 for p in bad)
+        lines += f"""<p>In {len(exclusions):,} Enterprise files, {len(bad):,} values counted by the retrieval flag failed the rate mask.
+Of these, {clean:,} had no quality warnings. Both readers located the same pixels.
+The excluded_rates section in the analysis record lists their original codes, flags, row and column.
+The discrepancy establishes a conflict with the declared range. Actual rainfall remains unknown.</p>"""
     if summary["baseline"]["reproduced"]:
         lines += """<h2>What Happened to the Original Sample?</h2><p>All 400 earlier files reproduced.
 Of the 260 later scans, 203 used an explicit fill value for the total and the other 57 stored a nonfinite value.
@@ -351,6 +401,8 @@ def build(root: Path) -> dict:
     summary = analysis.timeline(root, latest)
     summary.update(
         coverage=pipeline.status(root),
+        footprints=footprint.audit(root, latest),
+        excluded_rates=footprint.excluded_rates(root, latest),
         comparisons=diagnostics.evaluate(root, latest, pairs),
         flags=quality.summarize(latest, quality.load(root)),
         legacy=analysis.distribution([x for x in latest if x["product"] == "legacy"]),
@@ -365,7 +417,7 @@ def build(root: Path) -> dict:
         utc=datetime.now(UTC).isoformat(),
         design=store.load(root / "plan.json"),
     )
-    for name in ("controls", "expansion", "followup"):
+    for name in ("controls", "expansion", "followup", "count-supplement"):
         if (root / (name + ".json")).exists():
             summary[name + "_receipt"] = store.load(root / (name + ".json"))
     exports(out, root, rows, pairs, ground)

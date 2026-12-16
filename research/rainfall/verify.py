@@ -12,7 +12,7 @@ import duckdb
 
 from research.protocol import sha
 
-from . import analysis, compute, evaluate, evidence, ground, pairing, pipeline, quality, store, study
+from . import analysis, compute, evaluate, evidence, footprint, ground, pairing, pipeline, quality, store, study
 
 
 def tables(out: Path) -> dict[str, int]:
@@ -90,7 +90,12 @@ def run(root: Path) -> dict:
         if prior.exists() and sha(prior) != item["sha"]:
             raise ValueError("Prior source changed")
     flags = quality.load(root)
-    if summary["flags"] != quality.summarize(list(evaluate.records(root)), flags):
+    latest = list(evaluate.records(root))
+    if summary["excluded_rates"] != footprint.excluded_rates(root, latest):
+        raise ValueError("Enterprise exclusions changed")
+    if summary["footprints"] != footprint.audit(root, latest):
+        raise ValueError("Count anomaly footprint changed")
+    if summary["flags"] != quality.summarize(latest, flags):
         raise ValueError("Independent quality checks changed")
     case_dir = root / "ground"
     if (case_dir / "summary.json").exists():

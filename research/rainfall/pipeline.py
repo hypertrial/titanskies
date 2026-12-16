@@ -45,11 +45,15 @@ def estimate(root: Path) -> dict:
     with store.db(root) as c:
         requested = [
             dict(x)
-            for x in c.execute("""
+            for x in c.execute(
+                """
             select s.product,s.phase,count(*) files,sum(s.size) bytes,
-            sum(case when a.resident=1 or s.prior_sha is not null then 0 else s.size end) new_bytes
-            from sources s left join assets a using(url) where phase!='' group by 1,2 order by 1,2
-        """)
+            sum(case when a.resident=1 or s.prior_sha is not null or r.url is not null then 0 else s.size end) new_bytes
+            from sources s left join assets a using(url)
+            left join results r on s.url=r.url and r.policy=? where s.phase!='' group by 1,2 order by 1,2
+        """,
+                (evaluate.policy(),),
+            )
         ]
     return dict(
         files=requested,
@@ -134,15 +138,29 @@ def trim(root: Path, force: bool = False) -> int:
              and s.url not in (select url from slots where phase='storm' and url is not null) order by start""",
             (evaluate.policy(), quality.policy()),
         ).fetchall()
+        # Anomaly windows must survive later cleanup even after map comparison.
+        keep = {
+            x[0]
+            for x in c.execute(
+                """
+            select neighbor.url from sources s join results r on r.url=s.url
+            join sources neighbor on neighbor.sat=s.sat and neighbor.product in ('legacy','enterprise')
+              and neighbor.slot between strftime('%Y-%m-%dT%H:%M:%S+00:00',s.slot,'-10 minutes')
+                                   and strftime('%Y-%m-%dT%H:%M:%S+00:00',s.slot,'+10 minutes')
+            where r.policy=? and s.product='legacy' and json_extract(r.result,'$.reconciled')=0
+        """,
+                (evaluate.policy(),),
+            )
+        }
     version = compute.fingerprint("maps", "pairing")
     pending = {item["url"] for a, b, *_ in pairing.planned(root) if not pairing.pair_path(root, version, a, b).exists() for item in (a, b)}
     removed = 0
     seen = set()
     for row in candidates:
-        if row["url"] in pending:
+        if row["url"] in pending or row["url"] in keep:
             continue
         answer = json.loads(row["result"])
-        if not answer["agreement"] or any("contradiction" in f["status"] for f in answer["fields"]):
+        if not answer["agreement"] or not answer["reconciled"] or any("contradiction" in f["status"] for f in answer["fields"]):
             continue
         key = (row["sat"], row["product"], answer["closest"], answer["volume_state"], answer["version"])
         if key not in seen:
@@ -239,3 +257,59 @@ def retirement(root: Path) -> None:
                 if last and at <= datetime.fromisoformat(last):
                     requests.append(("legacy", sat, at, "transition"))
     study.choose(root, requests)
+
+
+def count_followup(root: Path) -> dict:
+    """Supplement the frozen screening study without changing its selections or holdouts."""
+    target = root / "count-supplement.json"
+    rows = [
+        x
+        for x in evaluate.records(root)
+        if x["product"] == study.L and x["phase"] == "screen" and x["agreement"] and not x["reconciled"] and not x["seen"]
+    ]
+    if not target.exists():
+        requests = set()
+        end = datetime.fromisoformat(store.load(root / "plan.json")["end"])
+        for row in rows:
+            t = datetime.fromisoformat(row["slot"])
+            for stamp in study.times(t - study.DAY, min(t + study.DAY, end)):
+                for product in (study.L, study.E):
+                    requests.add((product, row["sat"], stamp.isoformat()))
+        with store.db(root) as c:
+            charged = c.execute("select coalesce(sum(bytes),0) from transfers where category='expansion'").fetchone()[0]
+            remaining = store.LIMITS["expansion"] * store.GIB - charged
+            # Reserve the main expansion even when resuming before its first download.
+            pending = c.execute(
+                """select coalesce(sum(s.size),0) from sources s left join results r
+                      on s.url=r.url and r.policy=? where s.phase='expansion' and r.url is null""",
+                (evaluate.policy(),),
+            ).fetchone()[0]
+            extra = 0
+            for k in requests:
+                extra += c.execute(
+                    """select coalesce(sum(size),0) from sources where product=? and sat=? and slot=?
+                                     and phase=''""",
+                    k,
+                ).fetchone()[0]
+        store.seal(
+            target,
+            dict(
+                policy=evaluate.policy(),
+                classification="Exploratory count follow-up added after initial screening",
+                triggers=[x["url"] for x in rows],
+                requested=[list(x) for x in sorted(requests)] if extra + pending <= remaining else [],
+                estimate=extra,
+                deferred=len(requests) if extra + pending > remaining else 0,
+            ),
+        )
+    frozen = store.load(target)
+    if frozen["policy"] != evaluate.policy() or frozen["triggers"] != [x["url"] for x in rows]:
+        raise ValueError("Count follow-up changed")
+    for x in rows:
+        try:
+            study.acquire(root, x, protect=True)
+            store.issue(root, "count/" + x["url"])
+        except OSError as exc:
+            store.issue(root, "count/" + x["url"], exc)
+    study.choose(root, [(p, s, datetime.fromisoformat(t), "expansion") for p, s, t in frozen["requested"]])
+    return dict(scans=len(rows), slots=len(frozen["requested"]), deferred=frozen["deferred"])

@@ -35,7 +35,7 @@ def emit(stage: str, data: dict) -> None:
 
 
 def execute(root: Path, task: str, workers: int) -> None:
-    from . import allocation, analysis, controls, downstream, ground, pairing, pipeline, report, store, study, verify
+    from . import allocation, analysis, controls, diagnostics, downstream, ground, pairing, pipeline, report, store, study, verify
 
     full = task in ("run", "resume")
 
@@ -80,6 +80,9 @@ def execute(root: Path, task: str, workers: int) -> None:
         mark("expansion")
         expansion = pipeline.expand(root)
         emit("expansion", expansion)
+        diagnostics.notice(root, expansion.get("events", []))
+        if "events" in expansion:
+            emit("count_followup", pipeline.count_followup(root))
         # Selection may consult screening results only, even if a source is recovered later.
         for phase in ["transition", "confirmation"] + (["expansion"] if "events" in expansion else []):
             mark(phase)
