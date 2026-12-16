@@ -34,8 +34,10 @@ hourly while logged in, including on battery. After sleep it checks outstanding
 cycles against the feed. The Mac must have access to this directory and the
 network. The job does not wake the computer. Its launcher checks hashes of
 research Python files and the entry point. After a code change, inspect
-`service/stderr.log`, run `unschedule` and then `schedule` to adopt the new
-code. The job removes itself on successful closure after a 72-hour grace
+`service/stderr.log`, review the changes and run `wind-trace refresh-schedule` to pin the reviewed
+source for the next launch. This leaves the current process running.
+In `status`, `loaded` means launchd has registered the job and `running` means
+the job currently has a process. The job removes itself on successful closure after a 72-hour grace
 period. It retains failures for manual retry and stops after another day of
 failed finalization. A changed checkout or inaccessible archive can prevent
 automatic removal. `unschedule` removes only this installation.
@@ -56,7 +58,10 @@ Use `inventory`, `collect`, `decode`, `match`, `assimilation`, `experiment`,
 `report`, `export` and `verify` for individual steps. `retry` and `resume`
 run the checkpointed pipeline again. Read `report/index.html` offline,
 `report/decision.md`, the printable figure and the CSV/Parquet ledgers.
-The daily directory retains summaries and coverage. Source data and results
+The daily directory retains summaries and coverage. Empty tables remove
+old CSV and Parquet exports. Match summaries bind the cross-scan ambiguity
+ledger by SHA-256. Rerun `match` before regenerating reports or evidence
+from older summaries without this checksum. Source data and results
 stay outside Git. To replay a sampled RAP link, extract `evidence.zip` to an
 empty folder and run `python -I replay.py` there with NumPy and netCDF4
 installed. The archive includes both original files, the selected addresses,

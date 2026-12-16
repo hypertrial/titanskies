@@ -75,6 +75,8 @@ def export(root: Path):
     selected = None
     with duckdb.connect() as db:
         summary = json.loads((root / "matches" / "summary.json").read_bytes())
+        if summary.get("ambiguity_sha256") != store.sha(ambiguity):
+            return {"status": "unavailable", "reason": "Ambiguity ledger requires a fresh match"}
         for current in sorted(summary["results"], key=lambda x: x.get("record_file") or ""):
             if not current.get("record_file") or current.get("system") != "rap":
                 continue

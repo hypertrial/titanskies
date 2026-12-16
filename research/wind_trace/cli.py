@@ -20,6 +20,7 @@ ACTIONS = (
     "collect",
     "schedule",
     "unschedule",
+    "refresh-schedule",
     "decode",
     "match",
     "assimilation",
@@ -209,6 +210,8 @@ def pipeline(root, args, plan):
             source = root / "report" / name
             if source.exists():
                 shutil.copyfile(source, folder / name)
+            else:
+                (folder / name).unlink(missing_ok=True)
     results["at"] = store.now()
     results["passed"] = not any(isinstance(x, dict) and ("error" in x or x.get("passed") is False) for x in results.values())
     store.save(root / "daily" / (str(now.date()) + ".json"), results)
@@ -273,6 +276,8 @@ def execute(parent, args):
             final=(root / "final.json").is_file(),
             report=read(root / "report/summary.json", {}),
         )
+    if args.action == "refresh-schedule":
+        return service.refresh(root)
     if args.action == "schedule":
         live.freeze(root)
         if (root / "final.json").exists():

@@ -18,9 +18,11 @@ def read(p, fallback):
 
 
 def export_table(folder, name, rows):
-    if not rows:
-        return
     target = folder / (name + ".csv")
+    if not rows:
+        target.unlink(missing_ok=True)
+        target.with_suffix(".parquet").unlink(missing_ok=True)
+        return
     keys = list(dict.fromkeys(k for row in rows for k in row))
     with target.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=keys)
@@ -43,6 +45,8 @@ def clocks(root, summary, images, approved):
     folder = root / "matches"
     if not by_scan:
         return records
+    if summary.get("ambiguity_sha256") != store.sha(folder / "cross-scan-ambiguity.parquet"):
+        raise ValueError("Ambiguity ledger changed or predates checksums. Rerun match.")
     with duckdb.connect(config={"memory_limit": "700MB", "threads": 2}) as db:
         db.execute("create table ambiguous as select * from read_parquet(?)", [str(folder / "cross-scan-ambiguity.parquet")])
         for sha, items in by_scan.items():

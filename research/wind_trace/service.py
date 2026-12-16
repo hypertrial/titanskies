@@ -8,6 +8,7 @@ import os
 import plistlib
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 LABEL = "com.titanskies.wind-propagation-1"
@@ -27,6 +28,42 @@ def _manifest():
     return {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file()}
 
 
+def _write_launcher(root, python):
+    service = root / "service"
+    if service.is_symlink():
+        raise ValueError("Unsafe service directory")
+    manifest = _manifest()
+    launcher = service / "launcher.py"
+    program = (
+        "import hashlib,json,os,sys\n"
+        f"manifest=json.loads({json.dumps(json.dumps(manifest))})\n"
+        "for p,h in manifest.items():\n"
+        " try:\n"
+        '  with open(p,"rb") as f: actual=hashlib.sha256(f.read()).hexdigest()\n'
+        ' except OSError: sys.exit("Source unavailable. Reinstall the study scheduler.")\n'
+        ' if actual!=h: sys.exit("Source changed. Review it before running wind-trace refresh-schedule.")\n'
+        f"os.chdir({str(REPO)!r})\n"
+        f'os.execv({str(python)!r},[{str(python)!r},"-B",'
+        f'{str(REPO / "scripts" / "research.py")!r},"wind-trace","tick","--directory",{str(root)!r}])\n'
+    )
+    compile(program, str(launcher), "exec")
+    with tempfile.NamedTemporaryFile(mode="w", dir=service, delete=False) as f:
+        f.write(program)
+    os.replace(f.name, launcher)
+    return launcher
+
+
+def refresh(root: Path):
+    """Atomically adopt reviewed code for the next wake without killing a running job."""
+    root = root.resolve()
+    config = plistlib.loads(_owned(root).read_bytes())
+    python = REPO / ".venv" / "bin" / "python"
+    if config.get("ProgramArguments") != [str(python), "-B", str(root / "service" / "launcher.py")]:
+        raise ValueError("Scheduler belongs to another checkout")
+    _write_launcher(root, python)
+    return {"refreshed": True, "label": LABEL}
+
+
 def install(root: Path):
     root = root.resolve()
     if sys.platform != "darwin":
@@ -43,20 +80,7 @@ def install(root: Path):
         raise FileNotFoundError(python)
     service = root / "service"
     service.mkdir(exist_ok=True)
-    manifest = _manifest()
-    launcher = service / "launcher.py"
-    launcher.write_text(
-        "import hashlib,json,os,sys\n"
-        f"manifest=json.loads({json.dumps(json.dumps(manifest))})\n"
-        "for p,h in manifest.items():\n"
-        " try:\n"
-        '  with open(p,"rb") as f: actual=hashlib.sha256(f.read()).hexdigest()\n'
-        ' except OSError: sys.exit("Source unavailable. Reinstall the study scheduler.")\n'
-        ' if actual!=h: sys.exit("Source changed. Reinstall the study scheduler.")\n'
-        f"os.chdir({str(REPO)!r})\n"
-        f'os.execv({str(python)!r},[{str(python)!r},"-B",'
-        f'{str(REPO / "scripts" / "research.py")!r},"wind-trace","tick","--directory",{str(root)!r}])\n'
-    )
+    launcher = _write_launcher(root, python)
     config = {
         "Label": LABEL,
         "ProgramArguments": [str(python), "-B", str(launcher)],
@@ -113,6 +137,12 @@ def status(root: Path):
     try:
         plist = _owned(root)
     except (ValueError, OSError):
-        return {"installed": False, "running": False, "label": LABEL}
+        return {"installed": False, "loaded": False, "running": False, "label": LABEL}
     result = _run("print", f"gui/{os.getuid()}/{LABEL}")
-    return {"installed": True, "running": result.returncode == 0, "label": LABEL, "plist": str(plist)}
+    return {
+        "installed": True,
+        "loaded": result.returncode == 0,
+        "running": result.returncode == 0 and any(line.strip().startswith("pid = ") for line in result.stdout.splitlines()),
+        "label": LABEL,
+        "plist": str(plist),
+    }

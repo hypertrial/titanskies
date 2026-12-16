@@ -151,10 +151,23 @@ def test_distinct_source_rows_exclude_cross_scan_collision(root):
                      to ? (format parquet)""",
             [str(folder / "cross-scan-ambiguity.parquet")],
         )
-    row = report.clocks(root, dict(results=results), {sha: dict(phase="screen", role="hourly", name="scan")}, {"b" * 64, "c" * 64})[0]
+    ledger = folder / "cross-scan-ambiguity.parquet"
+    summary = dict(results=results, ambiguity_sha256=store.sha(ledger))
+    row = report.clocks(root, summary, {sha: dict(phase="screen", role="hourly", name="scan")}, {"b" * 64, "c" * 64})[0]
     assert row["links"] == 4
     assert row["floor_start"] == row["distinct_rows"] == 1
     assert row["midpoint"] == 0
+    ledger.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Ambiguity"):
+        report.clocks(root, summary, {}, {"b" * 64, "c" * 64})
+
+
+def test_empty_export_retires_stale_tables(root):
+    report.export_table(root, "scans", [{"value": 1}])
+    assert (root / "scans.parquet").is_file()
+    report.export_table(root, "scans", [])
+    assert not (root / "scans.parquet").exists()
+    assert not (root / "scans.csv").exists()
 
 
 def test_never_execute_unknown_replay(root):

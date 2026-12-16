@@ -425,6 +425,7 @@ def run(root: Path, goes: list[dict], jobs: list[dict], workers: int = 4) -> dic
     for item in results:
         if item.get("record_file"):
             groups.setdefault(item["bufr_sha"], []).append(str(out / item["record_file"]))
+    ambiguity_sha = None
     ambiguous_count = None
     if groups:
         from tempfile import TemporaryDirectory
@@ -444,13 +445,16 @@ def run(root: Path, goes: list[dict], jobs: list[dict], workers: int = 4) -> dic
                         [sha, files, str(part)],
                     )
                     parts.append(str(part))
-                target = out / "cross-scan-ambiguity.parquet"
+                target = Path(scratch) / "combined.parquet"
                 con.execute("copy (select * from read_parquet(?)) to ? (format parquet, compression zstd)", [parts, str(target)])
                 ambiguous_count = con.execute("select count(*) from read_parquet(?)", [str(target)]).fetchone()[0]
+                ambiguity_sha = _digest(target)
+                target.replace(out / "cross-scan-ambiguity.parquet")
         finally:
             con.close()
     summary = {
         "unknown_band_rows_by_job": unknown_bands,
+        "ambiguity_sha256": ambiguity_sha,
         "cross_scan_ambiguous_bufr_records": ambiguous_count,
         "cross_scan_ambiguity_scope": "scans and decoded jobs supplied in this run only",
         "comparisons": len(results),
