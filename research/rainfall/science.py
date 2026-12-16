@@ -11,7 +11,7 @@ from . import primary, proof, secondary
 def metrics(reading: dict) -> dict:
     h = np.asarray(reading["hist"], dtype=np.int64)
     x = np.arange(len(h), dtype=np.float64) * reading["scale"] + reading["offset"]
-    result = {}
+    result: dict = {}
     for name, mask in (("all", np.ones(len(h), dtype=bool)), ("wet", (x > 0) & (x < 100)), ("threshold", x > 1)):
         counts = h[mask]
         values = x[mask]
@@ -32,7 +32,7 @@ def audit(path: Path, product: str) -> dict:
     return compare(first, second, product)
 
 
-def _normalize_attribute(value):
+def _normalize_attribute(value: object) -> object:
     if isinstance(value, list):
         value = [_normalize_attribute(v) for v in value]
         return value[0] if len(value) == 1 else value
@@ -45,7 +45,7 @@ def compare_metadata(first: dict, second: dict) -> dict:
     """Compare separately decoded quality flag declarations, with HDF singleton arrays normalized."""
     left = first["metadata_attributes"]["quality"]
     right = second["metadata_attributes"]["quality"]
-    result = {}
+    result: dict = {}
     for name in ("_FillValue", "valid_range", "flag_masks", "flag_values", "flag_meanings", "long_name"):
         if name in left or name in right:
             result[name] = {

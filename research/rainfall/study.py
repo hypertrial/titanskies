@@ -36,9 +36,9 @@ def discovery(root: Path) -> list[dict]:
     path = root.parent / "rollout-2/report/results.parquet"
     if not path.is_file():
         return []
-    rows = duckdb.sql(
+    rows = duckdb.execute(
         "select satellite, url,sha,raw,calculated from read_parquet(?) where product='ABI-L2-RRQPEF' and stat='mean' order by url",
-        params=[str(path)],
+        parameters=[str(path)],
     ).fetchall()
     return [dict(sat=s, url=u, sha=h, mean=m, all_mean=a) for s, u, h, m, a in rows]
 
@@ -250,7 +250,11 @@ def acquire(root: Path, r: Any, protect: bool = False) -> Path:
             return p
     phase = r["phase"]
     group = (
-        "enterprise"
+        "expansion"
+        if phase == "expansion"
+        else "ground"
+        if phase == "storm"
+        else "enterprise"
         if r["product"] == E
         else ("legacy" if phase in ("census", "holdout", "control", "discovery") else "expansion" if phase == "expansion" else "history")
     )
@@ -313,7 +317,7 @@ def history(root: Path, workers: int = 6) -> None:
         begin = datetime(2025, 2, 10, tzinfo=UTC) if sat == "G18" else datetime(2025, 5, 12, tzinfo=UTC)
         for d in days(begin, end):
             tasks.add((E, sat, d))
-    older = []
+    older: list[tuple] = []
     for sat, year in [("G16", 2024), ("G17", 2021)]:
         for month in range(1, 13):
             d = datetime(year, month, 15, tzinfo=UTC)

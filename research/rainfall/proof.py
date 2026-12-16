@@ -130,7 +130,7 @@ def _bounds(inputs: dict) -> dict:
 
     def scalar_comparison(name: str, lo: Fraction, hi: Fraction | None) -> dict:
         raw_value = inputs.get(name)
-        out = {"interval": [_pair(lo), _pair(hi) if hi is not None else None]}
+        out: dict = {"interval": [_pair(lo), _pair(hi) if hi is not None else None]}
         if raw_value is None:
             out["status"] = "unavailable"
             return out
@@ -182,7 +182,9 @@ def _bounds(inputs: dict) -> dict:
         ),
         "count": [mandatory_n, mandatory_n + optional_n],
         "mean_interval": [_pair(lower), _pair(upper)],
-        "reported_interval": [_pair(reported_lower), _pair(reported_upper)] if raw is not None else None,
+        "reported_interval": [_pair(reported_lower), _pair(reported_upper)]
+        if reported_lower is not None and reported_upper is not None
+        else None,
         "stddev_interval": [_pair(sd_low), _pair(sd_high)],
     }
 

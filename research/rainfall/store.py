@@ -54,6 +54,7 @@ create table if not exists issues(id text primary key, detail text);
 create table if not exists slots(product text,sat text,slot text,phase text,url text, primary key(product,sat,slot,phase));
 create table if not exists sources(url text primary key,product text,sat text,start text,end text,created text,slot text,
  size int,etag text,phase text,prior_sha text);
+create index if not exists versions on sources(product,sat,start,end,created);
 create index if not exists srcslot on sources(product,sat,slot);
 create table if not exists results(url text,policy text,sha text,result text,seal text, primary key(url,policy));
 create table if not exists catalogs(product text,sat text,day text, primary key(product,sat,day));

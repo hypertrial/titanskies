@@ -12,14 +12,14 @@ SCALARS = (
 )
 
 
-def _number(value):
+def _number(value):  # type: (object) -> int | float | None
     n = np.asarray(value).item()
     if not np.isfinite(n):
         return None
     return int(n) if isinstance(n, (int, np.integer)) else float(n)
 
 
-def _attributes(obj, names):
+def _attributes(obj, names):  # type: (h5py.Dataset, tuple[str, ...]) -> dict
     result = {}
     for name in names:
         if name not in obj.attrs:

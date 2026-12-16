@@ -19,13 +19,13 @@ proof = importlib.util.module_from_spec(_proof_spec)
 _proof_spec.loader.exec_module(proof)
 
 
-def same(actual, expected):
+def same(actual: object, expected: object) -> bool:
     if isinstance(actual, (int, float)) and isinstance(expected, (int, float)):
         return math.isclose(actual, expected, rel_tol=1e-12, abs_tol=1e-10)
     return actual == expected
 
 
-def main():
+def main() -> None:
     root = Path(__file__).resolve().parent
     manifest = json.loads((root / "manifest.json").read_text())
     examples = manifest["examples"]

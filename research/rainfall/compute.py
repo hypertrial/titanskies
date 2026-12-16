@@ -22,7 +22,12 @@ from . import store as st
 
 
 def fingerprint(*names: str) -> str:
-    return digest({k: sha(Path(__file__).with_name(k + ".py")) for k in names})
+    # Trailing type comments do not change decoder execution.
+    def source(name: str) -> str:
+        data = Path(__file__).with_name(name + ".py").read_bytes()
+        return hashlib.sha256(b"\n".join(line.split(b"  # type:", 1)[0] for line in data.split(b"\n"))).hexdigest()
+
+    return digest({k: source(k) for k in names})
 
 
 def validate(path: Path, row: dict) -> str:
