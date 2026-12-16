@@ -49,6 +49,10 @@ def check_receipt(out: Path) -> dict:
 
 def run(root: Path) -> dict:
     out = (root / "report").resolve(strict=True)
+    return snapshot(root, out)
+
+
+def snapshot(root: Path, out: Path) -> dict:
     if out.parent != root.resolve() or not out.name.startswith("snapshot-"):
         raise ValueError("Unsafe report target")
     replay = check_receipt(out)

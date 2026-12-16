@@ -37,6 +37,11 @@ def emit(stage: str, data: dict) -> None:
 def execute(root: Path, task: str, workers: int) -> None:
     from . import allocation, analysis, controls, diagnostics, downstream, ground, pairing, pipeline, report, store, study, verify
 
+    if task not in ("downstream", "freeze") and pipeline.stale_selection(root):
+        raise ValueError(
+            "Archived rainfall study uses a different policy. Preserve it and use the original revision for replay. "
+            "See docs/research/RAINFALL.md before starting a new study."
+        )
     full = task in ("run", "resume")
 
     def mark(name: str) -> None:
@@ -95,8 +100,11 @@ def execute(root: Path, task: str, workers: int) -> None:
     if full or task == "report":
         allocation.compact(root)
         mark("report")
-        emit("report", report.build(root))
-    if full or task == "verify":
+        result = report.build(root)
+        checks = result.pop("verification")
+        emit("report", result)
+        emit("verify", checks)
+    if task == "verify":
         mark("verify")
         emit("verify", verify.run(root))
     store.write(root / "stage.json", {"stage": task, "state": "stopped"})

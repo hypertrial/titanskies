@@ -22,8 +22,8 @@ def audit(root: Path) -> int:
         todo = list(
             c.execute(
                 """
-            select s.url,r.sha,r.result,s.prior_sha,a.path from results r join sources s using(url)
-            left join assets a using(url) left join quality q on r.url=q.url and q.policy=? and r.sha=q.sha
+            select s.*,r.sha,r.result from results r join sources s using(url)
+            left join quality q on r.url=q.url and q.policy=? and r.sha=q.sha
             where product='legacy' and r.policy=? and q.url is null
         """,
                 (rev, evaluate.policy()),
@@ -33,9 +33,7 @@ def audit(root: Path) -> int:
     for x in todo:
         h = x["sha"]
         try:
-            path = study.original(root, h)
-            if not x["prior_sha"] or not path.is_file():
-                path = store.checked(root, root / x["path"])
+            path = study.acquire(root, x)
             if sha(path) != h:
                 raise ValueError("Legacy quality source changed")
             data = compute.unpack(compute.checkpoint(root, h, readers))

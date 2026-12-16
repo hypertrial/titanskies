@@ -427,7 +427,16 @@ def build(root: Path) -> dict:
     summary["replay"] = evidence.package(root, out, latest)
     store.write(out / "summary.json", summary)
     store.seal(out / "receipt.json", {str(p.relative_to(out)): sha(p) for p in out.rglob("*") if p.is_file()})
+    return publish(root, out, len(rows), summary["replay"]["examples"])
+
+
+def publish(root: Path, out: Path, files: int, replayed: int) -> dict:
+    from . import verify
+
+    if not replayed:
+        raise ValueError("No replayable observations. Previous report preserved.")
+    checks = verify.snapshot(root, out)
     link = root / (".next-" + out.name)
     link.symlink_to(out.name, target_is_directory=True)
     os.replace(link, root / "report")
-    return dict(report=str(root / "report/index.html"), files=len(rows), replayed=summary["replay"]["examples"])
+    return dict(report=str(root / "report/index.html"), files=files, replayed=replayed, verification=checks)

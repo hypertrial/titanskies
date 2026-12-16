@@ -10,7 +10,9 @@ from . import primary, proof, secondary
 
 def metrics(reading: dict) -> dict:
     h = np.asarray(reading["hist"], dtype=np.int64)
-    x = np.arange(len(h), dtype=np.float64) * reading["scale"] + reading["offset"]
+    # Decode at source precision before testing strict thresholds. Accumulate in float64.
+    codes = np.arange(len(h), dtype=np.float32 if reading.get("single") else np.float64)
+    x = (codes * reading["scale"] + reading["offset"]).astype(np.float64)
     result: dict = {}
     for name, mask in (("all", np.ones(len(h), dtype=bool)), ("wet", (x > 0) & (x < 100)), ("threshold", x > 1)):
         counts = h[mask]

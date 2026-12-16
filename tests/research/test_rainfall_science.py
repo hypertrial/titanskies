@@ -24,23 +24,23 @@ def make_file(path, *, platform="G18", shift=0, values=None):
             v = f.createVariable(name, "f8", (dim,))
             v[:] = np.asarray(data) + shift
         projection = f.createVariable("goes_imager_projection", "i4")
-        projection.longitude_of_projection_origin = -137.
-        projection.latitude_of_projection_origin = 0.
-        projection.perspective_point_height = 35786023.
-        projection.semi_major_axis = 6378137.
-        projection.semi_minor_axis = 6356752.
+        projection.longitude_of_projection_origin = -137.0
+        projection.latitude_of_projection_origin = 0.0
+        projection.perspective_point_height = 35786023.0
+        projection.semi_major_axis = 6378137.0
+        projection.semi_minor_axis = 6356752.0
         projection.sweep_angle_axis = "x"
         rain = f.createVariable("RRQPE", "u2", ("y", "x"), fill_value=np.uint16(65535))
         rain.valid_range = np.array([0, 100], dtype=np.uint16)
-        rain.scale_factor = np.float32(.1)
+        rain.scale_factor = np.float32(0.1)
         rain.add_offset = np.float32(0)
         rain.set_auto_maskandscale(False)
         rain[:] = np.array(values, dtype=np.uint16)
         quality = f.createVariable("DQF", "u1", ("y", "x"), fill_value=np.uint8(255))
         quality[:] = [[0, 0, 0, 0], [0, 2, 1, 255]]
-        mean = f.createVariable("mean_rainfall_rate", "f4", fill_value=-999.)
+        mean = f.createVariable("mean_rainfall_rate", "f4", fill_value=-999.0)
         mean.valid_range = np.array([1, 100], dtype=np.float32)
-        mean.assignValue(.5)
+        mean.assignValue(0.5)
         count = f.createVariable("total_pixels_with_successful_retrieval", "i4")
         count.assignValue(5)
         f.createVariable("total_pixels_with_rain", "i4").assignValue(2)
@@ -72,7 +72,7 @@ def test_reader_disagreement_is_not_scientific_contradiction(tmp_path):
 
 
 def test_conditional_certificate_replays_and_detects_tampering():
-    cert = proof.build([[20, 10]], .1, 0., {"mean_rainfall_rate": 10.}, [0, 100])
+    cert = proof.build([[20, 10]], 0.1, 0.0, {"mean_rainfall_rate": 10.0}, [0, 100])
     assert proof.verify(cert)
     assert cert["result"]["status"] == "interpretation_dependent_contradiction"
     damaged = copy.deepcopy(cert)
@@ -81,23 +81,23 @@ def test_conditional_certificate_replays_and_detects_tampering():
 
 
 def test_threshold_uncertainty_and_clipping_are_conservative():
-    assert proof.threshold_interval(10, .1, 0., 1.) == "uncertain"
-    cert = proof.build([[0, 1000], [20, 1], [100, 1]], .1, 0., {"mean_rainfall_rate": .5}, [0, 100])
+    assert proof.threshold_interval(10, 0.1, 0.0, 1.0) == "uncertain"
+    cert = proof.build([[0, 1000], [20, 1], [100, 1]], 0.1, 0.0, {"mean_rainfall_rate": 0.5}, [0, 100])
     assert proof.verify(cert)
     assert cert["result"]["status"] == "inconclusive"
 
 
 def test_reject_bad_histograms():
     with pytest.raises(ValueError):
-        proof.build([[4, 1], [4, 2]], .1, 0., {}, [0, 100])
+        proof.build([[4, 1], [4, 2]], 0.1, 0.0, {}, [0, 100])
     with pytest.raises(ValueError):
-        proof.build([[4, 1]], 0., 0., {}, [0, 100])
+        proof.build([[4, 1]], 0.0, 0.0, {}, [0, 100])
 
 
 def test_map_rejects_wrong_satellite_and_grid(tmp_path):
     source = make_file(tmp_path / "a.nc")
     wrong_satellite = make_file(tmp_path / "b.nc", platform="G19")
-    wrong_grid = make_file(tmp_path / "c.nc", shift=.01)
+    wrong_grid = make_file(tmp_path / "c.nc", shift=0.01)
     assert maps.compare(source, wrong_satellite)["status"] == "incompatible"
     assert maps.compare(source, wrong_grid)["status"] == "incompatible"
 
@@ -121,8 +121,11 @@ def test_standalone_replay_rejects_modified_original(tmp_path):
     for name in ("replay.py", "secondary.py", "proof.py"):
         shutil.copy(package / name, root / name)
     result = science.audit(path, "legacy")
-    manifest = {"examples": [{"file": "files/original.nc", "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                              "product": "legacy", "result": result}]}
+    manifest = {
+        "examples": [
+            {"file": "files/original.nc", "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "product": "legacy", "result": result}
+        ]
+    }
     (root / "manifest.json").write_text(json.dumps(manifest))
     command = [sys.executable, "-I", str(root / "replay.py")]
     assert subprocess.run(command, capture_output=True).returncode == 0
@@ -149,3 +152,14 @@ def test_reject_unregistered_sources_and_path_escape(tmp_path):
         store.fetch(tmp_path, "https://example.com/file.nc", 1024)
     with pytest.raises(OSError):
         store.checked(tmp_path, tmp_path / ".." / "outside")
+
+
+def test_strict_threshold_uses_source_precision(tmp_path):
+    path = make_file(tmp_path / "rain.nc", values=[[9, 10, 11, 10], [10, 10, 10, 10]])
+    with netCDF4.Dataset(path) as nc:
+        assert nc["RRQPE"][0, 1] == 1
+    a = science.metrics(primary.read(path, "enterprise"))
+    b = secondary.metrics(secondary.read(path, "enterprise"))
+    assert a["threshold_count"] == b["threshold_count"] == 1
+    result = maps.compare(path, path, independent=True)
+    assert result["agreement"] and result["counts"]["both_wet"] == 1

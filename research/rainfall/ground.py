@@ -51,8 +51,26 @@ def _radar_url(kind: str, when: datetime) -> str:
     return f"{RADAR}/{kind}_00.00/{day}/MRMS_{kind}_00.00_{stamp}.grib2.gz"
 
 
+def _validate_radar(h: object, kind: str, when: datetime) -> None:
+    identities = {"RadarOnly_QPE_01H": (209, 6, 2), "RadarAccumulationQualityIndex_01H": (209, 8, 10)}
+    actual = tuple(int(eccodes.codes_get(h, key)) for key in ("discipline", "parameterCategory", "parameterNumber"))
+    if actual != identities[kind]:
+        raise ValueError("Wrong MRMS product")
+    if (int(eccodes.codes_get(h, "validityDate")), int(eccodes.codes_get(h, "validityTime"))) != (
+        int(when.strftime("%Y%m%d")),
+        int(when.strftime("%H%M")),
+    ):
+        raise ValueError("MRMS valid time does not match archive identity")
+
+
 def _grid(
-    path: Path, box: tuple[float, float, float, float], duration: int | None = None, expected_issued: datetime | None = None
+    path: Path,
+    box: tuple[float, float, float, float],
+    duration: int | None = None,
+    expected_issued: datetime | None = None,
+    *,
+    radar_kind: str | None = None,
+    radar_time: datetime | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     with path.open("rb") as probe:
         compressed = probe.read(2) == b"\x1f\x8b"
@@ -73,6 +91,10 @@ def _grid(
         if len(candidates) != 1:
             raise ValueError("Missing or ambiguous GRIB message")
         h = candidates[0]
+        if radar_kind is not None:
+            if radar_time is None:
+                raise ValueError("MRMS time required")
+            _validate_radar(h, radar_kind, radar_time)
         if duration is not None and eccodes.codes_get(h, "units") not in ("kg m**-2", "mm"):
             raise ValueError("Unsupported flash-flood guidance units")
         if expected_issued is not None:
@@ -152,11 +174,12 @@ def _candidates() -> list[datetime]:
     return values
 
 
-def _screen_regions(path: Path) -> tuple[tuple, dict]:
+def _screen_regions(path: Path, kind: str, when: datetime) -> tuple[tuple, dict]:
     """Read a regular MRMS grid once and retain only every twentieth valid cell."""
     with gzip.open(path, "rb") as source:
         h = eccodes.codes_new_from_message(source.read())
     try:
+        _validate_radar(h, kind, when)
         if (
             eccodes.codes_get(h, "gridType") != "regular_ll"
             or eccodes.codes_get(h, "jPointsAreConsecutive")
@@ -188,9 +211,9 @@ def _screen_regions(path: Path) -> tuple[tuple, dict]:
         eccodes.codes_release(h)
 
 
-def _screen_pair(path: Path, quality_path: Path) -> dict:
-    geometry, radar = _screen_regions(path)
-    qgeometry, quality = _screen_regions(quality_path)
+def _screen_pair(path: Path, quality_path: Path, when: datetime) -> dict:
+    geometry, radar = _screen_regions(path, "RadarOnly_QPE_01H", when)
+    qgeometry, quality = _screen_regions(quality_path, "RadarAccumulationQualityIndex_01H", when)
     if geometry != qgeometry:
         raise ValueError("Radar and quality grids differ")
     scores = {}
@@ -227,7 +250,7 @@ def select(root: Path) -> dict:
         try:
             path = store.fetch(root, _radar_url("RadarOnly_QPE_01H", when), 8 * 1024**2, group="ground")
             qpath = store.fetch(root, _radar_url("RadarAccumulationQualityIndex_01H", when), 8 * 1024**2, group="ground")
-            scores = _screen_pair(path, qpath)
+            scores = _screen_pair(path, qpath, when)
             saved["scores"][key] = scores
             saved["gaps"].pop(key, None)
         except (OSError, ValueError, eccodes.CodesInternalError) as exc:
@@ -321,9 +344,9 @@ def _gauge(root: Path, region: str, when: datetime, radar_path: Path, quality_pa
             return {"station": station, "status": "unavailable", "reason": "No nonmissing hourly report within seven minutes", "url": url}
         _, valid_time, row = min(reports, key=lambda item: item[0])
         lat, lon = np.array([float(row["lat"])]), np.array([float(row["lon"])])
-        la, lo, val = _grid(radar_path, REGIONS[region])
+        la, lo, val = _grid(radar_path, REGIONS[region], radar_kind="RadarOnly_QPE_01H", radar_time=when)
         radar = _sample_grid(la, lo, val, lat, lon, 0.025)[0]
-        la, lo, val = _grid(quality_path, REGIONS[region])
+        la, lo, val = _grid(quality_path, REGIONS[region], radar_kind="RadarAccumulationQualityIndex_01H", radar_time=when)
         quality = _sample_grid(la, lo, val, lat, lon, 0.025)[0]
         if not np.isfinite(radar) or not np.isfinite(quality) or quality < 0.8:
             return {"station": station, "status": "unavailable", "reason": "Radar unavailable or below quality threshold", "url": url}
@@ -381,9 +404,9 @@ def _evaluate(root: Path, case: dict) -> dict:
         t = when - timedelta(hours=offset)
         p = store.fetch(root, _radar_url("RadarOnly_QPE_01H", t), 8 * 1024**2, group="ground")
         q = store.fetch(root, _radar_url("RadarAccumulationQualityIndex_01H", t), 8 * 1024**2, group="ground")
-        la, lo, val = _grid(p, REGIONS[region])
+        la, lo, val = _grid(p, REGIONS[region], radar_kind="RadarOnly_QPE_01H", radar_time=t)
         radar_values = _sample_grid(la, lo, val, lat, lon, 0.025)
-        la, lo, quality = _grid(q, REGIONS[region])
+        la, lo, quality = _grid(q, REGIONS[region], radar_kind="RadarAccumulationQualityIndex_01H", radar_time=t)
         quality_values = _sample_grid(la, lo, quality, lat, lon, 0.025)
         radar_values[~np.isfinite(quality_values) | (quality_values < 0.8)] = np.nan
         if offset == 0:

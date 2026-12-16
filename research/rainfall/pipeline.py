@@ -15,6 +15,11 @@ CENSUS = ["discovery", "control", "census", "holdout"]
 OTHER = ["historical", "screen", "matched", "transition", "confirmation", "storm", "expansion"]
 
 
+def stale_selection(root: Path) -> bool:
+    selection = root / "expansion.json"
+    return selection.exists() and store.load(selection)["policy"] != evaluate.policy()
+
+
 def status(root: Path) -> dict:
     if not (root / "rain.sqlite").is_file():
         return dict(stage="not_started")
@@ -32,6 +37,7 @@ def status(root: Path) -> dict:
         unresolved = c.execute("select count(*) from issues").fetchone()[0]
         finished = c.execute("select count(*) from results where policy=?", (evaluate.policy(),)).fetchone()[0]
     return dict(
+        stale_selection=stale_selection(root),
         phases=phases,
         issues=unresolved,
         finished=finished,

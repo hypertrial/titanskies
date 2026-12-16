@@ -164,3 +164,30 @@ def test_ground_common_mask_excludes_missing_radar_quality(tmp_path, monkeypatch
     result = ground._evaluate(tmp_path, {"time": when.isoformat(), "region": "gulf_coast"})
     assert result["comparisons"]["1"]["radar"]["valid_points"] == 143
     assert result["comparisons"]["1"]["legacy"]["valid_points"] == 143
+
+
+@pytest.mark.parametrize("bad", [b"<broken", b"<ListBucketResult><IsTruncated>true</IsTruncated></ListBucketResult>"])
+def test_catalog_retry_discards_bad_response(archive, monkeypatch, bad):
+    from research.rainfall import study
+
+    good = b"<ListBucketResult><IsTruncated>false</IsTruncated><Prefix>ABI-L2-RRQPEF/2025/001/</Prefix></ListBucketResult>"
+    server = Server(Response(bad), Response(good))
+    monkeypatch.setattr(store.LOCAL, "http", server, raising=False)
+    job = ("legacy", "G18", datetime(2025, 1, 1, tzinfo=UTC))
+    study.catalog(archive, job)
+    study.catalog(archive, job)
+    with store.db(archive) as c:
+        assert c.execute("select count(*) from catalogs").fetchone()[0] == 1
+        assert not c.execute("select * from issues").fetchall()
+        assert c.execute("select sum(bytes) from transfers").fetchone()[0] == len(bad) + len(good)
+    assert server.calls == 2
+
+
+def test_stale_selection_stops_before_inventory(archive, monkeypatch):
+    from research.rainfall import __main__, pipeline, study
+
+    store.seal(archive / "expansion.json", dict(policy="older"))
+    monkeypatch.setattr(study, "freeze", lambda *_: pytest.fail("unexpected mutation"))
+    assert pipeline.status(archive)["stale_selection"]
+    with pytest.raises(ValueError, match="different policy"):
+        __main__.execute(archive, "resume", 1)

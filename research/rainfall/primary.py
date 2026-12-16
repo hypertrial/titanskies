@@ -30,6 +30,7 @@ def read(path: Path, product: str) -> dict:
         v, q = f["RRQPE"], f["DQF"]
         if len(v.shape) != 2 or v.shape != q.shape or v.dtype.kind not in "iu":
             raise ValueError("Expected aligned integer rainfall and quality grids")
+        single = np.asarray(getattr(v, "scale_factor", 1)).dtype == np.float32
         scale = float(getattr(v, "scale_factor", 1))
         offset = float(getattr(v, "add_offset", 0))
         if not math.isfinite(scale) or scale <= 0 or not math.isfinite(offset):
@@ -102,6 +103,7 @@ def read(path: Path, product: str) -> dict:
         hist=hist.tolist(),
         hist_bit0=hist_bit0.tolist(),
         quality_counts=quality_counts.tolist(),
+        single=single,
         scale=scale,
         offset=offset,
         scalars=scalars,

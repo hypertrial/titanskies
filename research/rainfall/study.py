@@ -155,7 +155,23 @@ def listing(root: Path, product: str, sat: str, d: datetime) -> list[tuple]:
     prefix = d.strftime("ABI-L2-RRQPEF/%Y/%j/" if product == L else sat + "/ABI-L2-FLDK-RRQPE-AWIPS/%Y/%m/%d/")
     url = f"https://{host}/?list-type=2&prefix={prefix}"
     raw = st.fetch(root, url, 512 * 1024, "metadata", protect=True)
+    try:
+        return parse_listing(raw, prefix, host, product, sat, d)
+    except (ET.ParseError, ValueError):
+        # Only the rejected listing is disposable. Preserve transfer charges.
+        with st.LOCK, st.db(root) as c:
+            c.execute("begin immediate")
+            record = c.execute("select sha from assets where url=? and category='metadata'", (url,)).fetchone()
+            if record and record[0] == sha(raw):
+                raw.unlink()
+                c.execute("delete from assets where url=?", (url,))
+        raise
+
+
+def parse_listing(raw: Path, prefix: str, host: str, product: str, sat: str, d: datetime) -> list[tuple]:
     tree = ET.fromstring(raw.read_bytes())
+    if tree.findtext("{*}KeyCount") not in (None, str(len(tree.findall("{*}Contents")))):
+        raise ValueError("Catalog entry count mismatch")
     if tree.findtext("{*}IsTruncated") != "false" or tree.findtext("{*}Prefix") != prefix:
         raise ValueError("Partial catalog")
     items = []

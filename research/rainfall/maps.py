@@ -113,7 +113,9 @@ def _run(legacy: Path, enterprise: Path, independent: bool) -> dict:
                 qfill = np.asarray(qa["_FillValue"]).item()
                 ok = (raw != fill) & (raw >= bounds[0]) & (raw <= bounds[1]) & (flags != qfill) & ((flags & 1) == 0)
                 scale, offset = float(np.asarray(va.get("scale_factor", 1)).item()), float(np.asarray(va.get("add_offset", 0)).item())
-                values.append(raw.astype(np.float64) * scale + offset)
+                dtype = np.float32 if np.asarray(va.get("scale_factor", 1)).dtype == np.float32 else np.float64
+                unpacked = np.multiply(raw, scale, dtype=dtype)
+                values.append(np.add(unpacked, offset, dtype=dtype).astype(np.float64))
                 good.append(ok)
                 clipped.append(ok & ((raw == bounds[0]) | (raw == bounds[1])))
             common = good[0] & good[1]

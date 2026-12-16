@@ -64,3 +64,11 @@ The strict confirmation sample also excludes scans shared with ground comparison
 A July 2026 change in the encoding of missing totals prompted a comparison with the [NOAA cloud migration notice](https://www.ospo.noaa.gov/data/messages/2026/07/MSG_20260709_1935.html). Use the last observed fill and first observed nonfinite value as bounds. The exact transition inside an archive gap and any software cause remain unresolved.
 
 A separate, explicitly exploratory supplement follows up unreconciled retrieval counts in the screening series only. Check both products within 24 hours on either side under the remaining expansion budget. Store the new request list, its triggers and any deferred coverage separately. Reuse original assignments and preserve the anomaly for independent replay. A partial grid can invalidate whole-disk comparisons without explaining which processing step produced it.
+
+## Revised Checks and Prior Snapshots
+
+The rainfall readers now unpack values at the source scale precision before testing strict thresholds. For a float32 scale of 0.1, code 10 is exactly 1 mm/h and is excluded from the above-one population. Earlier reports could overstate above-one counts and map detections. Regenerate those comparisons before citing them. Radar screening and case evaluation now check the MRMS field identifiers and valid time against each requested hour.
+
+The original study at `37ec194` uses an earlier policy. Its exported ZIP remains self-contained. Follow its bundled replay instructions to reproduce the historical calculations. Use that revision for a full ledger check. The current `status` command reports `stale_selection` when the frozen follow-up uses another policy. The runner stops before new downloads in that case. Preserve the original study and use a fresh research archive for a revised run, subject to the same resource limits.
+
+Rejected catalog responses are discarded for retry. Their transfer charges remain recorded. Rechecking evicted quality inputs may require public downloads with the original hashes. The local report pointer moves only after the candidate snapshot passes the ledger, table and replay checks. A failed or empty candidate leaves the previous report available.

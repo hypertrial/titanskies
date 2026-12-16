@@ -196,3 +196,20 @@ def test_enterprise_exclusions_keep_original_quality_and_location(tmp_path):
         q = f.createVariable("DQF", "i1", ("row", "col"), fill_value=-1)
         q[:] = [[0, 0, 66], [-1, 3, 1]]
     assert replay_rows.invalid_rates(p) == [[0, 0, 1025, 0], [0, 2, -212, 66]]
+
+
+def test_publication_keeps_previous_snapshot_on_failure(tmp_path, monkeypatch):
+    old = tmp_path / "snapshot-old"
+    old.mkdir()
+    (tmp_path / "report").symlink_to(old)
+    candidate = tmp_path / "snapshot-next"
+    candidate.mkdir()
+
+    def reject(*args):
+        raise ValueError("damaged")
+
+    monkeypatch.setattr(verify, "snapshot", reject)
+    for count in (0, 1):
+        with pytest.raises(ValueError):
+            report.publish(tmp_path, candidate, 1, count)
+        assert (tmp_path / "report").resolve() == old

@@ -38,6 +38,7 @@ def read(path: Path, product: str) -> dict:
         rain, quality = h["RRQPE"], h["DQF"]
         if len(rain.shape) != 2 or rain.shape != quality.shape:
             raise ValueError("Rainfall and quality grids must match")
+        single = np.asarray(rain.attrs.get("scale_factor",1)).dtype == np.float32
         scale = float(np.asarray(rain.attrs.get("scale_factor", 1)).item())
         offset = float(np.asarray(rain.attrs.get("add_offset", 0)).item())
         limits = np.asarray(rain.attrs.get("valid_range", [0, 65535])).reshape(-1)
@@ -79,7 +80,8 @@ def read(path: Path, product: str) -> dict:
             "quality": _attributes(quality, (*attr_names, "flag_masks", "flag_values", "flag_meanings")),
             "scalars": {name: _attributes(h[name], attr_names) for name in SCALARS if name in h},
         }
-        return {"hist": hist.tolist(), "hist_bit0": hist_bit0.tolist(), "quality_counts": qhist.tolist(), "scale": scale, "offset": offset,
+        return {"hist": hist.tolist(), "hist_bit0": hist_bit0.tolist(), "quality_counts": qhist.tolist(),
+                "single": bool(single), "scale": scale, "offset": offset,
                 "scalars": scalars, "quality_bit_counts": bit_counts, "metadata_attributes": metadata}
 
 
@@ -88,7 +90,10 @@ def metrics(reading: dict) -> dict:
     histogram = np.asarray(reading["hist"], dtype=np.int64)
     indices = np.flatnonzero(histogram)
     counts = histogram[indices]
-    values = indices.astype(np.float64) * reading["scale"] + reading["offset"]
+    if reading.get("single"):
+        values = (indices.astype(np.float32) * np.float32(reading["scale"]) + np.float32(reading["offset"])).astype(np.float64)
+    else:
+        values = indices.astype(np.float64) * reading["scale"] + reading["offset"]
     result = {}
     for name, mask in (("all", np.ones(len(indices), dtype=bool)),
                        ("wet", (values > 0) & (values < 100)),
@@ -100,5 +105,5 @@ def metrics(reading: dict) -> dict:
         result.update({name + "_count": count, name + "_sum": total, name + "_mean": mean,
                        name + "_minimum": float(x.min()) if count else None,
                        name + "_maximum": float(x.max()) if count else None,
-                       name + "_stddev": float(np.sqrt(np.sum(weights * (x - mean) ** 2) / count)) if count else None})
+                       name + "_stddev": float(np.sqrt(np.sum(weights * (x - mean) ** 2) / count)) if mean is not None else None})
     return result
