@@ -13,6 +13,9 @@ from . import compute, maps, store, study
 
 def planned(root: Path) -> list:
     with store.db(root) as c:
+        phases: dict = defaultdict(set)
+        for sat, slot, phase in c.execute("select sat,slot,phase from slots where url is not null"):
+            phases[sat, slot].add(phase)
         rows = c.execute("""select s.*,a.path,coalesce(s.prior_sha,a.sha) as h, a.resident from sources s
             left join assets a using(url) where s.phase!='' and s.sat in ('G18','G19') order by s.created desc,s.url""")
         slots: dict = defaultdict(dict)
@@ -23,13 +26,14 @@ def planned(root: Path) -> list:
         if len(pair) != 2:
             continue
         a, b = pair["legacy"], pair["enterprise"]
+        memberships = phases[sat, slot] | {a["phase"], b["phase"]}
         kind = (
             "event"
-            if "storm" in (a["phase"], b["phase"])
+            if "storm" in memberships
             else "change"
-            if "expansion" in (a["phase"], b["phase"])
+            if {"expansion", "transition"} & memberships
             else "deployment"
-            if b["phase"] == "matched"
+            if "matched" in memberships
             else "daily"
         )
         strata[sat, kind, slot[:7]].append((digest([study.SEED, sat, slot]), a, b))
@@ -38,6 +42,7 @@ def planned(root: Path) -> list:
         for i, (_, a, b) in enumerate(sorted(items)):
             if kind == "daily" and i % 10 != 0:
                 continue
+            a.update(pair_kind=kind, double_check=i % 10 == 0)
             selected.append((a, b, kind, i % 10 == 0))
     return selected
 
@@ -51,7 +56,7 @@ def compare_pair(task: tuple) -> dict:
             raise OSError("Pair identity changed")
         compute.validate(path, x)
         paths.append(path)
-    result = maps.compare(paths[0],paths[1], independent=control)
+    result = maps.compare(paths[0], paths[1], independent=control)
     if result.get("status") == "complete" and not control:
         counts = result["counts"]
         # Repeat anomalous comparisons with an independent decoding path.
@@ -60,12 +65,12 @@ def compare_pair(task: tuple) -> dict:
             or (counts["enterprise_only_wet"] + counts["legacy_only_wet"]) > 0.1 * counts["common_valid"]
             or (result["intensity_mm_per_hour"]["mae"] or 0) > 10
         ):
-            result = maps.compare(paths[0],paths[1], independent=True)
+            result = maps.compare(paths[0], paths[1], independent=True)
     return dict(**result, sat=a["sat"], start=a["start"], kind=kind, legacy=a["h"], enterprise=b["h"], policy=version)
 
 
 def pair_path(root: Path, version: str, a: dict, b: dict) -> Path:
-    return store.checked(root, root / "maps" / version / (digest([a["url"], b["url"]]) + ".json"))
+    return store.checked(root, root / "maps" / version / (digest([a["url"], b["url"], a["pair_kind"], a["double_check"]]) + ".json"))
 
 
 def run(root: Path, workers: int, local: bool = False) -> dict:
@@ -105,12 +110,12 @@ def run(root: Path, workers: int, local: bool = False) -> dict:
 def records(root: Path) -> list[dict]:
     version = compute.fingerprint("maps", "pairing")
     results = []
-    for a, b, *_ in planned(root):
+    for a, b, kind, _ in planned(root):
         path = pair_path(root, version, a, b)
         if not path.exists():
             continue
         data = store.load(path)
-        if (data["legacy"], data["enterprise"], data["policy"]) != (a["h"], b["h"], version):
+        if (data["legacy"], data["enterprise"], data["policy"], data["kind"]) != (a["h"], b["h"], version, kind):
             raise ValueError("Stale pair summary")
         results.append(data)
     return sorted(results, key=lambda x: x["start"])

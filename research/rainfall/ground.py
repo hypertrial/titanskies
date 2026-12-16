@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
+import importlib.metadata
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -284,13 +286,14 @@ def select(root: Path) -> dict:
 def _gauge(root: Path, region: str, when: datetime, radar_path: Path, quality_path: Path) -> dict:
     # p01i is hourly accumulated inches. A missing or trace report cannot be used as zero.
     station = {"gulf_coast": "IAH", "southern_plains": "OKC", "western_control": "SFO"}[region]
+    begin = when - timedelta(minutes=7)
     end = when + timedelta(days=1)
     params = {
         "station": station,
         "data": "p01i",
-        "year1": when.year,
-        "month1": when.month,
-        "day1": when.day,
+        "year1": begin.year,
+        "month1": begin.month,
+        "day1": begin.day,
         "year2": end.year,
         "month2": end.month,
         "day2": end.day,
@@ -483,8 +486,12 @@ def _provenance(root: Path, result: dict) -> dict:
     for offset in range(6):
         t = when - timedelta(hours=offset)
         urls += [_radar_url("RadarOnly_QPE_01H", t), _radar_url("RadarAccumulationQualityIndex_01H", t)]
-    if result.get("gauge", {}).get("status") == "available" and result["gauge"].get("url"):
-        urls.append(result["gauge"]["url"])
+    gauge_url = result.get("gauge", {}).get("url")
+    if gauge_url:
+        with store.db(root) as db:
+            gauge_asset = db.execute("select resident from assets where url=?", (gauge_url,)).fetchone()
+        if (gauge_asset and gauge_asset["resident"]) or result["gauge"].get("status") == "available":
+            urls.append(gauge_url)
     prior = {}
     missing = []
     with store.db(root) as db:
@@ -546,6 +553,33 @@ def _event_uncertainty(results: list[dict]) -> dict:
     return output
 
 
+def _method() -> dict:
+    """Bind case calculations to source and installed numerical implementations."""
+    files = [Path(__file__), Path(study.__file__), Path(store.__file__)]
+    packages = ("numpy", "netCDF4", "h5py", "scipy", "eccodes", "pyproj")
+    return {
+        "policy": "rainfall-ground-2",
+        "source_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+        "versions": {name: importlib.metadata.version(name) for name in packages},
+    }
+
+
+def _previous(root: Path, cache: Path) -> None:
+    """Keep each superseded or damaged result without trusting its contents."""
+    raw = cache.read_bytes()
+    folder = root / "ground" / "previous"
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / (cache.stem + "-" + hashlib.sha256(raw).hexdigest() + ".json")
+    if not dest.exists():
+        dest.write_bytes(raw)
+
+
+def _case_seal(result: dict) -> str:
+    from research.protocol import digest
+
+    return digest({k: v for k, v in result.items() if k != "seal"})
+
+
 def run(root: Path) -> dict:
     selection = select(root)
     results: list[dict] = []
@@ -554,18 +588,31 @@ def run(root: Path) -> dict:
     folder.mkdir(parents=True, exist_ok=True)
     for index, case in enumerate(selection.get("cases", [])):
         cache = folder / f"{index:02}.json"
-        if cache.exists():
-            existing = json.loads(cache.read_text())
-            if existing.get("case") != case:
-                gaps[str(index)] = "Cached result does not match frozen case"
-                continue
-            existing["provenance"] = _provenance(root, existing)
-            _save(cache, existing)
-            results.append(existing)
-            continue
         try:
+            method = _method()
+            if cache.exists():
+                try:
+                    existing = json.loads(cache.read_text())
+                    provenance = _provenance(root, existing)
+                    usable = (
+                        existing.get("case") == case
+                        and existing.get("method") == method
+                        and existing.get("seal") == _case_seal(existing)
+                        and provenance.get("status") == "complete"
+                        and existing.get("provenance") == provenance
+                    )
+                except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                    usable = False
+                if usable:
+                    results.append(existing)
+                    continue
+                _previous(root, cache)
             result = _evaluate(root, case)
             result["provenance"] = _provenance(root, result)
+            result["method"] = method
+            if result["provenance"]["status"] != "complete":
+                raise ValueError("Cannot seal case with unavailable or changed inputs")
+            result["seal"] = _case_seal(result)
             _save(cache, result)
             results.append(result)
         except (OSError, ValueError, KeyError, eccodes.CodesInternalError) as exc:

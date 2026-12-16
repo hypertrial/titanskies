@@ -45,6 +45,8 @@ def run(root: Path) -> dict:
         return store.load(output)
     folder = root.parent / "rollout-2"
     package = folder / "noaa-briefing"
+    if not package.exists() or not (folder / "report/results.parquet").is_file():
+        return {"complete": False, "reason": "Original control study unavailable"}
     fire = _verify_dir(package)
     prior = analysis.cross_product(root)
     parquet = folder / "report/results.parquet"
@@ -96,8 +98,9 @@ def run(root: Path) -> dict:
         "temperature_expected": len(rows),
         "temperature_verified": sum(counts.values()),
         "temperature_failures": failures,
-        "temperature_counts": [dict(satellite=s, product=p, phase=t, classification=c, count=n)
-                               for (s, p, t, c), n in sorted(counts.items())],
+        "temperature_counts": [
+            dict(satellite=s, product=p, phase=t, classification=c, count=n) for (s, p, t, c), n in sorted(counts.items())
+        ],
         "expansion_triggers": expansions,
         "prior": prior,
         "complete": bool(fire["passed"]) and len(rows) == 400 and not failures,

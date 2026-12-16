@@ -60,16 +60,33 @@ def details(d: dict, product: str) -> dict:
             name = "percent_" + key
             if name not in attrs:
                 continue
-            count = sum(n for i, n in enumerate(a["quality_counts"]) if i != attrs.get("_FillValue") and (i & mask) == val)
+            count = sum(
+                n for i, n in enumerate(a["quality_counts"]) if i != (int(attrs.get("_FillValue", 255)) & 255) and (i & mask) == val
+            )
             percentages[name] = {"raw": attrs[name], "fraction": count / valid, "percentage": 100 * count / valid}
     report["quality_percentages"] = percentages
     if product == "enterprise":
+        # Retrieval success (bit zero clear) and optimal quality (all bits clear)
+        # are different predicates. Record the competing interpretation as well.
+        optimal = a["quality_counts"][0]
         alt = {
-            "total_number_retrievals": valid,
-            "percentage_optimal_retrievals": 100 * good / valid if valid else None,
-            "percentage_bad_retrievals": 100 * (valid - good) / valid if valid else None,
+            "total_number_retrievals": good,
+            "percentage_optimal_retrievals": 100 * optimal / valid if valid else None,
+            "percentage_bad_retrievals": 100 * (valid - optimal) / valid if valid else None,
         }
+        report["reconciled"] = bool(
+            report["agreement"]
+            and good == report["quality_diagnostics"]["bit0_clear_grid_metrics"]["all_count"]
+            and good == value("quality_information.total_number_retrievals")
+        )
+        report["quality_diagnostics"]["success_and_optimal"] = alt
         for field in fields.values():
+            name = field["name"].split(".")[-1]
+            field["bit0_alternative"] = {
+                "total_number_retrievals": valid,
+                "percentage_optimal_retrievals": 100 * good / valid if valid else None,
+                "percentage_bad_retrievals": 100 * (valid - good) / valid if valid else None,
+            }[name]
             field["calculated"] = alt[field["name"].split(".")[-1]]
             if field["calculated"] is not None and field["raw"] is not None and report["agreement"]:
                 field["status"] = "consistent" if math.isclose(field["raw"], field["calculated"], abs_tol=1e-5) else "exploratory"

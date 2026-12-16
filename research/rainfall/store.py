@@ -43,6 +43,7 @@ LIMITS = {"legacy": 14, "history": 5, "enterprise": 8, "ground": 7, "expansion":
 LOCK = threading.RLock()
 LOCAL = threading.local()
 STATE: dict[Path, tuple[float, int, int]] = {}
+CHARGED: dict[Path, int] = {}
 
 
 SCHEMA = """
@@ -57,6 +58,7 @@ create table if not exists sources(url text primary key,product text,sat text,st
 create index if not exists versions on sources(product,sat,start,end,created);
 create index if not exists srcslot on sources(product,sat,slot);
 create table if not exists results(url text,policy text,sha text,result text,seal text, primary key(url,policy));
+create table if not exists quality(url text,policy text,sha text,result text,seal text,primary key(url,policy));
 create table if not exists catalogs(product text,sat text,day text, primary key(product,sat,day));
 """
 
@@ -132,7 +134,8 @@ def size(path: Path) -> int:
     for d, _, files in os.walk(path):
         for name in files:
             try:
-                total += (Path(d) / name).lstat().st_size
+                info = (Path(d) / name).lstat()
+                total += max(info.st_size, info.st_blocks * 512) if path.name == "rainfall-1" else info.st_size
             except FileNotFoundError:
                 continue
     return total
@@ -141,16 +144,21 @@ def size(path: Path) -> int:
 def guard(root: Path, extra: int = 0, *, refresh: bool = False) -> None:
     with LOCK:
         now = time.monotonic()
+        with db(root) as c:
+            committed, pending = c.execute("""select (select coalesce(sum(bytes),0) from transfers where finished),
+                (select coalesce(sum(bytes),0) from pending)""").fetchone()
         if refresh or root not in STATE or now - STATE[root][0] > 45:
             wind = root.parent / "wind-propagation-1"
             hold = 0
             if (wind / "service/launchd.json").is_file():
                 hold = max(0, 40 * GIB - size(wind))
+            CHARGED[root] = committed
             STATE[root] = (now, size(root), hold)
         _, used, hold = STATE[root]
-        with db(root) as c:
-            pending = c.execute("select coalesce(sum(bytes),0) from pending").fetchone()[0]
-        if extra + pending > 4 * GIB or used + pending + extra > 20 * GIB:
+        # Include transfers completed by other workers since the disk measurement.
+        # Leave a margin for filesystem allocation, decoded batches and WAL growth.
+        used += max(0, committed - CHARGED.get(root, 0))
+        if extra + pending > 4 * GIB or used + pending + extra + 128 * MIB > 20 * GIB:
             raise OSError("Rainfall storage limit")
         if not storage.safe(root.parent, hold + pending + extra):
             raise OSError("Wind or filesystem reserve")
@@ -254,9 +262,6 @@ def fetch(
                     "insert or replace into assets values(?,?,?,?,?,1,?)",
                     (url, str(path.relative_to(root)), h.hexdigest(), count, int(protect or bool(row and row["protected"])), group),
                 )
-                if root in STATE:
-                    when, used, hold = STATE[root]
-                    STATE[root] = (when, used + count, hold)
             return path
         except requests.RequestException as exc:
             if attempt >= 2:
