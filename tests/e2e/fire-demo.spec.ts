@@ -16,6 +16,8 @@ test("demo presents empty, compatible, and contradictory results with reproducib
   const requests: string[] = [];
   page.on("request", request => requests.push(new URL(request.url()).pathname));
   await page.goto("/");
+  await expect(page.locator(".brand strong")).toHaveText("TitanSkies by Hypertrial");
+  await expect(page.locator(".brand small")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Minimum Fire Power Differs in 1 of 2 Comparable Scans");
   await expect(page.getByRole("group", { name: "Minimum Fire Power Coverage" })).toBeVisible();
   await expect(page.getByText("48 Hours Ending", { exact: false })).toBeVisible();

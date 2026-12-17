@@ -103,6 +103,8 @@ function Details({ data, leader, onChoose }: { data: Dashboard; leader: FireQuan
   </section>;
 }
 
+const brandCredit = "by Hypertrial";
+
 export function FireExplorer() {
   const data = useFireDashboard();
   const { manifest, status, overview, summary, selectedTime, selected } = data;
@@ -120,7 +122,10 @@ export function FireExplorer() {
   return <main className="fire-explorer" aria-label="Satellite Data Verification">
     <div className="fire-page">
       <header className="masthead">
-        <div className="brand"><strong>TitanSkies</strong><span>NOAA GOES-19</span></div>
+        <div className="brand">
+          <strong>TitanSkies <small>{brandCredit}</small></strong>
+          <span>NOAA GOES-19</span>
+        </div>
         <div className="freshness" role="status" data-caution={paused || data.stale || data.demo || !latest || !!data.error}>
           {!manifest ? (data.error ? "Unable to Load Scans" : "Connecting…") : data.demo ? "Synthetic Demo" : paused ? "Updates Paused" : data.stale ? "Stale Data" : latest ? "Latest Scan" : "Awaiting Scans"}
           {latest ? " · " + dateTime(latest) : ""}
