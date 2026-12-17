@@ -22,8 +22,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  schedule-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run-heavy: ${{ steps.decide.outputs.run-heavy }}
+    steps:
+      - id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" != schedule ] || [ "$(date -u +%d | sed 's/^0//')" -le 7 ]; then
+            echo 'run-heavy=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'run-heavy=false' >> "$GITHUB_OUTPUT"
+          fi
+
   web:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.runner != 'mac' }}
+    needs: schedule-gate
+    if: ${{ needs.schedule-gate.outputs.run-heavy == 'true' && (github.event_name != 'workflow_dispatch' || inputs.runner != 'mac') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -39,7 +55,8 @@ jobs:
       - run: ./scripts/verify-web
 
   containers:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.runner != 'mac' }}
+    needs: schedule-gate
+    if: ${{ needs.schedule-gate.outputs.run-heavy == 'true' && (github.event_name != 'workflow_dispatch' || inputs.runner != 'mac') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -53,7 +70,8 @@ jobs:
       - run: ./scripts/verify-containers
 
   verify-mac:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.runner == 'mac' }}
+    needs: schedule-gate
+    if: ${{ needs.schedule-gate.outputs.run-heavy == 'true' && github.event_name == 'workflow_dispatch' && inputs.runner == 'mac' }}
     runs-on: ${{ format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt) }}
     environment: trusted-mac
     timeout-minutes: 90

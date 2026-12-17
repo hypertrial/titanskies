@@ -16,21 +16,40 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    outputs:
+      risk: ${{ steps.risk.outputs.risk }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
           persist-credentials: false
+      - id: risk
+        name: Classify changes conservatively
+        env:
+          TRUSTED: ${{ github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.author_association == 'OWNER') }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          risk=true
+          if [[ "$TRUSTED" == true && "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null && git merge-base --is-ancestor "$BASE_SHA" HEAD; then
+            if git diff --quiet "$BASE_SHA" HEAD -- . ':!README.md' ':!CHANGELOG.md' ':!docs/**' ':!app/**/*.css' ':!app/*.css'; then risk=false; fi
+          fi
+          echo "risk=$risk" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup
         env:
           MINIMAL_CI: ${{ github.event_name != 'workflow_dispatch' }}
       - name: Check public files, dependencies and secrets
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         if: github.event_name != 'workflow_dispatch'
         run: |
           npm run audit:prod
           npm run check:public
-          gitleaks git --redact --log-opts="--all"
+          range=--all
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$BASE_SHA" HEAD; then
+            range="$BASE_SHA..HEAD"
+          fi
+          gitleaks git --redact --log-opts="$range"
       - name: Check dashboard and hourly publication
         if: github.event_name != 'workflow_dispatch'
         run: |
@@ -50,3 +69,25 @@ jobs:
         run: |
           echo 'Public app checks passed. Production still requires a separate [Vercel promotion](https://github.com/hypertrial/titanskies/blob/main/docs/VERCEL.md#from-a-public-commit-to-production).' >> "$GITHUB_STEP_SUMMARY"
           echo "Public app revision: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+  independent-risk:
+    name: Independent high-risk verification
+    needs: checks
+    if: github.event_name != 'workflow_dispatch' && needs.checks.outputs.risk == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          playwright: "true"
+          docker: "true"
+      - name: Verify science, browser and container
+        run: |
+          ./scripts/verify-checks
+          ./scripts/run_python.sh -m pytest tests/research -q
+          ./scripts/verify-web
+          ./scripts/verify-containers

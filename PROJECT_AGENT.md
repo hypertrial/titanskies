@@ -81,7 +81,7 @@ Wrappers (do not rewrite without a dedicated ticket):
 Pull requests and pushes to `main` run one lightweight `checks` job with the
 production dependency audit, public and secret checks, TypeScript, Vitest and
 focused workflow, fire contract, hourly ingestion, cron and budget tests.
-Run `scripts/verify-checks` before pushing. Manual CI and the weekly or manually
+Run `scripts/verify-checks` before pushing. Manual CI and the monthly or manually
 dispatched hosted Heavy workflow run that command plus the research suite.
 Heavy also runs Playwright e2e and the container smokes.
 `npm run verify:release` remains the public-release gate and starts only when
@@ -104,3 +104,10 @@ with the narrowest necessary bypass; do not wait for a separate reviewer. This
 authority does not extend to other users. Force-pushing or rewriting a
 published release tag still requires an explicit instruction naming that
 destructive action.
+
+The routine scan covers the entire incoming commit range. Local, manual
+and heavy verification scan full history. Trusted documentation and CSS-only
+changes avoid a second Linux job. Other changes, untrusted PRs and incomplete
+history run independent research, browser and container checks. A Monday gate
+admits scheduled heavy work on the first Monday UTC only. The release job
+checks the seven-day metadata artifact before publishing. Reverify if missing.

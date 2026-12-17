@@ -28,7 +28,7 @@ def test_all_third_party_actions_are_pinned_to_full_commit_shas() -> None:
 
 
 def test_ci_is_minimal_except_on_manual_dispatch() -> None:
-    ci = _workflow("ci.yml")
+    ci = _workflow("ci.yml").split("\n  independent-risk:")[0]
     setup = (ROOT / ".github/actions/setup/action.yml").read_text(encoding="utf-8")
     assert "permissions:\n  contents: read\n" in ci
     assert "pull_request:" in ci and "branches: [main]" in ci
@@ -68,7 +68,7 @@ def test_ci_is_minimal_except_on_manual_dispatch() -> None:
     assert "brew install" not in ci
 
 
-def test_heavy_runs_web_and_containers_weekly_and_mac_only_when_dispatched() -> None:
+def test_heavy_runs_web_and_containers_monthly_and_mac_only_when_dispatched() -> None:
     heavy = _workflow("heavy.yml")
     assert "permissions:\n  contents: read\n" in heavy
     assert "pull_request:" not in heavy
@@ -87,7 +87,7 @@ def test_heavy_runs_web_and_containers_weekly_and_mac_only_when_dispatched() -> 
     assert "release-verification" not in heavy
     assert heavy.count("inputs.runner != 'mac'") == 2
     assert "github.event_name == 'workflow_dispatch' && inputs.runner == 'mac'" in heavy
-    assert heavy.count("runs-on:") == 3
+    assert heavy.count("runs-on:") == 4
     assert heavy.count("actions/checkout@") == 3
     assert heavy.count("./scripts/verify-web") == 1
     assert heavy.count("./scripts/verify-containers") == 1
@@ -95,7 +95,9 @@ def test_heavy_runs_web_and_containers_weekly_and_mac_only_when_dispatched() -> 
     assert heavy.count("./scripts/verify-checks") == 1
     assert heavy.count("pytest tests/research") == 1
     assert "always() && !cancelled()" not in heavy
-    assert "needs:" not in heavy
+    assert heavy.count("needs: schedule-gate") == 3
+    assert "date -u +%d" in heavy
+    assert "-le 7" in heavy
     assert "\n  verify-mac:\n" in heavy
     assert "brew install" not in heavy
 
@@ -151,3 +153,15 @@ def test_release_grants_write_and_oidc_only_to_publish_after_verified_artifact()
     assert "TITANSKIES_VERIFIED_SHA: ${{ needs.verify.outputs.revision }}" in publish
     assert "TITANSKIES_RELEASE_ARTIFACTS: ${{ runner.temp }}/release-artifacts" in publish
     assert "environment: release" in publish
+
+
+def test_independent_risk_verification_defaults_to_full() -> None:
+    ci = _workflow("ci.yml")
+    assert "needs.checks.outputs.risk" in ci
+    assert "risk=true" in ci
+    assert "git merge-base --is-ancestor" in ci
+    assert "git diff --quiet" in ci
+    assert "./scripts/verify-checks" in ci
+    assert "pytest tests/research" in ci
+    assert "./scripts/verify-web" in ci
+    assert "./scripts/verify-containers" in ci
