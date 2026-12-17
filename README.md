@@ -4,6 +4,12 @@ TitanSkies is a self-hostable platform for **continuous verification of satellit
 
 > The primary question is: *"Can the statistics published in a satellite observation file mathematically agree with the measurements contained in that same file?"* Consistency is not ground truth: a compatible file does not prove a real-world fire occurred, and a contradiction does not prove one did not. TitanSkies is not an alert or emergency service.
 
+## Publishing the Hosted Dashboard
+
+**Pushing to this repository’s `main` does not deploy [www.titanskies.com](https://www.titanskies.com/).** Vercel builds the private `hypertrial/titanskies-vercel` repository. Its `titanskies` submodule selects the exact public app commit, including for logo and copy changes.
+
+For an authorized release, follow [the Vercel guide](docs/VERCEL.md). Report a public push as pushed until you verify the production revision and the visible change on the live site.
+
 ## What a finding looks like
 
 In the GOES-19 scan at 09:36:18.3 UTC on May 25, 2026, the only eligible fire pixel has 65.222672 MW of radiative power. The mean and maximum match that reading, but the minimum is 0 MW. A single reading cannot have two different extrema. The raw temperature and area minima fall outside their fields' valid ranges, so TitanSkies treats both as unavailable. Their means and maxima agree within the encoding precision.

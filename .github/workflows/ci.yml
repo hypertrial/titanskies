@@ -45,3 +45,8 @@ jobs:
         run: |
           ./scripts/verify-checks
           ./scripts/run_python.sh -m pytest tests/research -q
+      - name: Explain the production handoff
+        if: github.event_name == 'push'
+        run: |
+          echo 'Public app checks passed. Production still requires a separate [Vercel promotion](https://github.com/hypertrial/titanskies/blob/main/docs/VERCEL.md#from-a-public-commit-to-production).' >> "$GITHUB_STEP_SUMMARY"
+          echo "Public app revision: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

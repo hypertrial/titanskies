@@ -5,6 +5,10 @@ This checkout contains the dashboard, ingestion worker and legacy v8 pipeline.
 Follow `AGENTS.md` and preserve the repository invariants below.
 Keep credentials and local operational state out of this public repository.
 
+## Production Deployment
+
+Pushing public `hypertrial/titanskies` does not update www.titanskies.com. Vercel builds the exact app commit pinned by private `hypertrial/titanskies-vercel`. For an authorized release, follow the wrapper’s [promotion procedure](https://github.com/hypertrial/titanskies-vercel#promotion), including for UI-only changes. Before reporting a deployment, run `./scripts/deployment-status <full-public-sha>` in the wrapper and verify the requested change and live scans on https://www.titanskies.com/.
+
 ## Chicago Title Case
 
 Use Chicago title case (18th edition) throughout the app, including dynamic

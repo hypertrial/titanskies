@@ -6,6 +6,12 @@ shares the [local science policy](../shared/fire-contract-v1.json). Docker retai
 local fire/v1 format and the optional legacy forecast profile. The hosted Python
 environment omits the forecast dependencies and exposes no forecast writer.
 
+## From a Public Commit to Production
+
+1. Record the full public app SHA containing the requested change. A push to `hypertrial/titanskies` runs CI only. Redeploying the existing Vercel build repeats its existing pin.
+2. For an authorized deployment, work in [hypertrial/titanskies-vercel](https://github.com/hypertrial/titanskies-vercel#promotion). Run `./scripts/promote <public-sha>` there and follow the wrapper’s release checks, preview, PR and activation steps. Keep the public SHA distinct from the wrapper commit.
+3. In the wrapper run `./scripts/deployment-status <public-sha>`. Confirm the live change on [www.titanskies.com](https://www.titanskies.com/) at desktop and mobile widths and verify the live scan loads. A green build alone cannot confirm the domain switched.
+
 ## Environment and spend protection
 
 - Preview uses `STORAGE_BACKEND=local`, `CONTEXT_SOURCE=demo`,
