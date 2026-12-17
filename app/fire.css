@@ -64,7 +64,8 @@
   color: var(--muted);
 }
 .freshness, .plot-navigation, .scan-picker label, .methods label, .evidence-actions { display: flex; align-items: center; gap: 12px; }
-.brand strong { color: var(--accent); font-size: 22px; letter-spacing: -.055em; font-weight: 760; }
+.brand strong { display: inline-grid; justify-items: center; gap: 4px; line-height: 1; color: var(--accent); font-size: 22px; letter-spacing: -.055em; font-weight: 760; }
+.brand .brand-credit { font-size: 12px; font-weight: 600; letter-spacing: .015em; }
 .brand p { text-wrap: pretty; font-size: 14px; }
 .freshness { gap: 7px; }
 .freshness::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }

@@ -37,6 +37,8 @@ test("the historical scan is independent of the rolling dashboard", async ({ pag
   await page.getByRole("link", { name: /Explore Live Scans/ }).first().click();
   await expect(page.locator(".freshness")).toContainText("Simulated Data");
   await expect(page.locator("header")).toContainText("TitanSkies by Hypertrial");
+  await expect(page.locator(".brand strong")).toHaveText("TitanSkies by Hypertrial");
+  await expect(page.locator(".brand small")).toBeVisible();
   await expect(page).toHaveTitle("TitanSkies by Hypertrial");
   await expect(page.getByRole("link", { name: "Inspect the May 25, 2026 Scan" })).toHaveAttribute("href", historicPath);
 });
