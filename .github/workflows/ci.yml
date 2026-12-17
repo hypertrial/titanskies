@@ -10,8 +10,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A push only compares against its immediate predecessor. Keep each range covered.
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
@@ -27,7 +28,7 @@ jobs:
       - id: risk
         name: Classify changes conservatively
         env:
-          TRUSTED: ${{ github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.author_association == 'OWNER') }}
+          TRUSTED: ${{ github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'mattfaltyn' && github.actor == 'mattfaltyn' && contains(fromJSON('["OWNER","MEMBER"]'), github.event.pull_request.author_association)) }}
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           risk=true

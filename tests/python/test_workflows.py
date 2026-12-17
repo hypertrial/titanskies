@@ -35,6 +35,11 @@ def test_ci_is_minimal_except_on_manual_dispatch() -> None:
     assert "workflow_dispatch:" in ci
     group = next(line for line in ci.splitlines() if line.strip().startswith("group:"))
     assert "${{ github.event_name }}" in group and "${{ github.ref }}" in group
+    assert "github.event_name == 'pull_request' && 'pr' || github.run_id" in group
+    assert "github.event.pull_request.head.repo.full_name == github.repository" in ci
+    assert "github.event.pull_request.user.login == 'mattfaltyn'" in ci
+    assert "github.actor == 'mattfaltyn'" in ci
+    assert '["OWNER","MEMBER"]' in ci
     assert "schedule:" not in ci
     assert "inputs:" not in ci
     assert "mac_label" not in ci
