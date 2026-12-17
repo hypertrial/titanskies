@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandCredit } from "@/components/BrandCredit";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { useFireDashboard } from "@/data/fire/useFireDashboard";
@@ -193,7 +194,7 @@ export function FireExplorer() {
     <div className="fire-page">
       <header className="masthead">
         <div className="brand">
-          <strong>TitanSkies</strong>
+          <strong>TitanSkies <BrandCredit /></strong>
           {manifest && <p>{data.demo
             ? "This demo simulates fire data from NOAA’s GOES-19 weather satellite."
             : "We check public fire data from NOAA’s GOES-19 weather satellite."}</p>}

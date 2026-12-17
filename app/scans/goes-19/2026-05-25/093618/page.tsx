@@ -1,3 +1,4 @@
+import { BrandCredit } from "@/components/BrandCredit";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
@@ -5,7 +6,7 @@ import contract from "@/../shared/fire-contract-v1.json";
 import "./historic.css";
 
 export const metadata = {
-  title: "May 25, 2026 GOES-19 Scan | TitanSkies",
+  title: "May 25, 2026 GOES-19 Scan | TitanSkies by Hypertrial",
   description:
     "A reproducible comparison of reported and calculated fire radiative power in a GOES-19 scan.",
 };
@@ -28,9 +29,10 @@ export default function HistoricScan() {
   return (
     <main className="historic">
       <header className="historic-header">
-        <Link className="historic-brand" href="/" prefetch={false}>
-          TitanSkies
-        </Link>
+        <div className="historic-brand">
+          <Link href="/" prefetch={false}>TitanSkies</Link>{" "}
+          <BrandCredit />
+        </div>
         <Link href="/" prefetch={false}>
           Explore Live Scans
         </Link>

@@ -4,7 +4,7 @@ import "./fire.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("http://127.0.0.1:8080"),
-  title: "TitanSkies Satellite Data Verification",
+  title: "TitanSkies by Hypertrial",
   description:
     "Continuous internal-consistency verification of NOAA GOES-19 ABI fire observations with reproducible formal evidence.",
 };
