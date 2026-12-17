@@ -14,6 +14,64 @@ const selectScan = (page: Page, time: string) => page.getByLabel("Scan Time in U
 const openExplorer = (page: Page) => page.getByRole("button", { name: "Explore Scans" }).click();
 const disclosure = (page: Page, text: string) => page.locator("details").filter({ has: page.locator("summary", { hasText: text }) }).first();
 
+const historicPath = "/scans/goes-19/2026-05-25/093618";
+
+test("the historical scan is independent of the rolling dashboard", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", request => requests.push(new URL(request.url()).pathname));
+  await page.goto(historicPath);
+  const original = JSON.parse(readFileSync(join(process.cwd(), "shared/fire-contract-v1.json"), "utf8")).regression;
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("One Reading, Two Different Minimums");
+  await expect(page.locator("article")).toContainText("09:36:18.3 UTC");
+  const pair = page.getByRole("region", { name: "Reported and Calculated Minimum" });
+  await expect(pair.locator("strong")).toHaveText(["0 MW", "65.22 MW"]);
+  await expect(page.getByRole("link", { name: /Download the Original NOAA File/ })).toHaveAttribute("href", original.url);
+  await expect(page.locator("article")).toContainText(original.sha256);
+  await page.locator("summary", { hasText: "How This Comparison Works" }).press("Enter");
+  await expect(page.getByText(/65\.22267150878906/)).toBeVisible();
+  await expect(page.locator("article")).toContainText("fire.py replay");
+  await expect(page.getByRole("link", { name: /TitanSkies by Hypertrial/ })).toHaveAttribute("href", "https://www.hypertrial.ai/");
+  expect(requests.filter(path => /\/(?:api\/fire-data|demo\/fire|fire\/assets)/.test(path))).toEqual([]);
+  await page.getByRole("link", { name: /Explore Live Scans/ }).first().click();
+  await expect(page.locator(".freshness")).toContainText("Simulated Data");
+  await expect(page.getByRole("link", { name: "Inspect the May 25, 2026 Scan" })).toHaveAttribute("href", historicPath);
+});
+
+test("the historical comparisons reflow with enlarged text", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(historicPath);
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  for (const selector of [".historic-comparison", ".week-stats"]) {
+    const pair = page.locator(selector);
+    expect(await pair.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    const values = await pair.locator("strong").evaluateAll(nodes => nodes.map(el => el.getBoundingClientRect()));
+    expect(values[1].top).toBeGreaterThan(values[0].bottom);
+  }
+});
+
+test("the weekly link lands on comparable scans and the complete calculation", async ({ page }) => {
+  await page.goto(historicPath + "#weekly-comparison");
+  const week = page.locator("#weekly-comparison");
+  await expect(week.getByRole("heading")).toBeInViewport();
+  await expect(week).toContainText("2,016");
+  await expect(week).toContainText("69");
+  await expect(week.locator("strong")).toHaveText(["1,947 / 1,947", "0 / 1,947"]);
+  await week.locator("summary").click();
+  const script = week.getByRole("link", { name: "Download Counting Script" });
+  const downloading = page.waitForEvent("download", { timeout: 5000 });
+  await script.click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe("count_power_minima.py");
+  const source = readFileSync(join(process.cwd(), "scripts/count_power_minima.py"), "utf8");
+  expect(readFileSync(await download.path(), "utf8")).toBe(source);
+  await expect(week.locator("pre")).toContainText("scripts/count_power_minima.py");
+  await expect(week.locator("pre")).not.toContainText("--max-scans");
+  for (const width of [320, 390, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});
+
 test("featured mismatch stays fixed while readers inspect evidence and browse scans", async ({ page }) => {
   const { requests, recent, historical } = await mockPaged(page, { historicalExample: true });
   await page.goto("/");
@@ -377,6 +435,29 @@ test("mobile layout keeps the main result accessible without page overflow", asy
     const overflow = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.querySelector("main")!.scrollWidth) - innerWidth);
     expect(overflow).toBeLessThanOrEqual(1);
   }
+});
+
+test("keyboard panel controls retain focus and the reader's position", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const evidence = page.getByRole("button", { name: "Check the Evidence" });
+  await evidence.focus();
+  const scroller = page.locator(".fire-explorer");
+  const position = await scroller.evaluate(element => element.scrollTop);
+  await page.keyboard.press("Enter");
+  await expect(evidence).toBeFocused();
+  await expect(evidence).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("region", { name: "Featured Evidence" })).toBeVisible();
+  expect(await scroller.evaluate(element => element.scrollTop)).toBe(position);
+  const explore = page.getByRole("button", { name: "Explore Scans" });
+  if (browserName === "webkit") await explore.focus();
+  else await page.keyboard.press("Tab");
+  await expect(explore).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(explore).toBeFocused();
+  await expect(explore).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("region", { name: "Featured Evidence" })).not.toBeVisible();
+  await expect(page.getByRole("region", { name: "Scan Explorer" })).toBeVisible();
 });
 
 

@@ -8,6 +8,8 @@ TitanSkies is a self-hostable platform for **continuous verification of satellit
 
 In the GOES-19 scan at 09:36:18.3 UTC on May 25, 2026, the only eligible fire pixel has 65.222672 MW of radiative power. The mean and maximum match that reading, but the minimum is 0 MW. A single reading cannot have two different extrema. The raw temperature and area minima fall outside their fields' valid ranges, so TitanSkies treats both as unavailable. Their means and maxima agree within the encoding precision.
 
+Open `/scans/goes-19/2026-05-25/093618` on a running instance for the original NOAA file, calculation and replay instructions. This page is independent of the dashboard’s rolling window. [Reproduce the weekly comparison](docs/FIRE_VERIFICATION.md#counting-zero-power-minima) for all 2,016 scans from May 25–31, 2026.
+
 The header identifies NOAA’s GOES-19 weather satellite as the public source. The offline demo uses simulated readings and is labelled **Simulated Data**.
 
 The dashboard opens with the latest example of the most frequent individual mismatch in the past 48 hours. The two figures compare the reported statistic with the value calculated from the same file’s usable readings. The frequency counts only scans where TitanSkies could check that statistic. When no such mismatch exists, the dashboard summarizes the available checks and their coverage.

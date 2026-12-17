@@ -49,7 +49,7 @@ export function Results({ summary, order, leader, statistic, onChoose }: {
           <span className="verdict" data-verdict={item.verification}>{verdict(item)}</span>
         </summary>
         <div className="expanded-check">
-          <p><Explanation item={item} /> {item.recomputed.count ?? "No"} of {summary.firePixelCount} fire pixels had usable {labels[q].toLowerCase()} readings.</p>
+          <p><Explanation item={item} /> {item.recomputed.count ?? "No"} of {summary.firePixelCount} fire {summary.firePixelCount === 1 ? "pixel" : "pixels"} had usable {labels[q].toLowerCase()} readings.</p>
           <table className="statistics">
             <caption className="sr-only">{labels[q]} in {unit}, File and Pixel Comparison</caption>
             <thead><tr><th scope="col">Statistic ({unit})</th><th scope="col">Reported</th><th scope="col">Calculated</th><th scope="col">Check</th></tr></thead>

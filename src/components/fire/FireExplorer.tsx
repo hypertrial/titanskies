@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useMemo, useRef, useState } from "react";
 import { useFireDashboard } from "@/data/fire/useFireDashboard";
 import { FIRE_INTERPRETATION } from "@/data/fire/schema";
 import type { FireQuantity } from "@/data/fire/types";
@@ -44,22 +45,31 @@ function Summary({ data, example }: { data: Dashboard; example: FeaturedExample 
   const counts = coverageCounts(result.rows, overview.quantity);
   const skipped = result.rows.length - comparable;
   const year = new Date(example.time).getUTCFullYear();
-  return <section className="finding" aria-label="Featured Result" aria-live="polite">
-    <h1>{example.title}</h1>
-    <p className="scan-date">{day(example.time)} {year} at {clock(example.time)} UTC</p>
-    <dl className="value-pair" data-long={Math.max(example.reported.length, example.calculated.length) > 7}>
-      <div>
-        <dt>{example.reportedLabel}</dt>
-        <dd>{example.reported} <span>{example.unit}</span></dd>
-      </div>
-      <div>
-        <dt>{example.calculatedLabel}</dt>
-        <dd>{example.calculated} <span>{example.unit}</span></dd>
-      </div>
-    </dl>
+  return <section className="finding featured-finding" aria-label="Featured Result" aria-live="polite">
+    <div>
+      <h1>{example.title}</h1>
+      <p className="scan-date">Example from <time dateTime={new Date(example.time).toISOString()}>{day(example.time)} {year} at {clock(example.time)} UTC</time></p>
+      <dl className="value-pair" data-long={Math.max(example.reported.length, example.calculated.length) > 7}>
+        <div>
+          <dt>{example.reportedLabel}</dt>
+          <dd>{example.reported} <span>{example.unit}</span></dd>
+        </div>
+        <div>
+          <dt>{example.calculatedLabel}</dt>
+          <dd>{example.calculated} <span>{example.unit}</span></dd>
+        </div>
+      </dl>
+      <p>{example.explanation}</p>
+    </div>
     <div className="frequency">
-      <p><strong>{failed} of {comparable}</strong> comparable {comparable === 1 ? "scan" : "scans"} had this mismatch in 48 hours.</p>
+      <h2>Last 48 Hours</h2>
+      <p><strong>{failed} of {comparable}</strong> comparable {comparable === 1 ? "scan" : "scans"} had this mismatch.</p>
+      {comparable > 0 && <svg viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="100" height="2" fill="var(--line-strong)" />
+        <rect width={100 * failed / comparable} height="2" fill="var(--danger)" />
+      </svg>}
       {skipped > 0 && <p className="scope">{skipped} other {skipped === 1 ? "scan" : "scans"} {counts.empty === skipped ? "had no usable readings." : "couldn’t be compared."}</p>}
+      <p className="scope">Window ending {dateTime(result.rows[0][0])}</p>
     </div>
   </section>;
 }
@@ -172,13 +182,9 @@ function ScanExplorer({ data }: { data: Dashboard }) {
 export function FireExplorer() {
   const data = useFireDashboard();
   const [panel, setPanel] = useState<"evidence" | "explore" | null>(null);
-  const actions = useRef<HTMLDivElement>(null);
   const { manifest, status, overview } = data;
   const example = useMemo(() => data.overviewPublished && overview && manifest
     ? featuredExample(overview, manifest.scans) : null, [data.overviewPublished, overview, manifest]);
-  useEffect(() => {
-    if (panel) actions.current?.scrollIntoView({ block: "start" });
-  }, [panel]);
   const policy = manifest?.product.interpretation ?? "unknown";
   const latest = overview?.rows[0]?.[0];
   const paused = status?.outcome === "paused";
@@ -206,7 +212,7 @@ export function FireExplorer() {
       {data.loading && !manifest && <h1 className="load-title" aria-live="polite">Loading Satellite Data…</h1>}
       {manifest && <>
         <Summary data={data} example={example} />
-        <div className="result-actions" ref={actions}>
+        <div className="result-actions">
           {example && <button type="button" className="check-evidence" aria-controls="featured-evidence"
             aria-expanded={panel === "evidence"} onClick={() => setPanel(panel === "evidence" ? null : "evidence")}>Check the Evidence</button>}
           <button type="button" aria-controls="scan-explorer" aria-expanded={panel === "explore"}
@@ -221,9 +227,11 @@ export function FireExplorer() {
           {panel === "explore" && <ScanExplorer data={data} />}
         </section>
       </>}
-      {manifest && panel && <footer className="fire-footer">
-        <p>{data.demo ? "Simulated Fire Observations" : "Preliminary NOAA GOES-19 Fire Observations"} · {manifest?.version === "fire/v2" ? "Updated Hourly" : "Five-Minute Scans"}</p>
-      </footer>}
+      <footer className="fire-footer">
+        <Link href="/scans/goes-19/2026-05-25/093618" prefetch={false}>Inspect the May 25, 2026 Scan</Link>
+        {manifest && panel && <p>{data.demo ? "Simulated Fire Observations" : "Preliminary NOAA GOES-19 Fire Observations"} · {manifest.version === "fire/v2" ? "Updated Hourly" : "Five-Minute Scans"}</p>}
+        <a href="https://www.hypertrial.ai/">TitanSkies by Hypertrial</a>
+      </footer>
     </div>
   </main>;
 }

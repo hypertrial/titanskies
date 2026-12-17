@@ -84,6 +84,24 @@ The v2 rerun covered all 2,016 original GOES-19 CONUS scans from May 25–31, 20
 
 All 1,947 nonempty power checks became compatible when the minimum was omitted. All 69 empty power populations reported zero for both extrema. In 46 of the 101 inconclusive area cases, the reported count included one or two more pixels than had usable area values. The other 55 lacked usable summary statistics. Temperature and area minima were unavailable throughout the week.
 
+### Counting Zero Power Minima
+
+Among the same 1,947 scans with eligible power readings, 1,947 files reported a minimum of zero. Recalculating the minimum from eligible pixels gave zero in **0 of 1,947** scans. The 69 empty scans are excluded on both sides. A zero in a file's summary alone cannot tell an analyst whether any eligible pixel measured zero.
+
+The historical page bundles the counting script from the website build. To reproduce the result with its linked source revision, save that download as `scripts/count_power_minima.py`. A checkout that already includes the script needs no download.
+
+From the repository root with Python 3.12 and uv, run the full seven-day audit. The first run downloads roughly 1 GB of public NOAA files. Reusing the cache resumes the same run.
+
+```sh
+uv sync --frozen
+scripts/run_python.sh scripts/fire.py backfill \
+  --start 2026-05-25T00:00:00Z --end 2026-05-31T23:59:59Z \
+  --cache-dir .cache/fire/may-2026 --out .cache/fire/may-2026/report.json
+scripts/run_python.sh scripts/count_power_minima.py .cache/fire/may-2026/report.json
+```
+
+The [counting script](../scripts/count_power_minima.py) checks for one GOES-19 CONUS scan per five-minute UTC slot, checks the time against its filename, and rejects incomplete or failed runs. It reads both minimum fields in each row independently, including any calculated zeros. The backfill's historical reference and positive-minimum subtotal are unsuitable as denominators. Missing reported minima and inconclusive checks are listed separately. The original run had none.
+
 ## Limitations
 
 - Interpretation policy v2 is an explicit, versioned assumption set. If NOAA documentation or file metadata changes the eligible populations, bump the policy version; old evidence remains interpretable under its recorded version.

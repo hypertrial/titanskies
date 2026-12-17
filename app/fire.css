@@ -94,11 +94,21 @@
 }
 .value-pair > div + div dd { color: var(--cyan); }
 .value-pair dd span { font-size: .47em; font-weight: 500; letter-spacing: -.02em; }
-.frequency { max-width: 700px; border-top: 1px solid var(--line); margin-top: 23px; padding-top: 20px; }
+.featured-finding {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  padding-block: clamp(36px, 6vh, 68px) 28px;
+}
+.frequency { border-left: 1px solid var(--line); padding-left: clamp(24px, 4vw, 64px); }
+.frequency svg { display: block; width: 100%; height: 5px; margin-block: 16px; }
+.frequency h2 { font-size: 16px; color: var(--muted); font-weight: 550; }
 #featured-evidence h2 { font-size: 21px; }
 .frequency p { margin-top: 5px; max-width: 90ch; }
-.frequency strong { color: var(--ink); white-space: nowrap; }
-.result-actions { display: flex; flex-wrap: wrap; gap: 12px; scroll-margin-top: 16px; }
+.frequency strong { display: block; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -.04em; color: var(--ink); }
+.frequency .scope { font-size: 14px; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .result-actions button {
   min-height: 46px;
   padding: 10px 18px;
@@ -275,18 +285,31 @@
 .methods ul { padding-left: 16px; }
 .evidence-record { display: grid; gap: 6px; }
 .fire-footer { border-top: 1px solid var(--line); padding: 16px 0 12px; font-size: 13px; color: var(--muted); }
+.fire-footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: none; }
+.fire-footer a:hover { text-decoration: underline; }
+.fire-page .more-issues summary { min-height: 44px; padding-block: 11px; }
+.value-pair[data-long="true"] { grid-template-columns: 1fr; gap: 12px; }
+.value-pair[data-long="true"] > div + div { border: 0; padding: 0; }
+.value-pair[data-long="true"] dd { font-size: clamp(26px, 5vw, 48px); }
 @media (max-width: 780px) {
+  .featured-finding { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .frequency { border: 0; border-top: 1px solid var(--line); padding: 16px 0 0; }
+  .frequency strong { display: inline; font-size: inherit; letter-spacing: normal; }
+  .frequency svg { margin-block: 10px; height: 4px; }
+  .fire-footer { gap: 0 16px; padding-block: 6px; }
   .hour-grid { grid-template-columns: repeat(3, 1fr); }
   .fire-page { width: calc(100% - 40px); }
   .masthead { font-size: 13px; }
-  .quantity > summary { grid-template-columns: minmax(112px, 1fr) minmax(135px, auto) 12px; padding-block: 9px; }
+  .quantity > summary { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 12px; padding-block: 11px; }
   .measurement { grid-column: 1 / 3; grid-row: 2; }
   .verdict { grid-column: 2; grid-row: 1; }
   .quantity > summary::after { grid-row: 1 / 3; grid-column: 3; }
   .chart-heading { gap: 5px 12px; }
   .fire-page button, .fire-page select { min-height: 44px; }
   .fire-page .step-btn { width: 44px; }
-  .plot-navigation { width: 100%; gap: 5px; justify-content: space-between; font-size: 12px; }
+  .plot-navigation { width: 100%; gap: 6px; justify-content: space-between; font-size: 13px; }
+  .plot-navigation span { flex: 1; text-align: center; }
+  .plot-navigation span:only-child { text-align: left; }
   .chart-canvas svg text { font-size: 12px; }
 }
 @media (max-width: 540px) {
@@ -300,11 +323,11 @@
   .value-pair > div:first-child { padding-right: 10px; }
   .value-pair dt { font-size: 13px; }
   .value-pair dd { font-size: clamp(26px, 8.6vw, 40px); }
-  .frequency { margin-top: 18px; padding-top: 16px; }
+  .frequency h2 { font-size: 14px; }
   #featured-evidence h2 { font-size: 18px; }
   .finding .scan-date, .finding .scope, .fire-page .limits { font-size: 13px; }
   .result-actions { gap: 8px; }
-  .result-actions button { padding: 8px 10px; gap: 9px; font-size: 14px; }
+  .result-actions button { padding: 8px 10px; gap: 9px; font-size: 14px; flex-grow: 1; }
   .fire-page .limits { margin: 12px 0 20px; }
   .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .readings li { padding: 8px; }
@@ -320,15 +343,19 @@
   .scan-picker { gap: 5px; padding: 8px 0; }
   .scan-picker label { flex: 1; gap: 6px; font-size: 14px; min-width: 0; }
   .observation-meta { font-size: 12px; padding-top: 8px; }
-  .scan-picker select { font-size: 13px; min-width: 0; width: 100%; max-width: 190px; padding-left: 6px; }
+  .scan-picker select { font-size: 16px; min-width: 0; width: 100%; max-width: 224px; padding-left: 6px; }
+  .scan-picker:has(button) label { flex-basis: 100%; }
+  .scan-picker:has(button) select { max-width: none; }
+  .scan-picker button { margin-left: auto; }
   .fire-disclosure > summary { font-size: 15px; gap: 2px 6px; }
   .measurement, .verdict { font-size: 13px; }
   .quantity:has([data-verdict="UNSAT"]) .measurement { font-size: 14px; }
   .statistics thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
   .statistics, .statistics tbody { display: block; }
-  .statistics tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); gap: 4px; padding: 7px 0; }
+  .statistics tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); gap: 6px 12px; padding: 12px 0; }
   .statistics td, .statistics th { padding: 0; border: 0; text-align: left; }
   .statistics td:last-child { grid-column: 2; grid-row: 1; text-align: right; }
+  .statistics td[data-field] { font-size: 16px; font-weight: 560; }
   .statistics td[data-field]::before { content: attr(data-field); display: block; color: var(--muted); font-size: 12px; }
   .history .chart-heading { margin-bottom: 6px; }
   .history .chart-heading > span { font-size: 12px; }
