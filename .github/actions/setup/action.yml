@@ -7,6 +7,9 @@ inputs:
   docker:
     description: Install QEMU/Buildx and require Docker
     default: "false"
+  qemu:
+    description: Install QEMU for emulated container platforms (needs docker)
+    default: "true"
   python:
     description: Install CPython 3.12 (skip on Mac runners that already have it)
     default: "true"
@@ -26,7 +29,7 @@ runs:
         version: "0.8.22"
         enable-cache: true
     - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
-      if: inputs.docker == 'true'
+      if: inputs.docker == 'true' && inputs.qemu == 'true'
     - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
       if: inputs.docker == 'true'
     - uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4

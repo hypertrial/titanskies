@@ -170,3 +170,13 @@ def test_independent_risk_verification_defaults_to_full() -> None:
     assert "pytest tests/research" in ci
     assert "./scripts/verify-web" in ci
     assert "./scripts/verify-containers" in ci
+
+
+def test_only_pull_request_ci_skips_emulated_arm64() -> None:
+    ci = _workflow("ci.yml")
+    assert "TITANSKIES_CONTAINER_ARCHES: amd64" in ci
+    assert 'qemu: "false"' in ci
+    for name in ("heavy.yml", "release.yml"):
+        assert "TITANSKIES_CONTAINER_ARCHES" not in _workflow(name)
+    script = (ROOT / "scripts" / "verify-container-platforms").read_text()
+    assert "${TITANSKIES_CONTAINER_ARCHES:-arm64 amd64}" in script

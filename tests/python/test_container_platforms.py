@@ -8,6 +8,11 @@ ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "verify-container-platforms"
 
 
+def _base_env() -> dict[str, str]:
+    """The caller's environment minus the CI architecture override, so tests see the default."""
+    return {k: v for k, v in os.environ.items() if k != "TITANSKIES_CONTAINER_ARCHES"}
+
+
 def test_container_verifiers_do_not_require_gnu_seq() -> None:
     helper = (ROOT / "scripts" / "lib" / "wait-for-health.sh").read_text(encoding="utf-8")
     assert "seq " not in helper
@@ -44,7 +49,7 @@ esac
     )
     docker.chmod(0o755)
     env = {
-        **os.environ,
+        **_base_env(),
         "DOCKER_LOG": str(log),
         "PATH": f"{tmp_path}:{os.environ['PATH']}",
     }
@@ -84,7 +89,7 @@ fi
         encoding="utf-8",
     )
     docker.chmod(0o755)
-    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"}
+    env = {**_base_env(), "PATH": f"{tmp_path}:{os.environ['PATH']}"}
 
     result = subprocess.run([str(SCRIPT)], cwd=ROOT, env=env, capture_output=True, text=True, check=False)
 
@@ -113,7 +118,7 @@ esac
     sleep.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     sleep.chmod(0o755)
     env = {
-        **os.environ,
+        **_base_env(),
         "DOCKER_LOG": str(log),
         "PATH": f"{tmp_path}:{os.environ['PATH']}",
     }
@@ -151,7 +156,7 @@ esac
     )
     docker.chmod(0o755)
     env = {
-        **os.environ,
+        **_base_env(),
         "DOCKER_LOG": str(log),
         "PATH": f"{tmp_path}:{os.environ['PATH']}",
     }
@@ -163,3 +168,41 @@ esac
     calls = log.read_text(encoding="utf-8")
     assert "image rm titanskies-platform-arm64:verify-" in calls
     assert "run --rm --platform linux/arm64" not in calls
+
+
+def test_platform_verifier_can_skip_emulated_arm64(tmp_path: Path) -> None:
+    log = tmp_path / "docker.log"
+    docker = tmp_path / "docker"
+    docker.write_text(
+        """#!/bin/sh
+set -eu
+printf '%s\\n' "$*" >> "$DOCKER_LOG"
+case "$1 ${2:-}" in
+  "buildx inspect") printf 'linux/amd64\\n' ;;
+  "image inspect") printf 'amd64\\n' ;;
+  "run --detach") printf 'container-id\\n' ;;
+esac
+""",
+        encoding="utf-8",
+    )
+    docker.chmod(0o755)
+    env = {
+        **_base_env(),
+        "DOCKER_LOG": str(log),
+        "PATH": f"{tmp_path}:{os.environ['PATH']}",
+        "TITANSKIES_CONTAINER_ARCHES": "amd64",
+    }
+
+    result = subprocess.run([str(SCRIPT)], cwd=ROOT, env=env, capture_output=True, text=True, check=False)
+
+    assert result.returncode == 0, result.stderr
+    calls = log.read_text(encoding="utf-8")
+    assert "buildx build --platform linux/amd64 --load" in calls
+    assert "--platform linux/arm64" not in calls
+
+
+def test_platform_verifier_rejects_unknown_architecture() -> None:
+    env = {**_base_env(), "TITANSKIES_CONTAINER_ARCHES": "riscv64"}
+    result = subprocess.run([str(SCRIPT)], cwd=ROOT, env=env, capture_output=True, text=True, check=False)
+    assert result.returncode != 0
+    assert "Unsupported architecture: riscv64" in result.stderr
