@@ -93,6 +93,7 @@ def _base_record(observation: ScanObservation, contract: FireContract, git_revis
         "validator": {
             "gitRevision": git_revision,
             "contractVersion": contract.version,
+            "contractContentSha256": contract.content_sha256,
             "interpretationId": contract.policy.policy_id,
             "interpretationVersion": contract.policy.version,
             "ruleSetVersion": contract.raw["validation"]["ruleSetVersion"],

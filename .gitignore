@@ -186,3 +186,6 @@ tmp/
 
 .pad/
 
+
+# Lean build artifacts
+lean/.lake/

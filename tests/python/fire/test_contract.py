@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from ingest.fire.policies import load_contract
+from ingest.fire.policies import contract_content_sha256, load_contract
 from ingest.http import REGISTERED_ENDPOINT_HOSTS
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -48,3 +48,11 @@ def test_fire_contract_budgets_and_namespace() -> None:
     assert contract.retained_scans >= 288
     assert contract.rule_ids
     assert len(set(contract.rule_ids)) == len(contract.rule_ids)
+
+
+def test_contract_content_hash_is_canonical_and_content_sensitive() -> None:
+    contract = load_contract()
+    assert contract.content_sha256 == contract_content_sha256(contract.raw)
+    assert len(contract.content_sha256) == 64
+    assert contract_content_sha256({"b": 1, "a": 2}) == contract_content_sha256({"a": 2, "b": 1})
+    assert contract_content_sha256({"a": 2}) != contract_content_sha256({"a": 3})

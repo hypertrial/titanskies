@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from fractions import Fraction
@@ -37,9 +38,16 @@ class InterpretationPolicy:
         return self.quantities[name]
 
 
+def contract_content_sha256(raw: dict[str, Any]) -> str:
+    """SHA-256 over the canonical (sorted-key, compact) JSON of the contract content."""
+    canonical = json.dumps(raw, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
 @dataclass(frozen=True)
 class FireContract:
     raw: dict[str, Any]
+    content_sha256: str
     version: str
     contract_version: int
     product_id: str
@@ -107,6 +115,7 @@ def load_contract(path: Path | None = None) -> FireContract:
     verification = raw["verification"]
     return FireContract(
         raw=raw,
+        content_sha256=contract_content_sha256(raw),
         version=str(raw["version"]),
         contract_version=int(raw["contractVersion"]),
         product_id=str(product["id"]),

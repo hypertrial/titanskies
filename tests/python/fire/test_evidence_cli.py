@@ -40,6 +40,7 @@ def test_evidence_digests_replay_and_tamper_detection() -> None:
         assert verify_evidence_digest(record)
         assert record["source"]["sha256"]
         assert record["validator"]["gitRevision"] == "test-revision"
+        assert record["validator"]["contractContentSha256"] == contract.content_sha256
         assert record["solver"]["result"] == "UNSAT"
         assert record["constraint"]["smtlib"]
         replay = replay_evidence(record)
