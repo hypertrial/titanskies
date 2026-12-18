@@ -22,14 +22,14 @@ The `QA_PIXEL` bit definitions mirror the pilot diagnostics in `research/pilot/l
 The claim is feasibility inside a closed interval. With `clear` clear pixels among `usable` usable pixels, the result is SAT exactly when
 
 ```text
-reported - tolerance <= clear / usable * 100 <= reported + tolerance,
+100 - reported - tolerance <= clear / usable * 100 <= 100 - reported + tolerance,
 ```
 
-where `reported` is the MTL `CLOUD_COVER` percentage and `tolerance` is the contract allowance in percentage points (currently `1/2`). This is a TitanSkies-defined allowance, deliberately wider than the printing rounding of `CLOUD_COVER` (hundredths of a percent): the metadata percentage and the QA clear-bit fraction are related but not identical quantities, so rounding alone does not bound their difference. Touching either boundary is SAT; falling outside by more than the tolerance is a contradiction. Two cases have no percentage to decide and are UNKNOWN, never coerced: `usable == 0`, and no reported percentage supplied.
+where `reported` is the MTL `CLOUD_COVER` percentage — a cloud fraction, so the expected clear percentage is `100 - reported` — and `tolerance` is the contract allowance in percentage points (currently `1/2`). This is a TitanSkies-defined allowance, deliberately wider than the printing rounding of `CLOUD_COVER` (hundredths of a percent): the metadata percentage and the QA clear-bit fraction are related but not identical quantities, so rounding alone does not bound their difference. Touching either boundary is SAT; falling outside by more than the tolerance is a contradiction. Two cases have no percentage to decide and are UNKNOWN, never coerced: `usable == 0`, and no reported percentage supplied.
 
 The Z3 encoding introduces one real variable, `clear_percent`, constrained to equal the exact computed percentage and to lie in the claimed interval; SAT means a value exists, which for this concrete encoding is exactly the interval test. The solver's SMT-LIB string is exported on every decided result (`smtlib` in [`ingest/landsat/checker.py`](../ingest/landsat/checker.py)) so the claim can be replayed standalone, the same way the fire verifier exports its queries.
 
-The Lean checker in [`lean/LandsatMain.lean`](../lean/LandsatMain.lean) decides the same interval test in scaled integers. Its stdin line is `LANDSAT1 <usable> <clear> <reportedScaled> <tolScaled> <scale>`, built by [`ingest/landsat/lean.py`](../ingest/landsat/lean.py) with `scale` the common denominator of the reported percentage and tolerance, with `usable` folded in so the clear percentage is integral at that scale. It prints SAT exactly when `|clear * 100 * scale - reportedScaled * usable| <= tolScaled * usable`, UNSAT otherwise, and UNKNOWN when `usable` is 0. Malformed lines print `error`.
+The Lean checker in [`lean/LandsatMain.lean`](../lean/LandsatMain.lean) decides the same interval test in scaled integers. Its stdin line is `LANDSAT1 <usable> <clear> <reportedScaled> <tolScaled> <scale>`, where `reportedScaled` carries the scaled *expected clear* percentage (`100 - CLOUD_COVER`), built by [`ingest/landsat/lean.py`](../ingest/landsat/lean.py) with `scale` the common denominator of the expected clear percentage and tolerance, with `usable` folded in so the clear percentage is integral at that scale. It prints SAT exactly when `|clear * 100 * scale - reportedScaled * usable| <= tolScaled * usable`, UNSAT otherwise, and UNKNOWN when `usable` is 0. Malformed lines print `error`.
 
 ## The Provenance Gate and Other Limits
 
@@ -42,6 +42,16 @@ Beyond the gate, the limits of this checker are:
 - **Saturation is out of scope for this checker.** Saturation flags live in the separate `QA_RADSAT` band, not in `QA_PIXEL`; `count_qa` mirrors the pilot `QA_PIXEL` bits only.
 - **UNKNOWN is a first-class outcome.** Solver timeout, solver error, and solver unknown are reported as themselves and never coerced to SAT or UNSAT, and a gated contradiction is UNKNOWN rather than UNSAT.
 - **Interpretation is pinned.** If the USGS guide's bit definitions change, bump `landsat-qa-v1`; old evidence remains interpretable under its recorded interpretation and contract content hash.
+
+## Real-Data Audit (December 2026)
+
+[`scripts/audit_landsat.py`](../scripts/audit_landsat.py) pulled a stratified sample of 480 real Collection 2 Level-2 scenes (four cloud-cover bands × eight calendar quarters, 2025–2026, CONUS bounding box) from the Microsoft Planetary Computer mirror with TIFF-validated downloads, and decided each scene with this checker. No scene failed to download or process. The outcome:
+
+- **131 SAT, 349 UNKNOWN — and every UNKNOWN is a provenance-gated arithmetic disagreement** (the exported SMT-LIB re-solves to UNSAT; the gate blocks a verified contradiction, by design).
+- By cloud-cover band, SAT counts are 53/120 (0–10%), 0/120 (10–40%), 0/120 (40–70%), and 78/120 (70–100%).
+- The median absolute gap between the QA clear percentage and `100 - CLOUD_COVER` is **3.08 percentage points** (349 of 480 scenes beyond the 0.5-point allowance; 25 beyond 10 points). Comparing the QA cloud-bit fraction against `CLOUD_COVER` directly gives the identical median, so the gap is not a formulation artefact.
+
+Interpretation, stated plainly: the MTL `CLOUD_COVER` percentage and the QA_PIXEL clear-bit fraction are related but *different quantities* (a scene-level CFMask cloud percentage versus a clear-bit fraction over usable pixels, with dilated cloud, cirrus, and snow handled differently), and on real scenes they routinely differ by several percentage points. The 0.5-point contract allowance does not describe that real relationship, so these gated disagreements are **diagnostics about the claim's tolerance, not 349 contradictions**. Asserting real-data contradictions would require first re-scoping the claim (a wider, measured allowance or a redefined compared quantity) and satisfying the provenance gate — which no public mirror currently allows: Planetary Computer publishes no asset checksum, the USGS STAC `file:checksum` values match no standard hash of the served bytes, and direct LandsatLook downloads require a USGS login. All 480 scenes' arithmetic gaps and locally computed SHA-256 hashes are recorded in the audit summary for that re-scoping work.
 
 ## Evidence Records and Replay
 

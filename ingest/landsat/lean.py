@@ -6,12 +6,17 @@ environment variable first, then the built
 an error, never a silent skip.
 
 Stdin line format (one line): ``LANDSAT1 <usable> <clear> <reportedScaled>
-<tolScaled> <scale>`` where ``reported`` and ``tolerance`` are scaled by
-``scale`` — the common denominator of the reported percentage, the
-tolerance, and ``usable`` included as a factor, so the clear percentage
-``clear * 100 / usable`` is integral at that scale. The Lean checker
-returns SAT iff ``|clear*100*scale - reportedScaled*usable| <=
-tolScaled*usable``, UNSAT otherwise, and UNKNOWN if ``usable`` is 0.
+<tolScaled> <scale>`` where the expected clear percentage and
+``tolerance`` are scaled by ``scale`` — the common denominator of the
+expected clear percentage, the tolerance, and ``usable`` included as a
+factor, so the clear percentage ``clear * 100 / usable`` is integral at
+that scale. The Lean checker returns SAT iff
+``|clear*100*scale - reportedScaled*usable| <= tolScaled*usable``,
+UNSAT otherwise, and UNKNOWN if ``usable`` is 0. At this bridge level
+``reportedScaled`` always carries the *expected clear* percentage
+(``100 - CLOUD_COVER``); :func:`check_cloud_cover_lean` performs the
+complement so its ``reported`` parameter matches the Z3 checker's
+``CLOUD_COVER`` semantics.
 """
 
 from __future__ import annotations
@@ -76,10 +81,13 @@ def build_lean_line(
 ) -> str:
     """Build the documented ``LANDSAT1`` scaled-integer line.
 
-    The scale is the common denominator of ``reported`` and
-    ``tolerance``, with ``usable`` folded in (least common multiple)
-    when it is non-zero, so the clear percentage is integral at that
-    scale as well. Raises ``ValueError`` for a negative tolerance.
+    ``reported`` here is the expected clear percentage at bridge level
+    (``100 - CLOUD_COVER``); use :func:`check_cloud_cover_lean` for the
+    CLOUD_COVER-level parameter. The scale is the common denominator of
+    ``reported`` and ``tolerance``, with ``usable`` folded in (least
+    common multiple) when it is non-zero, so the clear percentage is
+    integral at that scale as well. Raises ``ValueError`` for a negative
+    tolerance.
     """
     if tolerance < 0:
         raise ValueError("tolerance must be non-negative")
@@ -109,6 +117,10 @@ def check_cloud_cover_lean(
 ) -> str:
     """Return the Lean verdict (`SAT`/`UNSAT`/`UNKNOWN`) for the claim.
 
+    ``reported`` is the MTL ``CLOUD_COVER`` percentage, matching
+    :func:`ingest.landsat.checker.check_cloud_cover`; the expected clear
+    percentage ``100 - reported`` is what crosses the bridge.
+
     Raises `LeanUnavailableError` if the executable is missing and
     `RuntimeError` / `ValueError` if it fails or returns `error`. A
     missing reported percentage is UNKNOWN without invoking the
@@ -117,7 +129,7 @@ def check_cloud_cover_lean(
     """
     if reported is None:
         return UNKNOWN
-    line = build_lean_line(counts, usable=usable, clear=clear, reported=reported, tolerance=tolerance)
+    line = build_lean_line(counts, usable=usable, clear=clear, reported=Fraction(100) - reported, tolerance=tolerance)
     binary = lean_binary()
     try:
         completed = subprocess.run(

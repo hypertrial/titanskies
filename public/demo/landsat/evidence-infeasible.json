@@ -2,8 +2,8 @@
   "constraint": {
     "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun clear_percent () Real)\n(assert\n (= clear_percent (/ 250.0 3.0)))\n(assert\n (>= clear_percent (/ 99.0 2.0)))\n(assert\n (<= clear_percent (/ 101.0 2.0)))\n(check-sat)\n"
   },
-  "digest": "36fbe3ba53faefb1a6bb9ec2674b9b0b5bf33ed418285fefd169e93a854834af",
-  "explanation": "The clear percentage over usable QA_PIXEL pixels is 250/3 and the reported CLOUD_COVER is 50 within a tolerance of 1/2 percentage points; the solver result is UNSAT. Consistency is internal to the scene package and does not claim cloud-cover accuracy against the ground.",
+  "digest": "890c2cff85d6a3a93bcd0050de0b6d824437d5b65ed8fd638143556bdb17d811",
+  "explanation": "The clear percentage over usable QA_PIXEL pixels is 250/3 and the reported CLOUD_COVER is 50 (expected clear percentage 50) within a tolerance of 1/2 percentage points; the solver result is UNSAT. Consistency is internal to the scene package and does not claim cloud-cover accuracy against the ground.",
   "kind": "landsat-evidence",
   "provenance": {
     "acceptedSupplierChecksumKeys": [
@@ -34,6 +34,7 @@
       "usable": 18
     },
     "detail": "",
+    "expectedClearPercent": "50",
     "reportedPercent": "50",
     "status": "UNSAT",
     "tolerancePercent": "1/2"
@@ -51,7 +52,7 @@
     "synthetic": true
   },
   "validator": {
-    "contractContentSha256": "abae78c71a7628d688248b4be68e9c5294f18ed6969127696eb43d91203b8452",
+    "contractContentSha256": "275547cdc412add2323d5752ed4ce99974ae9f80885394f4ef4dc0a34c03fda2",
     "contractVersion": "landsat/v1",
     "gitRevision": "synthetic-demo",
     "interpretationId": "landsat-qa-v1",

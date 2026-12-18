@@ -51,7 +51,7 @@ def _landsat_records() -> tuple[dict[str, Any], list[tuple[str, dict[str, Any], 
         "sceneId": "synthetic-landsat-demo",
     }
     records: list[tuple[str, dict[str, Any], str]] = []
-    feasible = check_cloud_cover(counts, Fraction(8333, 100), contract.tolerance, provenance)
+    feasible = check_cloud_cover(counts, Fraction(1667, 100), contract.tolerance, provenance)
     records.append(
         (
             "evidence-feasible.json",

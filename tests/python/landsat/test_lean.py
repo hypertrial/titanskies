@@ -14,17 +14,18 @@ SUPPLIER = {"supplier_checksum_sha256": "a" * 64}
 # exact-boundary, fractional and empty-population cases. The Python
 # checker is given supplier provenance so its provenance gate never
 # downgrades a contradiction the Lean checker decides directly.
+# Reported values are CLOUD_COVER percentages; expected clear = 100 - reported.
 CASES: list[tuple[int, int, Fraction | None, Fraction]] = [
-    (4, 3, Fraction(75), Fraction(1)),
-    (4, 3, Fraction(90), Fraction(1)),
-    (4, 3, Fraction(76), Fraction(1)),  # lower boundary touch
-    (4, 3, Fraction(74), Fraction(1)),  # upper boundary touch
-    (4, 3, Fraction(77), Fraction(1)),
-    (3, 1, Fraction(100, 3), Fraction(0)),
-    (3, 1, Fraction(34), Fraction(0)),
-    (3, 1, Fraction(100, 3), Fraction(1, 3)),
-    (1, 1, Fraction(100), Fraction(0)),
-    (1, 0, Fraction(0), Fraction(0)),
+    (4, 3, Fraction(25), Fraction(1)),
+    (4, 3, Fraction(10), Fraction(1)),
+    (4, 3, Fraction(24), Fraction(1)),  # lower boundary touch (expected clear 76)
+    (4, 3, Fraction(26), Fraction(1)),  # upper boundary touch (expected clear 74)
+    (4, 3, Fraction(23), Fraction(1)),
+    (3, 1, Fraction(200, 3), Fraction(0)),
+    (3, 1, Fraction(66), Fraction(0)),
+    (3, 1, Fraction(200, 3), Fraction(1, 3)),
+    (1, 1, Fraction(0), Fraction(0)),
+    (1, 0, Fraction(100), Fraction(0)),
     (0, 0, Fraction(50), Fraction(1)),
     (4, 3, None, Fraction(1)),
 ]

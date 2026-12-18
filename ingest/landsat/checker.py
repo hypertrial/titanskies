@@ -6,8 +6,9 @@ unset is usable/``good``), bit 6 is the clear bit, and the expected-clear
 condition is bits 1 and 3 (dilated cloud and cloud) both unset. The
 claim checked here is the one in ``docs/research/nasa-promotion.md``:
 the fraction of usable pixels with the clear bit set, expressed as a
-percentage, agrees with the MTL ``CLOUD_COVER`` percentage inside the
-contract tolerance (percentage points, closed interval).
+percentage, agrees with the expected clear percentage
+``100 - CLOUD_COVER`` (the MTL value is a cloud, not clear, percentage)
+inside the contract tolerance (percentage points, closed interval).
 
 Provenance gate (pilot rule, kept): a verified contradiction (UNSAT)
 requires supplier lineage. ``provenance`` must carry a non-empty string
@@ -143,6 +144,7 @@ class CloudCoverResult:
     smtlib: str
     computed_percent: Fraction | None
     reported: Fraction | None
+    expected_clear_percent: Fraction | None
     tolerance: Fraction
     solver_name: str | None
     solver_version: str | None
@@ -159,8 +161,10 @@ def check_cloud_cover(
 ) -> CloudCoverResult:
     """Decide whether the clear percentage can agree with ``reported``.
 
-    Feasible (SAT) iff ``clear / usable * 100`` lies in the closed
-    interval ``[reported - tolerance, reported + tolerance]``.
+    ``reported`` is the MTL ``CLOUD_COVER`` percentage (a cloud fraction),
+    so the expected clear percentage is ``100 - reported``. Feasible (SAT)
+    iff ``clear / usable * 100`` lies in the closed interval
+    ``[expected_clear - tolerance, expected_clear + tolerance]``.
     ``usable == 0`` or ``reported is None`` is UNKNOWN. Without a
     supplier checksum in ``provenance`` (see
     :data:`SUPPLIER_CHECKSUM_KEYS`) the result can never be UNSAT: an
@@ -179,6 +183,7 @@ def check_cloud_cover(
             smtlib="",
             computed_percent=None,
             reported=reported,
+            expected_clear_percent=Fraction(100) - reported if reported is not None else None,
             tolerance=tolerance,
             solver_name=None,
             solver_version=None,
@@ -192,17 +197,19 @@ def check_cloud_cover(
             smtlib="",
             computed_percent=computed,
             reported=None,
+            expected_clear_percent=None,
             tolerance=tolerance,
             solver_name=None,
             solver_version=None,
             provenance_verified=verified,
         )
 
+    expected_clear = Fraction(100) - reported
     solver = z3.Solver()
     clear_percent = z3.Real("clear_percent")
     solver.add(clear_percent == z3_real(computed))
-    solver.add(clear_percent >= z3_real(reported - tolerance))
-    solver.add(clear_percent <= z3_real(reported + tolerance))
+    solver.add(clear_percent >= z3_real(expected_clear - tolerance))
+    solver.add(clear_percent <= z3_real(expected_clear + tolerance))
     smtlib = solver.to_smt2()
     status, detail = run_solver(solver, timeout_ms)
     version = z3.get_version_string()
@@ -219,6 +226,7 @@ def check_cloud_cover(
             smtlib=smtlib,
             computed_percent=computed,
             reported=reported,
+            expected_clear_percent=expected_clear,
             tolerance=tolerance,
             solver_name="z3",
             solver_version=version,
@@ -231,6 +239,7 @@ def check_cloud_cover(
         smtlib=smtlib,
         computed_percent=computed,
         reported=reported,
+        expected_clear_percent=expected_clear,
         tolerance=tolerance,
         solver_name="z3",
         solver_version=version,

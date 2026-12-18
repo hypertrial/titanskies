@@ -21,7 +21,8 @@
   },
   "claim": {
     "cloudCoverTolerancePercent": "1/2",
-    "toleranceBasis": "TitanSkies-defined allowance in percentage points, wider than the printing rounding of CLOUD_COVER: the metadata percentage and the QA clear-bit fraction are related but not identical quantities."
+    "toleranceBasis": "TitanSkies-defined allowance in percentage points, wider than the printing rounding of CLOUD_COVER: the metadata percentage and the QA clear-bit fraction are related but not identical quantities.",
+    "expectedClearBasis": "expectedClearPercent = 100 - CLOUD_COVER (MTL); the feasibility interval applies to the clear percentage over usable pixels"
   },
   "namespace": {
     "manifests": "landsat/manifests",

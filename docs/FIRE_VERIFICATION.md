@@ -110,6 +110,24 @@ scripts/run_python.sh scripts/count_power_minima.py .cache/fire/may-2026/report.
 
 The [counting script](../scripts/count_power_minima.py) checks for one GOES-19 CONUS scan per five-minute UTC slot, checks the time against its filename, and rejects incomplete or failed runs. It reads both minimum fields in each row independently, including any calculated zeros. The backfill's historical reference and positive-minimum subtotal are unsuitable as denominators. Missing reported minima and inconclusive checks are listed separately. The original run had none.
 
+### Ninety-Day Confirmation (September–November 2026)
+
+As a confirmation independent of the May discovery week, the full window 2026-09-01 to 2026-11-30 UTC was backfilled in thirteen weekly chunks and merged with [`scripts/audit_goes_window.py`](../scripts/audit_goes_window.py), which applies the same table definitions. Of 26,208 expected five-minute slots, 26,125 scans were covered and none failed to process; the 83 missing slots concentrate in two short archive gaps (the mornings of September 22 and October 12, 2026 UTC) plus single scattered slots.
+
+| Quantity | Compatible with at least one checked statistic | Contradictory with eligible readings | Inconclusive with eligible readings | No eligible readings |
+| --- | ---: | ---: | ---: | ---: |
+| Temperature | 16,218 | 0 | 4,986 | 4,921 |
+| Area | 20,113 | 0 | 1,081 | 4,931 |
+| Power | 0 | 23,370 | 0 | 2,755 |
+
+The power-minimum pattern replicates at roughly twelve times the discovery-week scale: among the 23,370 comparable scans, 23,370 files reported a minimum of zero MW and recalculation from eligible pixels gave zero in **0** of them. Temperature and area minima again had no comparable scans (reported minima unavailable throughout). The raw archive for this window is about 13 GB of public NOAA files and is not redistributed by this repository; reproduce with thirteen weekly `backfill` runs (each `--cache-dir` separate, `--out` per week) followed by:
+
+```sh
+scripts/run_python.sh scripts/audit_goes_window.py \
+  --start 2026-09-01T00:00:00Z --end 2026-11-30T23:59:59Z \
+  week-*/report.json
+```
+
 ## Limitations
 
 - TitanSkies is not an alert or emergency service. Consistency does not establish that a real-world fire occurred, and a contradiction does not establish that one did not; neither is a cause or a NOAA root-cause finding.

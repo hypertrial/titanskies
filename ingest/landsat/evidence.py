@@ -45,6 +45,7 @@ def build_evidence(
             "detail": result.detail,
             "computedPercent": format_fraction(result.computed_percent) if result.computed_percent is not None else None,
             "reportedPercent": format_fraction(result.reported) if result.reported is not None else None,
+            "expectedClearPercent": format_fraction(result.expected_clear_percent) if result.expected_clear_percent is not None else None,
             "tolerancePercent": format_fraction(result.tolerance),
             "counts": {
                 "total": counts.total,
@@ -74,6 +75,8 @@ def build_evidence(
             f"{format_fraction(result.computed_percent) if result.computed_percent is not None else 'undefined'} "
             f"and the reported CLOUD_COVER is "
             f"{format_fraction(result.reported) if result.reported is not None else 'missing'} "
+            f"(expected clear percentage "
+            f"{format_fraction(result.expected_clear_percent) if result.expected_clear_percent is not None else 'undefined'}) "
             f"within a tolerance of {format_fraction(result.tolerance)} percentage points; "
             f"the solver result is {result.status}. "
             "Consistency is internal to the scene package and does not claim cloud-cover "

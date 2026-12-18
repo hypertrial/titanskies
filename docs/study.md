@@ -109,7 +109,12 @@ The public confirmation surface is exactly: `ingest/fire/`, `scripts/fire.py`,
 `shared/*-contract-v1.json` contracts, `tests/python/landsat|viirs|imerg/`,
 `scripts/generate_nasa_demo.py`, and synthetic demo evidence under
 `public/demo/<product>/` (listed in `public/demo/nasa/manifest.json`); those
-demo records are synthetic demonstrations, not live publications. Everything under `docs/research/` — studies, caches, reports
+demo records are synthetic demonstrations, not live publications. Large
+real-data audits (the 90-day GOES-19 confirmation and the December 2026
+Landsat/VIIRS samples, run by `scripts/audit_*.py`) keep their raw archives
+local-only under the same rule as `docs/research/`: counts and methods are
+reported in the verification docs, raw government data is not redistributed.
+Everything under `docs/research/` — studies, caches, reports
 and live evidence — is local-only: it is excluded from Git, is not imported as
 public confirmation, and no research data is committed. The private
 `titanskies-vercel` wrapper that builds the hosted dashboard is outside this

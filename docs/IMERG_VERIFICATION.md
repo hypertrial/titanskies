@@ -45,6 +45,10 @@ The reader (`ingest/imerg/reader.py`) reads `Grid/precipitationCal` with netCDF4
 
 Embedded CF times must fall inside the named granule intervals before any accumulation comparison is meaningful, and matching versions and grids are prerequisites, not results. A cell with incomplete half-hourly coverage contributes an unavailable count, never a partial sum.
 
+## Real-Data Audit Status
+
+A large-sample audit is scripted ([`scripts/audit_imerg.py`](../scripts/audit_imerg.py): six sampled days in 2025 with all 48 half-hourly granules plus the daily granule, and September 2025 daily granules against the monthly granule, each decided on a fixed spatial stride) but has not yet run. GES DISC downloads currently return `EULA Acceptance Failure` for the operator's Earthdata token until the GES DISC application EULA is accepted at Earthdata URS. A CMR inventory confirms Final v07 half-hourly, daily, and monthly granules exist through September 2025 (2026 Final granules are not yet published). No real-data IMERG numbers are claimed yet; the synthetic demonstrations remain the only executed real-claim evidence for this product.
+
 ## Limitations
 
 - Agreement is internal to the provider's own granules under the stated allowances. Consistency does not establish rainfall accuracy, and a contradiction does not establish a provider root cause.

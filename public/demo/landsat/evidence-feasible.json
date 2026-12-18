@@ -2,8 +2,8 @@
   "constraint": {
     "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun clear_percent () Real)\n(assert\n (= clear_percent (/ 250.0 3.0)))\n(assert\n (>= clear_percent (/ 8283.0 100.0)))\n(assert\n (<= clear_percent (/ 8383.0 100.0)))\n(check-sat)\n"
   },
-  "digest": "304434a30b1a27e970ed0622eaca7b3e0e0094c178b6c07f1e2e97fb11aa749d",
-  "explanation": "The clear percentage over usable QA_PIXEL pixels is 250/3 and the reported CLOUD_COVER is 8333/100 within a tolerance of 1/2 percentage points; the solver result is SAT. Consistency is internal to the scene package and does not claim cloud-cover accuracy against the ground.",
+  "digest": "65ff7d31f729577e345b4f14b24f2ebd26f6e94c0351ebd343eeff75f8b6c08f",
+  "explanation": "The clear percentage over usable QA_PIXEL pixels is 250/3 and the reported CLOUD_COVER is 1667/100 (expected clear percentage 8333/100) within a tolerance of 1/2 percentage points; the solver result is SAT. Consistency is internal to the scene package and does not claim cloud-cover accuracy against the ground.",
   "kind": "landsat-evidence",
   "provenance": {
     "acceptedSupplierChecksumKeys": [
@@ -34,7 +34,8 @@
       "usable": 18
     },
     "detail": "(define-fun clear_percent () Real\n  (/ 250.0 3.0))",
-    "reportedPercent": "8333/100",
+    "expectedClearPercent": "8333/100",
+    "reportedPercent": "1667/100",
     "status": "SAT",
     "tolerancePercent": "1/2"
   },
@@ -51,7 +52,7 @@
     "synthetic": true
   },
   "validator": {
-    "contractContentSha256": "abae78c71a7628d688248b4be68e9c5294f18ed6969127696eb43d91203b8452",
+    "contractContentSha256": "275547cdc412add2323d5752ed4ce99974ae9f80885394f4ef4dc0a34c03fda2",
     "contractVersion": "landsat/v1",
     "gitRevision": "synthetic-demo",
     "interpretationId": "landsat-qa-v1",

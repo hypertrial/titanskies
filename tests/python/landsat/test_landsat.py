@@ -47,7 +47,7 @@ def test_count_qa_accepts_other_integer_dtypes() -> None:
 
 def test_feasible_within_tolerance() -> None:
     counts = count_qa(_qa([CLEAR, CLEAR, CLEAR, CLOUD]))  # 75% clear
-    result = check_cloud_cover(counts, Fraction(74), Fraction(2), SUPPLIER)
+    result = check_cloud_cover(counts, Fraction(26), Fraction(2), SUPPLIER)
     assert result.status == "SAT"
     assert result.computed_percent == Fraction(75)
     assert result.smtlib
@@ -55,15 +55,15 @@ def test_feasible_within_tolerance() -> None:
 
 def test_exact_boundary_touches_both_sides() -> None:
     counts = count_qa(_qa([CLEAR, CLEAR, CLEAR, CLOUD]))  # 75% clear
-    lower = check_cloud_cover(counts, Fraction(76), Fraction(1), SUPPLIER)
-    upper = check_cloud_cover(counts, Fraction(74), Fraction(1), SUPPLIER)
+    lower = check_cloud_cover(counts, Fraction(24), Fraction(1), SUPPLIER)
+    upper = check_cloud_cover(counts, Fraction(26), Fraction(1), SUPPLIER)
     assert lower.status == "SAT"
     assert upper.status == "SAT"
 
 
 def test_infeasible_by_more_than_tolerance() -> None:
     counts = count_qa(_qa([CLEAR, CLEAR, CLEAR, CLOUD]))  # 75% clear
-    result = check_cloud_cover(counts, Fraction(77), Fraction(1), SUPPLIER)
+    result = check_cloud_cover(counts, Fraction(23), Fraction(1), SUPPLIER)
     assert result.status == "UNSAT"
     assert result.smtlib
 
@@ -71,12 +71,12 @@ def test_infeasible_by_more_than_tolerance() -> None:
 def test_provenance_gate_blocks_unsat() -> None:
     counts = count_qa(_qa([CLEAR, CLEAR, CLEAR, CLOUD]))  # 75% clear
     for provenance in (None, {}, {"sha256": "b" * 64}, {"supplier_checksum_sha256": "  "}, {"supplier_checksum_sha256": "not-a-digest"}):
-        result = check_cloud_cover(counts, Fraction(77), Fraction(1), provenance)
+        result = check_cloud_cover(counts, Fraction(23), Fraction(1), provenance)
         assert result.status == "UNKNOWN"
         assert "provenance gate" in result.detail
         # The contradiction is still encoded for replay.
         assert result.smtlib
-    gated = check_cloud_cover(counts, Fraction(77), Fraction(1), SUPPLIER)
+    gated = check_cloud_cover(counts, Fraction(23), Fraction(1), SUPPLIER)
     assert gated.status == "UNSAT"
 
 
@@ -127,7 +127,7 @@ def test_contract_hash_is_canonical_and_sensitive() -> None:
 def test_evidence_is_sealed_and_verifies() -> None:
     contract = load_contract()
     counts = count_qa(_qa([CLEAR, CLEAR, CLOUD]))
-    result: CloudCoverResult = check_cloud_cover(counts, Fraction(90), Fraction(1), SUPPLIER)
+    result: CloudCoverResult = check_cloud_cover(counts, Fraction(10), Fraction(1), SUPPLIER)
     record = build_evidence(
         contract,
         result,

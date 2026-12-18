@@ -3,7 +3,9 @@
 The pilot (`research/pilot/viirs.py:analyze`, netCDF4 path) walks groups
 depth-first looking for `fire_mask` (fallback `FireMask`), `FP_line` and
 `FP_sample`, and reads `FP_power` (fill converted to NaN) as the per-record
-FRP field. This reader does the same with typed return values; the h5py
+FRP field. Real LAADS/LPCLOUD granules (VNP14IMG/VJ114IMG/VJ214IMG) name the
+mask variable `fire mask` (with a space), so the fallback chain accepts that
+name too. This reader does the same with typed return values; the h5py
 independent path is not required for the promoted checker. Missing
 mask/index fields raise `ValueError` (the pilot reports them as an
 `unavailable` diagnostic instead); missing `FP_power` returns `frp=None`,
@@ -45,7 +47,7 @@ def _find(group: Any, name: str) -> Any:
     return None
 
 
-def read_viirs(path: Path, *, contract_mask_variables: tuple[str, ...] = ("fire_mask", "FireMask")) -> ViirsGranule:
+def read_viirs(path: Path, *, contract_mask_variables: tuple[str, ...] = ("fire_mask", "FireMask", "fire mask")) -> ViirsGranule:
     """Read mask, record indices and FRP from one VIIRS granule file."""
     mask_name_used: str | None = None
     with netCDF4.Dataset(path) as dataset:
@@ -59,7 +61,7 @@ def read_viirs(path: Path, *, contract_mask_variables: tuple[str, ...] = ("fire_
         sample_var = _find(dataset, "FP_sample")
         if mask_var is None or line_var is None or sample_var is None:
             raise ValueError(
-                "Required VIIRS fields were not found: fire_mask/FireMask, FP_line and FP_sample are required "
+                "Required VIIRS fields were not found: fire_mask/FireMask/fire mask, FP_line and FP_sample are required "
                 f"(mask found: {mask_var is not None}, FP_line found: {line_var is not None}, FP_sample found: {sample_var is not None})"
             )
         mask = np.asarray(mask_var[:])

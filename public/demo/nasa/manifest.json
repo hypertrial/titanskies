@@ -2,19 +2,19 @@
   "generatedBy": "scripts/generate_nasa_demo.py",
   "products": [
     {
-      "contractContentSha256": "abae78c71a7628d688248b4be68e9c5294f18ed6969127696eb43d91203b8452",
+      "contractContentSha256": "275547cdc412add2323d5752ed4ce99974ae9f80885394f4ef4dc0a34c03fda2",
       "contractVersion": "landsat/v1",
       "evidence": [
         {
           "kind": "landsat-evidence",
           "path": "demo/landsat/evidence-feasible.json",
-          "sha256": "371b603bbe52353d21ab4c36d44b50d5a6527df4b5f00007ac07596d822cc836",
+          "sha256": "4db54176fe253981c40a0243d880f10f1fb4428404464867a94e34c57d52f460",
           "status": "SAT"
         },
         {
           "kind": "landsat-evidence",
           "path": "demo/landsat/evidence-infeasible.json",
-          "sha256": "d8fa50ff05cd3b1225fd40e30245f3d97f004cebf24cefb81e37ac27f2dff8a3",
+          "sha256": "58d2e496c481d4304dcd06ec9c6d5c30b923d1a55c13e7b4b0eed13d41c3d413",
           "status": "UNSAT"
         }
       ],
