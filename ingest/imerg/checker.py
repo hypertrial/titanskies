@@ -1,0 +1,365 @@
+"""Exact IMERG accumulation checker (daily feasibility and monthly interval feasibility).
+
+Claim (see ``shared/imerg-contract-v1.json`` and ``docs/IMERG_VERIFICATION.md``):
+
+- Daily: for each grid cell, ``S`` is the exact sum of the 48 half-hourly
+  ``precipitationCal`` values, each converted exactly from float32
+  (``Fraction(float(np.float32(x)))`` is exact).  Against the published daily
+  accumulation ``D`` (converted the same way) the cell is feasible iff ``S``
+  lies in the closed float32 rounding interval of ``D``,
+  ``[nextafter(D, -inf), nextafter(D, +inf)]`` computed in float32 and then
+  converted exactly.  Any missing/nonfinite half-hour (``None`` at the grid
+  level, or a wrong-length / negative row at the cell level) makes the cell
+  unavailable -- never zero-filled.
+- Monthly: feasibility only, never exact equality.  With ``M`` the published
+  monthly value, feasible iff some ratio ``r`` in ``[1/5, 3]`` (the contract
+  calibration bounds) puts ``r * (sum of published daily values)`` within
+  ``M``'s float32 rounding interval.  A zero daily sum is feasible iff ``M``
+  rounds to 0 (0 lies in ``M``'s interval).
+
+No float diagnostics from the pilot (``research/pilot/imerg.py``) enter this
+module: every comparison is exact rational arithmetic on Fractions, and
+the Z3 encodings below export standalone SMT-LIB like the fire checker does.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
+from fractions import Fraction
+
+import numpy as np
+import z3
+
+from ingest.verification.core import SAT, UNKNOWN, UNSAT, run_solver, z3_real
+
+HALF_HOURS_PER_DAY = 48
+CALIBRATION_LO = Fraction(1, 5)
+CALIBRATION_HI = Fraction(3)
+DEFAULT_TIMEOUT_MS = 30_000
+
+
+def exact_fraction_from_float32(value: float) -> Fraction:
+    """Exact rational for ``value`` rounded to float32 (``Fraction(float(np.float32(x)))``)."""
+    with np.errstate(over="ignore", invalid="ignore"):
+        converted = np.float32(value)
+    if not bool(np.isfinite(converted)):
+        raise ValueError(f"nonfinite float32 value: {value!r}")
+    return Fraction(float(converted))
+
+
+def float32_interval(value: Fraction) -> tuple[Fraction, Fraction]:
+    """Closed float32 rounding interval of ``value`` as exact fractions.
+
+    ``value`` is first converted to float32 (exact when ``value`` already is an
+    exact float32 value, as produced by :func:`exact_fraction_from_float32` /
+    the reader), then the neighbouring float32 values are taken with
+    ``numpy.nextafter`` towards ``-inf`` / ``+inf`` and converted exactly.
+
+    Raises ``ValueError`` when the conversion or either neighbour is
+    nonfinite (e.g. the largest finite float32 has no finite successor).
+    """
+    try:
+        as_float = float(value)
+    except OverflowError as error:
+        raise ValueError(f"value is outside the float32 range: {value}") from error
+    base = exact_fraction_from_float32(as_float)
+    with np.errstate(over="ignore", invalid="ignore"):
+        base32 = np.float32(float(base))
+        lo32 = np.nextafter(base32, np.float32(-np.inf))
+        hi32 = np.nextafter(base32, np.float32(np.inf))
+    if not bool(np.isfinite(lo32)) or not bool(np.isfinite(hi32)):
+        raise ValueError(f"float32 rounding interval of {value} is unbounded")
+    return Fraction(float(lo32)), Fraction(float(hi32))
+
+
+@dataclass(frozen=True)
+class Z3Decision:
+    """One exported Z3 encoding and its outcome (mirrors the fire checker)."""
+
+    status: str
+    smtlib: str
+    detail: str = ""
+    solver_name: str | None = "z3"
+    solver_version: str | None = None
+
+
+@dataclass(frozen=True)
+class DailyCellResult:
+    """Outcome for one grid cell of the daily claim."""
+
+    status: str  # SAT (feasible), UNSAT (infeasible) or UNKNOWN (unavailable)
+    half_hours: tuple[Fraction | None, ...]
+    daily: Fraction | None
+    total: Fraction | None = None
+    interval_lo: Fraction | None = None
+    interval_hi: Fraction | None = None
+    reason: str = ""
+    cell_index: int | None = None
+
+    @property
+    def feasible(self) -> bool:
+        return self.status == SAT
+
+    @property
+    def infeasible(self) -> bool:
+        return self.status == UNSAT
+
+    @property
+    def unavailable(self) -> bool:
+        return self.status == UNKNOWN
+
+    @property
+    def exact_sum(self) -> Fraction | None:
+        return self.total
+
+
+@dataclass(frozen=True)
+class DailyGridResult:
+    """Aggregate daily outcome: per-cell results, counts, first counterexample."""
+
+    cells: tuple[DailyCellResult, ...]
+    z3: Z3Decision | None = None
+
+    @property
+    def feasible(self) -> int:
+        return sum(1 for cell in self.cells if cell.feasible)
+
+    @property
+    def infeasible(self) -> int:
+        return sum(1 for cell in self.cells if cell.infeasible)
+
+    @property
+    def unavailable(self) -> int:
+        return sum(1 for cell in self.cells if cell.unavailable)
+
+    @property
+    def total(self) -> int:
+        return len(self.cells)
+
+    @property
+    def counterexample(self) -> DailyCellResult | None:
+        """The first infeasible cell, in grid order."""
+        for cell in self.cells:
+            if cell.infeasible:
+                return cell
+        return None
+
+
+@dataclass(frozen=True)
+class MonthlyResult:
+    """Outcome for the monthly interval-feasibility claim."""
+
+    status: str  # SAT (feasible), UNSAT (infeasible) or UNKNOWN (unavailable)
+    sum_daily: Fraction | None
+    monthly: Fraction | None
+    interval_lo: Fraction | None = None
+    interval_hi: Fraction | None = None
+    calibration_lo: Fraction = CALIBRATION_LO
+    calibration_hi: Fraction = CALIBRATION_HI
+    reason: str = ""
+    z3_status: str | None = None
+    z3_smtlib: str = ""
+    z3_detail: str = ""
+
+    @property
+    def feasible(self) -> bool:
+        return self.status == SAT
+
+    @property
+    def infeasible(self) -> bool:
+        return self.status == UNSAT
+
+    @property
+    def unavailable(self) -> bool:
+        return self.status == UNKNOWN
+
+    @property
+    def achievable_lo(self) -> Fraction | None:
+        if self.sum_daily is None:
+            return None
+        return self.sum_daily * self.calibration_lo
+
+    @property
+    def achievable_hi(self) -> Fraction | None:
+        if self.sum_daily is None:
+            return None
+        return self.sum_daily * self.calibration_hi
+
+
+def check_daily_cell(half_hours: Sequence[Fraction], daily: Fraction) -> DailyCellResult:
+    """Decide one daily cell exactly.
+
+    ``half_hours`` are the cell's half-hourly ``precipitationCal`` values
+    already converted exactly from float32; ``daily`` is the published daily
+    accumulation converted the same way.  A row that is not exactly 48 values,
+    or contains a negative value (the pilot excluded negatives), is
+    unavailable, as is a negative ``daily``.
+    """
+    values: tuple[Fraction | None, ...] = tuple(half_hours)
+    if len(values) != HALF_HOURS_PER_DAY:
+        return DailyCellResult(
+            status=UNKNOWN,
+            half_hours=values,
+            daily=daily,
+            reason=f"expected {HALF_HOURS_PER_DAY} half-hourly values, got {len(values)}",
+        )
+    if any(value is None or value < 0 for value in values):
+        return DailyCellResult(status=UNKNOWN, half_hours=values, daily=daily, reason="negative half-hourly value")
+    if daily < 0:
+        return DailyCellResult(status=UNKNOWN, half_hours=values, daily=daily, reason="negative daily value")
+    total = sum((value for value in values if value is not None), Fraction(0))
+    try:
+        lo, hi = float32_interval(daily)
+    except ValueError as error:
+        return DailyCellResult(status=UNKNOWN, half_hours=values, daily=daily, total=total, reason=str(error))
+    status = SAT if lo <= total <= hi else UNSAT
+    return DailyCellResult(status=status, half_hours=values, daily=daily, total=total, interval_lo=lo, interval_hi=hi)
+
+
+def _grid_cells(
+    half_hourly: Sequence[Sequence[Fraction | None]],
+    daily: Sequence[Fraction | None],
+) -> list[tuple[tuple[Fraction | None, ...], Fraction | None]]:
+    """Normalise the two accepted ``half_hourly`` layouts to per-cell rows.
+
+    Cell-major (one 48-value row per daily cell) is preferred when both
+    layouts are shape-compatible; time-major (48 rows, one value per cell per
+    row, as produced by stacking granules) is accepted otherwise.  Rows of the
+    wrong length are kept so their cells count as unavailable rather than
+    raising.
+    """
+    rows = [tuple(row) for row in half_hourly]
+    daily_values = list(daily)
+    count = len(daily_values)
+    cell_major = len(rows) == count and all(len(row) == HALF_HOURS_PER_DAY for row in rows)
+    time_major = len(rows) == HALF_HOURS_PER_DAY and all(len(row) == count for row in rows)
+    if cell_major or len(rows) == count:
+        return [(rows[index], daily_values[index]) for index in range(count)]
+    if time_major:
+        return [(tuple(row[index] for row in rows), daily_values[index]) for index in range(count)]
+    if len(rows) == HALF_HOURS_PER_DAY:
+        return [
+            (
+                tuple(rows[step][index] if index < len(rows[step]) else None for step in range(HALF_HOURS_PER_DAY)),
+                daily_values[index],
+            )
+            for index in range(count)
+        ]
+    raise ValueError(f"half_hourly shape ({len(rows)} rows) does not match {count} daily cells or {HALF_HOURS_PER_DAY} half-hours")
+
+
+def check_daily_grid(
+    half_hourly: Sequence[Sequence[Fraction | None]],
+    daily: Sequence[Fraction | None],
+    *,
+    timeout_ms: int = DEFAULT_TIMEOUT_MS,
+) -> DailyGridResult:
+    """Decide every daily cell and encode the first counterexample in Z3.
+
+    ``half_hourly`` is either cell-major (one row of 48 values per cell) or
+    time-major (48 rows, one per half-hour, each holding one value per cell);
+    ``daily`` holds one published daily value per cell.  A ``None`` anywhere
+    in a cell (missing/nonfinite half-hour, never zero-filled) or a ``None``
+    daily value makes that cell unavailable.
+    """
+    cells: list[DailyCellResult] = []
+    for index, (row, daily_value) in enumerate(_grid_cells(half_hourly, daily)):
+        if daily_value is None or any(value is None for value in row):
+            present = sum(1 for value in row if value is not None)
+            cells.append(
+                DailyCellResult(
+                    status=UNKNOWN,
+                    half_hours=row,
+                    daily=daily_value,
+                    reason=f"missing half-hourly value(s): {present} of {len(row)} present",
+                    cell_index=index,
+                )
+            )
+            continue
+        complete = tuple(value for value in row if value is not None)
+        cells.append(replace(check_daily_cell(complete, daily_value), cell_index=index))
+    result = DailyGridResult(cells=tuple(cells))
+    counterexample = result.counterexample
+    if counterexample is not None:
+        result = replace(result, z3=z3_check_daily_cell(counterexample, timeout_ms=timeout_ms))
+    return result
+
+
+def check_monthly(
+    daily_values: Sequence[Fraction | None],
+    monthly: Fraction,
+    *,
+    calibration_lo: Fraction = CALIBRATION_LO,
+    calibration_hi: Fraction = CALIBRATION_HI,
+    timeout_ms: int = DEFAULT_TIMEOUT_MS,
+) -> MonthlyResult:
+    """Decide monthly interval feasibility (never exact equality).
+
+    Feasible iff some ratio ``r`` in ``[calibration_lo, calibration_hi]``
+    puts ``r * sum(daily_values)`` inside ``monthly``'s float32 rounding
+    interval.  Any missing (``None``) or negative daily value, or a negative
+    monthly value, is unavailable.  The exported Z3 encoding is attached.
+    """
+    if calibration_lo > calibration_hi:
+        raise ValueError("calibration lower bound exceeds upper bound")
+    values = tuple(daily_values)
+    base = MonthlyResult(
+        status=UNKNOWN,
+        sum_daily=None,
+        monthly=monthly,
+        calibration_lo=calibration_lo,
+        calibration_hi=calibration_hi,
+    )
+    if any(value is None for value in values):
+        return replace(base, reason="missing published daily value")
+    if any(value is not None and value < 0 for value in values) or monthly < 0:
+        return replace(base, reason="negative accumulation value")
+    sum_daily = sum((value for value in values if value is not None), Fraction(0))
+    try:
+        lo, hi = float32_interval(monthly)
+    except ValueError as error:
+        return replace(base, sum_daily=sum_daily, reason=str(error))
+    if sum_daily == 0:
+        feasible = lo <= 0 <= hi
+    else:
+        feasible = max(lo, sum_daily * calibration_lo) <= min(hi, sum_daily * calibration_hi)
+    decoded = replace(
+        base,
+        status=SAT if feasible else UNSAT,
+        sum_daily=sum_daily,
+        interval_lo=lo,
+        interval_hi=hi,
+    )
+    decision = z3_check_monthly(decoded, timeout_ms=timeout_ms)
+    return replace(decoded, z3_status=decision.status, z3_smtlib=decision.smtlib, z3_detail=decision.detail)
+
+
+def z3_check_daily_cell(cell: DailyCellResult, *, timeout_ms: int = DEFAULT_TIMEOUT_MS) -> Z3Decision:
+    """Encode one daily cell exactly: ``sum == S`` and ``lo <= sum <= hi``."""
+    if cell.total is None or cell.interval_lo is None or cell.interval_hi is None:
+        return Z3Decision(status=UNKNOWN, smtlib="", detail=cell.reason or "cell unavailable")
+    solver = z3.Solver()
+    total = z3.Real("sum")
+    solver.add(total == z3_real(cell.total))
+    solver.add(total >= z3_real(cell.interval_lo))
+    solver.add(total <= z3_real(cell.interval_hi))
+    smtlib = solver.to_smt2()
+    status, detail = run_solver(solver, timeout_ms)
+    return Z3Decision(status=status, smtlib=smtlib, detail=detail, solver_version=z3.get_version_string())
+
+
+def z3_check_monthly(result: MonthlyResult, *, timeout_ms: int = DEFAULT_TIMEOUT_MS) -> Z3Decision:
+    """Encode the monthly claim exactly: ``r`` in bounds and ``r * sum`` in ``M``'s interval."""
+    if result.sum_daily is None or result.interval_lo is None or result.interval_hi is None:
+        return Z3Decision(status=UNKNOWN, smtlib="", detail=result.reason or "monthly claim unavailable")
+    solver = z3.Solver()
+    ratio = z3.Real("ratio")
+    solver.add(ratio >= z3_real(result.calibration_lo))
+    solver.add(ratio <= z3_real(result.calibration_hi))
+    scaled = ratio * z3_real(result.sum_daily)
+    solver.add(scaled >= z3_real(result.interval_lo))
+    solver.add(scaled <= z3_real(result.interval_hi))
+    smtlib = solver.to_smt2()
+    status, detail = run_solver(solver, timeout_ms)
+    return Z3Decision(status=status, smtlib=smtlib, detail=detail, solver_version=z3.get_version_string())

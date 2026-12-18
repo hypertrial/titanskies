@@ -1,6 +1,6 @@
 # Hypertrial Make v0.1.0: https://github.com/hypertrial/standards/blob/v0.1.0/standards/make.md
 .DEFAULT_GOAL := help
-.PHONY: help setup build test lint format format-check typecheck check verify audit ci clean lean-setup lean-build lean-test
+.PHONY: help setup build test lint format format-check typecheck check verify audit ci clean lean-setup lean-build lean-test nasa-check
 
 PY := ./scripts/run_python.sh
 PY_SOURCES := ingest api scripts tests/python
@@ -17,10 +17,11 @@ help:
 	@echo '  format-check  ruff format --check on the same Python files. Fails on any difference.'
 	@echo '  typecheck     npm run typecheck (next typegen, tsc) and mypy. Python is typed with mypy; TypeScript with tsc.'
 	@echo '  check         format-check, lint, typecheck and test.'
-	@echo '  verify        Declared claims, all local: six reducer proofs and negative control (Z3), Lean aggregate-checker differential tests, committed synthetic demo evidence replay, public-release scan, gitleaks history scan.'
+	@echo '  verify        Declared claims, all local: six reducer proofs and negative control (Z3), Lean differential tests, NASA product checks and synthetic demo evidence, committed fire demo replay, public-release scan, gitleaks history scan.'
 	@echo '  lean-setup    Downloads the pinned Lean 4.35.0 release outside the repo (lean/setup.sh). Needs curl, tar and zstd (bsdtar fallback).'
-	@echo '  lean-build    lake build titanskies_lean in lean/. Writes lean/.lake only.'
+	@echo '  lean-build    lake build all Lean checkers (fire, Landsat, VIIRS, IMERG) in lean/. Writes lean/.lake only.'
 	@echo '  lean-test     lean-build, then pytest tests/python/fire/test_lean.py. Fails (never skips) without the Lean binary.'
+	@echo '  nasa-check    lean-build, then pytest Landsat/VIIRS/IMERG suites and synthetic NASA demo evidence check.'
 	@echo '  audit         npm audit --omit=dev at high severity. Needs npm registry access.'
 	@echo '  ci            build, check, verify and audit, each once. Local gate; no deploy, publish, containers or credentials.'
 	@echo '  clean         Removes .next, lint and test caches, tsbuildinfo, next-env.d.ts and __pycache__. Keeps node_modules, .venv, .cache (fetched fire data) and artifacts.'
@@ -34,10 +35,14 @@ lean-setup:
 	./lean/setup.sh
 
 lean-build:
-	cd lean && PATH="$${TITANSKIES_LEAN_ROOT:-/tmp/titanskies-lean-4.35.0}/bin:$$PATH" lake build titanskies_lean
+	cd lean && PATH="$${TITANSKIES_LEAN_ROOT:-/tmp/titanskies-lean-4.35.0}/bin:$$PATH" lake build titanskies_lean titanskies_landsat titanskies_viirs titanskies_imerg
 
 lean-test: lean-build
 	$(PY) -m pytest tests/python/fire/test_lean.py -q
+
+nasa-check: lean-build
+	$(PY) -m pytest tests/python/landsat tests/python/viirs tests/python/imerg -q
+	$(PY) scripts/generate_nasa_demo.py --check
 
 build:
 	npm run build
@@ -69,6 +74,7 @@ verify:
 	$(PY) scripts/fire.py prove
 	$(PY) scripts/fire.py prove --broken
 	$(MAKE) lean-test
+	$(MAKE) nasa-check
 	@for f in public/demo/fire/assets/*/evidence-*.json; do $(PY) scripts/fire.py replay "$$f" || exit 1; done
 
 audit:

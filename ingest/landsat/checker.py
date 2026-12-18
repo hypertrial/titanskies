@@ -1,0 +1,238 @@
+"""Landsat Collection 2 QA_PIXEL counting and cloud-cover consistency check.
+
+Bit definitions mirror the pilot diagnostics in
+``research/pilot/landsat.py`` exactly: bit 0 is fill (a pixel with bit 0
+unset is usable/``good``), bit 6 is the clear bit, and the expected-clear
+condition is bits 1 and 3 (dilated cloud and cloud) both unset. The
+claim checked here is the one in ``docs/research/nasa-promotion.md``:
+the fraction of usable pixels with the clear bit set, expressed as a
+percentage, agrees with the MTL ``CLOUD_COVER`` percentage inside the
+contract tolerance (percentage points, closed interval).
+
+Provenance gate (pilot rule, kept): a verified contradiction (UNSAT)
+requires supplier lineage. ``provenance`` must carry a non-empty string
+under one of :data:`SUPPLIER_CHECKSUM_KEYS`; a locally computed hash
+establishes future identity only and can never ground UNSAT here, so
+an otherwise-UNSAT result without a supplier checksum is forced to
+UNKNOWN (the exported SMT-LIB still encodes the contradiction).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from fractions import Fraction
+from typing import Any
+
+import numpy as np
+import z3
+
+from ingest.verification.core import ERROR, SAT, TIMEOUT, UNKNOWN, UNSAT, run_solver, z3_real
+
+__all__ = [
+    "ERROR",
+    "SAT",
+    "SUPPLIER_CHECKSUM_KEYS",
+    "TIMEOUT",
+    "UNKNOWN",
+    "UNSAT",
+    "CloudCoverResult",
+    "QaCounts",
+    "check_cloud_cover",
+    "count_qa",
+    "format_fraction",
+    "has_supplier_checksum",
+]
+
+# Provenance mapping keys accepted as a supplier (LandsatLook/STAC
+# checksum or supplier digest) lineage field. A bare ``sha256`` /
+# ``checksum`` key is deliberately NOT accepted: the caller must name
+# supplier lineage, because a locally computed hash is not supplier
+# provenance.
+SUPPLIER_CHECKSUM_KEYS: tuple[str, ...] = (
+    "supplier_checksum",
+    "supplier_checksum_sha256",
+    "supplier_sha256",
+    "supplier_digest",
+    "supplierSha256",
+    "landsatlook_checksum",
+    "stac_checksum",
+)
+
+
+def format_fraction(value: Fraction) -> str:
+    if value.denominator == 1:
+        return str(value.numerator)
+    return f"{value.numerator}/{value.denominator}"
+
+
+def has_supplier_checksum(provenance: Mapping[str, Any] | None) -> bool:
+    """True iff ``provenance`` carries a supplier checksum field holding a hex digest.
+
+    Accepted lengths are the MD5 (32), SHA-1 (40), and SHA-256 (64) hex digest
+    lengths; any other value under a supplier key does not verify provenance.
+    """
+    if provenance is None:
+        return False
+    for key in SUPPLIER_CHECKSUM_KEYS:
+        value = provenance.get(key)
+        if isinstance(value, str):
+            candidate = value.strip().lower()
+            if len(candidate) in (32, 40, 64) and all(c in "0123456789abcdef" for c in candidate):
+                return True
+    return False
+
+
+@dataclass(frozen=True)
+class QaCounts:
+    total: int
+    usable: int
+    fill: int
+    clear: int
+    dilated_cloud: int
+    cloud: int
+    cloud_or_dilated_cloud: int
+    clear_bit_mismatch: int
+
+    @property
+    def good(self) -> int:
+        return self.usable
+
+    @property
+    def clear_count(self) -> int:
+        return self.clear
+
+    @property
+    def clear_percent(self) -> Fraction | None:
+        if self.usable == 0:
+            return None
+        return Fraction(self.clear * 100, self.usable)
+
+
+def count_qa(qa: np.ndarray) -> QaCounts:
+    """Count QA_PIXEL bits using the pilot definitions exactly.
+
+    ``qa`` is cast to ``uint16`` as the pilot does, regardless of the
+    stored integer dtype. Counts are over the whole array (no shape or
+    grid requirement here; grid identity is a separate pilot check).
+    """
+    values = np.asarray(qa).astype(np.uint16)
+    good = (values & 1) == 0
+    clear_bit = (values & (1 << 6)) != 0
+    dilated_cloud = (values & (1 << 1)) != 0
+    cloud = (values & (1 << 3)) != 0
+    expect_clear = (values & ((1 << 1) | (1 << 3))) == 0
+    usable = int(np.count_nonzero(good))
+    return QaCounts(
+        total=int(values.size),
+        usable=usable,
+        fill=int(values.size - usable),
+        clear=int(np.count_nonzero(good & clear_bit)),
+        dilated_cloud=int(np.count_nonzero(good & dilated_cloud)),
+        cloud=int(np.count_nonzero(good & cloud)),
+        cloud_or_dilated_cloud=int(np.count_nonzero(good & (dilated_cloud | cloud))),
+        clear_bit_mismatch=int(np.count_nonzero(good & (clear_bit != expect_clear))),
+    )
+
+
+@dataclass(frozen=True)
+class CloudCoverResult:
+    status: str
+    detail: str
+    counts: QaCounts
+    smtlib: str
+    computed_percent: Fraction | None
+    reported: Fraction | None
+    tolerance: Fraction
+    solver_name: str | None
+    solver_version: str | None
+    provenance_verified: bool
+
+
+def check_cloud_cover(
+    counts: QaCounts,
+    reported: Fraction | None,
+    tolerance: Fraction,
+    provenance: Mapping[str, Any] | None = None,
+    *,
+    timeout_ms: int = 10000,
+) -> CloudCoverResult:
+    """Decide whether the clear percentage can agree with ``reported``.
+
+    Feasible (SAT) iff ``clear / usable * 100`` lies in the closed
+    interval ``[reported - tolerance, reported + tolerance]``.
+    ``usable == 0`` or ``reported is None`` is UNKNOWN. Without a
+    supplier checksum in ``provenance`` (see
+    :data:`SUPPLIER_CHECKSUM_KEYS`) the result can never be UNSAT: an
+    arithmetic contradiction is reported as UNKNOWN with the gate
+    named in ``detail``, while ``smtlib`` still exports the encoding.
+    """
+    if tolerance < 0:
+        raise ValueError(f"tolerance must be non-negative, got {format_fraction(tolerance)}")
+    computed = counts.clear_percent
+    verified = has_supplier_checksum(provenance)
+    if computed is None:
+        return CloudCoverResult(
+            status=UNKNOWN,
+            detail="usable pixel count is zero; clear percentage is undefined",
+            counts=counts,
+            smtlib="",
+            computed_percent=None,
+            reported=reported,
+            tolerance=tolerance,
+            solver_name=None,
+            solver_version=None,
+            provenance_verified=verified,
+        )
+    if reported is None:
+        return CloudCoverResult(
+            status=UNKNOWN,
+            detail="no reported CLOUD_COVER percentage was supplied",
+            counts=counts,
+            smtlib="",
+            computed_percent=computed,
+            reported=None,
+            tolerance=tolerance,
+            solver_name=None,
+            solver_version=None,
+            provenance_verified=verified,
+        )
+
+    solver = z3.Solver()
+    clear_percent = z3.Real("clear_percent")
+    solver.add(clear_percent == z3_real(computed))
+    solver.add(clear_percent >= z3_real(reported - tolerance))
+    solver.add(clear_percent <= z3_real(reported + tolerance))
+    smtlib = solver.to_smt2()
+    status, detail = run_solver(solver, timeout_ms)
+    version = z3.get_version_string()
+    if status == UNSAT and not verified:
+        return CloudCoverResult(
+            status=UNKNOWN,
+            detail=(
+                "arithmetic contradiction with the reported CLOUD_COVER, but the provenance gate "
+                "blocks a verified contradiction: no supplier checksum field (accepted keys: "
+                f"{', '.join(SUPPLIER_CHECKSUM_KEYS)}) was supplied; a locally computed hash "
+                "establishes future identity only"
+            ),
+            counts=counts,
+            smtlib=smtlib,
+            computed_percent=computed,
+            reported=reported,
+            tolerance=tolerance,
+            solver_name="z3",
+            solver_version=version,
+            provenance_verified=False,
+        )
+    return CloudCoverResult(
+        status=status,
+        detail=detail,
+        counts=counts,
+        smtlib=smtlib,
+        computed_percent=computed,
+        reported=reported,
+        tolerance=tolerance,
+        solver_name="z3",
+        solver_version=version,
+        provenance_verified=verified,
+    )

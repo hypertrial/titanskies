@@ -10,12 +10,13 @@ silent skip: callers and tests must build it first (`make lean-build`).
 
 from __future__ import annotations
 
-import math
 import os
 import shutil
 import subprocess
 from fractions import Fraction
 from pathlib import Path
+
+from ingest.verification.core import common_denominator, scaled_int
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LEAN_EXE_RELATIVE = Path("lean") / ".lake" / "build" / "bin" / "titanskies_lean"
@@ -43,19 +44,6 @@ def lean_binary() -> Path:
     )
 
 
-def _common_denominator(values: list[Fraction]) -> int:
-    denominator = 1
-    for value in values:
-        denominator = math.lcm(denominator, value.denominator)
-    return denominator
-
-
-def _scaled(value: Fraction, scale: int) -> int:
-    result = value * scale
-    assert result.denominator == 1, f"{value} is not integral at scale {scale}"
-    return result.numerator
-
-
 def build_lean_line(
     *,
     intervals: list[tuple[Fraction, Fraction]],
@@ -70,12 +58,12 @@ def build_lean_line(
         if checked[stat]:
             values.append(reported[stat])  # type: ignore[arg-type]
             values.append(tolerances.get(stat, Fraction(0)))
-    scale = _common_denominator(values)
+    scale = common_denominator(values)
 
     def scaled(stat: str) -> tuple[int, int]:
         if not checked[stat]:
             return (0, 0)
-        return (_scaled(reported[stat], scale), _scaled(tolerances.get(stat, Fraction(0)), scale))  # type: ignore[arg-type]
+        return (scaled_int(reported[stat], scale), scaled_int(tolerances.get(stat, Fraction(0)), scale))  # type: ignore[arg-type]
 
     min_value, min_tolerance = scaled("minimum")
     max_value, max_tolerance = scaled("maximum")
@@ -88,8 +76,8 @@ def build_lean_line(
         "1" if checked["mean"] else "0",
     ]
     for lo, hi in intervals:
-        tokens.append(str(_scaled(lo, scale)))
-        tokens.append(str(_scaled(hi, scale)))
+        tokens.append(str(scaled_int(lo, scale)))
+        tokens.append(str(scaled_int(hi, scale)))
     tokens.extend(
         [
             str(min_value),

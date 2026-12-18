@@ -9,7 +9,7 @@ import { brief, verdict, comparisonIssue, finding, labels, metric, outcomeLabels
 // Chicago 18. Check display text without transforming names, units or scientific data.
 const minor = new Set("a an the and but or nor for as at by down from in into like of off on onto over past per than to up upon via vs with".split(" "));
 const particles = new Set(["sign in", "log in", "sign up", "look up", "zoom in", "turn on", "turn off", "timed out"]);
-const spellings = new Map(["TitanSkies", "GOES", "NOAA", "ABI", "UTC", "JSON", "SMT", "LIB", "SHA", "FDCC", "L2", "MW", "K", "m²"]
+const spellings = new Map(["TitanSkies", "GitHub", "GOES", "NOAA", "ABI", "UTC", "JSON", "SMT", "LIB", "SHA", "FDCC", "L2", "MW", "K", "m²", "NASA", "VIIRS", "IMERG"]
   .map(word => [word.toLowerCase(), word]));
 
 function expectedTitle(title: string) {

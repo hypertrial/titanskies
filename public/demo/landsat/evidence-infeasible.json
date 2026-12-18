@@ -1,0 +1,61 @@
+{
+  "constraint": {
+    "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun clear_percent () Real)\n(assert\n (= clear_percent (/ 250.0 3.0)))\n(assert\n (>= clear_percent (/ 99.0 2.0)))\n(assert\n (<= clear_percent (/ 101.0 2.0)))\n(check-sat)\n"
+  },
+  "digest": "36fbe3ba53faefb1a6bb9ec2674b9b0b5bf33ed418285fefd169e93a854834af",
+  "explanation": "The clear percentage over usable QA_PIXEL pixels is 250/3 and the reported CLOUD_COVER is 50 within a tolerance of 1/2 percentage points; the solver result is UNSAT. Consistency is internal to the scene package and does not claim cloud-cover accuracy against the ground.",
+  "kind": "landsat-evidence",
+  "provenance": {
+    "acceptedSupplierChecksumKeys": [
+      "supplier_checksum",
+      "supplier_checksum_sha256",
+      "supplier_sha256",
+      "supplier_digest",
+      "supplierSha256",
+      "landsatlook_checksum",
+      "stac_checksum"
+    ],
+    "fields": {
+      "supplier_sha256": "e18c20ecd94b30a6e3d81f2ab3f01f434374d192ff096d16ebd0170f345b7d96",
+      "synthetic": true
+    },
+    "supplierChecksumVerified": true
+  },
+  "result": {
+    "computedPercent": "250/3",
+    "counts": {
+      "clear": 15,
+      "clearBitMismatch": 0,
+      "cloud": 3,
+      "cloudOrDilatedCloud": 3,
+      "dilatedCloud": 0,
+      "fill": 2,
+      "total": 20,
+      "usable": 18
+    },
+    "detail": "",
+    "reportedPercent": "50",
+    "status": "UNSAT",
+    "tolerancePercent": "1/2"
+  },
+  "schemaVersion": 1,
+  "solver": {
+    "detail": "",
+    "name": "z3",
+    "result": "UNSAT",
+    "version": "4.14.1"
+  },
+  "source": {
+    "description": "SyntheticQA_PIXEL_like array defined in scripts/generate_nasa_demo.py",
+    "sceneId": "synthetic-landsat-demo",
+    "synthetic": true
+  },
+  "validator": {
+    "contractContentSha256": "abae78c71a7628d688248b4be68e9c5294f18ed6969127696eb43d91203b8452",
+    "contractVersion": "landsat/v1",
+    "gitRevision": "synthetic-demo",
+    "interpretationId": "landsat-qa-v1",
+    "interpretationVersion": 1,
+    "ruleSetVersion": "landsat-qa-1"
+  }
+}

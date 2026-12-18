@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hypertrial/product-contract-v1",
+  "title": "TitanSkies promoted-product contract v1",
+  "description": "Required shape for every promoted product contract. Each product ships one concrete instance (for example shared/fire-contract-v1.json); ingest.verification.core.contract_content_sha256 hashes the concrete instance.",
+  "type": "object",
+  "required": ["version", "productId", "datasetName", "interpretation", "validation", "verification"],
+  "properties": {
+    "version": {"type": "string", "description": "Contract version string recorded on evidence records."},
+    "productId": {"type": "string", "description": "Stable product identifier (NASA short name or collection id)."},
+    "datasetName": {"type": "string", "description": "Provider dataset or collection name."},
+    "interpretation": {
+      "type": "object",
+      "required": ["id", "version", "basis"],
+      "properties": {
+        "id": {"type": "string"},
+        "version": {"type": "integer"},
+        "basis": {"type": "string", "description": "Provider guide or ATBD version the interpretation follows, pinned."}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["ruleSetVersion"],
+      "properties": {
+        "ruleSetVersion": {"description": "Verbatim into sealed evidence validator records."}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["solver"],
+      "properties": {
+        "solver": {"const": "z3"},
+        "regression": {
+          "type": "object",
+          "description": "Optional SHA-pinned regression input (source hash, identifiers).",
+          "properties": {"sha256": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

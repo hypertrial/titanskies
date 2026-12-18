@@ -1,6 +1,7 @@
 "use client";
 
 import { BrandCredit } from "@/components/BrandCredit";
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { useFireDashboard } from "@/data/fire/useFireDashboard";
@@ -14,6 +15,8 @@ import { FeaturedEvidence } from "./FeaturedEvidence";
 import { capital, comparisonIssue, coverageCounts, clock, day, dateTime, finding, formatPair, labels, metric, quantities, recent, slot, statistics, units } from "./presentation";
 
 type Dashboard = ReturnType<typeof useFireDashboard>;
+
+const titanskiesRepo = "https://github.com/hypertrial/titanskies";
 
 function Summary({ data, example }: { data: Dashboard; example: FeaturedExample | null }) {
   const overview = data.overview;
@@ -189,21 +192,27 @@ export function FireExplorer() {
   const policy = manifest?.product.interpretation ?? "unknown";
   const latest = overview?.rows[0]?.[0];
   const paused = status?.outcome === "paused";
+  const freshnessLabel = !manifest
+    ? data.error ? "Unable to Load Scans" : "Connecting…"
+    : data.demo ? "Simulated Data"
+    : paused ? "Updates Paused"
+    : data.stale ? "Stale Data"
+    : latest ? "Latest Scan" : "Awaiting Scans";
 
   return <main className="fire-explorer" aria-label="Satellite Data Verification">
     <div className="fire-page">
       <header className="masthead">
-        <div className="brand">
+        <Link href="/" prefetch={false} className="brand">
+          <Image priority src="/brand/logo-icon.png" width={38} height={38} alt="" />
           <strong>TitanSkies <BrandCredit /></strong>
-          {manifest && <p>{data.demo
-            ? "This demo simulates fire data from NOAA’s GOES-19 weather satellite."
-            : "We check public fire data from NOAA’s GOES-19 weather satellite."}</p>}
-        </div>
+        </Link>
         <div className="freshness" role="status" data-caution={paused || data.stale || data.demo || !latest || !!data.error}>
-          {!manifest ? (data.error ? "Unable to Load Scans" : "Connecting…") : data.demo ? "Simulated Data" : paused ? "Updates Paused" : data.stale ? "Stale Data" : latest ? "Latest Scan" : "Awaiting Scans"}
-          {latest ? " · " + dateTime(latest) : ""}{status?.outcome === "recovering" ? " · Restoring History" : ""}
+          {freshnessLabel}{status?.outcome === "recovering" ? " · Restoring History" : ""}
         </div>
       </header>
+      {manifest && <p className="edition-label">{data.demo
+        ? "This demo simulates fire data from NOAA’s GOES-19 weather satellite."
+        : "We check public fire data from NOAA’s GOES-19 weather satellite."}</p>}
       {manifest && policy !== FIRE_INTERPRETATION && <p className="notice" role="status">These results use a different interpretation policy ({policy}). The current policy is {FIRE_INTERPRETATION}.</p>}
       {paused && <p className="notice" role="status">Updates are paused. {data.stale ? "The latest scan is stale." : "Showing the last publication."}</p>}
       {status?.outcome === "partial" && <p className="notice" role="status">Some scans could not be processed. The last available results are shown.</p>}
@@ -227,9 +236,22 @@ export function FireExplorer() {
         <section id="scan-explorer" aria-label="Scan Explorer" className="result-panel" hidden={panel !== "explore"}>
           {panel === "explore" && <ScanExplorer data={data} />}
         </section>
+        <div className="source-line">
+          <div>
+            <strong>Scan Window</strong>
+            <span>{latest ? `Last 48 Hours · Window Ending ${dateTime(latest)}` : "Last 48 Hours"}</span>
+          </div>
+          <div>
+            <strong>Last Checked · {freshnessLabel}</strong>
+            <span>{latest ? dateTime(latest) : "Awaiting Scans"}</span>
+          </div>
+        </div>
       </>}
       <footer className="fire-footer">
-        <Link href="/scans/goes-19/2026-05-25/093618" prefetch={false}>Inspect the May 25, 2026 Scan</Link>
+        <nav aria-label="Footer">
+          <Link href="/scans/goes-19/2026-05-25/093618" prefetch={false}>Inspect the May 25, 2026 Scan</Link>
+          <a href={titanskiesRepo}>GitHub</a>
+        </nav>
         {manifest && panel && <p>{data.demo ? "Simulated Fire Observations" : "Preliminary NOAA GOES-19 Fire Observations"} · {manifest.version === "fire/v2" ? "Updated Hourly" : "Five-Minute Scans"}</p>}
         <a href="https://www.hypertrial.ai/">TitanSkies by Hypertrial Labs</a>
       </footer>

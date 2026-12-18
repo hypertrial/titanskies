@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
@@ -12,14 +11,11 @@ from ingest.fire.observations import ReportedStats, ScanObservation
 from ingest.fire.policies import FireContract, format_fraction
 from ingest.fire.validation import FAIL, ValidationReport
 from ingest.fire.verification import ERROR, SAT, TIMEOUT, UNKNOWN, UNSAT, ConsistencyResult, run_solver
+from ingest.verification.core import canonical_json_bytes, seal_record, validator_record
 
 EVIDENCE_SCHEMA_VERSION = 1
 MAX_PIXELS_IN_EVIDENCE = 200
 VERIFICATION_RULE_ID = "FIRE-VER-001-observation-consistency"
-
-
-def canonical_json_bytes(payload: Any) -> bytes:
-    return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
 def _fraction_text(value: Fraction | None) -> str | None:
@@ -90,21 +86,19 @@ def _base_record(observation: ScanObservation, contract: FireContract, git_revis
             "height": observation.height,
             "width": observation.width,
         },
-        "validator": {
-            "gitRevision": git_revision,
-            "contractVersion": contract.version,
-            "contractContentSha256": contract.content_sha256,
-            "interpretationId": contract.policy.policy_id,
-            "interpretationVersion": contract.policy.version,
-            "ruleSetVersion": contract.raw["validation"]["ruleSetVersion"],
-        },
+        "validator": validator_record(
+            git_revision=git_revision,
+            contract_version=contract.version,
+            contract_content_sha256_value=contract.content_sha256,
+            interpretation_id=contract.policy.policy_id,
+            interpretation_version=contract.policy.version,
+            rule_set_version=contract.raw["validation"]["ruleSetVersion"],
+        ),
     }
 
 
 def _finish(record: dict[str, Any]) -> dict[str, Any]:
-    record.pop("digest", None)
-    record["digest"] = hashlib.sha256(canonical_json_bytes(record)).hexdigest()
-    return record
+    return seal_record(record)
 
 
 def _verification_explanation(result: ConsistencyResult, observation: ScanObservation) -> str:

@@ -5,3 +5,9 @@ lean_lib Titanskies where
 @[default_target]
 lean_exe titanskies_lean where
   root := `Main
+lean_exe titanskies_landsat where
+  root := `LandsatMain
+lean_exe titanskies_viirs where
+  root := `ViirsMain
+lean_exe titanskies_imerg where
+  root := `ImergMain

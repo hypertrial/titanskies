@@ -1,0 +1,39 @@
+{
+  "version": "landsat/v1",
+  "contractVersion": 1,
+  "productId": "LANDSAT-C2-L2-SR",
+  "datasetName": "landsat-c2l2-sr",
+  "product": {
+    "id": "LANDSAT-C2-L2-SR",
+    "title": "Landsat Collection 2 Level-2 Surface Reflectance",
+    "datasetName": "landsat-c2l2-sr"
+  },
+  "interpretation": {
+    "id": "landsat-qa-v1",
+    "version": 1,
+    "basis": "USGS Landsat Collection 2 QA_PIXEL guide, version pinned as landsat-qa-v1: bit 0 fill, bit 1 dilated cloud, bit 3 cloud, bit 6 clear. Usable pixels are non-fill pixels; the clear percentage is over usable pixels in the same scene grid with no resampling, and the clear bit should agree with cloud and dilated cloud both being unset."
+  },
+  "validation": {
+    "ruleSetVersion": "landsat-qa-1"
+  },
+  "verification": {
+    "solver": "z3"
+  },
+  "claim": {
+    "cloudCoverTolerancePercent": "1/2",
+    "toleranceBasis": "TitanSkies-defined allowance in percentage points, wider than the printing rounding of CLOUD_COVER: the metadata percentage and the QA clear-bit fraction are related but not identical quantities."
+  },
+  "namespace": {
+    "manifests": "landsat/manifests",
+    "assets": "landsat/assets",
+    "latest": "landsat/latest.json",
+    "status": "landsat/status.json"
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  }
+}

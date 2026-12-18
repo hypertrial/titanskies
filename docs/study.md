@@ -104,8 +104,33 @@ noted above, replay uses the same Z3 that produced the record.
 The public confirmation surface is exactly: `ingest/fire/`, `scripts/fire.py`,
 `shared/fire-contract-v1.json` and `shared/fire-contract-v2.json`,
 `tests/python/fire/`, `docs/FIRE_VERIFICATION.md`, this study, `docs/lean.md`, and
-`public/demo/fire/`. Everything under `docs/research/` — studies, caches, reports
+`public/demo/fire/`. The promoted NASA products add `ingest/verification/`,
+`ingest/landsat/`, `ingest/viirs/`, `ingest/imerg/`, their
+`shared/*-contract-v1.json` contracts, `tests/python/landsat|viirs|imerg/`,
+`scripts/generate_nasa_demo.py`, and synthetic demo evidence under
+`public/demo/<product>/` (listed in `public/demo/nasa/manifest.json`); those
+demo records are synthetic demonstrations, not live publications. Everything under `docs/research/` — studies, caches, reports
 and live evidence — is local-only: it is excluded from Git, is not imported as
 public confirmation, and no research data is committed. The private
 `titanskies-vercel` wrapper that builds the hosted dashboard is outside this
 repository and outside this study; pushing here does not deploy it.
+
+### Promotion Checklist for NASA Products
+
+A local research product (IMERG, VIIRS fire, Landsat — see
+`docs/research/nasa-promotion.md`) joins the public surface only when all of
+these hold:
+
+1. Its claim spec names the published statistic and the pixels it must agree
+   with, including every rounding, clipping, or calibration allowance.
+2. The claim is decided by exact arithmetic (scaled integers or `Fraction`),
+   with the Z3 encoding and an executable Lean checker deciding the same
+   concrete claim.
+3. Evidence is sealed JSON with source SHA-256, contract content hash, and
+   validator revision, replayable offline from stored SMT-LIB.
+4. A frozen contract (version plus content hash) names discovery and
+   confirmation populations before outcomes are inspected.
+5. Synthetic fixtures exercise feasible, infeasible, and boundary cases in
+   tests that run under `make verify` with no account and no private data.
+6. At least 80 percent of target units were processed, with blocked,
+   pending, and quarantined units accounted for separately.

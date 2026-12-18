@@ -1,0 +1,64 @@
+{
+  "generatedBy": "scripts/generate_nasa_demo.py",
+  "products": [
+    {
+      "contractContentSha256": "abae78c71a7628d688248b4be68e9c5294f18ed6969127696eb43d91203b8452",
+      "contractVersion": "landsat/v1",
+      "evidence": [
+        {
+          "kind": "landsat-evidence",
+          "path": "demo/landsat/evidence-feasible.json",
+          "sha256": "371b603bbe52353d21ab4c36d44b50d5a6527df4b5f00007ac07596d822cc836",
+          "status": "SAT"
+        },
+        {
+          "kind": "landsat-evidence",
+          "path": "demo/landsat/evidence-infeasible.json",
+          "sha256": "d8fa50ff05cd3b1225fd40e30245f3d97f004cebf24cefb81e37ac27f2dff8a3",
+          "status": "UNSAT"
+        }
+      ],
+      "id": "landsat"
+    },
+    {
+      "contractContentSha256": "a18f195a55f6f0d7adf9173bf95c1bf13db7f942ef6743e14add4944b5691888",
+      "contractVersion": "viirs/v1",
+      "evidence": [
+        {
+          "kind": "viirs-evidence",
+          "path": "demo/viirs/evidence-feasible.json",
+          "sha256": "d850443295fc7ec559049e230854e0f6041ef9e20b889739cc570aa8e9224315",
+          "status": "SAT"
+        },
+        {
+          "kind": "viirs-evidence",
+          "path": "demo/viirs/evidence-infeasible.json",
+          "sha256": "a5881c875a0f35f888070c59dfaf03c1a09761c541f251b7711cbcfc4c14579c",
+          "status": "UNSAT"
+        }
+      ],
+      "id": "viirs"
+    },
+    {
+      "contractContentSha256": "931300532e0cdfeece0446b3da8d7653a1ea18f46269bc2649ad031d11f36c94",
+      "contractVersion": "imerg/v1",
+      "evidence": [
+        {
+          "kind": "imerg-evidence",
+          "path": "demo/imerg/evidence-daily-counterexample.json",
+          "sha256": "7bf47674bcf65bc68b73e831f8ef2a779e06bdae14f8dd6a3e8c06ec09d00060",
+          "status": "UNSAT"
+        },
+        {
+          "kind": "imerg-evidence",
+          "path": "demo/imerg/evidence-monthly-counterexample.json",
+          "sha256": "af880d7933c50c8c4dae6a68bb981fcd8485ba34620099d5bc1bb50fd471ba40",
+          "status": "UNSAT"
+        }
+      ],
+      "id": "imerg"
+    }
+  ],
+  "schemaVersion": 1,
+  "synthetic": true
+}

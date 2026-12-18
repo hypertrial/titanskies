@@ -96,18 +96,19 @@ Run `make help` for this project's commands and prerequisites.
 | --- | --- |
 | `make setup` | `npm ci`, `uv sync --frozen --all-extras` |
 | `make build` | `npm run build` |
-| `make test` | `lake build titanskies_lean`, `npm test`, `pytest tests/python` |
+| `make test` | `lake build` (all Lean checkers), `npm test`, `pytest tests/python` |
 | `make lint` | `npx eslint .`, `ruff check` |
 | `make format` | `ruff format` on Python sources. No JavaScript formatter is configured. |
 | `make format-check` | `ruff format --check` on the same sources |
 | `make typecheck` | `npm run typecheck`, `mypy` |
 | `make check` | format-check, lint, typecheck and test |
-| `make verify` | `npm run check:public`, `gitleaks git`, `fire.py prove`, `fire.py prove --broken`, Lean aggregate-checker differential tests, replay of the committed synthetic evidence |
+| `make verify` | `npm run check:public`, `gitleaks git`, `fire.py prove`, `fire.py prove --broken`, Lean differential tests, NASA product checks (`make nasa-check`), replay of the committed synthetic evidence |
+| `make nasa-check` | `pytest tests/python/landsat tests/python/viirs tests/python/imerg`, synthetic NASA demo evidence check |
 | `make audit` | `npm run audit:prod`, which needs npm registry access |
 | `make ci` | build, check, verify and audit, each once |
 | `make clean` | Removes Next.js, lint, test and Python caches. Keeps `node_modules`, `.venv`, `.cache` (fetched data) and `artifacts/`. |
 
-`make verify` checks five declared claims, all locally and without network access. The reducer obligations hold under Z3, and the broken control produces counterexamples. The Lean checker re-decides the aggregate feasibility claim on synthetic quantities and agrees with the Python checker. Each committed synthetic evidence record replays with a matching digest, and re-solves its SMT-LIB query where it has one. The public tree contains no credentials or local deployment state, and the git history has no gitleaks findings. It does not establish that any satellite file or fire is correct. Consistency is not ground truth. `gitleaks` and Lean 4.35.0 (elan or `make lean-setup`) must be on `PATH`, or `make verify` fails.
+`make verify` checks six declared claims, all locally and without network access. The reducer obligations hold under Z3, and the broken control produces counterexamples. The Lean checkers re-decide their products' claims on synthetic inputs and agree with the Python checkers. The NASA product suites (Landsat, VIIRS fire, IMERG) pass and their committed synthetic demo evidence verifies. Each committed synthetic fire evidence record replays with a matching digest, and re-solves its SMT-LIB query where it has one. The public tree contains no credentials or local deployment state, and the git history has no gitleaks findings. It does not establish that any satellite file or fire is correct. Consistency is not ground truth. `gitleaks` and Lean 4.35.0 (elan or `make lean-setup`) must be on `PATH`, or `make verify` fails.
 
 Not run by `make`: Playwright end-to-end tests, Docker and Compose smokes, the research suite, live `fetch` and `backfill`, the regression file test (it needs a live download), and release verification. Hosted Heavy and release workflows cover these. `scripts/verify-demo` rewrites tracked demo files, so it stays out of `verify`.
 

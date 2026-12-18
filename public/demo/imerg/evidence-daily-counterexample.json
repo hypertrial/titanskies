@@ -1,0 +1,106 @@
+{
+  "assumptions": {
+    "basis": "NASA GPM IMERG Final Run V07 (V07B granules) as used by the February 2024 pilot in research/pilot/imerg.py and research/pilot/catalog.py, following the V07 Technical Documentation (TDOC) documentation set for the Final Run: half-hourly Grid/precipitationCal rates, embedded CF times inside the named granule intervals, published daily accumulations, and gauge calibration applied only at monthly scale with documented ratio bounds 0.2 to 3.",
+    "field": "precipitationCal",
+    "halfHoursPerDay": 48,
+    "interpretation": "imerg-v07-v1"
+  },
+  "cellIndex": 1,
+  "constraint": {
+    "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun sum () Real)\n(assert\n (= sum (/ 24.0 5.0)))\n(assert\n (>= sum (/ 12976127.0 131072.0)))\n(assert\n (<= sum (/ 12976129.0 131072.0)))\n(check-sat)\n"
+  },
+  "counts": {
+    "feasible": 1,
+    "infeasible": 1,
+    "total": 2,
+    "unavailable": 0
+  },
+  "daily": "99",
+  "digest": "673c5a98469843e3c11c80ff6ea1da203f35efeb6be4e60863b27e7ae456f161",
+  "explanation": "The exact sum of the 48 half-hourly precipitationCal values in this cell lies outside the float32 rounding interval of the published daily accumulation. This is an internal inconsistency between the provider's own half-hourly and daily granules; it does not establish rainfall accuracy or inaccuracy against the ground.",
+  "findingKind": "daily",
+  "halfHours": [
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10",
+    "1/10"
+  ],
+  "interval": [
+    "12976127/131072",
+    "12976129/131072"
+  ],
+  "kind": "imerg-evidence",
+  "product": {
+    "datasetName": "GPM_3IMERGDF",
+    "id": "GPM_3IMERG",
+    "title": "IMERG Final Run V07"
+  },
+  "rule": {
+    "id": "IMERG-DAILY-001-float32-accumulation",
+    "status": "UNSAT"
+  },
+  "schemaVersion": 1,
+  "solver": {
+    "detail": "",
+    "name": "z3",
+    "result": "UNSAT",
+    "version": "4.14.1"
+  },
+  "source": {
+    "description": "Synthetic IMERG-like grids defined in scripts/generate_nasa_demo.py",
+    "synthetic": true
+  },
+  "sum": "24/5",
+  "validator": {
+    "contractContentSha256": "931300532e0cdfeece0446b3da8d7653a1ea18f46269bc2649ad031d11f36c94",
+    "contractVersion": "imerg/v1",
+    "gitRevision": "synthetic-demo",
+    "interpretationId": "imerg-v07-v1",
+    "interpretationVersion": 1,
+    "ruleSetVersion": 1
+  }
+}

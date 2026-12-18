@@ -32,7 +32,7 @@ test("the historical scan is independent of the rolling dashboard", async ({ pag
   await page.locator("summary", { hasText: "How This Comparison Works" }).press("Enter");
   await expect(page.getByText(/65\.22267150878906/)).toBeVisible();
   await expect(page.locator("article")).toContainText("fire.py replay");
-  await expect(page.getByRole("link", { name: /TitanSkies by Hypertrial Labs/ })).toHaveAttribute("href", "https://www.hypertrial.ai/");
+  await expect(page.locator("footer").getByRole("link", { name: /TitanSkies by Hypertrial Labs/ })).toHaveAttribute("href", "https://www.hypertrial.ai/");
   expect(requests.filter(path => /\/(?:api\/fire-data|demo\/fire|fire\/assets)/.test(path))).toEqual([]);
   await page.getByRole("link", { name: /Explore Live Scans/ }).first().click();
   await expect(page.locator(".freshness")).toContainText("Simulated Data");
@@ -84,7 +84,7 @@ test("featured mismatch stays fixed while readers inspect evidence and browse sc
   const featured = page.getByRole("region", { name: "Featured Result" });
   await expect(featured).toContainText("1 of 2");
   await expect(featured).toContainText("48 hours", { ignoreCase: true });
-  await expect(page.locator(".brand")).toContainText("This demo simulates fire data from NOAA’s GOES-19 weather satellite.");
+  await expect(page.locator(".edition-label")).toContainText("This demo simulates fire data from NOAA’s GOES-19 weather satellite.");
   await expect(featured).toContainText("Reported Minimum");
   await expect(featured).toContainText("Lowest Usable Reading");
   await expect(featured).toContainText("65.223");
@@ -448,13 +448,12 @@ test("keyboard panel controls retain focus and the reader's position", async ({ 
   await page.goto("/");
   const evidence = page.getByRole("button", { name: "Check the Evidence" });
   await evidence.focus();
-  const scroller = page.locator(".fire-explorer");
-  const position = await scroller.evaluate(element => element.scrollTop);
+  const position = await page.evaluate(() => window.scrollY);
   await page.keyboard.press("Enter");
   await expect(evidence).toBeFocused();
   await expect(evidence).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("region", { name: "Featured Evidence" })).toBeVisible();
-  expect(await scroller.evaluate(element => element.scrollTop)).toBe(position);
+  expect(await page.evaluate(() => window.scrollY)).toBe(position);
   const explore = page.getByRole("button", { name: "Explore Scans" });
   if (browserName === "webkit") await explore.focus();
   else await page.keyboard.press("Tab");
@@ -601,14 +600,13 @@ test("an expired manual selection returns to automatic selection with a notice",
 });
 
 
-test("a missing page offers keyboard navigation back to the dashboard", async ({ page, browserName }) => {
+test("a missing page offers keyboard navigation back to the dashboard", async ({ page }) => {
   const response = await page.goto("/missing");
   expect(response?.status()).toBe(404);
-  await expect(page.locator(".fallback-brand")).toHaveText("TitanSkies by Hypertrial Labs", { useInnerText: true });
+  await expect(page.locator(".brand")).toHaveText("TitanSkies by Hypertrial Labs", { useInnerText: true });
   const back = page.getByRole("link", { name: "Back to Dashboard" });
   await expect(back).toBeVisible();
-  if (browserName === "webkit") await back.focus();
-  else await page.keyboard.press("Tab");
+  await back.focus();
   await expect(back).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/$/);

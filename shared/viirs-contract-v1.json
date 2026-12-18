@@ -1,0 +1,61 @@
+{
+  "version": "viirs/v1",
+  "contractVersion": 1,
+  "productId": "VNP14IMG/VJ114IMG",
+  "datasetName": "VIIRS-C2-AF375",
+  "product": {
+    "id": "VNP14IMG/VJ114IMG",
+    "title": "VIIRS 375 m Active Fire (Collection 2)",
+    "datasetName": "VIIRS-C2-AF375"
+  },
+  "interpretation": {
+    "id": "viirs-af375-v1",
+    "version": 1,
+    "basis": "VIIRS C2 AF-375m User Guide 1.0 (VIIRS_C2_AF-375m_User_Guide_1.0.pdf, pinned in research/pilot/study.py SOURCES['viirs']). Grounded in the pilot reader research/pilot/viirs.py: the active-fire mask is `fire_mask` (fallback `FireMask`), record indices are `FP_line`/`FP_sample`, and per-record fire radiative power is `FP_power`. The pilot treats mask classes 7, 8 and 9 as the fire classes (its `fire_class_7_9` diagnostic); day/night and confidence classes are kept as separate per-class populations and are never merged. FRP is the `FP_power` field the pilot reads (`viirs.power` rule); the pilot parses no published FRP minimum/maximum/mean/sum variable, so no such published aggregate is part of the grounded claim (see claim). The pilot also leaves the record index base unconfirmed (both 0 and 1 are reported as diagnostics), so a caller must pin `index_base` explicitly instead of the checker guessing.",
+    "activeMaskClasses": [
+      7,
+      8,
+      9
+    ],
+    "maskVariable": "fire_mask",
+    "maskVariableFallback": "FireMask",
+    "recordLineVariable": "FP_line",
+    "recordSampleVariable": "FP_sample",
+    "frpVariable": "FP_power"
+  },
+  "validation": {
+    "ruleSetVersion": "viirs-rules-1",
+    "rules": [
+      "VIIRS-VAL-001-mask-and-record-fields-present",
+      "VIIRS-VAL-002-mask-is-two-dimensional",
+      "VIIRS-VAL-003-record-index-shape-agreement",
+      "VIIRS-VAL-004-record-indexes-in-bounds-under-pinned-base",
+      "VIIRS-VAL-005-frp-finite-and-size-agreement"
+    ]
+  },
+  "verification": {
+    "solver": "z3",
+    "solverTimeoutSeconds": 30
+  },
+  "claim": {
+    "counts": "For each active mask class c in [7, 8, 9] separately, the number of mask pixels of class c equals the number of fire records whose pinned-base (FP_line, FP_sample) index maps to a pixel of class c (exact integers).",
+    "frpSum": "The exact Fraction sum of `FP_power` over all fire records equals the exact Fraction sum of `FP_power` over the records that map (under the pinned base) to active-fire mask pixels. `FP_power` values are float32: Fraction(float(np.float32(x))) is exact, and sums use exact Fraction arithmetic with no float accumulation.",
+    "frpRounding": "The grounded internal claim above is exact and carries no tolerance. Only a caller-supplied reported FRP sum (which the pilot reader does not parse from the granule, so the reader never supplies one) may be checked, and then only inside a closed interval of half a float32 unit in the last place at the reported magnitude (Fraction(1, 2**150) when the reported sum is zero). Reported counts, when supplied, must match exactly.",
+    "publishedFrpStatistics": "None. The pilot parses no published FRP minimum, maximum, mean or sum variable, so published-statistic agreement for those quantities is not claimed; per-record FRP minimum/maximum/mean are reported as diagnostic aggregates only, mirroring the pilot `viirs.power` diagnostics.",
+    "indexIntegrity": "Record index bounds and record-to-active-pixel mapping are validation/integrity checks, not UNSAT claims: an out-of-bounds record, a missing field, a shape mismatch, a nonfinite FRP value, an unpinned index base, or an empty active/record population makes the result UNKNOWN, never UNSAT.",
+    "overlap": "Overlap with GOES (research/pilot/overlap.py) is a sensitivity diagnostic only and is never contradiction evidence for either product."
+  },
+  "namespace": {
+    "manifests": "viirs/manifests",
+    "assets": "viirs/assets",
+    "latest": "viirs/latest.json",
+    "status": "viirs/status.json"
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  }
+}

@@ -1,6 +1,7 @@
 import { BrandCredit } from "@/components/BrandCredit";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import Image from "next/image";
 import Link from "next/link";
 import contract from "@/../shared/fire-contract-v1.json";
 import "./historic.css";
@@ -28,11 +29,11 @@ done`;
 export default function HistoricScan() {
   return (
     <main className="historic">
-      <header className="historic-header">
-        <div className="historic-brand">
-          <Link href="/" prefetch={false}>TitanSkies</Link>{" "}
-          <BrandCredit />
-        </div>
+      <header className="masthead">
+        <Link href="/" prefetch={false} className="brand">
+          <Image priority src="/brand/logo-icon.png" width={38} height={38} alt="" />
+          <strong>TitanSkies <BrandCredit /></strong>
+        </Link>
         <Link href="/" prefetch={false}>
           Explore Live Scans
         </Link>
@@ -181,9 +182,12 @@ scripts/run_python.sh scripts/count_power_minima.py .cache/fire/may-2026/report.
           </p>
         </section>
       </article>
-      <footer>
+      <footer className="fire-footer">
+        <nav aria-label="Footer">
+          <Link href="/" prefetch={false}>Explore Live Scans</Link>
+          <a href={repository}>GitHub</a>
+        </nav>
         <a href="https://www.hypertrial.ai/">TitanSkies by Hypertrial Labs</a>
-        <Link href="/" prefetch={false}>Explore Live Scans</Link>
       </footer>
     </main>
   );

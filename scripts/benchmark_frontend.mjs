@@ -75,10 +75,9 @@ async function sample(page, label, durationMs = 2500, interaction = null) {
 
 async function scrollResults(page) {
   await page.evaluate(async () => {
-    const scroller = document.querySelector(".fire-explorer");
-    if (!scroller) throw new Error("fire explorer scroller not found");
+    if (!document.querySelector(".fire-explorer")) throw new Error("fire explorer scroller not found");
     for (let step = 0; step < 6; step += 1) {
-      scroller.scrollTop += 220;
+      window.scrollBy(0, 220);
       await new Promise((resolve) => setTimeout(resolve, 120));
     }
   });

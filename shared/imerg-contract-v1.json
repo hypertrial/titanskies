@@ -1,0 +1,52 @@
+{
+  "version": "imerg/v1",
+  "contractVersion": 1,
+  "productId": "GPM_3IMERG",
+  "datasetName": "GPM_3IMERGDF",
+  "product": {
+    "id": "GPM_3IMERG",
+    "title": "IMERG Final Run V07",
+    "datasetName": "GPM_3IMERGDF",
+    "datasets": {
+      "halfHourly": "GPM_3IMERGHH",
+      "daily": "GPM_3IMERGDF",
+      "monthly": "GPM_3IMERGM"
+    }
+  },
+  "interpretation": {
+    "id": "imerg-v07-v1",
+    "version": 1,
+    "basis": "NASA GPM IMERG Final Run V07 (V07B granules) as used by the February 2024 pilot in research/pilot/imerg.py and research/pilot/catalog.py, following the V07 Technical Documentation (TDOC) documentation set for the Final Run: half-hourly Grid/precipitationCal rates, embedded CF times inside the named granule intervals, published daily accumulations, and gauge calibration applied only at monthly scale with documented ratio bounds 0.2 to 3."
+  },
+  "validation": {
+    "ruleSetVersion": 1
+  },
+  "verification": {
+    "solver": "z3",
+    "solverTimeoutSeconds": 30
+  },
+  "claim": {
+    "field": "precipitationCal",
+    "group": "Grid",
+    "halfHoursPerDay": 48,
+    "dailyFloat32Rounding": "For each grid cell let S be the exact sum of the 48 half-hourly precipitationCal values, each converted exactly from float32 (Fraction(float(np.float32(x)))), and let D be the published daily accumulation converted exactly the same way. The cell is feasible iff S lies in the closed float32 rounding interval [nextafter(D, -inf), nextafter(D, +inf)] computed in float32 and converted exactly. Any missing or nonfinite half-hour makes the cell unavailable, never zero-filled.",
+    "monthlyClaim": "Interval feasibility only, never exact equality: feasible iff there exists a calibration ratio r in [1/5, 3] such that the published monthly accumulation M lies within the float32 rounding interval of r * (sum of the published daily values).",
+    "calibrationRatioBounds": [
+      "1/5",
+      "3"
+    ]
+  },
+  "namespace": {
+    "manifests": "imerg/manifests",
+    "assets": "imerg/assets",
+    "latest": "imerg/latest.json",
+    "status": "imerg/status.json"
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  }
+}

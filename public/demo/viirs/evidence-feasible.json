@@ -1,0 +1,66 @@
+{
+  "assumptions": {
+    "basis": "VIIRS C2 AF-375m User Guide 1.0 (VIIRS_C2_AF-375m_User_Guide_1.0.pdf, pinned in research/pilot/study.py SOURCES['viirs']). Grounded in the pilot reader research/pilot/viirs.py: the active-fire mask is `fire_mask` (fallback `FireMask`), record indices are `FP_line`/`FP_sample`, and per-record fire radiative power is `FP_power`. The pilot treats mask classes 7, 8 and 9 as the fire classes (its `fire_class_7_9` diagnostic); day/night and confidence classes are kept as separate per-class populations and are never merged. FRP is the `FP_power` field the pilot reads (`viirs.power` rule); the pilot parses no published FRP minimum/maximum/mean/sum variable, so no such published aggregate is part of the grounded claim (see claim). The pilot also leaves the record index base unconfirmed (both 0 and 1 are reported as diagnostics), so a caller must pin `index_base` explicitly instead of the checker guessing.",
+    "frpRounding": "Exact Fraction sums over float32 FP_power values; a supplied reported FRP sum is checked only inside half a float32 ulp at its magnitude (see contract claim).",
+    "indexBase": 0,
+    "interpretation": "viirs-af375-v1",
+    "overlap": "GOES overlap is a sensitivity diagnostic only and is never contradiction evidence."
+  },
+  "constraint": {
+    "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun mask_count_7 () Int)\n(declare-fun record_count_7 () Int)\n(declare-fun mask_count_8 () Int)\n(declare-fun record_count_8 () Int)\n(declare-fun mask_count_9 () Int)\n(declare-fun record_count_9 () Int)\n(declare-fun frp_sum_records () Real)\n(declare-fun frp_sum_active () Real)\n(assert\n (= mask_count_7 3))\n(assert\n (= record_count_7 3))\n(assert\n (= mask_count_7 record_count_7))\n(assert\n (= mask_count_8 2))\n(assert\n (= record_count_8 2))\n(assert\n (= mask_count_8 record_count_8))\n(assert\n (= mask_count_9 1))\n(assert\n (= record_count_9 1))\n(assert\n (= mask_count_9 record_count_9))\n(assert\n (= 210.0 frp_sum_records))\n(assert\n (= 210.0 frp_sum_active))\n(assert\n (= frp_sum_records frp_sum_active))\n(check-sat)\n"
+  },
+  "counts": {
+    "activeMaskClasses": [
+      7,
+      8,
+      9
+    ],
+    "mask": {
+      "0": 2,
+      "7": 3,
+      "8": 2,
+      "9": 1
+    },
+    "records": {
+      "7": 3,
+      "8": 2,
+      "9": 1
+    },
+    "recordsInBounds": 6,
+    "recordsOutOfBounds": 0,
+    "recordsTotal": 6
+  },
+  "digest": "e31a42b824f585c771b53bac8ad2bfefa307f298ca9620f3801d7db4728f424d",
+  "explanation": "VIIRS internal-consistency result for one granule under contract viirs/v1: SAT means the per-class fire-mask counts and exact FP_power sums agree; UNSAT means they cannot agree under the pinned interpretation; UNKNOWN makes no claim. Consistency does not establish that a real-world fire occurred.",
+  "frp": {
+    "maximum": "60",
+    "mean": "35",
+    "minimum": "10",
+    "reportedSum": null,
+    "sumActive": "210",
+    "sumRecords": "210"
+  },
+  "kind": "viirs-evidence",
+  "result": {
+    "detail": "(define-fun mask_count_9 () Int\n  1)\n(define-fun mask_count_7 () Int\n  3)\n(define-fun record_count_9 () Int\n  1)\n(define-fun mask_count_8 () Int\n  2)\n(define-fun frp_sum_active () Real\n  210.0)\n(define-fun record_count_7 () Int\n  3)\n(define-fun frp_sum_records () Real\n  210.0)\n(define-fun record_count_8 () Int\n  2)",
+    "solverName": "z3",
+    "solverVersion": "4.14.1",
+    "status": "SAT"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "datasetName": "VIIRS-C2-AF375",
+    "name": "synthetic-viirs-demo",
+    "product": "VNP14IMG/VJ114IMG",
+    "sha256": "b01ff4416333adc335488cfceb7c3cb21511dcba43731e6048d990f191f30468",
+    "url": null
+  },
+  "validator": {
+    "contractContentSha256": "a18f195a55f6f0d7adf9173bf95c1bf13db7f942ef6743e14add4944b5691888",
+    "contractVersion": "viirs/v1",
+    "gitRevision": "synthetic-demo",
+    "interpretationId": "viirs-af375-v1",
+    "interpretationVersion": 1,
+    "ruleSetVersion": "viirs-rules-1"
+  }
+}

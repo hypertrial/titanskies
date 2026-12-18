@@ -1,24 +1,24 @@
 :root {
-  --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: Manrope, Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Manrope Variable", Manrope, Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color-scheme: dark;
   --bg: #07121b;
   --panel: rgba(6, 15, 23, 0.78);
   --panel-strong: rgba(7, 17, 26, 0.96);
-  --panel-soft: rgba(24, 42, 52, 0.72);
+  --panel-soft: #10232f;
   --ink: #f4f8f9;
-  --muted: #9fb2ba;
-  --quiet: #9fb2ba;
+  --muted: #a4bac8;
+  --quiet: #a4bac8;
   --accent: #ff9d57;
   --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
   --accent-ring: color-mix(in srgb, var(--accent) 32%, transparent);
-  --cyan: #7dd3e5;
+  --cyan: #7ed9ed;
   --ok: #65ddae;
   --warning: #ffc16f;
-  --danger: #ff6f70;
-  --ranking: #ff6f70;
-  --line: rgba(202, 225, 231, 0.12);
-  --line-strong: rgba(202, 225, 231, 0.22);
+  --danger: #ff8783;
+  --ranking: #ff8783;
+  --line: #233642;
+  --line-strong: #385362;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   --space-1: 8px;
   --space-2: 12px;
@@ -33,7 +33,7 @@
 
 * { box-sizing: border-box; }
 
-html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); }
+html, body { margin: 0; width: 100%; min-height: 100%; background: var(--bg); color: var(--ink); }
 
 body { font-size: 14px; }
 
@@ -62,33 +62,7 @@ a { color: #c6eaf1; text-underline-offset: 3px; }
 
 button:focus-visible, input:focus-visible, a:focus-visible, dialog:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.fallback-shell { width: 100%; min-height: 100dvh; height: 100dvh; display: grid; place-items: safe center; padding: 24px; overflow: auto; background: radial-gradient(circle at 50% 25%, #102531, var(--bg) 58%); }
-
-.fallback-card { width: min(600px, 100%); padding: 32px; background: var(--panel-strong); }
-
-.fallback-card h1 { margin: 7px 0 12px; font-size: clamp(26px, 5vw, 42px); }
-
-.fallback-card p { color: var(--muted); line-height: 1.6; }
-
-.not-found-shell { overflow: auto; }
-
-.fallback-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 20px; }
-
-.fallback-brand img { width: 28px; height: 28px; }
-
-.fallback-brand span { display: grid; gap: 2px; line-height: 1; }
-
-.fallback-brand strong { font-family: var(--font-display), sans-serif; color: var(--accent); font-size: 20px; letter-spacing: -.025em; }
-
 .brand-credit { color: var(--ink); font-size: .75em; font-weight: 550; letter-spacing: normal; white-space: nowrap; }
-
-.fallback-action { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border: 1px solid var(--accent-ring); border-radius: 10px; background: var(--accent-soft); color: var(--ink); font-weight: 650; text-decoration: none; }
-
-.fallback-action:hover { border-color: var(--line-strong); background: rgba(31, 51, 64, 0.9); }
-
-@media (max-width: 420px) {
-  .fallback-card { padding: 24px; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
