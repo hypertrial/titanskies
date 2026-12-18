@@ -4,14 +4,14 @@ set -eu
 cd "$(dirname "$0")/.."
 . scripts/lib/wait-for-health.sh
 
-command -v docker >/dev/null 2>&1 || { echo "Docker is required" >&2; exit 1; }
-docker info >/dev/null 2>&1 || { echo "Docker is not running" >&2; exit 1; }
-
 # Release and weekly checks build both. Hosted PR CI sets amd64 only to skip slow QEMU emulation.
 arches=${TITANSKIES_CONTAINER_ARCHES:-arm64 amd64}
 for arch in $arches; do
   case $arch in arm64|amd64) ;; *) echo "Unsupported architecture: $arch" >&2; exit 1 ;; esac
 done
+
+command -v docker >/dev/null 2>&1 || { echo "Docker is required" >&2; exit 1; }
+docker info >/dev/null 2>&1 || { echo "Docker is not running" >&2; exit 1; }
 
 builder_platforms=$(docker buildx inspect --bootstrap 2>&1) || {
   echo "Docker Buildx is unavailable" >&2
