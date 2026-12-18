@@ -1,6 +1,6 @@
 # TitanSkies
 
-TitanSkies is a self-hostable platform for **continuous verification of satellite fire observation data**, maintained under the Hypertrial umbrella. It continuously ingests NOAA GOES-19 ABI Level 2 Fire/Hot Spot Characterization data (`ABI-L2-FDCC`, five-minute CONUS scans), checks whether the statistics published inside each file can mathematically agree with the measurements in that same file, and publishes independently reproducible evidence.
+TitanSkies is a self-hostable platform for **continuous verification of satellite fire observation data**, maintained under the Hypertrial Labs umbrella. It continuously ingests NOAA GOES-19 ABI Level 2 Fire/Hot Spot Characterization data (`ABI-L2-FDCC`, five-minute CONUS scans), checks whether the statistics published inside each file can mathematically agree with the measurements in that same file, and publishes independently reproducible evidence.
 
 > The primary question is: *"Can the statistics published in a satellite observation file mathematically agree with the measurements contained in that same file?"* Consistency is not ground truth: a compatible file does not prove a real-world fire occurred, and a contradiction does not prove one did not. TitanSkies is not an alert or emergency service.
 
