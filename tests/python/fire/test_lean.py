@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from pathlib import Path
 
 import pytest
 
@@ -10,7 +11,11 @@ from ingest.fire.verification import check_quantity_consistency
 F = Fraction
 
 
-def _python_aggregate(intervals, reported, tolerances):
+def _python_aggregate(
+    intervals: list[tuple[Fraction, Fraction]],
+    reported: dict[str, Fraction | None],
+    tolerances: dict[str, Fraction],
+) -> str:
     # max_witness_pairs=0 forces the aggregate relaxation the Lean checker decides.
     return check_quantity_consistency(
         quantity="synthetic",
@@ -68,7 +73,11 @@ CASES = [
 
 
 @pytest.mark.parametrize(("intervals", "reported", "tolerances"), CASES)
-def test_lean_matches_python_aggregate_checker(intervals, reported, tolerances) -> None:
+def test_lean_matches_python_aggregate_checker(
+    intervals: list[tuple[Fraction, Fraction]],
+    reported: dict[str, Fraction | None],
+    tolerances: dict[str, Fraction],
+) -> None:
     expected = _python_aggregate(intervals, reported, tolerances)
     verdict = check_quantity_lean(intervals=intervals, reported=reported, tolerances=tolerances)
     assert verdict == expected, (intervals, reported, tolerances, verdict, expected)
@@ -83,7 +92,7 @@ def test_lean_line_is_scaled_integer_format() -> None:
     assert line == "FIRE1 1 1 0 0 2 4 2 1 0 0 0 0"
 
 
-def test_missing_lean_binary_fails_not_skips(tmp_path, monkeypatch) -> None:
+def test_missing_lean_binary_fails_not_skips(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("TITANSKIES_LEAN_BIN", str(tmp_path / "no-such-binary"))
     with pytest.raises(LeanUnavailableError):
         check_quantity_lean(
