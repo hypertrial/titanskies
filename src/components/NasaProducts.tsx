@@ -33,7 +33,7 @@ const products = [
 
 export function NasaProducts() {
   return (
-    <section aria-label="NASA Data Verification">
+    <section className="nasa-products" aria-label="NASA Data Verification">
       <h2>NASA Data Verification</h2>
       <p>
         TitanSkies also checks NASA and USGS satellite products against the measurements in their own

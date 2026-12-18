@@ -412,7 +412,7 @@
 @media (max-width: 375px) {
   .scan-picker label span { display: none; }
 }
-section[aria-label="NASA Data Verification"] {
+.nasa-products {
   width: min(100% - 88px, 1060px);
   margin: 0 auto;
   padding: 34px 0 40px;
@@ -421,37 +421,37 @@ section[aria-label="NASA Data Verification"] {
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
-section[aria-label="NASA Data Verification"] h2 {
+.nasa-products h2 {
   font-family: var(--font-display);
   font-size: 21px;
   letter-spacing: -.03em;
   margin: 0 0 14px;
   color: var(--ink);
 }
-section[aria-label="NASA Data Verification"] p {
+.nasa-products p {
   color: #c1d1da;
   max-width: 76ch;
   margin: 0 0 14px;
 }
-section[aria-label="NASA Data Verification"] ul {
+.nasa-products ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-section[aria-label="NASA Data Verification"] li {
+.nasa-products li {
   padding: 14px 0;
   border-top: 1px solid var(--line);
   color: #c1d1da;
   overflow-wrap: anywhere;
 }
-section[aria-label="NASA Data Verification"] li strong { color: var(--ink); }
-section[aria-label="NASA Data Verification"] a { color: var(--cyan); text-underline-offset: 4px; }
-section[aria-label="NASA Data Verification"] a:hover { color: var(--accent); }
-section[aria-label="NASA Data Verification"] code { font-size: .94em; color: #cadae3; }
+.nasa-products li strong { color: var(--ink); }
+.nasa-products a { color: var(--cyan); text-underline-offset: 4px; }
+.nasa-products a:hover { color: var(--accent); }
+.nasa-products code { font-size: .94em; color: #cadae3; }
 @media (max-width: 780px) {
-  section[aria-label="NASA Data Verification"] { width: calc(100% - 40px); }
+  .nasa-products { width: calc(100% - 40px); }
 }
 @media (max-width: 540px) {
-  section[aria-label="NASA Data Verification"] { width: calc(100% - 32px); }
-  section[aria-label="NASA Data Verification"] h2 { font-size: 18px; }
+  .nasa-products { width: calc(100% - 32px); }
+  .nasa-products h2 { font-size: 18px; }
 }
