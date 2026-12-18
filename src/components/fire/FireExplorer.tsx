@@ -231,7 +231,7 @@ export function FireExplorer() {
       <footer className="fire-footer">
         <Link href="/scans/goes-19/2026-05-25/093618" prefetch={false}>Inspect the May 25, 2026 Scan</Link>
         {manifest && panel && <p>{data.demo ? "Simulated Fire Observations" : "Preliminary NOAA GOES-19 Fire Observations"} · {manifest.version === "fire/v2" ? "Updated Hourly" : "Five-Minute Scans"}</p>}
-        <a href="https://www.hypertrial.ai/">TitanSkies by Hypertrial</a>
+        <a href="https://www.hypertrial.ai/">TitanSkies by Hypertrial Labs</a>
       </footer>
     </div>
   </main>;

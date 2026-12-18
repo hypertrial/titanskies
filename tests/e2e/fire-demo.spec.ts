@@ -20,8 +20,8 @@ test("the historical scan is independent of the rolling dashboard", async ({ pag
   const requests: string[] = [];
   page.on("request", request => requests.push(new URL(request.url()).pathname));
   await page.goto(historicPath);
-  await expect(page.locator("header")).toContainText("TitanSkies by Hypertrial");
-  await expect(page).toHaveTitle("May 25, 2026 GOES-19 Scan | TitanSkies by Hypertrial");
+  await expect(page.locator("header")).toContainText("TitanSkies by Hypertrial Labs");
+  await expect(page).toHaveTitle("May 25, 2026 GOES-19 Scan | TitanSkies by Hypertrial Labs");
   const original = JSON.parse(readFileSync(join(process.cwd(), "shared/fire-contract-v1.json"), "utf8")).regression;
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("One Reading, Two Different Minimums");
   await expect(page.locator("article")).toContainText("09:36:18.3 UTC");
@@ -32,14 +32,14 @@ test("the historical scan is independent of the rolling dashboard", async ({ pag
   await page.locator("summary", { hasText: "How This Comparison Works" }).press("Enter");
   await expect(page.getByText(/65\.22267150878906/)).toBeVisible();
   await expect(page.locator("article")).toContainText("fire.py replay");
-  await expect(page.getByRole("link", { name: /TitanSkies by Hypertrial/ })).toHaveAttribute("href", "https://www.hypertrial.ai/");
+  await expect(page.getByRole("link", { name: /TitanSkies by Hypertrial Labs/ })).toHaveAttribute("href", "https://www.hypertrial.ai/");
   expect(requests.filter(path => /\/(?:api\/fire-data|demo\/fire|fire\/assets)/.test(path))).toEqual([]);
   await page.getByRole("link", { name: /Explore Live Scans/ }).first().click();
   await expect(page.locator(".freshness")).toContainText("Simulated Data");
-  await expect(page.locator("header")).toContainText("TitanSkies by Hypertrial");
-  await expect(page.locator(".brand strong")).toHaveText("TitanSkies by Hypertrial");
+  await expect(page.locator("header")).toContainText("TitanSkies by Hypertrial Labs");
+  await expect(page.locator(".brand strong")).toHaveText("TitanSkies by Hypertrial Labs");
   await expect(page.locator(".brand small")).toBeVisible();
-  await expect(page).toHaveTitle("TitanSkies by Hypertrial");
+  await expect(page).toHaveTitle("TitanSkies by Hypertrial Labs");
   await expect(page.getByRole("link", { name: "Inspect the May 25, 2026 Scan" })).toHaveAttribute("href", historicPath);
 });
 
@@ -604,7 +604,7 @@ test("an expired manual selection returns to automatic selection with a notice",
 test("a missing page offers keyboard navigation back to the dashboard", async ({ page, browserName }) => {
   const response = await page.goto("/missing");
   expect(response?.status()).toBe(404);
-  await expect(page.locator(".fallback-brand")).toHaveText("TitanSkies by Hypertrial", { useInnerText: true });
+  await expect(page.locator(".fallback-brand")).toHaveText("TitanSkies by Hypertrial Labs", { useInnerText: true });
   const back = page.getByRole("link", { name: "Back to Dashboard" });
   await expect(back).toBeVisible();
   if (browserName === "webkit") await back.focus();

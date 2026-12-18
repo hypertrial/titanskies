@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "TitanSkies by Hypertrial",
+    name: "TitanSkies by Hypertrial Labs",
     short_name: "TitanSkies",
     description:
       "Continuous internal-consistency verification of NOAA GOES-19 ABI fire observations with reproducible formal evidence.",

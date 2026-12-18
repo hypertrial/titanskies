@@ -6,7 +6,7 @@ import contract from "@/../shared/fire-contract-v1.json";
 import "./historic.css";
 
 export const metadata = {
-  title: "May 25, 2026 GOES-19 Scan | TitanSkies by Hypertrial",
+  title: "May 25, 2026 GOES-19 Scan | TitanSkies by Hypertrial Labs",
   description:
     "A reproducible comparison of reported and calculated fire radiative power in a GOES-19 scan.",
 };
@@ -182,7 +182,7 @@ scripts/run_python.sh scripts/count_power_minima.py .cache/fire/may-2026/report.
         </section>
       </article>
       <footer>
-        <a href="https://www.hypertrial.ai/">TitanSkies by Hypertrial</a>
+        <a href="https://www.hypertrial.ai/">TitanSkies by Hypertrial Labs</a>
         <Link href="/" prefetch={false}>Explore Live Scans</Link>
       </footer>
     </main>
