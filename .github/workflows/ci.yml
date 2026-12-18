@@ -86,7 +86,11 @@ jobs:
         with:
           playwright: "true"
           docker: "true"
+          qemu: "false"
       - name: Verify science, browser and container
+        env:
+          # Native amd64 only; weekly heavy and release checks still build arm64.
+          TITANSKIES_CONTAINER_ARCHES: amd64
         run: |
           ./scripts/verify-checks
           ./scripts/run_python.sh -m pytest tests/research -q

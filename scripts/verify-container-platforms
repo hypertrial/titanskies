@@ -7,11 +7,18 @@ cd "$(dirname "$0")/.."
 command -v docker >/dev/null 2>&1 || { echo "Docker is required" >&2; exit 1; }
 docker info >/dev/null 2>&1 || { echo "Docker is not running" >&2; exit 1; }
 
+# Release and weekly checks build both. Hosted PR CI sets amd64 only to skip slow QEMU emulation.
+arches=${TITANSKIES_CONTAINER_ARCHES:-arm64 amd64}
+for arch in $arches; do
+  case $arch in arm64|amd64) ;; *) echo "Unsupported architecture: $arch" >&2; exit 1 ;; esac
+done
+
 builder_platforms=$(docker buildx inspect --bootstrap 2>&1) || {
   echo "Docker Buildx is unavailable" >&2
   exit 1
 }
-for platform in linux/arm64 linux/amd64; do
+for arch in $arches; do
+  platform="linux/$arch"
   printf '%s\n' "$builder_platforms" | grep -q "$platform" \
     || { echo "Docker Buildx does not support $platform" >&2; exit 1; }
 done
@@ -30,7 +37,7 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
-for arch in arm64 amd64; do
+for arch in $arches; do
   platform="linux/$arch"
   image="titanskies-platform-$arch:verify-$$"
   data_volume="titanskies-platform-data-$arch-$$"
