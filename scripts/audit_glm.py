@@ -1,8 +1,10 @@
 """Real-data audit for the GOES-19 GLM-L2-LCFA hierarchy claim.
 
 Frozen sample frame (fixed before outcomes were inspected): the 15th day
-of each month of 2026, hours 00/06/12/18 UTC, seven evenly spaced files per
-hour from the anonymous ``noaa-goes19`` S3 bucket (336 files), downloaded
+of each month of 2026 plus day 353, hours 00/06/12/18 UTC, seven evenly
+spaced files per hour from the anonymous ``noaa-goes19`` S3 bucket
+(350 files landed in the December 2026 run; future hours on day 353 had
+not been published yet), downloaded
 over HTTPS and validated by HDF5 magic. Each file is decided by
 :func:`ingest.glm.checker.check_glm_hierarchy` with the distributor
 published S3 ETag (an MD5 digest) supplied as ``supplier_checksum``

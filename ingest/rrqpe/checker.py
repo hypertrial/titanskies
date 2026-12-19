@@ -96,13 +96,24 @@ def count_rrqpe(
     good = (data.dqf == good_dqf) & (data.dn != fill_dn)
     subset = good & (data.dn < dn_outlier_min)
     subset_dn = data.dn[subset]
+    if subset_dn.size == 0:
+        sum_dn = sumsq_dn = 0
+    elif subset_dn.min() >= 0 and dn_outlier_min > 0:
+        # DN histogram: exact Python-int sums without object-array arithmetic
+        # over tens of millions of pixels (and no int64 overflow risk).
+        histogram = np.bincount(subset_dn, minlength=dn_outlier_min)
+        sum_dn = sum(index * int(count) for index, count in enumerate(histogram.tolist()) if count)
+        sumsq_dn = sum(index * index * int(count) for index, count in enumerate(histogram.tolist()) if count)
+    else:
+        sum_dn = int(subset_dn.sum(dtype=object))
+        sumsq_dn = int((subset_dn.astype(object) ** 2).sum())
     return RrqpeCounts(
         total_pixels=int(data.dn.size),
         successful=int(np.count_nonzero(good)),
         rain_pixels=int(np.count_nonzero(good & (data.dn >= dn_rain_min))),
         moments_n=int(subset_dn.size),
-        sum_dn=int(subset_dn.sum(dtype=np.int64)) if subset_dn.size else 0,
-        sumsq_dn=int((subset_dn.astype(object) ** 2).sum()) if subset_dn.size else 0,
+        sum_dn=sum_dn,
+        sumsq_dn=sumsq_dn,
         min_dn=int(subset_dn.min()) if subset_dn.size else None,
         max_dn=int(subset_dn.max()) if subset_dn.size else None,
         dn_rain_min=int(dn_rain_min),

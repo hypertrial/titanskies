@@ -68,7 +68,11 @@ def read_rrqpe(path: str | Path) -> RrqpeFileData:
             return np.asarray(variable[...])
 
         def scalar_fraction(name: str) -> Fraction | None:
+            variable = dataset.variables[name]
             value = float(raw(name).reshape(-1)[0])
+            # Stored scalars are plain float32 in operational files; apply
+            # packing attributes if a file ever packs them.
+            value = value * float(getattr(variable, "scale_factor", 1.0)) + float(getattr(variable, "add_offset", 0.0))
             if value == -999.0 or np.isnan(value):
                 return None
             return Fraction(float(np.float32(value)))
