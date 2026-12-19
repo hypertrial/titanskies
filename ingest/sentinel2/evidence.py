@@ -71,7 +71,8 @@ def build_evidence(
         },
         "explanation": (
             "The MTD_TL.xml SCL class percentages must equal 100·(class count)/(valid pixels) over pixels "
-            "excluding classes 0 and 1, within half the last printed decimal; the solver result is "
+            "excluding classes 0 and 1, within the contract tolerance (half the last printed decimal plus "
+            "two float32 ulps at 100); the solver result is "
             f"{result.status}. CLOUDY_PIXEL_PERCENTAGE is a Level-1C cloud-mask field and is not part of "
             "this claim. Consistency is internal to the tile package and does not claim land-cover accuracy."
         ),
