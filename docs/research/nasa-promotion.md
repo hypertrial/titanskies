@@ -5,6 +5,17 @@ eight-product pilot to public-grade verification. TEMPO is a future candidate
 only (see the archived `hypertrial/titanskies-pipeline` warehouse); no other
 NASA product is in scope.
 
+Tier 1 promotion pass (December 2026, sequential, each product gated by a
+hard real-data audit before any public-grade claim): Landsat QA_RADSAT
+reserved-bit claim promoted (480/480 SAT); GOES-19 GLM hierarchy claim
+promoted (350/350 SAT, Lean-agreeing; `docs/GLM_VERIFICATION.md`). GOES-19
+RRQPE failed its gate — the provider changed the moments subset definition
+mid-archive and the minimum excludes exact-zero floats; counts and maximum
+passed 352/352 but are not promoted post-hoc, so RRQPE is research-only
+(`docs/RRQPE_VERIFICATION.md`). Sentinel-2 SCL is research-only: no CDSE
+credentials existed in the working environment, so 0 of 340 sampled items
+could be decided (`docs/SENTINEL2_VERIFICATION.md`).
+
 ## Pilot-1 audit (this machine, 2026-12-18)
 
 - The pilot-1 data volume is **not present** on this machine: neither
