@@ -5,6 +5,23 @@ eight-product pilot to public-grade verification. TEMPO is a future candidate
 only (see the archived `hypertrial/titanskies-pipeline` warehouse); no other
 NASA product is in scope.
 
+Tier 1 follow-on pass (19 December 2026, five workstreams in one PR, each
+gated as below): GOES-19 RRQPE counts+maximum promoted under contract v2
+after a pre-registered withheld audit passed 320/320 SAT with 0 Lean
+disagreements (moments/minimum diagnostic-only: provider definition change
+mid-archive, minimum excludes exact-zero floats); Landsat CLOUD_COVER
+verdict retired to diagnostic under contract v2 (480-scene audit measured a
+quantity mismatch — CFMask full-scene percentage vs QA clear-bit fraction,
+median gap 3.08pp — with no guide-derived allowance; QA_RADSAT remains the
+sole verdict claim); IMERG daily claim widened under contract v2 by a
+derived sequential-float32 accumulation-error bound (all 14,184 discovery
+v1-UNSAT cells and all 4,579 withheld v1-UNSAT cells on 2025-03-15/2025-05-15
+collapse to SAT, 0 survivors; monthly claim unchanged); supplier
+provenance solved for Landsat (Planetary Computer Azure `Content-MD5`,
+12/12 real assets) and Sentinel-2 (CDSE multihash-suffix SHA3-256 and S3
+single-part ETag MD5, 6/6 real assets), so both provenance gates are now
+satisfiable on verified matches only.
+
 Tier 1 promotion pass (December 2026, sequential, each product gated by a
 hard real-data audit before any public-grade claim): Landsat QA_RADSAT
 reserved-bit claim promoted (480/480 SAT); GOES-19 GLM hierarchy claim

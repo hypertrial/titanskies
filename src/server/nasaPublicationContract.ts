@@ -1,6 +1,6 @@
-import landsatContract from "../../shared/landsat-contract-v1.json";
+import landsatContract from "../../shared/landsat-contract-v2.json";
 import viirsContract from "../../shared/viirs-contract-v1.json";
-import imergContract from "../../shared/imerg-contract-v1.json";
+import imergContract from "../../shared/imerg-contract-v2.json";
 import { fireShortSha256 } from "./firePublicationContract";
 
 export { fireShortSha256 as nasaShortSha256 };
@@ -46,9 +46,9 @@ function nasaProduct(id: NasaProductId, version: string, budgets: Budgets): Nasa
   };
 }
 
-export const LANDSAT_PUBLICATION = nasaProduct("landsat", "landsat/v1", landsatContract.assetBudgets);
+export const LANDSAT_PUBLICATION = nasaProduct("landsat", "landsat/v2", landsatContract.assetBudgets);
 export const VIIRS_PUBLICATION = nasaProduct("viirs", "viirs/v1", viirsContract.assetBudgets);
-export const IMERG_PUBLICATION = nasaProduct("imerg", "imerg/v1", imergContract.assetBudgets);
+export const IMERG_PUBLICATION = nasaProduct("imerg", "imerg/v2", imergContract.assetBudgets);
 
 export const NASA_PUBLICATIONS: readonly NasaProductContract[] = [
   LANDSAT_PUBLICATION,

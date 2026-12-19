@@ -68,9 +68,14 @@ binary is missing. `make verify` builds the checker and runs those tests.
 The Lean checker decides only the aggregate relaxation: its `SAT` does not imply
 exact per-pixel feasibility, whereas its `UNSAT` does imply the exact claim is
 infeasible. It proves nothing about unbounded sequences (no mechanised induction),
-NOAA's internal software, or real-world fires. GitHub CI does not install Lean (see
-[lean.md](lean.md)); the routine CI subset does not run `test_lean.py`, and
-full-suite CI runs will fail it until a pinned Lean step is added.
+NOAA's internal software, or real-world fires. GitHub CI installs Lean where the
+full suite runs — `lean: "true"` via `.github/actions/setup` (pinned
+`lean/setup.sh` + `make lean-build`) in the high-risk `independent-checks`,
+Heavy `web`/`verify-mac`, Release `checks`, and manually dispatched CI jobs,
+which run `test_lean.py` via `scripts/verify-checks` (directly or via
+`verify_release.sh`); the routine PR/push `checks` job runs `lean: false` with
+the `MINIMAL_CI` subset excluding `test_lean.py` (see [lean.md](lean.md)).
+Locally `make verify` builds the checker first.
 
 ## Limits
 
@@ -107,10 +112,17 @@ The public confirmation surface is exactly: `ingest/fire/`, `scripts/fire.py`,
 `public/demo/fire/`. The promoted NASA products add `ingest/verification/`,
 `ingest/landsat/`, `ingest/viirs/`, `ingest/imerg/`, `ingest/glm/`,
 `ingest/sentinel2/`, their
-`shared/*-contract-v1.json` contracts, `tests/python/landsat|viirs|imerg|glm|sentinel2/`,
-(the RRQPE checker under `ingest/rrqpe/` is research-only after its
-December 2026 audit failed its promotion gate and does not join the
-public surface — see its verification doc),
+`shared/*-contract-v1.json` contracts (Landsat's promoted contract is
+`shared/landsat-contract-v2.json`: the v1 cloud-cover verdict claim was
+retired to a diagnostic in Dec 2026 after the 480-scene audit measured it as
+a quantity mismatch — median gap 3.08pp — leaving the QA_RADSAT reserved-bit
+discipline as Landsat's sole verdict claim; IMERG's promoted contract is
+`shared/imerg-contract-v2.json`, widening only its daily claim by a derived
+sequential-float32 accumulation-error bound),
+`tests/python/landsat|viirs|imerg|glm|sentinel2|rrqpe/`
+(the RRQPE checker under `ingest/rrqpe/` is promoted under contract v2 for
+its counts+maximum claim only, after passing a pre-registered withheld audit
+of 320 files — see its verification doc),
 `scripts/generate_nasa_demo.py`, and synthetic demo evidence under
 `public/demo/<product>/` (listed in `public/demo/nasa/manifest.json`); those
 demo records are synthetic demonstrations, not live publications. Large

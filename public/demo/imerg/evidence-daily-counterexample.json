@@ -1,10 +1,15 @@
 {
+  "accumulationBound": "7791/1342177280",
   "assumptions": {
-    "basis": "NASA GPM IMERG Final Run V07 (V07B granules) as used by the February 2024 pilot in research/pilot/imerg.py and research/pilot/catalog.py, following the V07 Technical Documentation (TDOC) documentation set for the Final Run: half-hourly calibrated precipitation rates (Grid/precipitationCal in the pilot layout; precipitation at root or under Grid in the V07 GES DISC cloud layout), embedded CF times inside the named granule intervals, published daily accumulations, and gauge calibration applied only at monthly scale with documented ratio bounds 0.2 to 3.",
+    "basis": "NASA GPM IMERG Final Run V07 (V07B granules) as used by the February 2024 pilot in research/pilot/imerg.py and research/pilot/catalog.py, following the V07 Technical Documentation (TDOC) documentation set for the Final Run: half-hourly calibrated precipitation rates (Grid/precipitationCal in the pilot layout; precipitation at root or under Grid in the V07 GES DISC cloud layout), embedded CF times inside the named granule intervals, published daily accumulations, and gauge calibration applied only at monthly scale with documented ratio bounds 0.2 to 3. Version 2 supersedes the version 1 daily claim only: the closed float32-neighbour interval of the published daily accumulation is widened by a first-principles float32 accumulation-error bound (claim.dailyAccumulationError) that models sequential float32 summation of the 48 half-hourly terms. The monthly claim is unchanged from version 1.",
     "field": "precipitationCal or precipitation",
     "halfHoursPerDay": 48,
-    "interpretation": "imerg-v07-v1"
+    "interpretation": "imerg-v07-v2"
   },
+  "baseInterval": [
+    "12976127/131072",
+    "12976129/131072"
+  ],
   "cellIndex": 1,
   "constraint": {
     "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun sum () Real)\n(assert\n (= sum (/ 24.0 5.0)))\n(assert\n (>= sum (/ 12976127.0 131072.0)))\n(assert\n (<= sum (/ 12976129.0 131072.0)))\n(check-sat)\n"
@@ -16,8 +21,8 @@
     "unavailable": 0
   },
   "daily": "99",
-  "digest": "493444d309990fe64d072ff64333e695e6fc17a2bc4de51c7e320bdeff575513",
-  "explanation": "The exact sum of the 48 half-hourly precipitationCal values in this cell lies outside the float32 rounding interval of the published daily accumulation. This is an internal inconsistency between the provider's own half-hourly and daily granules; it does not establish rainfall accuracy or inaccuracy against the ground.",
+  "digest": "18eaeb3ea5a435cfc3de2284a4fe8f74f85c8b43595d63f8d037131e6bd9c6a4",
+  "explanation": "The exact sum of the 48 half-hourly precipitationCal values in this cell lies outside the widened daily interval (the float32 rounding interval of the published daily accumulation widened by the contract v2 float32 accumulation-error bound for this cell's actual rates; `interval` is the widened interval and `baseInterval` the unwidened float32-neighbour interval). This is an internal inconsistency between the provider's own half-hourly and daily granules; it does not establish rainfall accuracy or inaccuracy against the ground.",
   "findingKind": "daily",
   "halfHours": [
     "1/5",
@@ -96,11 +101,11 @@
   },
   "sum": "24/5",
   "validator": {
-    "contractContentSha256": "ecc0eeb9b0c92efd8d77c55b881d1a891cb6df899ba12a0049c3738e77a8362d",
-    "contractVersion": "imerg/v1",
+    "contractContentSha256": "73f495d333714cf2253130fa328c33e6c0c58c21bfd0f2736a7b3d9d72c558af",
+    "contractVersion": "imerg/v2",
     "gitRevision": "synthetic-demo",
-    "interpretationId": "imerg-v07-v1",
-    "interpretationVersion": 1,
-    "ruleSetVersion": 1
+    "interpretationId": "imerg-v07-v2",
+    "interpretationVersion": 2,
+    "ruleSetVersion": 2
   }
 }

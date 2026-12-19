@@ -1,10 +1,10 @@
 {
   "constraint": {
-    "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun clear_percent () Real)\n(assert\n (= clear_percent (/ 250.0 3.0)))\n(assert\n (>= clear_percent (/ 8283.0 100.0)))\n(assert\n (<= clear_percent (/ 8383.0 100.0)))\n(check-sat)\n"
+    "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun reserved_nonzero_pixels () Int)\n(assert\n (= reserved_nonzero_pixels 0))\n(assert\n (= reserved_nonzero_pixels 0))\n(check-sat)\n"
   },
-  "digest": "02b251829a164cfe106efa094466cf2e2e53b5ffb06e827f396a1013370a1b65",
-  "explanation": "The clear percentage over usable QA_PIXEL pixels is 250/3 and the reported CLOUD_COVER is 1667/100 (expected clear percentage 8333/100) within a tolerance of 1/2 percentage points; the solver result is SAT. Consistency is internal to the scene package and does not claim cloud-cover accuracy against the ground.",
-  "kind": "landsat-evidence",
+  "digest": "663a85644e55ddaedfffb72529f15ab8f3f8778a4031a8ae2e1a0e14685c40f8",
+  "explanation": "QA_RADSAT bits 7, 9, 10 and 12-15 are unused under USGS LSDS-1619 v6 Table 6-4 and must be 0 on every pixel; 0 of 20 pixels carry a reserved bit and the solver result is SAT. Saturation itself is a Level-1 capture phenomenon and is not decided by this Level-2-internal record.",
+  "kind": "landsat-radsat-evidence",
   "provenance": {
     "acceptedSupplierChecksumKeys": [
       "supplier_checksum",
@@ -13,50 +13,62 @@
       "supplier_digest",
       "supplierSha256",
       "landsatlook_checksum",
-      "stac_checksum"
+      "stac_checksum",
+      "supplier_content_md5",
+      "supplier_s3_etag_md5",
+      "supplier_checksum_sha512",
+      "supplier_checksum_sha3_256"
     ],
     "fields": {
-      "supplier_sha256": "e18c20ecd94b30a6e3d81f2ab3f01f434374d192ff096d16ebd0170f345b7d96",
+      "supplier_content_md5": "00000000000000000000000000000000",
       "synthetic": true
     },
     "supplierChecksumVerified": true
   },
   "result": {
-    "computedPercent": "250/3",
-    "counts": {
-      "clear": 15,
-      "clearBitMismatch": 0,
-      "cloud": 3,
-      "cloudOrDilatedCloud": 3,
-      "dilatedCloud": 0,
-      "fill": 2,
-      "total": 20,
-      "usable": 18
+    "bandSaturationCounts": {
+      "1": 3,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "9": 0
     },
-    "detail": "(define-fun clear_percent () Real\n  (/ 250.0 3.0))",
-    "expectedClearPercent": "8333/100",
-    "reportedPercent": "1667/100",
+    "detail": "(define-fun reserved_nonzero_pixels () Int\n  0)",
+    "reservedBits": [
+      7,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "reservedNonzero": 0,
     "status": "SAT",
-    "tolerancePercent": "1/2"
+    "terrainOcclusion": 0,
+    "total": 20
   },
   "schemaVersion": 1,
   "solver": {
-    "detail": "(define-fun clear_percent () Real\n  (/ 250.0 3.0))",
+    "detail": "(define-fun reserved_nonzero_pixels () Int\n  0)",
     "name": "z3",
     "result": "SAT",
     "version": "4.14.1"
   },
   "source": {
-    "description": "SyntheticQA_PIXEL_like array defined in scripts/generate_nasa_demo.py",
+    "description": "Synthetic QA_RADSAT-like array defined in scripts/generate_nasa_demo.py",
     "sceneId": "synthetic-landsat-demo",
     "synthetic": true
   },
   "validator": {
-    "contractContentSha256": "94ce57f98441e87cea401576249435826f77d3eb8c31eedbb3a22683239daf25",
-    "contractVersion": "landsat/v1",
+    "contractContentSha256": "cd5b351cc120583122d8de1a5c11ec5fa31963a345fc30175170f1288b1bcd6f",
+    "contractVersion": "landsat/v2",
     "gitRevision": "synthetic-demo",
-    "interpretationId": "landsat-qa-v1",
-    "interpretationVersion": 1,
-    "ruleSetVersion": "landsat-qa-2"
+    "interpretationId": "landsat-qa-v2",
+    "interpretationVersion": 2,
+    "ruleSetVersion": "landsat-qa-3"
   }
 }

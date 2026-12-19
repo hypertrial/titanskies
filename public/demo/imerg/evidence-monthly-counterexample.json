@@ -4,8 +4,8 @@
     "90"
   ],
   "assumptions": {
-    "basis": "NASA GPM IMERG Final Run V07 (V07B granules) as used by the February 2024 pilot in research/pilot/imerg.py and research/pilot/catalog.py, following the V07 Technical Documentation (TDOC) documentation set for the Final Run: half-hourly calibrated precipitation rates (Grid/precipitationCal in the pilot layout; precipitation at root or under Grid in the V07 GES DISC cloud layout), embedded CF times inside the named granule intervals, published daily accumulations, and gauge calibration applied only at monthly scale with documented ratio bounds 0.2 to 3.",
-    "interpretation": "imerg-v07-v1",
+    "basis": "NASA GPM IMERG Final Run V07 (V07B granules) as used by the February 2024 pilot in research/pilot/imerg.py and research/pilot/catalog.py, following the V07 Technical Documentation (TDOC) documentation set for the Final Run: half-hourly calibrated precipitation rates (Grid/precipitationCal in the pilot layout; precipitation at root or under Grid in the V07 GES DISC cloud layout), embedded CF times inside the named granule intervals, published daily accumulations, and gauge calibration applied only at monthly scale with documented ratio bounds 0.2 to 3. Version 2 supersedes the version 1 daily claim only: the closed float32-neighbour interval of the published daily accumulation is widened by a first-principles float32 accumulation-error bound (claim.dailyAccumulationError) that models sequential float32 summation of the 48 half-hourly terms. The monthly claim is unchanged from version 1.",
+    "interpretation": "imerg-v07-v2",
     "monthlyClaim": "interval feasibility only; exact equality is never claimed for monthly values"
   },
   "calibrationRatioBounds": [
@@ -13,9 +13,9 @@
     "3"
   ],
   "constraint": {
-    "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun ratio () Real)\n(assert\n (>= ratio (/ 1.0 5.0)))\n(assert\n (>= 3.0 ratio))\n(assert\n (let ((?x44 (* ratio 30.0)))\n (>= ?x44 (/ 16383999.0 16384.0))))\n(assert\n (let ((?x44 (* ratio 30.0)))\n(<= ?x44 (/ 16384001.0 16384.0))))\n(check-sat)\n"
+    "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun ratio () Real)\n(assert\n (>= ratio (/ 1.0 5.0)))\n(assert\n (>= 3.0 ratio))\n(assert\n (let ((?x43 (* ratio 30.0)))\n (>= ?x43 (/ 16383999.0 16384.0))))\n(assert\n (let ((?x43 (* ratio 30.0)))\n(<= ?x43 (/ 16384001.0 16384.0))))\n(check-sat)\n"
   },
-  "digest": "295278137736849a0979a47a92f1453c00f89ea42dab4762f2fe6e0358c2b782",
+  "digest": "4ec4c54d2737c600f511741998c8e2429a65f3da34ce6096e6dbb2f7c7aa40e9",
   "explanation": "No calibration ratio inside the contract bounds [1/5, 3] puts the published monthly accumulation within the float32 rounding interval of the scaled sum of published daily values. The monthly claim is interval feasibility only, never exact equality.",
   "findingKind": "monthly",
   "interval": [
@@ -46,11 +46,11 @@
   },
   "sumDaily": "30",
   "validator": {
-    "contractContentSha256": "ecc0eeb9b0c92efd8d77c55b881d1a891cb6df899ba12a0049c3738e77a8362d",
-    "contractVersion": "imerg/v1",
+    "contractContentSha256": "73f495d333714cf2253130fa328c33e6c0c58c21bfd0f2736a7b3d9d72c558af",
+    "contractVersion": "imerg/v2",
     "gitRevision": "synthetic-demo",
-    "interpretationId": "imerg-v07-v1",
-    "interpretationVersion": 1,
-    "ruleSetVersion": 1
+    "interpretationId": "imerg-v07-v2",
+    "interpretationVersion": 2,
+    "ruleSetVersion": 2
   }
 }

@@ -31,39 +31,41 @@ def _dump(payload: dict[str, Any]) -> bytes:
 
 
 def _landsat_records() -> tuple[dict[str, Any], list[tuple[str, dict[str, Any], str]]]:
-    from ingest.landsat.checker import check_cloud_cover, count_qa
+    # Contract v2 retired the CLOUD_COVER verdict (diagnostic-only); the
+    # promoted Landsat claim is the QA_RADSAT reserved-bit discipline, so
+    # the synthetic demo seals RADSAT records.
+    from ingest.landsat.checker import check_radsat_reserved, count_radsat
     from ingest.landsat.contract import load_contract
-    from ingest.landsat.evidence import build_evidence
+    from ingest.landsat.evidence import build_radsat_evidence
 
     contract = load_contract()
-    qa = np.zeros((4, 5), dtype=np.uint16)
-    qa.flat[0:2] = 1  # fill bit 0
-    qa.flat[2:5] = 1 << 3  # cloud bit 3
-    qa.flat[5:20] = 1 << 6  # clear bit 6 on the 15 usable pixels
-    counts = count_qa(qa)
     provenance: dict[str, Any] = {
-        "supplier_sha256": hashlib.sha256(qa.tobytes()).hexdigest(),
+        "supplier_content_md5": "0" * 32,
         "synthetic": True,
     }
     source: dict[str, Any] = {
         "synthetic": True,
-        "description": "SyntheticQA_PIXEL_like array defined in scripts/generate_nasa_demo.py",
+        "description": "Synthetic QA_RADSAT-like array defined in scripts/generate_nasa_demo.py",
         "sceneId": "synthetic-landsat-demo",
     }
     records: list[tuple[str, dict[str, Any], str]] = []
-    feasible = check_cloud_cover(counts, Fraction(1667, 100), contract.tolerance, provenance)
+    clean = np.zeros((4, 5), dtype=np.uint16)
+    clean.flat[0:3] = 1  # band-1 saturation bit 0 (not reserved)
+    feasible = check_radsat_reserved(count_radsat(clean), provenance)
     records.append(
         (
             "evidence-feasible.json",
-            build_evidence(contract, feasible, source=source, git_revision=GIT_REVISION, provenance=provenance),
+            build_radsat_evidence(contract, feasible, source=source, git_revision=GIT_REVISION, provenance=provenance),
             feasible.status,
         )
     )
-    infeasible = check_cloud_cover(counts, Fraction(50), contract.tolerance, provenance)
+    dirty = clean.copy()
+    dirty.flat[5] = 1 << 7  # reserved bit 7 set
+    infeasible = check_radsat_reserved(count_radsat(dirty), provenance)
     records.append(
         (
             "evidence-infeasible.json",
-            build_evidence(contract, infeasible, source=source, git_revision=GIT_REVISION, provenance=provenance),
+            build_radsat_evidence(contract, infeasible, source=source, git_revision=GIT_REVISION, provenance=provenance),
             infeasible.status,
         )
     )

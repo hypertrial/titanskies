@@ -2,19 +2,19 @@
   "generatedBy": "scripts/generate_nasa_demo.py",
   "products": [
     {
-      "contractContentSha256": "94ce57f98441e87cea401576249435826f77d3eb8c31eedbb3a22683239daf25",
-      "contractVersion": "landsat/v1",
+      "contractContentSha256": "cd5b351cc120583122d8de1a5c11ec5fa31963a345fc30175170f1288b1bcd6f",
+      "contractVersion": "landsat/v2",
       "evidence": [
         {
-          "kind": "landsat-evidence",
+          "kind": "landsat-radsat-evidence",
           "path": "demo/landsat/evidence-feasible.json",
-          "sha256": "d08f5bceb8650057bf02176374c366570ad02fd9f9b2db3a775563990713e07a",
+          "sha256": "96e9a920f1228d5f5bacca76a9829daec4f0aa953a55eddbfee1939b2782608d",
           "status": "SAT"
         },
         {
-          "kind": "landsat-evidence",
+          "kind": "landsat-radsat-evidence",
           "path": "demo/landsat/evidence-infeasible.json",
-          "sha256": "a6a693b01861ea3973b23febf199fdcbe7cfc5a9d5944463ad6236a122658591",
+          "sha256": "7325059a34f69de15eea93a01aa855774bff2e3f492ff2fd2a11651b06fa47c2",
           "status": "UNSAT"
         }
       ],
@@ -40,19 +40,19 @@
       "id": "viirs"
     },
     {
-      "contractContentSha256": "ecc0eeb9b0c92efd8d77c55b881d1a891cb6df899ba12a0049c3738e77a8362d",
-      "contractVersion": "imerg/v1",
+      "contractContentSha256": "73f495d333714cf2253130fa328c33e6c0c58c21bfd0f2736a7b3d9d72c558af",
+      "contractVersion": "imerg/v2",
       "evidence": [
         {
           "kind": "imerg-evidence",
           "path": "demo/imerg/evidence-daily-counterexample.json",
-          "sha256": "ad334492003ca412175eee7f4d80b42581ed97f1fe7ff3e2fe050734ad387064",
+          "sha256": "81e86d0b44166bfa52dad4b8255204a3214d06eed6a26ae0906e2f19deb0e4af",
           "status": "UNSAT"
         },
         {
           "kind": "imerg-evidence",
           "path": "demo/imerg/evidence-monthly-counterexample.json",
-          "sha256": "841029a58f9c81cd788bb5fd6cf0159f7dccc50631a066150e1e1ed06e4c2303",
+          "sha256": "d4feb499e70534add03120829a6e2c9562cb45296bb81f93fd3f2974c78428de",
           "status": "UNSAT"
         }
       ],
