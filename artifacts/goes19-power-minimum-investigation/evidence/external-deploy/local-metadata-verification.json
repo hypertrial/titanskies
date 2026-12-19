@@ -1,0 +1,156 @@
+{
+  "G18/OR_ABI-L2-FDCC-M6_G18_s20251411601187_e20251411603560_c20251411604180.nc": {
+    "global": {
+      "platform_ID": "G18",
+      "orbital_slot": "GOES-West",
+      "production_site": "NSOF",
+      "production_environment": "OE",
+      "dataset_name": "OR_ABI-L2-FDCC-M6_G18_s20251411601187_e20251411603560_c20251411604180.nc",
+      "scene_id": "CONUS"
+    },
+    "containers": {
+      "algorithm_dynamic_input_data_container": {
+        "long_name": "container for filenames of dynamic algorithm input data",
+        "input_ABI_L2_auxiliary_solar_zenith_angle_data": "{com.env_type.values}{default:OR}_I_ABI-L2-AUX{com.scene_mode.values}{default:X-Mm }_G18_s{com.time_coverage_start_string.values}{default:20000011200000}_e{com.time_coverage_end_string.values}{default:20000011200000}_c*.nc",
+        "input_ABI_L2_auxiliary_sunglint_angle_data": "{com.env_type.values}{default:OR}_I_ABI-L2-AUX{com.scene_mode.values}{default:X-Mm }_G18_s{com.time_coverage_start_string.values}{default:20000011200000}_e{com.time_coverage_end_string.values}{default:20000011200000}_c*.nc",
+        "input_ABI_radiance_band_7": "OR_ABI-L1b-RADC-M6C07_G18_s20251411601187_e20251411603560_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPC-M6C07_G18_s20251411601187_e20251411603560_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPC-M6C14_G18_s20251411601187_e20251411603560_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPC-M6C15_G18_s20251411601187_e20251411603560_c*.nc",
+        "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "null",
+        "input_ABI_L2_intermediate_product_time_of_last_fire_data": "null",
+        "input_dynamic_ancillary_NWP_total_precipitable_water_data": "null"
+      },
+      "processing_parm_version_container": {
+        "long_name": "container for processing parameter filenames",
+        "L2_processing_parm_version": "OR_ABI-L2-PARM-FHS_v01r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip"
+      },
+      "algorithm_product_version_container": {
+        "long_name": "container for algorithm package filename and product version",
+        "algorithm_version": "OR_ABI-L2-ALG-FHS_v01r00.zip",
+        "product_version": "v01r00"
+      }
+    },
+    "vars_sample": {
+      "minimum_fire_area": "-999.0",
+      "minimum_fire_radiative_power": "51.888816833496094",
+      "minimum_fire_temperature": "-999.0"
+    }
+  },
+  "G18/OR_ABI-L2-FDCC-M6_G18_s20251411701187_e20251411703560_c20251411704117.nc": {
+    "global": {
+      "platform_ID": "G18",
+      "orbital_slot": "GOES-West",
+      "production_site": "NSOF",
+      "production_environment": "OE",
+      "dataset_name": "OR_ABI-L2-FDCC-M6_G18_s20251411701187_e20251411703560_c20251411704117.nc",
+      "scene_id": "CONUS"
+    },
+    "containers": {
+      "algorithm_dynamic_input_data_container": {
+        "long_name": "container for filenames of dynamic algorithm input data",
+        "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXC-M6_G18_s20251411701187_e20251411703*_c*.nc",
+        "input_ABI_L2_auxiliary_sunglint_angle_data": "OR_I_ABI-L2-AUXC-M6_G18_s20251411701187_e20251411703*_c*.nc",
+        "input_ABI_L2_intermediate_product_time_of_last_fire_data": "OR_I_ABI-L2-FDCC-M6_G18_s20251411701187_e20251411703560_c*.nc",
+        "input_ABI_L2_intermediate_product_reflectance_band_1_2km_data": "OR_I_ABI-L2-CMIPC-M6C02_G18_s20251411701187_e20251411703*_c*.nc",
+        "input_ABI_L1b_radiance_band_7_2km_data": "OR_ABI-L1b-RadC-M6C07_G18_s20251411701187_e20251411703*_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPC-M6C07_G18_s20251411701187_e20251411703*_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPC-M6C13_G18_s20251411701187_e20251411703*_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPC-M6C14_G18_s20251411701187_e20251411703*_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPC-M6C15_G18_s20251411701187_e20251411703*_c*.nc",
+        "input_dynamic_ancillary_NWP_total_precipitable_water_data": "OR_I_ANC-TPW-TI_s*_e*_c*.nc"
+      },
+      "processing_parm_version_container": {
+        "long_name": "container for processing parameter filenames",
+        "L2_processing_parm_version": "OR_ABI-L2-PARM-FHS_v01r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip"
+      },
+      "algorithm_product_version_container": {
+        "long_name": "container for algorithm package filename and product version",
+        "algorithm_version": "OR_ABI-L2-ALG-FHS_v01r00.zip",
+        "product_version": "v01r00"
+      }
+    },
+    "vars_sample": {
+      "minimum_fire_area": "0.0",
+      "minimum_fire_radiative_power": "0.0",
+      "minimum_fire_temperature": "0.0"
+    }
+  },
+  "G19/OR_ABI-L2-FDCC-M6_G19_s20251411701173_e20251411703546_c20251411704123.nc": {
+    "global": {
+      "platform_ID": "G19",
+      "orbital_slot": "GOES-East",
+      "production_site": "NSOF",
+      "production_environment": "OE",
+      "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20251411701173_e20251411703546_c20251411704123.nc",
+      "scene_id": "CONUS"
+    },
+    "containers": {
+      "algorithm_dynamic_input_data_container": {
+        "long_name": "container for filenames of dynamic algorithm input data",
+        "input_ABI_L2_auxiliary_solar_zenith_angle_data": "{com.env_type.values}{default:OR}_I_ABI-L2-AUX{com.scene_mode.values}{default:X-Mm }_G19_s{com.time_coverage_start_string.values}{default:20000011200000}_e{com.time_coverage_end_string.values}{default:20000011200000}_c*.nc",
+        "input_ABI_L2_auxiliary_sunglint_angle_data": "{com.env_type.values}{default:OR}_I_ABI-L2-AUX{com.scene_mode.values}{default:X-Mm }_G19_s{com.time_coverage_start_string.values}{default:20000011200000}_e{com.time_coverage_end_string.values}{default:20000011200000}_c*.nc",
+        "input_ABI_radiance_band_7": "OR_ABI-L1b-RADC-M6C07_G19_s20251411701173_e20251411703546_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPC-M6C07_G19_s20251411701173_e20251411703546_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPC-M6C14_G19_s20251411701173_e20251411703546_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPC-M6C15_G19_s20251411701173_e20251411703546_c*.nc",
+        "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "null",
+        "input_ABI_L2_intermediate_product_time_of_last_fire_data": "null",
+        "input_dynamic_ancillary_NWP_total_precipitable_water_data": "null"
+      },
+      "processing_parm_version_container": {
+        "long_name": "container for processing parameter filenames",
+        "L2_processing_parm_version": "OR_ABI-L2-PARM-FHS_v01r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip"
+      },
+      "algorithm_product_version_container": {
+        "long_name": "container for algorithm package filename and product version",
+        "algorithm_version": "OR_ABI-L2-ALG-FHS_v01r00.zip",
+        "product_version": "v01r00"
+      }
+    },
+    "vars_sample": {
+      "minimum_fire_area": "707.770751953125",
+      "minimum_fire_radiative_power": "12.144766807556152",
+      "minimum_fire_temperature": "400.63702392578125"
+    }
+  },
+  "G19/OR_ABI-L2-FDCC-M6_G19_s20251411801173_e20251411803546_c20251411804099.nc": {
+    "global": {
+      "platform_ID": "G19",
+      "orbital_slot": "GOES-East",
+      "production_site": "NSOF",
+      "production_environment": "OE",
+      "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20251411801173_e20251411803546_c20251411804099.nc",
+      "scene_id": "CONUS"
+    },
+    "containers": {
+      "algorithm_dynamic_input_data_container": {
+        "long_name": "container for filenames of dynamic algorithm input data",
+        "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20251411801173_e20251411803*_c*.nc",
+        "input_ABI_L2_auxiliary_sunglint_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20251411801173_e20251411803*_c*.nc",
+        "input_ABI_L2_intermediate_product_time_of_last_fire_data": "OR_I_ABI-L2-FDCC-M6_G19_s20251411801173_e20251411803546_c*.nc",
+        "input_ABI_L2_intermediate_product_reflectance_band_1_2km_data": "OR_I_ABI-L2-CMIPC-M6C02_G19_s20251411801173_e20251411803*_c*.nc",
+        "input_ABI_L1b_radiance_band_7_2km_data": "OR_ABI-L1b-RadC-M6C07_G19_s20251411801173_e20251411803*_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPC-M6C07_G19_s20251411801173_e20251411803*_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPC-M6C13_G19_s20251411801173_e20251411803*_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPC-M6C14_G19_s20251411801173_e20251411803*_c*.nc",
+        "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPC-M6C15_G19_s20251411801173_e20251411803*_c*.nc",
+        "input_dynamic_ancillary_NWP_total_precipitable_water_data": "OR_I_ANC-TPW-TI_s*_e*_c*.nc"
+      },
+      "processing_parm_version_container": {
+        "long_name": "container for processing parameter filenames",
+        "L2_processing_parm_version": "OR_ABI-L2-PARM-FHS_v01r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip"
+      },
+      "algorithm_product_version_container": {
+        "long_name": "container for algorithm package filename and product version",
+        "algorithm_version": "OR_ABI-L2-ALG-FHS_v01r00.zip",
+        "product_version": "v01r00"
+      }
+    },
+    "vars_sample": {
+      "minimum_fire_area": "0.0",
+      "minimum_fire_radiative_power": "0.0",
+      "minimum_fire_temperature": "0.0"
+    }
+  }
+}

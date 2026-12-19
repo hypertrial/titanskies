@@ -1,0 +1,149 @@
+{
+  "window": {
+    "start": "2026-05-25T00:00:00+00:00",
+    "end": "2026-05-31T23:59:59+00:00",
+    "expectedSlots": 2016
+  },
+  "slots": {
+    "expected": 2016,
+    "covered": 2016,
+    "missing": 0,
+    "duplicateSlots": 0,
+    "duplicateSlotExamples": {},
+    "keyScanStartMismatches": 0,
+    "missingSlotWorstCase_powerReportedZeroRateLowerBound": "1947/1947"
+  },
+  "modeSatellitePower": {
+    "M4_G19": {
+      "nonempty_both": 2,
+      "reported_zero": 2,
+      "calc_zero": 0,
+      "rows": 2
+    },
+    "M6_G19": {
+      "nonempty_both": 1945,
+      "reported_zero": 1945,
+      "calc_zero": 0,
+      "rows": 2014
+    }
+  },
+  "quantities": {
+    "temperature": {
+      "crosstab_verification_x_calc_x_reported": {
+        "SAT|calc=absent|rep=absent": 112,
+        "SAT|calc=present|rep=absent": 1472,
+        "UNKNOWN|calc=present|rep=absent": 432
+      },
+      "nonemptyBoth": 0,
+      "reportedZero": 0,
+      "calculatedZero": 0,
+      "nonemptyByVerification": {},
+      "reportedZeroByVerification": {},
+      "calcZeroByVerification": {},
+      "missingReportedNonempty": 1904,
+      "emptyReportedDistribution": {
+        "None": 112
+      },
+      "emptyReportedRawDistribution": {
+        "0.0": 112
+      },
+      "rawMinimaWhenNonempty_top": {
+        "0.0": 1904
+      },
+      "rawMinimaWhenNonempty_distinct": 1,
+      "recomputedMinimumQuantiles": {
+        "n": 1904,
+        "min": "400.0549366697669",
+        "p001": "400.0549366697669",
+        "p01": "400.3845566883683",
+        "p05": "401.9227834418416",
+        "median": "435.4890886694193",
+        "max": "1268.4388756752014"
+      },
+      "recomputedZeroCount": 0,
+      "smallestPositiveRecomputed": "400.0549366697669"
+    },
+    "area": {
+      "crosstab_verification_x_calc_x_reported": {
+        "SAT|calc=absent|rep=absent": 112,
+        "SAT|calc=present|rep=absent": 1803,
+        "UNKNOWN|calc=present|rep=absent": 101
+      },
+      "nonemptyBoth": 0,
+      "reportedZero": 0,
+      "calculatedZero": 0,
+      "nonemptyByVerification": {},
+      "reportedZeroByVerification": {},
+      "calcZeroByVerification": {},
+      "missingReportedNonempty": 1904,
+      "emptyReportedDistribution": {
+        "None": 112
+      },
+      "emptyReportedRawDistribution": {
+        "0.0": 112
+      },
+      "rawMinimaWhenNonempty_top": {
+        "0.0": 1858,
+        "-9.0": 46
+      },
+      "rawMinimaWhenNonempty_distinct": 2,
+      "recomputedMinimumQuantiles": {
+        "n": 1904,
+        "min": "4000.0",
+        "p001": "4000.0",
+        "p01": "4000.0",
+        "p05": "4000.0",
+        "median": "4000.0",
+        "max": "201392.258518219"
+      },
+      "recomputedZeroCount": 0,
+      "smallestPositiveRecomputed": "4000.0"
+    },
+    "power": {
+      "crosstab_verification_x_calc_x_reported": {
+        "UNSAT|calc=absent|rep=present": 69,
+        "UNSAT|calc=present|rep=present": 1947
+      },
+      "nonemptyBoth": 1947,
+      "reportedZero": 1947,
+      "calculatedZero": 0,
+      "nonemptyByVerification": {
+        "UNSAT": 1947
+      },
+      "reportedZeroByVerification": {
+        "UNSAT": 1947
+      },
+      "calcZeroByVerification": {},
+      "missingReportedNonempty": 0,
+      "emptyReportedDistribution": {
+        "0": 69
+      },
+      "emptyReportedRawDistribution": {
+        "0.0": 69
+      },
+      "rawMinimaWhenNonempty_top": {
+        "0.0": 1947
+      },
+      "rawMinimaWhenNonempty_distinct": 1,
+      "recomputedMinimumQuantiles": {
+        "n": 1947,
+        "min": "12.77951717376709",
+        "p001": "13.061695098876953",
+        "p01": "16.837738037109375",
+        "p05": "18.870004653930664",
+        "median": "24.3780517578125",
+        "max": "134.75164794921875"
+      },
+      "recomputedZeroCount": 0,
+      "smallestPositiveRecomputed": "12.77951717376709"
+    }
+  },
+  "inputs": {
+    "discovered": 2016,
+    "errorRows": 0,
+    "usableRows": 2016,
+    "reports": [
+      "artifacts/goes19-power-minimum-investigation/evidence/fresh-may-merged-report.json"
+    ]
+  }
+}

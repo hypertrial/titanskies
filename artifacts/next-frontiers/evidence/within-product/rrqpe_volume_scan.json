@@ -1,0 +1,3362 @@
+[
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150000194_e20250150009502_c20250150009588.nc",
+  "vol": 2561486.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150010194_e20250150019502_c20250150019585.nc",
+  "vol": 2541873.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150020194_e20250150029502_c20250150029598.nc",
+  "vol": 2524077.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150030194_e20250150039502_c20250150039587.nc",
+  "vol": 2505207.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150600194_e20250150609502_c20250150609593.nc",
+  "vol": 1490483.625,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150610196_e20250150619505_c20250150619589.nc",
+  "vol": 1445318.375,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150620197_e20250150629505_c20250150629590.nc",
+  "vol": 1423785.375,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150630197_e20250150639504_c20250150639588.nc",
+  "vol": 1394170.875,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250151200197_e20250151209505_c20250151209584.nc",
+  "vol": 1055888.625,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250151210197_e20250151219505_c20250151219593.nc",
+  "vol": 1042381.8125,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250151220197_e20250151229505_c20250151230006.nc",
+  "vol": 1030203.1875,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250151230197_e20250151239505_c20250151239590.nc",
+  "vol": 1015700.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250151800197_e20250151809505_c20250151809588.nc",
+  "vol": 2115616.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250151810195_e20250151819503_c20250151819596.nc",
+  "vol": 2216432.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250151820195_e20250151829503_c20250151829586.nc",
+  "vol": 2273277.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250151830195_e20250151839503_c20250151839584.nc",
+  "vol": 2314145.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250410300204_e20250410309512_c20250410310002.nc",
+  "vol": 2085669.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250410310204_e20250410319512_c20250410320011.nc",
+  "vol": 2078382.875,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250410320204_e20250410329512_c20250410330001.nc",
+  "vol": 2050781.625,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250410330204_e20250410339512_c20250410340004.nc",
+  "vol": 2033731.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250410900207_e20250410909515_c20250410910006.nc",
+  "vol": 1605440.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250410910207_e20250410919515_c20250410920010.nc",
+  "vol": 1607360.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250410920207_e20250410929515_c20250410929599.nc",
+  "vol": 1614505.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250410930207_e20250410939515_c20250410940005.nc",
+  "vol": 1622247.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250411500207_e20250411509515_c20250411510009.nc",
+  "vol": 1613475.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250411510207_e20250411519515_c20250411520016.nc",
+  "vol": 1597653.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250411520207_e20250411529515_c20250411530000.nc",
+  "vol": 1596604.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250411530207_e20250411539515_c20250411540014.nc",
+  "vol": 1597906.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250412100205_e20250412109513_c20250412110009.nc",
+  "vol": 3138233.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250412110205_e20250412119513_c20250412120013.nc",
+  "vol": 3138434.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250412120205_e20250412129513_c20250412130005.nc",
+  "vol": 3113268.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250412130205_e20250412139513_c20250412140006.nc",
+  "vol": 3064975.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250460000202_e20250460009510_c20250460009598.nc",
+  "vol": 3537145.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250460010202_e20250460019510_c20250460020011.nc",
+  "vol": 3458896.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250460020202_e20250460029510_c20250460029596.nc",
+  "vol": 3364465.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250460030202_e20250460039510_c20250460039598.nc",
+  "vol": 3295609.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250460600203_e20250460609511_c20250460609596.nc",
+  "vol": 2786128.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250460610205_e20250460619513_c20250460620002.nc",
+  "vol": 2850791.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250460620205_e20250460629513_c20250460630002.nc",
+  "vol": 2902384.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250460630205_e20250460639513_c20250460639598.nc",
+  "vol": 2917918.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250461200205_e20250461209513_c20250461210001.nc",
+  "vol": 1986057.375,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250461210205_e20250461219513_c20250461220010.nc",
+  "vol": 1939605.375,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250461220205_e20250461229513_c20250461230005.nc",
+  "vol": 1895050.625,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250461230205_e20250461239513_c20250461240007.nc",
+  "vol": 1854426.625,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250461800205_e20250461809513_c20250461810001.nc",
+  "vol": 3279544.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250461810203_e20250461819511_c20250461820003.nc",
+  "vol": 3440893.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250461820203_e20250461829511_c20250461829599.nc",
+  "vol": 3543381.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250461830203_e20250461839511_c20250461840008.nc",
+  "vol": 3647155.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250690300202_e20250690309510_c20250690310001.nc",
+  "vol": 2186395.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250690310202_e20250690319510_c20250690320043.nc",
+  "vol": 2183523.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250690320202_e20250690329510_c20250690329599.nc",
+  "vol": 2174212.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250690330202_e20250690339511_c20250690340007.nc",
+  "vol": 2154677.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250690900205_e20250690909513_c20250690910006.nc",
+  "vol": 2134741.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250690910205_e20250690919513_c20250690920065.nc",
+  "vol": 2096928.125,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250690920205_e20250690929513_c20250690930000.nc",
+  "vol": 2062467.625,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250690930205_e20250690939513_c20250690939598.nc",
+  "vol": 2034962.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250691500205_e20250691509513_c20250691510006.nc",
+  "vol": 1398336.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250691510205_e20250691519513_c20250691520016.nc",
+  "vol": 1389209.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250691520205_e20250691529513_c20250691530001.nc",
+  "vol": 1381714.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250691530205_e20250691539513_c20250691540008.nc",
+  "vol": 1391075.375,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250692100203_e20250692109511_c20250692110001.nc",
+  "vol": 6026057.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250692110203_e20250692119511_c20250692120028.nc",
+  "vol": 6002909.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250692120203_e20250692129511_c20250692130008.nc",
+  "vol": 6003359.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250692130203_e20250692139511_c20250692140001.nc",
+  "vol": 5927205.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250740000206_e20250740009514_c20250740010010.nc",
+  "vol": 3827706.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250740010206_e20250740019514_c20250740020016.nc",
+  "vol": 3718449.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250740020206_e20250740029514_c20250740030003.nc",
+  "vol": 3615923.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250740030206_e20250740039514_c20250740040007.nc",
+  "vol": 3514959.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250740600206_e20250740609514_c20250740610005.nc",
+  "vol": 3146859.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250740610209_e20250740619517_c20250740620017.nc",
+  "vol": 3027071.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250740620209_e20250740629517_c20250740630005.nc",
+  "vol": 3011458.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250740630209_e20250740639517_c20250740640007.nc",
+  "vol": 1689332.625,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250741200209_e20250741209517_c20250741210010.nc",
+  "vol": 2503091.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250741210209_e20250741219517_c20250741220015.nc",
+  "vol": 2414216.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250741220209_e20250741229517_c20250741230012.nc",
+  "vol": 2314039.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250741230209_e20250741239517_c20250741240005.nc",
+  "vol": 2217726.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250741800209_e20250741809517_c20250741810007.nc",
+  "vol": 2861699.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250741810207_e20250741819515_c20250741820012.nc",
+  "vol": 3083268.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250741820207_e20250741829515_c20250741830003.nc",
+  "vol": 3308836.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250741830207_e20250741839515_c20250741840004.nc",
+  "vol": 3530833.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251000300208_e20251000309516_c20251000310007.nc",
+  "vol": 4370533.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251000310208_e20251000319516_c20251000320008.nc",
+  "vol": 4311986.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251000320208_e20251000329516_c20251000330011.nc",
+  "vol": 4265107.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251000330208_e20251000339516_c20251000340008.nc",
+  "vol": 4228697.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251000900211_e20251000909519_c20251000910005.nc",
+  "vol": 5291493.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251000910211_e20251000919519_c20251000920016.nc",
+  "vol": 5326165.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251000920211_e20251000929519_c20251000930006.nc",
+  "vol": 5369637.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251000930211_e20251000939519_c20251000940010.nc",
+  "vol": 5453170.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251001500211_e20251001509519_c20251001510006.nc",
+  "vol": 2176685.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251001510211_e20251001519519_c20251001520006.nc",
+  "vol": 2177925.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251001520211_e20251001529519_c20251001530000.nc",
+  "vol": 2180082.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251001530211_e20251001539519_c20251001540012.nc",
+  "vol": 2183525.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251002100209_e20251002109517_c20251002110005.nc",
+  "vol": 7065275.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251002110209_e20251002119517_c20251002120010.nc",
+  "vol": 7009483.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251002120209_e20251002129517_c20251002130001.nc",
+  "vol": 6923147.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251002130209_e20251002139517_c20251002140007.nc",
+  "vol": 6835143.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251050000202_e20251050009510_c20251050009589.nc",
+  "vol": 3631748.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251050010202_e20251050019510_c20251050020000.nc",
+  "vol": 3517158.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251050020202_e20251050029510_c20251050029586.nc",
+  "vol": 3413583.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251050030202_e20251050039510_c20251050039589.nc",
+  "vol": 3354688.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251050600205_e20251050609513_c20251050610000.nc",
+  "vol": 2232600.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251050610205_e20251050619513_c20251050620010.nc",
+  "vol": 2289417.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251050620205_e20251050629513_c20251050630006.nc",
+  "vol": 2350699.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251050630205_e20251050639513_c20251050639597.nc",
+  "vol": 2392735.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251051200205_e20251051209513_c20251051210005.nc",
+  "vol": 3744049.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251051210205_e20251051219513_c20251051220011.nc",
+  "vol": 3718265.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251051220205_e20251051229513_c20251051229597.nc",
+  "vol": 3658496.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251051230205_e20251051239513_c20251051239594.nc",
+  "vol": 3610929.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251051800203_e20251051809511_c20251051809587.nc",
+  "vol": 2917827.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251051810203_e20251051819511_c20251051819595.nc",
+  "vol": 3018214.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251051820203_e20251051829511_c20251051829583.nc",
+  "vol": 3105233.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251051830203_e20251051839511_c20251051839592.nc",
+  "vol": 3198995.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251300300206_e20251300309514_c20251300309591.nc",
+  "vol": 2808953.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251300310206_e20251300319514_c20251300320012.nc",
+  "vol": 2736415.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251300320206_e20251300329514_c20251300329591.nc",
+  "vol": 2704567.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251300330206_e20251300339514_c20251300339592.nc",
+  "vol": 2666778.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251300900208_e20251300909516_c20251300910001.nc",
+  "vol": 2411886.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251300910208_e20251300919516_c20251300920026.nc",
+  "vol": 2368425.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251300920208_e20251300929516_c20251300930004.nc",
+  "vol": 2305719.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251300930208_e20251300939516_c20251300940002.nc",
+  "vol": 2258344.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251301500209_e20251301509517_c20251301509598.nc",
+  "vol": 1875072.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251301510209_e20251301519517_c20251301520009.nc",
+  "vol": 1872047.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251301520209_e20251301529517_c20251301530000.nc",
+  "vol": 1879105.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251301530209_e20251301539517_c20251301540012.nc",
+  "vol": 1881837.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251302100206_e20251302109514_c20251302109591.nc",
+  "vol": 3910632.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251302110206_e20251302119514_c20251302120018.nc",
+  "vol": 3915467.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251302120206_e20251302129515_c20251302129592.nc",
+  "vol": 3895585.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251302130206_e20251302139514_c20251302139591.nc",
+  "vol": 3851016.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251350000210_e20251350009518_c20251350009595.nc",
+  "vol": 2605739.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251350010210_e20251350019518_c20251350020007.nc",
+  "vol": 2590645.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251350020210_e20251350029518_c20251350029594.nc",
+  "vol": 2544114.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251350030210_e20251350039518_c20251350040001.nc",
+  "vol": 2586732.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251350600213_e20251350609521_c20251350610007.nc",
+  "vol": 2488955.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251350610213_e20251350619521_c20251350620018.nc",
+  "vol": 2456870.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251350620213_e20251350629521_c20251350630002.nc",
+  "vol": 2431365.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251350630213_e20251350639521_c20251350640006.nc",
+  "vol": 2426937.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351200213_e20251351209521_c20251351210007.nc",
+  "vol": 2693861.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351210213_e20251351219521_c20251351220017.nc",
+  "vol": 2669456.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351220213_e20251351229521_c20251351230002.nc",
+  "vol": 2639825.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351230213_e20251351239521_c20251351240007.nc",
+  "vol": 2627732.0,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351800211_e20251351809519_c20251351809593.nc",
+  "vol": 2546546.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351810211_e20251351819519_c20251351820001.nc",
+  "vol": 2638603.5,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351820211_e20251351829519_c20251351829596.nc",
+  "vol": 2707137.75,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351830211_e20251351839519_c20251351839594.nc",
+  "vol": 2754578.25,
+  "spatial_resolution": "2km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610300211_e20251610309520_c20251610310000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610310212_e20251610319520_c20251610320014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610320212_e20251610329520_c20251610330006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610330212_e20251610339520_c20251610340011.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610900214_e20251610909522_c20251610910006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610910214_e20251610919522_c20251610920008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610920214_e20251610929522_c20251610929597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610930214_e20251610939522_c20251610940000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251611500214_e20251611509522_c20251611510017.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251611510214_e20251611519523_c20251611520009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251611520214_e20251611529523_c20251611530002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251611530214_e20251611539522_c20251611540007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251612100212_e20251612109520_c20251612110004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251612110212_e20251612119520_c20251612120012.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251612120212_e20251612129520_c20251612130003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251612130212_e20251612139520_c20251612140001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251660000203_e20251660009511_c20251660010036.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251660010203_e20251660019511_c20251660020005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251660020203_e20251660029511_c20251660029593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251660030203_e20251660039511_c20251660040000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251660600205_e20251660609514_c20251660610001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251660610205_e20251660619514_c20251660620016.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251660620205_e20251660629514_c20251660629599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251660630205_e20251660639514_c20251660639599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251661200206_e20251661209514_c20251661210001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251661210206_e20251661219514_c20251661220014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251661220206_e20251661229514_c20251661229599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251661230206_e20251661239514_c20251661240006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251661800204_e20251661809512_c20251661810000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251661810204_e20251661819512_c20251661819599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251661820204_e20251661829512_c20251661830000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251661830204_e20251661839512_c20251661840000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251910300204_e20251910309512_c20251910309590.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251910310204_e20251910319512_c20251910319599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251910320204_e20251910329512_c20251910329591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251910330204_e20251910339512_c20251910339592.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251910900207_e20251910909515_c20251910909597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251910910207_e20251910919515_c20251910920010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251910920207_e20251910929515_c20251910929593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251910930207_e20251910939515_c20251910939596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251911500207_e20251911509515_c20251911509589.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251911510207_e20251911519515_c20251911519598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251911520207_e20251911529515_c20251911529593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251911530207_e20251911539515_c20251911539589.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251912100205_e20251912109513_c20251912109591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251912110205_e20251912119513_c20251912119595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251912120205_e20251912129513_c20251912129587.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251912130205_e20251912139513_c20251912139588.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251960000209_e20251960009517_c20251960009596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251960010209_e20251960019517_c20251960020000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251960020209_e20251960029517_c20251960029591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251960030209_e20251960039517_c20251960039596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251960600211_e20251960609519_c20251960610009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251960610211_e20251960619519_c20251960620010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251960620211_e20251960629519_c20251960629591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251960630211_e20251960639519_c20251960639595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251961200211_e20251961209520_c20251961210002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251961210211_e20251961219520_c20251961220006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251961220211_e20251961229520_c20251961229598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251961230211_e20251961239520_c20251961239597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251961800209_e20251961809517_c20251961809595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251961810209_e20251961819518_c20251961819597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251961820209_e20251961829518_c20251961829591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251961830209_e20251961839517_c20251961840001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252220300207_e20252220309515_c20252220309597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252220310207_e20252220319515_c20252220320013.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252220320207_e20252220329515_c20252220330002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252220330207_e20252220339515_c20252220339595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252220900209_e20252220909518_c20252220910003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252220910209_e20252220919518_c20252220920005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252220920209_e20252220929518_c20252220930001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252220930209_e20252220939518_c20252220939593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252221500210_e20252221509518_c20252221509597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252221510210_e20252221519518_c20252221520023.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252221520210_e20252221529518_c20252221530003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252221530210_e20252221539518_c20252221539599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252222100208_e20252222109516_c20252222109591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252222110208_e20252222119516_c20252222120009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252222120208_e20252222129516_c20252222129591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252222130208_e20252222139516_c20252222139599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252270000211_e20252270009520_c20252270010004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252270010211_e20252270019520_c20252270020012.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252270020211_e20252270029520_c20252270030015.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252270030211_e20252270039520_c20252270040002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252270600214_e20252270609522_c20252270610005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252270610214_e20252270619522_c20252270620017.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252270620214_e20252270629522_c20252270630003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252270630214_e20252270639522_c20252270640003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252271200214_e20252271209522_c20252271210003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252271210214_e20252271219523_c20252271220006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252271220214_e20252271229522_c20252271230004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252271230214_e20252271239523_c20252271240006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252271800212_e20252271809520_c20252271809599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252271810212_e20252271819520_c20252271819597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252271820212_e20252271829520_c20252271829595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252271830212_e20252271839520_c20252271839593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252530300209_e20252530309518_c20252530310000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252530310209_e20252530319518_c20252530320023.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252530320209_e20252530329518_c20252530329595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252530330209_e20252530339518_c20252530340015.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252530900212_e20252530909520_c20252530910002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252530910212_e20252530919520_c20252530920011.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252530920212_e20252530929520_c20252530930004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252530930212_e20252530939520_c20252530939596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252531500212_e20252531509520_c20252531510001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252531510212_e20252531519520_c20252531520019.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252531520212_e20252531529520_c20252531530004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252531530212_e20252531539520_c20252531539598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252532100210_e20252532109518_c20252532110003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252532110210_e20252532119518_c20252532120024.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252532120210_e20252532129518_c20252532129598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252532130210_e20252532139518_c20252532140001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252580000214_e20252580009522_c20252580010002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252580010214_e20252580019522_c20252580020011.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252580020214_e20252580029522_c20252580030008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252580030214_e20252580039522_c20252580040007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252580600216_e20252580609524_c20252580610003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252580610216_e20252580619524_c20252580620014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252580620216_e20252580629524_c20252580630004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252580630216_e20252580639524_c20252580640002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252581200216_e20252581209525_c20252581210002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252581210216_e20252581219525_c20252581220016.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252581220216_e20252581229525_c20252581230003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252581230216_e20252581239525_c20252581240004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252581800214_e20252581809523_c20252581810009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252581810214_e20252581819522_c20252581820024.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252581820214_e20252581829522_c20252581830009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252581830214_e20252581839523_c20252581840004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252830300210_e20252830309518_c20252830309595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252830310210_e20252830319518_c20252830320007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252830320210_e20252830329518_c20252830329597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252830330210_e20252830339518_c20252830339599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252830900212_e20252830909520_c20252830909597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252830910212_e20252830919520_c20252830920004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252830920212_e20252830929520_c20252830929595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252830930212_e20252830939520_c20252830939595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252831500213_e20252831509521_c20252831510007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252831510213_e20252831519521_c20252831520002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252831520213_e20252831529521_c20252831529594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252831530213_e20252831539521_c20252831539599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252832100211_e20252832109519_c20252832110010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252832110211_e20252832119519_c20252832119599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252832120211_e20252832129519_c20252832129593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252832130211_e20252832139519_c20252832139596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252880000203_e20252880009512_c20252880009590.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252880010203_e20252880019512_c20252880020005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252880020203_e20252880029512_c20252880029587.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252880030203_e20252880039512_c20252880040000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252880600206_e20252880609514_c20252880609595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252880610206_e20252880619514_c20252880619598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252880620206_e20252880629514_c20252880629589.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252880630206_e20252880639514_c20252880639594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252881200206_e20252881209514_c20252881209595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252881210206_e20252881219514_c20252881219596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252881220206_e20252881229514_c20252881229585.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252881230206_e20252881239514_c20252881239592.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252881800204_e20252881809512_c20252881809595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252881810204_e20252881819512_c20252881819597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252881820204_e20252881829512_c20252881829590.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252881830204_e20252881839512_c20252881839594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253140300215_e20253140309523_c20253140310009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253140310215_e20253140319523_c20253140320014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253140320215_e20253140329523_c20253140330016.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253140330215_e20253140339523_c20253140340007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253140900217_e20253140909525_c20253140910007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253140910217_e20253140919525_c20253140920021.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253140920217_e20253140929526_c20253140930008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253140930217_e20253140939525_c20253140940010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253141500218_e20253141509526_c20253141510257.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253141510218_e20253141519526_c20253141520015.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253141520218_e20253141529526_c20253141530015.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253141530218_e20253141539526_c20253141540006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253142100216_e20253142109524_c20253142110005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253142110216_e20253142119524_c20253142120014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253142120216_e20253142129524_c20253142132006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253142130216_e20253142139524_c20253142140016.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253190000205_e20253190009514_c20253190009588.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253190010205_e20253190019514_c20253190020000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253190020205_e20253190029514_c20253190029594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253190030205_e20253190039514_c20253190039591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253190600208_e20253190609516_c20253190609589.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253190610208_e20253190619516_c20253190619592.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253190620208_e20253190629516_c20253190629589.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253190630208_e20253190639516_c20253190639590.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253191200208_e20253191209516_c20253191209590.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253191210208_e20253191219516_c20253191219594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253191220208_e20253191229516_c20253191229592.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253191230208_e20253191239516_c20253191239593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253191800206_e20253191809514_c20253191809593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253191810206_e20253191819515_c20253191820004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253191820206_e20253191829514_c20253191829597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253191830206_e20253191839514_c20253191839598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253440300204_e20253440309512_c20253440309591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253440310204_e20253440319512_c20253440320004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253440320204_e20253440329512_c20253440329586.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253440330204_e20253440339512_c20253440339589.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253440900206_e20253440909514_c20253440909596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253440910206_e20253440919514_c20253440920011.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253440920206_e20253440929514_c20253440929599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253440930206_e20253440939514_c20253440940006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253441500206_e20253441509515_c20253441510001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253441510206_e20253441519515_c20253441520011.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253441520206_e20253441529515_c20253441530001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253441530206_e20253441539515_c20253441540003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253442100204_e20253442109513_c20253442109585.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253442110204_e20253442119513_c20253442120000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253442120204_e20253442129513_c20253442129594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253442130204_e20253442139513_c20253442139581.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253490000209_e20253490009517_c20253490009592.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253490010209_e20253490019517_c20253490020001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253490020209_e20253490029517_c20253490029594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253490030209_e20253490039517_c20253490039596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253490600211_e20253490609519_c20253490610008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253490610211_e20253490619519_c20253490620015.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253490620211_e20253490629519_c20253490630005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253490630211_e20253490639519_c20253490640005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253491200211_e20253491209519_c20253491210001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253491210211_e20253491219519_c20253491220011.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253491220211_e20253491229519_c20253491230005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253491230211_e20253491239519_c20253491240004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253491800209_e20253491809517_c20253491809598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253491810209_e20253491819518_c20253491820001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253491820209_e20253491829517_c20253491829593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253491830209_e20253491839518_c20253491839594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260100300207_e20260100309515_c20260100309596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260100310207_e20260100319515_c20260100320003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260100320207_e20260100329515_c20260100329595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260100330207_e20260100339515_c20260100340003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260100900209_e20260100909518_c20260100910004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260100910209_e20260100919517_c20260100920010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260100920209_e20260100929517_c20260100930001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260100930209_e20260100939517_c20260100940006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260101500209_e20260101509518_c20260101510005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260101510209_e20260101519518_c20260101520007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260101520209_e20260101529518_c20260101529598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260101530209_e20260101539518_c20260101540005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260102100207_e20260102109516_c20260102110001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260102110207_e20260102119516_c20260102120010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260102120207_e20260102129516_c20260102130002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260102130207_e20260102139516_c20260102140002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260150000212_e20260150009520_c20260150010003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260150010212_e20260150019520_c20260150020013.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260150020212_e20260150029520_c20260150030002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260150030212_e20260150039520_c20260150040004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260150600214_e20260150609522_c20260150610008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260150610214_e20260150619522_c20260150620016.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260150620214_e20260150629522_c20260150630007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260150630214_e20260150639522_c20260150640007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260151200214_e20260151209523_c20260151210021.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260151210214_e20260151219523_c20260151220031.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260151220214_e20260151229523_c20260151230005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260151230214_e20260151239523_c20260151240026.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260151800196_e20260151809504_c20260151809593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260151810196_e20260151819504_c20260151819597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260151820196_e20260151829504_c20260151829588.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260151830196_e20260151839504_c20260151839589.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260410300209_e20260410309518_c20260410310003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260410310209_e20260410319518_c20260410320014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260410320209_e20260410329518_c20260410330002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260410330209_e20260410339518_c20260410340004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260410900212_e20260410909520_c20260410910008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260410910212_e20260410919520_c20260410920014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260410920212_e20260410929520_c20260410930007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260410930212_e20260410939520_c20260410940004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260411500212_e20260411509520_c20260411510005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260411510212_e20260411519521_c20260411520008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260411520212_e20260411529520_c20260411530006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260411530212_e20260411539520_c20260411540003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260412100210_e20260412109518_c20260412110002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260412110210_e20260412119518_c20260412120008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260412120210_e20260412129518_c20260412130003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260412130210_e20260412139518_c20260412139598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260460000214_e20260460009522_c20260460010004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260460010214_e20260460019522_c20260460020014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260460020214_e20260460029522_c20260460030015.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260460030214_e20260460039522_c20260460040008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260460600217_e20260460609525_c20260460610006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260460610217_e20260460619525_c20260460620019.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260460620217_e20260460629525_c20260460630006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260460630217_e20260460639525_c20260460640007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260461200217_e20260461209525_c20260461210007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260461210217_e20260461219525_c20260461220014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260461220217_e20260461229525_c20260461230006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260461230217_e20260461239525_c20260461240007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260461800215_e20260461809523_c20260461810008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260461810215_e20260461819523_c20260461820013.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260461820215_e20260461829523_c20260461830009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260461830215_e20260461839523_c20260461840007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260690300208_e20260690309517_c20260690310000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260690310208_e20260690319517_c20260690320006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260690320208_e20260690329517_c20260690329599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260690330208_e20260690339517_c20260690340001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260690900211_e20260690909519_c20260690910001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260690910211_e20260690919519_c20260690920007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260690920211_e20260690929519_c20260690929594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260690930211_e20260690939519_c20260690939598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260691500211_e20260691509519_c20260691510006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260691510211_e20260691519519_c20260691520005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260691520211_e20260691529519_c20260691530001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260691530211_e20260691539519_c20260691540000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260692100209_e20260692109517_c20260692110004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260692110209_e20260692119517_c20260692120009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260692120209_e20260692129517_c20260692129599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260692130209_e20260692139517_c20260692139598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260740000213_e20260740009521_c20260740010009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260740010213_e20260740019521_c20260740020012.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260740020213_e20260740029521_c20260740030001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260740030213_e20260740039521_c20260740040030.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260740600215_e20260740609523_c20260740610001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260740610215_e20260740619523_c20260740620014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260740620215_e20260740629523_c20260740630002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260740630215_e20260740639523_c20260740640007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260741200215_e20260741209523_c20260741210006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260741210215_e20260741219523_c20260741220014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260741220215_e20260741229523_c20260741230002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260741230215_e20260741239523_c20260741240005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260741800213_e20260741809521_c20260741810002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260741810213_e20260741819521_c20260741820010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260741820213_e20260741829522_c20260741829599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260741830213_e20260741839521_c20260741840005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261000300211_e20261000309520_c20261000309595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261000310211_e20261000319520_c20261000320010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261000320211_e20261000329520_c20261000329594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261000330211_e20261000339520_c20261000340002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261000900214_e20261000909522_c20261000909599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261000910214_e20261000919522_c20261000920007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261000920214_e20261000929522_c20261000930002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261000930214_e20261000939522_c20261000939597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261001500214_e20261001509522_c20261001509598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261001510214_e20261001519522_c20261001520007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261001520214_e20261001529522_c20261001529596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261001530214_e20261001539522_c20261001540001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261002100212_e20261002109520_c20261002109592.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261002110212_e20261002119520_c20261002120005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261002120212_e20261002129520_c20261002129595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261002130212_e20261002139520_c20261002140001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261050000203_e20261050009511_c20261050010005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261050010203_e20261050019511_c20261050020011.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261050020203_e20261050029511_c20261050029591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261050030203_e20261050039511_c20261050039596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261050600206_e20261050609514_c20261050609594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261050610206_e20261050619514_c20261050620001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261050620206_e20261050629514_c20261050629595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261050630206_e20261050639514_c20261050639594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261051200206_e20261051209514_c20261051209594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261051210206_e20261051219514_c20261051220003.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261051220206_e20261051229514_c20261051229590.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261051230206_e20261051239514_c20261051239590.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261051800204_e20261051809512_c20261051809592.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261051810204_e20261051819512_c20261051819597.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261051820204_e20261051829512_c20261051830001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261051830204_e20261051839512_c20261051839591.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261300300214_e20261300309522_c20261300310001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261300310214_e20261300319522_c20261300320017.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261300320214_e20261300329522_c20261300330007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261300330214_e20261300339522_c20261300339598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261300900217_e20261300909525_c20261300910004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261300910217_e20261300919525_c20261300920020.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261300920217_e20261300929525_c20261300930010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261300930217_e20261300939525_c20261300940013.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261301500217_e20261301509525_c20261301510005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261301510217_e20261301519525_c20261301520030.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261301520217_e20261301529525_c20261301530006.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261301530217_e20261301539525_c20261301540009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261302100215_e20261302109523_c20261302109599.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261302110215_e20261302119523_c20261302120014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261302120215_e20261302129523_c20261302130001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261302130215_e20261302139523_c20261302139595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261350000205_e20261350009513_c20261350009595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261350010205_e20261350019513_c20261350020005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261350020205_e20261350029513_c20261350029595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261350030205_e20261350039513_c20261350039596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261350600208_e20261350609516_c20261350609594.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261350610208_e20261350619516_c20261350620009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261350620208_e20261350629516_c20261350629595.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261350630208_e20261350639516_c20261350639588.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261351200208_e20261351209516_c20261351209598.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261351210208_e20261351219516_c20261351220000.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261351220208_e20261351229516_c20261351229593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261351230208_e20261351239516_c20261351239593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261351800206_e20261351809514_c20261351810002.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261351810206_e20261351819514_c20261351819596.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261351820206_e20261351829514_c20261351830001.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261351830206_e20261351839514_c20261351839593.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261610300217_e20261610309525_c20261610310009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261610310217_e20261610319526_c20261610320015.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261610320217_e20261610329525_c20261610330014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261610330217_e20261610339526_c20261610340010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261610900220_e20261610909528_c20261610910020.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261610910220_e20261610919528_c20261610920018.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261610920220_e20261610929528_c20261610930013.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261610930220_e20261610939528_c20261610940014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261611500220_e20261611509528_c20261611510017.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261611510220_e20261611519528_c20261611520016.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261611520220_e20261611529528_c20261611530010.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261611530220_e20261611539528_c20261611540014.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261612100218_e20261612109526_c20261612110008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261612110218_e20261612119526_c20261612120009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261612120218_e20261612129526_c20261612130004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261612130218_e20261612139526_c20261612140008.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261660000222_e20261660009530_c20261660010007.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261660010222_e20261660019530_c20261660020005.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261660020222_e20261660029530_c20261660030013.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261660030222_e20261660039531_c20261660040009.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261660600225_e20261660609533_c20261660610018.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261660610225_e20261660619533_c20261660620024.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261660620225_e20261660629533_c20261660630013.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261660630225_e20261660639533_c20261660640017.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261661200225_e20261661209533_c20261661210017.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261661210225_e20261661219533_c20261661220028.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261661220225_e20261661229533_c20261661230011.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261661230225_e20261661239533_c20261661240016.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261661800223_e20261661809531_c20261661810020.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261661810223_e20261661819531_c20261661820013.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261661820223_e20261661829531_c20261661830004.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261661830223_e20261661839531_c20261661840017.nc",
+  "vol": -999.0,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910300205_e20261910309516_c20261910309587.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910310205_e20261910319515_c20261910319568.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910320205_e20261910329514_c20261910329588.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910330205_e20261910339514_c20261910339566.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910900208_e20261910909516_c20261910909591.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910910208_e20261910919517_c20261910919572.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910920208_e20261910929518_c20261910929566.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910930208_e20261910939516_c20261910939598.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261911500208_e20261911509518_c20261911509597.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261911510208_e20261911519518_c20261911519571.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261911520208_e20261911529518_c20261911529596.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261911530208_e20261911539517_c20261911539593.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261912100206_e20261912109515_c20261912109566.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261912110206_e20261912119515_c20261912119572.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261912120206_e20261912129515_c20261912129588.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261912130206_e20261912139517_c20261912139592.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261960000210_e20261960009519_c20261960009572.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261960010210_e20261960019519_c20261960019576.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261960020210_e20261960029519_c20261960029569.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261960030210_e20261960039518_c20261960039588.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261960600213_e20261960609521_c20261960609598.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261960610213_e20261960619521_c20261960619579.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261960620213_e20261960629521_c20261960629598.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261960630213_e20261960639521_c20261960639592.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261961200213_e20261961209522_c20261961209571.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261961210213_e20261961219521_c20261961219575.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261961220213_e20261961229521_c20261961229595.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261961230213_e20261961239521_c20261961239571.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261961800211_e20261961809519_c20261961809571.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261961810211_e20261961819519_c20261961819598.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261961820211_e20261961829520_c20261961829597.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261961830211_e20261961839520_c20261961839575.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262220300208_e20262220309517_c20262220309599.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262220310208_e20262220319517_c20262220319595.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262220320208_e20262220329517_c20262220329570.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262220330208_e20262220339517_c20262220339592.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262220900211_e20262220909519_c20262220909578.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262220910211_e20262220919519_c20262220919598.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262220920211_e20262220929519_c20262220929594.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262220930211_e20262220939519_c20262220939587.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262221500211_e20262221509520_c20262221509586.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262221510211_e20262221519520_c20262221519583.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262221520211_e20262221529520_c20262221529592.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262221530211_e20262221539519_c20262221539576.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262222100209_e20262222109518_c20262222109596.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262222110209_e20262222119518_c20262222119593.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262222120209_e20262222129518_c20262222129567.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262222130209_e20262222139518_c20262222139568.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262270000213_e20262270009522_c20262270009597.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262270010213_e20262270019522_c20262270019572.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262270020213_e20262270029522_c20262270029594.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262270030213_e20262270039522_c20262270039571.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262270600216_e20262270609524_c20262270609582.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262270610216_e20262270619524_c20262270619593.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262270620216_e20262270629524_c20262270629583.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262270630216_e20262270639524_c20262270639593.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262271200216_e20262271209525_c20262271210000.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262271210216_e20262271219525_c20262271219598.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262271220216_e20262271229525_c20262271229592.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262271230216_e20262271239525_c20262271239582.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262271800214_e20262271809523_c20262271810001.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262271810214_e20262271819523_c20262271819596.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262271820214_e20262271829522_c20262271830005.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262271830214_e20262271839523_c20262271840003.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262530300211_e20262530309520_c20262530310003.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262530310211_e20262530319519_c20262530320003.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262530320211_e20262530329520_c20262530329571.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262530330211_e20262530339520_c20262530339570.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262530900214_e20262530909522_c20262530909589.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262530910214_e20262530919522_c20262530919598.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262530920214_e20262530929522_c20262530929588.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262530930214_e20262530939522_c20262530939585.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262531500214_e20262531509522_c20262531509591.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262531510214_e20262531519522_c20262531519598.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262531520214_e20262531529522_c20262531529586.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262531530214_e20262531539522_c20262531539592.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262532100212_e20262532109520_c20262532109570.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262532110212_e20262532119520_c20262532119571.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262532120212_e20262532129520_c20262532129567.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262532130212_e20262532139520_c20262532139599.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262580000216_e20262580009524_c20262580010005.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262580010216_e20262580019525_c20262580019574.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262580020216_e20262580029524_c20262580029587.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262580030216_e20262580039524_c20262580039577.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262580600218_e20262580609527_c20262580609582.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262580610218_e20262580619527_c20262580619586.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262580620218_e20262580629527_c20262580629593.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262580630218_e20262580639527_c20262580639581.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262581200218_e20262581209527_c20262581209593.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262581210218_e20262581219527_c20262581220000.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262581220218_e20262581229527_c20262581229595.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262581230218_e20262581239527_c20262581240002.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262581800216_e20262581809525_c20262581810001.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262581810216_e20262581819525_c20262581819575.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262581820216_e20262581829525_c20262581830000.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262581830216_e20262581839525_c20262581840004.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262880000204_e20262880009513_c20262880009562.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262880010204_e20262880019513_c20262880019568.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262880020204_e20262880029513_c20262880029562.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262880030204_e20262880039513_c20262880039562.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262880600207_e20262880609515_c20262880609572.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262880610207_e20262880619515_c20262880619577.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262880620207_e20262880629515_c20262880629571.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262880630207_e20262880639515_c20262880639570.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262881200207_e20262881209516_c20262881209573.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262881210207_e20262881219515_c20262881219576.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262881220207_e20262881229516_c20262881229576.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262881230207_e20262881239516_c20262881239570.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262881800205_e20262881809514_c20262881809563.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262881810205_e20262881819514_c20262881819561.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262881820205_e20262881829514_c20262881829568.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262881830205_e20262881839514_c20262881839563.nc",
+  "vol": NaN,
+  "spatial_resolution": "2.0km at nadir"
+ }
+]

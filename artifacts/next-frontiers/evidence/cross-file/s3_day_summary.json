@@ -1,0 +1,14 @@
+{
+  "bucket": "noaa-goes19",
+  "prefix": "ABI-L2-FDCC/2026/145/",
+  "n_objects": 288,
+  "n_slots": 288,
+  "n_dup_slots": 0,
+  "n_dup_slots_distinct_creation": 0,
+  "dup_examples": [],
+  "distinct_etags_among_dups": {},
+  "distinct_sizes_among_dups": {},
+  "modes": [
+    "ABI-L2-FDCC"
+  ]
+}

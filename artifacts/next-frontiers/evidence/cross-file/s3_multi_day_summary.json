@@ -1,0 +1,77 @@
+{
+  "FDCC_2026-145_May25_2026": {
+    "label": "FDCC_2026-145_May25_2026",
+    "bucket": "noaa-goes19",
+    "prefix": "ABI-L2-FDCC/2026/145/",
+    "n": 288,
+    "n_slots_s_e": 288,
+    "modes_in_filename": {
+      "M6": 286,
+      "M4": 2
+    },
+    "n_dup_slots": 0,
+    "n_dup_distinct_creation": 0,
+    "dup_examples": [],
+    "etag_singlepart_md5like": 288,
+    "etag_multipart_dash": 0,
+    "sizes_min_max": [
+      431265,
+      523475
+    ]
+  },
+  "FDCC_2025-141_DO15day": {
+    "label": "FDCC_2025-141_DO15day",
+    "bucket": "noaa-goes19",
+    "prefix": "ABI-L2-FDCC/2025/141/",
+    "n": 283,
+    "n_slots_s_e": 283,
+    "modes_in_filename": {
+      "M6": 283
+    },
+    "n_dup_slots": 0,
+    "n_dup_distinct_creation": 0,
+    "dup_examples": [],
+    "etag_singlepart_md5like": 283,
+    "etag_multipart_dash": 0,
+    "sizes_min_max": [
+      401148,
+      471394
+    ]
+  },
+  "FDCC_2025-140_day_before_DO15": {
+    "label": "FDCC_2025-140_day_before_DO15",
+    "bucket": "noaa-goes19",
+    "prefix": "ABI-L2-FDCC/2025/140/",
+    "n": 288,
+    "n_slots_s_e": 288,
+    "modes_in_filename": {
+      "M6": 288
+    },
+    "n_dup_slots": 0,
+    "n_dup_distinct_creation": 0,
+    "dup_examples": [],
+    "etag_singlepart_md5like": 288,
+    "etag_multipart_dash": 0,
+    "sizes_min_max": [
+      420030,
+      471448
+    ]
+  },
+  "FDCC_2019-210_Jul29_2019_widening": {
+    "label": "FDCC_2019-210_Jul29_2019_widening",
+    "bucket": "noaa-goes19",
+    "prefix": "ABI-L2-FDCC/2019/210/",
+    "n": 0,
+    "n_slots_s_e": 0,
+    "modes_in_filename": {},
+    "n_dup_slots": 0,
+    "n_dup_distinct_creation": 0,
+    "dup_examples": [],
+    "etag_singlepart_md5like": 0,
+    "etag_multipart_dash": 0,
+    "sizes_min_max": [
+      0,
+      0
+    ]
+  }
+}

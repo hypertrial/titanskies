@@ -1,0 +1,3076 @@
+[
+  {
+    "bucket": "noaa-goes19",
+    "key": "ABI-L1b-RadM/2025/141/16/OR_ABI-L1b-RadM1-M6C08_G19_s20251411628252_e20251411628309_c20251411628358.nc",
+    "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L1b-RadM/2025/141/16/OR_ABI-L1b-RadM1-M6C08_G19_s20251411628252_e20251411628309_c20251411628358.nc",
+    "listing_size": 283246,
+    "listing_etag": "\"15c4bf1d55a4ddba4bc57f33df10b212\"",
+    "head_size": 283246,
+    "head_etag": "\"15c4bf1d55a4ddba4bc57f33df10b212\"",
+    "last_modified": "Wed, 21 May 2025 16:28:50 GMT",
+    "method": "full_download_small",
+    "sha256": "8ea0f606f16ffd89ec370e4ce5634838b30b0badbb336d399c72c69269ebd10e",
+    "globals": {
+      "naming_authority": "gov.nesdis.noaa",
+      "Conventions": "CF-1.7",
+      "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+      "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+      "project": "GOES",
+      "production_site": "WCDAS",
+      "production_environment": "OE",
+      "spatial_resolution": "2km at nadir",
+      "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+      "orbital_slot": "GOES-East",
+      "platform_ID": "G19",
+      "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+      "scene_id": "Mesoscale",
+      "instrument_ID": "FM4",
+      "title": "ABI L1b Radiances",
+      "summary": "Single emissive band ABI L1b Radiance Products are digital maps of outgoing radiance values at the top of the atmosphere for IR bands.",
+      "keywords": "SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS > INFRARED RADIANCE",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+      "iso_series_metadata_id": "a70be540-c38b-11e0-962b-0800200c9a66",
+      "license": "Unclassified data.  Access is restricted to approved users only.",
+      "processing_level": "National Aeronautics and Space Administration (NASA) L1b",
+      "cdm_data_type": "Image",
+      "dataset_name": "OR_ABI-L1b-RadM1-M6C08_G19_s20251411628252_e20251411628309_c20251411628358.nc",
+      "production_data_source": "Realtime",
+      "timeline_id": "ABI Mode 6",
+      "date_created": "2025-05-21T16:28:35.8Z",
+      "time_coverage_start": "2025-05-21T16:28:25.2Z",
+      "time_coverage_end": "2025-05-21T16:28:30.9Z",
+      "LUT_Filenames": "SpaceLookParams(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 QTableBand08(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 CalTargetTimeIntervals(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 BandSaturationLimits(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 SolarSpaceLookParams(FM4A_CDRL79RevA_DO_14_00_00)-790224500.0.h5 DeadRowListParams(FM4A_ADR1511_PR_14_00_05)-791881300.0.h5 Mirror_Record(FM4A_CDRL79RevL_PR_14_00_04)-791268200.0.h5 KalmanAstroConsts(FM4A_CDRL79Rev-_DO_10_00_00)-637909408.0.xml KalmanFilterControls(FM4A_ADR1546v2_PR_14_00_09)-796301900.0.xml KalmanMeasMaxSensibles(FMAA_INT_ONLY_DO_09_01_00)-631775400.0.xml KalmanPreprocessorControls(FM4A_CDRL79Rev-_DO_10_00_00)-637909408.0.xml KalmanReferenceData(FM4E_CDRL79Rev-_DO_10_00_00)-637909408.0.xml KalmanStarCatalogs(FM4A_CDRL79RevA-DO_14_00_00)-768524084.0.xml ABI_NavigationRDP_Band08(FM4A_CDRL79RevL_PR_14_00_04)-791268200.0.xml ABI_NavigationParameters_Band08(FM4A_CDRL79RevJ_PR_14_00_03)-790231300.0.xml ABI_ResamplingImplementation_Band08(FM4A_CDRL79Rev-_DO_10_00_00)-637909408.0.xml ABI_ResamplingParameters_Band08(FM4A_CDRL79RevA-DO_14_00_00)-768524084.0.xml StarLookParams(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 StarDetectionParams(FM4A_ADR1487_PR_14_00_01)-790224500.0.xml ResamplingScaledConversion(FMAA_INT_ONLY_DO_08_00_00)-1111.0.xml BlockReleaseRegions(FMAA_INT_ONLY_DO_08_00_00)-2222.0.csv IR_RetrievalParameters(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 RadianceLUT_Band08(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 ICT_Record(FM4A_CDRL79RevA_PR_14_00_01)-790224500.0.h5 ICM_ConversionConsts(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 ICM_SensorCoefficients(FM4A_ABI_18_533_PR_14_00_01)-790224500.0.h5 ABI_HarmonizationCoefficients(FM4A_ADR1560_PR_15_01_01)-799836900.0.xml",
+      "id": "bd9d1ae4-ec77-4aa9-9655-b9ca818916de"
+    },
+    "groups": [],
+    "datasets": [
+      {
+        "name": "DQF",
+        "shape": [
+          500,
+          500
+        ],
+        "dtype": "int8",
+        "attrs": {
+          "_FillValue": -1,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L1b Radiances data quality flags",
+          "standard_name": "status_flag",
+          "_Unsigned": "true",
+          "valid_range": "[0 4]",
+          "units": "1",
+          "coordinates": "band_id band_wavelength t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: point area: point",
+          "flag_values": "[0 1 2 3 4]",
+          "flag_meanings": "good_pixel_qf conditionally_usable_pixel_qf out_of_range_pixel_qf no_value_pixel_qf focal_plane_temperature_threshold_exceeded_qf",
+          "number_of_qf_values": 5,
+          "percent_good_pixel_qf": 1.0,
+          "percent_conditionally_usable_pixel_qf": 0.0,
+          "percent_out_of_range_pixel_qf": 0.0,
+          "percent_no_value_pixel_qf": 0.0,
+          "percent_focal_plane_temperature_threshold_exceeded_qf": 0.0
+        }
+      },
+      {
+        "name": "Rad",
+        "shape": [
+          500,
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "_FillValue": 4095,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L1b Radiances",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_Unsigned": "true",
+          "sensor_band_bit_depth": 12,
+          "valid_range": "[   0 4094]",
+          "scale_factor": 0.007104762829840183,
+          "add_offset": -0.5586000084877014,
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "coordinates": "band_id band_wavelength t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: point area: point",
+          "ancillary_variables": "DQF"
+        }
+      },
+      {
+        "name": "a_h_NRTH",
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GSICS Harmonization Offset for the Near Real Time Harmonization (Current, Last, and Pre-Launch)",
+          "_FillValue": -999.0,
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "algorithm_dynamic_input_data_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for filenames of dynamic algorithm input data",
+          "input_ABI_L0_data": "OR_ABI-L0-M1-M6_G19_s20251411628252_e20251411628309_c*.nc"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "algorithm_product_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for algorithm package filename and product version",
+          "algorithm_version": "OR_ABI-L1b-ALG-RAD_v01r00.zip",
+          "product_version": "v01r00"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "b_h_NRTH",
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GSICS Harmonization Slope for the Near Real Time Harmonization (Current, Last, and Pre-Launch)",
+          "_FillValue": -999.0,
+          "units": "1",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "band",
+        "shape": [
+          1
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         1",
+          "_Netcdf4Dimid": 3,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "band_id",
+        "shape": [
+          1
+        ],
+        "dtype": "int8",
+        "attrs": {
+          "long_name": "ABI band number",
+          "standard_name": "sensor_band_identifier",
+          "units": "1",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        },
+        "value": 8
+      },
+      {
+        "name": "band_wavelength",
+        "shape": [
+          1
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "ABI band central wavelength",
+          "standard_name": "sensor_band_central_radiation_wavelength",
+          "units": "um",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        },
+        "value": 6.170000076293945
+      },
+      {
+        "name": "band_wavelength_star_look",
+        "shape": [
+          24
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "ABI band central wavelength associated with observed star",
+          "standard_name": "sensor_band_central_radiation_wavelength",
+          "units": "um",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "channel_gain_field",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "Channel-dependent Gain Field, as defined in the VNIR or IR Channel Configuration Table Telemetry",
+          "_FillValue": -1,
+          "units": "1"
+        },
+        "value": -1
+      },
+      {
+        "name": "channel_integration_time",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "Channel-dependent Channel Integration Time, as defined in the VNIR or IR Channel Configuration Table Telemetry",
+          "_FillValue": -1,
+          "units": "count"
+        },
+        "value": -1
+      },
+      {
+        "name": "earth_sun_distance_anomaly_in_AU",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "earth sun distance anomaly in astronomical units",
+          "_FillValue": -999.0,
+          "units": "ua",
+          "coordinates": "t",
+          "cell_methods": "t: mean"
+        },
+        "value": 1.0121657848358154
+      },
+      {
+        "name": "esun",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "bandpass-weighted solar irradiance at the mean Earth-Sun distance",
+          "standard_name": "toa_shortwave_irradiance_per_unit_wavelength",
+          "_FillValue": -999.0,
+          "units": "W m-2 um-1",
+          "coordinates": "band_id band_wavelength t",
+          "cell_methods": "t: mean"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "focal_plane_temperature_threshold_decreasing",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "focal plane temperature threshold decreasing bounds value",
+          "_FillValue": -999.0,
+          "valid_range": "[  0. 999.]",
+          "units": "K"
+        },
+        "value": 94.0
+      },
+      {
+        "name": "focal_plane_temperature_threshold_exceeded_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of pixels whose temperatures exceeded the threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: temperature exceeded pixels only)"
+        },
+        "value": 0
+      },
+      {
+        "name": "focal_plane_temperature_threshold_increasing",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "focal plane temperature threshold increasing bounds value",
+          "_FillValue": -999.0,
+          "valid_range": "[  0. 999.]",
+          "units": "K"
+        },
+        "value": 93.0
+      },
+      {
+        "name": "geospatial_lat_lon_extent",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "geospatial_westbound_longitude": -81.85240173339844,
+          "geospatial_northbound_latitude": 45.72596740722656,
+          "geospatial_eastbound_longitude": -68.14759826660156,
+          "geospatial_southbound_latitude": 32.27376937866211,
+          "geospatial_lat_center": 38.49225616455078,
+          "geospatial_lon_center": -75.0,
+          "geospatial_lat_nadir": 0.0,
+          "geospatial_lon_nadir": -75.0,
+          "geospatial_lat_units": "degrees_north",
+          "geospatial_lon_units": "degrees_east",
+          "long_name": "geospatial latitude and longitude references"
+        },
+        "value": 9.969209968386869e+36
+      },
+      {
+        "name": "goes_imager_projection",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "GOES-R ABI fixed grid projection",
+          "grid_mapping_name": "geostationary",
+          "perspective_point_height": 35786023.0,
+          "semi_major_axis": 6378137.0,
+          "semi_minor_axis": 6356752.31414,
+          "inverse_flattening": 298.2572221,
+          "latitude_of_projection_origin": 0.0,
+          "longitude_of_projection_origin": -75.0,
+          "sweep_angle_axis": "x"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "kappa0",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "Inverse of the incoming top of atmosphere radiance at current earth-sun distance (PI d2 esun-1)-1, where d is the ratio of instantaneous Earth-Sun distance divided by the mean Earth-Sun distance, esun is the bandpass-weighted solar irradiance and PI is a standard constant used to convert ABI L1b radiance to reflectance",
+          "_FillValue": -999.0,
+          "units": "(W m-2 um-1)-1",
+          "coordinates": "band_id band_wavelength t",
+          "cell_methods": "t: mean"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "max_radiance_value_of_valid_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "maximum radiance value of pixels",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_FillValue": -999.0,
+          "valid_range": "[-0.5586 28.5283]",
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: maximum (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 5.567399501800537
+      },
+      {
+        "name": "maximum_focal_plane_temperature",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "maximum focal plane temperature value",
+          "_FillValue": -999.0,
+          "valid_range": "[  0. 999.]",
+          "units": "K"
+        },
+        "value": 59.85466766357422
+      },
+      {
+        "name": "mean_radiance_value_of_valid_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "mean radiance value of pixels",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_FillValue": -999.0,
+          "valid_range": "[-0.5586 28.5283]",
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: mean (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 3.040329694747925
+      },
+      {
+        "name": "min_radiance_value_of_valid_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "minimum radiance value of pixels",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_FillValue": -999.0,
+          "valid_range": "[-0.5586 28.5283]",
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: minimum (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 0.5660027265548706
+      },
+      {
+        "name": "missing_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of missing pixels",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: missing ABI fixed grid pixels only)"
+        },
+        "value": 0
+      },
+      {
+        "name": "nominal_satellite_height",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+          "standard_name": "height_above_reference_ellipsoid",
+          "_FillValue": -999.0,
+          "units": "km"
+        },
+        "value": 35786.0234375
+      },
+      {
+        "name": "nominal_satellite_subpoint_lat",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint latitude (platform latitude)",
+          "standard_name": "latitude",
+          "_FillValue": -999.0,
+          "units": "degrees_north"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "nominal_satellite_subpoint_lon",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint longitude (platform longitude)",
+          "standard_name": "longitude",
+          "_FillValue": -999.0,
+          "units": "degrees_east"
+        },
+        "value": -75.19999694824219
+      },
+      {
+        "name": "num_star_looks",
+        "shape": [
+          24
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.        24",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)\n (<HDF5 object reference>, 0)]"
+        }
+      },
+      {
+        "name": "number_of_harmonization_coefficients",
+        "shape": [
+          3
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         3",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0. 0.]"
+      },
+      {
+        "name": "number_of_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "_Netcdf4Dimid": 4,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "_Netcdf4Dimid": 2,
+          "REFERENCE_LIST": [
+            "<HDF5 object reference>",
+            0
+          ]
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "percent_uncorrectable_L0_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable L0 errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "planck_bc1",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "spectral bandpass correction offset for brightness temperature (B(nu) - bc_1)/bc_2 where B()=planck_function() and nu=wavenumber",
+          "_FillValue": -999.0,
+          "units": "K",
+          "coordinates": "band_id band_wavelength"
+        },
+        "value": 1.7138899564743042
+      },
+      {
+        "name": "planck_bc2",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "spectral bandpass correction scale factor for brightness temperature (B(nu) - bc_1)/bc_2 where B()=planck_function() and nu=wavenumber",
+          "_FillValue": -999.0,
+          "units": "1",
+          "coordinates": "band_id band_wavelength"
+        },
+        "value": 0.9963099956512451
+      },
+      {
+        "name": "planck_fk1",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "wavenumber-dependent coefficient (2 h c2 nu3) used in the ABI emissive band monochromatic brightness temperature computation, where nu =central wavenumber and h and c are standard constants",
+          "_FillValue": -999.0,
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength"
+        },
+        "value": 50451.5
+      },
+      {
+        "name": "planck_fk2",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "wavenumber-dependent coefficient (h c nu/b) used in the ABI emissive band monochromatic brightness temperature computation, where nu = central wavenumber and h, c, and b are standard constants",
+          "_FillValue": -999.0,
+          "units": "K",
+          "coordinates": "band_id band_wavelength"
+        },
+        "value": 2327.9599609375
+      },
+      {
+        "name": "processing_parm_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for processing parameter filenames",
+          "L1b_processing_parm_version": "OR_ABI-L1b-PARM-RAD_G19_v01r00.zip"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "saturated_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of saturated pixels",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: radiometrically saturated geolocated/not missing pixels only)"
+        },
+        "value": 0
+      },
+      {
+        "name": "star_id",
+        "shape": [
+          24
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "long_name": "ABI star catalog identifier associated with observed star",
+          "_Unsigned": "true",
+          "_FillValue": -1,
+          "coordinates": "band_id band_wavelength_star_look t_star_look",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "std_dev_radiance_value_of_valid_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "standard deviation of radiance values of pixels",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_FillValue": -999.0,
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: standard_deviation (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 1.1408034563064575
+      },
+      {
+        "name": "t",
+        "shape": [],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00",
+          "axis": "T",
+          "bounds": "time_bounds"
+        },
+        "value": 801116908.087923
+      },
+      {
+        "name": "t_star_look",
+        "shape": [
+          24
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "J2000 epoch time of star observed in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00",
+          "axis": "T",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "undersaturated_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of undersaturated pixels",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: radiometrically undersaturated geolocated/not missing pixels only)"
+        },
+        "value": 0
+      },
+      {
+        "name": "valid_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of good and conditionally usable pixels",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 250000
+      },
+      {
+        "name": "x",
+        "shape": [
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "x",
+          "_Netcdf4Dimid": 1,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 1) (<HDF5 object reference>, 1)]",
+          "scale_factor": 5.6000000768108293e-05,
+          "add_offset": -0.01397200021892786,
+          "units": "rad",
+          "axis": "X",
+          "long_name": "GOES fixed grid projection x-coordinate",
+          "standard_name": "projection_x_coordinate"
+        }
+      },
+      {
+        "name": "x_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+          "standard_name": "projection_x_coordinate",
+          "units": "rad",
+          "axis": "X"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "x_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "y",
+        "shape": [
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "y",
+          "_Netcdf4Dimid": 0,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]",
+          "scale_factor": -5.6000000768108293e-05,
+          "add_offset": 0.1198119968175888,
+          "units": "rad",
+          "axis": "Y",
+          "long_name": "GOES fixed grid projection y-coordinate",
+          "standard_name": "projection_y_coordinate"
+        }
+      },
+      {
+        "name": "y_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+          "standard_name": "projection_y_coordinate",
+          "units": "rad",
+          "axis": "Y"
+        },
+        "value": 0.10583999752998352
+      },
+      {
+        "name": "y_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "yaw_flip_flag",
+        "shape": [],
+        "dtype": "int8",
+        "attrs": {
+          "long_name": "Flag indicating the spacecraft is operating in yaw flip configuration",
+          "_Unsigned": "true",
+          "_FillValue": -1,
+          "valid_range": "[0 1]",
+          "units": "1",
+          "coordinates": "t",
+          "flag_values": "[0 1]",
+          "flag_meanings": "false true"
+        },
+        "value": 1
+      }
+    ],
+    "dataset_names": [
+      "DQF",
+      "Rad",
+      "a_h_NRTH",
+      "algorithm_dynamic_input_data_container",
+      "algorithm_product_version_container",
+      "b_h_NRTH",
+      "band",
+      "band_id",
+      "band_wavelength",
+      "band_wavelength_star_look",
+      "channel_gain_field",
+      "channel_integration_time",
+      "earth_sun_distance_anomaly_in_AU",
+      "esun",
+      "focal_plane_temperature_threshold_decreasing",
+      "focal_plane_temperature_threshold_exceeded_count",
+      "focal_plane_temperature_threshold_increasing",
+      "geospatial_lat_lon_extent",
+      "goes_imager_projection",
+      "kappa0",
+      "max_radiance_value_of_valid_pixels",
+      "maximum_focal_plane_temperature",
+      "mean_radiance_value_of_valid_pixels",
+      "min_radiance_value_of_valid_pixels",
+      "missing_pixel_count",
+      "nominal_satellite_height",
+      "nominal_satellite_subpoint_lat",
+      "nominal_satellite_subpoint_lon",
+      "num_star_looks",
+      "number_of_harmonization_coefficients",
+      "number_of_image_bounds",
+      "number_of_time_bounds",
+      "percent_uncorrectable_L0_errors",
+      "planck_bc1",
+      "planck_bc2",
+      "planck_fk1",
+      "planck_fk2",
+      "processing_parm_version_container",
+      "saturated_pixel_count",
+      "star_id",
+      "std_dev_radiance_value_of_valid_pixels",
+      "t",
+      "t_star_look",
+      "time_bounds",
+      "undersaturated_pixel_count",
+      "valid_pixel_count",
+      "x",
+      "x_image",
+      "x_image_bounds",
+      "y",
+      "y_image",
+      "y_image_bounds",
+      "yaw_flip_flag"
+    ],
+    "bytes_fetched": 283246,
+    "ok": true,
+    "phase3": "rad_before_C08"
+  },
+  {
+    "bucket": "noaa-goes19",
+    "key": "ABI-L1b-RadM/2025/141/18/OR_ABI-L1b-RadM1-M6C08_G19_s20251411858252_e20251411858309_c20251411858361.nc",
+    "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L1b-RadM/2025/141/18/OR_ABI-L1b-RadM1-M6C08_G19_s20251411858252_e20251411858309_c20251411858361.nc",
+    "listing_size": 283031,
+    "listing_etag": "\"9863d4dc46bd76cf33abee3ab3d4d17b\"",
+    "head_size": 283031,
+    "head_etag": "\"9863d4dc46bd76cf33abee3ab3d4d17b\"",
+    "last_modified": "Wed, 21 May 2025 18:58:56 GMT",
+    "method": "full_download_small",
+    "sha256": "d8e17ce77340aab99e46d8e9ed48de9bd616535976406a0b0bc76cbd6f5c3869",
+    "globals": {
+      "naming_authority": "gov.nesdis.noaa",
+      "Conventions": "CF-1.7",
+      "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+      "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+      "project": "GOES",
+      "production_site": "RBU",
+      "production_environment": "OE",
+      "spatial_resolution": "2km at nadir",
+      "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+      "orbital_slot": "GOES-East",
+      "platform_ID": "G19",
+      "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+      "scene_id": "Mesoscale",
+      "instrument_ID": "FM4",
+      "title": "ABI L1b Radiances",
+      "summary": "Single emissive band ABI L1b Radiance Products are digital maps of outgoing radiance values at the top of the atmosphere for IR bands.",
+      "keywords": "SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS > INFRARED RADIANCE",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+      "iso_series_metadata_id": "a70be540-c38b-11e0-962b-0800200c9a66",
+      "license": "Unclassified data.  Access is restricted to approved users only.",
+      "processing_level": "National Aeronautics and Space Administration (NASA) L1b",
+      "cdm_data_type": "Image",
+      "dataset_name": "OR_ABI-L1b-RadM1-M6C08_G19_s20251411858252_e20251411858309_c20251411858361.nc",
+      "production_data_source": "Realtime",
+      "timeline_id": "ABI Mode 6",
+      "date_created": "2025-05-21T18:58:36.1Z",
+      "time_coverage_start": "2025-05-21T18:58:25.2Z",
+      "time_coverage_end": "2025-05-21T18:58:30.9Z",
+      "LUT_Filenames": "SpaceLookParams(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 QTableBand08(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 CalTargetTimeIntervals(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 BandSaturationLimits(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 SolarSpaceLookParams(FM4A_CDRL79RevA_DO_14_00_00)-800505400.0.h5 DeadRowListParams(FM4A_ADR1511_PR_15_00_00)-800505400.0.h5 Mirror_Record(FM4A_CDRL79RevL_PR_15_00_00)-800505400.0.h5 KalmanAstroConsts(FM4A_CDRL79Rev-_DO_10_00_00)-637909408.0.xml KalmanFilterControls(FM4A_ADR1546v2_PR_15_00_00)-800505400.0.xml KalmanMeasMaxSensibles(FMAA_INT_ONLY_DO_09_01_00)-631775400.0.xml KalmanPreprocessorControls(FM4A_CDRL79Rev-_DO_10_00_00)-637909408.0.xml KalmanReferenceData(FM4E_CDRL79Rev-_DO_10_00_00)-637909408.0.xml KalmanStarCatalogs(FM4A_CDRL79RevA-DO_14_00_00)-768524084.0.xml ABI_NavigationRDP_Band08(FM4A_CDRL79RevL_PR_15_00_00)-800505400.0.xml ABI_NavigationParameters_Band08(FM4A_CDRL79RevJ_PR_15_00_00)-800505400.0.xml ABI_ResamplingImplementation_Band08(FM4A_CDRL79Rev-_DO_10_00_00)-637909408.0.xml ABI_ResamplingParameters_Band08(FM4A_CDRL79RevA-DO_14_00_00)-768524084.0.xml StarLookParams(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 StarDetectionParams(FM4A_ADR1487_PR_15_00_00)-800505400.0.xml ResamplingScaledConversion(FMAA_INT_ONLY_DO_08_00_00)-1111.0.xml BlockReleaseRegions(FMAA_INT_ONLY_DO_08_00_00)-2222.0.csv IR_RetrievalParameters(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 RadianceLUT_Band08(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 ICT_Record(FM4A_CDRL79RevA_PR_15_00_00)-800505400.0.h5 ICM_ConversionConsts(FM4A_CDRL79RevA_DO_14_00_00)-768524084.0.h5 ICM_SensorCoefficients(FM4A_ABI_18_533_PR_15_00_00)-800505400.0.h5 ABI_HarmonizationCoefficients(FM4A_ADR1560_PR_15_01_01)-799837900.0.xml",
+      "id": "c46f137a-3c6e-4397-bd72-8d202ac0da8e"
+    },
+    "groups": [],
+    "datasets": [
+      {
+        "name": "DQF",
+        "shape": [
+          500,
+          500
+        ],
+        "dtype": "int8",
+        "attrs": {
+          "_FillValue": -1,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L1b Radiances data quality flags",
+          "standard_name": "status_flag",
+          "_Unsigned": "true",
+          "valid_range": "[0 4]",
+          "units": "1",
+          "coordinates": "band_id band_wavelength t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: point area: point",
+          "flag_values": "[0 1 2 3 4]",
+          "flag_meanings": "good_pixel_qf conditionally_usable_pixel_qf out_of_range_pixel_qf no_value_pixel_qf focal_plane_temperature_threshold_exceeded_qf",
+          "number_of_qf_values": 5,
+          "percent_good_pixel_qf": 1.0,
+          "percent_conditionally_usable_pixel_qf": 0.0,
+          "percent_out_of_range_pixel_qf": 0.0,
+          "percent_no_value_pixel_qf": 0.0,
+          "percent_focal_plane_temperature_threshold_exceeded_qf": 0.0
+        }
+      },
+      {
+        "name": "Rad",
+        "shape": [
+          500,
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "_FillValue": 4095,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L1b Radiances",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_Unsigned": "true",
+          "sensor_band_bit_depth": 12,
+          "valid_range": "[   0 4094]",
+          "scale_factor": 0.007104762829840183,
+          "add_offset": -0.5586000084877014,
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "coordinates": "band_id band_wavelength t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: point area: point",
+          "ancillary_variables": "DQF"
+        }
+      },
+      {
+        "name": "a_h_NRTH",
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GSICS Harmonization Offset for the Near Real Time Harmonization (Current, Last, and Pre-Launch)",
+          "_FillValue": -999.0,
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "algorithm_dynamic_input_data_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for filenames of dynamic algorithm input data",
+          "input_ABI_L0_data": "OR_ABI-L0-M1-M6_G19_s20251411858252_e20251411858309_c*.nc"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "algorithm_product_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for algorithm package filename and product version",
+          "algorithm_version": "OR_ABI-L1b-ALG-RAD_v01r00.zip",
+          "product_version": "v01r00"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "b_h_NRTH",
+        "shape": [
+          3
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GSICS Harmonization Slope for the Near Real Time Harmonization (Current, Last, and Pre-Launch)",
+          "_FillValue": -999.0,
+          "units": "1",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "band",
+        "shape": [
+          1
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         1",
+          "_Netcdf4Dimid": 3,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "band_id",
+        "shape": [
+          1
+        ],
+        "dtype": "int8",
+        "attrs": {
+          "long_name": "ABI band number",
+          "standard_name": "sensor_band_identifier",
+          "units": "1",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        },
+        "value": 8
+      },
+      {
+        "name": "band_wavelength",
+        "shape": [
+          1
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "ABI band central wavelength",
+          "standard_name": "sensor_band_central_radiation_wavelength",
+          "units": "um",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        },
+        "value": 6.170000076293945
+      },
+      {
+        "name": "band_wavelength_star_look",
+        "shape": [
+          24
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "ABI band central wavelength associated with observed star",
+          "standard_name": "sensor_band_central_radiation_wavelength",
+          "units": "um",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "channel_gain_field",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "Channel-dependent Gain Field, as defined in the VNIR or IR Channel Configuration Table Telemetry",
+          "_FillValue": -1,
+          "units": "1"
+        },
+        "value": -1
+      },
+      {
+        "name": "channel_integration_time",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "Channel-dependent Channel Integration Time, as defined in the VNIR or IR Channel Configuration Table Telemetry",
+          "_FillValue": -1,
+          "units": "count"
+        },
+        "value": -1
+      },
+      {
+        "name": "earth_sun_distance_anomaly_in_AU",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "earth sun distance anomaly in astronomical units",
+          "_FillValue": -999.0,
+          "units": "ua",
+          "coordinates": "t",
+          "cell_methods": "t: mean"
+        },
+        "value": 1.0121866464614868
+      },
+      {
+        "name": "esun",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "bandpass-weighted solar irradiance at the mean Earth-Sun distance",
+          "standard_name": "toa_shortwave_irradiance_per_unit_wavelength",
+          "_FillValue": -999.0,
+          "units": "W m-2 um-1",
+          "coordinates": "band_id band_wavelength t",
+          "cell_methods": "t: mean"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "focal_plane_temperature_threshold_decreasing",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "focal plane temperature threshold decreasing bounds value",
+          "_FillValue": -999.0,
+          "valid_range": "[  0. 999.]",
+          "units": "K"
+        },
+        "value": 94.0
+      },
+      {
+        "name": "focal_plane_temperature_threshold_exceeded_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of pixels whose temperatures exceeded the threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: temperature exceeded pixels only)"
+        },
+        "value": 0
+      },
+      {
+        "name": "focal_plane_temperature_threshold_increasing",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "focal plane temperature threshold increasing bounds value",
+          "_FillValue": -999.0,
+          "valid_range": "[  0. 999.]",
+          "units": "K"
+        },
+        "value": 93.0
+      },
+      {
+        "name": "geospatial_lat_lon_extent",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "geospatial_westbound_longitude": -81.85240173339844,
+          "geospatial_northbound_latitude": 45.72596740722656,
+          "geospatial_eastbound_longitude": -68.14759826660156,
+          "geospatial_southbound_latitude": 32.27376937866211,
+          "geospatial_lat_center": 38.49225616455078,
+          "geospatial_lon_center": -75.0,
+          "geospatial_lat_nadir": 0.0,
+          "geospatial_lon_nadir": -75.0,
+          "geospatial_lat_units": "degrees_north",
+          "geospatial_lon_units": "degrees_east",
+          "long_name": "geospatial latitude and longitude references"
+        },
+        "value": 9.969209968386869e+36
+      },
+      {
+        "name": "goes_imager_projection",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "GOES-R ABI fixed grid projection",
+          "grid_mapping_name": "geostationary",
+          "perspective_point_height": 35786023.0,
+          "semi_major_axis": 6378137.0,
+          "semi_minor_axis": 6356752.31414,
+          "inverse_flattening": 298.2572221,
+          "latitude_of_projection_origin": 0.0,
+          "longitude_of_projection_origin": -75.0,
+          "sweep_angle_axis": "x"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "kappa0",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "Inverse of the incoming top of atmosphere radiance at current earth-sun distance (PI d2 esun-1)-1, where d is the ratio of instantaneous Earth-Sun distance divided by the mean Earth-Sun distance, esun is the bandpass-weighted solar irradiance and PI is a standard constant used to convert ABI L1b radiance to reflectance",
+          "_FillValue": -999.0,
+          "units": "(W m-2 um-1)-1",
+          "coordinates": "band_id band_wavelength t",
+          "cell_methods": "t: mean"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "max_radiance_value_of_valid_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "maximum radiance value of pixels",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_FillValue": -999.0,
+          "valid_range": "[-0.5586 28.5283]",
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: maximum (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 5.569513320922852
+      },
+      {
+        "name": "maximum_focal_plane_temperature",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "maximum focal plane temperature value",
+          "_FillValue": -999.0,
+          "valid_range": "[  0. 999.]",
+          "units": "K"
+        },
+        "value": 59.849525451660156
+      },
+      {
+        "name": "mean_radiance_value_of_valid_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "mean radiance value of pixels",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_FillValue": -999.0,
+          "valid_range": "[-0.5586 28.5283]",
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: mean (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 3.2616209983825684
+      },
+      {
+        "name": "min_radiance_value_of_valid_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "minimum radiance value of pixels",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_FillValue": -999.0,
+          "valid_range": "[-0.5586 28.5283]",
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: minimum (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 0.6615828275680542
+      },
+      {
+        "name": "missing_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of missing pixels",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: missing ABI fixed grid pixels only)"
+        },
+        "value": 0
+      },
+      {
+        "name": "nominal_satellite_height",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+          "standard_name": "height_above_reference_ellipsoid",
+          "_FillValue": -999.0,
+          "units": "km"
+        },
+        "value": 35786.0234375
+      },
+      {
+        "name": "nominal_satellite_subpoint_lat",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint latitude (platform latitude)",
+          "standard_name": "latitude",
+          "_FillValue": -999.0,
+          "units": "degrees_north"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "nominal_satellite_subpoint_lon",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint longitude (platform longitude)",
+          "standard_name": "longitude",
+          "_FillValue": -999.0,
+          "units": "degrees_east"
+        },
+        "value": -75.19999694824219
+      },
+      {
+        "name": "num_star_looks",
+        "shape": [
+          24
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.        24",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)\n (<HDF5 object reference>, 0)]"
+        }
+      },
+      {
+        "name": "number_of_harmonization_coefficients",
+        "shape": [
+          3
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         3",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0. 0.]"
+      },
+      {
+        "name": "number_of_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "_Netcdf4Dimid": 4,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "_Netcdf4Dimid": 2,
+          "REFERENCE_LIST": [
+            "<HDF5 object reference>",
+            0
+          ]
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "percent_uncorrectable_L0_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable L0 errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "planck_bc1",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "spectral bandpass correction offset for brightness temperature (B(nu) - bc_1)/bc_2 where B()=planck_function() and nu=wavenumber",
+          "_FillValue": -999.0,
+          "units": "K",
+          "coordinates": "band_id band_wavelength"
+        },
+        "value": 1.7138899564743042
+      },
+      {
+        "name": "planck_bc2",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "spectral bandpass correction scale factor for brightness temperature (B(nu) - bc_1)/bc_2 where B()=planck_function() and nu=wavenumber",
+          "_FillValue": -999.0,
+          "units": "1",
+          "coordinates": "band_id band_wavelength"
+        },
+        "value": 0.9963099956512451
+      },
+      {
+        "name": "planck_fk1",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "wavenumber-dependent coefficient (2 h c2 nu3) used in the ABI emissive band monochromatic brightness temperature computation, where nu =central wavenumber and h and c are standard constants",
+          "_FillValue": -999.0,
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength"
+        },
+        "value": 50451.5
+      },
+      {
+        "name": "planck_fk2",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "wavenumber-dependent coefficient (h c nu/b) used in the ABI emissive band monochromatic brightness temperature computation, where nu = central wavenumber and h, c, and b are standard constants",
+          "_FillValue": -999.0,
+          "units": "K",
+          "coordinates": "band_id band_wavelength"
+        },
+        "value": 2327.9599609375
+      },
+      {
+        "name": "processing_parm_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for processing parameter filenames",
+          "L1b_processing_parm_version": "OR_ABI-L1b-PARM-RAD_G19_v01r00.zip"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "saturated_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of saturated pixels",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: radiometrically saturated geolocated/not missing pixels only)"
+        },
+        "value": 0
+      },
+      {
+        "name": "star_id",
+        "shape": [
+          24
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "long_name": "ABI star catalog identifier associated with observed star",
+          "_Unsigned": "true",
+          "_FillValue": -1,
+          "coordinates": "band_id band_wavelength_star_look t_star_look",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "std_dev_radiance_value_of_valid_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "standard deviation of radiance values of pixels",
+          "standard_name": "toa_outgoing_radiance_per_unit_wavenumber",
+          "_FillValue": -999.0,
+          "units": "mW m-2 sr-1 (cm-1)-1",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: standard_deviation (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 1.1733661890029907
+      },
+      {
+        "name": "t",
+        "shape": [],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00",
+          "axis": "T",
+          "bounds": "time_bounds"
+        },
+        "value": 801125908.104422
+      },
+      {
+        "name": "t_star_look",
+        "shape": [
+          24
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "J2000 epoch time of star observed in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00",
+          "axis": "T",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "undersaturated_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of undersaturated pixels",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: radiometrically undersaturated geolocated/not missing pixels only)"
+        },
+        "value": 0
+      },
+      {
+        "name": "valid_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of good and conditionally usable pixels",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "band_id band_wavelength t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: good and conditionally usable quality pixels only)"
+        },
+        "value": 250000
+      },
+      {
+        "name": "x",
+        "shape": [
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "x",
+          "_Netcdf4Dimid": 1,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 1) (<HDF5 object reference>, 1)]",
+          "scale_factor": 5.6000000768108293e-05,
+          "add_offset": -0.01397200021892786,
+          "units": "rad",
+          "axis": "X",
+          "long_name": "GOES fixed grid projection x-coordinate",
+          "standard_name": "projection_x_coordinate"
+        }
+      },
+      {
+        "name": "x_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+          "standard_name": "projection_x_coordinate",
+          "units": "rad",
+          "axis": "X"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "x_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "y",
+        "shape": [
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "y",
+          "_Netcdf4Dimid": 0,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]",
+          "scale_factor": -5.6000000768108293e-05,
+          "add_offset": 0.1198119968175888,
+          "units": "rad",
+          "axis": "Y",
+          "long_name": "GOES fixed grid projection y-coordinate",
+          "standard_name": "projection_y_coordinate"
+        }
+      },
+      {
+        "name": "y_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+          "standard_name": "projection_y_coordinate",
+          "units": "rad",
+          "axis": "Y"
+        },
+        "value": 0.10583999752998352
+      },
+      {
+        "name": "y_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "yaw_flip_flag",
+        "shape": [],
+        "dtype": "int8",
+        "attrs": {
+          "long_name": "Flag indicating the spacecraft is operating in yaw flip configuration",
+          "_Unsigned": "true",
+          "_FillValue": -1,
+          "valid_range": "[0 1]",
+          "units": "1",
+          "coordinates": "t",
+          "flag_values": "[0 1]",
+          "flag_meanings": "false true"
+        },
+        "value": 1
+      }
+    ],
+    "dataset_names": [
+      "DQF",
+      "Rad",
+      "a_h_NRTH",
+      "algorithm_dynamic_input_data_container",
+      "algorithm_product_version_container",
+      "b_h_NRTH",
+      "band",
+      "band_id",
+      "band_wavelength",
+      "band_wavelength_star_look",
+      "channel_gain_field",
+      "channel_integration_time",
+      "earth_sun_distance_anomaly_in_AU",
+      "esun",
+      "focal_plane_temperature_threshold_decreasing",
+      "focal_plane_temperature_threshold_exceeded_count",
+      "focal_plane_temperature_threshold_increasing",
+      "geospatial_lat_lon_extent",
+      "goes_imager_projection",
+      "kappa0",
+      "max_radiance_value_of_valid_pixels",
+      "maximum_focal_plane_temperature",
+      "mean_radiance_value_of_valid_pixels",
+      "min_radiance_value_of_valid_pixels",
+      "missing_pixel_count",
+      "nominal_satellite_height",
+      "nominal_satellite_subpoint_lat",
+      "nominal_satellite_subpoint_lon",
+      "num_star_looks",
+      "number_of_harmonization_coefficients",
+      "number_of_image_bounds",
+      "number_of_time_bounds",
+      "percent_uncorrectable_L0_errors",
+      "planck_bc1",
+      "planck_bc2",
+      "planck_fk1",
+      "planck_fk2",
+      "processing_parm_version_container",
+      "saturated_pixel_count",
+      "star_id",
+      "std_dev_radiance_value_of_valid_pixels",
+      "t",
+      "t_star_look",
+      "time_bounds",
+      "undersaturated_pixel_count",
+      "valid_pixel_count",
+      "x",
+      "x_image",
+      "x_image_bounds",
+      "y",
+      "y_image",
+      "y_image_bounds",
+      "yaw_flip_flag"
+    ],
+    "bytes_fetched": 283031,
+    "ok": true,
+    "phase3": "rad_after_C08"
+  },
+  {
+    "bucket": "noaa-goes19",
+    "key": "ABI-L2-FSCM/2025/141/15/OR_ABI-L2-FSCM1-M6_G19_s20251411500281_e20251411500338_c20251411501006.nc",
+    "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FSCM/2025/141/15/OR_ABI-L2-FSCM1-M6_G19_s20251411500281_e20251411500338_c20251411501006.nc",
+    "listing_size": 71806,
+    "listing_etag": "\"81fcad6aab5eb1602612e48722173922\"",
+    "head_size": 71806,
+    "head_etag": "\"81fcad6aab5eb1602612e48722173922\"",
+    "last_modified": "Wed, 21 May 2025 15:01:19 GMT",
+    "method": "full_download_small",
+    "sha256": "d13adabbe6bdc8798610ba65112099708f0182d7c422792e0825bfc7c1d8077e",
+    "globals": {
+      "naming_authority": "gov.nesdis.noaa",
+      "Conventions": "CF-1.7",
+      "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+      "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+      "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+      "project": "GOES",
+      "production_site": "NSOF",
+      "production_environment": "OE",
+      "spatial_resolution": "2.0km at nadir",
+      "orbital_slot": "GOES-East",
+      "platform_ID": "G19",
+      "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+      "scene_id": "Mesoscale",
+      "instrument_ID": "FM4",
+      "dataset_name": "OR_ABI-L2-FSCM1-M6_G19_s20251411500281_e20251411500338_c20251411501006.nc",
+      "iso_series_metadata_id": "e7ce8b20-b00a-11e1-afa6-0800200c9a66",
+      "title": "ABI L2 Snow Cover",
+      "summary": "The Snow Cover product consists of pixels containing the fractional amount of snow therein. The product is generated using spectral mixture analysis with a look-up table containing spectral reflectances of individual surfaces calculated from a radiative transfer model, and also a physical retrieval utilizing a spectral library lookup table to take into account the dependency of reflectance on snow grain size, and local and solar zenith angles. Product data is generated during the day.",
+      "keywords": "CRYOSPHERE > SNOW/ICE > SNOW COVER",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+      "license": "Unclassified data.  Access is restricted to approved users only.",
+      "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+      "date_created": "2025-05-21T15:01:00.6Z",
+      "cdm_data_type": "Image",
+      "time_coverage_start": "2025-05-21T15:00:28.1Z",
+      "time_coverage_end": "2025-05-21T15:00:33.8Z",
+      "timeline_id": "ABI Mode 6",
+      "production_data_source": "Realtime",
+      "id": "717a8bf8-3d02-427a-8f45-e1a31d5e13a0"
+    },
+    "groups": [],
+    "datasets": [
+      {
+        "name": "DQF",
+        "shape": [
+          500,
+          500
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "_FillValue": 125,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2+ Snow Cover data quality flags",
+          "standard_name": "status_flag",
+          "valid_range": "[  0 128]",
+          "units": "1",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point quantitative_solar_zenith_angle: t: point area: point",
+          "flag_values": "[  0 105 110 111 112 113 114 121 122 124 125 128]",
+          "flag_meanings": "good_retrieval water cloud rejected_snow_due_inconsist_with_snow_clim rejected_snow_inconsist_with_surf_temp_clim rejected_snow_failed_spatial_consist_test rejected_snow_failed_temp_uniformity_test night_insufficient_solar_illumination undetermined bad_pixel_SDR fill_value no_retrieval",
+          "number_of_qf_values": 12,
+          "percent_good_quality_retrieval_qf": 0.04870399832725525,
+          "percent_water_qf": 0.5140320062637329,
+          "percent_cloud_qf": 0.43726399540901184,
+          "percent_rej_snow_inconsistent_with_snow_climatology_qf": 0.0,
+          "percent_rej_snow_inconsistent_with_temperature_climatology_qf": 0.0,
+          "percent_rej_snow_with_failed_spatial_consistency_test_qf": 0.0,
+          "percent_rej_snow_with_failed_temperature_uniformity_test_qf": 0.0,
+          "percent_night_with_insufficient_solar_illumination_with_no_snow_retrieval_qf": 0.0,
+          "percent_bad_pixel_qf": 0.0,
+          "percent_undetermined_qf": 0.0,
+          "percent_fill_value_no_ABI_coverage_qf": 0.0,
+          "percent_noretrieval_qf": 0.0
+        }
+      },
+      {
+        "name": "FSC",
+        "shape": [
+          500,
+          500
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "_FillValue": 125,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2+ Snow Cover, which contains fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "valid_range": "[  0 255]",
+          "units": "percent",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (good quality pixel produced) retrieval_solar_zenith_angle: point (good or degraded quality pixel produced) quantitative_solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+          "ancillary_variables": "DQF"
+        }
+      },
+      {
+        "name": "algorithm_dynamic_input_data_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for filenames of dynamic algorithm input data",
+          "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPM1-M6C07_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPM1-M6C13_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPM1-M6C14_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "OR_I_ABI-L2-CMIPM1-M6C02_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_3_2km_data": "OR_I_ABI-L2-CMIPM1-M6C03_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_5_2km_data": "OR_I_ABI-L2-CMIPM1-M6C05_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_ABI_L2_auxiliary_sun_satellite_relative_azimuth_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_ABI_L2_4_level_cloud_mask_data": "OR_ABI-L2-ACMM1-M6_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_ABI_L2_cloud_mask_granule_level_quality_flag_data": "OR_ABI-L2-ACMM1-M6_G19_s20251411500281_e20251411500338_c*.nc",
+          "input_dynamic_ancillary_global_snow_mask_data": "null",
+          "input_ABI_L2_auxiliary_local_zenith_angle_data": "null",
+          "input_ABI_L2_auxiliary_lat_lon_position_data": "null",
+          "input_ABI_L2_intermediate_product_land_surface_temperature_climatology_data": "null"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "algorithm_product_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for algorithm package filename and product version",
+          "algorithm_version": "OR_ABI-L2-ALG-FSC_v02r00.zip",
+          "product_version": "v02r00"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "band",
+        "shape": [
+          1
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         1"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "cloud_mask_degradation_flag",
+        "shape": [],
+        "dtype": "int64",
+        "attrs": {
+          "long_name": "Cloud Mask Granule Level Degradation Quality Flag",
+          "flag_masks": "[ 0  1 63]",
+          "flag_meanings": "valid_channels channel_missing algorithm_failure",
+          "_FillValue": -999,
+          "valid_range": "[ 0 63]",
+          "units": "1"
+        },
+        "value": 0
+      },
+      {
+        "name": "geospatial_lat_lon_extent",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "geospatial latitude and longitude references",
+          "geospatial_westbound_longitude": -81.85240173339844,
+          "geospatial_northbound_latitude": 45.72596740722656,
+          "geospatial_eastbound_longitude": -68.14759826660156,
+          "geospatial_southbound_latitude": 32.27376937866211,
+          "geospatial_lat_center": 38.49225616455078,
+          "geospatial_lon_center": -75.0,
+          "geospatial_lat_nadir": 0.0,
+          "geospatial_lon_nadir": -75.0,
+          "geospatial_lat_units": "degrees_north",
+          "geospatial_lon_units": "degrees_east"
+        },
+        "value": 9.969209968386869e+36
+      },
+      {
+        "name": "goes_imager_projection",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "GOES-R ABI fixed grid projection",
+          "grid_mapping_name": "geostationary",
+          "perspective_point_height": 35786023.0,
+          "semi_major_axis": 6378137.0,
+          "semi_minor_axis": 6356752.31414,
+          "inverse_flattening": 298.2572221,
+          "latitude_of_projection_origin": 0.0,
+          "longitude_of_projection_origin": -75.0,
+          "sweep_angle_axis": "x"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "maximum_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "maximum fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "mean_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "mean fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "minimum_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "minimum fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "nominal_satellite_height",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+          "standard_name": "height_above_reference_ellipsoid",
+          "_FillValue": -999.0,
+          "units": "km"
+        },
+        "value": 35786.0234375
+      },
+      {
+        "name": "nominal_satellite_subpoint_lat",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint latitude (platform latitude)",
+          "standard_name": "latitude",
+          "_FillValue": -999.0,
+          "units": "degrees_north"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "nominal_satellite_subpoint_lon",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint longitude (platform longitude)",
+          "standard_name": "longitude",
+          "_FillValue": -999.0,
+          "units": "degrees_east"
+        },
+        "value": -75.19999694824219
+      },
+      {
+        "name": "number_of_LZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_SZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": [
+            "<HDF5 object reference>",
+            0
+          ]
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "outlier_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of snow cover pixels whose value is outside valid measurement range",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where clear_sky over land"
+        },
+        "value": 237824
+      },
+      {
+        "name": "percent_uncorrectable_GRB_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable GRB errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "percent_uncorrectable_L0_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable L0 errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "processing_parm_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for processing parameter filenames",
+          "L2_processing_parm_version": "OR_ABI-L2-PARM-FSC_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "quantitative_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality snow cover data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_local_zenith_angle_bounds"
+        },
+        "value": 67.0
+      },
+      {
+        "name": "quantitative_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "quantitative_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality snow cover data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_solar_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "quantitative_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality snow cover data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_local_zenith_angle_bounds"
+        },
+        "value": 90.0
+      },
+      {
+        "name": "retrieval_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good or degraded quality snow cover data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_solar_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "retrieval_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good or degraded quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "standard_deviations_of_snow_fractions",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "standard deviation of fraction of pixel covered by snow values",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "t",
+        "shape": [],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00",
+          "axis": "T",
+          "bounds": "time_bounds"
+        },
+        "value": 801111630.975824
+      },
+      {
+        "name": "time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "x",
+        "shape": [
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "x",
+          "_Netcdf4Dimid": 1,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 1) (<HDF5 object reference>, 1)]",
+          "scale_factor": 5.6000000768108293e-05,
+          "add_offset": -0.014000000432133675,
+          "units": "rad",
+          "axis": "X",
+          "long_name": "GOES fixed grid projection x-coordinate",
+          "standard_name": "projection_x_coordinate"
+        }
+      },
+      {
+        "name": "x_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+          "standard_name": "projection_x_coordinate",
+          "units": "rad",
+          "axis": "X"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "x_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "y",
+        "shape": [
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "y",
+          "_Netcdf4Dimid": 0,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]",
+          "scale_factor": -5.6000000768108293e-05,
+          "add_offset": 0.11984000355005264,
+          "units": "rad",
+          "axis": "Y",
+          "long_name": "GOES fixed grid projection y-coordinate",
+          "standard_name": "projection_y_coordinate"
+        }
+      },
+      {
+        "name": "y_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+          "standard_name": "projection_y_coordinate",
+          "units": "rad",
+          "axis": "Y"
+        },
+        "value": 0.10583999752998352
+      },
+      {
+        "name": "y_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      }
+    ],
+    "dataset_names": [
+      "DQF",
+      "FSC",
+      "algorithm_dynamic_input_data_container",
+      "algorithm_product_version_container",
+      "band",
+      "cloud_mask_degradation_flag",
+      "geospatial_lat_lon_extent",
+      "goes_imager_projection",
+      "maximum_snow_fraction",
+      "mean_snow_fraction",
+      "minimum_snow_fraction",
+      "nominal_satellite_height",
+      "nominal_satellite_subpoint_lat",
+      "nominal_satellite_subpoint_lon",
+      "number_of_LZA_bounds",
+      "number_of_SZA_bounds",
+      "number_of_image_bounds",
+      "number_of_time_bounds",
+      "outlier_pixel_count",
+      "percent_uncorrectable_GRB_errors",
+      "percent_uncorrectable_L0_errors",
+      "processing_parm_version_container",
+      "quantitative_local_zenith_angle",
+      "quantitative_local_zenith_angle_bounds",
+      "quantitative_solar_zenith_angle",
+      "quantitative_solar_zenith_angle_bounds",
+      "retrieval_local_zenith_angle",
+      "retrieval_local_zenith_angle_bounds",
+      "retrieval_solar_zenith_angle",
+      "retrieval_solar_zenith_angle_bounds",
+      "standard_deviations_of_snow_fractions",
+      "t",
+      "time_bounds",
+      "x",
+      "x_image",
+      "x_image_bounds",
+      "y",
+      "y_image",
+      "y_image_bounds"
+    ],
+    "bytes_fetched": 71806,
+    "ok": true,
+    "phase3": "fsc_15"
+  },
+  {
+    "bucket": "noaa-goes19",
+    "key": "ABI-L2-FSCM/2025/141/17/OR_ABI-L2-FSCM1-M6_G19_s20251411700281_e20251411700338_c20251411700562.nc",
+    "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FSCM/2025/141/17/OR_ABI-L2-FSCM1-M6_G19_s20251411700281_e20251411700338_c20251411700562.nc",
+    "listing_size": 74284,
+    "listing_etag": "\"40ffc1cca2b95ce243d74472a1b1ce26\"",
+    "head_size": 74284,
+    "head_etag": "\"40ffc1cca2b95ce243d74472a1b1ce26\"",
+    "last_modified": "Wed, 21 May 2025 17:01:15 GMT",
+    "method": "full_download_small",
+    "sha256": "526fddbc4c24a7a5eadf21166409fe15535c869d5a4685b8e2a87ecce5856378",
+    "globals": {
+      "naming_authority": "gov.nesdis.noaa",
+      "Conventions": "CF-1.7",
+      "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+      "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+      "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+      "project": "GOES",
+      "production_site": "NSOF",
+      "production_environment": "OE",
+      "spatial_resolution": "2.0km at nadir",
+      "orbital_slot": "GOES-East",
+      "platform_ID": "G19",
+      "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+      "scene_id": "Mesoscale",
+      "instrument_ID": "FM4",
+      "dataset_name": "OR_ABI-L2-FSCM1-M6_G19_s20251411700281_e20251411700338_c20251411700562.nc",
+      "iso_series_metadata_id": "e7ce8b20-b00a-11e1-afa6-0800200c9a66",
+      "title": "ABI L2 Snow Cover",
+      "summary": "The Snow Cover product consists of pixels containing the fractional amount of snow therein. The product is generated using spectral mixture analysis with a look-up table containing spectral reflectances of individual surfaces calculated from a radiative transfer model, and also a physical retrieval utilizing a spectral library lookup table to take into account the dependency of reflectance on snow grain size, and local and solar zenith angles. Product data is generated during the day.",
+      "keywords": "CRYOSPHERE > SNOW/ICE > SNOW COVER",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+      "license": "Unclassified data.  Access is restricted to approved users only.",
+      "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+      "date_created": "2025-05-21T17:00:56.2Z",
+      "cdm_data_type": "Image",
+      "time_coverage_start": "2025-05-21T17:00:28.1Z",
+      "time_coverage_end": "2025-05-21T17:00:33.8Z",
+      "timeline_id": "ABI Mode 6",
+      "production_data_source": "Realtime",
+      "id": "f32a70e5-ccfc-42ab-ac28-a7edcea22cd3"
+    },
+    "groups": [],
+    "datasets": [
+      {
+        "name": "DQF",
+        "shape": [
+          500,
+          500
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "_FillValue": 125,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2+ Snow Cover data quality flags",
+          "standard_name": "status_flag",
+          "valid_range": "[  0 128]",
+          "units": "1",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point quantitative_solar_zenith_angle: t: point area: point",
+          "flag_values": "[  0 105 110 111 112 113 114 121 122 124 125 128]",
+          "flag_meanings": "good_retrieval water cloud rejected_snow_due_inconsist_with_snow_clim rejected_snow_inconsist_with_surf_temp_clim rejected_snow_failed_spatial_consist_test rejected_snow_failed_temp_uniformity_test night_insufficient_solar_illumination undetermined bad_pixel_SDR fill_value no_retrieval",
+          "number_of_qf_values": 12,
+          "percent_good_quality_retrieval_qf": 0.05040799826383591,
+          "percent_water_qf": 0.5140320062637329,
+          "percent_cloud_qf": 0.43555599451065063,
+          "percent_rej_snow_inconsistent_with_snow_climatology_qf": 3.999999989900971e-06,
+          "percent_rej_snow_inconsistent_with_temperature_climatology_qf": 0.0,
+          "percent_rej_snow_with_failed_spatial_consistency_test_qf": 0.0,
+          "percent_rej_snow_with_failed_temperature_uniformity_test_qf": 0.0,
+          "percent_night_with_insufficient_solar_illumination_with_no_snow_retrieval_qf": 0.0,
+          "percent_bad_pixel_qf": 0.0,
+          "percent_undetermined_qf": 0.0,
+          "percent_fill_value_no_ABI_coverage_qf": 0.0,
+          "percent_noretrieval_qf": 0.0
+        }
+      },
+      {
+        "name": "FSC",
+        "shape": [
+          500,
+          500
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "_FillValue": 125,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2+ Snow Cover, which contains fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "valid_range": "[  0 255]",
+          "units": "percent",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (good quality pixel produced) retrieval_solar_zenith_angle: point (good or degraded quality pixel produced) quantitative_solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+          "ancillary_variables": "DQF"
+        }
+      },
+      {
+        "name": "algorithm_dynamic_input_data_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for filenames of dynamic algorithm input data",
+          "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPM1-M6C07_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPM1-M6C13_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPM1-M6C14_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "OR_I_ABI-L2-CMIPM1-M6C02_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_3_2km_data": "OR_I_ABI-L2-CMIPM1-M6C03_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_5_2km_data": "OR_I_ABI-L2-CMIPM1-M6C05_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_ABI_L2_auxiliary_sun_satellite_relative_azimuth_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_ABI_L2_4_level_cloud_mask_data": "OR_ABI-L2-ACMM1-M6_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_ABI_L2_cloud_mask_granule_level_quality_flag_data": "OR_ABI-L2-ACMM1-M6_G19_s20251411700281_e20251411700338_c*.nc",
+          "input_dynamic_ancillary_global_snow_mask_data": "null",
+          "input_ABI_L2_auxiliary_local_zenith_angle_data": "null",
+          "input_ABI_L2_auxiliary_lat_lon_position_data": "null",
+          "input_ABI_L2_intermediate_product_land_surface_temperature_climatology_data": "null"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "algorithm_product_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for algorithm package filename and product version",
+          "algorithm_version": "OR_ABI-L2-ALG-FSC_v02r00.zip",
+          "product_version": "v02r00"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "band",
+        "shape": [
+          1
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         1"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "cloud_mask_degradation_flag",
+        "shape": [],
+        "dtype": "int64",
+        "attrs": {
+          "long_name": "Cloud Mask Granule Level Degradation Quality Flag",
+          "flag_masks": "[ 0  1 63]",
+          "flag_meanings": "valid_channels channel_missing algorithm_failure",
+          "_FillValue": -999,
+          "valid_range": "[ 0 63]",
+          "units": "1"
+        },
+        "value": 0
+      },
+      {
+        "name": "geospatial_lat_lon_extent",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "geospatial latitude and longitude references",
+          "geospatial_westbound_longitude": -81.85240173339844,
+          "geospatial_northbound_latitude": 45.72596740722656,
+          "geospatial_eastbound_longitude": -68.14759826660156,
+          "geospatial_southbound_latitude": 32.27376937866211,
+          "geospatial_lat_center": 38.49225616455078,
+          "geospatial_lon_center": -75.0,
+          "geospatial_lat_nadir": 0.0,
+          "geospatial_lon_nadir": -75.0,
+          "geospatial_lat_units": "degrees_north",
+          "geospatial_lon_units": "degrees_east"
+        },
+        "value": 9.969209968386869e+36
+      },
+      {
+        "name": "goes_imager_projection",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "GOES-R ABI fixed grid projection",
+          "grid_mapping_name": "geostationary",
+          "perspective_point_height": 35786023.0,
+          "semi_major_axis": 6378137.0,
+          "semi_minor_axis": 6356752.31414,
+          "inverse_flattening": 298.2572221,
+          "latitude_of_projection_origin": 0.0,
+          "longitude_of_projection_origin": -75.0,
+          "sweep_angle_axis": "x"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "maximum_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "maximum fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "mean_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "mean fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "minimum_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "minimum fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "nominal_satellite_height",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+          "standard_name": "height_above_reference_ellipsoid",
+          "_FillValue": -999.0,
+          "units": "km"
+        },
+        "value": 35786.0234375
+      },
+      {
+        "name": "nominal_satellite_subpoint_lat",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint latitude (platform latitude)",
+          "standard_name": "latitude",
+          "_FillValue": -999.0,
+          "units": "degrees_north"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "nominal_satellite_subpoint_lon",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint longitude (platform longitude)",
+          "standard_name": "longitude",
+          "_FillValue": -999.0,
+          "units": "degrees_east"
+        },
+        "value": -75.19999694824219
+      },
+      {
+        "name": "number_of_LZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_SZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": [
+            "<HDF5 object reference>",
+            0
+          ]
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "outlier_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of snow cover pixels whose value is outside valid measurement range",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where clear_sky over land"
+        },
+        "value": 237398
+      },
+      {
+        "name": "percent_uncorrectable_GRB_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable GRB errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "percent_uncorrectable_L0_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable L0 errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "processing_parm_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for processing parameter filenames",
+          "L2_processing_parm_version": "OR_ABI-L2-PARM-FSC_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "quantitative_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality snow cover data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_local_zenith_angle_bounds"
+        },
+        "value": 67.0
+      },
+      {
+        "name": "quantitative_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "quantitative_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality snow cover data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_solar_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "quantitative_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality snow cover data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_local_zenith_angle_bounds"
+        },
+        "value": 90.0
+      },
+      {
+        "name": "retrieval_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good or degraded quality snow cover data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_solar_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "retrieval_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good or degraded quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "standard_deviations_of_snow_fractions",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "standard deviation of fraction of pixel covered by snow values",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": -999.0
+      },
+      {
+        "name": "t",
+        "shape": [],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00",
+          "axis": "T",
+          "bounds": "time_bounds"
+        },
+        "value": 801118830.980662
+      },
+      {
+        "name": "time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "x",
+        "shape": [
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "x",
+          "_Netcdf4Dimid": 1,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 1) (<HDF5 object reference>, 1)]",
+          "scale_factor": 5.6000000768108293e-05,
+          "add_offset": -0.014000000432133675,
+          "units": "rad",
+          "axis": "X",
+          "long_name": "GOES fixed grid projection x-coordinate",
+          "standard_name": "projection_x_coordinate"
+        }
+      },
+      {
+        "name": "x_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+          "standard_name": "projection_x_coordinate",
+          "units": "rad",
+          "axis": "X"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "x_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "y",
+        "shape": [
+          500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "y",
+          "_Netcdf4Dimid": 0,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]",
+          "scale_factor": -5.6000000768108293e-05,
+          "add_offset": 0.11984000355005264,
+          "units": "rad",
+          "axis": "Y",
+          "long_name": "GOES fixed grid projection y-coordinate",
+          "standard_name": "projection_y_coordinate"
+        }
+      },
+      {
+        "name": "y_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+          "standard_name": "projection_y_coordinate",
+          "units": "rad",
+          "axis": "Y"
+        },
+        "value": 0.10583999752998352
+      },
+      {
+        "name": "y_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      }
+    ],
+    "dataset_names": [
+      "DQF",
+      "FSC",
+      "algorithm_dynamic_input_data_container",
+      "algorithm_product_version_container",
+      "band",
+      "cloud_mask_degradation_flag",
+      "geospatial_lat_lon_extent",
+      "goes_imager_projection",
+      "maximum_snow_fraction",
+      "mean_snow_fraction",
+      "minimum_snow_fraction",
+      "nominal_satellite_height",
+      "nominal_satellite_subpoint_lat",
+      "nominal_satellite_subpoint_lon",
+      "number_of_LZA_bounds",
+      "number_of_SZA_bounds",
+      "number_of_image_bounds",
+      "number_of_time_bounds",
+      "outlier_pixel_count",
+      "percent_uncorrectable_GRB_errors",
+      "percent_uncorrectable_L0_errors",
+      "processing_parm_version_container",
+      "quantitative_local_zenith_angle",
+      "quantitative_local_zenith_angle_bounds",
+      "quantitative_solar_zenith_angle",
+      "quantitative_solar_zenith_angle_bounds",
+      "retrieval_local_zenith_angle",
+      "retrieval_local_zenith_angle_bounds",
+      "retrieval_solar_zenith_angle",
+      "retrieval_solar_zenith_angle_bounds",
+      "standard_deviations_of_snow_fractions",
+      "t",
+      "time_bounds",
+      "x",
+      "x_image",
+      "x_image_bounds",
+      "y",
+      "y_image",
+      "y_image_bounds"
+    ],
+    "bytes_fetched": 74284,
+    "ok": true,
+    "phase3": "fsc_17"
+  },
+  {
+    "phase3": "list_AICE",
+    "slot": "2025/141/13/",
+    "count_first10": 0,
+    "first": null
+  },
+  {
+    "phase3": "list_AICE",
+    "slot": "2025/141/14/",
+    "count_first10": 0,
+    "first": null
+  },
+  {
+    "phase3": "list_AICE",
+    "slot": "2025/141/15/",
+    "count_first10": 1,
+    "first": "ABI-L2-AICEF/2025/141/15/OR_ABI-L2-AICEF-M6_G19_s20251411500208_e20251411509516_c20251411514460.nc"
+  },
+  {
+    "phase3": "list_AICE",
+    "slot": "2025/141/17/",
+    "count_first10": 0,
+    "first": null
+  },
+  {
+    "phase3": "list_AICE",
+    "slot": "2025/141/19/",
+    "count_first10": 0,
+    "first": null
+  },
+  {
+    "phase3": "list_AICE",
+    "slot": "2025/140/18/",
+    "count_first10": 1,
+    "first": "ABI-L2-AICEF/2025/140/18/OR_ABI-L2-AICEF-M6_G19_s20251401800204_e20251401809512_c20251401814385.nc"
+  },
+  {
+    "phase3": "list_RRQPE",
+    "slot": "2026/353/16/",
+    "count_first10": 0,
+    "first": null
+  },
+  {
+    "phase3": "list_RRQPE",
+    "slot": "2026/353/17/",
+    "count_first10": 0,
+    "first": null
+  },
+  {
+    "phase3": "list_RRQPE",
+    "slot": "2026/353/18/",
+    "count_first10": 0,
+    "first": null
+  },
+  {
+    "phase3": "list_RRQPE",
+    "slot": "2026/353/19/",
+    "count_first10": 0,
+    "first": null
+  },
+  {
+    "phase3": "list_RRQPE",
+    "slot": "2026/352/18/",
+    "count_first10": 0,
+    "first": null
+  },
+  {
+    "phase3": "list_RRQPE",
+    "slot": "2026/350/12/",
+    "count_first10": 0,
+    "first": null
+  }
+]

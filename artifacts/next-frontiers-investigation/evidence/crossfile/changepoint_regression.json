@@ -1,0 +1,1791 @@
+{
+  "FDCC_G19_2025-141": {
+    "product": "FDCC",
+    "bucket": "noaa-goes19",
+    "day_prefix": "ABI-L2-FDCC/2025/141/",
+    "n_slots_listed": 283,
+    "stride": 48,
+    "strata_listing": {
+      "M6|18b": 283
+    },
+    "coarse_labels": [
+      [
+        "2025-05-21T00:01:17.200000+00:00",
+        "A_pixelmin"
+      ],
+      [
+        "2025-05-21T04:01:17.300000+00:00",
+        "A_pixelmin"
+      ],
+      [
+        "2025-05-21T08:01:17.300000+00:00",
+        "A_pixelmin"
+      ],
+      [
+        "2025-05-21T12:01:17.300000+00:00",
+        "A_pixelmin"
+      ],
+      [
+        "2025-05-21T16:01:17.300000+00:00",
+        "A_pixelmin"
+      ],
+      [
+        "2025-05-21T20:26:17.300000+00:00",
+        "B_zero-seeded"
+      ],
+      [
+        "2025-05-21T23:56:17.300000+00:00",
+        "B_zero-seeded"
+      ]
+    ],
+    "detected": {
+      "flip": true,
+      "semantics_flip": "A_pixelmin -> B_zero-seeded",
+      "bracket_last_pre_slot": "2025-05-21T17:26:17.300000+00:00",
+      "bracket_first_post_slot": "2025-05-21T17:56:17.300000+00:00",
+      "adjacent_in_listing_universe": true,
+      "missing_slots_inside_bracket": [],
+      "confirming_pre": "2025-05-21T17:21:17.300000+00:00",
+      "confirming_post": "2025-05-21T18:01:17.300000+00:00",
+      "confirming_search": {
+        "pre_tried": [
+          [
+            "2025-05-21T17:21:17.300000+00:00",
+            "A_pixelmin"
+          ]
+        ],
+        "post_tried": [
+          [
+            "2025-05-21T18:01:17.300000+00:00",
+            "B_zero-seeded"
+          ]
+        ]
+      },
+      "fingerprint_flip_fields": [
+        "spatial_resolution '2km at nadir'->'2.0km at nadir'",
+        "container[algorithm_dynamic_input_data_container] keys+['input_ABI_L1b_radiance_band_7_2km_data', 'input_ABI_L2_brightness_temperature_band_13_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_1_2km_data']-['input_ABI_L2_intermediate_product_reflectance_band_2_2km_data', 'input_ABI_radiance_band_7'] inputs+['input_ABI_L1b_radiance_band_7_2km_data', 'input_ABI_L2_brightness_temperature_band_13_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_1_2km_data', 'input_ABI_L2_intermediate_product_time_of_last_fire_data', 'input_dynamic_ancillary_NWP_total_precipitable_water_data']-['input_ABI_radiance_band_7'] values differ=False"
+      ],
+      "two_signal_rule": "PASS",
+      "declared_ccr_overlap_after_detection": [
+        "DO.15.00.00"
+      ],
+      "classification_of_changepoint": "REGISTERED-DECLARED:DO.15.00.00",
+      "boundary_pair": [
+        {
+          "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411726173_e20251411728546_c20251411729114.nc",
+          "sensing_start": "2025-05-21T17:26:17.300000+00:00",
+          "sha256": "be6a237b969e4cd3e9a128a60b4acd9c2e451b50fac89ab13678cb1f75f2fca8",
+          "etag_eq_md5": true,
+          "source": "fresh-download",
+          "label": "A_pixelmin",
+          "oracle_class": "pixelmin",
+          "spatial_resolution": "2km at nadir"
+        },
+        {
+          "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411756173_e20251411758546_c20251411759089.nc",
+          "sensing_start": "2025-05-21T17:56:17.300000+00:00",
+          "sha256": "f4445a21edf4d0ec2cdad4f4476256df27d7826562977d76d529a043e4e7666e",
+          "etag_eq_md5": true,
+          "source": "fresh-download",
+          "label": "B_zero-seeded",
+          "oracle_class": "zero-seeded",
+          "spatial_resolution": "2.0km at nadir"
+        }
+      ],
+      "confirming_pair": [
+        {
+          "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411721173_e20251411723546_c20251411724130.nc",
+          "sensing_start": "2025-05-21T17:21:17.300000+00:00",
+          "sha256": "7dc8e8b852cc7bc3e40a4720b8beaf0a66993d8ffec7b0d01206cca59fa6f50a",
+          "label": "A_pixelmin"
+        },
+        {
+          "key": "ABI-L2-FDCC/2025/141/18/OR_ABI-L2-FDCC-M6_G19_s20251411801173_e20251411803546_c20251411804099.nc",
+          "sensing_start": "2025-05-21T18:01:17.300000+00:00",
+          "sha256": "090b0548e730ae6a96ab1a4cbeb42a106ad786c6e5604d05679deaa89b6fbe4c",
+          "label": "B_zero-seeded"
+        }
+      ]
+    },
+    "bytes_downloaded_fresh": 2963870,
+    "probes": [
+      {
+        "key": "ABI-L2-FDCC/2025/141/00/OR_ABI-L2-FDCC-M6_G19_s20251410001172_e20251410003545_c20251410004143.nc",
+        "sensing_start": "2025-05-21T00:01:17.200000+00:00",
+        "creation": "2025-05-21T00:04:14.300000+00:00",
+        "size": 465088,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251410001172_e20251410003545_c20251410004143.nc",
+          "sha256": "b75cfca848422d730c5c2f29db0c8fce95f04951761a5c77271cdf7528d4d891",
+          "bytes": 465088,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "pixelmin",
+          "per_quantity": {
+            "temperature": {
+              "n": 68,
+              "pix_min": "53900921975/134217728",
+              "pix_max": "17424545575/16777216",
+              "pix_mean": "5839530881875/9126805504",
+              "stored_min": null,
+              "stored_max": "4254063/4096",
+              "stored_mean": "5241403/8192",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 68,
+              "pix_min": "4000",
+              "pix_max": "17037351853/131072",
+              "pix_mean": "191590536455/8912896",
+              "stored_min": null,
+              "stored_max": "2079319/16",
+              "stored_mean": "5338847/256",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 75,
+              "pix_min": "11108131/1048576",
+              "pix_max": "9944855/65536",
+              "pix_mean": "2616813029/78643200",
+              "stored_min": "11108131/1048576",
+              "stored_max": "9944855/65536",
+              "stored_mean": "4361355/131072",
+              "tol_min": "1/1048576",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "pixelmin"
+            }
+          },
+          "votes_pixelmin": [
+            "power"
+          ],
+          "votes_zero_seeded": []
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "92478e74ca91830d09af54fa1bd197bcce05bdff60d37b65361891f736ab1808",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "A_pixelmin"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/04/OR_ABI-L2-FDCC-M6_G19_s20251410401173_e20251410403545_c20251410404154.nc",
+        "sensing_start": "2025-05-21T04:01:17.300000+00:00",
+        "creation": "2025-05-21T04:04:15.400000+00:00",
+        "size": 440963,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251410401173_e20251410403545_c20251410404154.nc",
+          "sha256": "bf68f6d74eaffe345f793a36610333415921fc53cb8c8ab980f0e9d5879333a4",
+          "bytes": 440963,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "pixelmin",
+          "per_quantity": {
+            "temperature": {
+              "n": 10,
+              "pix_min": "15729670475/33554432",
+              "pix_max": "48469947775/67108864",
+              "pix_mean": "19425256145/33554432",
+              "stored_min": null,
+              "stored_max": "5916945/8192",
+              "stored_mean": null,
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 10,
+              "pix_min": "4000",
+              "pix_max": "7043153875/262144",
+              "pix_mean": "14818219059/1310720",
+              "stored_min": null,
+              "stored_max": "13752605/512",
+              "stored_mean": "11329189/1024",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 15,
+              "pix_min": "7206383/524288",
+              "pix_max": "2468221/32768",
+              "pix_mean": "448380073/15728640",
+              "stored_min": "7206383/524288",
+              "stored_max": "2468221/32768",
+              "stored_mean": "7473001/262144",
+              "tol_min": "1/1048576",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "pixelmin"
+            }
+          },
+          "votes_pixelmin": [
+            "power"
+          ],
+          "votes_zero_seeded": []
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "92478e74ca91830d09af54fa1bd197bcce05bdff60d37b65361891f736ab1808",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "A_pixelmin"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/08/OR_ABI-L2-FDCC-M6_G19_s20251410801173_e20251410803546_c20251410804150.nc",
+        "sensing_start": "2025-05-21T08:01:17.300000+00:00",
+        "creation": "2025-05-21T08:04:15+00:00",
+        "size": 438216,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251410801173_e20251410803546_c20251410804150.nc",
+          "sha256": "c6a42c8ff3414439029d2b82367a5b93520068bf377bf8f0f12ad9b80bd4b4d8",
+          "bytes": 438216,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "pixelmin",
+          "per_quantity": {
+            "temperature": {
+              "n": 6,
+              "pix_min": "8310930475/16777216",
+              "pix_max": "65266723825/67108864",
+              "pix_mean": "86565416225/134217728",
+              "stored_min": null,
+              "stored_max": "15933963/16384",
+              "stored_mean": "10567083/16384",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 6,
+              "pix_min": "4000",
+              "pix_max": "3737381741/131072",
+              "pix_mean": "6908799841/524288",
+              "stored_min": null,
+              "stored_max": "7305327/256",
+              "stored_mean": "6294687/512",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 7,
+              "pix_min": "13997139/1048576",
+              "pix_max": "1314187/32768",
+              "pix_mean": "88798707/3670016",
+              "stored_min": "13997139/1048576",
+              "stored_max": "1314187/32768",
+              "stored_mean": "6342765/262144",
+              "tol_min": "1/1048576",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "pixelmin"
+            }
+          },
+          "votes_pixelmin": [
+            "power"
+          ],
+          "votes_zero_seeded": []
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "92478e74ca91830d09af54fa1bd197bcce05bdff60d37b65361891f736ab1808",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "A_pixelmin"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/12/OR_ABI-L2-FDCC-M6_G19_s20251411201173_e20251411203546_c20251411204155.nc",
+        "sensing_start": "2025-05-21T12:01:17.300000+00:00",
+        "creation": "2025-05-21T12:04:15.500000+00:00",
+        "size": 470085,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251411201173_e20251411203546_c20251411204155.nc",
+          "sha256": "71f746eee7eef7c90d31a3c4368e10ae47b761c20775af0390ff7363be74243b",
+          "bytes": 470085,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "pixelmin",
+          "per_quantity": {
+            "temperature": {
+              "n": 4,
+              "pix_min": "33162613675/67108864",
+              "pix_max": "83881471325/134217728",
+              "pix_mean": "293563439075/536870912",
+              "stored_min": null,
+              "stored_max": "10239649/16384",
+              "stored_mean": null,
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 4,
+              "pix_min": "1307579509/131072",
+              "pix_max": "720943181/16384",
+              "pix_mean": "5700368431/262144",
+              "stored_min": "10224069/1024",
+              "stored_max": "11259007/256",
+              "stored_mean": "11128459/512",
+              "tol_min": "1/1024",
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 8,
+              "pix_min": "16130981/1048576",
+              "pix_max": "7484981/131072",
+              "pix_mean": "250858233/8388608",
+              "stored_min": "16130981/1048576",
+              "stored_max": "7484981/131072",
+              "stored_mean": "979915/32768",
+              "tol_min": "1/1048576",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "pixelmin"
+            }
+          },
+          "votes_pixelmin": [
+            "power"
+          ],
+          "votes_zero_seeded": []
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "92478e74ca91830d09af54fa1bd197bcce05bdff60d37b65361891f736ab1808",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "A_pixelmin"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/16/OR_ABI-L2-FDCC-M6_G19_s20251411601173_e20251411603546_c20251411604139.nc",
+        "sensing_start": "2025-05-21T16:01:17.300000+00:00",
+        "creation": "2025-05-21T16:04:13.900000+00:00",
+        "size": 437026,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251411601173_e20251411603546_c20251411604139.nc",
+          "sha256": "691a5f12860f4eab70db154baf137ac91d7fe0003faeda14860c6be8356590ab",
+          "bytes": 437026,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "pixelmin",
+          "per_quantity": {
+            "temperature": {
+              "n": 72,
+              "pix_min": "26895159925/67108864",
+              "pix_max": "78642207475/67108864",
+              "pix_mean": "320026021575/536870912",
+              "stored_min": null,
+              "stored_max": "2399959/2048",
+              "stored_mean": null,
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 72,
+              "pix_min": "4000",
+              "pix_max": "36060145643/131072",
+              "pix_mean": "248339961901/6291456",
+              "stored_min": null,
+              "stored_max": "8804541/32",
+              "stored_mean": "10067099/256",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 86,
+              "pix_min": "6768299/524288",
+              "pix_max": "13431465/32768",
+              "pix_mean": "5392032009/90177536",
+              "stored_min": "6768299/524288",
+              "stored_max": "13431465/32768",
+              "stored_mean": "979657/16384",
+              "tol_min": "1/1048576",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "pixelmin"
+            }
+          },
+          "votes_pixelmin": [
+            "power"
+          ],
+          "votes_zero_seeded": []
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "92478e74ca91830d09af54fa1bd197bcce05bdff60d37b65361891f736ab1808",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "A_pixelmin"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/20/OR_ABI-L2-FDCC-M6_G19_s20251412026173_e20251412028546_c20251412029122.nc",
+        "sensing_start": "2025-05-21T20:26:17.300000+00:00",
+        "creation": "2025-05-21T20:29:12.200000+00:00",
+        "size": 452811,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251412026173_e20251412028546_c20251412029122.nc",
+          "sha256": "c3233cb627a73378481b0b35cc906c241fa72efe9e2d80e47cca5613431fe488",
+          "bytes": 452811,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "zero-seeded",
+          "per_quantity": {
+            "temperature": {
+              "n": 119,
+              "pix_min": "6733006825/16777216",
+              "pix_max": "183054710075/134217728",
+              "pix_mean": "9160032817225/15971909632",
+              "stored_min": null,
+              "stored_max": null,
+              "stored_mean": null,
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 119,
+              "pix_min": "4000",
+              "pix_max": "36571682955/131072",
+              "pix_mean": "32680679605/557056",
+              "stored_min": null,
+              "stored_max": "4464443/16",
+              "stored_mean": "15104707/256",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 139,
+              "pix_min": "10935283/1048576",
+              "pix_max": "3174907/8192",
+              "pix_mean": "8558076995/145752064",
+              "stored_min": "0",
+              "stored_max": "3174907/8192",
+              "stored_mean": "15570137/262144",
+              "tol_min": "680564733841876926926749214863536422913/1427247692705959881058285969449495136382746624",
+              "max_ok": true,
+              "mean_ok": false,
+              "discriminating": true,
+              "verdict": "zero-seeded"
+            }
+          },
+          "votes_pixelmin": [],
+          "votes_zero_seeded": [
+            "power"
+          ]
+        },
+        "fingerprint": {
+          "spatial_resolution": "2.0km at nadir",
+          "hash": "5f0bb80c6cd629c08875122be8b50c7b42cc00aab2d510b1ad9f73777258856e",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "B_zero-seeded"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/23/OR_ABI-L2-FDCC-M6_G19_s20251412356173_e20251412358546_c20251412359117.nc",
+        "sensing_start": "2025-05-21T23:56:17.300000+00:00",
+        "creation": "2025-05-21T23:59:11.700000+00:00",
+        "size": 468754,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251412356173_e20251412358546_c20251412359117.nc",
+          "sha256": "f627ae1387bc3b380c0fc130babee114955245c98a9d73d6254b8fca416714ff",
+          "bytes": 468754,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "zero-seeded",
+          "per_quantity": {
+            "temperature": {
+              "n": 72,
+              "pix_min": "13606109675/33554432",
+              "pix_max": "252468603725/134217728",
+              "pix_mean": "22465749525/33554432",
+              "stored_min": null,
+              "stored_max": null,
+              "stored_mean": "43049/64",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 72,
+              "pix_min": "4000",
+              "pix_max": "23911134483/131072",
+              "pix_mean": "225434972881/9437184",
+              "stored_min": null,
+              "stored_max": "1459549/8",
+              "stored_mean": "2955313/128",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 84,
+              "pix_min": "11763891/1048576",
+              "pix_max": "1591127/2048",
+              "pix_mean": "500680229/6291456",
+              "stored_min": "0",
+              "stored_max": "1591127/2048",
+              "stored_mean": "10529865/131072",
+              "tol_min": "680564733841876926926749214863536422913/1427247692705959881058285969449495136382746624",
+              "max_ok": true,
+              "mean_ok": false,
+              "discriminating": true,
+              "verdict": "zero-seeded"
+            }
+          },
+          "votes_pixelmin": [],
+          "votes_zero_seeded": [
+            "power"
+          ]
+        },
+        "fingerprint": {
+          "spatial_resolution": "2.0km at nadir",
+          "hash": "5f0bb80c6cd629c08875122be8b50c7b42cc00aab2d510b1ad9f73777258856e",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "B_zero-seeded"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/18/OR_ABI-L2-FDCC-M6_G19_s20251411826173_e20251411828546_c20251411829110.nc",
+        "sensing_start": "2025-05-21T18:26:17.300000+00:00",
+        "creation": "2025-05-21T18:29:11+00:00",
+        "size": 401148,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411826173_e20251411828546_c20251411829110.nc",
+          "sha256": "b52c0da55dfe64525368364415aacf075faac2d1ae0cfa8ab1aced6457536407",
+          "bytes": 401148,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "zero-seeded",
+          "per_quantity": {
+            "temperature": {
+              "n": 37,
+              "pix_min": "27116364175/67108864",
+              "pix_max": "324463213625/134217728",
+              "pix_mean": "1643293610575/2483027968",
+              "stored_min": null,
+              "stored_max": null,
+              "stored_mean": "11014267/16384",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 36,
+              "pix_min": "4000",
+              "pix_max": "27651751077/131072",
+              "pix_mean": "470205576673/9437184",
+              "stored_min": null,
+              "stored_max": "6751253/32",
+              "stored_mean": "1675411/32",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 48,
+              "pix_min": "6242051/524288",
+              "pix_max": "11007487/32768",
+              "pix_mean": "3939669671/50331648",
+              "stored_min": "0",
+              "stored_max": "11007487/32768",
+              "stored_mean": "2803949/32768",
+              "tol_min": "680564733841876926926749214863536422913/1427247692705959881058285969449495136382746624",
+              "max_ok": true,
+              "mean_ok": false,
+              "discriminating": true,
+              "verdict": "zero-seeded"
+            }
+          },
+          "votes_pixelmin": [],
+          "votes_zero_seeded": [
+            "power"
+          ]
+        },
+        "fingerprint": {
+          "spatial_resolution": "2.0km at nadir",
+          "hash": "5f0bb80c6cd629c08875122be8b50c7b42cc00aab2d510b1ad9f73777258856e",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "B_zero-seeded"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411701173_e20251411703546_c20251411704123.nc",
+        "sensing_start": "2025-05-21T17:01:17.300000+00:00",
+        "creation": "2025-05-21T17:04:12.300000+00:00",
+        "size": 417320,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251411701173_e20251411703546_c20251411704123.nc",
+          "sha256": "be50e6b4cdd07920a9a68cd582b1038d6b7949a29e6adabdcbcea9a661cbdad7",
+          "bytes": 417320,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "pixelmin",
+          "per_quantity": {
+            "temperature": {
+              "n": 78,
+              "pix_min": "13443893225/33554432",
+              "pix_max": "168307760075/134217728",
+              "pix_mean": "2054780217625/3489660928",
+              "stored_min": null,
+              "stored_max": null,
+              "stored_mean": null,
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 78,
+              "pix_min": "4000",
+              "pix_max": "87290569695/262144",
+              "pix_mean": "75593694863/1572864",
+              "stored_min": null,
+              "stored_max": "10656257/32",
+              "stored_mean": "1529347/32",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 94,
+              "pix_min": "12734711/1048576",
+              "pix_max": "1949601/8192",
+              "pix_mean": "2302072337/49283072",
+              "stored_min": "12734711/1048576",
+              "stored_max": "1949601/8192",
+              "stored_mean": "6122533/131072",
+              "tol_min": "1/1048576",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "pixelmin"
+            }
+          },
+          "votes_pixelmin": [
+            "power"
+          ],
+          "votes_zero_seeded": []
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "92478e74ca91830d09af54fa1bd197bcce05bdff60d37b65361891f736ab1808",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "A_pixelmin"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411756173_e20251411758546_c20251411759089.nc",
+        "sensing_start": "2025-05-21T17:56:17.300000+00:00",
+        "creation": "2025-05-21T17:59:08.900000+00:00",
+        "size": 411490,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411756173_e20251411758546_c20251411759089.nc",
+          "sha256": "f4445a21edf4d0ec2cdad4f4476256df27d7826562977d76d529a043e4e7666e",
+          "bytes": 411490,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "zero-seeded",
+          "per_quantity": {
+            "temperature": {
+              "n": 19,
+              "pix_min": "60463314725/134217728",
+              "pix_max": "101485233025/67108864",
+              "pix_mean": "839289892525/1275068416",
+              "stored_min": null,
+              "stored_max": null,
+              "stored_mean": "84253/128",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 19,
+              "pix_min": "4000",
+              "pix_max": "247975115/2048",
+              "pix_mean": "123653119549/4980736",
+              "stored_min": null,
+              "stored_max": "15494865/128",
+              "stored_mean": "6297135/256",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 30,
+              "pix_min": "43787/2048",
+              "pix_max": "10438673/65536",
+              "pix_mean": "471275777/7864320",
+              "stored_min": "0",
+              "stored_max": "10438673/65536",
+              "stored_mean": "15709193/262144",
+              "tol_min": "1361129467683753853853498429727072845825/1427247692705959881058285969449495136382746624",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "zero-seeded"
+            }
+          },
+          "votes_pixelmin": [],
+          "votes_zero_seeded": [
+            "power"
+          ]
+        },
+        "fingerprint": {
+          "spatial_resolution": "2.0km at nadir",
+          "hash": "5f0bb80c6cd629c08875122be8b50c7b42cc00aab2d510b1ad9f73777258856e",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "B_zero-seeded"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411716173_e20251411718546_c20251411719132.nc",
+        "sensing_start": "2025-05-21T17:16:17.300000+00:00",
+        "creation": "2025-05-21T17:19:13.200000+00:00",
+        "size": 410968,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411716173_e20251411718546_c20251411719132.nc",
+          "sha256": "c426651714d7f668204ce952f7b86d3e222a5df254affe17e40781bc9cf447ac",
+          "bytes": 410968,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "pixelmin",
+          "per_quantity": {
+            "temperature": {
+              "n": 55,
+              "pix_min": "53709211625/134217728",
+              "pix_max": "40135872725/33554432",
+              "pix_mean": "418609219145/738197504",
+              "stored_min": null,
+              "stored_max": "4899419/4096",
+              "stored_mean": null,
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 55,
+              "pix_min": "4000",
+              "pix_max": "85308362611/262144",
+              "pix_mean": "78193622969/1310720",
+              "stored_min": null,
+              "stored_max": "5207213/16",
+              "stored_mean": "15204523/256",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 66,
+              "pix_min": "8151003/524288",
+              "pix_max": "13576163/65536",
+              "pix_mean": "507697469/11534336",
+              "stored_min": "8151003/524288",
+              "stored_max": "13576163/65536",
+              "stored_mean": "11538579/262144",
+              "tol_min": "1/1048576",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "pixelmin"
+            }
+          },
+          "votes_pixelmin": [
+            "power"
+          ],
+          "votes_zero_seeded": []
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "92478e74ca91830d09af54fa1bd197bcce05bdff60d37b65361891f736ab1808",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "A_pixelmin"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411721173_e20251411723546_c20251411724130.nc",
+        "sensing_start": "2025-05-21T17:21:17.300000+00:00",
+        "creation": "2025-05-21T17:24:13+00:00",
+        "size": 408579,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411721173_e20251411723546_c20251411724130.nc",
+          "sha256": "7dc8e8b852cc7bc3e40a4720b8beaf0a66993d8ffec7b0d01206cca59fa6f50a",
+          "bytes": 408579,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "pixelmin",
+          "per_quantity": {
+            "temperature": {
+              "n": 37,
+              "pix_min": "54726751175/134217728",
+              "pix_max": "159798769925/134217728",
+              "pix_mean": "2853314456675/4966055936",
+              "stored_min": null,
+              "stored_max": "4876653/4096",
+              "stored_mean": null,
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 37,
+              "pix_min": "4000",
+              "pix_max": "69418734857/262144",
+              "pix_mean": "221343995453/4849664",
+              "stored_min": null,
+              "stored_max": "8473171/32",
+              "stored_mean": "2905655/64",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 45,
+              "pix_min": "3027681/262144",
+              "pix_max": "8911263/65536",
+              "pix_mean": "942260171/23592960",
+              "stored_min": "3027681/262144",
+              "stored_max": "8911263/65536",
+              "stored_mean": "10469557/262144",
+              "tol_min": "1/1048576",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "pixelmin"
+            }
+          },
+          "votes_pixelmin": [
+            "power"
+          ],
+          "votes_zero_seeded": []
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "92478e74ca91830d09af54fa1bd197bcce05bdff60d37b65361891f736ab1808",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "A_pixelmin"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411726173_e20251411728546_c20251411729114.nc",
+        "sensing_start": "2025-05-21T17:26:17.300000+00:00",
+        "creation": "2025-05-21T17:29:11.400000+00:00",
+        "size": 410120,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411726173_e20251411728546_c20251411729114.nc",
+          "sha256": "be6a237b969e4cd3e9a128a60b4acd9c2e451b50fac89ab13678cb1f75f2fca8",
+          "bytes": 410120,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "pixelmin",
+          "per_quantity": {
+            "temperature": {
+              "n": 35,
+              "pix_min": "27086870275/67108864",
+              "pix_max": "136439601125/134217728",
+              "pix_mean": "40323732595/67108864",
+              "stored_min": null,
+              "stored_max": "4163745/4096",
+              "stored_mean": "4922359/8192",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 35,
+              "pix_min": "4000",
+              "pix_max": "91606665765/262144",
+              "pix_mean": "178956810427/4587520",
+              "stored_min": null,
+              "stored_max": "349428",
+              "stored_mean": "9903069/256",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 42,
+              "pix_min": "6387423/524288",
+              "pix_max": "4398015/32768",
+              "pix_mean": "945862213/22020096",
+              "stored_min": "6387423/524288",
+              "stored_max": "4398015/32768",
+              "stored_mean": "1407533/32768",
+              "tol_min": "1/1048576",
+              "max_ok": true,
+              "mean_ok": true,
+              "discriminating": true,
+              "verdict": "pixelmin"
+            }
+          },
+          "votes_pixelmin": [
+            "power"
+          ],
+          "votes_zero_seeded": []
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "92478e74ca91830d09af54fa1bd197bcce05bdff60d37b65361891f736ab1808",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "A_pixelmin"
+      },
+      {
+        "key": "ABI-L2-FDCC/2025/141/18/OR_ABI-L2-FDCC-M6_G19_s20251411801173_e20251411803546_c20251411804099.nc",
+        "sensing_start": "2025-05-21T18:01:17.300000+00:00",
+        "creation": "2025-05-21T18:04:09.900000+00:00",
+        "size": 407441,
+        "size_band": "18b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251411801173_e20251411803546_c20251411804099.nc",
+          "sha256": "090b0548e730ae6a96ab1a4cbeb42a106ad786c6e5604d05679deaa89b6fbe4c",
+          "bytes": 407441,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "FDCC",
+          "class": "zero-seeded",
+          "per_quantity": {
+            "temperature": {
+              "n": 30,
+              "pix_min": "55936001075/134217728",
+              "pix_max": "107933746775/134217728",
+              "pix_mean": "150759217735/268435456",
+              "stored_min": null,
+              "stored_max": "3293889/4096",
+              "stored_mean": null,
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "area": {
+              "n": 30,
+              "pix_min": "4000",
+              "pix_max": "55063719039/262144",
+              "pix_mean": "367457366279/7864320",
+              "stored_min": null,
+              "stored_max": "3360999/16",
+              "stored_mean": "6158015/128",
+              "tol_min": null,
+              "max_ok": false,
+              "mean_ok": false,
+              "discriminating": false,
+              "verdict": "indeterminate"
+            },
+            "power": {
+              "n": 39,
+              "pix_min": "4668511/262144",
+              "pix_max": "1129653/8192",
+              "pix_mean": "408410321/6815744",
+              "stored_min": "0",
+              "stored_max": "1129653/8192",
+              "stored_mean": "1006377/16384",
+              "tol_min": "1361129467683753853853498429727072845825/1427247692705959881058285969449495136382746624",
+              "max_ok": true,
+              "mean_ok": false,
+              "discriminating": true,
+              "verdict": "zero-seeded"
+            }
+          },
+          "votes_pixelmin": [],
+          "votes_zero_seeded": [
+            "power"
+          ]
+        },
+        "fingerprint": {
+          "spatial_resolution": "2.0km at nadir",
+          "hash": "5f0bb80c6cd629c08875122be8b50c7b42cc00aab2d510b1ad9f73777258856e",
+          "var_set_sha": "86d8f0bcb03d4376"
+        },
+        "label": "B_zero-seeded"
+      }
+    ]
+  },
+  "RRQPE_G19_2025-141": {
+    "product": "RRQPE",
+    "bucket": "noaa-goes19",
+    "day_prefix": "ABI-L2-RRQPEF/2025/141/",
+    "n_slots_listed": 143,
+    "stride": 48,
+    "strata_listing": {
+      "M6|17b": 1,
+      "M6|20b": 142
+    },
+    "coarse_labels": [
+      [
+        "2025-05-21T00:00:20.500000+00:00",
+        "A_positive"
+      ],
+      [
+        "2025-05-21T08:00:20.700000+00:00",
+        "A_positive"
+      ],
+      [
+        "2025-05-21T16:00:20.800000+00:00",
+        "A_positive"
+      ],
+      [
+        "2025-05-21T23:50:20.600000+00:00",
+        "B_all"
+      ]
+    ],
+    "detected": {
+      "flip": true,
+      "semantics_flip": "A_positive -> B_all",
+      "bracket_last_pre_slot": "2025-05-21T17:30:20.500000+00:00",
+      "bracket_first_post_slot": "2025-05-21T17:50:20.500000+00:00",
+      "adjacent_in_listing_universe": true,
+      "missing_slots_inside_bracket": [],
+      "confirming_pre": "2025-05-21T17:20:20.500000+00:00",
+      "confirming_post": "2025-05-21T18:00:20.500000+00:00",
+      "confirming_search": {
+        "pre_tried": [
+          [
+            "2025-05-21T17:20:20.500000+00:00",
+            "A_positive"
+          ]
+        ],
+        "post_tried": [
+          [
+            "2025-05-21T18:00:20.500000+00:00",
+            "B_all"
+          ]
+        ]
+      },
+      "fingerprint_flip_fields": [
+        "spatial_resolution '2km at nadir'->'2.0km at nadir'"
+      ],
+      "two_signal_rule": "PASS",
+      "declared_ccr_overlap_after_detection": [
+        "DO.15.00.00"
+      ],
+      "classification_of_changepoint": "REGISTERED-DECLARED:DO.15.00.00",
+      "boundary_pair": [
+        {
+          "key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc",
+          "sensing_start": "2025-05-21T17:30:20.500000+00:00",
+          "sha256": "9ef256369f721e7c687f67dd2a9034bf73e3b2f965480bd23a20c1ee4d2c7b41",
+          "etag_eq_md5": true,
+          "source": "local-cache+etag-md5-verified",
+          "label": "A_positive",
+          "oracle_class": "matches-positive",
+          "spatial_resolution": "2km at nadir"
+        },
+        {
+          "key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc",
+          "sensing_start": "2025-05-21T17:50:20.500000+00:00",
+          "sha256": "acc372f12def1d68327c4a3d03116da20907b3a0af21bcef3b07531f5a5d1597",
+          "etag_eq_md5": true,
+          "source": "local-cache+etag-md5-verified",
+          "label": "B_all",
+          "oracle_class": "matches-all",
+          "spatial_resolution": "2.0km at nadir"
+        }
+      ],
+      "confirming_pair": [
+        {
+          "key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411720205_e20251411729513_c20251411729590.nc",
+          "sensing_start": "2025-05-21T17:20:20.500000+00:00",
+          "sha256": "149df5900e4f9226d8ad4b2f1b836d67a955915c010d2e009eb0663eb59669a9",
+          "label": "A_positive"
+        },
+        {
+          "key": "ABI-L2-RRQPEF/2025/141/18/OR_ABI-L2-RRQPEF-M6_G19_s20251411800205_e20251411809514_c20251411809586.nc",
+          "sensing_start": "2025-05-21T18:00:20.500000+00:00",
+          "sha256": "d204bd6e079a1d3f381ca68637b27689be8501fd8993200d44e48a786213b5f4",
+          "label": "B_all"
+        }
+      ]
+    },
+    "bytes_downloaded_fresh": 9845589,
+    "probes": [
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/00/OR_ABI-L2-RRQPEF-M6_G19_s20251410000205_e20251410009513_c20251410009587.nc",
+        "sensing_start": "2025-05-21T00:00:20.500000+00:00",
+        "creation": "2025-05-21T00:09:58.700000+00:00",
+        "size": 1324124,
+        "size_band": "20b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251410000205_e20251410009513_c20251410009587.nc",
+          "sha256": "7eb1f300b0b130b06da3872a022431fa961963bd57bdd7f4dce59fa608403b40",
+          "bytes": 1324124,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-positive",
+          "mean_class": "positive",
+          "std_class": "positive",
+          "n_all": 20276593,
+          "n_pos": 332568,
+          "stored_mean": "13828957/2097152",
+          "stored_min": "12880177/4294967296",
+          "computed_mean_all": "204760549355849/1893202256723968",
+          "computed_mean_pos": "151919117264017/23038204575744",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "cdbeafa42b17e8d0d5aa9fd8caaf1f9dc2e242deb12fce8f325ddad305ad4396",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "A_positive"
+      },
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/08/OR_ABI-L2-RRQPEF-M6_G19_s20251410800207_e20251410809515_c20251410810003.nc",
+        "sensing_start": "2025-05-21T08:00:20.700000+00:00",
+        "creation": "2025-05-21T08:10:00.300000+00:00",
+        "size": 1261433,
+        "size_band": "20b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251410800207_e20251410809515_c20251410810003.nc",
+          "sha256": "cf2bd3be47f511ccfac9d6319e1a80b5135274abf115808aa7f02c9b22edead1",
+          "bytes": 1261433,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-positive",
+          "mean_class": "positive",
+          "std_class": "positive",
+          "n_all": 20276585,
+          "n_pos": 322519,
+          "stored_mean": "6429961/1048576",
+          "stored_min": "13310963/68719476736",
+          "computed_mean_all": "4247109007449013/43543634724782080",
+          "computed_mean_pos": "4247109007449013/692604278669312",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "cdbeafa42b17e8d0d5aa9fd8caaf1f9dc2e242deb12fce8f325ddad305ad4396",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "A_positive"
+      },
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/16/OR_ABI-L2-RRQPEF-M6_G19_s20251411600208_e20251411609516_c20251411609596.nc",
+        "sensing_start": "2025-05-21T16:00:20.800000+00:00",
+        "creation": "2025-05-21T16:09:59.600000+00:00",
+        "size": 1312717,
+        "size_band": "20b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411600208_e20251411609516_c20251411609596.nc",
+          "sha256": "805d9e924a364c83e9e480a3db6a9ee2ef886beeca73b12ed743ceae2d20c9ba",
+          "bytes": 1312717,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-positive",
+          "mean_class": "positive",
+          "std_class": "positive",
+          "n_all": 20276539,
+          "n_pos": 322198,
+          "stored_mean": "12659097/2097152",
+          "stored_min": "1634933/536870912",
+          "computed_mean_all": "1044161185505029/10885883985133568",
+          "computed_mean_pos": "1044161185505029/172978734104576",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "cdbeafa42b17e8d0d5aa9fd8caaf1f9dc2e242deb12fce8f325ddad305ad4396",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "A_positive"
+      },
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/23/OR_ABI-L2-RRQPEF-M6_G19_s20251412350206_e20251412359514_c20251412359591.nc",
+        "sensing_start": "2025-05-21T23:50:20.600000+00:00",
+        "creation": "2025-05-21T23:59:59.100000+00:00",
+        "size": 1408063,
+        "size_band": "20b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251412350206_e20251412359514_c20251412359591.nc",
+          "sha256": "484cff7fbd3da6af02ec571547fa83badb3a98ee82c17acc926cdf8bc1500e90",
+          "bytes": 1408063,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-all",
+          "mean_class": "all",
+          "std_class": "all",
+          "n_all": 20276114,
+          "n_pos": 363985,
+          "stored_mean": "10117293/67108864",
+          "stored_min": "2317205/4294967296",
+          "computed_mean_all": "1641121584413265/10885655814995968",
+          "computed_mean_pos": "328224316882653/39082591780864",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2.0km at nadir",
+          "hash": "c3b3c47e6fe3ae049e89eebbe699480a360f9339fa3f45681c5afd684ea75b14",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "B_all"
+      },
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/20/OR_ABI-L2-RRQPEF-M6_G19_s20251412000205_e20251412009514_c20251412009590.nc",
+        "sensing_start": "2025-05-21T20:00:20.500000+00:00",
+        "creation": "2025-05-21T20:09:59+00:00",
+        "size": 1527839,
+        "size_band": "20b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251412000205_e20251412009514_c20251412009590.nc",
+          "sha256": "651340c5fcf17a6c89ba4ba37b9cfa35c9899bd82bc16cf472da52bc636c8a94",
+          "bytes": 1527839,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-all",
+          "mean_class": "all",
+          "std_class": "all",
+          "n_all": 20276569,
+          "n_pos": 439132,
+          "stored_mean": "16213873/134217728",
+          "stored_min": "0",
+          "computed_mean_all": "5260219035764987/43543600365043712",
+          "computed_mean_pos": "5260219035764987/943028789313536",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2.0km at nadir",
+          "hash": "c3b3c47e6fe3ae049e89eebbe699480a360f9339fa3f45681c5afd684ea75b14",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "B_all"
+      },
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/18/OR_ABI-L2-RRQPEF-M6_G19_s20251411800205_e20251411809514_c20251411809586.nc",
+        "sensing_start": "2025-05-21T18:00:20.500000+00:00",
+        "creation": "2025-05-21T18:09:58.600000+00:00",
+        "size": 1440379,
+        "size_band": "20b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411800205_e20251411809514_c20251411809586.nc",
+          "sha256": "d204bd6e079a1d3f381ca68637b27689be8501fd8993200d44e48a786213b5f4",
+          "bytes": 1440379,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-all",
+          "mean_class": "all",
+          "std_class": "all",
+          "n_all": 20276590,
+          "n_pos": 392642,
+          "stored_mean": "1810621/16777216",
+          "stored_min": "5444145/68719476736",
+          "computed_mean_all": "4699388356613039/43543645462200320",
+          "computed_mean_pos": "4699388356613039/843192274518016",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2.0km at nadir",
+          "hash": "c3b3c47e6fe3ae049e89eebbe699480a360f9339fa3f45681c5afd684ea75b14",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "B_all"
+      },
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/16/OR_ABI-L2-RRQPEF-M6_G19_s20251411650208_e20251411659516_c20251411700002.nc",
+        "sensing_start": "2025-05-21T16:50:20.800000+00:00",
+        "creation": "2025-05-21T17:00:00.200000+00:00",
+        "size": 1360260,
+        "size_band": "20b",
+        "mode": "M6",
+        "probe": {
+          "source": "fresh-download",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251411650208_e20251411659516_c20251411700002.nc",
+          "sha256": "6f9a7046dbd21d1b6fd594df12f8b62ee1217978abb559c4eaf9df0a38124b2f",
+          "bytes": 1360260,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-positive",
+          "mean_class": "positive",
+          "std_class": "positive",
+          "n_all": 20276553,
+          "n_pos": 347018,
+          "stored_mean": "12196195/2097152",
+          "stored_min": "1115403/2147483648",
+          "computed_mean_all": "361158795671881/3628630500442112",
+          "computed_mean_pos": "1083476387015643/186303870140416",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "cdbeafa42b17e8d0d5aa9fd8caaf1f9dc2e242deb12fce8f325ddad305ad4396",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "A_positive"
+      },
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411720205_e20251411729513_c20251411729590.nc",
+        "sensing_start": "2025-05-21T17:20:20.500000+00:00",
+        "creation": "2025-05-21T17:29:59+00:00",
+        "size": 1393606,
+        "size_band": "20b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411720205_e20251411729513_c20251411729590.nc",
+          "sha256": "149df5900e4f9226d8ad4b2f1b836d67a955915c010d2e009eb0663eb59669a9",
+          "bytes": 1393606,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-positive",
+          "mean_class": "positive",
+          "std_class": "positive",
+          "n_all": 20276589,
+          "n_pos": 368415,
+          "stored_mean": "6054181/1048576",
+          "stored_min": "2333241/1073741824",
+          "computed_mean_all": "1142005230306845/10885910828679168",
+          "computed_mean_pos": "228401046061369/39558259408896",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "cdbeafa42b17e8d0d5aa9fd8caaf1f9dc2e242deb12fce8f325ddad305ad4396",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "A_positive"
+      },
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc",
+        "sensing_start": "2025-05-21T17:30:20.500000+00:00",
+        "creation": "2025-05-21T17:45:49.800000+00:00",
+        "size": 156234,
+        "size_band": "17b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc",
+          "sha256": "9ef256369f721e7c687f67dd2a9034bf73e3b2f965480bd23a20c1ee4d2c7b41",
+          "bytes": 156234,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-positive",
+          "mean_class": "positive",
+          "std_class": "positive",
+          "n_all": 961882,
+          "n_pos": 5232,
+          "stored_mean": "453413/262144",
+          "stored_min": "3840309/4194304",
+          "computed_mean_all": "19432961898863/2065625866305536",
+          "computed_mean_pos": "19432961898863/11235634446336",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2km at nadir",
+          "hash": "cdbeafa42b17e8d0d5aa9fd8caaf1f9dc2e242deb12fce8f325ddad305ad4396",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "A_positive"
+      },
+      {
+        "key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc",
+        "sensing_start": "2025-05-21T17:50:20.500000+00:00",
+        "creation": "2025-05-21T18:07:25.900000+00:00",
+        "size": 1062389,
+        "size_band": "20b",
+        "mode": "M6",
+        "probe": {
+          "source": "local-cache+etag-md5-verified",
+          "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc",
+          "sha256": "acc372f12def1d68327c4a3d03116da20907b3a0af21bcef3b07531f5a5d1597",
+          "bytes": 1062389,
+          "etag_eq_md5": true
+        },
+        "oracle": {
+          "product": "RRQPE",
+          "class": "matches-all",
+          "mean_class": "all",
+          "std_class": "all",
+          "n_all": 12853320,
+          "n_pos": 295249,
+          "stored_mean": "14218801/134217728",
+          "stored_min": "11372727/2147483648",
+          "computed_mean_all": "2924239535152019/27602294522511360",
+          "computed_mean_pos": "2924239535152019/634042399588352",
+          "scale": "3277103/2147483648",
+          "offset": "0",
+          "dn_outlier_min": 65530
+        },
+        "fingerprint": {
+          "spatial_resolution": "2.0km at nadir",
+          "hash": "c3b3c47e6fe3ae049e89eebbe699480a360f9339fa3f45681c5afd684ea75b14",
+          "var_set_sha": "968431cce3ce2e40"
+        },
+        "label": "B_all"
+      }
+    ]
+  },
+  "bytes_downloaded_fresh_total": 9845589,
+  "probe_store_log": [
+    {
+      "key": "ABI-L2-FDCC/2025/141/00/OR_ABI-L2-FDCC-M6_G19_s20251410001172_e20251410003545_c20251410004143.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251410001172_e20251410003545_c20251410004143.nc",
+      "sha256": "b75cfca848422d730c5c2f29db0c8fce95f04951761a5c77271cdf7528d4d891",
+      "bytes": 465088,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/04/OR_ABI-L2-FDCC-M6_G19_s20251410401173_e20251410403545_c20251410404154.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251410401173_e20251410403545_c20251410404154.nc",
+      "sha256": "bf68f6d74eaffe345f793a36610333415921fc53cb8c8ab980f0e9d5879333a4",
+      "bytes": 440963,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/08/OR_ABI-L2-FDCC-M6_G19_s20251410801173_e20251410803546_c20251410804150.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251410801173_e20251410803546_c20251410804150.nc",
+      "sha256": "c6a42c8ff3414439029d2b82367a5b93520068bf377bf8f0f12ad9b80bd4b4d8",
+      "bytes": 438216,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/12/OR_ABI-L2-FDCC-M6_G19_s20251411201173_e20251411203546_c20251411204155.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251411201173_e20251411203546_c20251411204155.nc",
+      "sha256": "71f746eee7eef7c90d31a3c4368e10ae47b761c20775af0390ff7363be74243b",
+      "bytes": 470085,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/16/OR_ABI-L2-FDCC-M6_G19_s20251411601173_e20251411603546_c20251411604139.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251411601173_e20251411603546_c20251411604139.nc",
+      "sha256": "691a5f12860f4eab70db154baf137ac91d7fe0003faeda14860c6be8356590ab",
+      "bytes": 437026,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/20/OR_ABI-L2-FDCC-M6_G19_s20251412026173_e20251412028546_c20251412029122.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251412026173_e20251412028546_c20251412029122.nc",
+      "sha256": "c3233cb627a73378481b0b35cc906c241fa72efe9e2d80e47cca5613431fe488",
+      "bytes": 452811,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/23/OR_ABI-L2-FDCC-M6_G19_s20251412356173_e20251412358546_c20251412359117.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251412356173_e20251412358546_c20251412359117.nc",
+      "sha256": "f627ae1387bc3b380c0fc130babee114955245c98a9d73d6254b8fca416714ff",
+      "bytes": 468754,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/18/OR_ABI-L2-FDCC-M6_G19_s20251411826173_e20251411828546_c20251411829110.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411826173_e20251411828546_c20251411829110.nc",
+      "sha256": "b52c0da55dfe64525368364415aacf075faac2d1ae0cfa8ab1aced6457536407",
+      "bytes": 401148,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411701173_e20251411703546_c20251411704123.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251411701173_e20251411703546_c20251411704123.nc",
+      "sha256": "be50e6b4cdd07920a9a68cd582b1038d6b7949a29e6adabdcbcea9a661cbdad7",
+      "bytes": 417320,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411756173_e20251411758546_c20251411759089.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411756173_e20251411758546_c20251411759089.nc",
+      "sha256": "f4445a21edf4d0ec2cdad4f4476256df27d7826562977d76d529a043e4e7666e",
+      "bytes": 411490,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411716173_e20251411718546_c20251411719132.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411716173_e20251411718546_c20251411719132.nc",
+      "sha256": "c426651714d7f668204ce952f7b86d3e222a5df254affe17e40781bc9cf447ac",
+      "bytes": 410968,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411721173_e20251411723546_c20251411724130.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411721173_e20251411723546_c20251411724130.nc",
+      "sha256": "7dc8e8b852cc7bc3e40a4720b8beaf0a66993d8ffec7b0d01206cca59fa6f50a",
+      "bytes": 408579,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/17/OR_ABI-L2-FDCC-M6_G19_s20251411726173_e20251411728546_c20251411729114.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-FDCC-M6_G19_s20251411726173_e20251411728546_c20251411729114.nc",
+      "sha256": "be6a237b969e4cd3e9a128a60b4acd9c2e451b50fac89ab13678cb1f75f2fca8",
+      "bytes": 410120,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-FDCC/2025/141/18/OR_ABI-L2-FDCC-M6_G19_s20251411801173_e20251411803546_c20251411804099.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/onset-hourly/G19/OR_ABI-L2-FDCC-M6_G19_s20251411801173_e20251411803546_c20251411804099.nc",
+      "sha256": "090b0548e730ae6a96ab1a4cbeb42a106ad786c6e5604d05679deaa89b6fbe4c",
+      "bytes": 407441,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/00/OR_ABI-L2-RRQPEF-M6_G19_s20251410000205_e20251410009513_c20251410009587.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251410000205_e20251410009513_c20251410009587.nc",
+      "sha256": "7eb1f300b0b130b06da3872a022431fa961963bd57bdd7f4dce59fa608403b40",
+      "bytes": 1324124,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/08/OR_ABI-L2-RRQPEF-M6_G19_s20251410800207_e20251410809515_c20251410810003.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251410800207_e20251410809515_c20251410810003.nc",
+      "sha256": "cf2bd3be47f511ccfac9d6319e1a80b5135274abf115808aa7f02c9b22edead1",
+      "bytes": 1261433,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/16/OR_ABI-L2-RRQPEF-M6_G19_s20251411600208_e20251411609516_c20251411609596.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411600208_e20251411609516_c20251411609596.nc",
+      "sha256": "805d9e924a364c83e9e480a3db6a9ee2ef886beeca73b12ed743ceae2d20c9ba",
+      "bytes": 1312717,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/23/OR_ABI-L2-RRQPEF-M6_G19_s20251412350206_e20251412359514_c20251412359591.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251412350206_e20251412359514_c20251412359591.nc",
+      "sha256": "484cff7fbd3da6af02ec571547fa83badb3a98ee82c17acc926cdf8bc1500e90",
+      "bytes": 1408063,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/20/OR_ABI-L2-RRQPEF-M6_G19_s20251412000205_e20251412009514_c20251412009590.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251412000205_e20251412009514_c20251412009590.nc",
+      "sha256": "651340c5fcf17a6c89ba4ba37b9cfa35c9899bd82bc16cf472da52bc636c8a94",
+      "bytes": 1527839,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/18/OR_ABI-L2-RRQPEF-M6_G19_s20251411800205_e20251411809514_c20251411809586.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411800205_e20251411809514_c20251411809586.nc",
+      "sha256": "d204bd6e079a1d3f381ca68637b27689be8501fd8993200d44e48a786213b5f4",
+      "bytes": 1440379,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/16/OR_ABI-L2-RRQPEF-M6_G19_s20251411650208_e20251411659516_c20251411700002.nc",
+      "source": "fresh-download",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers-investigation/evidence/crossfile/downloads/OR_ABI-L2-RRQPEF-M6_G19_s20251411650208_e20251411659516_c20251411700002.nc",
+      "sha256": "6f9a7046dbd21d1b6fd594df12f8b62ee1217978abb559c4eaf9df0a38124b2f",
+      "bytes": 1360260,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411720205_e20251411729513_c20251411729590.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411720205_e20251411729513_c20251411729590.nc",
+      "sha256": "149df5900e4f9226d8ad4b2f1b836d67a955915c010d2e009eb0663eb59669a9",
+      "bytes": 1393606,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc",
+      "sha256": "9ef256369f721e7c687f67dd2a9034bf73e3b2f965480bd23a20c1ee4d2c7b41",
+      "bytes": 156234,
+      "etag_eq_md5": true
+    },
+    {
+      "key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc",
+      "source": "local-cache+etag-md5-verified",
+      "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/rrqpe-moments-impact/evidence/scope/samples/G19/OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc",
+      "sha256": "acc372f12def1d68327c4a3d03116da20907b3a0af21bcef3b07531f5a5d1597",
+      "bytes": 1062389,
+      "etag_eq_md5": true
+    }
+  ]
+}

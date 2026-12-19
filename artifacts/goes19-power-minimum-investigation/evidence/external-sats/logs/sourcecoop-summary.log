@@ -1,0 +1,34 @@
+{
+ "source_collection_url": "https://data.source.coop/mmidzik/goes-fdc/goes-18-fdcc/collection.json",
+ "store_url": "https://data.source.coop/mmidzik/goes-fdc/goes-18-fdcc/icechunk",
+ "noaa_virtual_prefix": "https://noaa-goes18.s3.amazonaws.com/",
+ "collection_id": "goes-18-fdcc",
+ "collection_title": "GOES-18 ABI L2 Fire/Hot Spot Characterization, CONUS (virtual Zarr)",
+ "collection_temporal_extent": {
+  "interval": [
+   [
+    "2025-01-07T00:02:35Z",
+    "2025-01-20T23:57:35Z"
+   ]
+  ]
+ },
+ "n_time_steps": 3996,
+ "time_first": "2025-01-07T00:02:35.732040960",
+ "time_last": "2025-01-20T23:57:35.727800064",
+ "dimensions": {
+  "time": 3996,
+  "y": 1500,
+  "x": 2500
+ },
+ "libs": {
+  "zarr": "3.4.2",
+  "xarray": "2026.12.0",
+  "icechunk": "2.5.0",
+  "install": "uv pip install --python .venv/bin/python 'zarr>=3' icechunk xarray  (repo .venv only)"
+ },
+ "notes": "1-D per-scan summary vars only; no pixel (time,y,x) reads. mask_and_scale default (summary vars are float32, no scale_factor in attrs). Branch main."
+}
+temperature n= 3996 nonempty= 2604 min==0&nonempty= 0 min!=0&nonempty= 2604 min==0_all= 0 nan_min= 1392 top= [{'value': 400.0256652832031, 'n': 1}, {'value': 400.0552062988281, 'n': 1}, {'value': 400.0871276855469, 'n': 1}]
+area n= 3996 nonempty= 2604 min==0&nonempty= 0 min!=0&nonempty= 2604 min==0_all= 0 nan_min= 1392 top= [{'value': -9.0, 'n': 3}, {'value': 131.9898681640625, 'n': 1}, {'value': 194.97445678710938, 'n': 1}]
+power n= 3996 nonempty= 3264 min==0&nonempty= 0 min!=0&nonempty= 3264 min==0_all= 0 nan_min= 732 top= [{'value': 166.14166259765625, 'n': 2}, {'value': 19.2768611907959, 'n': 1}, {'value': 21.055795669555664, 'n': 1}]
+wrote artifacts/goes19-power-minimum-investigation/evidence/external-sats/sourcecoop-summary.json 24765

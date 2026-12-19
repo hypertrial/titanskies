@@ -1,0 +1,4882 @@
+{
+ "files_aggregated": 17,
+ "rows": [
+  {
+   "label_from_download": "era2019",
+   "bucket": "noaa-goes16",
+   "s3_key": "ABI-L2-FDCC/2019/152/09/OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191520939477.nc",
+   "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCC/2019/152/09/OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191520939477.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191520939477.nc",
+   "size_bytes": 706183,
+   "sha256_recomputed": "a8c136b5cf1fc2f94ff18246e1c9399a0de038426e4e620ae91c60241e1d511e",
+   "sha256_download_record": "a8c136b5cf1fc2f94ff18246e1c9399a0de038426e4e620ae91c60241e1d511e",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "a8c136b5cf1fc2f94ff18246e1c9399a0de038426e4e620ae91c60241e1d511e",
+   "satellite_platform_ID": "G16",
+   "instrument_ID": "FM1",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191520939477.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2019-06-01T09:39:47.7Z",
+   "time_coverage_start": "2019-06-01T09:36:41.3Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 516.5745849609375,
+      "mean": 516.5745849609375,
+      "maximum": 516.5745849609375,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       516.5745849609375
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 516.575613245368,
+      "mean_float": 516.575613245368,
+      "maximum_float": 516.575613245368,
+      "pixel_var": {
+       "dtype": "int16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": -1.0,
+       "valid_range": [
+        0.0,
+        -6.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "int16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "-1",
+      "valid_range": [
+       0,
+       -6
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": -0.0010282844305038452,
+     "reported_min_float32_bits": 1140925638,
+     "tracks_P0": null,
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "UNKNOWN",
+     "prod_reported": {
+      "count": 1,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 20991.001953125,
+      "mean": 20991.001953125,
+      "maximum": 20991.001953125,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       20991.001953125
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 21013.419872283936,
+      "mean_float": 21013.419872283936,
+      "maximum_float": 21013.419872283936,
+      "pixel_var": {
+       "dtype": "int16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": -1.0,
+       "valid_range": [
+        0.0,
+        -6.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "int16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "-1",
+      "valid_range": [
+       0,
+       -6
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": -22.417919158935547,
+     "reported_min_float32_bits": 1185152513,
+     "tracks_P0": null,
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "UNKNOWN",
+     "prod_reported": {
+      "count": 1,
+      "minimum": "10747393/512",
+      "mean": "10747393/512",
+      "maximum": "10747393/512"
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 41.16810989379883,
+      "mean": 41.16810989379883,
+      "maximum": 41.16810989379883,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       41.16810989379883
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        75.0,
+        50000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 41.16810989379883,
+      "mean_float": 41.16810989379883,
+      "maximum_float": 41.16810989379883,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        75.0,
+        50000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       75.0,
+       50000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": true,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": 0.0,
+     "reported_min_float32_bits": 1109699621,
+     "tracks_P0": null,
+     "tracks_rawP0": "exact",
+     "prod_verification": "UNKNOWN",
+     "prod_reported": {
+      "count": 1,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_tracks_rawpixel_exact_not_P0validrange"
+    }
+   },
+   "file_verdict": "COUNTEREXAMPLE",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "era2021",
+   "bucket": "noaa-goes16",
+   "s3_key": "ABI-L2-FDCC/2021/152/09/OR_ABI-L2-FDCC-M6_G16_s20211520936162_e20211520938535_c20211520939143.nc",
+   "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCC/2021/152/09/OR_ABI-L2-FDCC-M6_G16_s20211520936162_e20211520938535_c20211520939143.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G16_s20211520936162_e20211520938535_c20211520939143.nc",
+   "size_bytes": 729683,
+   "sha256_recomputed": "13877d5e784517e1d62bc8d562e3a53927b804fc2ecdbbc4fa07e540db5d2a2f",
+   "sha256_download_record": "13877d5e784517e1d62bc8d562e3a53927b804fc2ecdbbc4fa07e540db5d2a2f",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "13877d5e784517e1d62bc8d562e3a53927b804fc2ecdbbc4fa07e540db5d2a2f",
+   "satellite_platform_ID": "G16",
+   "instrument_ID": "FM1",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G16_s20211520936162_e20211520938535_c20211520939143.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2021-06-01T09:39:14.3Z",
+   "time_coverage_start": "2021-06-01T09:36:16.2Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 651.7269287109375,
+      "mean": 703.7203369140625,
+      "maximum": 755.7137451171875,
+      "standard_deviation": 51.99339294433594,
+      "count": 2.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       651.7269287109375
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 2,
+      "n_zero": 0,
+      "minimum": "43736176825/67108864",
+      "minimum_float": 651.7198208719492,
+      "maximum_float": 755.7149367406964,
+      "mean_float": 703.7173788063228,
+      "argmin": {
+       "row": 1335,
+       "col": 882,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 4582,
+       "decoded_float": 651.7198208719492
+      },
+      "mean_exact": "188902695475/268435456",
+      "maximum_exact": "101430341825/134217728"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 2,
+      "minimum_float": 651.7198208719492,
+      "mean_float": 703.7173788063228,
+      "maximum_float": 755.7149367406964,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": 0.007107838988304138,
+     "reported_min_minus_rawP0min": 0.007107838988304138,
+     "reported_min_float32_bits": 1143139974,
+     "tracks_P0": "near_rel_lt_1pct",
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 2,
+      "minimum": "5338947/8192",
+      "mean": "5764877/8192",
+      "maximum": "6190807/8192"
+     },
+     "prod_recomputed": {
+      "count": 2,
+      "minimum": "43736176825/67108864",
+      "mean": "188902695475/268435456",
+      "maximum": "101430341825/134217728"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 1490.3397216796875,
+      "mean": 3498.826904296875,
+      "maximum": 5507.314453125,
+      "standard_deviation": 2008.4873046875,
+      "count": 2.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       1490.3397216796875
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 2,
+      "n_zero": 0,
+      "minimum": "4000",
+      "minimum_float": 4000.0,
+      "maximum_float": 5524.499988555908,
+      "mean_float": 4762.249994277954,
+      "argmin": {
+       "row": 915,
+       "col": 1534,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 0,
+       "decoded_float": 4000.0
+      },
+      "mean_exact": "2496790525/524288",
+      "maximum_exact": "1448214525/262144"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 2,
+      "minimum_float": 4000.0,
+      "mean_float": 4762.249994277954,
+      "maximum_float": 5524.499988555908,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -2509.6602783203125,
+     "reported_min_minus_rawP0min": -2509.6602783203125,
+     "reported_min_float32_bits": 1153059551,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 2,
+      "minimum": null,
+      "mean": null,
+      "maximum": "2819745/512"
+     },
+     "prod_recomputed": {
+      "count": 2,
+      "minimum": "4000",
+      "mean": "2496790525/524288",
+      "maximum": "1448214525/262144"
+     },
+     "verdict": "NONZERO_other_mismatch_far_from_pixel_min"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 28.4052677154541,
+      "mean": 51.93959426879883,
+      "maximum": 79.52709197998047,
+      "standard_deviation": 21.066265106201172,
+      "count": 3.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       28.4052677154541
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 3,
+      "n_zero": 0,
+      "minimum": "14892541/524288",
+      "minimum_float": 28.4052677154541,
+      "maximum_float": 79.52709197998047,
+      "mean_float": 51.93959617614746,
+      "argmin": {
+       "row": 915,
+       "col": 1534,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 28.4052677154541,
+       "decoded_float": 28.4052677154541
+      },
+      "mean_exact": "27231307/524288",
+      "maximum_exact": "10423775/131072"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 3,
+      "minimum_float": 28.4052677154541,
+      "mean_float": 51.93959617614746,
+      "maximum_float": 79.52709197998047,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": true,
+     "reported_min_eq_rawP0min_exact_float": true,
+     "reported_min_minus_P0min": 0.0,
+     "reported_min_minus_rawP0min": 0.0,
+     "reported_min_float32_bits": 1105411581,
+     "tracks_P0": "exact",
+     "tracks_rawP0": "exact",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 3,
+      "minimum": "14892541/524288",
+      "mean": "13615653/262144",
+      "maximum": "10423775/131072"
+     },
+     "prod_recomputed": {
+      "count": 3,
+      "minimum": "14892541/524288",
+      "mean": "27231307/524288",
+      "maximum": "10423775/131072"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_tracks_P0_exact"
+    }
+   },
+   "file_verdict": "COUNTEREXAMPLE",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "g16-substitute-2025",
+   "bucket": "noaa-goes16",
+   "s3_key": "ABI-L2-FDCC/2025/007/09/OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250070939162.nc",
+   "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCC/2025/007/09/OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250070939162.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250070939162.nc",
+   "size_bytes": 401528,
+   "sha256_recomputed": "6ed558679c7889f98c9cb6c9ff7a848d170b7d2a826bac7c028ae6084ecd1e69",
+   "sha256_download_record": "6ed558679c7889f98c9cb6c9ff7a848d170b7d2a826bac7c028ae6084ecd1e69",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "6ed558679c7889f98c9cb6c9ff7a848d170b7d2a826bac7c028ae6084ecd1e69",
+   "satellite_platform_ID": "G16",
+   "instrument_ID": "FM1",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250070939162.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2025-01-07T09:39:16.2Z",
+   "time_coverage_start": "2025-01-07T09:36:17.0Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    }
+   },
+   "file_verdict": "EMPTY_ALL",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "supplemental-g16fdcc2025-adjacent",
+   "bucket": "noaa-goes16",
+   "s3_key": "ABI-L2-FDCC/2025/007/09/OR_ABI-L2-FDCC-M6_G16_s20250070941170_e20250070943543_c20250070944120.nc",
+   "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCC/2025/007/09/OR_ABI-L2-FDCC-M6_G16_s20250070941170_e20250070943543_c20250070944120.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G16_s20250070941170_e20250070943543_c20250070944120.nc",
+   "size_bytes": 401749,
+   "sha256_recomputed": "9d2ac2399c956bc5b85f32b3239af27ddface888b590687bf44af908c7baa328",
+   "sha256_download_record": "9d2ac2399c956bc5b85f32b3239af27ddface888b590687bf44af908c7baa328",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "9d2ac2399c956bc5b85f32b3239af27ddface888b590687bf44af908c7baa328",
+   "satellite_platform_ID": "G16",
+   "instrument_ID": "FM1",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G16_s20250070941170_e20250070943543_c20250070944120.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2025-01-07T09:44:12.0Z",
+   "time_coverage_start": "2025-01-07T09:41:17.0Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 528.1851196289062,
+      "mean": 528.1851196289062,
+      "maximum": 528.1851196289062,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       528.1851196289062
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "70889408375/134217728",
+      "minimum_float": 528.1672505661845,
+      "maximum_float": 528.1672505661845,
+      "mean_float": 528.1672505661845,
+      "argmin": {
+       "row": 1338,
+       "col": 885,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 2333,
+       "decoded_float": 528.1672505661845
+      },
+      "mean_exact": "70889408375/134217728",
+      "maximum_exact": "70889408375/134217728"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 528.1672505661845,
+      "mean_float": 528.1672505661845,
+      "maximum_float": 528.1672505661845,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": 0.01786906272172928,
+     "reported_min_minus_rawP0min": 0.01786906272172928,
+     "reported_min_float32_bits": 1141115865,
+     "tracks_P0": "near_rel_lt_1pct",
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "UNKNOWN",
+     "prod_reported": {
+      "count": 1,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "70889408375/134217728",
+      "mean": "70889408375/134217728",
+      "maximum": "70889408375/134217728"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 34935.04296875,
+      "mean": 34935.04296875,
+      "maximum": 34935.04296875,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       34935.04296875
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "9153245287/262144",
+      "minimum_float": 34916.85976791382,
+      "maximum_float": 34916.85976791382,
+      "mean_float": 34916.85976791382,
+      "argmin": {
+       "row": 1338,
+       "col": 885,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 507,
+       "decoded_float": 34916.85976791382
+      },
+      "mean_exact": "9153245287/262144",
+      "maximum_exact": "9153245287/262144"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 34916.85976791382,
+      "mean_float": 34916.85976791382,
+      "maximum_float": 34916.85976791382,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": 18.18320083618164,
+     "reported_min_minus_rawP0min": 18.18320083618164,
+     "reported_min_float32_bits": 1191737099,
+     "tracks_P0": "near_rel_lt_1pct",
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": "8943371/256",
+      "mean": "8943371/256",
+      "maximum": "8943371/256"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "9153245287/262144",
+      "mean": "9153245287/262144",
+      "maximum": "9153245287/262144"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 80.28341674804688,
+      "mean": 80.28341674804688,
+      "maximum": 80.28341674804688,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       80.28341674804688
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "2630727/32768",
+      "minimum_float": 80.28341674804688,
+      "maximum_float": 80.28341674804688,
+      "mean_float": 80.28341674804688,
+      "argmin": {
+       "row": 1338,
+       "col": 885,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 80.28341674804688,
+       "decoded_float": 80.28341674804688
+      },
+      "mean_exact": "2630727/32768",
+      "maximum_exact": "2630727/32768"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 80.28341674804688,
+      "mean_float": 80.28341674804688,
+      "maximum_float": 80.28341674804688,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": true,
+     "reported_min_eq_rawP0min_exact_float": true,
+     "reported_min_minus_P0min": 0.0,
+     "reported_min_minus_rawP0min": 0.0,
+     "reported_min_float32_bits": 1117819164,
+     "tracks_P0": "exact",
+     "tracks_rawP0": "exact",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": "2630727/32768",
+      "mean": "2630727/32768",
+      "maximum": "2630727/32768"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "2630727/32768",
+      "mean": "2630727/32768",
+      "maximum": "2630727/32768"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_tracks_P0_exact"
+    }
+   },
+   "file_verdict": "COUNTEREXAMPLE",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "era2019",
+   "bucket": "noaa-goes17",
+   "s3_key": "ABI-L2-FDCC/2019/152/09/OR_ABI-L2-FDCC-M6_G17_s20191520936196_e20191520938569_c20191520939121.nc",
+   "url": "https://noaa-goes17.s3.amazonaws.com/ABI-L2-FDCC/2019/152/09/OR_ABI-L2-FDCC-M6_G17_s20191520936196_e20191520938569_c20191520939121.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G17_s20191520936196_e20191520938569_c20191520939121.nc",
+   "size_bytes": 412795,
+   "sha256_recomputed": "aeb567fe741db181781a1587a8e1b09e4784bebc90a605778c4c5d0f88ae907d",
+   "sha256_download_record": "aeb567fe741db181781a1587a8e1b09e4784bebc90a605778c4c5d0f88ae907d",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "aeb567fe741db181781a1587a8e1b09e4784bebc90a605778c4c5d0f88ae907d",
+   "satellite_platform_ID": "G17",
+   "instrument_ID": "FM2",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G17_s20191520936196_e20191520938569_c20191520939121.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2019-06-01T09:39:12.1Z",
+   "time_coverage_start": "2019-06-01T09:36:19.6Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "int16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": -1.0,
+       "valid_range": [
+        0.0,
+        -6.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "int16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "-1",
+      "valid_range": [
+       0,
+       -6
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "int16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": -1.0,
+       "valid_range": [
+        0.0,
+        -6.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "int16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "-1",
+      "valid_range": [
+       0,
+       -6
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        75.0,
+        50000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        75.0,
+        50000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       75.0,
+       50000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    }
+   },
+   "file_verdict": "EMPTY_ALL",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "supplemental-g17-2019-daytime",
+   "bucket": "noaa-goes17",
+   "s3_key": "ABI-L2-FDCC/2019/152/19/OR_ABI-L2-FDCC-M6_G17_s20191521936196_e20191521938569_c20191521939125.nc",
+   "url": "https://noaa-goes17.s3.amazonaws.com/ABI-L2-FDCC/2019/152/19/OR_ABI-L2-FDCC-M6_G17_s20191521936196_e20191521938569_c20191521939125.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G17_s20191521936196_e20191521938569_c20191521939125.nc",
+   "size_bytes": 449552,
+   "sha256_recomputed": "3af341d77cf33ad9cd7bcc6ff97d200eb1a832e9c66003eb680d3b15b20e9465",
+   "sha256_download_record": "3af341d77cf33ad9cd7bcc6ff97d200eb1a832e9c66003eb680d3b15b20e9465",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "3af341d77cf33ad9cd7bcc6ff97d200eb1a832e9c66003eb680d3b15b20e9465",
+   "satellite_platform_ID": "G17",
+   "instrument_ID": "FM2",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G17_s20191521936196_e20191521938569_c20191521939125.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2019-06-01T19:39:12.5Z",
+   "time_coverage_start": "2019-06-01T19:36:19.6Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 430.71734619140625,
+      "mean": 449.3988342285156,
+      "maximum": 467.59588623046875,
+      "standard_deviation": 15.05949592590332,
+      "count": 3.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       430.71734619140625
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 3,
+      "minimum_float": 430.70959839969873,
+      "mean_float": 449.3880661204457,
+      "maximum_float": 467.5721038132906,
+      "pixel_var": {
+       "dtype": "int16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": -1.0,
+       "valid_range": [
+        0.0,
+        -6.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "int16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "-1",
+      "valid_range": [
+       0,
+       -6
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": 0.0077477917075157166,
+     "reported_min_float32_bits": 1138187218,
+     "tracks_P0": null,
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "UNKNOWN",
+     "prod_reported": {
+      "count": 3,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 130059.96875,
+      "mean": 148942.453125,
+      "maximum": 174743.125,
+      "standard_deviation": 18886.3671875,
+      "count": 3.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       130059.96875
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 3,
+      "minimum_float": 130045.65905380249,
+      "mean_float": 148929.13224538168,
+      "maximum_float": 174743.99871826172,
+      "pixel_var": {
+       "dtype": "int16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": -1.0,
+       "valid_range": [
+        0.0,
+        -6.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "int16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "-1",
+      "valid_range": [
+       0,
+       -6
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": 14.309696197509766,
+     "reported_min_float32_bits": 1207830012,
+     "tracks_P0": null,
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "UNKNOWN",
+     "prod_reported": {
+      "count": 3,
+      "minimum": "4161919/32",
+      "mean": "9532317/64",
+      "maximum": "1397945/8"
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 70.91018676757812,
+      "mean": 93.16500091552734,
+      "maximum": 128.54478454589844,
+      "standard_deviation": 19.486852645874023,
+      "count": 7.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       70.91018676757812
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        75.0,
+        50000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 6,
+      "n_zero": 0,
+      "minimum": "2473143/32768",
+      "minimum_float": 75.47433471679688,
+      "maximum_float": 128.54478454589844,
+      "mean_float": 96.87413279215495,
+      "argmin": {
+       "row": 577,
+       "col": 2284,
+       "mask": 34,
+       "dqf": 0,
+       "raw": 75.47433471679688,
+       "decoded_float": 75.47433471679688
+      },
+      "mean_exact": "38092459/393216",
+      "maximum_exact": "8424311/65536"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 7,
+      "minimum_float": 70.91018676757812,
+      "mean_float": 93.16499764578683,
+      "maximum_float": 128.54478454589844,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        75.0,
+        50000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       75.0,
+       50000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": true,
+     "reported_min_minus_P0min": -4.56414794921875,
+     "reported_min_minus_rawP0min": 0.0,
+     "reported_min_float32_bits": 1116590596,
+     "tracks_P0": "far",
+     "tracks_rawP0": "exact",
+     "prod_verification": "UNKNOWN",
+     "prod_reported": {
+      "count": 7,
+      "minimum": null,
+      "mean": "12211323/131072",
+      "maximum": "8424311/65536"
+     },
+     "prod_recomputed": {
+      "count": 6,
+      "minimum": "2473143/32768",
+      "mean": "38092459/393216",
+      "maximum": "8424311/65536"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_tracks_rawpixel_exact_not_P0validrange"
+    }
+   },
+   "file_verdict": "COUNTEREXAMPLE",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "era2021",
+   "bucket": "noaa-goes17",
+   "s3_key": "ABI-L2-FDCC/2021/152/09/OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211520939100.nc",
+   "url": "https://noaa-goes17.s3.amazonaws.com/ABI-L2-FDCC/2021/152/09/OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211520939100.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211520939100.nc",
+   "size_bytes": 419243,
+   "sha256_recomputed": "7ee51c8a668cfd508cf7a1ed35e93be7f267f8b0ecfe9bac22320b3d44d814d6",
+   "sha256_download_record": "7ee51c8a668cfd508cf7a1ed35e93be7f267f8b0ecfe9bac22320b3d44d814d6",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "7ee51c8a668cfd508cf7a1ed35e93be7f267f8b0ecfe9bac22320b3d44d814d6",
+   "satellite_platform_ID": "G17",
+   "instrument_ID": "FM2",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211520939100.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2021-06-01T09:39:10.0Z",
+   "time_coverage_start": "2021-06-01T09:36:17.8Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    }
+   },
+   "file_verdict": "EMPTY_ALL",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "supplemental-g17-2021-daytime",
+   "bucket": "noaa-goes17",
+   "s3_key": "ABI-L2-FDCC/2021/152/19/OR_ABI-L2-FDCC-M6_G17_s20211521936177_e20211521938550_c20211521939107.nc",
+   "url": "https://noaa-goes17.s3.amazonaws.com/ABI-L2-FDCC/2021/152/19/OR_ABI-L2-FDCC-M6_G17_s20211521936177_e20211521938550_c20211521939107.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G17_s20211521936177_e20211521938550_c20211521939107.nc",
+   "size_bytes": 421987,
+   "sha256_recomputed": "a9e8292d4a2bff498f466a08bca10b50cbab118589c5c42a3c1b5296d8b4e53d",
+   "sha256_download_record": "a9e8292d4a2bff498f466a08bca10b50cbab118589c5c42a3c1b5296d8b4e53d",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "a9e8292d4a2bff498f466a08bca10b50cbab118589c5c42a3c1b5296d8b4e53d",
+   "satellite_platform_ID": "G17",
+   "instrument_ID": "FM2",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G17_s20211521936177_e20211521938550_c20211521939107.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2021-06-01T19:39:10.7Z",
+   "time_coverage_start": "2021-06-01T19:36:17.7Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 519.8726806640625,
+      "mean": 519.8726806640625,
+      "maximum": 519.8726806640625,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       519.8726806640625
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "34888006825/67108864",
+      "minimum_float": 519.8718134313822,
+      "maximum_float": 519.8718134313822,
+      "mean_float": 519.8718134313822,
+      "argmin": {
+       "row": 162,
+       "col": 1995,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 2182,
+       "decoded_float": 519.8718134313822
+      },
+      "mean_exact": "34888006825/67108864",
+      "maximum_exact": "34888006825/67108864"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 519.8718134313822,
+      "mean_float": 519.8718134313822,
+      "maximum_float": 519.8718134313822,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": 0.0008672326803207397,
+     "reported_min_minus_rawP0min": 0.0008672326803207397,
+     "reported_min_float32_bits": 1140979674,
+     "tracks_P0": "near_rel_lt_1pct",
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "UNKNOWN",
+     "prod_reported": {
+      "count": 1,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "34888006825/67108864",
+      "mean": "34888006825/67108864",
+      "maximum": "34888006825/67108864"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 30267.533203125,
+      "mean": 30267.533203125,
+      "maximum": 30267.533203125,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       30267.533203125
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "7938344171/262144",
+      "minimum_float": 30282.379802703857,
+      "maximum_float": 30282.379802703857,
+      "mean_float": 30282.379802703857,
+      "argmin": {
+       "row": 162,
+       "col": 1995,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 431,
+       "decoded_float": 30282.379802703857
+      },
+      "mean_exact": "7938344171/262144",
+      "maximum_exact": "7938344171/262144"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 30282.379802703857,
+      "mean_float": 30282.379802703857,
+      "maximum_float": 30282.379802703857,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -14.846599578857422,
+     "reported_min_minus_rawP0min": -14.846599578857422,
+     "reported_min_float32_bits": 1189902097,
+     "tracks_P0": "near_rel_lt_1pct",
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": "15496977/512",
+      "mean": "15496977/512",
+      "maximum": "15496977/512"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "7938344171/262144",
+      "mean": "7938344171/262144",
+      "maximum": "7938344171/262144"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 61.815799713134766,
+      "mean": 61.815799713134766,
+      "maximum": 61.815799713134766,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       61.815799713134766
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "16204641/262144",
+      "minimum_float": 61.815799713134766,
+      "maximum_float": 61.815799713134766,
+      "mean_float": 61.815799713134766,
+      "argmin": {
+       "row": 162,
+       "col": 1995,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 61.815799713134766,
+       "decoded_float": 61.815799713134766
+      },
+      "mean_exact": "16204641/262144",
+      "maximum_exact": "16204641/262144"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 61.815799713134766,
+      "mean_float": 61.815799713134766,
+      "maximum_float": 61.815799713134766,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": true,
+     "reported_min_eq_rawP0min_exact_float": true,
+     "reported_min_minus_P0min": 0.0,
+     "reported_min_minus_rawP0min": 0.0,
+     "reported_min_float32_bits": 1115112289,
+     "tracks_P0": "exact",
+     "tracks_rawP0": "exact",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": "16204641/262144",
+      "mean": "16204641/262144",
+      "maximum": "16204641/262144"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "16204641/262144",
+      "mean": "16204641/262144",
+      "maximum": "16204641/262144"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_tracks_P0_exact"
+    }
+   },
+   "file_verdict": "COUNTEREXAMPLE",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "sourcecoop-xcheck-2025",
+   "bucket": "noaa-goes18",
+   "s3_key": "ABI-L2-FDCC/2025/007/00/OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250070004114.nc",
+   "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2025/007/00/OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250070004114.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250070004114.nc",
+   "size_bytes": 233870,
+   "sha256_recomputed": "121835c2897995c667325b4844f695f4b1d4bdcb77f1985ddb1dbb030c1f1ff3",
+   "sha256_download_record": "121835c2897995c667325b4844f695f4b1d4bdcb77f1985ddb1dbb030c1f1ff3",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "121835c2897995c667325b4844f695f4b1d4bdcb77f1985ddb1dbb030c1f1ff3",
+   "satellite_platform_ID": "G18",
+   "instrument_ID": "FM3",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250070004114.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2025-01-07T00:04:11.4Z",
+   "time_coverage_start": "2025-01-07T00:01:17.0Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": -999.0,
+      "mean": -999.0,
+      "maximum": -999.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       -999.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": -998653952,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=-999.0"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 263.7395935058594,
+      "mean": 263.7395935058594,
+      "maximum": 263.7395935058594,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       263.7395935058594
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "8642219/32768",
+      "minimum_float": 263.7395935058594,
+      "maximum_float": 263.7395935058594,
+      "mean_float": 263.7395935058594,
+      "argmin": {
+       "row": 587,
+       "col": 2344,
+       "mask": 33,
+       "dqf": 0,
+       "raw": 263.7395935058594,
+       "decoded_float": 263.7395935058594
+      },
+      "mean_exact": "8642219/32768",
+      "maximum_exact": "8642219/32768"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 263.7395935058594,
+      "mean_float": 263.7395935058594,
+      "maximum_float": 263.7395935058594,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": true,
+     "reported_min_eq_rawP0min_exact_float": true,
+     "reported_min_minus_P0min": 0.0,
+     "reported_min_minus_rawP0min": 0.0,
+     "reported_min_float32_bits": 1132715691,
+     "tracks_P0": "exact",
+     "tracks_rawP0": "exact",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": "8642219/32768",
+      "mean": "8642219/32768",
+      "maximum": "8642219/32768"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "8642219/32768",
+      "mean": "8642219/32768",
+      "maximum": "8642219/32768"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_tracks_P0_exact"
+    }
+   },
+   "file_verdict": "COUNTEREXAMPLE",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "current2026",
+   "bucket": "noaa-goes18",
+   "s3_key": "ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450936197_e20261450938571_c20261450939161.nc",
+   "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450936197_e20261450938571_c20261450939161.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G18_s20261450936197_e20261450938571_c20261450939161.nc",
+   "size_bytes": 249336,
+   "sha256_recomputed": "d71fcf3a7c4d1bce5aa40e46c0e14f0fc44a4b1858138b71c85ed2e348c481b8",
+   "sha256_download_record": "d71fcf3a7c4d1bce5aa40e46c0e14f0fc44a4b1858138b71c85ed2e348c481b8",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "d71fcf3a7c4d1bce5aa40e46c0e14f0fc44a4b1858138b71c85ed2e348c481b8",
+   "satellite_platform_ID": "G18",
+   "instrument_ID": "FM3",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G18_s20261450936197_e20261450938571_c20261450939161.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2026-05-25T09:39:16.1Z",
+   "time_coverage_start": "2026-05-25T09:36:19.7Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "UNSAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": "0",
+      "mean": null,
+      "maximum": "0"
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    }
+   },
+   "file_verdict": "EMPTY_ALL",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "supplemental-g18fdcc2026-adjacent",
+   "bucket": "noaa-goes18",
+   "s3_key": "ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450941198_e20261450943571_c20261450944197.nc",
+   "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450941198_e20261450943571_c20261450944197.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G18_s20261450941198_e20261450943571_c20261450944197.nc",
+   "size_bytes": 249178,
+   "sha256_recomputed": "32fbe33074c65cf5bf89b6c312d7c46add9032a7015563411231d080ce4264ca",
+   "sha256_download_record": "32fbe33074c65cf5bf89b6c312d7c46add9032a7015563411231d080ce4264ca",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "32fbe33074c65cf5bf89b6c312d7c46add9032a7015563411231d080ce4264ca",
+   "satellite_platform_ID": "G18",
+   "instrument_ID": "FM3",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G18_s20261450941198_e20261450943571_c20261450944197.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2026-05-25T09:44:19.7Z",
+   "time_coverage_start": "2026-05-25T09:41:19.8Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "UNSAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": "0",
+      "mean": null,
+      "maximum": "0"
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    }
+   },
+   "file_verdict": "EMPTY_ALL",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "supplemental-g18fdcc2026-adjacent",
+   "bucket": "noaa-goes18",
+   "s3_key": "ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450946198_e20261450948571_c20261450949145.nc",
+   "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450946198_e20261450948571_c20261450949145.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G18_s20261450946198_e20261450948571_c20261450949145.nc",
+   "size_bytes": 249336,
+   "sha256_recomputed": "b7dbabd9bc5e4a5d2691dd8ca6e86ecd07e5bcd821969c493095f7da45f263d6",
+   "sha256_download_record": "b7dbabd9bc5e4a5d2691dd8ca6e86ecd07e5bcd821969c493095f7da45f263d6",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "b7dbabd9bc5e4a5d2691dd8ca6e86ecd07e5bcd821969c493095f7da45f263d6",
+   "satellite_platform_ID": "G18",
+   "instrument_ID": "FM3",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G18_s20261450946198_e20261450948571_c20261450949145.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2026-05-25T09:49:14.5Z",
+   "time_coverage_start": "2026-05-25T09:46:19.8Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "UNSAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": "0",
+      "mean": null,
+      "maximum": "0"
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    }
+   },
+   "file_verdict": "EMPTY_ALL",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "supplemental-g18fdcc2026-afternoon",
+   "bucket": "noaa-goes18",
+   "s3_key": "ABI-L2-FDCC/2026/145/19/OR_ABI-L2-FDCC-M6_G18_s20261451936170_e20261451938543_c20261451939144.nc",
+   "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2026/145/19/OR_ABI-L2-FDCC-M6_G18_s20261451936170_e20261451938543_c20261451939144.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G18_s20261451936170_e20261451938543_c20261451939144.nc",
+   "size_bytes": 247377,
+   "sha256_recomputed": "a834994a95fbf065de710fef557ddd8084fa3a15b2eba6367fb96a9a6c625115",
+   "sha256_download_record": "a834994a95fbf065de710fef557ddd8084fa3a15b2eba6367fb96a9a6c625115",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "a834994a95fbf065de710fef557ddd8084fa3a15b2eba6367fb96a9a6c625115",
+   "satellite_platform_ID": "G18",
+   "instrument_ID": "FM3",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G18_s20261451936170_e20261451938543_c20261451939144.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2026-05-25T19:39:14.4Z",
+   "time_coverage_start": "2026-05-25T19:36:17.0Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": -999.0,
+      "maximum": 0.0,
+      "standard_deviation": -999.0,
+      "count": 0.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 0,
+      "n_zero": 0,
+      "minimum": null,
+      "maximum": null,
+      "mean_float": null
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 0,
+      "minimum_float": null,
+      "mean_float": null,
+      "maximum_float": null,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": null,
+     "reported_min_eq_rawP0min_exact_float": null,
+     "reported_min_minus_P0min": null,
+     "reported_min_minus_rawP0min": null,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": null,
+     "tracks_rawP0": null,
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 0,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "verdict": "EMPTY_reported_min=0.0"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 286.12744140625,
+      "maximum": 286.12744140625,
+      "standard_deviation": -999.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "585989/2048",
+      "minimum_float": 286.12744140625,
+      "maximum_float": 286.12744140625,
+      "mean_float": 286.12744140625,
+      "argmin": {
+       "row": 326,
+       "col": 2098,
+       "mask": 33,
+       "dqf": 0,
+       "raw": 286.12744140625,
+       "decoded_float": 286.12744140625
+      },
+      "mean_exact": "585989/2048",
+      "maximum_exact": "585989/2048"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 286.12744140625,
+      "mean_float": 286.12744140625,
+      "maximum_float": 286.12744140625,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -286.12744140625,
+     "reported_min_minus_rawP0min": -286.12744140625,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "UNSAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": "0",
+      "mean": "585989/2048",
+      "maximum": "585989/2048"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "585989/2048",
+      "mean": "585989/2048",
+      "maximum": "585989/2048"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    }
+   },
+   "file_verdict": "ZERO_PLACEHOLDER_NONEMPTY",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "current2026-control",
+   "bucket": "noaa-goes19",
+   "s3_key": "ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+   "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+   "file": "OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+   "size_bytes": 480822,
+   "sha256_recomputed": "63b8c63e315f15def5ba14592ec51e400de6d2cc161908edf168e4a587bdeb01",
+   "sha256_download_record": "63b8c63e315f15def5ba14592ec51e400de6d2cc161908edf168e4a587bdeb01",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "63b8c63e315f15def5ba14592ec51e400de6d2cc161908edf168e4a587bdeb01",
+   "satellite_platform_ID": "G19",
+   "instrument_ID": "FM4",
+   "scene_id": "CONUS",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2026-05-25T09:39:15.9Z",
+   "time_coverage_start": "2026-05-25T09:36:18.3Z",
+   "product_from_filename": "FDCC_CONUS",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 649.3245849609375,
+      "maximum": 649.3245849609375,
+      "standard_deviation": 7.62939453125e-06,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "43573960375/67108864",
+      "minimum_float": 649.3026074022055,
+      "maximum_float": 649.3026074022055,
+      "mean_float": 649.3026074022055,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 4538,
+       "decoded_float": 649.3026074022055
+      },
+      "mean_exact": "43573960375/67108864",
+      "maximum_exact": "43573960375/67108864"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 649.3026074022055,
+      "mean_float": 649.3026074022055,
+      "maximum_float": 649.3026074022055,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -649.3026074022055,
+     "reported_min_minus_rawP0min": -649.3026074022055,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": null,
+      "mean": "5319267/8192",
+      "maximum": "5319267/8192"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "43573960375/67108864",
+      "mean": "43573960375/67108864",
+      "maximum": "43573960375/67108864"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 7628.9599609375,
+      "maximum": 7628.9599609375,
+      "standard_deviation": -999.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "501927115/65536",
+      "minimum_float": 7658.79997253418,
+      "maximum_float": 7658.79997253418,
+      "mean_float": 7658.79997253418,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 60,
+       "decoded_float": 7658.79997253418
+      },
+      "mean_exact": "501927115/65536",
+      "maximum_exact": "501927115/65536"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 7658.79997253418,
+      "mean_float": 7658.79997253418,
+      "maximum_float": 7658.79997253418,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -7658.79997253418,
+     "reported_min_minus_rawP0min": -7658.79997253418,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": null,
+      "mean": "7812055/1024",
+      "maximum": "7812055/1024"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "501927115/65536",
+      "mean": "501927115/65536",
+      "maximum": "501927115/65536"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 65.22267150878906,
+      "maximum": 65.22267150878906,
+      "standard_deviation": -999.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "4274433/65536",
+      "minimum_float": 65.22267150878906,
+      "maximum_float": 65.22267150878906,
+      "mean_float": 65.22267150878906,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 65.22267150878906,
+       "decoded_float": 65.22267150878906
+      },
+      "mean_exact": "4274433/65536",
+      "maximum_exact": "4274433/65536"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 65.22267150878906,
+      "mean_float": 65.22267150878906,
+      "maximum_float": 65.22267150878906,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -65.22267150878906,
+     "reported_min_minus_rawP0min": -65.22267150878906,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "UNSAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": "0",
+      "mean": "4274433/65536",
+      "maximum": "4274433/65536"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "4274433/65536",
+      "mean": "4274433/65536",
+      "maximum": "4274433/65536"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    }
+   },
+   "file_verdict": "ZERO_PLACEHOLDER_NONEMPTY",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "g16-fdcf-substitute-2025",
+   "bucket": "noaa-goes16",
+   "s3_key": "ABI-L2-FDCF/2025/007/09/OR_ABI-L2-FDCF-M6_G16_s20250070930205_e20250070939513_c20250070940025.nc",
+   "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCF/2025/007/09/OR_ABI-L2-FDCF-M6_G16_s20250070930205_e20250070939513_c20250070940025.nc",
+   "file": "OR_ABI-L2-FDCF-M6_G16_s20250070930205_e20250070939513_c20250070940025.nc",
+   "size_bytes": 1805333,
+   "sha256_recomputed": "a2a80b43a156cea77a35834fd7df31777caa84719f34db5fddb02f44266fa8dd",
+   "sha256_download_record": "a2a80b43a156cea77a35834fd7df31777caa84719f34db5fddb02f44266fa8dd",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "a2a80b43a156cea77a35834fd7df31777caa84719f34db5fddb02f44266fa8dd",
+   "satellite_platform_ID": "G16",
+   "instrument_ID": "FM1",
+   "scene_id": "Full Disk",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCF-M6_G16_s20250070930205_e20250070939513_c20250070940025.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2025-01-07T09:40:02.5Z",
+   "time_coverage_start": "2025-01-07T09:30:20.5Z",
+   "product_from_filename": "FDCF_fulldisk",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 676.091796875,
+      "mean": 691.8167724609375,
+      "maximum": 707.5416870117188,
+      "standard_deviation": 15.724954605102539,
+      "count": 2.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       676.091796875
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 2,
+      "n_zero": 0,
+      "minimum": "45373088275/67108864",
+      "minimum_float": 676.1117022484541,
+      "maximum_float": 707.5354773551226,
+      "mean_float": 691.8235898017883,
+      "argmin": {
+       "row": 2185,
+       "col": 3326,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 5026,
+       "decoded_float": 676.1117022484541
+      },
+      "mean_exact": "1450859225/2097152",
+      "maximum_exact": "47481902125/67108864"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 2,
+      "minimum_float": 676.1117022484541,
+      "mean_float": 691.8235898017883,
+      "maximum_float": 707.5354773551226,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -0.019905373454093933,
+     "reported_min_minus_rawP0min": -0.019905373454093933,
+     "reported_min_float32_bits": 1143539168,
+     "tracks_P0": "near_rel_lt_1pct",
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 2,
+      "minimum": "346159/512",
+      "mean": "5667363/8192",
+      "maximum": "11592363/16384"
+     },
+     "prod_recomputed": {
+      "count": 2,
+      "minimum": "45373088275/67108864",
+      "mean": "1450859225/2097152",
+      "maximum": "47481902125/67108864"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 4275.08056640625,
+      "mean": 5451.85791015625,
+      "maximum": 6628.634765625,
+      "standard_deviation": 1176.7772216796875,
+      "count": 2.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       4275.08056640625
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 2,
+      "n_zero": 0,
+      "minimum": "1128503705/262144",
+      "minimum_float": 4304.899997711182,
+      "maximum_float": 6622.139980316162,
+      "mean_float": 5463.519989013672,
+      "argmin": {
+       "row": 2185,
+       "col": 3326,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 5,
+       "decoded_float": 4304.899997711182
+      },
+      "mean_exact": "179028623/32768",
+      "maximum_exact": "1735954263/262144"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 2,
+      "minimum_float": 4304.899997711182,
+      "mean_float": 5463.519989013672,
+      "maximum_float": 6622.139980316162,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -29.81943130493164,
+     "reported_min_minus_rawP0min": -29.81943130493164,
+     "reported_min_float32_bits": 1166383269,
+     "tracks_P0": "near_rel_lt_1pct",
+     "tracks_rawP0": "near_rel_lt_1pct",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 2,
+      "minimum": "8755365/2048",
+      "mean": "11165405/2048",
+      "maximum": "3393861/512"
+     },
+     "prod_recomputed": {
+      "count": 2,
+      "minimum": "1128503705/262144",
+      "mean": "179028623/32768",
+      "maximum": "1735954263/262144"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_near_tracks_rawpixel_rel_lt_1pct_not_exact"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 45.636714935302734,
+      "mean": 67.99044036865234,
+      "maximum": 90.34416198730469,
+      "standard_deviation": 22.353723526000977,
+      "count": 2.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       45.636714935302734
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 2,
+      "n_zero": 0,
+      "minimum": "11963391/262144",
+      "minimum_float": 45.636714935302734,
+      "maximum_float": 90.34416198730469,
+      "mean_float": 67.99043846130371,
+      "argmin": {
+       "row": 2185,
+       "col": 3326,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 45.636714935302734,
+       "decoded_float": 45.636714935302734
+      },
+      "mean_exact": "35646571/524288",
+      "maximum_exact": "5920795/65536"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 2,
+      "minimum_float": 45.636714935302734,
+      "mean_float": 67.99043846130371,
+      "maximum_float": 90.34416198730469,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": true,
+     "reported_min_eq_rawP0min_exact_float": true,
+     "reported_min_minus_P0min": 0.0,
+     "reported_min_minus_rawP0min": 0.0,
+     "reported_min_float32_bits": 1110871039,
+     "tracks_P0": "exact",
+     "tracks_rawP0": "exact",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 2,
+      "minimum": "11963391/262144",
+      "mean": "8911643/131072",
+      "maximum": "5920795/65536"
+     },
+     "prod_recomputed": {
+      "count": 2,
+      "minimum": "11963391/262144",
+      "mean": "35646571/524288",
+      "maximum": "5920795/65536"
+     },
+     "verdict": "COUNTEREXAMPLE_nonzero_tracks_P0_exact"
+    }
+   },
+   "file_verdict": "COUNTEREXAMPLE",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "current2026-fdcf",
+   "bucket": "noaa-goes18",
+   "s3_key": "ABI-L2-FDCF/2026/145/09/OR_ABI-L2-FDCF-M6_G18_s20261450930232_e20261450939540_c20261450940062.nc",
+   "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCF/2026/145/09/OR_ABI-L2-FDCF-M6_G18_s20261450930232_e20261450939540_c20261450940062.nc",
+   "file": "OR_ABI-L2-FDCF-M6_G18_s20261450930232_e20261450939540_c20261450940062.nc",
+   "size_bytes": 1113781,
+   "sha256_recomputed": "3b342f46926394c6dc5ee2c8861237d729197a930892652856d0ffae81ef5843",
+   "sha256_download_record": "3b342f46926394c6dc5ee2c8861237d729197a930892652856d0ffae81ef5843",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "3b342f46926394c6dc5ee2c8861237d729197a930892652856d0ffae81ef5843",
+   "satellite_platform_ID": "G18",
+   "instrument_ID": "FM3",
+   "scene_id": "Full Disk",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCF-M6_G18_s20261450930232_e20261450939540_c20261450940062.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2026-05-25T09:40:06.2Z",
+   "time_coverage_start": "2026-05-25T09:30:23.2Z",
+   "product_from_filename": "FDCF_fulldisk",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 544.9544067382812,
+      "maximum": 544.9544067382812,
+      "standard_deviation": -999.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "73145691725/134217728",
+      "minimum_float": 544.9778715148568,
+      "maximum_float": 544.9778715148568,
+      "mean_float": 544.9778715148568,
+      "argmin": {
+       "row": 1633,
+       "col": 4271,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 2639,
+       "decoded_float": 544.9778715148568
+      },
+      "mean_exact": "73145691725/134217728",
+      "maximum_exact": "73145691725/134217728"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 544.9778715148568,
+      "mean_float": 544.9778715148568,
+      "maximum_float": 544.9778715148568,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -544.9778715148568,
+     "reported_min_minus_rawP0min": -544.9778715148568,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "UNKNOWN",
+     "prod_reported": {
+      "count": 1,
+      "minimum": null,
+      "mean": null,
+      "maximum": null
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "73145691725/134217728",
+      "mean": "73145691725/134217728",
+      "maximum": "73145691725/134217728"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 43380.96875,
+      "maximum": 43380.96875,
+      "standard_deviation": 0.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "5687617743/131072",
+      "minimum_float": 43393.07970428467,
+      "maximum_float": 43393.07970428467,
+      "mean_float": 43393.07970428467,
+      "argmin": {
+       "row": 1633,
+       "col": 4271,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 646,
+       "decoded_float": 43393.07970428467
+      },
+      "mean_exact": "5687617743/131072",
+      "maximum_exact": "5687617743/131072"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 43393.07970428467,
+      "mean_float": 43393.07970428467,
+      "maximum_float": 43393.07970428467,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -43393.07970428467,
+     "reported_min_minus_rawP0min": -43393.07970428467,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": null,
+      "mean": "1388191/32",
+      "maximum": "1388191/32"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "5687617743/131072",
+      "mean": "5687617743/131072",
+      "maximum": "5687617743/131072"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 124.5035400390625,
+      "maximum": 124.5035400390625,
+      "standard_deviation": -999.0,
+      "count": 1.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "1019933/8192",
+      "minimum_float": 124.5035400390625,
+      "maximum_float": 124.5035400390625,
+      "mean_float": 124.5035400390625,
+      "argmin": {
+       "row": 1633,
+       "col": 4271,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 124.5035400390625,
+       "decoded_float": 124.5035400390625
+      },
+      "mean_exact": "1019933/8192",
+      "maximum_exact": "1019933/8192"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 1,
+      "minimum_float": 124.5035400390625,
+      "mean_float": 124.5035400390625,
+      "maximum_float": 124.5035400390625,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -124.5035400390625,
+     "reported_min_minus_rawP0min": -124.5035400390625,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "UNSAT",
+     "prod_reported": {
+      "count": 1,
+      "minimum": "0",
+      "mean": "1019933/8192",
+      "maximum": "1019933/8192"
+     },
+     "prod_recomputed": {
+      "count": 1,
+      "minimum": "1019933/8192",
+      "mean": "1019933/8192",
+      "maximum": "1019933/8192"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    }
+   },
+   "file_verdict": "ZERO_PLACEHOLDER_NONEMPTY",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  },
+  {
+   "label_from_download": "current2026-fdcf",
+   "bucket": "noaa-goes19",
+   "s3_key": "ABI-L2-FDCF/2026/145/09/OR_ABI-L2-FDCF-M6_G19_s20261450930218_e20261450939526_c20261450940040.nc",
+   "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FDCF/2026/145/09/OR_ABI-L2-FDCF-M6_G19_s20261450930218_e20261450939526_c20261450940040.nc",
+   "file": "OR_ABI-L2-FDCF-M6_G19_s20261450930218_e20261450939526_c20261450940040.nc",
+   "size_bytes": 1879172,
+   "sha256_recomputed": "67f6fdfa83dc8105ba7ffae3d4dca6d8857bacccc202e7dd26ebbfc3ed14e853",
+   "sha256_download_record": "67f6fdfa83dc8105ba7ffae3d4dca6d8857bacccc202e7dd26ebbfc3ed14e853",
+   "sha_matches_download_record": true,
+   "sha256_dump_header": "67f6fdfa83dc8105ba7ffae3d4dca6d8857bacccc202e7dd26ebbfc3ed14e853",
+   "satellite_platform_ID": "G19",
+   "instrument_ID": "FM4",
+   "scene_id": "Full Disk",
+   "mode_timeline_id": "ABI Mode 6",
+   "dataset_name": "OR_ABI-L2-FDCF-M6_G19_s20261450930218_e20261450939526_c20261450940040.nc",
+   "production_data_source": "Realtime",
+   "date_created": "2026-05-25T09:40:04.0Z",
+   "time_coverage_start": "2026-05-25T09:30:21.8Z",
+   "product_from_filename": "FDCF_fulldisk",
+   "quantities": {
+    "temperature": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 596.4937744140625,
+      "maximum": 617.5399780273438,
+      "standard_deviation": 20.25299835205078,
+      "count": 3.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        600.0,
+        1200.0
+       ],
+       "units": "K",
+       "long_name": "minimum fire temperature"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 3,
+      "n_zero": 0,
+      "minimum": "76390020725/134217728",
+      "minimum_float": 569.1500062122941,
+      "maximum_float": 617.5492122769356,
+      "mean_float": 596.4901555329561,
+      "argmin": {
+       "row": 2716,
+       "col": 2564,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 3079,
+       "decoded_float": 569.1500062122941
+      },
+      "mean_exact": "40029776725/67108864",
+      "maximum_exact": "10360756525/16777216"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 3,
+      "minimum_float": 569.1500062122941,
+      "mean_float": 596.4901555329561,
+      "maximum_float": 617.5492122769356,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 0.054936669766902924,
+       "add_offset": 400.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "7373475/134217728",
+      "add_offset": "400",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "K",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -569.1500062122941,
+     "reported_min_minus_rawP0min": -569.1500062122941,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 3,
+      "minimum": null,
+      "mean": null,
+      "maximum": "10117775/16384"
+     },
+     "prod_recomputed": {
+      "count": 3,
+      "minimum": "76390020725/134217728",
+      "mean": "40029776725/67108864",
+      "maximum": "10360756525/16777216"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    },
+    "area": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 9427.708984375,
+      "maximum": 14823.6015625,
+      "standard_deviation": 4914.04541015625,
+      "count": 3.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        4000.0,
+        4000000.0
+       ],
+       "units": "m2",
+       "long_name": "minimum fire area"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 3,
+      "n_zero": 0,
+      "minimum": "4000",
+      "minimum_float": 4000.0,
+      "maximum_float": 14793.45991897583,
+      "mean_float": 9772.773289998373,
+      "argmin": {
+       "row": 1909,
+       "col": 2217,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 0,
+       "decoded_float": 4000.0
+      },
+      "mean_exact": "1921405411/196608",
+      "maximum_exact": "3878016757/262144"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 3,
+      "minimum_float": 4000.0,
+      "mean_float": 9772.773289998373,
+      "maximum_float": 14793.45991897583,
+      "pixel_var": {
+       "dtype": "uint16",
+       "scale_factor": 60.97999954223633,
+       "add_offset": 4000.0,
+       "_FillValue": 65535.0,
+       "valid_range": [
+        0.0,
+        65530.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "uint16",
+      "scale_factor": "15985541/262144",
+      "add_offset": "4000",
+      "fill": "65535",
+      "valid_range": [
+       0,
+       65530
+      ],
+      "units": "m2",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -4000.0,
+     "reported_min_minus_rawP0min": -4000.0,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "SAT",
+     "prod_reported": {
+      "count": 3,
+      "minimum": null,
+      "mean": "4826987/512",
+      "maximum": "1897421/128"
+     },
+     "prod_recomputed": {
+      "count": 3,
+      "minimum": "4000",
+      "mean": "1921405411/196608",
+      "maximum": "3878016757/262144"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    },
+    "power": {
+     "reported_scalars_raw": {
+      "minimum": 0.0,
+      "mean": 46.91718673706055,
+      "maximum": 81.66162109375,
+      "standard_deviation": 26.107826232910156,
+      "count": 3.0
+     },
+     "minimum_summary_var": {
+      "dtype": "float32",
+      "values": [
+       0.0
+      ],
+      "float32_bits": null,
+      "attributes": {
+       "_FillValue": -999.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ],
+       "units": "MW",
+       "long_name": "minimum fire radiative power"
+      }
+     },
+     "pixel_P0_from_sample": {
+      "population": "P0_ours",
+      "n": 3,
+      "n_zero": 0,
+      "minimum": "9817931/524288",
+      "minimum_float": 18.72621726989746,
+      "maximum_float": 81.66162109375,
+      "mean_float": 46.91718610127767,
+      "argmin": {
+       "row": 1909,
+       "col": 2217,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 18.72621726989746,
+       "decoded_float": 18.72621726989746
+      },
+      "mean_exact": "73794353/1572864",
+      "maximum_exact": "167243/2048"
+     },
+     "pixel_rawP0_supplementary_validrange_ignored": {
+      "n": 3,
+      "minimum_float": 18.72621726989746,
+      "mean_float": 46.91718610127767,
+      "maximum_float": 81.66162109375,
+      "pixel_var": {
+       "dtype": "float32",
+       "scale_factor": null,
+       "add_offset": 0.0,
+       "_FillValue": -9.0,
+       "valid_range": [
+        0.0,
+        200000.0
+       ]
+      }
+     },
+     "pixel_var_meta_from_sample": {
+      "dtype": "float32",
+      "scale_factor": null,
+      "add_offset": null,
+      "fill": "-9",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW",
+      "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+     },
+     "reported_min_eq_P0min_exact_float": false,
+     "reported_min_eq_rawP0min_exact_float": false,
+     "reported_min_minus_P0min": -18.72621726989746,
+     "reported_min_minus_rawP0min": -18.72621726989746,
+     "reported_min_float32_bits": 0,
+     "tracks_P0": "far",
+     "tracks_rawP0": "far",
+     "prod_verification": "UNSAT",
+     "prod_reported": {
+      "count": 3,
+      "minimum": "0",
+      "mean": "12299059/262144",
+      "maximum": "167243/2048"
+     },
+     "prod_recomputed": {
+      "count": 3,
+      "minimum": "9817931/524288",
+      "mean": "73794353/1572864",
+      "maximum": "167243/2048"
+     },
+     "verdict": "ZERO_PLACEHOLDER_NONEMPTY"
+    }
+   },
+   "file_verdict": "ZERO_PLACEHOLDER_NONEMPTY",
+   "sample_cmd_status": "exit 0 (see sample-<file>.json; prod decoder accepted)"
+  }
+ ],
+ "notes": [
+  "reported_scalars_raw from forensics prepass (h5py raw float, no scaling on summary vars).",
+  "pixel_P0_from_sample = forensics sample populations.P0_ours (file valid_range applied).",
+  "pixel_rawP0_supplementary ignores pixel valid_range, keeps eligible-mask+DQF0+not-fill.",
+  "Production decoder accepted every sampled file (sample exit 0, no err) incl. 2019 and FDCF."
+ ]
+}

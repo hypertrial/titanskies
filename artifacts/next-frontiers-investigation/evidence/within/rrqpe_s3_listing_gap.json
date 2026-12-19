@@ -1,0 +1,8 @@
+{
+  "source": "S3 listing noaa-goes19 ABI-L2-RRQPEF/2026/{190,187}/HH/ max-keys=1000, run 2026-12-19 laneA listing check",
+  "day190_objects_per_hour": [6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,0,0,6,6,6,6,6,6,6],
+  "day190_hour14_slots": ["140020","141020","142020","143020","144020"],
+  "day190_hour17_first_slot": "170020",
+  "day187_objects_per_hour": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,6,6,6,6,6,6,6,6,6],
+  "interpretation": "RRQPE -999->NaN flip bracketed by adjacent existing slots 2026 doy190 14:40:20 (-999) and 17:00:20 (NaN); hours 15-16 on doy190 have zero objects (outage gap containing the writer change)."
+}

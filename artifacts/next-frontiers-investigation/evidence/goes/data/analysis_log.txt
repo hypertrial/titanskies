@@ -1,0 +1,116 @@
+BUDGET {'data_full_range_bytes': 59201965, 'listing_bytes': 18132335, 'total_network_bytes': 77334300, 'n_listing_requests': 355}
+
+ACHA: n=12 sha=12 sr=['4.0km at nadir'] pinned=indistinguishable_in_samples(total==produced)
+  pct total_grid_points: n=60 exact0=60 le2=60 worst_ulp=0 worst_abs=2.63e-08 f100_nonzero_le2=0/48
+  pct produced_nonfill: n=60 exact0=60 le2=60 worst_ulp=0 worst_abs=2.63e-08 f100_nonzero_le2=0/48
+  counts cloud_pixels {'good_only': {'n': 12, 'exact': 12, 'cloud_minus_pop_min': 0, 'cloud_minus_pop_max': 0}, 'produced_valid_any_dqf': {'n': 12, 'exact': 12, 'cloud_minus_pop_min': 0, 'cloud_minus_pop_max': 0}}
+  counts outlier_pixels_values [0.0, 1.0, 18.0, 20.0, 251.0, 281.0, 299.0]
+
+ACHA2KM: n=12 sha=11 sr=['2.0km at nadir'] pinned=indistinguishable_in_samples(total==produced)
+  pct total_grid_points: n=60 exact0=60 le2=60 worst_ulp=0 worst_abs=2.71e-08 f100_nonzero_le2=0/48
+  pct produced_nonfill: n=60 exact0=60 le2=60 worst_ulp=0 worst_abs=2.71e-08 f100_nonzero_le2=0/48
+  counts cloud_pixels {'good_only': {'n': 12, 'exact': 0, 'cloud_minus_pop_min': 13516, 'cloud_minus_pop_max': 125573}, 'produced_valid_any_dqf': {'n': 12, 'exact': 0, 'cloud_minus_pop_min': 4546, 'cloud_minus_pop_max': 99246}}
+  counts outlier_pixels_values [0.0, 1.0, 19.0, 189.0, 716.0, 3558.0, 3613.0, 3931.0]
+
+ACHP2KM: n=12 sha=12 sr=['2.0km at nadir'] pinned=indistinguishable_in_samples(total==produced)
+  pct total_grid_points: n=60 exact0=60 le2=60 worst_ulp=0 worst_abs=2.71e-08 f100_nonzero_le2=0/48
+  pct produced_nonfill: n=60 exact0=60 le2=60 worst_ulp=0 worst_abs=2.71e-08 f100_nonzero_le2=0/48
+  counts cloud_pixels {'good_only': {'n': 12, 'exact': 0, 'cloud_minus_pop_min': 13516, 'cloud_minus_pop_max': 125573}, 'produced_valid_any_dqf': {'n': 12, 'exact': 0, 'cloud_minus_pop_min': 4546, 'cloud_minus_pop_max': 99246}}
+  counts outlier_pixels_values [0.0, 24.0, 38.0, 384.0, 2909.0, 6208.0, 6905.0, 7454.0, 8220.0, 11494.0, 11623.0]
+
+ACHT: n=12 sha=12 sr=['2.0km at nadir'] pinned=indistinguishable_in_samples(total==produced)
+  pct total_grid_points: n=20 exact0=20 le2=20 worst_ulp=0 worst_abs=2.61e-08 f100_nonzero_le2=0/16
+  pct produced_nonfill: n=20 exact0=20 le2=20 worst_ulp=0 worst_abs=2.61e-08 f100_nonzero_le2=0/16
+  counts cloud_pixels {'good_only': {'n': 4, 'exact': 0, 'cloud_minus_pop_min': 30465, 'cloud_minus_pop_max': 125313}, 'produced_valid_any_dqf': {'n': 4, 'exact': 0, 'cloud_minus_pop_min': 29428, 'cloud_minus_pop_max': 102341}}
+  counts outlier_pixels_values [0.0, 8.0, 21.0, 23.0, 33.0, 35.0, 36.0, 102.0, 213.0, 270.0, 462.0]
+
+ACM: n=12 sha=10 sr=['2.0km at nadir'] pinned=indistinguishable_in_samples(total==produced)
+  pct total_grid_points: n=8 exact0=8 le2=8 worst_ulp=0 worst_abs=0 f100_nonzero_le2=0/2
+  pct produced_nonfill: n=8 exact0=8 le2=8 worst_ulp=0 worst_abs=0 f100_nonzero_le2=0/2
+  counts ACM_histogram_vs_scalars {'number_of_clear_pixels': {'n': 12, 'exact': 12}, 'number_of_probably_clear_pixels': {'n': 12, 'exact': 12}, 'number_of_probably_cloudy_pixels': {'n': 12, 'exact': 12}, 'number_of_cloudy_pixels': {'n': 12, 'exact': 12}}
+  counts ACM_percent_scalars_vs_Fraction_count/total_scalar {'percent_clear_pixels': {'n': 12, 'le2ulp': 12, 'worst_ulp': 0}, 'percent_probably_clear_pixels': {'n': 12, 'le2ulp': 12, 'worst_ulp': 0}, 'percent_probably_cloudy_pixels': {'n': 12, 'le2ulp': 12, 'worst_ulp': 0}, 'percent_cloudy_pixels': {'n': 12, 'le2ulp': 12, 'worst_ulp': 0}}
+
+CTP: n=12 sha=11 sr=['10.0km at nadir'] pinned=produced_nonfill
+  pct total_grid_points: n=60 exact0=12 le2=12 worst_ulp=204730 worst_abs=0.00881 f100_nonzero_le2=0/48
+  pct produced_nonfill: n=60 exact0=60 le2=60 worst_ulp=0 worst_abs=2.84e-08 f100_nonzero_le2=0/48
+  counts cloud_pixels {'good_only': {'n': 12, 'exact': 12, 'cloud_minus_pop_min': 0, 'cloud_minus_pop_max': 0}, 'produced_valid_any_dqf': {'n': 12, 'exact': 12, 'cloud_minus_pop_min': 0, 'cloud_minus_pop_max': 0}}
+  counts outlier_pixels_values [2058.0, 2496.0, 3578.0, 4037.0, 4770.0, 5357.0, 6343.0, 6369.0, 6683.0, 7525.0, 9024.0, 9053.0]
+
+DSI: n=12 sha=12 sr=['10.0km at nadir', '10km at nadir'] pinned=total_grid_points
+  pct total_grid_points: n=240 exact0=231 le2=231 worst_ulp=3807310 worst_abs=0.0252 f100_nonzero_le2=0/99
+  pct produced_nonfill: n=240 exact0=167 le2=167 worst_ulp=30388142 worst_abs=0.912 f100_nonzero_le2=0/99
+  counts total_attempted_retrievals_vs {'n_env_files': 12, 'exact_good_only': 12, 'DQF_Overall_good_hist': {'n': 12, 'exact': 12}}
+  pct anomalous files: [('3401804563_e20263401805020_c20263401805195.nc', 9)]
+
+LVMP: n=12 sha=10 sr=['10.0km at nadir', '10km at nadir'] pinned=total_grid_points
+  pct total_grid_points: n=40 exact0=40 le2=40 worst_ulp=0 worst_abs=2.86e-08 f100_nonzero_le2=0/16
+  pct produced_nonfill: n=40 exact0=28 le2=28 worst_ulp=21180145 worst_abs=0.781 f100_nonzero_le2=0/16
+  counts total_attempted_retrievals_vs {'n_env_files': 0, 'exact_good_only': 0, 'DQF_Overall_good_hist': {'n': 2, 'exact': 2}}
+
+LVTP: n=12 sha=10 sr=['10.0km at nadir', '10km at nadir'] pinned=total_grid_points
+  pct total_grid_points: n=40 exact0=40 le2=40 worst_ulp=0 worst_abs=2.86e-08 f100_nonzero_le2=0/16
+  pct produced_nonfill: n=40 exact0=28 le2=28 worst_ulp=21180145 worst_abs=0.781 f100_nonzero_le2=0/16
+  counts total_attempted_retrievals_vs {'n_env_files': 0, 'exact_good_only': 0, 'DQF_Overall_good_hist': {'n': 2, 'exact': 2}}
+
+SST: n=2 sha=0 sr=['2.0km at nadir', '2km at nadir'] pinned=None
+
+TPW: n=12 sha=12 sr=['10.0km at nadir', '10km at nadir'] pinned=total_grid_points
+  pct total_grid_points: n=240 exact0=231 le2=231 worst_ulp=3807310 worst_abs=0.0252 f100_nonzero_le2=0/99
+  pct produced_nonfill: n=240 exact0=167 le2=167 worst_ulp=30388142 worst_abs=0.912 f100_nonzero_le2=0/99
+  counts total_attempted_retrievals_vs {'n_env_files': 12, 'exact_good_only': 12, 'DQF_Overall_good_hist': {'n': 12, 'exact': 12}}
+  pct anomalous files: [('3401804563_e20263401805020_c20263401805196.nc', 9)]
+
+BOUNDARY
+ACHA | sr: 4.0km at nadir -> 4.0km at nadir | dyn_nulls: 44 -> 0 | dyn_keys_only_a: ['input_ABI_L2_4_level_cloud_mask_data', 'input_dynamic_ancillary_NWP_surface_temperature_data'] | version_equal: True | scalars_changed: 9 | ds_only_b: [] ds_only_a: []
+   min before HT stored 196.2206573486328 recomp_good 196.24598297476768 diff_steps 0.083 n_good 30274
+   min after HT stored 44.58308792114258 recomp_good 44.55974107980728 diff_steps 0.076 n_good 53851
+ACHA2KM | sr: 2.0km at nadir -> 2.0km at nadir | dyn_nulls: 44 -> 0 | dyn_keys_only_a: ['input_ABI_L2_4_level_cloud_mask_data', 'input_dynamic_ancillary_NWP_surface_temperature_data'] | version_equal: True | scalars_changed: 9 | ds_only_b: [] ds_only_a: []
+   min before HT stored 131.0 recomp_good 130.93238988518715 diff_steps 0.222 n_good 113091
+   min after HT stored 33.91188049316406 recomp_good 33.87761136889458 diff_steps 0.112 n_good 209674
+ACHP2KM | sr: 2.0km at nadir -> 2.0km at nadir | dyn_nulls: 44 -> 0 | dyn_keys_only_a: ['input_ABI_L2_4_level_cloud_mask_data', 'input_dynamic_ancillary_NWP_surface_temperature_data'] | version_equal: True | scalars_changed: 9 | ds_only_b: [] ds_only_a: []
+   min before PRES stored 107.61090087890625 recomp_good 107.61639384180307 diff_steps 0.327 n_good 113091
+   min after PRES stored 122.86909484863281 recomp_good 122.87505894899368 diff_steps 0.355 n_good 209674
+ACHT | sr: 2.0km at nadir -> 2.0km at nadir | dyn_nulls: 44 -> 0 | dyn_keys_only_a: ['input_ABI_L2_4_level_cloud_mask_data', 'input_dynamic_ancillary_NWP_surface_temperature_data'] | version_equal: True | scalars_changed: 9 | ds_only_b: [] ds_only_a: []
+   min before TEMP stored 190.9490966796875 recomp_good 190.9482689211145 diff_steps 0.339 n_good 113091
+   min after TEMP stored 195.04000854492188 recomp_good 195.04044080153108 diff_steps 0.177 n_good 209674
+ACM | sr: 2.0km at nadir -> 2.0km at nadir | dyn_nulls: 12 -> 0 | dyn_keys_only_a: ['input_dynamic_ancillary_SST_uncertainty_data'] | version_equal: True | scalars_changed: 11 | ds_only_b: [] ds_only_a: []
+CTP | sr: 10.0km at nadir -> 10.0km at nadir | dyn_nulls: 44 -> 0 | dyn_keys_only_a: ['input_ABI_L2_4_level_cloud_mask_data', 'input_dynamic_ancillary_NWP_surface_temperature_data'] | version_equal: True | scalars_changed: 6 | ds_only_b: [] ds_only_a: []
+   min before PRES stored 92.06993103027344 recomp_good 92.0723631605506 diff_steps 0.145 n_good 84521
+   min after PRES stored 91.23716735839844 recomp_good 91.23305264860392 diff_steps 0.245 n_good 85515
+DSI | sr: 10km at nadir -> 10.0km at nadir | dyn_nulls: 6 -> 0 | dyn_keys_only_a: [] | version_equal: True | scalars_changed: 23 | ds_only_b: [] ds_only_a: ['band']
+   min before CAPE stored 0.0 recomp_good 0.0 diff_steps 0.0 n_good 5830
+   min before KI stored -20.899463653564453 recomp_good -20.899498213548213 diff_steps 0.019 n_good 5830
+   min before LI stored -4.529624938964844 recomp_good -4.529981304192916 diff_steps 0.467 n_good 5830
+   min before SI stored -2.33382248878479 recomp_good -2.3339191114064306 diff_steps 0.181 n_good 5830
+   min before TT stored 26.51373291015625 recomp_good 26.51442581298761 diff_steps 0.441 n_good 5830
+   min after CAPE stored 0.0 recomp_good 0.0 diff_steps 0.0 n_good 1830
+   min after KI stored -7.019751071929932 recomp_good -7.020681854337454 diff_steps 0.508 n_good 1830
+   min after LI stored -3.6446712017059326 recomp_good -3.644889703253284 diff_steps 0.286 n_good 1830
+   min after SI stored -1.3559826612472534 recomp_good -1.3559636939316988 diff_steps 0.036 n_good 1830
+   min after TT stored 27.0629825592041 recomp_good 27.062984005198814 diff_steps 0.001 n_good 1830
+LVMP | sr: 10km at nadir -> 10.0km at nadir | dyn_nulls: 6 -> 0 | dyn_keys_only_a: [] | version_equal: True | scalars_changed: 4 | ds_only_b: [] ds_only_a: ['band']
+LVTP | sr: 10km at nadir -> 10.0km at nadir | dyn_nulls: 6 -> 0 | dyn_keys_only_a: [] | version_equal: True | scalars_changed: 4 | ds_only_b: [] ds_only_a: ['band']
+SST | sr: 2km at nadir -> 2.0km at nadir | dyn_nulls: 14 -> 0 | dyn_keys_only_a: ['input_ABI_L2_intermediate_product_cloud_mask_data_information_flag_data', 'input_dynamic_ancillary_SST_data', 'input_dynamic_ancillary_SST_uncertainty_data'] | version_equal: True | scalars_changed: 16 | ds_only_b: [] ds_only_a: []
+TPW | sr: 10km at nadir -> 10.0km at nadir | dyn_nulls: 6 -> 0 | dyn_keys_only_a: [] | version_equal: True | scalars_changed: 8 | ds_only_b: [] ds_only_a: ['band']
+   min before TPW stored 10.099812507629395 recomp_good 10.099200370721519 diff_steps 0.401 n_good 5830
+   min after TPW stored 10.973372459411621 recomp_good 10.97360983164981 diff_steps 0.156 n_good 1830
+
+CENSUS
+ACTP range_pixels_8k scalars 16 pct_tests 9 grids ['DQF', 'Phase', 'band', 'number_of_LZA_bounds', 'number_of_SZA_bounds', 'number_of_image_bounds']
+ADP range_pixels_8k scalars 22 pct_tests 16 grids ['Cloud', 'DQF', 'Dust', 'PQI1', 'PQI2', 'Smoke']
+AICE range_header_8k scalars 33 pct_tests 0 grids ['DQF', 'IceConc', 'Mask', 'PQI', 'Temp', 'band']
+AITA range_header_8k scalars 31 pct_tests 0 grids ['DQF', 'IceAge3', 'IceAge8', 'IceThickness', 'PQI', 'band']
+AOD range_header_8k scalars 31 pct_tests 0 grids ['AE1', 'AE2', 'AE_DQF', 'AOD', 'DQF', 'band']
+BRF range_pixels_8k scalars 46 pct_tests 0 grids ['BRF1', 'BRF2', 'BRF3', 'BRF5', 'BRF6', 'DQF']
+CMIP range_pixels_8k scalars 33 pct_tests 5 grids ['CMI', 'DQF', 'band', 'band_id', 'band_wavelength', 'number_of_image_bounds']
+COD range_header_8k scalars 35 pct_tests 0 grids ['COD', 'DQF', 'band', 'day_algorithm_solar_zenith_angle_bounds', 'day_retrieval_local_zenith_angle_bounds', 'day_solar_zenith_angle_bounds']
+CPS range_pixels_8k scalars 34 pct_tests 10 grids ['CPS', 'DQF', 'band', 'day_algorithm_solar_zenith_angle_bounds', 'day_retrieval_local_zenith_angle_bounds', 'day_solar_zenith_angle_bounds']
+DMW range_pixels_8k scalars 24 pct_tests 23 grids ['DQF', 'atmospheric_layer', 'atmospheric_layer_pressure', 'atmospheric_layer_pressure_bounds', 'band_id', 'band_wavelength']
+FSC range_pixels_8k scalars 21 pct_tests 0 grids ['DQF', 'FSC', 'band', 'number_of_LZA_bounds', 'number_of_SZA_bounds', 'number_of_image_bounds']
+LSA range_pixels_8k scalars 22 pct_tests 0 grids ['DQF', 'LSA', 'band', 'number_of_LZA_bounds', 'number_of_SZA_bounds', 'number_of_image_bounds']
+LST range_pixels_8k scalars 22 pct_tests 0 grids ['DQF', 'LST', 'PQI', 'band', 'number_of_LZA_bounds', 'number_of_SZA_bounds']
+MCMIP range_header_8k scalars 123 pct_tests 0 grids ['CMI_C01', 'CMI_C02', 'CMI_C03', 'CMI_C04', 'CMI_C05', 'CMI_C06']
+RadC range_pixels_8k scalars 34 pct_tests 5 grids ['DQF', 'Rad', 'a_h_NRTH', 'b_h_NRTH', 'band', 'band_id']
+SRB range_header_8k scalars 29 pct_tests 0 grids ['DQF', 'DSR', 'band', 'dsr_product_wavelength_bounds', 'number_of_LZA_bounds', 'number_of_SZA_bounds']
+
+RRQPEF Dec total files: 0 context: {'2026/300': {'count': 144}, '2026/320': {'count': 0}, '2026/334': {'count': 0}}

@@ -1,0 +1,2190 @@
+{
+ "MOD14": {
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MOD14&provider=LPCLOUD&page_size=25",
+  "hits": 2770862,
+  "n_sampled": 25,
+  "rows": [
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "2",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.330187,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "3",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.338233,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "4",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.285318,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "5",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.146253,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "6",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.117312,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "7",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.114589,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "8",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.150502,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "9",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.155623,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "10",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.158756,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "11",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.142741,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "12",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.206158,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "13",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.279345,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "14",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.149562,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "15",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.124287,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "16",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.118993,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "17",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.157035,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "18",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.120463,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "19",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.115902,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "20",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.167264,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "21",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.404802,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "22",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.415299,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "23",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.271409,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "24",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.337329,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "100",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "25",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.208355,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "99",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "50",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.125902,
+      "SizeUnit": "MB"
+     }
+    ]
+   }
+  ],
+  "good_plus_other_hist": {
+   "100": 25
+  },
+  "notprod_cloud_plus_other_hist": {
+   "100": 24,
+   "99": 1
+  },
+  "firepixels_present": 25,
+  "firepixels_range": [
+   0,
+   0
+  ],
+  "n_rows_with_firepixels_attr": 25
+ },
+ "MYD14": {
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MYD14&provider=LPCLOUD&page_size=25",
+  "hits": 2555015,
+  "n_sampled": 25,
+  "rows": [
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "2",
+     "QAPERCENTNOTPRODUCEDOTHER": "3",
+     "FIREPIXELS": "8",
+     "GRANULENUMBER": "2",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.265873,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "3",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "4",
+     "GRANULENUMBER": "3",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.165168,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "34",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "61",
+     "GRANULENUMBER": "4",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.30586,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "0",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "63",
+     "GRANULENUMBER": "5",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.167583,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "7",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "6",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.180876,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "64",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "7",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.245621,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "99",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "8",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.178387,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "99",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "9",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.322521,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "90",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "10",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.209448,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "61",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "11",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.31689,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "30",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "12",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.273736,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "16",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "13",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.259832,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "18",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "14",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.235987,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "18",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "15",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.284103,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "53",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "16",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.232702,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "78",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "10",
+     "GRANULENUMBER": "17",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.287064,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "86",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "52",
+     "GRANULENUMBER": "18",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.44319,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "90",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "19",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.438231,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "56",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "20",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.565729,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "34",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "5",
+     "GRANULENUMBER": "21",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.453252,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "3",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "15",
+     "GRANULENUMBER": "22",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.208834,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "32",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "1",
+     "GRANULENUMBER": "23",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.265323,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "4",
+     "QAPERCENTNOTPRODUCEDOTHER": "0",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "24",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.153315,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "1",
+     "QAPERCENTNOTPRODUCEDOTHER": "2",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "25",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.127337,
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "QAPERCENTGOODQUALITY": "100",
+     "QAPERCENTOTHERQUALITY": "0",
+     "QAPERCENTNOTPRODUCEDCLOUD": "32",
+     "QAPERCENTNOTPRODUCEDOTHER": "3",
+     "FIREPIXELS": "0",
+     "GRANULENUMBER": "26",
+     "PROCESSVERSION": "6.2.3",
+     "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+     "identifier_product_doi_authority": "http://dx.doi.org"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 0.165526,
+      "SizeUnit": "MB"
+     }
+    ]
+   }
+  ],
+  "good_plus_other_hist": {
+   "100": 25
+  },
+  "notprod_cloud_plus_other_hist": {
+   "5": 1,
+   "3": 3,
+   "34": 2,
+   "0": 1,
+   "7": 1,
+   "64": 1,
+   "99": 2,
+   "90": 2,
+   "61": 1,
+   "30": 1,
+   "16": 1,
+   "18": 2,
+   "53": 1,
+   "78": 1,
+   "86": 1,
+   "56": 1,
+   "32": 1,
+   "4": 1,
+   "35": 1
+  },
+  "firepixels_present": 25,
+  "firepixels_range": [
+   0,
+   63
+  ],
+  "n_rows_with_firepixels_attr": 25
+ },
+ "MOD35_L2": {
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MOD35_L2&provider=LAADS&page_size=25",
+  "hits": 2778125,
+  "n_sampled": 25,
+  "rows": [
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.42739963531494,
+      "SizeInBytes": 1496737,
+      "Checksum": {
+       "Value": "41dfc165c637a4404c4a535701989bc0",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "95.48",
+     "CloudCoverPct250m": "4.52",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.3340311050415,
+      "SizeInBytes": 1398833,
+      "Checksum": {
+       "Value": "86b321156bb5c372ed98dd008e676cba",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "45.05",
+     "CloudCoverPct250m": "54.95",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.59065437316895,
+      "SizeInBytes": 1667922,
+      "Checksum": {
+       "Value": "4f1e4d574a185afa97ed02301bb0cb3f",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "4.86",
+     "CloudCoverPct250m": "95.14",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.23742485046387,
+      "SizeInBytes": 1297534,
+      "Checksum": {
+       "Value": "630cb3c5e24f0cf0377d841995e78c45",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "100",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.12593269348145,
+      "SizeInBytes": 1180626,
+      "Checksum": {
+       "Value": "013404ef64d35c632886926cc483142f",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "100",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.66983699798584,
+      "SizeInBytes": 1750951,
+      "Checksum": {
+       "Value": "9e0601d2cc4697da767c719227dda216",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0.53",
+     "CloudCoverPct250m": "99.47",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.97814846038818,
+      "SizeInBytes": 2074239,
+      "Checksum": {
+       "Value": "26b67da00f109e314d55d427e6738732",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "100",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.01670360565186,
+      "SizeInBytes": 2114667,
+      "Checksum": {
+       "Value": "2bb61905ddefaf6d7328f375552e4edc",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "100",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.37734603881836,
+      "SizeInBytes": 1444252,
+      "Checksum": {
+       "Value": "c4a28a16f628c19f62cf07976b7543f9",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "4.26",
+     "CloudCoverPct250m": "95.74",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.1853494644165,
+      "SizeInBytes": 1242929,
+      "Checksum": {
+       "Value": "2991cd122e6baa02d1d361083e3102e9",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "95.28",
+     "CloudCoverPct250m": "4.72",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.29489040374756,
+      "SizeInBytes": 1357791,
+      "Checksum": {
+       "Value": "a3d29f182209797d22715b22f7a04df5",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "99.97",
+     "CloudCoverPct250m": "0.03",
+     "SuccessfulRetrievalPct": "32.71"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.32903575897217,
+      "SizeInBytes": 1393595,
+      "Checksum": {
+       "Value": "78ef0dc3b017c1c0eacc451844c2a6b3",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "96.34"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.30478668212891,
+      "SizeInBytes": 1368168,
+      "Checksum": {
+       "Value": "f8ecc1c262afc9d89f37d04748f9e6ea",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.19417572021484,
+      "SizeInBytes": 1252184,
+      "Checksum": {
+       "Value": "72218b3d72f41549b1ddc16d372dd2f0",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.20013618469238,
+      "SizeInBytes": 1258434,
+      "Checksum": {
+       "Value": "56b207e8c9019a445c0b2411912cebfa",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.21075534820557,
+      "SizeInBytes": 1269569,
+      "Checksum": {
+       "Value": "7895e0f2938730ae78b14aa30e8e2081",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.10302257537842,
+      "SizeInBytes": 1156603,
+      "Checksum": {
+       "Value": "a226fa035efefb6ec9e80b8450221d65",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.11977005004883,
+      "SizeInBytes": 1174164,
+      "Checksum": {
+       "Value": "d5208668cd830977b6c63fbca7cd9066",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.21274757385254,
+      "SizeInBytes": 1271658,
+      "Checksum": {
+       "Value": "71e9997fede7bbe84a3d5f97ede2b19c",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.40759372711182,
+      "SizeInBytes": 1475969,
+      "Checksum": {
+       "Value": "1d691aeb5a8a3587673329bd5633fd0f",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.40884399414062,
+      "SizeInBytes": 1477280,
+      "Checksum": {
+       "Value": "15ec8354262ef63dc3235b43aae64166",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "79.03",
+     "CloudCoverPct250m": "20.97",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.32040977478027,
+      "SizeInBytes": 1384550,
+      "Checksum": {
+       "Value": "0239b9d282e045c286db3ece50c4ea87",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "72.1",
+     "CloudCoverPct250m": "27.9",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.85168838500977,
+      "SizeInBytes": 1941636,
+      "Checksum": {
+       "Value": "dccd355681d9e0b9f725a4466d2a53b5",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "33.08",
+     "CloudCoverPct250m": "66.92",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.7144718170166,
+      "SizeInBytes": 1797754,
+      "Checksum": {
+       "Value": "733930ea4823374f4adf412e094acb91",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0.01",
+     "CloudCoverPct250m": "99.99",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.37379360198975,
+      "SizeInBytes": 1440527,
+      "Checksum": {
+       "Value": "fd8e43cacac1ec4d400c7fe718fe079f",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   }
+  ],
+  "clear_plus_cloud_minus_successful_hist": {
+   "-100.0": 9,
+   "0.0": 14,
+   "67.29": 1,
+   "-96.34": 1
+  },
+  "clear_plus_cloud_values_sample": [
+   0.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ]
+ },
+ "MYD35_L2": {
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MYD35_L2&provider=LAADS&page_size=25",
+  "hits": 2553364,
+  "n_sampled": 25,
+  "rows": [
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "96.57"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.47660160064697,
+      "SizeInBytes": 2596905,
+      "Checksum": {
+       "Value": "ce4e8c0158e748ff60856f7c56cdc600",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.97028827667236,
+      "SizeInBytes": 2065997,
+      "Checksum": {
+       "Value": "1071e8a362ed9e8192b8b2460414044c",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 3.02321243286133,
+      "SizeInBytes": 3170068,
+      "Checksum": {
+       "Value": "65904f7ad25e0661565b0ddfee27163a",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 1.64974212646484,
+      "SizeInBytes": 1729880,
+      "Checksum": {
+       "Value": "145d8c661207ec71ed9a230dad90e730",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.94103622436523,
+      "SizeInBytes": 3083900,
+      "Checksum": {
+       "Value": "94b8320d9842c47c5b74baef358d4e93",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 3.18718242645264,
+      "SizeInBytes": 3342003,
+      "Checksum": {
+       "Value": "8afcd089af2e5d4f665dc52de5cea1be",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.09395599365234,
+      "SizeInBytes": 2195672,
+      "Checksum": {
+       "Value": "4097a87c5c162d3131c5f3852e57a664",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.01697063446045,
+      "SizeInBytes": 2114947,
+      "Checksum": {
+       "Value": "56d087d228517d7ce674838b1a18d42f",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.1727237701416,
+      "SizeInBytes": 2278266,
+      "Checksum": {
+       "Value": "0c9959f79eaf71210f0819714bf39916",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "7.51",
+     "CloudCoverPct250m": "92.49",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 11.5656709671021,
+      "SizeInBytes": 12127485,
+      "Checksum": {
+       "Value": "14f7e5922a76772fdfe56a8b2af7b10d",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "43.93",
+     "CloudCoverPct250m": "56.07",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 13.7864274978638,
+      "SizeInBytes": 14456117,
+      "Checksum": {
+       "Value": "64cbe8185ac3c9123c8155c4abd62376",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "56.27",
+     "CloudCoverPct250m": "43.73",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 14.0820398330688,
+      "SizeInBytes": 14766089,
+      "Checksum": {
+       "Value": "242dc316aa08e3fc11ab606c50fd52fd",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "53.52",
+     "CloudCoverPct250m": "46.48",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 14.2913160324097,
+      "SizeInBytes": 14985531,
+      "Checksum": {
+       "Value": "a910ab290789d943e0f646c4973b9d30",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "46.65",
+     "CloudCoverPct250m": "53.35",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 14.2929992675781,
+      "SizeInBytes": 14987296,
+      "Checksum": {
+       "Value": "d9ab4a7405746038e65226470843d850",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "25.26",
+     "CloudCoverPct250m": "74.74",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 11.6196260452271,
+      "SizeInBytes": 12184061,
+      "Checksum": {
+       "Value": "b08140a016e517b4d7b6076b404051b6",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "7.5",
+     "CloudCoverPct250m": "92.5",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 11.0637817382812,
+      "SizeInBytes": 11601216,
+      "Checksum": {
+       "Value": "18339e828a999ca88d81612ba57d7ca1",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "12.79",
+     "CloudCoverPct250m": "87.21",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 11.8224067687988,
+      "SizeInBytes": 12396692,
+      "Checksum": {
+       "Value": "a0207a33da3c22a1bebf6860344a4275",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "20.99",
+     "CloudCoverPct250m": "79.01",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 11.7200174331665,
+      "SizeInBytes": 12289329,
+      "Checksum": {
+       "Value": "1cd20553999f70f4f4c082bbab6ccc51",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "16.8",
+     "CloudCoverPct250m": "83.2",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 11.4127311706543,
+      "SizeInBytes": 11967116,
+      "Checksum": {
+       "Value": "45f1a56f80a7a4948edf20e7e051944a",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 3.40458583831787,
+      "SizeInBytes": 3569967,
+      "Checksum": {
+       "Value": "42e6e385f135350af07c996d6475513e",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.42237377166748,
+      "SizeInBytes": 2540043,
+      "Checksum": {
+       "Value": "c2014b90ec115075bfe8815aa314442b",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 3.11227989196777,
+      "SizeInBytes": 3263462,
+      "Checksum": {
+       "Value": "5188b6a12ed760237b8d56e65152e782",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "100"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.97172164916992,
+      "SizeInBytes": 3116076,
+      "Checksum": {
+       "Value": "4f0fc864ba880f9827f53e46256cb75d",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "97.54"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.53791618347168,
+      "SizeInBytes": 2661198,
+      "Checksum": {
+       "Value": "1ae12f76d4c22724350efa7e01f8e377",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   },
+   {
+    "ur": null,
+    "attrs": {
+     "ClearPct250m": "0",
+     "CloudCoverPct250m": "0",
+     "SuccessfulRetrievalPct": "96.9"
+    },
+    "checksum": [
+     {
+      "Name": "Not provided",
+      "Size": 2.72992134094238,
+      "SizeInBytes": 2862530,
+      "Checksum": {
+       "Value": "eac168c44d87dab7bedaa7b6cfa766f1",
+       "Algorithm": "MD5"
+      },
+      "SizeUnit": "MB"
+     }
+    ]
+   }
+  ],
+  "clear_plus_cloud_minus_successful_hist": {
+   "-96.57": 1,
+   "-100.0": 12,
+   "0.0": 10,
+   "-97.54": 1,
+   "-96.9": 1
+  },
+  "clear_plus_cloud_values_sample": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

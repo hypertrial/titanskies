@@ -1,0 +1,381 @@
+PROVENANCE (not part of verbatim excerpt): GOES-R ABI ATBD for Fire/Hot Spot Characterization, Enterprise Version 2.7, October 2020 (31-Oct-2020 file; PDF CreationDate 2020-11-06; 73 pages).
+URL: https://www.star.nesdis.noaa.gov/goesr/documents/ATBDs/Enterprise/ATBD_Enterprise_Fire_Hot_Spot_v2.7_2020-10-31.pdf
+Retrieved 2026-12-19. Method: pdftotext -layout; full text atbd-enterprise-fire-v2.7.txt alongside.
+NEGATIVE SEARCH in ATBD text: minimum_fire_radiative_power, valid_range, 200000, 50000, outlier, '75 MW' do not occur. ATBD defines per-pixel FRP only; no file-summary minimum/mean/maximum definitions (PUG/framework content). Verbatim FRP/background sections below.
+================================================================
+
+--- [A] 3.4.2.5 background statistics (printed pp.23-24) lines 1276-1370 ---
+3.4.2.5        Determine background condition statistics
+Once the initial quality and cloud tests have been passed, the algorithm calculated background
+statistics. Background statistics are updated along a given scan line; the calculation is skipped if
+the background statistics were calculated for the previous element. The background for a given
+pixel is defined by a dynamic window centered on the pixel being considered. The window
+expands in size until at least 20% of the pixels within the window are free of clouds and anomalous
+hot spots. When the pixel of interest is near a boundary and the window expands beyond the image
+domain, the out of bounds pixels will never be valid pixels, but still count towards the size of the
+background window. The window size may become quite large; the window expands as a square
+with each iteration including an additional 5 lines and 5 elements in each direction for a maximum
+of 10 iterations (for a maximum of 111 x 111 pixels). If it reaches the maximum number of
+iterations without finding 20% cloud and anomalous hot-spot free pixels, then further fire
+processing is aborted for the pixel, the fire mask code set to 170, and processing moves on to the
+next pixel. For the purpose of background window calculations, valid pixels are defined as land
+pixels (as defined by the ancillary land-type data) and are subjected to rudimentary tests for warm
+pixels and clouds by screening for cold or reflective pixels. The warm pixel screening prevents
+pixels with a Channel 7 temperature warmer than 310 K (plus 25 * cos[solar zenith angle] during
+the day) from being included in the background statistics. The cold pixels threshold is a Channel
+7 or 14 temperature less than 270 K. The reflective pixel threshold is a visible brightness value
+less than 1 or an Albedo greater 0.38. Visible brightness is defined as an integer of the square root
+of the channel 2 reflectivity multiplied by 255 (similar to a legacy calibration). The albedo is
+defined as the channel 2 reflectance factor divided by the cosine of the solar zenith angle. Since
+the background window may become large, an offset – the lesser amount between 5 and the
+number         of        times       the       background        window          was       expanded
+(Number_Passes_In_Background_Statistics in Table 3.6) divided by three – is applied to take
+window size into consideration.
+
+
+                                                       23
+Several statistics are calculated within the background window once the window has expanded
+enough such that 20% of the pixels within the window are valid, cloud-free, land pixels. These
+statistics include the mean, variance, and standard deviation of channel 7 (3.9 µm) brightness
+temperature, channel 14 (11.2 µm) brightness temperature, brightness temperature difference of
+channel 7 minus channel 14, and visible brightness value. Additionally, the “histogram approach”
+is calculated on the channel 7 (3.9 µm) brightness temperature, channel 14 (11.2 µm) brightness
+temperature, brightness temperature difference of channel 7 minus channel 14. The “histogram
+approach” refers to a technique where integer values of temperature (or brightness) is converted
+into histograms bins. The bin with the highest frequency of channel 7 minus channel 14
+temperature difference, along with the two closest neighbors, are used to determine a mean
+temperature (or brightness value), variance, and standard deviation. The traditionally calculated
+channel 7 standard deviation is compared against the channel 7 “histogram approach” standard
+deviation and whichever technique found the lower standard deviation becomes then the technique
+used to define the mean channel 7 background temperature, mean channel 14 background
+temperature, and mean visible brightness value.
+
+The background statistics calculate 26 different quantities for each pixel examined. Table 3.6 lists
+those quantities and associated symbols for reference in ensuing sections.
+
+Table 3.6      Background Statistics Calculated
+    Symbol                                   Definition
+    Temp4_Bkg_Mean                           The mean background Channel 7 (3.9 µm)
+                                             brightness temperature (K)
+    Temp11_Bkg_Mean                          The mean background Channel 14 (11.2 µm)
+                                             brightness temperature (K)
+    Vis_Mean_Bkg                             The mean background visible brightness value
+                                             (8-bit).
+    Temp4_Bkg_StdDev                         The standard deviation of the computed
+                                             background Channel 7 (3.9 µm) brightness
+                                             temperature
+    Temp11_Bkg_StdDev                        The standard deviation of the computed
+                                             background Channel 14 (11.2 µm) brightness
+                                             temperature
+    Vis_Bkg_Histogram_StdDev                 The standard deviation of the computed
+                                             background visible brightness value (8-bit).
+                                             (Used only for development debugging)
+    Histogram_Bin_Largest_Count              The mean background visible brightness value,
+                                             determined using a histogram technique (8-bit).
+    Number_Passes_In_Bkg_Statistics          The number of window enlargements (loops)
+                                             needed to determine background values.
+    Sum_Of_Values_Comp_Bkg_Temp              The sum of all cloud/fire-cleared Channel 7 (3.9
+    4                                        µm) brightness temperature values in the
+                                             background window. (K)
+
+
+
+                                                24
+Sum_Of_Values_Comp_Bkg_Temp   The sum of all cloud/fire-cleared Channel 14
+11                            (11.2 µm) brightness temperature values in the
+                              background window. (K)
+Idx_Cld_Bkg                   The number of cloud/fire-cleared input values
+                              used to compute the background statistics
+Bkg_Count_Idx                 The percent of the total number of background
+                              window values that were usable. (Used only for
+                              development debugging)
+Temp4_Bkg_Histogram           The mean background Channel 7 (3.9 µm)
+                              brightness temperature value determined from a
+                              Channel 7 minus Channel 14 (3.9 µm minus
+                              11.2 µm) difference histogram approach. (K)
+Temp11_Bkg_Histogram          The mean background Channel 14 (11.2 µm)
+                              brightness temperature value determined from a
+                              Channel 7 minus Channel 14 (3.9 µm minus
+                              11.2 µm) difference histogram approach. (K)
+Temp4_Bkg_Histogram_StdDev    The standard deviation of the background
+                              Channel 7 (3.9 µm) brightness temperature value
+                              determined from a Channel 7 minus Channel 14
+
+--- [B] 3.4.2.10 Dozier + FRPDEF/FRPMIR (printed pp.31-36) lines 1697-1960 ---
+3.4.2.10         Sub-pixel characterization: Dozier
+
+
+
+
+                                                   31
+Both the current MODIS and GOES fire algorithms utilize the 4 µm and 11 µm infrared bands in
+dynamic, multispectral thresholding contextual algorithms to locate and characterize sub-pixel hot
+spots. Once a fire is identified, a modified Dozier method (Dozier, 1981) is used to determine
+instantaneous estimates of sub-pixel fire size and temperature. Fire radiative power (FRP) can be
+derived from the Dozier fire size and temperature estimates or directly from the observed middle
+infrared (MIR) radiances (Wooster et al., 2003; Roberts et al., 2005). The Dozier technique
+remains the only way to simultaneously solve for fire size and temperature, a technique does not
+exist to simultaneously derive accurate fire size and temperature solutions from FRP alone. These
+two methods used to characterize sub-pixel fires are outlined in the following sections.
+
+An explanation of the terms for a modified version of the Dozier equations is provided in Table
+3.7 with the acronyms and terms described in Table 3.8. Term A is the ABI total adjusted radiance
+in the 3.9 µm and 11.2 µm bands, respectively. Term B represents the proportion of the total
+radiance due to the sub-pixel fire at temperature Tt. Term C is the proportion of the total radiance
+due to the background non-fire portion of the pixel at Tb (here Tb is equivalent to Tbc as defined
+in Table 3.4). Notice that the adjusted radiance in Term A takes into account solar reflectance
+contribution to the 3.9 µm total observed radiance as well as atmospheric and emissivity
+corrections. Instantaneous estimates of sub-pixel fire size and temperature are determined by
+solving the modified Dozier equations using numerical methods. The bisection technique is used
+to hone in on the solution that is used as an initial condition for a Newton’s Method technique that
+converges on the final fire size and temperature solution (Prins and Menzel, 1992; 1994). The
+bisection technique begins by defining bounds on fire proportions of solutions of 1.0 and 0.000001;
+the system of equations can be solved for fire temperature in the Channel 7 and in the Channel 14
+equations. A possible fire proportion solution is tested against the upper and lower bounds; a fire
+temperature solution using the Channel 7 equation and a fire temperature solution is found using
+the Channel 14 equations. Next, and intermediary fire proportion is defined as below.
+
+                             
+                             
+                                                    
+                                                                          LOG10   plower   
+      p intermediary = 10
+                              LOG10
+                                       p      +  LOG10
+                                         lower            
+                                                                p     −
+                                                                      
+                                                                upper          2
+                                                                                                 
+                                                                                                      (3.1)
+                                                   
+                                                                                                 
+
+
+The difference between the Channel 7 fire temperature solution and the Channel 14 fire
+temperature solution needs to be calculated for the intermediary solution. The sign of the fire
+temperature solution difference of the intermediary fire temperature solution should match the sign
+of the fire temperature solution difference of either the upper or lower bound fire temperature
+solutions difference; the intermediary solution replaces the bound that has the matching sign. The
+bisection technique continues for 15 iterations. The final intermediary bisection method fire
+proportion and fire temperature solutions are used as the initial condition in the Newton Method
+technique to find a more precise solution. The Newton Method uses intermediary fire proportion
+and fire temperature solutions to solve for the equations shown in Table 3.7. Once the Newton
+solutions resolve a value of B + C is within 10-20 (radiance units) of A for both Channels 7 and 14,
+then the solution is recorded and the loop is exited; if a solution cannot be found, the pixel may
+still be a fire and a negative value is recorded for fire temperature act as a flag indicating it did not
+pass the tests necessary to be categorized as a “processed” fire category detection.
+
+
+
+
+                                                     32
+Table 3.7        Terms of the modified Dozier equations
+                                         Modified Dozier equations
+                                           A = B + C
+                              A                              B                         C
+                          L3.9(T3.9)                    p L3.9(Tt)              (1-p)L3.9(Tb)
+                         L11.2(T11.2)                   p L11.2(Tt)             (1-p)L11.2(Tb)
+
+
+Table 3.8        Definition of terms in modified Dozier equations
+                                       Modified Dozier equation terms
+    Term        Definition
+                Radiance calculated by integrating the product of the Planck function and the response function
+     Lx(Tx)
+                for each spectral band x
+      L3.9      3.9 μm (Channel 7) adjusted radiance
+      L11.2     11.2 μm (Channel 14) adjusted radiance
+       p        Proportion of pixel on fire
+      1-p       Proportion of pixel not on fire
+      T3.9      3.9 μm (Channel 7) adjusted brightness temperature
+      T11.2     11.2 μm (Channel 14) adjusted brightness temperature
+       Tb       Background/non-fire brightness temperature
+       Tt       Average instantaneous target temperature of sub-pixel fire
+
+The heat of combustion specifies the amount of chemical energy liberated through the process of
+combustion. Burning a known mass of a known substance will release a known amount of heat as
+defined by the heat of combustion, and this amount of heat release is correlated to the total
+measureable fire radiative energy (FRE). FRE is the time integral of fire radiative power (FRP).
+The typical unit of FRE is Joules and FRP is given in Watts (J/s) or more commonly Megawatts
+(1 MW = 106 W). FRP provides another way to characterize sub-pixel fires. Furthermore, there
+is a correlation between the total FRE and PM 2.5 concentrations and other emissions.
+
+Fire radiative energy (FRE) and FRP are by definition related to the temperature and size of a fire
+and rely on the same 3.9 µm (Channel 7) and 11.2 µm (Channel 14) data as the Dozier method.
+Equation 3.2 provides the definition of FRPDEF and the terms of the equation are defined in Table
+3.9.
+
+                                                              n
+                                  FRPDEF = A pixel     εσ ∑ pk T4k                    (3.2)
+                                                             k =1
+
+
+Table 3.9        Legend for terms used in FRPDEF equation
+                                       Terms used in FRPDEF equation
+      Term        Definition
+       Apixel     Area of pixel
+        ε         Emissivity of the fire (typically assumed to be 1)
+        σ         Stefan – Boltzmann constant [5.67 x 10-8 Wm-2K4]
+
+
+
+                                                        33
+                Instantaneous sub-component area on fire within the pixel where the number of sub-
+        pk
+                components ranges from 1 to n
+                Instantaneous temperature of the sub-component area on fire within the pixel where the
+        Tk
+                number of sub-components ranges from 1 to n
+
+FRPDEF can be simplified and estimated by utilizing the instantaneous estimates of total fire size
+and average temperature calculated from the Dozier equations. FRP can also be approximated
+from the middle infrared radiance (MIR) method. The FRPMIR approximation relies on Planck’s
+Radiation Law and the Stepfan-Bolzmann Law. Planck’s Law specifies that component of spectral
+radiance emitted due to the fire can be approximated by Equation 3.3
+
+                             L f, MIR = ε B(λ, T ) ≈ ε a T 4                   (3.3)
+
+However, spectral radiance can be approximated by an aTx relationship for only a limited range of
+temperatures and wavelengths before the a and x approximations breakdown. For wavelengths
+near 4 μm and for temperatures in the 600 K – 1400 K range, the constant a takes the value of 3.0
+x 10-9 [Wm-2sr-1μm-1K-4] (note that this value is instrument specific and that it utilizes radiances in
+wavelength units rather than the more common wavenumber units) and the x term is to the power
+of 4. This approximation allows the MIR spectral radiance term, Lf,MIR to take the same form as
+the Stepfan-Boltzmann Law (E=εσT4) and allows for a simplification resulting in the FRPMIR,
+Equation 3.4. LMIR is the radiance observed at 3.9 μm, LB,MIR is the background radiance at 3.9 μm,
+and a is the same a constant from Equation 3.2.
+                                A pixel
+                     FRPMIR = 
+                                           σ  (                  )
+                                      a        L MIR − L B,MIR                        (3.4)
+                                             
+
+This approximation is only valid for 600 K < T < 1400 K and fires are assumed to emit as gray-
+bodies. Since FRPMIR is calculated without solving for the fire temperature, it is computationally
+less intensive. The principle difference between FRPDEF and FRPMIR is that without solving for
+the fire temperature the errors associated with the temperature dependency of FRPMIR are
+indeterminate. Both FRPDEF and the Dozier technique require accurate background estimates.
+FRPMIR requires only the 3.9 μm background measurements which can be computationally
+advantageous in that only one Channel is required, however using a multi-Channel approach as
+the Dozier method uses may provide a better background estimate due to its utilization of a longer
+wavelength IR window Channel that is that is less sensitive to sub-pixel fires, but multi-Channel
+methods have the disadvantage of added complexity. In the range of temperatures and sizes where
+the Dozier method is known to perform well, the two methods agree well.
+
+There are a number of assumptions made in deriving the Dozier estimates and FRP. First of all
+the output from the equations is no better than the input ABI data. The technique assumes well-
+calibrated ABI Channels 2, 7, 14, and 15 that meet current specifications for NedT, co-registration,
+diffraction, earth location, saturation, etc. It also assumes that sub-pixel detector saturations are
+flagged and available for application in near real time. If this information is not available, sub-
+pixel characterization is suspect for both saturated and non-saturated fire pixels. The accuracy of
+the NCEP TPW is expected to be equal to or better than current 6-hourly forecasts. The algorithm
+requires access to a high quality dynamic surface emissivity database. The algorithm assumes that
+
+
+                                                    34
+ABI observed radiances are determined by the fire and non-fire portion of the pixel and are only
+affected by and adjusted for surface emissivity, water vapor attenuation, semi-transparent
+clouds/smoke, diffraction, and solar reflectivity (3.9 µm band – Channel 7 – only). Each of the
+above “attenuation” (except clouds/smoke) properties are assumed the same for the fire pixel and
+background conditions
+
+Once the 3.9 µm (Channel 7) observed background radiance is corrected for emissivity, water
+vapor attenuation, and semi-transparent clouds, the remaining difference with the 11.2 µm
+(Channel 14) band background radiance is assumed to be due to solar reflectivity. The algorithm
+assumes that the sub-pixel fire acts as a whole and the results reflect instantaneous estimates of
+sub-pixel average fire size and temperature.
+
+All pixels that have not been eliminated via all the previously described test and remain as potential
+fire pixel are run through the Dozier method to determine instantaneous estimates of sub-pixel fire
+size and temperature for all non-saturated, non-cloudy potential fire pixels using the Dozier
+method (1981).
+
+Before running the Dozier method, the pixels where sun glint may be possible are flagged with a
+value of “8” which will be used in Part II for fire confidence category determination. The
+algorithm will run the “last chance” fire tests if certain conditions within the Dozier calculations
+are met. One specific error that triggers the “last chance” fire tests is if one of the intermediary
+fire solutions fails in the bisection technique portion of the Dozier technique because there is no
+sign difference between the intermediary solution and the upper and lower solution bounds. If
+during the Newton Method portion of the code finds a fire temperature solution less than zero, the
+Newton Method is stopped and the pixel is subjected to the “last chance” test. Another condition
+that will trigger the “last chance” fire tests is if the final fire temperature solution is less than 400
+K and the pixel is in a potential glint region (i.e. the flag code used by Part II for fire confidence
+category had been set to a value of “8” before the Dozier method began; pixel albedo is greater
+than 0.25, or the difference between the pixel albedo and the background albedo is greater than
+0.070). If the flag code used by Part II for fire confidence category classification had been set to
+“8” and the fire temperature solution is greater than 400 K, then the flag code for the Part II fire
+confidence category determination is set to a value of “9”. If the pixel is not in a potential glint
+region and the fire temperature solution is less than 400 K, then a flag code of “6” is assigned.
+
+If the prior tests have been passed, the area of the pixel in square kilometers is calculated. In
+principle the area of the pixel is calculated by finding the lengths of the sides of the pixel using the
+great circle equation and treating it as a rectangle by finding the average length of the vertical and
+horizontal sides. However, the great circle distance algorithm used by the framework, which is
+the arccosine formulation of the great circle distance equation and is used by the fires algorithm,
+can cause an incorrect distance to be determined for small distances due to the precision of the
+central angle (which is stored in a single precision variable). To counteract this, the code makes
+the box 4x4 by adjusting the corners +/-2 from the given pixel line and element. After the great
+circle distances are calculated, they are divided by 4 prior to averaging the two sets of legs to find
+the area. The area is returned in square kilometers. To create the box the line and element of the
+pixel is used as the center of a 4x4 box, the corners calculated by adding and subtracting 2. Those
+latitudes and longitudes are then used with the great circle equation to calculate distances in meters,
+
+
+
+                                                   35
+which are then averaged between the top and bottom and the left and right to create a rectangle
+that approximates the 4x4 box, the sides of which are then divided by 4 prior to calculating the
+area.
+
+3.4.2.11        Last chance fire tests
+The subset of the potential fire pixels that were eliminated by one of several tests described in
+previous sections have a “last chance” to become a fire pixel. The pixels that reach these
+calculations either did not meet the criteria necessary for them be subjected to the fire size and
+temperature calculation test, or during those tests these pixels failed to produce a valid fire
+temperature solution. If the following “last chance” test is true, the pixel is considered a possible
+fire pixel and is assigned a subpixel size of zero. If the pixel passes this test but the fire temperature
+is between the minimum allowable fire temperature (400 K) and the hottest surface temperature
+(350 K) it may be a smoldering fire and the fire temperature is negated and size set to zero. If the
+fire temperature does not fall in that range it is set to -999.
+
+        •    T3.9 - Tb3.9 ≥ Std. Dev. (Tb3.9) test AND T11.2 - Tb11.2 ≥ -20 K
+                                 OR
+            [ Refl – Reflb ≥ Std. Dev. (Reflb) max value test
+                                  AND
+            pass along scan-line radiance test]
+                 If above test is TRUE:
+                 Set subpixel fire size to zero.
+                 If 350 K < fire temperature <= 400 K, multiply fire temperature by -1, else set fire
+                 temperature to -999.
+
+The terms were defined in Table 3.4 and the contextual tests were described in Section 3.4.2.6.
+
+After the “last chance” fire tests, the pixel area is tested to as to whether it is greater than 4 km2.
+This test is also applied to possible fire pixels that did not go through the “last chance” tests, having
+jumped here from Section 3.4.2.4. If pixels have jumped here from Section 3.4.2.4, their
+associated pixel area is still the initialization value, -9. If the pixel area is less than 4 km2, it is
+recalculated using the procedure outlined in 3.4.2.10 and tested to see if it is less than 0. If it is
+less than zero, the fire mask code is set to 188 and the algorithm cycles to the next pixel. If it is
+greater than or equal to zero, the algorithm proceeds. This allows the algorithm to assign pixel
+area to all fire pixels proceeding to the end of Part I. Pixel area is calculated using Heron’s Formula
+for the area of a parallelogram.
+
+3.4.2.12        Sub-pixel characterization: FRP
+The algorithm computes fire radiative power (FRP) using Equation 3.4 for all non-saturated, non-
+cloudy, non-low possibility potential fire pixels that have a Number_Passes_Bkg_Statistics (Table
+3.6) of 10 or fewer. Put another way, if the fire has Fire Mask codes 11, 12, or 15, it has no
+reported FRP, and if the Number_Passes_Bkg_Statistics is greater than 10, it has no reported FRP.
+
+--- [C] 3.4.2.12 FRP gate + -9/-99 (printed p.36) lines 1956-1966 ---
+3.4.2.12        Sub-pixel characterization: FRP
+The algorithm computes fire radiative power (FRP) using Equation 3.4 for all non-saturated, non-
+cloudy, non-low possibility potential fire pixels that have a Number_Passes_Bkg_Statistics (Table
+3.6) of 10 or fewer. Put another way, if the fire has Fire Mask codes 11, 12, or 15, it has no
+reported FRP, and if the Number_Passes_Bkg_Statistics is greater than 10, it has no reported FRP.
+
+For fire pixels with no FRP calculated, FRP is set equal to -9. FRP is initialized to -99, which
+differentiates non-fire pixels and fire pixels without an FRP.
+
+
+                                                   36

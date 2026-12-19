@@ -1,0 +1,172 @@
+[
+ {
+  "label": "sourcecoop-xcheck-2025",
+  "bucket": "noaa-goes18",
+  "key": "ABI-L2-FDCC/2025/007/00/OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250070004114.nc",
+  "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2025/007/00/OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250070004114.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250070004114.nc",
+  "size": 233870,
+  "sha256": "121835c2897995c667325b4844f695f4b1d4bdcb77f1985ddb1dbb030c1f1ff3",
+  "status": "already-present"
+ },
+ {
+  "label": "current2026",
+  "bucket": "noaa-goes18",
+  "key": "ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450936197_e20261450938571_c20261450939161.nc",
+  "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450936197_e20261450938571_c20261450939161.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20261450936197_e20261450938571_c20261450939161.nc",
+  "size": 249336,
+  "sha256": "d71fcf3a7c4d1bce5aa40e46c0e14f0fc44a4b1858138b71c85ed2e348c481b8",
+  "status": "already-present"
+ },
+ {
+  "label": "current2026-control",
+  "bucket": "noaa-goes19",
+  "key": "ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+  "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+  "size": 480822,
+  "sha256": "63b8c63e315f15def5ba14592ec51e400de6d2cc161908edf168e4a587bdeb01",
+  "status": "already-present"
+ },
+ {
+  "label": "g16-substitute-2025",
+  "bucket": "noaa-goes16",
+  "key": "ABI-L2-FDCC/2025/007/09/OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250070939162.nc",
+  "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCC/2025/007/09/OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250070939162.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250070939162.nc",
+  "size": 401528,
+  "sha256": "6ed558679c7889f98c9cb6c9ff7a848d170b7d2a826bac7c028ae6084ecd1e69",
+  "status": "already-present"
+ },
+ {
+  "label": "era2021",
+  "bucket": "noaa-goes16",
+  "key": "ABI-L2-FDCC/2021/152/09/OR_ABI-L2-FDCC-M6_G16_s20211520936162_e20211520938535_c20211520939143.nc",
+  "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCC/2021/152/09/OR_ABI-L2-FDCC-M6_G16_s20211520936162_e20211520938535_c20211520939143.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G16_s20211520936162_e20211520938535_c20211520939143.nc",
+  "size": 729683,
+  "sha256": "13877d5e784517e1d62bc8d562e3a53927b804fc2ecdbbc4fa07e540db5d2a2f",
+  "status": "already-present"
+ },
+ {
+  "label": "era2021",
+  "bucket": "noaa-goes17",
+  "key": "ABI-L2-FDCC/2021/152/09/OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211520939100.nc",
+  "url": "https://noaa-goes17.s3.amazonaws.com/ABI-L2-FDCC/2021/152/09/OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211520939100.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211520939100.nc",
+  "size": 419243,
+  "sha256": "7ee51c8a668cfd508cf7a1ed35e93be7f267f8b0ecfe9bac22320b3d44d814d6",
+  "status": "already-present"
+ },
+ {
+  "label": "era2019",
+  "bucket": "noaa-goes16",
+  "key": "ABI-L2-FDCC/2019/152/09/OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191520939477.nc",
+  "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCC/2019/152/09/OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191520939477.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191520939477.nc",
+  "size": 706183,
+  "sha256": "a8c136b5cf1fc2f94ff18246e1c9399a0de038426e4e620ae91c60241e1d511e",
+  "status": "already-present"
+ },
+ {
+  "label": "era2019",
+  "bucket": "noaa-goes17",
+  "key": "ABI-L2-FDCC/2019/152/09/OR_ABI-L2-FDCC-M6_G17_s20191520936196_e20191520938569_c20191520939121.nc",
+  "url": "https://noaa-goes17.s3.amazonaws.com/ABI-L2-FDCC/2019/152/09/OR_ABI-L2-FDCC-M6_G17_s20191520936196_e20191520938569_c20191520939121.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G17_s20191520936196_e20191520938569_c20191520939121.nc",
+  "size": 412795,
+  "sha256": "aeb567fe741db181781a1587a8e1b09e4784bebc90a605778c4c5d0f88ae907d",
+  "status": "already-present"
+ },
+ {
+  "label": "current2026-fdcf",
+  "bucket": "noaa-goes18",
+  "key": "ABI-L2-FDCF/2026/145/09/OR_ABI-L2-FDCF-M6_G18_s20261450930232_e20261450939540_c20261450940062.nc",
+  "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCF/2026/145/09/OR_ABI-L2-FDCF-M6_G18_s20261450930232_e20261450939540_c20261450940062.nc",
+  "file": "OR_ABI-L2-FDCF-M6_G18_s20261450930232_e20261450939540_c20261450940062.nc",
+  "size": 1113781,
+  "sha256": "3b342f46926394c6dc5ee2c8861237d729197a930892652856d0ffae81ef5843",
+  "status": "already-present"
+ },
+ {
+  "label": "current2026-fdcf",
+  "bucket": "noaa-goes19",
+  "key": "ABI-L2-FDCF/2026/145/09/OR_ABI-L2-FDCF-M6_G19_s20261450930218_e20261450939526_c20261450940040.nc",
+  "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FDCF/2026/145/09/OR_ABI-L2-FDCF-M6_G19_s20261450930218_e20261450939526_c20261450940040.nc",
+  "file": "OR_ABI-L2-FDCF-M6_G19_s20261450930218_e20261450939526_c20261450940040.nc",
+  "size": 1879172,
+  "sha256": "67f6fdfa83dc8105ba7ffae3d4dca6d8857bacccc202e7dd26ebbfc3ed14e853",
+  "status": "already-present"
+ },
+ {
+  "label": "g16-fdcf-substitute-2025",
+  "bucket": "noaa-goes16",
+  "key": "ABI-L2-FDCF/2025/007/09/OR_ABI-L2-FDCF-M6_G16_s20250070930205_e20250070939513_c20250070940025.nc",
+  "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCF/2025/007/09/OR_ABI-L2-FDCF-M6_G16_s20250070930205_e20250070939513_c20250070940025.nc",
+  "file": "OR_ABI-L2-FDCF-M6_G16_s20250070930205_e20250070939513_c20250070940025.nc",
+  "size": 1805333,
+  "sha256": "a2a80b43a156cea77a35834fd7df31777caa84719f34db5fddb02f44266fa8dd",
+  "status": "already-present"
+ },
+ {
+  "label": "supplemental-g18fdcc2026-adjacent",
+  "bucket": "noaa-goes18",
+  "key": "ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450941198_e20261450943571_c20261450944197.nc",
+  "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450941198_e20261450943571_c20261450944197.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20261450941198_e20261450943571_c20261450944197.nc",
+  "size": 249178,
+  "sha256": "32fbe33074c65cf5bf89b6c312d7c46add9032a7015563411231d080ce4264ca",
+  "status": "already-present"
+ },
+ {
+  "label": "supplemental-g18fdcc2026-adjacent",
+  "bucket": "noaa-goes18",
+  "key": "ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450946198_e20261450948571_c20261450949145.nc",
+  "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2026/145/09/OR_ABI-L2-FDCC-M6_G18_s20261450946198_e20261450948571_c20261450949145.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20261450946198_e20261450948571_c20261450949145.nc",
+  "size": 249336,
+  "sha256": "b7dbabd9bc5e4a5d2691dd8ca6e86ecd07e5bcd821969c493095f7da45f263d6",
+  "status": "already-present"
+ },
+ {
+  "label": "supplemental-g16fdcc2025-adjacent",
+  "bucket": "noaa-goes16",
+  "key": "ABI-L2-FDCC/2025/007/09/OR_ABI-L2-FDCC-M6_G16_s20250070941170_e20250070943543_c20250070944120.nc",
+  "url": "https://noaa-goes16.s3.amazonaws.com/ABI-L2-FDCC/2025/007/09/OR_ABI-L2-FDCC-M6_G16_s20250070941170_e20250070943543_c20250070944120.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G16_s20250070941170_e20250070943543_c20250070944120.nc",
+  "size": 401749,
+  "sha256": "9d2ac2399c956bc5b85f32b3239af27ddface888b590687bf44af908c7baa328",
+  "status": "already-present"
+ },
+ {
+  "label": "supplemental-g17-2021-daytime",
+  "bucket": "noaa-goes17",
+  "key": "ABI-L2-FDCC/2021/152/19/OR_ABI-L2-FDCC-M6_G17_s20211521936177_e20211521938550_c20211521939107.nc",
+  "url": "https://noaa-goes17.s3.amazonaws.com/ABI-L2-FDCC/2021/152/19/OR_ABI-L2-FDCC-M6_G17_s20211521936177_e20211521938550_c20211521939107.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G17_s20211521936177_e20211521938550_c20211521939107.nc",
+  "size": 421987,
+  "sha256": "a9e8292d4a2bff498f466a08bca10b50cbab118589c5c42a3c1b5296d8b4e53d",
+  "status": "already-present"
+ },
+ {
+  "label": "supplemental-g17-2019-daytime",
+  "bucket": "noaa-goes17",
+  "key": "ABI-L2-FDCC/2019/152/19/OR_ABI-L2-FDCC-M6_G17_s20191521936196_e20191521938569_c20191521939125.nc",
+  "url": "https://noaa-goes17.s3.amazonaws.com/ABI-L2-FDCC/2019/152/19/OR_ABI-L2-FDCC-M6_G17_s20191521936196_e20191521938569_c20191521939125.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G17_s20191521936196_e20191521938569_c20191521939125.nc",
+  "size": 449552,
+  "sha256": "3af341d77cf33ad9cd7bcc6ff97d200eb1a832e9c66003eb680d3b15b20e9465",
+  "status": "already-present"
+ },
+ {
+  "label": "supplemental-g18fdcc2026-afternoon",
+  "bucket": "noaa-goes18",
+  "key": "ABI-L2-FDCC/2026/145/19/OR_ABI-L2-FDCC-M6_G18_s20261451936170_e20261451938543_c20261451939144.nc",
+  "url": "https://noaa-goes18.s3.amazonaws.com/ABI-L2-FDCC/2026/145/19/OR_ABI-L2-FDCC-M6_G18_s20261451936170_e20261451938543_c20261451939144.nc",
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20261451936170_e20261451938543_c20261451939144.nc",
+  "size": 247377,
+  "sha256": "a834994a95fbf065de710fef557ddd8084fa3a15b2eba6367fb96a9a6c625115",
+  "status": "downloaded"
+ }
+]

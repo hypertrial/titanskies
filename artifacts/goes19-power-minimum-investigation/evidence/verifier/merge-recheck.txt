@@ -1,0 +1,2 @@
+deduplicated 3404 duplicate keys from overlapping chunk ranges
+merged 13 reports -> 26125 rows, discovered=29529, failures=0

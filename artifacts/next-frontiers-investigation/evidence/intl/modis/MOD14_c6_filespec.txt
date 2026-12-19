@@ -1,0 +1,909 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="orgcode" content="619">
+    <meta name="rno" content="Sadashiva Devadiga">
+    <meta name="content-owner" content="Greg Ederer">
+    <meta name="description" content="LAADS DAAC">
+    <title>LAADS DAAC | NASA</title>
+    <link href="/img/favicon-16x16.png" rel="icon" type="image/png" sizes="16x16">
+    <link href="/img/favicon-32x32.png" rel="icon" type="image/png" sizes="32x32">
+    <link href="/img/favicon-57x57.png" rel="icon" type="image/png" sizes="57x57">
+    <link href="/img/favicon-76x76.png" rel="icon" type="image/png" sizes="76x76">
+    <link href="/img/favicon-96x96.png" rel="icon" type="image/png" sizes="96x96">
+    <link href="/img/favicon-128x128.png" rel="icon" type="image/png" sizes="128x128">
+    <link href="/img/favicon-192x192.png" rel="icon" type="image/png" sizes="192x192">
+    <link href="/img/favicon-196x196.png" rel="icon" type="image/png" sizes="196x196">
+    <link href="/img/favicon-228x228.png" rel="icon" type="image/png" sizes="228x228">
+    <link href="/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+    <link href="/assets/index-D3PaZvXv.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="/assets/index-C47W6w0H.js" type="module"></script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-WNP7MLF');</script>
+    <!-- End Google Tag Manager -->
+
+</head>
+<body>
+<header>
+<div id="earthdata-notification-banner"></div>
+<script src="https://status.earthdata.nasa.gov/assets/banner_widget.js"></script>
+
+<nav class="navbar navbar-expand-lg nasa-navbar color-spacesuit-white" role="navigation" aria-label="Primary navigation">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="/" title="LAADS DAAC Home" aria-label="LAADS DAAC Home">
+            <img loading="eager" fetchpriority="high" width="58" height="49" alt="NASA Logo" src="/img/logo.png" class="img-fluid">
+            <span class="ms-4">LAADS DAAC</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="hamburger-icon">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto align-items-lg-center" role="menubar">
+
+                <!-- Alerts -->
+                <li class="nav-item nav-item-alert" role="none">
+                    <a class="nav-link" href="/alerts-and-issues/" title="System Alerts" aria-label="System Alerts" role="menuitem">
+                        <div class="alert-icon-container" aria-hidden="true">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <span class="d-lg-none ms-2">System Alerts</span>
+                    </a>
+                </li>
+
+                <!-- Data Access -->
+                <li class="nav-item dropdown" role="none">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center"
+                       id="dataDropdown" href="/data-access/" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" role="menuitem">
+                        <i class="fa-solid fa-database nav-icon" aria-hidden="true"></i>
+                        <span>Data Access</span>
+                        <!--<i class="fa-solid fa-caret-down ms-1" aria-hidden="true"></i>-->
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="dataDropdown" role="menu">   <li role="none"><a class="dropdown-item" href="/search/" role="menuitem">Find Data</a></li>
+                        <li role="none"><a class="dropdown-item" href="/view-data/" role="menuitem">View Data</a></li>
+                        <li role="none"><a class="dropdown-item" href="/archive/" role="menuitem">Data Archive</a></li>
+                        <li role="none"><a class="dropdown-item" href="/cloud/" role="menuitem">Cloud Access</a></li>
+                        <li role="none"><a class="dropdown-item" href="/tools-and-services/" role="menuitem">Tools & Services</a></li>
+                    </ul>
+                </li>
+
+                <!-- Learn -->
+                <li class="nav-item" role="none">
+                    <a class="nav-link d-flex align-items-center" href="/learn/" role="menuitem">
+                        <i class="fa-solid fa-circle-question nav-icon" aria-hidden="true"></i>
+                        <span>Learn</span>
+                    </a>
+                </li>
+
+                <!-- About -->
+                <li class="nav-item dropdown" role="none">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center"
+                       id="aboutDropdown" href="/about/" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" role="menuitem">
+                        <i class="fa-solid fa-circle-info nav-icon" aria-hidden="true"></i>
+                        <span>About</span>
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="aboutDropdown" role="menu">
+                        <li role="none"><a class="dropdown-item" href="/about/atmosphere/" role="menuitem">Our Atmosphere</a></li>
+                        <li role="none"><a class="dropdown-item" href="/uwg/" role="menuitem">User Working Group</a></li>
+                        <li role="none"><a class="dropdown-item" href="/about/related-sites/" role="menuitem">Related Sites</a></li>
+                        <li role="none"><hr class="dropdown-divider"></li>
+                        <li role="none"><a class="dropdown-item" href="/contact/" role="menuitem">Contact Us</a></li>
+                    </ul>
+                </li>
+
+                <!-- User Profile -->
+                <li class="nav-item dropdown" id="profile-menu-option" role="none">
+                    <button class="nav-link dropdown-toggle d-flex align-items-center border-0 bg-transparent"
+                            id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" role="menuitem">
+                        <i class="fa-solid fa-user nav-icon" aria-hidden="true"></i>
+                        <span>Sign In</span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown" role="menu">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </li>
+
+                <!-- Search Box -->
+                <li class="nav-item nav-item-search" role="none">
+                    <form class="nav-search-form" action="/find" method="get" role="search" aria-label="Search Google">
+                        <div class="input-group">
+                            <input type="text" class="form-control nav-search-input" id="q" name="q" placeholder="Search" aria-label="Search">
+                            <button class="btn nav-search-button" type="submit" aria-label="Submit search">
+                                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<script>
+    // Ensure the Bootstrap navbar collapse toggles reliably on mobile
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggler = document.querySelector('.navbar .navbar-toggler');
+        const collapseEl = document.getElementById('navbarContent');
+        if (!toggler || !collapseEl) return;
+
+        // Create/get the Collapse instance without auto-toggling on init
+        const collapse = bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false });
+
+        // Force toggle on every click (prevents interference from other handlers)
+        toggler.addEventListener('click', (e) => {
+            e.preventDefault();
+            collapse.toggle();
+        });
+
+        // Optional: close the menu after choosing an item (only on small screens)
+        collapseEl.querySelectorAll('a, button').forEach((el) => {
+            el.addEventListener('click', () => {
+                const togglerVisible = window.getComputedStyle(toggler).display !== 'none';
+                if (togglerVisible) collapse.hide();
+            });
+        });
+
+        // Enable hover for dropdowns on desktop, while retaining click for mobile
+        const isDesktop = () => window.getComputedStyle(toggler).display === 'none';
+
+        document.querySelectorAll('.navbar .nav-item.dropdown').forEach(dropdownEl => {
+            let timeout;
+            const dropdownToggle = dropdownEl.querySelector('.dropdown-toggle');
+            if (!dropdownToggle) return;
+            const dropdown = bootstrap.Dropdown.getOrCreateInstance(dropdownToggle);
+
+            dropdownEl.addEventListener('mouseenter', () => {
+                if (!isDesktop()) return;
+                clearTimeout(timeout);
+                // Delay showing to prevent fly-by openings and ensure user intent
+                timeout = setTimeout(() => {
+                    if (dropdownEl.matches(':hover')) { // Re-check hover state before showing
+                        dropdown.show();
+                    }
+                }, 150);
+            });
+
+            dropdownEl.addEventListener('mouseleave', () => {
+                if (!isDesktop()) return;
+                clearTimeout(timeout);
+                // Delay hiding to allow moving cursor to the menu
+                timeout = setTimeout(() => dropdown.hide(), 200);
+            });
+        });
+
+        // Make top-level dropdown toggles both navigable and togglable
+        collapseEl.querySelectorAll('.nav-item.dropdown > .nav-link.dropdown-toggle[href]').forEach((toggle) => {
+            // On mobile (collapsed navbar), first tap opens dropdown; second tap navigates.
+            // On desktop, click navigates immediately.
+            toggle.addEventListener('click', (e) => {
+                const togglerVisible = window.getComputedStyle(toggler).display !== 'none';
+
+                // Allow modifier/middle clicks to behave normally (new tab/window)
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.which === 2 || e.button === 1) return;
+
+                if (!togglerVisible) {
+                    // Desktop: Bootstrap's dropdown prevents default; force navigation
+                    e.preventDefault();
+                    const href = toggle.getAttribute('href');
+                    if (href) window.location.assign(href);
+                    return;
+                }
+
+                // Mobile: first tap opens, second tap navigates
+                const parentLi = toggle.closest('.nav-item.dropdown');
+                const menu = parentLi ? parentLi.querySelector('.dropdown-menu') : null;
+                const isShown = menu ? menu.classList.contains('show') : false;
+
+                // If Ctrl/Meta/Shift middle-click etc., allow default navigation
+                if (e.ctrlKey || e.metaKey || e.shiftKey || e.which === 2 || e.button === 1) return;
+
+                if (!isShown) {
+                    // Prevent navigation and open dropdown
+                    e.preventDefault();
+                    const dd = bootstrap.Dropdown.getOrCreateInstance(toggle, { autoClose: true });
+                    dd.show();
+                }
+                // If already shown, let the default click proceed to navigate
+            });
+
+            // Keyboard support: Enter/Space
+            toggle.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const togglerVisible = window.getComputedStyle(toggler).display !== 'none';
+
+                if (!togglerVisible) {
+                    // Desktop: navigate
+                    e.preventDefault();
+                    const href = toggle.getAttribute('href');
+                    if (href) window.location.assign(href);
+                    return;
+                }
+
+                // Mobile: first press opens, second navigates
+                const parentLi = toggle.closest('.nav-item.dropdown');
+                const menu = parentLi ? parentLi.querySelector('.dropdown-menu') : null;
+                const isShown = menu ? menu.classList.contains('show') : false;
+                if (!isShown) {
+                    e.preventDefault();
+                    const dd = bootstrap.Dropdown.getOrCreateInstance(toggle, { autoClose: true });
+                    dd.show();
+                }
+                // If shown, allow navigation by not preventing default
+            });
+        });
+    });
+</script>
+
+</header>
+
+<main class="min-h-viewport">
+    <div class="container-xl padding-x-3 padding-y-3">  <!-- begin main content container -->
+        <article class="col-md-10 col-md-offset-1 col-sm-12">
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+
+            <li class="breadcrumb-item"><a href="/filespec"> Filespec</a></li>
+            <li class="breadcrumb-item"><a href="/filespec/MODIS"> MODIS</a></li>
+            <li class="breadcrumb-item"><a href="/filespec/MODIS/6"> 6</a></li>
+            <li class="breadcrumb-item active" aria-current="page"> MOD14_c6.fs</li>
+    </ol>
+</nav>
+
+
+        <pre>MODIS L2 Fire Version 6 File Specification
+Revision 6.2.3, 4 September 2014
+
+This document specifies the format for the Terra MODIS Level 2 Active
+Fire product (MOD14).
+
+Point of Contact:   
+	Louis Giglio (PI)
+	University of Maryland
+	Department of Geographical Sciences
+	College Park, MD 20742
+	(301) 405-0064
+	lgiglio@umd.edu
+
+	Chris Justice (Co-I)
+	Department of Geographical Sciences
+	University of Maryland
+	College Park, MD 20742
+	(301) 405-0064
+	cjustice@umd.edu
+
+
+1. ECS Granule Metadata
+
+1.1 CoreMetadata.0
+
+ECS Core metadata are inconveniently stored in a single HDF attribute as a
+large string of PVL text.
+
+Name				ECS Type
+----				--------
+LocalGranuleID			string
+
+SizeMBECSDataGranule		double
+
+ProductionDateTime		DATETIME
+
+DayNightFlag			string
+
+ReprocessingActual		string
+
+ReprocessingPlanned		string
+
+LocalVersionID			string
+
+ScienceQualityFlag		string
+
+AutomaticQualityFlagExplanation	string
+
+AutomaticQualityFlag		string
+
+OperationalQualityFlagExplanation	string
+
+OperationalQualityFlag		string
+
+ScienceQualityFlagExplanation	string
+
+QAPercentMissingData		integer
+
+EquatorCrossingDate		DATE
+
+EquatorCrossingTime		TIME
+
+OrbitNumber			integer
+
+EquatorCrossingLongitude	double
+
+VersionID			integer
+
+ShortName			string
+
+GRingPointLongitude		double
+
+GRingPointLatitude		double
+
+GRingPointSequenceNo		integer
+
+ExclusionGRingFlag		string
+
+RangeEndingDate			DATE
+
+RangeEndingTime			TIME
+
+RangeBeginningDate		DATE
+
+RangeBeginningTime		TIME
+
+InputGranule			string
+
+InputPointer			string
+
+PGEVersion			string
+
+AncillaryInputPointer		string
+
+AncillaryInputType		string
+
+AssociatedSensorShortName	string
+
+AssociatedPlatformShortName	string
+
+AssociatedInstrumentShortName	string
+
+
+The following will be the AdditionalAttributes set:
+
+     AdditionalAttribute.1 = QAPERCENTGOODQUALITY (integer)
+     AdditionalAttribute.2 = QAPERCENTOTHERQUALITY (integer)
+     AdditionalAttribute.3 = QAPERCENTNOTPRODUCEDCLOUD (integer)
+     AdditionalAttribute.4 = QAPERCENTNOTPRODUCEDOTHER (integer)
+     AdditionalAttribute.5 = FirePixels (integer)
+     AdditionalAttribute.6 = GRANULENUMBER (integer)
+     AdditionalAttribute.7 = PROCESSVERSION (string)
+
+
+
+1.2 ArchiveMetadata.0
+
+ECS Archive metadata are also inconveniently stored in a single HDF
+attribute as a large string of PVL text.
+
+
+Name				ECS Type
+----				--------
+AlgorithmPackageAcceptanceDate	string
+
+AlgorithmPackageMaturityCode	string
+
+AlgorithmPackageName		string
+
+AlgorithmPackageVersion		string
+
+SystemFileName			string
+
+AncillarySystemFileName		string
+
+LongName			string
+
+ProcessingCenter		string
+
+SPSOParameters			string
+
+NorthBoundingCoordinate		double
+
+SouthBoundingCoordinate		double
+
+EastBoundingCoordinate		double
+
+WestBoundingCoordinate		double
+
+InstrumentScansProcessed	integer
+
+PercentLand			integer
+
+scistate			integer
+
+sciabnorm			integer
+
+CloudPixels			integer
+
+NoFirePixels			integer
+
+GlintPixels			integer
+
+UnknownPixels			integer
+
+WaterPixels			integer
+
+CloudAdjacentFirePixels		integer
+
+WaterAdjacentFirePixels		integer
+
+InternalCloudMask		string
+
+DESCRrevision			string
+
+ProductionHistory		string
+
+ProcessingEnvironment		string
+
+
+
+2. Product-Specific Granule Metadata
+
+The following fields are stored as individual HDF attributes.  Many are
+duplicates of the ECS Core and Archive metadata fields to prevent users from
+having to parse metadata stored in the confusing PVL format mandated by the
+ECS.
+
+
+Name			Type	Description
+----			----	-----------
+FirePix			int32	Total number of fire pixels detected in granule.
+
+LandFirePix		int32	Number of fire pixels detected over land in
+				granule.
+
+WaterFirePix		int32	Number of fire pixels detected over water in
+				granule.
+
+MissingPix		int32	Number of pixels classified as &quot;missing&quot;
+				in granule.
+
+LandPix			int32	Number of land pixels in granule.
+
+WaterPix		int32	Number of water pixels in granule.
+
+CoastPix		int32	Number of coast pixels in granule.
+
+WaterAdjacentFirePix	int32	Number of fire pixels having one or more
+				adjacent water pixels.
+
+CloudAdjacentFirePix	int32	Number of fire pixels having one or more
+				adjacent cloud pixels.
+
+UnknownLandPix		int32	Number of land pixels classified as &quot;unknown&quot;
+				in granule.
+
+UnknownWaterPix		int32	Number of water pixels classified as &quot;unknown&quot;
+				in granule.
+
+LandCloudPix		int32	Number of cloud pixels over land in granule.
+
+WaterCloudPix		int32	Number of cloud pixels over water in granule.
+
+GlintPix		int32	Number of pixels in sun glint region.
+
+GlintRejectedPix	int32	Number of apparent fire pixels rejected as
+				false alarms caused by sun-glint.
+
+CoastRejectedLandPix	int32	Number of apparent land fire pixels rejected as
+				coastal false alarms.
+
+HotSurfRejectedPix	int32	Number of apparent land fire pixels rejected as
+				desert-boundary false alarms.
+
+ClearingRejectedPix	int32	Number of apparent land fire pixels rejected as
+				false alarms caused by small forest clearings.
+
+CoastRejectedWaterPix	int32	Number of apparent water fire pixels rejected
+				as unmasked land- or coast-pixel false alarms.
+
+DayPix			int32	Number of daytime pixels in granule.
+
+NightPix		int32	Number of nighttime pixels in granule.
+
+MissingRadPix		int32	Number of pixels having missing radiance
+				values in one or more bands used by algorithm.
+
+MissingGeoPix		int32	Number of pixels having missing geolocation
+				data.
+
+Satellite		string	&quot;Terra&quot;
+
+ProcessVersionNumber	string	Internal version number (e.g. &quot;6.1.0&quot;).
+
+MOD021KM input file	string	1 km L1B input file name.
+
+MOD03 input file	string	Geolocation input file name.
+
+SystemID		string	Unix/Linux system information
+
+
+3. HDF Dimension Names
+
+
+Dimension      Name                          Value
+---------      ----                          -----
+Dimension_1    Number_of_scan_lines          # of input scan lines * 10
+Dimension_2    Pixels_per_scan_line          1354
+Dimension_3    Number_of_active_fires        # of active fires detected 
+Dimension_4    cmg_cells_day                 # of CMG cells covered by swath
+Dimension_5    cmg_cells_night               # of CMG cells covered by swath
+Dimension_6    cmg_values                    8
+
+
+4. Scientific Data Sets
+
+All data stored within the following two-dimensional Scientific Data Sets
+are Level 2 granules, and  correspond on a pixel-to-pixel basis with other
+1-km Level 2 granules generated by other MODIS PGEs.
+
+
+Name                Type      Dimensions
+----                ----      ----------
+fire mask           uint8     Dimension_1, Dimension_2
+
+SDS Attributes:
+
+Attribute                Type      Quantity  Value
+---------                ----      --------  -----
+long_name                string         1    fire mask
+Nadir Data Resolution    string         1    1 km
+valid_range              uint8          2    0, 9
+_FillValue               uint8          1    0
+
+Value	Description
+-----	-----------
+  0	not processed (missing input data)
+  1	not processed (obsolete; not used in post-launch product)
+  2	not processed (other reason)
+  3	non-fire water pixel
+  4	cloud (land or water)
+  5	non-fire land pixel
+  6	unknown (land or water)
+  7	fire (low confidence, land or water)
+  8	fire (nominal confidence, land or water)
+  9	fire (high confidence, land or water)
+
+-----------------------------------------------------------------------------
+
+Name                Type      Dimensions
+----                ----      ----------
+algorithm QA        uint32    Dimension_1, Dimension_2
+
+SDS Attributes:
+
+Attribute                Type      Quantity  Value
+---------                ----      --------  -----
+long_name                string         1    algorithm QA
+units                    string         1    bit field
+Nadir Data Resolution    string         1    1 km
+
+
+Bit       Description
+---       -----------
+0-1       land/water state
+               00 = water
+               01 = coast
+               10 = land
+               11 = UNUSED
+
+2         3.9 micron high-gain flag
+               0 = band 21 used
+               1 = band 22 used
+
+3         atmospheric correction (0 = not performed, 1 = performed)
+
+4         day/night algorithm (0 = night, 1 = day)
+
+5         potential fire pixel
+               0 = no (if no, remaining QA fields except bit 23 are not set)
+               1 = yes
+
+6         spare (set to 0)
+
+7-10      background window size parameter, R
+               R = 0: unable to characterize background
+               R &gt; 0: background characterized with (2R+1) by (2R+1) window
+
+11        360 K T21 test (0 = fail, 1 = pass)
+12        DT relative test i (0 = fail, 1 = pass)
+13        DT absolute test ii (0 = fail, 1 = pass)
+14        T21 relative test (0 = fail, 1 = pass)
+15        T31 relative test (0 = fail, 1 = pass)
+16        background fire T21 deviation test (0 = fail, 1 = pass)
+
+17-19     spare (set to 0)
+
+20        adjacent cloud pixel (valid only if fire mask = 7, 8, or 9)
+               0 = no
+               1 = yes
+
+21        adjacent water pixel (valid only if fire mask = 7, 8, or 9)
+               0 = no
+               1 = yes
+
+22-23     sun-glint level (0-3)
+
+24        sun glint rejection flag (0 = false, 1 = true)
+
+25        land-pixel desert boundary rejection flag (0 = false, 1 = true)
+
+26        land-pixel coastal false alarm rejection flag (0 = false, 1 = true)
+
+27        land-pixel forest clearing rejection test (0 = false, 1 = true)
+
+28        water-pixel coastal false alarm rejection flag (0 = false, 1 = true)
+
+29-31     spare (set to 0)
+
+Note: For coast pixels, bits 24-28 will have a value of 0.
+
+-----------------------------------------------------------------------------
+
+The following Scientific Data Sets comprise the &quot;Fire Pixel Table&quot;; each is a
+one-dimensional SDS having Dimension_3 elements and contains information
+about each fire pixel.  Each column of this table is (somewhat confusingly)
+stored as a separate SDS to work around deficiencies in the HDF format.
+
+
+Name		Type		Description
+----		----		-----------
+FP_line		int16		granule line of fire pixel
+
+FP_sample       int16		granule sample of fire pixel
+
+FP_latitude	float32		latitude of fire pixel (degrees)
+
+FP_longitude	float32		longitude of fire pixel (degrees)
+
+FP_R2		float32		channel 2 reflectance of fire pixel
+
+FP_T21		float32		channel 21/22 brightness temperature of fire
+				pixel (kelvins)
+
+FP_T31		float32		channel 31 brightness temperature of fire
+				pixel (kelvins)
+
+FP_MeanT21	float32		channel 21/22 brightness temperature of
+				background (kelvins)
+
+FP_MeanT31	float32		channel 31 brightness temperature of
+				background (kelvins)
+
+FP_MeanDT	float32		mean background brightness temperature
+				difference (kelvins)
+
+FP_MAD_T21	float32		channel 21/22 brightness temperature
+				mean absolute deviation of background
+
+FP_MAD_T31	float32		channel 31 brightness temperature
+				mean absolute deviation of background
+
+FP_MAD_DT	float32		mean absolute deviation of background
+				brightness temperature difference (kelvins)
+
+FP_power	float32		fire radiative power (megawatts)
+
+FP_AdjCloud	uint8		number of adjacent cloud pixels (3 x 3 box)
+
+FP_AdjWater	uint8		number of adjacent water pixels (3 x 3 box)
+
+FP_WinSize	uint8		background window size
+
+FP_NumValid	int16		number of valid background pixels
+
+FP_confidence	uint8		detection confidence (%), range 0-100
+
+FP_land		uint8		1 = land fire pixel
+				0 = water fire pixel (i.e., glas flare)
+
+FP_MeanR2	float32		background channel 2 reflectance
+
+FP_MAD_R2	float32		channel 2 reflectance mean absolute
+				deviation of background
+
+FP_ViewZenAng	float32		view zenith angle (degrees)
+
+FP_SolZenAng	float32		solar zenith angle (degrees)
+
+FP_RelAzAng	float32		relative azimuth angle (degrees)
+
+FP_CMG_row	int16		CMG row (used for CMG production)
+
+FP_CMG_col	int16		CMG column (used for CMG production)
+
+-----------------------------------------------------------------------------
+
+Data stored within the CMG Scientific Data Sets are used in the production of
+the fire CMG product.
+
+Name                Type      Dimensions
+----                ----      ----------
+CMG_day            uint16     Dimension_4, Dimension_6
+CMG_night          uint16     Dimension_5, Dimension_6
+
+</pre>
+
+        </article>
+    </div>  <!-- end main content container -->
+</main>
+<footer class="usa-footer bg-carbon-black-important padding-x-3 padding-y-7">
+    <div class="usa-footer__primary-section bg-carbon-black-important">
+        <div class="grid-container grid-container-widescreen padding-x-0">
+            <img fetchpriority="low" width="63.99" height="53.94" class="width-8 margin-bottom-2" alt="NASA Logo"
+                 src="/img/nasa-logo@2x.png"
+                 srcset="/img/nasa-logo.svg">
+        </div>
+        <div class="grid-container grid-container-widescreen">
+            <div class="grid-row">
+                <div class="grid-col-12 tablet:grid-col-6 desktop:grid-col-4 margin-bottom-2 padding-right-0 tablet:padding-right-2 desktop:margin-bottom-0 color-spacesuit-white">
+                    <div class="hds-footer-details">
+                        <h3 class="heading-22 line-height-md">National Aeronautics and Space Administration</h3>
+                        <p class="p-sm color-carbon-30">NASA explores the unknown in air and space, innovates for the benefit of humanity, and inspires the world through discovery.</p>
+                    </div>
+                </div>
+                <div class="grid-col-12 tablet:grid-col-8 desktop:grid-col-12 padding-top-2 border-top-1px hds-footer-secondary">
+                    <ul class="color-carbon-30-important hds-footer-menu hds-footer-menu-horizontal usa-unstyled-list">
+                        <li>
+                            <a href="https://www.nasa.gov/privacy/" target="_blank" aria-label="Privacy Policy">
+                                <span>Privacy Policy</span></a>
+                        </li>
+                        <li>
+                            <a href="/contact/" aria-label="Contact Us">
+                                <span>Contact Us</span></a>
+                        </li>
+                        <li>
+                            <a href="/internal/" target="_blank" aria-label="Internal">
+                                <span>Internal</span></a>
+                        </li>
+                        <li>
+                            <a href="https://www.nasa.gov/accessibility/" target="_blank" aria-label="Accessibility">
+                                <span>Accessibility</span></a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="desktop:margin-top-0 grid-col-12">
+                    <ul class="color-carbon-40-important hds-footer-menu hds-footer-menu-horizontal hds-menu-meta usa-unstyled-list">
+                        <li class="hds-footer-meta">
+                            <div class="hds-footer-meta-label">Version:</div>
+                            <div class="hds-footer-meta-value">4.0.13</div>
+                        </li>
+                        <li class="hds-footer-meta">
+                            <div class="hds-footer-meta-label">Responsible NASA Official:</div>
+                            <div class="hds-footer-meta-value">Sadashiva Devadiga</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="modal-components">
+
+    <div id="generate-token-modal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h1 class="modal-title fs-4">&nbsp;Tokens for Downloading LAADS DAAC Data</h1>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>A LAADS DAAC download token will help make file downloads faster, but is only usable for LAADS DAAC web sites. A LAADS DAAC token
+                        will not work with other Earthdata sites.
+
+                      <div id="generate-token-modal-loading" class="hide">
+                        Generating LAADS DAAC token &hellip; <i class="fas fa-sync icon-refresh-animate"></i>
+                      </div>
+                      <div id="generate-token-modal-complete" class="hide">
+                        <p>Please copy and save the token below for use with any supported LAADS download utilities or scripts.</p>
+                        <pre id="generate-token-modal-display-token" class="wrap"></pre>
+
+                        <p>To test, run the following <code>wget</code> download command in your terminal and see if it successfully downloaded the README text file located at the root of the LAADS archive. See also <a href="/tools-and-services/data-download-scripts/#wget" target="_blank">LAADS documentation on how to use wget</a></p>
+                        <pre id="generate-token-modal-display-wget-sample" class="wrap">wget -e robots=off -m -np -R .html,.tmp -nH --cut-dirs=3 "https://ladsweb.modaps.eosdis.nasa.gov/archive/README" --header "Authorization: Bearer <span id="generate-token-modal-display-wget-sample-token"></span>" -P .</pre>
+                      </div>
+                      <div id="generate-token-modal-error" class="hide">
+                        <div class="alert alert-danger" role="alert"><i class="fas fa-times-circle"></i> We are currently unable to generate a LAADS DAAC token. Please try again later or contact <a href="javascript:feedback.showForm()">MODAPS Support</a> with any questions.</div>
+                      </div>
+                    </li>
+                    <li>An Earthdata Download token (EDL) will work on any Earthdata site including all LAADS DAAC sites, but download performance from the LAADS DAAC can be much slower due to the extra network connections needed to check credentials at Earthdata.
+                        <br>
+                        <button id="edl-token-button" type="button" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">Generate EDL Token</button>
+                    </li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+
+
+    <div id="multi-download-modal" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title">Confirm Download of Multiple Files</h4>
+                </div>
+                <div class="modal-body">
+                    <div id="multi-file-loading-confirm">
+                        Verifying login status&hellip; <i class="fas fa-sync icon-refresh-animate"></i>
+                    </div>
+                    <div id="multi-file-download-confirm">
+                        <p>Please confirm before starting this batch download of <span id="multi-download-modal-num-files"></span> listed below totaling <span id="multi-download-modal-total-file-size"></span>, one file at a time.</p>
+                        <pre id="multi-download-modal-list-of-files"></pre>
+                        <div class="alert alert-warning" role="alert"><i class="fas fa-exclamation-triangle"></i> Once a batch download begins, your browser may not provide a way to cancel the batch aside from closing the browser entirely or stopping individual downloads one at a time. If in doubt, try selecting a smaller number of files for download. <a href="javascript:feedback.showForm()">MODAPS Support</a> is available to help with any questions.</div>
+                        <div class="alert alert-info" role="alert">
+                            <h3>
+                                <i class="fas fa-globe" aria-hidden="true"></i> 
+                                <strong>Browser configurations</strong>
+                            </h3>
+                            <ol>
+                                <li>Some users might have to approve once (e.g., click "Allow") to allow for future downloads of multiple files.</li>
+                                <li>To avoid a new download prompt for each file, ensure the following settings are configured in your browser:
+                                    <ul>
+                                        <li><i class="fab fa-chrome" aria-hidden="true"></i> Chrome: Settings &gt; Advanced &gt; Ask where to save each file before downloading &gt; <em>Off</em></li>
+                                        <li><i class="fab fa-firefox" aria-hidden="true"></i> Firefox:
+                                            <ol>
+                                                <li>Preferences &gt; Files and Applications &gt; <em>Save files to</em>&hellip;</li>
+                                                <li>Click checkbox &ldquo;Do this automatically for files like this from now on&rdquo;</li>
+                                            </ol>
+                                        </li>
+                                        <li><i class="fab fa-safari" aria-hidden="true"></i> Safari: Preferences &gt; General &gt; File download location &gt; <em>[specified folder]</em></li>
+                                        <li><i class="fab fa-edge" aria-hidden="true"></i> Edge: Settings &gt; Downloads &gt; Ask where to save each file before downloading &gt; <em>Off</em></li>
+                                    </ul>
+                                </li>
+                                <li>Unsupported browsers for multi-file downloads (use <i class="fas fa-download"></i> instead):
+                                    <ul>
+                                        <li><i class="fab fa-internet-explorer" aria-hidden="true"></i> Internet Explorer 11 and below</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div id="multi-file-log-in-confirm">
+                        <div class="alert alert-warning" role="alert">
+                            <a href="/oauth/login" target="_blank" rel="noopener noreferrer">
+                                <h2>
+                                    <i class="fas fa-hand-point-right"></i> Please log in and try again
+                                </h2>
+                            </a>
+                        </div>
+                    </div>
+                    <div id="multi-file-error-confirm">
+                        <div class="alert alert-danger" role="alert"><i class="fas fa-times-circle"></i> We are currently having issues verifying your request. Please try again later or contact <a href="javascript:feedback.showForm()">MODAPS Support</a> with any questions.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="multi-download-modal-confirm-download"><i class="fas fa-download"></i> Download Files</button>
+                </div>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+</div>
+<script src="https://fbm.earthdata.nasa.gov/for/LAADS/feedback.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        window.feedback.init({showIcon: false});
+    });
+</script>
+<script src="https://cdn.earthdata.nasa.gov/tophat2/tophat2.js" id="earthdata-tophat-script" data-show-status="true" data-show-fbm="false" data-current-daac="LAADS"></script>
+<script src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=NASA&amp;subagency=GSFC&amp;dclink=true" id="_fed_an_ua_tag"></script>
+
+</body>
+</html>

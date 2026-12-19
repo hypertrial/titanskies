@@ -1,0 +1,422 @@
+[
+ {
+  "datetime_query": "2022-07-01T00:00:00Z/2022-07-31T00:00:00Z",
+  "search_status": 200,
+  "item_id": "LC09_L2SR_084082_20220730_02_T1",
+  "properties_subset": {
+   "platform": "landsat-9",
+   "instrument": null,
+   "datetime": "2022-07-30T23:12:28.265980Z",
+   "eo:cloud_cover": 39.1,
+   "landsat:product_id": null,
+   "landsat:scene_id": "LC90840822022211LGN00",
+   "landsat:wrs_path": "084",
+   "landsat:wrs_row": "082"
+  },
+  "asset_keys": [
+   "ang",
+   "blue",
+   "coastal",
+   "green",
+   "mtl.json",
+   "mtl.txt",
+   "mtl.xml",
+   "nir08",
+   "qa_aerosol",
+   "qa_pixel",
+   "qa_radsat",
+   "red",
+   "rendered_preview",
+   "swir16",
+   "swir22",
+   "tilejson"
+  ],
+  "asset_file_sizes": {
+   "qa_radsat": null,
+   "qa_pixel": null
+  },
+  "asset_checksums_stac": {},
+  "mtl": {
+   "asset_key": "mtl.txt",
+   "status": 200,
+   "bytes": 13456,
+   "sha256": "2a99a446663f92ca32ec4ce5cac5e54d42fb7a2fee3e0f4ef10eca85b63ce737",
+   "content_md5_header": "ccJqLHq+sfgFZTf+QKBi3g==",
+   "content_md5_hex": "71c26a2c7abeb1f8056537fe40a062de"
+  },
+  "mtl_fields": {
+   "LANDSAT_PRODUCT_ID": "LC09_L1TP_084082_20220730_20220731_02_T1",
+   "LANDSAT_SCENE_ID": "LC90840822022211LGN00",
+   "SPACECRAFT_ID": "LANDSAT_9",
+   "SENSOR_ID": "OLI_TIRS",
+   "CLOUD_COVER": "39.10",
+   "CLOUD_COVER_LAND": "10.80",
+   "PROCESSING_LEVEL": "L1TP",
+   "COLLECTION_NUMBER": "02",
+   "COLLECTION_CATEGORY": "T1",
+   "DATE_ACQUIRED": "2022-07-30",
+   "SCENE_CENTER_TIME": "23:12:28.2659800Z",
+   "SUN_AZIMUTH": "37.58335794",
+   "SUN_ELEVATION": "30.44312313",
+   "WRS_PATH": "84",
+   "WRS_ROW": "82",
+   "IMAGE_QUALITY": null,
+   "RADIANCE_MULT_BAND_1": "1.2167E-02",
+   "TEMPERATURE_MULT_BAND_ST_B10": null,
+   "TEMPERATURE_MULT_BAND_ST_B11": null
+  },
+  "mtl_n_keys": 218,
+  "qa_radsat": {
+   "asset_key": "qa_radsat",
+   "status": 200,
+   "bytes": 230417,
+   "sha256_of_downloaded_bytes": "042ccd65904b0b17f837e776b5c3d2892568e3bd400d9f09b13a7f199c7b8f00",
+   "content_md5_hex": "68d776e4ec8cc2ede736f3edbbe5d9e8",
+   "shape": [
+    7831,
+    7781
+   ],
+   "dtype": "uint16",
+   "counts": {
+    "total": 60933011,
+    "reserved_nonzero": 0,
+    "terrain_occlusion": 0,
+    "band_saturation": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "9": 0
+    }
+   },
+   "checker_status": "SAT",
+   "checker_detail": "(define-fun reserved_nonzero_pixels () Int\n  0)",
+   "provenance_verified": true,
+   "provenance_keys_used": [
+    "supplier_content_md5"
+   ]
+  }
+ },
+ {
+  "datetime_query": "2024-07-01T00:00:00Z/2024-07-31T00:00:00Z",
+  "search_status": 200,
+  "item_id": "LC09_L2SP_081244_20240730_02_T2",
+  "properties_subset": {
+   "platform": "landsat-9",
+   "instrument": null,
+   "datetime": "2024-07-30T23:57:59.391914Z",
+   "eo:cloud_cover": 55.31,
+   "landsat:product_id": null,
+   "landsat:scene_id": "LC90812442024212LGN00",
+   "landsat:wrs_path": "081",
+   "landsat:wrs_row": "244"
+  },
+  "asset_keys": [
+   "ang",
+   "atran",
+   "blue",
+   "cdist",
+   "coastal",
+   "drad",
+   "emis",
+   "emsd",
+   "green",
+   "lwir11",
+   "mtl.json",
+   "mtl.txt",
+   "mtl.xml",
+   "nir08",
+   "qa",
+   "qa_aerosol",
+   "qa_pixel",
+   "qa_radsat",
+   "red",
+   "rendered_preview",
+   "swir16",
+   "swir22",
+   "tilejson",
+   "trad",
+   "urad"
+  ],
+  "asset_file_sizes": {
+   "qa_radsat": null,
+   "qa_pixel": null
+  },
+  "asset_checksums_stac": {},
+  "mtl": {
+   "asset_key": "mtl.txt",
+   "status": 200,
+   "bytes": 15009,
+   "sha256": "12e905a332931b74436e1f2be526bf3f920ceb4283c9038f97bf6f8950fa124e",
+   "content_md5_header": "Xb+xddxtlg/8aqeyQZJfuw==",
+   "content_md5_hex": "5dbfb175dc6d960ffc6aa7b241925fbb"
+  },
+  "mtl_fields": {
+   "LANDSAT_PRODUCT_ID": "LC09_L1GT_081244_20240730_20240731_02_T2",
+   "LANDSAT_SCENE_ID": "LC90812442024212LGN00",
+   "SPACECRAFT_ID": "LANDSAT_9",
+   "SENSOR_ID": "OLI_TIRS",
+   "CLOUD_COVER": "55.31",
+   "CLOUD_COVER_LAND": "71.50",
+   "PROCESSING_LEVEL": "L1GT",
+   "COLLECTION_NUMBER": "02",
+   "COLLECTION_CATEGORY": "T2",
+   "DATE_ACQUIRED": "2024-07-30",
+   "SCENE_CENTER_TIME": "23:57:59.3919140Z",
+   "SUN_AZIMUTH": "-96.22525705",
+   "SUN_ELEVATION": "19.35279169",
+   "WRS_PATH": "81",
+   "WRS_ROW": "244",
+   "IMAGE_QUALITY": null,
+   "RADIANCE_MULT_BAND_1": "1.2145E-02",
+   "TEMPERATURE_MULT_BAND_ST_B10": "0.00341802",
+   "TEMPERATURE_MULT_BAND_ST_B11": null
+  },
+  "mtl_n_keys": 241,
+  "qa_radsat": {
+   "asset_key": "qa_radsat",
+   "status": 200,
+   "bytes": 244088,
+   "sha256_of_downloaded_bytes": "b6007e6f754b43f47d62bf7b97a67fe58e3a9ebbbc75ce0b77e3dbad5cf59251",
+   "content_md5_hex": "2263dadca3edf4a41e2e33307cb1223f",
+   "shape": [
+    8081,
+    8121
+   ],
+   "dtype": "uint16",
+   "counts": {
+    "total": 65625801,
+    "reserved_nonzero": 0,
+    "terrain_occlusion": 0,
+    "band_saturation": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "9": 0
+    }
+   },
+   "checker_status": "SAT",
+   "checker_detail": "(define-fun reserved_nonzero_pixels () Int\n  0)",
+   "provenance_verified": true,
+   "provenance_keys_used": [
+    "supplier_content_md5"
+   ]
+  }
+ },
+ {
+  "datetime_query": "2025-01-01T00:00:00Z/2025-12-31T00:00:00Z",
+  "search_status": 200,
+  "item_id": "LC09_L2SP_091091_20251230_02_T2",
+  "properties_subset": {
+   "platform": "landsat-9",
+   "instrument": null,
+   "datetime": "2025-12-30T23:59:40.927842Z",
+   "eo:cloud_cover": 93.08,
+   "landsat:product_id": null,
+   "landsat:scene_id": "LC90910912025364LGN00",
+   "landsat:wrs_path": "091",
+   "landsat:wrs_row": "091"
+  },
+  "asset_keys": [
+   "ang",
+   "atran",
+   "blue",
+   "cdist",
+   "coastal",
+   "drad",
+   "emis",
+   "emsd",
+   "green",
+   "lwir11",
+   "mtl.json",
+   "mtl.txt",
+   "mtl.xml",
+   "nir08",
+   "qa",
+   "qa_aerosol",
+   "qa_pixel",
+   "qa_radsat",
+   "red",
+   "rendered_preview",
+   "swir16",
+   "swir22",
+   "tilejson",
+   "trad",
+   "urad"
+  ],
+  "asset_file_sizes": {
+   "qa_radsat": null,
+   "qa_pixel": null
+  },
+  "asset_checksums_stac": {},
+  "mtl": {
+   "asset_key": "mtl.txt",
+   "status": 200,
+   "bytes": 15042,
+   "sha256": "ccb33b8b0a421a1b19c704d468ee402417b1428b06fc9bff84e740cb9e3be126",
+   "content_md5_header": "Ts9oSoZmkjSep8r8bew1Og==",
+   "content_md5_hex": "4ecf684a866692349ea7cafc6dec353a"
+  },
+  "mtl_fields": {
+   "LANDSAT_PRODUCT_ID": "LC09_L1GT_091091_20251230_20251231_02_T2",
+   "LANDSAT_SCENE_ID": "LC90910912025364LGN00",
+   "SPACECRAFT_ID": "LANDSAT_9",
+   "SENSOR_ID": "OLI_TIRS",
+   "CLOUD_COVER": "93.08",
+   "CLOUD_COVER_LAND": "-1",
+   "PROCESSING_LEVEL": "L1GT",
+   "COLLECTION_NUMBER": "02",
+   "COLLECTION_CATEGORY": "T2",
+   "DATE_ACQUIRED": "2025-12-30",
+   "SCENE_CENTER_TIME": "23:59:40.9278420Z",
+   "SUN_AZIMUTH": "65.41298779",
+   "SUN_ELEVATION": "53.84203934",
+   "WRS_PATH": "91",
+   "WRS_ROW": "91",
+   "IMAGE_QUALITY": null,
+   "RADIANCE_MULT_BAND_1": "1.2942E-02",
+   "TEMPERATURE_MULT_BAND_ST_B10": "0.00341802",
+   "TEMPERATURE_MULT_BAND_ST_B11": null
+  },
+  "mtl_n_keys": 242,
+  "qa_radsat": {
+   "asset_key": "qa_radsat",
+   "status": 200,
+   "bytes": 230417,
+   "sha256_of_downloaded_bytes": "58eb9dbd6704ea1fab0220006ac7dc04b47a8af719f3e16341c49b299db74f68",
+   "content_md5_hex": "478a691fafbf51eb641b47c0a3910616",
+   "shape": [
+    7791,
+    7791
+   ],
+   "dtype": "uint16",
+   "counts": {
+    "total": 60699681,
+    "reserved_nonzero": 0,
+    "terrain_occlusion": 0,
+    "band_saturation": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "9": 0
+    }
+   },
+   "checker_status": "SAT",
+   "checker_detail": "(define-fun reserved_nonzero_pixels () Int\n  0)",
+   "provenance_verified": true,
+   "provenance_keys_used": [
+    "supplier_content_md5"
+   ]
+  }
+ },
+ {
+  "datetime_query": "2026-06-01T00:00:00Z/2026-12-19T00:00:00Z",
+  "search_status": 200,
+  "item_id": "LC09_L2SR_059122_20261217_02_T2",
+  "properties_subset": {
+   "platform": "landsat-9",
+   "instrument": null,
+   "datetime": "2026-12-17T20:54:07.049305Z",
+   "eo:cloud_cover": 0.04,
+   "landsat:product_id": null,
+   "landsat:scene_id": "LC90591222026351LGN00",
+   "landsat:wrs_path": "059",
+   "landsat:wrs_row": "122"
+  },
+  "asset_keys": [
+   "ang",
+   "blue",
+   "coastal",
+   "green",
+   "mtl.json",
+   "mtl.txt",
+   "mtl.xml",
+   "nir08",
+   "qa_aerosol",
+   "qa_pixel",
+   "qa_radsat",
+   "red",
+   "swir16",
+   "swir22"
+  ],
+  "asset_file_sizes": {
+   "qa_radsat": null,
+   "qa_pixel": null
+  },
+  "asset_checksums_stac": {},
+  "mtl": {
+   "asset_key": "mtl.txt",
+   "status": 200,
+   "bytes": 13494,
+   "sha256": "40e6f8acd23c49c20c06350fed7b365a1ba05988c81959530bab454df9c4ccc1",
+   "content_md5_header": "W7028zI1w4ZK/TIgiyY4xg==",
+   "content_md5_hex": "5bbd36f33235c3864afd32208b2638c6"
+  },
+  "mtl_fields": {
+   "LANDSAT_PRODUCT_ID": "LC09_L1GT_059122_20261217_20261217_02_T2",
+   "LANDSAT_SCENE_ID": "LC90591222026351LGN00",
+   "SPACECRAFT_ID": "LANDSAT_9",
+   "SENSOR_ID": "OLI_TIRS",
+   "CLOUD_COVER": "0.04",
+   "CLOUD_COVER_LAND": "0.04",
+   "PROCESSING_LEVEL": "L1GT",
+   "COLLECTION_NUMBER": "02",
+   "COLLECTION_CATEGORY": "T2",
+   "DATE_ACQUIRED": "2026-12-17",
+   "SCENE_CENTER_TIME": "20:54:07.0493050Z",
+   "SUN_AZIMUTH": "118.79449547",
+   "SUN_ELEVATION": "19.61424383",
+   "WRS_PATH": "59",
+   "WRS_ROW": "122",
+   "IMAGE_QUALITY": null,
+   "RADIANCE_MULT_BAND_1": "1.2924E-02",
+   "TEMPERATURE_MULT_BAND_ST_B10": null,
+   "TEMPERATURE_MULT_BAND_ST_B11": null
+  },
+  "mtl_n_keys": 217,
+  "qa_radsat": {
+   "asset_key": "qa_radsat",
+   "status": 200,
+   "bytes": 253044,
+   "sha256_of_downloaded_bytes": "5f72f6bcc98e3b3f0ab9f6bf4abd18d5e4be1e33ca518eda9e9fd68646901a76",
+   "content_md5_hex": "1ab683797e05f322e528a8d0f5c37106",
+   "shape": [
+    8111,
+    8201
+   ],
+   "dtype": "uint16",
+   "counts": {
+    "total": 66518311,
+    "reserved_nonzero": 0,
+    "terrain_occlusion": 0,
+    "band_saturation": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 0,
+     "7": 0,
+     "9": 0
+    }
+   },
+   "checker_status": "SAT",
+   "checker_detail": "(define-fun reserved_nonzero_pixels () Int\n  0)",
+   "provenance_verified": true,
+   "provenance_keys_used": [
+    "supplier_content_md5"
+   ]
+  }
+ }
+]

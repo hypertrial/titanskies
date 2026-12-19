@@ -1,0 +1,1312 @@
+[
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M4_G19_s20262582250222_e20262582255024_c20262582255108.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M4_G19_s20262582250222_e20262582255024_c20262582255108.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262440746170_e20262440748543_c20262440749066.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262440746170_e20262440748543_c20262440749066.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262441606170_e20262441608544_c20262441609044.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262441606170_e20262441608544_c20262441609044.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262450026171_e20262450028544_c20262450029189.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262450026171_e20262450028544_c20262450029189.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262450846171_e20262450848544_c20262450849064.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262450846171_e20262450848544_c20262450849064.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262451706171_e20262451708555_c20262451709073.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262451706171_e20262451708555_c20262451709073.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262460126172_e20262460128545_c20262460129089.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262460126172_e20262460128545_c20262460129089.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262460946172_e20262460948545_c20262460949065.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262460946172_e20262460948545_c20262460949065.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262461811172_e20262461813546_c20262461814046.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262461811172_e20262461813546_c20262461814046.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262470231173_e20262470233546_c20262470234101.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262470231173_e20262470233546_c20262470234101.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262471051173_e20262471053546_c20262471054055.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262471051173_e20262471053546_c20262471054055.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262471911173_e20262471913547_c20262471914048.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262471911173_e20262471913547_c20262471914048.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262480331174_e20262480333547_c20262480334114.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262480331174_e20262480333547_c20262480334114.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262481151174_e20262481153548_c20262481154054.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262481151174_e20262481153548_c20262481154054.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262482011175_e20262482013548_c20262482014053.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262482011175_e20262482013548_c20262482014053.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262490431197_e20262490433548_c20262490434193.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262490431197_e20262490433548_c20262490434193.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262491251175_e20262491253548_c20262491254105.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262491251175_e20262491253548_c20262491254105.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262492111176_e20262492113549_c20262492114060.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262492111176_e20262492113549_c20262492114060.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262500531176_e20262500533549_c20262500534129.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262500531176_e20262500533549_c20262500534129.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262501351176_e20262501353550_c20262501354084.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262501351176_e20262501353550_c20262501354084.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262502211177_e20262502213550_c20262502214099.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-01-2026-09-01/files/OR_ABI-L2-FDCC-M6_G19_s20262502211177_e20262502213550_c20262502214099.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262510631177_e20262510633550_c20262510634127.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262510631177_e20262510633550_c20262510634127.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262511451177_e20262511453551_c20262511454112.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262511451177_e20262511453551_c20262511454112.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262512311178_e20262512313551_c20262512314137.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262512311178_e20262512313551_c20262512314137.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262520731178_e20262520733551_c20262520734071.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262520731178_e20262520733551_c20262520734071.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262521551178_e20262521553552_c20262521554066.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262521551178_e20262521553552_c20262521554066.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262530011179_e20262530013552_c20262530014166.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262530011179_e20262530013552_c20262530014166.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262530831179_e20262530833552_c20262530834068.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262530831179_e20262530833552_c20262530834068.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262531651179_e20262531653553_c20262531654053.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262531651179_e20262531653553_c20262531654053.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262540111180_e20262540113553_c20262540114107.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262540111180_e20262540113553_c20262540114107.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262540931180_e20262540933553_c20262540934088.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262540931180_e20262540933553_c20262540934088.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262541751180_e20262541753554_c20262541754051.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262541751180_e20262541753554_c20262541754051.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262550211181_e20262550213554_c20262550214100.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262550211181_e20262550213554_c20262550214100.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262551031181_e20262551033554_c20262551034078.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262551031181_e20262551033554_c20262551034078.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262551851181_e20262551853555_c20262551854051.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262551851181_e20262551853555_c20262551854051.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262560311182_e20262560313555_c20262560314165.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262560311182_e20262560313555_c20262560314165.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262561131182_e20262561133555_c20262561134086.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262561131182_e20262561133555_c20262561134086.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262561951182_e20262561953556_c20262561954097.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262561951182_e20262561953556_c20262561954097.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262570411183_e20262570413556_c20262570414087.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262570411183_e20262570413556_c20262570414087.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262571241183_e20262571243556_c20262571244093.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262571241183_e20262571243556_c20262571244093.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262572101183_e20262572103556_c20262572104086.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-02-2026-09-08/files/OR_ABI-L2-FDCC-M6_G19_s20262572101183_e20262572103556_c20262572104086.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262580521184_e20262580523557_c20262580524081.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262580521184_e20262580523557_c20262580524081.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262581346184_e20262581348557_c20262581349090.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262581346184_e20262581348557_c20262581349090.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262582206184_e20262582208557_c20262582209133.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262582206184_e20262582208557_c20262582209133.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262590636170_e20262590638543_c20262590639074.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262590636170_e20262590638543_c20262590639074.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262591456170_e20262591458544_c20262591459034.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262591456170_e20262591458544_c20262591459034.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262592316171_e20262592318544_c20262592319064.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262592316171_e20262592318544_c20262592319064.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262600736171_e20262600738544_c20262600739046.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262600736171_e20262600738544_c20262600739046.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262601556171_e20262601558545_c20262601559032.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262601556171_e20262601558545_c20262601559032.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262610016172_e20262610018545_c20262610019194.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262610016172_e20262610018545_c20262610019194.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262610836172_e20262610838545_c20262610839067.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262610836172_e20262610838545_c20262610839067.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262611656172_e20262611658546_c20262611659052.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262611656172_e20262611658546_c20262611659052.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262620116173_e20262620118546_c20262620119094.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262620116173_e20262620118546_c20262620119094.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262620936173_e20262620938546_c20262620939081.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262620936173_e20262620938546_c20262620939081.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262621756173_e20262621758546_c20262621759048.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262621756173_e20262621758546_c20262621759048.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262630216174_e20262630218547_c20262630219083.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262630216174_e20262630218547_c20262630219083.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262631036174_e20262631038547_c20262631039049.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262631036174_e20262631038547_c20262631039049.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262631856174_e20262631858548_c20262631859045.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262631856174_e20262631858548_c20262631859045.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262640316175_e20262640318548_c20262640319071.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262640316175_e20262640318548_c20262640319071.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262641136175_e20262641138548_c20262641139067.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262641136175_e20262641138548_c20262641139067.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262641956175_e20262641958548_c20262641959057.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-03-2026-09-15/files/OR_ABI-L2-FDCC-M6_G19_s20262641956175_e20262641958548_c20262641959057.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262650416175_e20262650418549_c20262650419075.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262650416175_e20262650418549_c20262650419075.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262651541176_e20262651543549_c20262651544058.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262651541176_e20262651543549_c20262651544058.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262660101164_e20262660103537_c20262660104086.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262660101164_e20262660103537_c20262660104086.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262660921164_e20262660923537_c20262660924059.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262660921164_e20262660923537_c20262660924059.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262661741165_e20262661743538_c20262661744147.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262661741165_e20262661743538_c20262661744147.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262670201165_e20262670203539_c20262670204127.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262670201165_e20262670203539_c20262670204127.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262671021165_e20262671023539_c20262671024060.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262671021165_e20262671023539_c20262671024060.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262671841166_e20262671843539_c20262671844048.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262671841166_e20262671843539_c20262671844048.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262680301166_e20262680303539_c20262680304092.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262680301166_e20262680303539_c20262680304092.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262681121166_e20262681123540_c20262681124066.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262681121166_e20262681123540_c20262681124066.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262681941167_e20262681943540_c20262681944051.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262681941167_e20262681943540_c20262681944051.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262690401167_e20262690403540_c20262690404067.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262690401167_e20262690403540_c20262690404067.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262691221167_e20262691223540_c20262691224064.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262691221167_e20262691223540_c20262691224064.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262692041168_e20262692043541_c20262692044037.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262692041168_e20262692043541_c20262692044037.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262700501168_e20262700503541_c20262700504084.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262700501168_e20262700503541_c20262700504084.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262701321168_e20262701323542_c20262701324133.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262701321168_e20262701323542_c20262701324133.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262702141168_e20262702143542_c20262702144071.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262702141168_e20262702143542_c20262702144071.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262710601169_e20262710603542_c20262710604102.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262710601169_e20262710603542_c20262710604102.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262711431170_e20262711433543_c20262711434155.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262711431170_e20262711433543_c20262711434155.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262712251170_e20262712253544_c20262712254161.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-04-2026-09-22/files/OR_ABI-L2-FDCC-M6_G19_s20262712251170_e20262712253544_c20262712254161.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262720711170_e20262720713544_c20262720714080.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262720711170_e20262720713544_c20262720714080.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262721531171_e20262721533544_c20262721534068.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262721531171_e20262721533544_c20262721534068.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262722351171_e20262722353544_c20262722354082.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262722351171_e20262722353544_c20262722354082.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262730826171_e20262730828544_c20262730829108.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262730826171_e20262730828544_c20262730829108.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262731646172_e20262731648545_c20262731649087.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262731646172_e20262731648545_c20262731649087.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262740106172_e20262740108545_c20262740109121.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262740106172_e20262740108545_c20262740109121.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262740926172_e20262740928545_c20262740929055.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262740926172_e20262740928545_c20262740929055.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262741746173_e20262741748546_c20262741749120.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262741746173_e20262741748546_c20262741749120.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262750206173_e20262750208546_c20262750209079.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262750206173_e20262750208546_c20262750209079.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262751026173_e20262751028546_c20262751029065.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262751026173_e20262751028546_c20262751029065.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262751846174_e20262751848547_c20262751849100.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262751846174_e20262751848547_c20262751849100.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262760306174_e20262760308547_c20262760309101.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262760306174_e20262760308547_c20262760309101.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262761126174_e20262761128548_c20262761129092.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262761126174_e20262761128548_c20262761129092.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262761946174_e20262761948548_c20262761949099.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262761946174_e20262761948548_c20262761949099.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262770406175_e20262770408548_c20262770409090.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262770406175_e20262770408548_c20262770409090.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262771226175_e20262771228548_c20262771229248.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262771226175_e20262771228548_c20262771229248.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262772046175_e20262772048549_c20262772049118.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262772046175_e20262772048549_c20262772049118.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262780506176_e20262780508549_c20262780509135.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262780506176_e20262780508549_c20262780509135.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262781326176_e20262781328549_c20262781329065.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262781326176_e20262781328549_c20262781329065.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262782146176_e20262782148550_c20262782149087.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-05-2026-09-29/files/OR_ABI-L2-FDCC-M6_G19_s20262782146176_e20262782148550_c20262782149087.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262790611177_e20262790613550_c20262790614153.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262790611177_e20262790613550_c20262790614153.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262791431177_e20262791433550_c20262791434131.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262791431177_e20262791433550_c20262791434131.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262792251177_e20262792253551_c20262792254301.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262792251177_e20262792253551_c20262792254301.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262800711178_e20262800713551_c20262800714112.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262800711178_e20262800713551_c20262800714112.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262801531178_e20262801533551_c20262801534123.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262801531178_e20262801533551_c20262801534123.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262802351178_e20262802353551_c20262802354162.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262802351178_e20262802353551_c20262802354162.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262810811178_e20262810813552_c20262810814059.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262810811178_e20262810813552_c20262810814059.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262811631179_e20262811633552_c20262811634154.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262811631179_e20262811633552_c20262811634154.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262820051179_e20262820053552_c20262820054239.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262820051179_e20262820053552_c20262820054239.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262820911179_e20262820913553_c20262820914175.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262820911179_e20262820913553_c20262820914175.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262821731180_e20262821733553_c20262821734128.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262821731180_e20262821733553_c20262821734128.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262830151180_e20262830153553_c20262830154086.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262830151180_e20262830153553_c20262830154086.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262831011180_e20262831013554_c20262831014059.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262831011180_e20262831013554_c20262831014059.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262831831181_e20262831833554_c20262831834093.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262831831181_e20262831833554_c20262831834093.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262840251181_e20262840253554_c20262840254119.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262840251181_e20262840253554_c20262840254119.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262841111181_e20262841113555_c20262841114171.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262841111181_e20262841113555_c20262841114171.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262841931182_e20262841933557_c20262841934129.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262841931182_e20262841933557_c20262841934129.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262850351182_e20262850353555_c20262850354167.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262850351182_e20262850353555_c20262850354167.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262851321170_e20262851323543_c20262851324080.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262851321170_e20262851323543_c20262851324080.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262852151170_e20262852153543_c20262852154043.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-06-2026-10-06/files/OR_ABI-L2-FDCC-M6_G19_s20262852151170_e20262852153543_c20262852154043.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262860611170_e20262860613544_c20262860614072.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262860611170_e20262860613544_c20262860614072.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262861431171_e20262861433544_c20262861434046.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262861431171_e20262861433544_c20262861434046.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262862251171_e20262862253545_c20262862254163.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262862251171_e20262862253545_c20262862254163.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262870711171_e20262870713545_c20262870714082.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262870711171_e20262870713545_c20262870714082.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262871531172_e20262871533545_c20262871534038.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262871531172_e20262871533545_c20262871534038.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262872351172_e20262872353545_c20262872354073.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262872351172_e20262872353545_c20262872354073.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262880811172_e20262880813546_c20262880814064.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262880811172_e20262880813546_c20262880814064.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262881631173_e20262881633546_c20262881634078.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262881631173_e20262881633546_c20262881634078.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262890051173_e20262890053546_c20262890054085.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262890051173_e20262890053546_c20262890054085.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262890911173_e20262890913547_c20262890914164.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262890911173_e20262890913547_c20262890914164.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262891731174_e20262891733547_c20262891734161.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262891731174_e20262891733547_c20262891734161.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262900151174_e20262900153548_c20262900154117.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262900151174_e20262900153548_c20262900154117.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262901011174_e20262901013548_c20262901014050.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262901011174_e20262901013548_c20262901014050.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262901831175_e20262901833548_c20262901834078.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262901831175_e20262901833548_c20262901834078.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262910251175_e20262910253548_c20262910254042.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262910251175_e20262910253548_c20262910254042.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262911111175_e20262911113549_c20262911114057.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262911111175_e20262911113549_c20262911114057.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262911931176_e20262911933549_c20262911934074.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262911931176_e20262911933549_c20262911934074.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262920351176_e20262920353549_c20262920354098.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262920351176_e20262920353549_c20262920354098.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262921211176_e20262921213550_c20262921214054.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262921211176_e20262921213550_c20262921214054.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262922031177_e20262922033550_c20262922034098.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-07-2026-10-13/files/OR_ABI-L2-FDCC-M6_G19_s20262922031177_e20262922033550_c20262922034098.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262930451177_e20262930453550_c20262930454088.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262930451177_e20262930453550_c20262930454088.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262931316177_e20262931318551_c20262931319063.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262931316177_e20262931318551_c20262931319063.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262932136178_e20262932138551_c20262932139095.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262932136178_e20262932138551_c20262932139095.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262940556178_e20262940558552_c20262940559058.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262940556178_e20262940558552_c20262940559058.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262941416178_e20262941418552_c20262941419052.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262941416178_e20262941418552_c20262941419052.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262942236179_e20262942238552_c20262942239077.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262942236179_e20262942238552_c20262942239077.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262950656179_e20262950658552_c20262950659052.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262950656179_e20262950658552_c20262950659052.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262951516180_e20262951518553_c20262951519069.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262951516180_e20262951518553_c20262951519069.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262952336180_e20262952338553_c20262952339046.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262952336180_e20262952338553_c20262952339046.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262960756180_e20262960758553_c20262960759045.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262960756180_e20262960758553_c20262960759045.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262961616181_e20262961618554_c20262961619058.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262961616181_e20262961618554_c20262961619058.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262970036181_e20262970038554_c20262970039053.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262970036181_e20262970038554_c20262970039053.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262970856181_e20262970858554_c20262970859048.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262970856181_e20262970858554_c20262970859048.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262971716182_e20262971718555_c20262971719079.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262971716182_e20262971718555_c20262971719079.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262980136182_e20262980138555_c20262980139049.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262980136182_e20262980138555_c20262980139049.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262980956182_e20262980958556_c20262980959041.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262980956182_e20262980958556_c20262980959041.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262981816183_e20262981818556_c20262981819098.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262981816183_e20262981818556_c20262981819098.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262990236183_e20262990238556_c20262990239049.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262990236183_e20262990238556_c20262990239049.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262991106190_e20262991108563_c20262991109061.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262991106190_e20262991108563_c20262991109061.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20262991926170_e20262991928544_c20262991929061.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-08-2026-10-20/files/OR_ABI-L2-FDCC-M6_G19_s20262991926170_e20262991928544_c20262991929061.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263000346170_e20263000348544_c20263000349052.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263000346170_e20263000348544_c20263000349052.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263001206171_e20263001208545_c20263001209047.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263001206171_e20263001208545_c20263001209047.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263002026171_e20263002028545_c20263002029036.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263002026171_e20263002028545_c20263002029036.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263010446171_e20263010448545_c20263010449038.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263010446171_e20263010448545_c20263010449038.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263011316172_e20263011318545_c20263011319047.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263011316172_e20263011318545_c20263011319047.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263012136172_e20263012138546_c20263012139049.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263012136172_e20263012138546_c20263012139049.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263020556172_e20263020558546_c20263020559028.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263020556172_e20263020558546_c20263020559028.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263021416173_e20263021418546_c20263021419059.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263021416173_e20263021418546_c20263021419059.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263022236173_e20263022238547_c20263022239045.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263022236173_e20263022238547_c20263022239045.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263030656174_e20263030658547_c20263030659029.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263030656174_e20263030658547_c20263030659029.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263031516174_e20263031518547_c20263031519043.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263031516174_e20263031518547_c20263031519043.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263032336174_e20263032338548_c20263032339033.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263032336174_e20263032338548_c20263032339033.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263040756175_e20263040758548_c20263040759032.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263040756175_e20263040758548_c20263040759032.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263041616175_e20263041618548_c20263041619049.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263041616175_e20263041618548_c20263041619049.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263050036175_e20263050038549_c20263050039040.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263050036175_e20263050038549_c20263050039040.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263050856176_e20263050858549_c20263050859042.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263050856176_e20263050858549_c20263050859042.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263051716176_e20263051718549_c20263051719048.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263051716176_e20263051718549_c20263051719048.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263060136176_e20263060138550_c20263060139040.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263060136176_e20263060138550_c20263060139040.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263060956177_e20263060958550_c20263060959038.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263060956177_e20263060958550_c20263060959038.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263061816177_e20263061818551_c20263061819052.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-09-2026-10-27/files/OR_ABI-L2-FDCC-M6_G19_s20263061816177_e20263061818551_c20263061819052.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263070241178_e20263070243551_c20263070244053.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263070241178_e20263070243551_c20263070244053.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263071101178_e20263071103551_c20263071104055.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263071101178_e20263071103551_c20263071104055.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263071921178_e20263071923551_c20263071924054.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263071921178_e20263071923551_c20263071924054.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263080341179_e20263080343552_c20263080344045.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263080341179_e20263080343552_c20263080344045.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263081201179_e20263081203552_c20263081204090.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263081201179_e20263081203552_c20263081204090.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263082021179_e20263082023553_c20263082024063.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263082021179_e20263082023553_c20263082024063.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263090441180_e20263090443553_c20263090444053.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263090441180_e20263090443553_c20263090444053.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263091301180_e20263091303553_c20263091304069.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263091301180_e20263091303553_c20263091304069.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263092121180_e20263092123554_c20263092124069.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263092121180_e20263092123554_c20263092124069.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263100541181_e20263100543554_c20263100544061.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263100541181_e20263100543554_c20263100544061.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263101401181_e20263101403554_c20263101404053.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263101401181_e20263101403554_c20263101404053.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263102221181_e20263102223555_c20263102224051.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263102221181_e20263102223555_c20263102224051.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263110641182_e20263110643555_c20263110644047.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263110641182_e20263110643555_c20263110644047.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263111501182_e20263111503555_c20263111504055.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263111501182_e20263111503555_c20263111504055.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263112321183_e20263112323556_c20263112324044.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263112321183_e20263112323556_c20263112324044.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263120741183_e20263120743556_c20263120744046.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263120741183_e20263120743556_c20263120744046.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263121601183_e20263121603556_c20263121604058.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263121601183_e20263121603556_c20263121604058.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263130021184_e20263130023557_c20263130024047.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263130021184_e20263130023557_c20263130024047.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263130841184_e20263130843557_c20263130844051.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263130841184_e20263130843557_c20263130844051.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263131711170_e20263131713543_c20263131714046.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-10-2026-11-03/files/OR_ABI-L2-FDCC-M6_G19_s20263131711170_e20263131713543_c20263131714046.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263140131170_e20263140133544_c20263140134078.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263140131170_e20263140133544_c20263140134078.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263140951171_e20263140953544_c20263140954037.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263140951171_e20263140953544_c20263140954037.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263141811171_e20263141813545_c20263141814037.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263141811171_e20263141813545_c20263141814037.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263150231171_e20263150233545_c20263150234059.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263150231171_e20263150233545_c20263150234059.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263151051172_e20263151053545_c20263151054042.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263151051172_e20263151053545_c20263151054042.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263151911172_e20263151913545_c20263151914105.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263151911172_e20263151913545_c20263151914105.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263160331173_e20263160333546_c20263160334061.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263160331173_e20263160333546_c20263160334061.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263161151173_e20263161153546_c20263161154054.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263161151173_e20263161153546_c20263161154054.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263162011173_e20263162013547_c20263162014098.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263162011173_e20263162013547_c20263162014098.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263170431174_e20263170433547_c20263170434044.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263170431174_e20263170433547_c20263170434044.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263171251174_e20263171253547_c20263171254047.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263171251174_e20263171253547_c20263171254047.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263172111174_e20263172113548_c20263172114097.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263172111174_e20263172113548_c20263172114097.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263180531175_e20263180533548_c20263180534047.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263180531175_e20263180533548_c20263180534047.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263181351175_e20263181353548_c20263181354052.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263181351175_e20263181353548_c20263181354052.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263182216176_e20263182218549_c20263182219045.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263182216176_e20263182218549_c20263182219045.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263190636176_e20263190638549_c20263190639070.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263190636176_e20263190638549_c20263190639070.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263191456176_e20263191458549_c20263191459042.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263191456176_e20263191458549_c20263191459042.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263192316177_e20263192318550_c20263192319050.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263192316177_e20263192318550_c20263192319050.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263200736177_e20263200738550_c20263200739042.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263200736177_e20263200738550_c20263200739042.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263201556177_e20263201558551_c20263201559066.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-11-2026-11-10/files/OR_ABI-L2-FDCC-M6_G19_s20263201556177_e20263201558551_c20263201559066.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263210021178_e20263210023551_c20263210024081.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263210021178_e20263210023551_c20263210024081.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263210841178_e20263210843551_c20263210844044.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263210841178_e20263210843551_c20263210844044.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263211701178_e20263211703552_c20263211704073.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263211701178_e20263211703552_c20263211704073.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263220121179_e20263220123552_c20263220124054.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263220121179_e20263220123552_c20263220124054.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263220941179_e20263220943553_c20263220944042.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263220941179_e20263220943553_c20263220944042.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263221801180_e20263221803553_c20263221804192.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263221801180_e20263221803553_c20263221804192.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263230221180_e20263230223553_c20263230224053.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263230221180_e20263230223553_c20263230224053.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263231041180_e20263231043554_c20263231044044.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263231041180_e20263231043554_c20263231044044.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263231901181_e20263231903554_c20263231904056.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263231901181_e20263231903554_c20263231904056.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263240321181_e20263240323554_c20263240324053.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263240321181_e20263240323554_c20263240324053.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263241141181_e20263241143555_c20263241144042.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263241141181_e20263241143555_c20263241144042.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263242006182_e20263242008555_c20263242009075.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263242006182_e20263242008555_c20263242009075.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263250426182_e20263250428555_c20263250429048.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263250426182_e20263250428555_c20263250429048.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263251246182_e20263251248556_c20263251249069.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263251246182_e20263251248556_c20263251249069.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263252106183_e20263252108556_c20263252109167.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263252106183_e20263252108556_c20263252109167.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263260526183_e20263260528556_c20263260529046.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263260526183_e20263260528556_c20263260529046.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263261346184_e20263261348557_c20263261349083.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263261346184_e20263261348557_c20263261349083.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263262206184_e20263262208557_c20263262209139.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263262206184_e20263262208557_c20263262209139.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263270626184_e20263270628558_c20263270629055.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263270626184_e20263270628558_c20263270629055.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263271456170_e20263271458543_c20263271459033.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263271456170_e20263271458543_c20263271459033.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263272316170_e20263272318543_c20263272319041.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-12-2026-11-17/files/OR_ABI-L2-FDCC-M6_G19_s20263272316170_e20263272318543_c20263272319041.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263280736171_e20263280738544_c20263280739036.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263280736171_e20263280738544_c20263280739036.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263281556171_e20263281558544_c20263281559063.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263281556171_e20263281558544_c20263281559063.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263290016171_e20263290018545_c20263290019037.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263290016171_e20263290018545_c20263290019037.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263290836172_e20263290838545_c20263290839038.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263290836172_e20263290838545_c20263290839038.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263291656172_e20263291658545_c20263291659046.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263291656172_e20263291658545_c20263291659046.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263300116172_e20263300118546_c20263300119043.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263300116172_e20263300118546_c20263300119043.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263300936173_e20263300938546_c20263300939035.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263300936173_e20263300938546_c20263300939035.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263301756173_e20263301758547_c20263301759101.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263301756173_e20263301758547_c20263301759101.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263310216174_e20263310218547_c20263310219040.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263310216174_e20263310218547_c20263310219040.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263311036174_e20263311038547_c20263311039035.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263311036174_e20263311038547_c20263311039035.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263311856174_e20263311858548_c20263311859044.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263311856174_e20263311858548_c20263311859044.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263320316175_e20263320318548_c20263320319039.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263320316175_e20263320318548_c20263320319039.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263321136175_e20263321138548_c20263321139040.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263321136175_e20263321138548_c20263321139040.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263321956175_e20263321958549_c20263321959096.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263321956175_e20263321958549_c20263321959096.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263330416176_e20263330418549_c20263330419038.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263330416176_e20263330418549_c20263330419038.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263331236176_e20263331238549_c20263331239062.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263331236176_e20263331238549_c20263331239062.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263332056177_e20263332058550_c20263332059186.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263332056177_e20263332058550_c20263332059186.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263340516177_e20263340518550_c20263340519055.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263340516177_e20263340518550_c20263340519055.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263341336177_e20263341338551_c20263341339043.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263341336177_e20263341338551_c20263341339043.nc"
+ },
+ {
+  "stratum": "SYS_every100",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20263342156178_e20263342158551_c20263342159070.nc",
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies-data/goes19/week-13-2026-11-24/files/OR_ABI-L2-FDCC-M6_G19_s20263342156178_e20263342158551_c20263342159070.nc"
+ }
+]

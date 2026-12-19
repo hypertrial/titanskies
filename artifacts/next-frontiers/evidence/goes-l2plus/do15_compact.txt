@@ -1,0 +1,256 @@
+
+== ACH ABI-L2-ACHAM
+  sr: '4.0km at nadir' -> '4.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-ACH_v02r00.zip', 'v02r00') -> ('OR_ABI-L2-ALG-ACH_v02r00.zip', 'v02r00')  parm_same=True
+  dynkeys 69->65 nulls 44->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_auxiliary_cosine_local_zenith_angle_data', 'input_ABI_L2_auxiliary_local_azimuth_angle_data', 'input_ABI_L2_auxiliary_local_zenith_angle_data', 'input_ABI_L2_intermediate_product_4_level_cloud_mask_data', 'input_dynamic_ancillary_NWP_pressure_profile_data', 'input_dynamic_ancillary_NWP_two_km_surface_temperature_data'] onlyA=['input_ABI_L2_4_level_cloud_mask_data', 'input_dynamic_ancillary_NWP_surface_temperature_data']
+  datasets_same=True
+  MIN minimum_cloud_top_height: 201.22398376464844 -> 211.50064086914062
+
+== ACM ABI-L2-ACMM
+  sr: '2.0km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-ACM_v02r01.zip', 'v02r01') -> ('OR_ABI-L2-ALG-ACM_v02r01.zip', 'v02r01')  parm_same=True
+  dynkeys 42->42 nulls 12->0 keys_same=False
+   dynkey onlyB=['input_dynamic_ancillary_sst_uncertainty_data'] onlyA=['input_dynamic_ancillary_SST_uncertainty_data']
+  datasets_same=True
+  MIN min_obs_modeled_diff_RTM_BT_comparison_bands_all_sky: [-91.99478149414062, -89.54531860351562] -> [-89.13816833496094, -85.90553283691406]
+  MIN min_obs_modeled_diff_RTM_BT_comparison_bands_clear_sky: [-19.872467041015625, -16.46978759765625] -> [-27.8848876953125, -24.334686279296875]
+  CNT total_number_of_cloud_mask_points: 250000 -> 250000
+
+== ACTP ABI-L2-ACTPM
+  sr: '2.0km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-ACT_v02r00.zip', 'v02r00') -> ('OR_ABI-L2-ALG-ACT_v02r00.zip', 'v02r00')  parm_same=True
+  dynkeys 42->41 nulls 28->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_auxiliary_solar_zenith_angle_data', 'input_dynamic_ancillary_NWP_geopotential_height_derived_surface_index_data', 'input_dynamic_ancillary_pressure_grids'] onlyA=['input_dynamic_ancillary_NWP_pressure_grids', 'input_dynamic_ancillary_NWP_surface_level_index_data']
+  datasets_same=True
+  CNT total_number_cloudy_pixels: 226478 -> 126676
+
+== ADP ABI-L2-ADPM
+  sr: '2.0km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-ADP_v02r00.zip', 'v02r00') -> ('OR_ABI-L2-ALG-ADP_v02r00.zip', 'v02r00')  parm_same=True
+  dynkeys 26->22 nulls 7->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_auxiliary_land_mask_data', 'input_ABI_L2_auxiliary_lat_lon_position_data', 'input_ABI_L2_auxiliary_local_azimuth_angle_data', 'input_ABI_L2_auxiliary_local_zenith_angle_data'] onlyA=[]
+  datasets_same=True
+
+== AICE ABI-L2-AICEF
+  BEFORE MISSING no .nc in 2025/141/16/ (None)
+
+== AOD ABI-L2-AODC
+  sr: '2.0km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-AOD_v02r02.zip', 'v02r02') -> ('OR_ABI-L2-ALG-AOD_v02r02.zip', 'v02r02')  parm_same=True
+  dynkeys 27->25 nulls 11->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_auxiliary_local_azimuth_angle_data', 'input_ABI_L2_auxiliary_local_zenith_angle_data', 'input_ABI_L2_intermediate_product_reflectance_band_1_two_km_data', 'input_ABI_L2_intermediate_product_reflectance_band_2_two_km_data', 'input_ABI_L2_intermediate_product_reflectance_band_3_two_km_data', 'input_ABI_L2_intermediate_product_reflectance_band_4_two_km_data', 'input_ABI_L2_intermediate_product_reflectance_band_5_two_km_data', 'input_ABI_L2_intermediate_product_reflectance_band_6_two_km_data', 'input_dynamic_ancillary_NWP_two_km_surface_temperature_data', 'input_dynamic_ancillary_NWP_two_km_two_meter_moisture_data'] onlyA=['input_ABI_L2_intermediate_product_reflectance_band_1_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_2_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_3_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_4_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_5_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_6_2km_data', 'input_dynamic_ancillary_NWP_surface_temperature_data', 'input_dynamic_ancillary_NWP_two_meter_moisture_data']
+  datasets_same=True
+  MIN min_aod550_land: -0.049953579902648926 -> -0.049956388771533966
+  MIN min_aod550_water: -0.0026847131084650755 -> 0.016164368018507957
+
+== BRF/LSA ABI-L2-LSAM
+  sr: '2.0km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-LSA_v02r01.zip', 'v02r01') -> ('OR_ABI-L2-ALG-LSA_v02r01.zip', 'v02r01')  parm_same=True
+  dynkeys 27->27 nulls 23->1 keys_same=True
+  datasets_same=True
+  MIN minimum_LSA: 0.006402740720659494 -> 0.007882587611675262
+
+== CCL ABI-L2-CCLM
+  sr: '4.0km at nadir' -> '4.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-CCL_v02r00.zip', 'v02r00') -> ('OR_ABI-L2-ALG-CCL_v02r00.zip', 'v02r00')  parm_same=True
+  dynkeys 27->26 nulls 12->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_cloud_base_base_pressure_data', 'input_ABI_L2_cloud_base_base_temperature_data', 'input_ABI_L2_cloud_top_altitude_data', 'input_ABI_L2_cloud_top_pressure_data', 'input_ABI_L2_intermediate_product_4_level_cloud_mask_data', 'input_dynamic_ancillary_NWP_pressure_profile_data', 'input_dynamic_ancillary_NWP_two_km_surface_temperature_data'] onlyA=['input_ABI_L2_4_level_cloud_mask_data', 'input_ABI_L2_cloud_base_pressure_data', 'input_ABI_L2_cloud_base_temperature_data', 'input_ABI_L2_cloud_top_altitude_2km_data', 'input_ABI_L2_cloud_top_pressure_2km_data', 'input_dynamic_ancillary_NWP_surface_temperature_data']
+  datasets_same=True
+
+== CMIP ABI-L2-CMIPM
+  sr: '2km at nadir' -> '2km at nadir'
+  prodver: ('OR_ABI-L2-ALG-CMIP_v01r00.zip', 'v01r00') -> ('OR_ABI-L2-ALG-CMIP_v01r00.zip', 'v01r00')  parm_same=True
+  dynkeys 2->2 nulls 0->0 keys_same=True
+  datasets_same=True
+  MIN min_brightness_temperature: 201.81190490722656 -> 200.82293701171875
+  ** AFTER_SENTINEL esun=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL kappa0=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL percent_uncorrectable_GRB_errors=-999.0 (before=-999.0)
+  CNT total_number_of_points: 250000 -> 250000
+
+== COD/COMP ABI-L2-CODC
+  sr: '2.0km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-COMP_v02r03.zip', 'v02r03') -> ('OR_ABI-L2-ALG-COMP_v02r03.zip', 'v02r03')  parm_same=True
+  dynkeys 47->47 nulls 27->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_cloud_top_altitude_data', 'input_ABI_L2_cloud_top_pressure_data', 'input_ABI_L2_intermediate_product_reflectance_band_2_half_km_data', 'input_ABI_L2_intermediate_product_reflectance_band_5_one_km_data', 'input_ABI_L2_intermediate_product_reflectance_band_6_two_km_data', 'input_dynamic_ancillary_NWP_pressure_profile_data', 'input_dynamic_ancillary_NWP_surface_pressure_data', 'input_dynamic_ancillary_NWP_two_km_surface_temperature_data'] onlyA=['input_ABI_L1b_FPT_from_focal_plane_2', 'input_ABI_L1b_FPT_from_focal_plane_3', 'input_ABI_L2_cloud_top_altitude_2km_data', 'input_ABI_L2_cloud_top_pressure_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_2_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_5_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_6_2km_data', 'input_dynamic_ancillary_NWP_surface_temperature_data']
+  datasets_same=True
+  MIN minimum_COD_day: 0.0 -> 0.0
+  MIN minimum_COD_night: 0.0 -> 0.0
+  ** AFTER_SENTINEL mean_COD_night=-999.0 (before=-999.0)
+  ** AFTER_MIN_ZERO minimum_COD_day (before=0.0)
+  ** AFTER_MIN_ZERO minimum_COD_night (before=0.0)
+  ** AFTER_SENTINEL percent_daytime_pixels=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL percent_nighttime_pixels=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL percent_terminator_pixels=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL std_dev_COD_night=-999.0 (before=-999.0)
+
+== DMW ABI-L2-DMWM
+  sr: '38km at nadir' -> '38km at nadir'
+  prodver: ('OR_ABI-L2-ALG-DMW_v02r01.zip', 'v02r01') -> ('OR_ABI-L2-ALG-DMW_v02r01.zip', 'v02r01')  parm_same=True
+  dynkeys 18->18 nulls 8->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_intermediate_product_4_level_cloud_mask_data', 'input_ABI_L2_intermediate_product_cloud_top_height_data', 'input_ABI_L2_intermediate_product_cloud_top_pressure_data'] onlyA=['input_ABI_L2_4_level_cloud_mask_data', 'input_ABI_L2_cloud_top_altitude_2km_data', 'input_ABI_L2_cloud_top_pressure_2km_data']
+  datasets_same=True
+  MIN min_cloud_top_pressure_in_atmospheric_layer: [1000000000.0, 1000000000.0, 1000000000.0] -> [1000000000.0, 1000000000.0, 1000000000.0]
+  MIN minimum_wind_speed: 1000000000.0 -> 1000000000.0
+  ** AFTER_SENTINEL maximum_wind_speed=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL mean_wind_speed=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL minimum_wind_speed=1000000000.0 (before=1000000000.0)
+  ** AFTER_SENTINEL standard_deviation_wind_speed=-999.0 (before=-999.0)
+
+== DSI/LAP ABI-L2-DSIM
+  sr: '10km at nadir' -> '10.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-LAP_v01r00.zip', 'v01r00') -> ('OR_ABI-L2-ALG-LAP_v01r00.zip', 'v01r00')  parm_same=True
+  dynkeys 18->18 nulls 6->0 keys_same=True
+  datasets_same=False
+  MIN minimum_CAPE: 0.0 -> 0.0
+  MIN minimum_k_index: -6.744385242462158 -> -7.230798244476318
+  MIN minimum_lifted_index: -3.801269054412842 -> -3.780886173248291
+  MIN minimum_showalter_index: -0.8700252771377563 -> -1.4524080753326416
+  MIN minimum_total_totals_index: 26.060190200805664 -> 27.4296932220459
+  ** AFTER_MIN_ZERO minimum_CAPE (before=0.0)
+
+== TPW/LAP ABI-L2-TPWM
+  sr: '10km at nadir' -> '10.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-LAP_v01r00.zip', 'v01r00') -> ('OR_ABI-L2-ALG-LAP_v01r00.zip', 'v01r00')  parm_same=True
+  dynkeys 18->18 nulls 6->0 keys_same=True
+  datasets_same=False
+  MIN minimum_total_precipitable_water: 10.856768608093262 -> 10.926989555358887
+
+== SRB-DSR ABI-L2-DSRF
+  sr: '2.0km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-SRB_v02r00.zip', 'v02r00') -> ('OR_ABI-L2-ALG-SRB_v02r00.zip', 'v02r00')  parm_same=True
+  dynkeys 25->25 nulls 4->0 keys_same=True
+  datasets_same=True
+  MIN minimum_dsr: 6.798785209655762 -> 6.480478763580322
+  MIN minimum_sza: 0.008823336102068424 -> 0.009420725516974926
+
+== FDC ABI-L2-FDCM
+  sr: '2km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-FHS_v01r00.zip', 'v01r00') -> ('OR_ABI-L2-ALG-FHS_v01r00.zip', 'v01r00')  parm_same=True
+  dynkeys 10->11 nulls 3->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_intermediate_product_reflectance_band_2_2km_data', 'input_ABI_radiance_band_7'] onlyA=['input_ABI_L1b_radiance_band_7_2km_data', 'input_ABI_L2_brightness_temperature_band_13_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_1_2km_data']
+  datasets_same=True
+  MIN minimum_fire_area: -999.0 -> 0.0
+  MIN minimum_fire_radiative_power: -999.0 -> 0.0
+  MIN minimum_fire_temperature: -999.0 -> 0.0
+  ** AFTER_SENTINEL mean_fire_area=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL mean_fire_radiative_power=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL mean_fire_temperature=-999.0 (before=-999.0)
+  ** AFTER_MIN_ZERO minimum_fire_area (before=-999.0)
+  ** AFTER_MIN_ZERO minimum_fire_radiative_power (before=-999.0)
+  ** AFTER_MIN_ZERO minimum_fire_temperature (before=-999.0)
+  ** AFTER_SENTINEL standard_deviation_fire_area=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL standard_deviation_fire_radiative_power=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL standard_deviation_fire_temperature=-999.0 (before=-999.0)
+  CNT total_number_of_pixels_with_fire_area: 0 -> 0
+  CNT total_number_of_pixels_with_fire_radiative_power: 0 -> 0
+  CNT total_number_of_pixels_with_fire_temperature: 0 -> 0
+  CNT total_number_of_pixels_with_fires_detected: 0 -> 0
+
+== FDC ABI-L2-FDCF
+  sr: '2km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-FHS_v01r00.zip', 'v01r00') -> ('OR_ABI-L2-ALG-FHS_v01r00.zip', 'v01r00')  parm_same=True
+  dynkeys 10->11 nulls 3->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_intermediate_product_reflectance_band_2_2km_data', 'input_ABI_radiance_band_7'] onlyA=['input_ABI_L1b_radiance_band_7_2km_data', 'input_ABI_L2_brightness_temperature_band_13_2km_data', 'input_ABI_L2_intermediate_product_reflectance_band_1_2km_data']
+  datasets_same=True
+  MIN minimum_fire_area: 1356.1015625 -> 0.0
+  MIN minimum_fire_radiative_power: 14.222945213317871 -> 0.0
+  MIN minimum_fire_temperature: 400.75830078125 -> 0.0
+  ** AFTER_MIN_ZERO minimum_fire_area (before=1356.1015625)
+  ** AFTER_MIN_ZERO minimum_fire_radiative_power (before=14.222945213317871)
+  ** AFTER_MIN_ZERO minimum_fire_temperature (before=400.75830078125)
+  CNT total_number_of_pixels_with_fire_area: 101 -> 117
+  CNT total_number_of_pixels_with_fire_radiative_power: 120 -> 136
+  CNT total_number_of_pixels_with_fire_temperature: 101 -> 117
+  CNT total_number_of_pixels_with_fires_detected: 200 -> 221
+
+== FSC ABI-L2-FSCM
+  sr: '2.0km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-FSC_v02r00.zip', 'v02r00') -> ('OR_ABI-L2-ALG-FSC_v02r00.zip', 'v02r00')  parm_same=True
+  dynkeys 15->12 nulls 4->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_auxiliary_lat_lon_position_data', 'input_ABI_L2_auxiliary_local_zenith_angle_data', 'input_ABI_L2_intermediate_product_land_surface_temperature_climatology_data'] onlyA=[]
+  datasets_same=True
+  MIN minimum_snow_fraction: -999.0 -> -999.0
+  ** AFTER_SENTINEL maximum_snow_fraction=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL mean_snow_fraction=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL minimum_snow_fraction=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL standard_deviations_of_snow_fractions=-999.0 (before=-999.0)
+
+== LST ABI-L2-LSTM
+  sr: '2.0km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-LST_v02r00.zip', 'v02r00') -> ('OR_ABI-L2-ALG-LST_v02r00.zip', 'v02r00')  parm_same=True
+  dynkeys 15->14 nulls 7->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_intermediate_product_binary_snow_mask_data'] onlyA=[]
+  datasets_same=True
+  MIN min_lst: 258.00006103515625 -> 250.1290740966797
+  CNT total_pixels_where_lst_is_retrieved: 25746 -> 25683
+
+== MCMIP ABI-L2-MCMIPM
+  sr: '2km at nadir' -> '2km at nadir'
+  prodver: ('OR_ABI-L2-ALG-CMIP_v01r00.zip', 'v01r00') -> ('OR_ABI-L2-ALG-CMIP_v01r00.zip', 'v01r00')  parm_same=True
+  dynkeys 0->0 nulls 0->0 keys_same=True
+  datasets_same=True
+  MIN min_brightness_temperature_C07: 242.61386108398438 -> 244.01754760742188
+  MIN min_brightness_temperature_C08: 205.9778594970703 -> 216.8144989013672
+  MIN min_brightness_temperature_C09: 205.86819458007812 -> 217.6975555419922
+  MIN min_brightness_temperature_C10: 206.60487365722656 -> 218.41326904296875
+  MIN min_brightness_temperature_C11: 207.74571228027344 -> 219.8372344970703
+  MIN min_brightness_temperature_C12: 218.50653076171875 -> 224.70399475097656
+  MIN min_brightness_temperature_C13: 209.60826110839844 -> 220.63995361328125
+  MIN min_brightness_temperature_C14: 208.55642700195312 -> 219.9872283935547
+  MIN min_brightness_temperature_C15: 207.5762176513672 -> 219.20301818847656
+  MIN min_brightness_temperature_C16: 208.8335723876953 -> 219.11099243164062
+  MIN min_reflectance_factor_C01: 0.08968109637498856 -> 0.07432450354099274
+  MIN min_reflectance_factor_C02: 0.005054399836808443 -> 0.00222250004298985
+  MIN min_reflectance_factor_C03: 0.0 -> 0.0
+  MIN min_reflectance_factor_C04: 0.0 -> 0.0
+  MIN min_reflectance_factor_C05: 0.0 -> 0.0
+  MIN min_reflectance_factor_C06: 0.0013536999467760324 -> 0.0026277999859303236
+  ** AFTER_MIN_ZERO min_reflectance_factor_C03 (before=0.0)
+  ** AFTER_MIN_ZERO min_reflectance_factor_C04 (before=0.0)
+  ** AFTER_MIN_ZERO min_reflectance_factor_C05 (before=0.0)
+  ** AFTER_SENTINEL percent_uncorrectable_GRB_errors=-999.0 (before=-999.0)
+
+== Rad ABI-L1b-RadM
+  sr: '2km at nadir' -> '2km at nadir'
+  prodver: ('OR_ABI-L1b-ALG-RAD_v01r00.zip', 'v01r00') -> ('OR_ABI-L1b-ALG-RAD_v01r00.zip', 'v01r00')  parm_same=True
+  dynkeys 2->2 nulls 0->0 keys_same=True
+  datasets_same=True
+  MIN min_radiance_value_of_valid_pixels: 0.5660027265548706 -> -0.19546610116958618
+  ** AFTER_SENTINEL focal_plane_temperature_threshold_decreasing=-999.0 (before=94.0)
+  ** AFTER_SENTINEL focal_plane_temperature_threshold_increasing=-999.0 (before=93.0)
+  ** AFTER_SENTINEL maximum_focal_plane_temperature=-999.0 (before=59.85466766357422)
+  ** AFTER_SENTINEL planck_bc1=-999.0 (before=1.7138899564743042)
+  ** AFTER_SENTINEL planck_bc2=-999.0 (before=0.9963099956512451)
+  ** AFTER_SENTINEL planck_fk1=-999.0 (before=50451.5)
+  ** AFTER_SENTINEL planck_fk2=-999.0 (before=2327.9599609375)
+
+== SST ABI-L2-SSTF
+  sr: '2km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-SST_v01r00.zip', 'v01r00') -> ('OR_ABI-L2-ALG-SST_v01r00.zip', 'v01r00')  parm_same=True
+  dynkeys 20->20 nulls 14->0 keys_same=False
+   dynkey onlyB=['input_ABI_L2_intermediate_product_cloud_mask_info_flag_data', 'input_dynamic_ancillary_Ancillary_SST_data', 'input_dynamic_ancillary_Ancillary_SST_uncertainty_data'] onlyA=['input_ABI_L2_intermediate_product_cloud_mask_data_information_flag_data', 'input_dynamic_ancillary_SST_data', 'input_dynamic_ancillary_SST_uncertainty_data']
+  datasets_same=True
+  MIN min_obs_modeled_diff_SST_night_only_emissive_band: -999.0 -> -999.0
+  MIN min_retrieved_Ancillary_SST_diff: -3.2527945041656494 -> -2.771916389465332
+  MIN minimum_sea_surface_temp: 193.05674743652344 -> 196.64976501464844
+  ** AFTER_SENTINEL max_obs_modeled_diff_SST_night_only_emissive_band=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL mean_obs_modeled_diff_SST_night_only_emissive_band=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL min_obs_modeled_diff_SST_night_only_emissive_band=-999.0 (before=-999.0)
+  ** AFTER_SENTINEL std_dev_obs_modeled_diff_SST_night_only_emissive_band=-999.0 (before=-999.0)
+  CNT total_number_of_degraded_quality_ocean_pixels: 452103 -> 737302
+  CNT total_number_of_good_quality_ocean_pixels: 5039966 -> 5673200
+  CNT total_number_of_severely_degraded_quality_ocean_pixels: 11372044 -> 10453614
+  CNT total_number_of_unprocessed_pixels: 12555663 -> 12555660
+
+== RRQPE ABI-L2-RRQPEF
+  sr: '2km at nadir' -> '2.0km at nadir'
+  prodver: ('OR_ABI-L2-ALG-RRQPE_v01r00.zip', 'v01r00') -> ('OR_ABI-L2-ALG-RRQPE_v01r00.zip', 'v01r00')  parm_same=True
+  dynkeys 6->6 nulls 0->0 keys_same=True
+  datasets_same=True
+  MIN minimum_rainfall_rate: 0.0030453000217676163 -> 7.922273653093725e-05
+  ** AFTER_SENTINEL total_rain_volume=-999.0 (before=1919241.75)
+  VOL total_rain_volume: 1919241.75 -> -999.0
+  CNT total_pixels_with_rain: 287155 -> 349667
+  CNT total_pixels_with_successful_retrieval: 20276620 -> 20276620

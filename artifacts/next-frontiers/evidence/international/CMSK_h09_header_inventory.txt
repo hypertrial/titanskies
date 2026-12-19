@@ -1,0 +1,54 @@
+Himawari-9 AHI-CMSK (NOAA Enterprise Cloud Mask, NESDIS Common Cloud Framework v1r1)
+Object: s3://noaa-himawari9/AHI-L2-FLDK-Clouds/2025/12/19/0000/AHI-CMSK_v1r1_h09_s202512190000203_e202512190009397_c202512190014590.nc
+Object size bytes: 350598080  ETag(MD5): b7a6c537ca87d1031d7eb6235c484d96
+Header range sample: bytes 0-262143 (262144 bytes), sha256=33febbc16680850dc60391080aa89bb322ef11d401640e0951e06660df6510bc, md5=66e68868f1fb13061e441d073b2abde9
+Method: HDF5 stored_eof (offset 40, <Q) patched in a scratch copy from 350598080 to 262144; h5py open; per-variable attrs read. Scalar-variable values live past the 262k range (invalid dataset size) - NOT read; names/shapes/attrs below are from the real header.
+Patch offsets: LH object headers for 1-D summary scalars are beyond byte 262144 in this file layout.
+
+ROOT ATTRS (selected): satellite_name=np.bytes_(b'Himawari-9') instrument_name=np.bytes_(b'AHI') title=np.bytes_(b'AHI-CMSK') sensor_band_identifier=np.bytes_(b'03,04,05,07,09,11,14,15') time_coverage_start=np.bytes_(b'2025-12-19T00:00:20Z') time_coverage_end=np.bytes_(b'2025-12-19T00:09:39Z') ECM_LUT_NAME=np.bytes_(b'v2.0/ecm2_abhi_ops_global_opt.nc')
+
+Columns: shape=(5500,) dtype=>f4 attrs={}
+Rows: shape=(5500,) dtype=>f4 attrs={}
+FlagConst: shape=(33,) dtype=>f4 attrs={}
+CldMaskPkedCnst: shape=(7,) dtype=>f4 attrs={}
+   values=array([0., 0., 0., 0., 0., 0., 0.], dtype='>f4')
+RTM_Channels: shape=(5,) dtype=>f4 attrs={}
+   values=array([0., 0., 0., 0., 0.], dtype='>f4')
+x: shape=(5500,) dtype=>f4 attrs={}
+y: shape=(5500,) dtype=>f4 attrs={}
+StartRow: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+StartColumn: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+Latitude: shape=(5500, 5500) dtype=float32 attrs={'long_name': 'Latitude', '_FillValue': [-999.0], 'units': 'degrees_north', 'valid_range': [-90.0, 90.0], 'comments': 'Pixel latitude in field Latitude (degree)'}
+Longitude: shape=(5500, 5500) dtype=float32 attrs={'long_name': 'Longitude', '_FillValue': [-999.0], 'units': 'degrees_east', 'valid_range': [-180.0, 180.0], 'comments': 'Pixel longitude in field Longitude (degree)'}
+CloudMask: shape=(5500, 5500) dtype=int8 attrs={'long_name': 'Cloud Mask', 'coordinates': 'Longitude Latitude', '_FillValue': [-128], 'valid_range': [0, 3], 'units': '1', 'flag_values': [0, 1, 2, 3], 'flag_meanings': 'clear probably_clear probably_cloudy cloudy'}
+CloudMaskBinary: shape=(5500, 5500) dtype=int8 attrs={'long_name': 'Cloud Mask Binary', 'coordinates': 'Longitude Latitude', '_FillValue': [-128], 'valid_range': [0, 1], 'units': '1'}
+CloudMaskQualFlag: shape=(5500, 5500) dtype=int8 attrs={'long_name': 'Cloud Mask Quality Flag', 'coordinates': 'Longitude Latitude', '_FillValue': [-128], 'valid_range': [0, 6], 'units': '1'}
+CloudMaskPackedConstant: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+CloudMaskPacked: OPEN FAIL in truncated header: 'Unable to synchronously open object (addr overflow, addr = 350597588, size = 435, eoa = 262144)'
+granule_level_quality_flag: shape=() dtype=int64 attrs={'long_name': 'Cloud Mask Granule Level Degradation Quality Flag', 'flag_masks': [0, 1, 63], 'flag_meanings': 'Missing_Channel_Degradation Missing_Ancillary_SST_Degradation Complete_IR_Failure', 'units': '1', '_FillValue': [-999], 'valid_range': [0, 63]}
+   values=np.int64(0)
+Smoke_Mask: shape=(5500, 5500) dtype=int8 attrs={'long_name': 'Smoke Mask', 'coordinates': 'Longitude Latitude', '_FillValue': [-128], 'valid_range': [0, 3], 'units': '1'}
+Fire_Mask: shape=(5500, 5500) dtype=int8 attrs={'long_name': 'Fire Mask', 'coordinates': 'Longitude Latitude', '_FillValue': [-128], 'valid_range': [0, 3], 'units': '1'}
+Dust_Mask: shape=(5500, 5500) dtype=int8 attrs={'long_name': 'Dust Mask', 'coordinates': 'Longitude Latitude', '_FillValue': [-128], 'valid_range': [0, 3], 'units': '1'}
+CloudProbability: shape=(5500, 5500) dtype=float32 attrs={'long_name': 'Cloud Probability', 'coordinates': 'Longitude Latitude', '_FillValue': [-999.0], 'valid_range': [0.0, 1.0], 'units': '1'}
+ClearProbClear: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+Cloudy: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+ProbCloudy: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+ProbClear: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+Clear: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+TotalPixel: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+TerminatorPixPercent: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+TotalCloudMaskPixel: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+ClrSkyOBS_RTM: shape=(5, 5500, 5500) dtype=float32 attrs={'long_name': 'RTM observation - RTM for Clear Sky IR Channels 07,RTM observation - RTM for Clear Sky IR Channels 09,RTM observation - RTM for Clear Sky IR Channels 11,RTM observation - RTM for Clear Sky IR Channels 14,RTM observation - RTM for Clear Sky IR Channels 15', '_FillValue': [-999.0], 'units': 'Kelvin'}
+MinClrSkyOBS_RTM: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+MaxClrSkyOBS_RTM: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+MeanClrSkyOBS_RTM: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+StdDevClrSkyOBS_RTM: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+MinAllSkyOBS_RTM: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+MaxAllSkyOBS_RTM: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+MeanAllSkyOBS_RTM: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+StdDevAllSkyOBS_RTM: OPEN FAIL in truncated header: 'Unable to synchronously open object (invalid dataset size, likely file corruption)'
+PhaseUncertainty: shape=(5500, 5500) dtype=float32 attrs={'long_name': 'Uncertainty in cloud phase', '_FillValue': [-999.0], 'valid_range': [0.0, 1.0], 'units': '1'}
+IceCloudProbability: shape=(5500, 5500) dtype=float32 attrs={'long_name': 'Ice Cloud Probability', 'coordinates': 'Longitude Latitude', '_FillValue': [-999.0], 'valid_range': [0.0, 1.0], 'units': '1'}
+CloudMaskBinaryAWIPS: shape=(5500, 5500) dtype=int8 attrs={'grid_mapping': 'himawari_imager_projection', 'long_name': 'Cloud Mask Binary', '_FillValue': [-128], 'valid_range': [0, 1], 'units': '1'}
+CloudMaskQualFlagAWIPS: shape=(5500, 5500) dtype=int8 attrs={'grid_mapping': 'himawari_imager_projection', 'long_name': 'Cloud Mask Quality Flag', '_FillValue': [-128], 'valid_range': [0, 6], 'units': '1'}

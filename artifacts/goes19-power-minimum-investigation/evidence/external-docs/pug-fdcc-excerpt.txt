@@ -1,0 +1,743 @@
+PROVENANCE (not part of verbatim excerpt): GOES-R PUG Volume 5, Version 3.0, Effective Date September 11, 2025 (GS Series 416-R-PUG-L2 Plus-0349 Vol 5 v3.0 final.pdf, 842 pages).
+URL: https://www.ospo.noaa.gov/resources/documents/PUG/GS%20Series%20416-R-PUG-L2%20Plus-0349%20Vol%205%20v3.0%20final.pdf
+Retrieved 2026-12-19. Method: pdftotext -layout (Poppler); full text pug-vol5-v3.txt alongside. Lines byte-for-byte from that output (split on LF only); line ranges noted. Printed PUG page numbers in footers.
+================================================================
+
+--- [A] Title/version + Document Change Record (p. i, iv) lines 5-15,125-150 ---
+
+
+   GOES-R SERIES PRODUCT DEFINITION AND
+               USERS’ GUIDE
+                   (PUG)
+
+                      VOLUME 5: LEVEL 2+ PRODUCTS
+
+                                         September 2025
+
+
+                                         262, 293,   (Cloud Cover Layer, Ice Motion, Surface Albedo,
+                                       512, 515, 517 and Photosynthetically Active Radiation
+                                         531, 533,
+
+
+    Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                 iv            NON-Export Controlled Information
+Effective Date: September 11, 2025                                     416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                       Version 3.0
+
+                                          617, 699,   Product)Deleted Section 4.3 Global
+                                          703, 718    Latitude/Longitude Grid
+                                                      Various updates throughout the document
+                                                           • revision/updates to Data Fields
+                                                           • Update of Figure 3.0 Level 2+
+                                                               AlgorithmPrecedence Network
+                                                      Change/update of content in Appendix B
+     3.0      CCR-03895     09/11/2025    Numerous    Placed under GOES-R Program control.
+                                                      Updated many product data fields and descriptions
+                                                      for enterprise algorithm updates and changes made
+                                                      through PR.15.01.00.
+                                                      Broad changes to fix L2+ inconsistencies between
+                                                      algorithm sections and appendix information.
+                                                      Deleted Section 5.31 Ice Motion.
+                                                      Deleted Section 4.3 Global Latitude/Longitude Grid.
+                                                      Updated Figure 3.0 Level 2+ Algorithm Precedence
+
+--- [B] Sec 4.6 Common L2+ Product Statistics + 4.7 Scaling (printed p.33) lines 2317-2355 ---
+details.
+
+4.6    Common Level 2+ Product Statistics
+The Level 2+ products contain data transmission error statistics that provide a summary level indication of
+the availability of error-free source data required for the generation of the product.
+The Level 2+ products contain the percentage of data elements (e.g., gridded data points, etc.) associated
+with each data quality flag value. In the case of gridded data products on the ABI fixed grid, the value of
+the denominator used in calculating this percentage is the number of data points where the source data for
+the data points can be geolocated (i.e., on-earth). In the case of Derived Motion Winds, the value of the
+denominator is the number of wind vectors. In the case of Lightning Detection, the value of the
+denominators for the flag and group quality flags are the number of flashes and groups, respectively, in the
+product file.
+The ABI Level 2+ products whose data quantities are continuous other than the Legacy Vertical Moisture
+and Temperature Profile products contain minimum, maximum, mean, and standard deviation values
+associated with their primary data, which is a gridded data set in all cases except the Derived Motion Winds
+product. The specific product data elements used in the determination of these statistics varies among the
+different products. What specific data elements are used is expressed in description paragraph for each
+product and the attribute cell_methods attached to the statistic data variables in the product metadata.
+The ABI Level 2+ gridded products whose data quantities are continuous, and not categorical, or report at
+multiple levels in the atmosphere, include outlier counts, which are processed pixels who values are outside
+the valid measurement range.
+The minimum, maximum, mean, and standard deviation values for mode 4 CONUS products are slightly
+skewed because of the design used in extracting CONUS products from the Full Disk product.
+
+4.7    Level 2+ Gridded Product Data Scaling and Compression
+Level 2+ gridded product data, specifically the one or more gridded environmental physical quantities, are
+unsigned 16 bit integers whose values are the result of a scaling operation. The conventions used to specify
+the scaling information, specifically the data variable attributes scale_factor and add_offset, conform to the
+netCDF User’s Guide (NUG) recommendations defined in the main volume of the PUG. In the event, the
+algorithm generates a data value less or greater than the valid range, the scaled value is assigned to be the
+minimum or maximum value in the valid range, respectively.
+Level 2+ gridded product data, specifically the one or more gridded environmental physical quantities, and
+the data quality flags are losslessly compressed using a built-in netCDF API compression feature.
+Applications that make use of these Level 2+ product files, which make use of the netCDF API, do not
+have to do anything special to read the compressed data.
+
+
+
+
+
+--- [C] Sec 5.20.1 Description/Table 5.20.1-2/metadata para (printed pp.460-461) lines 22235-22345 ---
+5.20.1         Description
+The Fire (HSC) product contains four images, one in the form of a fire mask, and the other three with pixel
+values identifying fire temperature, fire area, and fire radiative power. Pixel values in the fire mask image
+identify a fire category and diagnostic information associated with algorithm execution. The six fire
+categories include:
+    •    Good quality or temporally filtered good quality fire pixel
+    •    Saturated fire pixel or temporally filtered saturated fire pixel
+    •    Cloud contaminated or temporally filtered cloud contaminated fire pixel
+    •    High probability or temporally filtered high probability fire pixel
+    •    Medium probability or temporally filtered high probability fire pixel
+    •    Low probability or temporally filtered high probability fire pixel
+
+Temporally filtered fire pixels are those resulting from fire pixels that are in close proximity in both space
+and time.
+The product includes data quality information that provides an assessment of fire detection for on-earth
+pixels, including an indication of good quality or invalid, and the rationale.
+The units of measure for the Fire (HSC) product quantities are identified in Table 5.20.1-1 Fire (HSC)
+Product Quantities Units of Measure.
+
+                   Table 5.20.1-1 Fire (HSC) Product Quantities Units of Measure
+                                 Fire Product Quantity      Units of Measure
+                                 Mask                       dimensionless
+                                 Temperature                kelvin
+                                 Area                       square kilometers
+                                 Radiative power            megawatts
+The Fire (HSC) product image is produced on the ABI fixed grid at 2 km resolution for Full Disk and
+CONUS coverage regions. Product data is produced under the following conditions:
+    •    existence of land
+    •    geolocated source data to local zenith angles of 80 degrees, solar zenith angles between 10 and
+         180 degrees, and sunglint angles greater than 10 degrees
+The Fire (HSC) performance requirements are summarized in Table 5.20.1-2, Fire (HSC) Performance
+Requirements. Good quality pixels as prescribed by the algorithm are those that satisfy the measurement
+performance conditions identified therein except as noted.
+
+                          Table 5.20.1-2 Fire (HSC) Performance Requirements
+
+                                                Measurement                                      Mapping
+ Region       Range [1]          Accuracy [2]         Precision [2]        Performance           Accuracy
+                                                                           Conditions [3] [4]
+ Full Disk,   (1) Fire 3.89 µm   (1) Fire 3.89 µm      (1) Fire 3.89 µm    LZA ≤ 65 degrees     1 km
+ CONUS        brightness         brightness            brightness          [5]
+
+ &            temperature: 275   temperature: 2        temperature: 2
+ MESO         to 400 K           degrees K within      degrees K
+              (2) Fire           dynamic range
+              temperature: 600
+
+
+
+     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                 460            NON-Export Controlled Information
+Effective Date: September 11, 2025                                            416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                              Version 3.0
+
+
+              to 1,200 degrees
+              K
+              (3) Fire area:
+              0.004 to 4 km2
+              (4) Fire radiative
+              power: 75 to
+              50,000 MW
+
+[1] Requirements specify the measurement range for 3.89 µm brightness temperature, which is not included in the
+product.
+[2] Accuracy and precision requirements for fire area, temperature, and radiative power have not been specified.
+Instead the performance conditions are specified in terms of the 3.89 µm brightness temperature.
+[3] Conditions for good quality prescribed by the algorithm also include 10 ≤ SZA ≤ 180 degrees and sunglint angle
+> 10 degrees constraints.
+[4] Thick cloud conditions preclude satisfaction of the performance requirements.
+[5] Conditions for good quality prescribed by the algorithm are for LZA ≤ 80 degrees.
+
+Metadata in the Fire (HSC) product provides statistical and other properties of the product images and
+supports diagnosis of algorithm anomalies. Specific metadata includes:
+    •    Start, midpoint, and end time of the product image observation period.
+    •    Number of pixels with fire detected, but fire temperature, area and radiative power not reported.
+    •    Number of pixels with fire temperature and area reported, but radiative power not reported.
+    •    Number of pixels with fire temperature, area, and radiative power reported.
+    •    Number of fire temperature, fire area, and fire radiative power pixels whose values are outside the
+         required measurement range.
+    •    Minimum, maximum, mean, and standard deviation of the values in the fire temperature, fire
+         area, and fire radiative power product images.
+
+The fire pixel count statistics are calculated using good quality fire pixels where the fire mask for these
+pixels indicate at least medium probability of fire. The fire temperature, fire area, and fire radiative power
+minimum, maximum, mean and standard deviation statistics are calculated using good quality fire pixels
+where the fire mask for these pixels indicate definite fire. The percentages of pixels assigned to each DQF
+value are also included in the product.
+The detailed description of the ISO series metadata for the Fire (HSC) product is located in the standalone
+Appendix X, ISO Series Metadata.
+
+5.20.2     Dynamic Source Data
+The Fire (HSC) product is derived using unprocessed and processed ABI Level 1b reflective and emissive
+band images from the current observation. The algorithm uses intermediate product data from the previous
+execution of the Land Fire (HSC) algorithm. In addition, processed total precipitable water derived from
+the NWP model ancillary data is used. Furthermore, the algorithm uses dynamic auxiliary data, specifically
+solar zenith angle and solar azimuth angle data.
+The primary sensor data used by the Land Fire (HSC) algorithm is identified in Table 5.20.2-1, Primary
+Sensor Data.
+
+
+
+
+     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                 461            NON-Export Controlled Information
+Effective Date: September 11, 2025                                        416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                          Version 3.0
+
+
+                                   Table 5.20.2-1 Primary Sensor Data
+   Dynamic Data Category                 Dynamic Data Type
+
+--- [D] Sec 5.20.3 algorithm-specific params incl outlier limits (printed pp.462-463) lines 22380-22400 ---
+    •    Parameters and thresholds applied in atmospheric correction (e.g., atmospheric transmission,
+         semi-transparent clouds and smoke, etc.) and post-correction tests.
+    •    Look-up table for bands 7 and 14 transmittance and absorption, including total precipitable water
+         and satellite zenith angle dependencies, used in the correction radiances for water vapor
+         attenuation.
+    •    Parameters for computation of fire area and temperature, and fire power including minimum valid
+         pixel proportion and convergence threshold and maximum iterations.
+    •    Additional test thresholds, false alarm thresholds, confidence test thresholds, and parameters
+         applied in temporal filtering.
+    •    Minimum/maximum valid range / outlier limits for fire temperature, area, and power.
+
+The common library parameters shared across multiple algorithms are used by the Fire/Hot Spot
+Characterization algorithm. These parameters include:
+
+
+
+     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                 462            NON-Export Controlled Information
+Effective Date: September 11, 2025                                                  416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                                    Version 3.0
+
+
+--- [E] Sec 5.20.5 Production Notes incl clipping + ATBD pointer (printed pp.464-465) lines 22500-22545 ---
+5.20.5     Production Notes
+The Fire (HSC) product is generated by the GOES-R ABI Land Fire (HSC) ground processing algorithm.
+The Fire algorithm is a dynamic multispectral thresholding algorithm that uses the differences in sensitivity
+to high temperature sub pixel anomalies of ABI bands 7 and 14, with central wavelengths of 3.89 and 11.19
+µm, respectively.
+Focal plane temperature mitigation (GOES-17): In cases where the ABI Focal Plane Module (FPM)
+temperature of bands 13 or 14 (10.8 µm and 11.2 µm) exceeds a threshold temperature of 90 K, information
+from ABI band 14 is replaced with a hybrid longwave construct. The hybrid longwave construct uses the
+input from either band 13 or 14 depending on which band has the smallest brightness temperature difference
+to band 7. In the algorithm the hybrid longwave band replaces band 14 and is treated as if it is band 14 data
+within the algorithm. (CCR-03702)
+The algorithm consists of a series of screening tests, threshold tests, and calculations that are applied to
+each pixel. Estimates of sub pixel fire area, temperature, and power are computed based on a screening.
+Additionally, subsequent analysis can introduce additional fire pixels in the fire mask for which fire
+properties are not derived from the source ABI data. Pixels in the product images with out of range values
+are assigned the minimum or maximum value in the valid range. Reflectance for band 2 and brightness
+temperature for band 15 are used in cloud tests but are not required to detect fires. The algorithm maintains
+
+
+
+     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                 464            NON-Export Controlled Information
+Effective Date: September 11, 2025                                     416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                       Version 3.0
+
+
+“time of last fire” intermediate data for each pixel that is used and updated for each execution of the
+algorithm.
+The algorithm makes use of resampled ABI Level 1b product data. This potentially has implications to
+product quality. The ABI Sample Outlier Data described in the Level 1b volume of the PUG provides the
+capability to evaluate these product quality implications during operations.
+The Land Fire (HSC) algorithm final and intermediate product files are available in the GOES-R ground
+system’s two-day revolving storage to support anomaly resolution and algorithm analysis.
+Refer to Appendix B, Product Refresh Rates, Horizontal Resolution, and Mapping Accuracies, for detailed
+Level 2+ product refresh rate. Due to the dynamic nature of new products with varied latency, as well as
+various end points for data distribution (e.g., NOAA Open Data Dissemination (NODD), PDA, etc.), any
+requests for current data latencies should be directed to SPSD.UserServices@noaa.gov.
+For additional details on the Land Fire (HSC) ground processing algorithm and the expected performance,
+refer to the NOAA NESDIS Center for Satellite Applications and Research GOES-R Advanced Baseline
+Imager Algorithm Theoretical Basis Document for ABI Land Fire (HSC). This document is located at
+
+
+https://www.star.nesdis.noaa.gov/goesr/documents/ATBDs/Baseline/ATBD_GOES-
+R_FIRE_v2.6_Oct2013.pdf (CCR-03893)
+
+
+
+--- [F] Sec 5.20.6 Table 5.20.6-2 pixel rows Temp/Power/Area (printed pp.470-471) lines 22765-22835 ---
+                                              scale_factor              0.05493667                                                      float
+                                              add_offset                400                                                             float
+                                              units                     K                                                               string
+                                              resolution                y: 0.000056 rad x: 0.000056 rad                                 string
+                                              coordinates               sunglint_angle local_zenith_angle solar_zenith_angle t y x      string
+                                              grid_mapping              goes_imager_projection                                          string
+                                              cell_measures             area: Area                                                      string
+                                              cell_methods              sunglint_angle: point (no pixel produced) local_zenith_angle:   string
+                                                                        point (good quality pixel produced) solar_zenith_angle: point
+                                                                        (good quality pixel produced) t: point
+                                              ancillary_variables       DQF                                                             string
+ Power            float    y = see note [1]   long_name                 ABI L2+ Fire-Hot Spot Characterization: Fire Radiative Power    string
+                           x = see note [1]   standard_name             fire_radiative_power                                            string
+                                              _FillValue                -9.0                                                            float
+                                              valid_range               75 50000                                                        float
+                                              units                     MW                                                              string
+                                              resolution                y: 0.000056 rad x: 0.000056 rad                                 string
+
+
+
+                     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                 470                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                  416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                    Version 3.0
+
+
+        Name       Type          Shape                Name                                            Value                              Type
+                                              coordinates              sunglint_angle local_zenith_angle solar_zenith_angle t y x       string
+                                              grid_mapping             goes_imager_projection                                           string
+                                              cell_measures            area: Area                                                       string
+                                              cell_methods             sunglint_angle: point (no pixel produced) local_zenith_angle:    string
+                                                                       point (good quality pixel produced) solar_zenith_angle: point
+                                                                       (good quality pixel produced) t: point
+                                              ancillary_variables      DQF                                                              string
+ Area             short    y = see note [1]   long_name                ABI L2+ Fire-Hot Spot Characterization: Fire Area                string
+                           x = see note [1]   standard_name            fire_area                                                        string
+                                              _Unsigned                TRUE                                                             string
+                                              _FillValue               65535                                                            short
+                                              valid_range              0 65530                                                          short
+                                              scale_factor             60.98                                                            float
+                                              add_offset               4000.0                                                           float
+                                              units                    m2                                                               string
+                                              coordinates              sunglint_angle local_zenith_angle solar_zenith_angle t y x       string
+                                              grid_mapping             goes_imager_projection                                           string
+                                              cell_methods             sunglint_angle: point (no pixel produced) local_zenith_angle:    string
+                                                                       point (good quality pixel produced) solar_zenith_angle: point
+                                                                       (good quality pixel produced) t: point
+ DQF              byte     y = see note [1]   long_name                ABI L2+ Fire – Hot Spot Characterization data quality flags      string
+                           x = see note [1]   standard_name            status_flag                                                      string
+                                              _Unsigned                TRUE                                                             string
+                                              _FillValue               255                                                              byte
+                                              valid_range              05                                                               byte
+                                              units                    1                                                                string
+                                              coordinates              sunglint_angle local_zenith_angle solar_zenith_angle t y x       string
+                                              grid_mapping             goes_imager_projection                                           string
+                                              cell_methods             sunglint_angle: point (no retrieval) local_zenith_angle: point   string
+                                                                       solar_zenith_angle: point t: point area: point
+                                              flag_values              see note [flags and meanings]                                    byte
+                                              flag_meanings            see note [flags and meanings]                                    string
+                                              number_of_qf_values      6                                                                byte
+                                              percent_good_quality_    see note [2] (CCR-03893)                                         float
+                                              fire_pixel_qf
+                                              percent_good_fire_free   see note [2] (CCR-03893)                                         float
+                                              _land_pixel_qf
+
+
+
+
+                     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                 471                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                         416-R-PUG-L2 Plus-0349 Vol 5
+
+--- [G] Table 5.20.6-2 counts+outlier rows (printed pp.472-474) lines 22890-22985 ---
+                                                                              solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad
+                                                                              comment: good quality fire pixels with fire mask values of
+                                                                              good_fire_pixel or temporally_filtered_good_fire_pixel only)
+                                                                              where fire over land
+ total_number_of_pi     int         n/a                long_name              total number of pixels with fire radiative power reported           string
+ xels_with_fire_radia                                  _FillValue             -1                                                                  int
+ tive_power                                            units                  count                                                               string
+                                                       coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+                                                                              x_image
+                                                       grid_mapping           goes_imager_projection                                              string
+                                                       cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+                                                                              solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad
+                                                                              comment: good quality fire pixels with fire mask values of
+                                                                              good_fire_pixel, high_probability_fire_pixel,
+                                                                              medium_probability_fire_pixel,
+                                                                              temporally_filtered_good_fire_pixel,
+                                                                              temporally_filtered_high_probability_fire_pixel, or
+                                                                              temporally_filtered_medium_probability_fire_pixel where
+                                                                              adjacent region has sufficient non-fire, clear pixels only) where
+                                                                              fire over land
+ fire_temperature_ou    int         n/a                long_name              number of pixels with fire temperature reported whose value is      string
+ tlier_pixel_count                                                            outside valid measurement range
+                                                       _FillValue             -1                                                                  int
+                                                       units                  count                                                               string
+                                                       coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+                                                                              x_image
+                                                       grid_mapping           goes_imager_projection                                              string
+                                                       cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+                                                                              solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad
+                                                                              comment: good quality fire pixels with fire mask values of
+                                                                              good_fire_pixel or temporally_filtered_good_fire_pixel whose
+                                                                              values are outside valid measurement range only) where fire over
+                                                                              land
+ fire_area_outlier_pi   int         n/a                long_name              number of pixels with fire area reported whose value is outside     string
+ xel_count                                                                    valid measurement range
+                                                       _FillValue             -1                                                                  int
+
+
+
+                              Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                          473                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                       416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                         Version 3.0
+
+
+       Name             Type             Shape                Name                                          Value                                  Type
+                                                      units                  count                                                                string
+                                                      coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image       string
+                                                                             x_image
+                                                      grid_mapping           goes_imager_projection                                               string
+                                                      cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum      string
+                                                                             solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad
+                                                                             comment: good quality fire pixels with fire mask values of
+                                                                             good_fire_pixel or temporally_filtered_good_fire_pixel whose
+                                                                             values are outside valid measurement range only) where fire over
+                                                                             land
+ fire_radiative_powe   int         n/a                long_name              number of pixels with fire radiative power reported whose value      string
+ r_outlier_pixel_cou                                                         is outside valid measurement range
+ nt                                                   _FillValue             -1                                                                   int
+                                                      units                  count                                                                string
+                                                      coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image       string
+                                                                             x_image
+                                                      grid_mapping           goes_imager_projection                                               string
+                                                      cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum      string
+                                                                             solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad
+                                                                             comment: good quality fire pixels with fire mask values of
+                                                                             good_fire_pixel, high_probability_fire_pixel,
+                                                                             medium_probability_fire_pixel,
+                                                                             temporally_filtered_good_fire_pixel,
+                                                                             temporally_filtered_high_probability_fire_pixel, or
+                                                                             temporally_filtered_medium_probability_fire_pixel where
+                                                                             adjacent region has sufficient non-fire, clear pixels whose values
+                                                                             are outside valid measurement range only) where fire over land
+ minimum_fire_temp     float       n/a                long_name              minimum fire temperature                                             string
+ erature                                              standard_name          fire_temperature                                                     string
+                                                      _FillValue             -999.0                                                               float
+                                                      valid_range            600.0 1200.0                                                         float
+                                                      units                  K                                                                    string
+                                                      coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image       string
+                                                                             x_image
+                                                      grid_mapping           goes_imager_projection                                               string
+                                                      cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum      string
+                                                                             solar_zenith_angle: sum t: sum area: minimum (interval:
+                                                                             0.000056 rad comment: good quality fire pixels with fire mask
+
+
+
+                             Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                         474                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                    416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                      Version 3.0
+
+
+       Name             Type          Shape               Name                                          Value                                 Type
+                                                                          values of good_fire_pixel or temporally_filtered_good_fire_pixel
+                                                                          only) where fire over land
+
+--- [H] Table 5.20.6-2 temperature summaries (printed pp.474-475) lines 22960-23060 ---
+                                                                             temporally_filtered_medium_probability_fire_pixel where
+                                                                             adjacent region has sufficient non-fire, clear pixels whose values
+                                                                             are outside valid measurement range only) where fire over land
+ minimum_fire_temp     float       n/a                long_name              minimum fire temperature                                             string
+ erature                                              standard_name          fire_temperature                                                     string
+                                                      _FillValue             -999.0                                                               float
+                                                      valid_range            600.0 1200.0                                                         float
+                                                      units                  K                                                                    string
+                                                      coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image       string
+                                                                             x_image
+                                                      grid_mapping           goes_imager_projection                                               string
+                                                      cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum      string
+                                                                             solar_zenith_angle: sum t: sum area: minimum (interval:
+                                                                             0.000056 rad comment: good quality fire pixels with fire mask
+
+
+
+                             Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                         474                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                    416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                      Version 3.0
+
+
+       Name             Type          Shape               Name                                          Value                                 Type
+                                                                          values of good_fire_pixel or temporally_filtered_good_fire_pixel
+                                                                          only) where fire over land
+ maximum_fire_tem      float    n/a                long_name              maximum fire temperature                                           string
+ perature                                          standard_name          fire_temperature                                                   string
+                                                   _FillValue             -999.0                                                             float
+                                                   valid_range            600.0 1200.0                                                       float
+                                                   units                  K                                                                  string
+                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+                                                                          x_image
+                                                   grid_mapping           goes_imager_projection                                             string
+                                                   cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+                                                                          solar_zenith_angle: sum t: sum area: maximum (interval:
+                                                                          0.000056 rad comment: good quality fire pixels with fire mask
+                                                                          values of good_fire_pixel or temporally_filtered_good_fire_pixel
+                                                                          only) where fire over land
+ mean_fire_temperat    float    n/a                long_name              mean fire temperature                                              string
+ ure                                               standard_name          fire_temperature                                                   string
+                                                   _FillValue             -999.0                                                             float
+                                                   valid_range            600.0 1200.0                                                       float
+                                                   units                  K                                                                  string
+                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+                                                                          x_image
+                                                   grid_mapping           goes_imager_projection                                             string
+                                                   cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+                                                                          solar_zenith_angle: sum t: sum area: mean (interval: 0.000056
+                                                                          rad comment: good quality fire pixels with fire mask values of
+                                                                          good_fire_pixel or temporally_filtered_good_fire_pixel only)
+                                                                          where fire over land
+ standard_deviation_   float    n/a                long_name              standard deviation of fire temperature values                      string
+ fire_temperature                                  standard_name          fire_temperature                                                   string
+                                                   _FillValue             -999.0                                                             float
+                                                   units                  K                                                                  string
+                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+                                                                          x_image
+                                                   grid_mapping           goes_imager_projection                                             string
+                                                   cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+                                                                          solar_zenith_angle: sum t: sum area: standard_deviation
+                                                                          (interval: 0.000056 rad comment: good quality fire pixels with
+
+
+
+                          Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                      475                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                  416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                    Version 3.0
+
+
+       Name           Type          Shape               Name                                          Value                                 Type
+                                                                        fire mask values of good_fire_pixel or
+                                                                        temporally_filtered_good_fire_pixel only) where fire over land
+ minimum_fire_area   float    n/a                long_name              minimum fire area                                                  string
+                                                 standard_name          fire_area                                                          string
+                                                 _FillValue             -999.0                                                             float
+                                                 valid_range            4000.0 4000000.0                                                   float
+                                                 units                  m2                                                                 string
+                                                 coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+                                                                        x_image
+                                                 grid_mapping           goes_imager_projection                                             string
+                                                 cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+                                                                        solar_zenith_angle: sum t: sum area: minimum (interval:
+                                                                        0.000056 rad comment: good quality fire pixels with fire mask
+                                                                        values of good_fire_pixel or temporally_filtered_good_fire_pixel
+                                                                        only) where fire over land
+ maximum_fire_area   float    n/a                long_name              maximum fire area                                                  string
+                                                 standard_name          fire_area                                                          string
+                                                 _FillValue             -999.0                                                             float
+                                                 valid_range            4000.0 4000000.0                                                   float
+                                                 units                  m2                                                                 string
+                                                 coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+                                                                        x_image
+                                                 grid_mapping           goes_imager_projection                                             string
+                                                 cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+                                                                        solar_zenith_angle: sum t: sum area: maximum (interval:
+                                                                        0.000056 rad comment: good quality fire pixels with fire mask
+                                                                        values of good_fire_pixel or temporally_filtered_good_fire_pixel
+                                                                        only) where fire over land
+ mean_fire_area      float    n/a                long_name              mean fire area                                                     string
+
+--- [I] Table 5.20.6-2 area summaries (printed pp.475-476) lines 23035-23105 ---
+                                                 standard_name          fire_area                                                          string
+                                                 _FillValue             -999.0                                                             float
+                                                 valid_range            4000.0 4000000.0                                                   float
+                                                 units                  m2                                                                 string
+                                                 coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+                                                                        x_image
+                                                 grid_mapping           goes_imager_projection                                             string
+                                                 cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+                                                                        solar_zenith_angle: sum t: sum area: minimum (interval:
+                                                                        0.000056 rad comment: good quality fire pixels with fire mask
+                                                                        values of good_fire_pixel or temporally_filtered_good_fire_pixel
+                                                                        only) where fire over land
+ maximum_fire_area   float    n/a                long_name              maximum fire area                                                  string
+                                                 standard_name          fire_area                                                          string
+                                                 _FillValue             -999.0                                                             float
+                                                 valid_range            4000.0 4000000.0                                                   float
+                                                 units                  m2                                                                 string
+                                                 coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+                                                                        x_image
+                                                 grid_mapping           goes_imager_projection                                             string
+                                                 cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+                                                                        solar_zenith_angle: sum t: sum area: maximum (interval:
+                                                                        0.000056 rad comment: good quality fire pixels with fire mask
+                                                                        values of good_fire_pixel or temporally_filtered_good_fire_pixel
+                                                                        only) where fire over land
+ mean_fire_area      float    n/a                long_name              mean fire area                                                     string
+                                                 standard_name          fire_area                                                          string
+                                                 _FillValue             -999.0                                                             float
+                                                 valid_range            4000.0 4000000.0                                                   float
+                                                 units                  m2                                                                 string
+                                                 coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+                                                                        x_image
+                                                 grid_mapping           goes_imager_projection                                             string
+                                                 cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+                                                                        solar_zenith_angle: sum t: sum area: mean (interval: 0.000056
+
+
+
+                        Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                    476                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                    416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                      Version 3.0
+
+
+       Name             Type          Shape               Name                                           Value                                 Type
+                                                                          rad comment: good quality fire pixels with fire mask values of
+                                                                          good_fire_pixel or temporally_filtered_good_fire_pixel only)
+                                                                          where fire over land
+ standard_deviation_   float    n/a                long_name              standard deviation of fire area values                              string
+ fire_area                                         standard_name          fire_area                                                           string
+                                                   _FillValue             -999.0                                                              float
+                                                   units                  m2                                                                  string
+                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+                                                                          x_image
+                                                   grid_mapping           goes_imager_projection                                              string
+                                                   cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+                                                                          solar_zenith_angle: sum t: sum area: standard_deviation
+                                                                          (interval: 0.000056 rad comment: good quality fire pixels with
+                                                                          fire mask values of good_fire_pixel or
+                                                                          temporally_filtered_good_fire_pixel only) where fire over land
+ minimum_fire_radia    float    n/a                long_name              minimum fire radiative power                                        string
+ tive_power                                        standard_name          fire_radiative_power                                                string
+                                                   _FillValue             -999.0                                                              float
+                                                   valid_range            75.0 50000.0                                                        float
+                                                   units                  MW                                                                  string
+                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+                                                                          x_image
+                                                   grid_mapping           goes_imager_projection                                              string
+                                                   cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+                                                                          solar_zenith_angle: sum t: sum area: minimum (interval:
+                                                                          0.000056 rad comment: good quality fire pixels with fire mask
+
+--- [J] Table 5.20.6-2 FRP summaries min/max/mean/std (printed pp.477-478) lines 23095-23220 ---
+ minimum_fire_radia    float    n/a                long_name              minimum fire radiative power                                        string
+ tive_power                                        standard_name          fire_radiative_power                                                string
+                                                   _FillValue             -999.0                                                              float
+                                                   valid_range            75.0 50000.0                                                        float
+                                                   units                  MW                                                                  string
+                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+                                                                          x_image
+                                                   grid_mapping           goes_imager_projection                                              string
+                                                   cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+                                                                          solar_zenith_angle: sum t: sum area: minimum (interval:
+                                                                          0.000056 rad comment: good quality fire pixels with fire mask
+                                                                          values of good_fire_pixel, high_probability_fire_pixel,
+                                                                          medium_probability_fire_pixel,
+                                                                          temporally_filtered_good_fire_pixel,
+                                                                          temporally_filtered_high_probability_fire_pixel, or
+                                                                          temporally_filtered_medium_probability_fire_pixel where
+                                                                          adjacent region has sufficient non-fire, clear pixels only) where
+                                                                          fire over land
+ maximum_fire_radi     float    n/a                long_name              maximum fire radiative power                                        string
+ ative_power                                       standard_name          fire_radiative_power                                                string
+                                                   _FillValue             -999.0                                                              float
+                                                   valid_range            75.0 50000.0                                                        float
+                                                   units                  MW                                                                  string
+
+
+
+                          Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                      477                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                    416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                      Version 3.0
+
+
+       Name             Type          Shape                Name                                          Value                                 Type
+                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+                                                                          x_image
+                                                   grid_mapping           goes_imager_projection                                              string
+                                                   cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+                                                                          solar_zenith_angle: sum t: sum area: maximum (interval:
+                                                                          0.000056 rad comment: good quality fire pixels with fire mask
+                                                                          values of good_fire_pixel, high_probability_fire_pixel,
+                                                                          medium_probability_fire_pixel,
+                                                                          temporally_filtered_good_fire_pixel,
+                                                                          temporally_filtered_high_probability_fire_pixel, or fire
+                                                                          temporally_filtered_medium_probability_fire_pixel where
+                                                                          adjacent region has sufficient non-fire, clear pixels only) where
+                                                                          fire over land
+ mean_fire_radiative   float    n/a                long_name              mean fire radiative power                                           string
+ _power                                            standard_name          fire_radiative_power                                                string
+                                                   _FillValue             -999.0                                                              float
+                                                   valid_range            75.0 50000.0                                                        float
+                                                   units                  MW                                                                  string
+                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+                                                                          x_image
+                                                   grid_mapping           goes_imager_projection                                              string
+                                                   cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+                                                                          solar_zenith_angle: sum t: sum area: mean (interval: 0.000056
+                                                                          rad comment: good quality fire pixels with fire mask values of
+                                                                          good_fire_pixel, high_probability_fire_pixel,
+                                                                          medium_probability_fire_pixel,
+                                                                          temporally_filtered_good_fire_pixel,
+                                                                          temporally_filtered_high_probability_fire_pixel, or
+                                                                          temporally_filtered_medium_probability_fire_pixel where
+                                                                          adjacent region has sufficient non-fire, clear pixels only) where
+                                                                          fire over land
+ standard_deviation_   float    n/a                long_name              standard deviation of fire radiative power values                   string
+ fire_radiative_powe                               standard_name          fire_radiative_power                                                string
+ r                                                 _FillValue             -999.0                                                              float
+                                                   units                  MW                                                                  string
+                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+                                                                          x_image
+                                                   grid_mapping           goes_imager_projection                                              string
+
+
+
+                          Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                      478                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                     416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                       Version 3.0
+
+
+        Name             Type          Shape                Name                                          Value                                 Type
+                                                    cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+                                                                           solar_zenith_angle: sum t: sum area: standard_deviation
+                                                                           (interval: 0.000056 rad comment: good quality fire pixels with
+                                                                           fire mask values of good_fire_pixel, high_probability_fire_pixel,
+                                                                           medium_probability_fire_pixel,
+                                                                           temporally_filtered_good_fire_pixel,
+                                                                           temporally_filtered_high_probability_fire_pixel, or
+                                                                           temporally_filtered_medium_probability_fire_pixel where
+                                                                           adjacent region has sufficient non-fire, clear pixels only) where
+                                                                           fire over land
+ percent_uncorrectab    float    n/a                long_name              percent data lost due to uncorrectable GRB errors                   string
+ le_GRB_errors                                      _FillValue             -999.0                                                              float
+                                                    valid_range            0.0 1.0                                                             float
+                                                    units                  percent                                                             string
+                                                    coordinates            t y_image x_image                                                   string
+                                                    grid_mapping           goes_imager_projection                                              string
+                                                    cell_methods           t: sum area: sum (uncorrectable GRB errors only)                    string
+ percent_uncorrectab    float    n/a                long_name              percent data lost due to uncorrectable L0 errors                    string
+ le_L0_errors                                       _FillValue             -999.0                                                              float
+                                                    valid_range            0.0 1.0                                                             float
+                                                    units                  percent                                                             string
+                                                    coordinates            t y_image x_image                                                   string
+                                                    grid_mapping           goes_imager_projection                                              string
+                                                    cell_methods           t: sum area: sum (uncorrectable L0 errors only)                     string
+ nominal_satellite_su   float    n/a                long_name              nominal satellite subpoint latitude (platform latitude)             string
+ bpoint_lat                                         standard_name          latitude                                                            string
+ value = 0.00                                       _FillValue             -999.0                                                              float
+                                                    units                  degrees_north                                                       string
+ nominal_satellite_su   float    n/a                long_name              nominal satellite subpoint longitude (platform longitude)           string
+ bpoint_lon                                         standard_name          longitude                                                           string
+ value = see note [1]                               _FillValue             -999.0                                                              float
+                                                    units                  degrees_east                                                        string
+ nominal_satellite_he   float    n/a                long_name              nominal satellite height above GRS 80 ellipsoid (platform           string
+ ight                                                                      altitude)
+ value = 35786.023                                  standard_name          height_above_reference_ellipsoid                                    string
+                                                    _FillValue             -999.0                                                              float
+                                                    units                  km                                                                  string
+                        float    n/a                long_name              geospatial latitude and longitude references                        string
+
+
+
+                           Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                                       479                                  NON-Export Controlled Information
+Effective Date: September 11, 2025                                          416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                            Version 3.0

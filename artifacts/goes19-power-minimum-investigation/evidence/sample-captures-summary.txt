@@ -1,0 +1,116 @@
+captures=37 errors=0
+reader_disagreements=0
+
+per-file (power focus):
+S1_singleton                 OR_ABI-L2-FDCC-M4_G19_s20262851040227_e2026285104502 repCnt=1 recCnt=1 repMin=0 recMinF=74.191162109375 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=0.0 P4n=472
+S1_singleton                 OR_ABI-L2-FDCC-M6_G19_s20262801041178_e2026280104355 repCnt=1 recCnt=1 repMin=0 recMinF=120.83155822753906 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=120.83155822753906 P4n=1
+S1_singleton                 OR_ABI-L2-FDCC-M6_G19_s20262920936176_e2026292093855 repCnt=1 recCnt=1 repMin=0 recMinF=29.593629837036133 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=29.593629837036133 P4n=1
+S1_singleton                 OR_ABI-L2-FDCC-M6_G19_s20263110306182_e2026311030855 repCnt=1 recCnt=1 repMin=0 recMinF=47.58912658691406 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=47.58912658691406 P4n=1
+S1_singleton                 OR_ABI-L2-FDCC-M6_G19_s20263342356178_e2026334235855 repCnt=1 recCnt=1 repMin=0 recMinF=32.180946350097656 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=32.180946350097656 P4n=1
+S1_singleton                 OR_ABI-L2-FDCC-M6_G19_s20262631506174_e2026263150854 repCnt=1 recCnt=1 repMin=0 recMinF=25.784297943115234 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=6.443299770355225 P4n=2
+S1_singleton                 OR_ABI-L2-FDCC-M6_G19_s20262440421170_e2026244042354 repCnt=1 recCnt=1 repMin=0 recMinF=19.889238357543945 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=19.889238357543945 P4n=1
+S2_n2-3                      OR_ABI-L2-FDCC-M4_G19_s20262991040228_e2026299104022 repCnt=2 recCnt=2 repMin=0 recMinF=34.40888977050781 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=0.0 P4n=472
+S2_n2-3                      OR_ABI-L2-FDCC-M6_G19_s20262980041182_e2026298004355 repCnt=3 recCnt=3 repMin=0 recMinF=26.32430076599121 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=26.32430076599121 P4n=3
+S2_n4-5                      OR_ABI-L2-FDCC-M6_G19_s20262440131170_e2026244013354 repCnt=5 recCnt=5 repMin=0 recMinF=22.183034896850586 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=22.183034896850586 P4n=7
+S2_n4-5                      OR_ABI-L2-FDCC-M6_G19_s20262850911182_e2026285091355 repCnt=4 recCnt=4 repMin=0 recMinF=22.375835418701172 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=22.375835418701172 P4n=4
+S2_n6-8                      OR_ABI-L2-FDCC-M6_G19_s20262440046170_e2026244004854 repCnt=8 recCnt=8 repMin=0 recMinF=27.411476135253906 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=22.375186920166016 P4n=9
+S2_n6-8                      OR_ABI-L2-FDCC-M6_G19_s20262821526180_e2026282152855 repCnt=7 recCnt=7 repMin=0 recMinF=29.231285095214844 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=8.893797874450684 P4n=9
+S2_n9-10                     OR_ABI-L2-FDCC-M6_G19_s20262440011170_e2026244001354 repCnt=9 recCnt=9 repMin=0 recMinF=23.554128646850586 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=3.6437394618988037 P4n=18
+S2_n9-10                     OR_ABI-L2-FDCC-M6_G19_s20262862246171_e2026286224854 repCnt=10 recCnt=10 repMin=0 recMinF=28.28076934814453 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=8.924243927001953 P4n=14
+S3_large_n                   OR_ABI-L2-FDCC-M6_G19_s20262551911181_e2026255191355 repCnt=214 recCnt=214 repMin=0 recMinF=22.164649963378906 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=15.702656745910645 P4n=216
+S3_large_n                   OR_ABI-L2-FDCC-M6_G19_s20262551921181_e2026255192355 repCnt=206 recCnt=206 repMin=0 recMinF=24.860979080200195 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=9.62598991394043 P4n=209
+S3_large_n                   OR_ABI-L2-FDCC-M6_G19_s20262551926181_e2026255192855 repCnt=200 recCnt=200 repMin=0 recMinF=21.17091178894043 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=2.796837568283081 P4n=211
+S3_large_n                   OR_ABI-L2-FDCC-M6_G19_s20262551916181_e2026255191855 repCnt=189 recCnt=189 repMin=0 recMinF=27.661815643310547 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=9.011363983154297 P4n=194
+S4_empty_power               OR_ABI-L2-FDCC-M4_G19_s20262582255222_e2026258225522 repCnt=0 recCnt=0 repMin=0 recMinF=None valMin=fail verif=UNSAT/empty woMin=UNSAT/empty P4minF=0.0 P4n=2530471
+S4_empty_power               OR_ABI-L2-FDCC-M6_G19_s20262840521181_e2026284052355 repCnt=0 recCnt=0 repMin=0 recMinF=None valMin=fail verif=UNSAT/empty woMin=UNSAT/empty P4minF=None P4n=0
+S4_empty_power               OR_ABI-L2-FDCC-M6_G19_s20263150936172_e2026315093854 repCnt=0 recCnt=0 repMin=0 recMinF=None valMin=fail verif=UNSAT/empty woMin=UNSAT/empty P4minF=None P4n=0
+S4_empty_power               OR_ABI-L2-FDCC-M6_G19_s20263342351178_e2026334235355 repCnt=0 recCnt=0 repMin=0 recMinF=None valMin=fail verif=UNSAT/empty woMin=UNSAT/empty P4minF=None P4n=0
+S5_smallest_recomputed_min   OR_ABI-L2-FDCC-M6_G19_s20263260736183_e2026326073855 repCnt=3 recCnt=3 repMin=0 recMinF=12.023538589477539 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=12.023538589477539 P4n=3
+S5_smallest_recomputed_min   OR_ABI-L2-FDCC-M6_G19_s20263240731181_e2026324073355 repCnt=4 recCnt=4 repMin=0 recMinF=12.1189546585083 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=12.1189546585083 P4n=4
+S5_smallest_recomputed_min   OR_ABI-L2-FDCC-M6_G19_s20262490136175_e2026249013854 repCnt=4 recCnt=4 repMin=0 recMinF=13.028136253356934 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=8.912619590759277 P4n=5
+S7_M4                        OR_ABI-L2-FDCC-M4_G19_s20262582250222_e2026258225502 repCnt=40 recCnt=40 repMin=0 recMinF=25.6265869140625 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=0.0 P4n=518
+S7_M4                        OR_ABI-L2-FDCC-M4_G19_s20262851040227_e2026285104502 repCnt=1 recCnt=1 repMin=0 recMinF=74.191162109375 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=0.0 P4n=472
+S7_M4                        OR_ABI-L2-FDCC-M4_G19_s20263131040224_e2026313104022 repCnt=3 recCnt=3 repMin=0 recMinF=36.269569396972656 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=0.0 P4n=473
+S7_M6_matched                OR_ABI-L2-FDCC-M6_G19_s20262440001170_e2026244000354 repCnt=16 recCnt=16 repMin=0 recMinF=18.4794979095459 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=3.9971158504486084 P4n=26
+S7_M6_matched                OR_ABI-L2-FDCC-M6_G19_s20262681246166_e2026268124854 repCnt=4 recCnt=4 repMin=0 recMinF=32.091373443603516 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=32.091373443603516 P4n=4
+S7_M6_matched                OR_ABI-L2-FDCC-M6_G19_s20262922226177_e2026292222855 repCnt=13 recCnt=13 repMin=0 recMinF=28.2236385345459 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=8.79035472869873 P4n=19
+S8_area_raw_minus9           OR_ABI-L2-FDCC-M6_G19_s20262442336171_e2026244233854 repCnt=12 recCnt=12 repMin=0 recMinF=21.619182586669922 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=10.61623477935791 P4n=21
+S8_area_raw_minus9           OR_ABI-L2-FDCC-M6_G19_s20262871951172_e2026287195354 repCnt=38 recCnt=38 repMin=0 recMinF=29.31713104248047 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=3.8929831981658936 P4n=41
+SYNTHETIC_truezero_singleton synthetic-truezero-singleton.nc                      repCnt=1 recCnt=1 repMin=0 recMinF=0.0 valMin=pass verif=SAT/witness-pairs woMin=SAT/witness-pairs P4minF=0.0 P4n=1
+SYNTHETIC_truezero_pair      synthetic-truezero-pair.nc                           repCnt=2 recCnt=2 repMin=0 recMinF=0.0 valMin=pass verif=SAT/witness-pairs woMin=SAT/witness-pairs P4minF=0.0 P4n=2
+SYNTHETIC_forced_zero_min    synthetic-forced-zero-min.nc                         repCnt=2 recCnt=2 repMin=0 recMinF=50.0 valMin=fail verif=UNSAT/aggregate woMin=SAT/witness-pairs P4minF=50.0 P4n=2
+
+without-min power status x reduction:
+Counter({('SAT', 'witness-pairs'): 33, ('UNSAT', 'empty'): 4})
+without-min temperature status x reduction:
+Counter({('SAT', 'witness-pairs'): 23, ('UNKNOWN', 'none'): 7, ('SAT', 'empty'): 5, ('SAT', 'aggregate'): 2})
+without-min area status x reduction:
+Counter({('SAT', 'witness-pairs'): 29, ('SAT', 'empty'): 5, ('UNKNOWN', 'incomplete'): 2, ('UNKNOWN', 'none'): 1})
+full verification power x reduction:
+Counter({('UNSAT', 'aggregate'): 31, ('UNSAT', 'empty'): 4, ('SAT', 'witness-pairs'): 2})
+
+validation statuses per quantity/stat:
+  temperature.count: {'pass': 37}
+  temperature.minimum: {'unknown': 29, 'not_applicable': 5, 'pass': 3}
+  temperature.mean: {'pass': 16, 'unknown': 16, 'not_applicable': 5}
+  temperature.maximum: {'pass': 23, 'unknown': 9, 'not_applicable': 5}
+  area.count: {'pass': 35, 'fail': 2}
+  area.minimum: {'unknown': 29, 'not_applicable': 5, 'pass': 3}
+  area.mean: {'pass': 27, 'not_applicable': 5, 'unknown': 5}
+  area.maximum: {'pass': 29, 'not_applicable': 5, 'unknown': 3}
+  power.count: {'pass': 37}
+  power.minimum: {'fail': 35, 'pass': 2}
+  power.mean: {'pass': 33, 'not_applicable': 4}
+  power.maximum: {'pass': 33, 'fail': 4}
+
+reported-vs-recomputed count agreement per quantity:
+  temperature: agree=37 disagree={}
+  area: agree=35 disagree={(6, 5): 1, (31, 30): 1}
+  power: agree=37 disagree={}
+
+saturated/other fire mask presence in sample grids:
+   OR_ABI-L2-FDCC-M6_G19_s20262801041178_e2026280104355 {'15': 5, '35': 354}
+   OR_ABI-L2-FDCC-M6_G19_s20262920936176_e2026292093855 {'35': 6}
+   OR_ABI-L2-FDCC-M6_G19_s20263110306182_e2026311030855 {'35': 6}
+   OR_ABI-L2-FDCC-M6_G19_s20263342356178_e2026334235855 {'15': 16, '33': 1, '35': 56}
+   OR_ABI-L2-FDCC-M6_G19_s20262631506174_e2026263150854 {'15': 1, '32': 2}
+   OR_ABI-L2-FDCC-M6_G19_s20262440421170_e2026244042354 {'15': 5, '35': 52}
+   OR_ABI-L2-FDCC-M6_G19_s20262980041182_e2026298004355 {'15': 4, '33': 1, '35': 31}
+   OR_ABI-L2-FDCC-M6_G19_s20262440131170_e2026244013354 {'15': 41, '32': 5, '33': 1, '35': 146}
+   OR_ABI-L2-FDCC-M6_G19_s20262850911182_e2026285091355 {'15': 1, '33': 2, '35': 231}
+   OR_ABI-L2-FDCC-M6_G19_s20262440046170_e2026244004854 {'12': 1, '15': 13, '32': 4, '33': 2, '34': 1, '35': 19}
+   OR_ABI-L2-FDCC-M6_G19_s20262821526180_e2026282152855 {'15': 3, '32': 1, '34': 1}
+   OR_ABI-L2-FDCC-M6_G19_s20262440011170_e2026244001354 {'15': 16, '32': 3, '33': 3, '35': 6}
+   OR_ABI-L2-FDCC-M6_G19_s20262862246171_e2026286224854 {'15': 3, '32': 2, '33': 1, '35': 1}
+   OR_ABI-L2-FDCC-M6_G19_s20262551911181_e2026255191355 {'12': 2, '15': 5, '32': 25, '33': 4, '34': 2, '35': 35}
+   OR_ABI-L2-FDCC-M6_G19_s20262551921181_e2026255192355 {'12': 2, '15': 2, '32': 32, '33': 1, '35': 23}
+   OR_ABI-L2-FDCC-M6_G19_s20262551926181_e2026255192855 {'15': 1, '32': 42, '33': 1, '35': 35}
+   OR_ABI-L2-FDCC-M6_G19_s20262551916181_e2026255191855 {'32': 26, '33': 1, '35': 30}
+   OR_ABI-L2-FDCC-M4_G19_s20262582255222_e2026258225522 {'15': 1}
+   OR_ABI-L2-FDCC-M6_G19_s20262840521181_e2026284052355 {'15': 17, '35': 224}
+   OR_ABI-L2-FDCC-M6_G19_s20263342351178_e2026334235355 {'15': 5, '35': 95}
+   OR_ABI-L2-FDCC-M6_G19_s20263260736183_e2026326073855 {'34': 1, '35': 6}
+   OR_ABI-L2-FDCC-M6_G19_s20263240731181_e2026324073355 {'34': 1, '35': 30}
+   OR_ABI-L2-FDCC-M6_G19_s20262490136175_e2026249013854 {'14': 1, '15': 62, '34': 2, '35': 86}
+   OR_ABI-L2-FDCC-M4_G19_s20262582250222_e2026258225502 {'12': 6, '13': 7, '15': 9}
+   OR_ABI-L2-FDCC-M4_G19_s20263131040224_e2026313104022 {'13': 1}
+   OR_ABI-L2-FDCC-M6_G19_s20262440001170_e2026244000354 {'15': 13, '32': 6, '33': 4, '34': 1, '35': 6}
+   OR_ABI-L2-FDCC-M6_G19_s20262681246166_e2026268124854 {'32': 1, '33': 1, '34': 1, '35': 204}
+   OR_ABI-L2-FDCC-M6_G19_s20262922226177_e2026292222855 {'12': 1, '15': 1, '32': 3, '33': 2, '34': 1, '35': 2}
+   OR_ABI-L2-FDCC-M6_G19_s20262442336171_e2026244233854 {'15': 21, '32': 1, '33': 4, '34': 2, '35': 10}
+   OR_ABI-L2-FDCC-M6_G19_s20262871951172_e2026287195354 {'14': 1, '15': 2, '32': 1, '33': 5, '34': 1, '35': 4}
+  files with any 11/12/13/14/15/31/32/33/34/35 mask pixels: 30
+
+standard deviation checks (reported raw vs recomputed std float):
+  temperature: n=34 reported==-999: 0; exact-match: 8; near(within tol): 29
+    reported=0.0 recomputed_std=0.0
+    reported=0.0 recomputed_std=0.0
+    reported=0.0 recomputed_std=0.0
+  area: n=34 reported==-999: 0; exact-match: 7; near(within tol): 19
+    reported=0.0 recomputed_std=0.0
+    reported=0.0 recomputed_std=0.0
+    reported=0.0 recomputed_std=0.0
+  power: n=34 reported==-999: 0; exact-match: 7; near(within tol): 30
+    reported=0.0 recomputed_std=0.0
+    reported=0.0 recomputed_std=0.0
+    reported=0.0 recomputed_std=0.0

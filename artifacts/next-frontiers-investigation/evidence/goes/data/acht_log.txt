@@ -1,0 +1,8 @@
+starting budget MB 75.797904 phase acht
+budget data start 75797904 57665569
+ACHT OK boundary_pair_before 271579 dataMB 57.94
+ACHT OK boundary_pair_after 431842 dataMB 58.37
+ACHT OK deep pre-DO15 2025/120/12 360990 dataMB 58.73
+ACHT OK deep current 2026/340/18 471985 dataMB 59.2
+acht done data 59201965
+FINAL budget bytes 77334300

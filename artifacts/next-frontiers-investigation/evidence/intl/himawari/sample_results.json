@@ -1,0 +1,2681 @@
+{
+ "results": [
+  {
+   "bucket": "noaa-himawari8",
+   "key": "AHI-L2-FLDK-Clouds/2021/06/15/0000/AHI-CMSK_v1r0_h08_s202106150000213_e202106150000546_c202106150015533.nc",
+   "size_bytes": 232285210,
+   "etag": "8e22aa8ef6d0413b1412d3cd8e5150b0-28",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-8'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2021-06-15T00:00:21Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 6722198,
+    "class_1_probably_clear": 1216606,
+    "class_2_probably_cloudy": 1168628,
+    "class_3_cloudy": 14031028,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 34.309993743896484,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 60.63942337036133,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 5.050586700439453,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.257938385009766,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 29.05205535888672,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 4.127336025238037,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 13067290,
+   "range_requests": 200,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 13067290,
+   "fetched_intervals_n": 200,
+   "seconds": 40.21,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 8.06601357860723,
+     "stored_TotalCloudMaskPixel": 7.711575875646304e-07,
+     "grid_5500x5500": 8.06601357860723,
+     "count_valid": 7.711575875646304e-07,
+     "count_not_fill": 7.711575875646304e-07
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 14.255859733997688,
+     "stored_TotalCloudMaskPixel": 3.115080723148367e-06,
+     "grid_5500x5500": 14.255859733997688,
+     "count_valid": 3.115080723148367e-06,
+     "count_not_fill": 3.115080723148367e-06
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.1873536425882136,
+     "stored_TotalCloudMaskPixel": -7.154105041706771e-08,
+     "grid_5500x5500": 1.1873536425882136,
+     "count_valid": -7.154105041706771e-08,
+     "count_not_fill": -7.154105041706771e-08
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.23610036848084,
+     "stored_TotalCloudMaskPixel": -1.2948082694919094e-07,
+     "grid_5500x5500": 1.23610036848084,
+     "count_valid": -1.2948082694919094e-07,
+     "count_not_fill": -1.2948082694919094e-07
+    },
+    "Clear": {
+     "stored_TotalPixel": 6.829913210126389,
+     "stored_TotalCloudMaskPixel": 9.006384154019997e-07,
+     "grid_5500x5500": 6.829913210126389,
+     "count_valid": 9.006384154019997e-07,
+     "count_not_fill": 9.006384154019997e-07
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari8",
+   "key": "AHI-L2-FLDK-Clouds/2022/06/15/0000/AHI-CMSK_v1r0_h08_s202206150000202_e202206150000536_c202206150014580.nc",
+   "size_bytes": 239678332,
+   "etag": "cc7e17511a50ec6684dc2053bfb5dd04-29",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-8'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2022-06-15T00:00:20Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 7531236,
+    "class_1_probably_clear": 1199112,
+    "class_2_probably_cloudy": 1083486,
+    "class_3_cloudy": 13324626,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 37.730892181396484,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 57.58648681640625,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 4.682619571685791,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.182332992553711,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 32.548561096191406,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 4.127716064453125,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 13579132,
+   "range_requests": 208,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 13579132,
+   "fetched_intervals_n": 208,
+   "seconds": 44.16,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 8.87023763594194,
+     "stored_TotalCloudMaskPixel": -2.6145406692990036e-06,
+     "grid_5500x5500": 8.87023763594194,
+     "count_valid": -2.6145406692990036e-06,
+     "count_not_fill": -2.6145406692990036e-06
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 13.53813640318311,
+     "stored_TotalCloudMaskPixel": 9.396452185228554e-07,
+     "grid_5500x5500": 13.53813640318311,
+     "count_valid": 9.396452185228554e-07,
+     "count_not_fill": 9.396452185228554e-07
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.1008476708593449,
+     "stored_TotalCloudMaskPixel": 2.4438397439041637e-07,
+     "grid_5500x5500": 1.1008476708593449,
+     "count_valid": 2.4438397439041637e-07,
+     "count_not_fill": 2.4438397439041637e-07
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.2183263809834628,
+     "stored_TotalCloudMaskPixel": 2.0117520094231622e-07,
+     "grid_5500x5500": 1.2183263809834628,
+     "count_valid": 2.0117520094231622e-07,
+     "count_not_fill": 2.0117520094231622e-07
+    },
+    "Clear": {
+     "stored_TotalPixel": 7.65191316230711,
+     "stored_TotalCloudMaskPixel": -9.083672409815335e-07,
+     "grid_5500x5500": 7.65191316230711,
+     "count_valid": -9.083672409815335e-07,
+     "count_not_fill": -9.083672409815335e-07
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari8",
+   "key": "AHI-L2-FLDK-Clouds/2022/12/12/0000/AHI-CMSK_v1r0_h08_s202212120000203_e202212120000536_c202212120018088.nc",
+   "size_bytes": 227870122,
+   "etag": "0f6d8e17ea1a8455639f9694a68f3261-28",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-8'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2022-12-12T00:00:20Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 6622735,
+    "class_1_probably_clear": 1126408,
+    "class_2_probably_cloudy": 1023744,
+    "class_3_cloudy": 14365573,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 33.49031448364258,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 62.08525848388672,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 4.424426078796387,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 4.868120193481445,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 28.622194290161133,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 3.929302215576172,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 12648448,
+   "range_requests": 193,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 12648448,
+   "fetched_intervals_n": 193,
+   "seconds": 39.38,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 7.873312830750017,
+     "stored_TotalCloudMaskPixel": 8.933975692571039e-08,
+     "grid_5500x5500": 7.873312830750017,
+     "count_valid": 8.933975692571039e-08,
+     "count_not_fill": 8.933975692571039e-08
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 14.595760963225558,
+     "stored_TotalCloudMaskPixel": -1.295718320193373e-06,
+     "grid_5500x5500": 14.595760963225558,
+     "count_valid": -1.295718320193373e-06,
+     "count_not_fill": -1.295718320193373e-06
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.0401483928459734,
+     "stored_TotalCloudMaskPixel": 2.527042441968774e-07,
+     "grid_5500x5500": 1.0401483928459734,
+     "count_valid": 2.527042441968774e-07,
+     "count_not_fill": 2.527042441968774e-07
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.1444573835640899,
+     "stored_TotalCloudMaskPixel": 1.8895218989456453e-07,
+     "grid_5500x5500": 1.1444573835640899,
+     "count_valid": 1.8895218989456453e-07,
+     "count_not_fill": 1.8895218989456453e-07
+    },
+    "Clear": {
+     "stored_TotalPixel": 6.728855447185925,
+     "stored_TotalCloudMaskPixel": -9.961243208067572e-08,
+     "grid_5500x5500": 6.728855447185925,
+     "count_valid": -9.961243208067572e-08,
+     "count_not_fill": -9.961243208067572e-08
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari8",
+   "key": "AHI-L2-FLDK-Clouds/2022/12/13/0000/AHI-CMSK_v1r0_h08_s202212130000203_e202212130000536_c202212130019148.nc",
+   "size_bytes": 230536872,
+   "etag": "84c1ef018d1faed6301e307b09003479-28",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-8'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2022-12-13T00:00:20Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 6709871,
+    "class_1_probably_clear": 1187258,
+    "class_2_probably_cloudy": 1040821,
+    "class_3_cloudy": 14200510,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 34.1298828125,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 61.37188720703125,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 4.498229026794434,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.131102085113525,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 28.998779296875,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 3.945526123046875,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 13153960,
+   "range_requests": 201,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 13153960,
+   "fetched_intervals_n": 201,
+   "seconds": 41.56,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 8.023671242252068,
+     "stored_TotalCloudMaskPixel": 1.2214174489599827e-06,
+     "grid_5500x5500": 8.023671242252068,
+     "count_valid": 1.2214174489599827e-06,
+     "count_not_fill": 1.2214174489599827e-06
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 14.42805249628745,
+     "stored_TotalCloudMaskPixel": -1.8469507381269068e-06,
+     "grid_5500x5500": 14.42805249628745,
+     "count_valid": -1.8469507381269068e-06,
+     "count_not_fill": -1.8469507381269068e-06
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.057498448282037,
+     "stored_TotalCloudMaskPixel": -3.2814102901568276e-07,
+     "grid_5500x5500": 1.057498448282037,
+     "count_valid": -3.2814102901568276e-07,
+     "count_not_fill": -3.2814102901568276e-07
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.2062822504027815,
+     "stored_TotalCloudMaskPixel": 1.52264192365692e-08,
+     "grid_5500x5500": 1.2062822504027815,
+     "count_valid": 1.52264192365692e-08,
+     "count_not_fill": 1.52264192365692e-08
+    },
+    "Clear": {
+     "stored_TotalPixel": 6.81738756133781,
+     "stored_TotalCloudMaskPixel": -2.2432044843867516e-07,
+     "grid_5500x5500": 6.81738756133781,
+     "count_valid": -2.2432044843867516e-07,
+     "count_not_fill": -2.2432044843867516e-07
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari9",
+   "key": "AHI-L2-FLDK-Clouds/2023/10/15/0000/AHI-CMSK_v1r1_h09_s202310150000206_e202310150009400_c202310150018115.nc",
+   "size_bytes": 366687110,
+   "etag": "11fb232598c3e0f8e901a91a831966d4-44",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-9'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2023-10-15T00:00:20Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 9204135,
+    "class_1_probably_clear": 1317024,
+    "class_2_probably_cloudy": 1070475,
+    "class_3_cloudy": 11546826,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 45.470436096191406,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 49.903175354003906,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 4.626388072967529,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.691926002502441,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 39.77851104736328,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 3.0843842029571533,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 22360966,
+   "range_requests": 342,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 22360966,
+   "fetched_intervals_n": 342,
+   "seconds": 67.29,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 10.689745187100499,
+     "stored_TotalCloudMaskPixel": -1.4350876824664738e-06,
+     "grid_5500x5500": 10.689745187100499,
+     "count_valid": -1.4350876824664738e-06,
+     "count_not_fill": -1.4350876824664738e-06
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 11.731849734169195,
+     "stored_TotalCloudMaskPixel": 1.1583141343862735e-06,
+     "grid_5500x5500": 11.731849734169195,
+     "count_valid": 1.1583141343862735e-06,
+     "count_not_fill": 1.1583141343862735e-06
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.0876277423890168,
+     "stored_TotalCloudMaskPixel": -2.0006360568203263e-07,
+     "grid_5500x5500": 1.0876277423890168,
+     "count_valid": -2.0006360568203263e-07,
+     "count_not_fill": -2.0006360568203263e-07
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.3381276553950032,
+     "stored_TotalCloudMaskPixel": 9.21350267191201e-08,
+     "grid_5500x5500": 1.3381276553950032,
+     "count_valid": 9.21350267191201e-08,
+     "count_not_fill": 9.21350267191201e-08
+    },
+    "Clear": {
+     "stored_TotalPixel": 9.35161848537981,
+     "stored_TotalCloudMaskPixel": -5.735483981084144e-07,
+     "grid_5500x5500": 9.35161848537981,
+     "count_valid": -5.735483981084144e-07,
+     "count_not_fill": -5.735483981084144e-07
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari9",
+   "key": "AHI-L2-FLDK-Clouds/2023/12/15/0000/AHI-CMSK_v1r1_h09_s202312150000210_e202312150009404_c202312150018285.nc",
+   "size_bytes": 360435046,
+   "etag": "50e3b487ca82fcfdec0cfc8ca0cc01d0-43",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-9'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2023-12-15T00:00:21Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 7374779,
+    "class_1_probably_clear": 1301384,
+    "class_2_probably_cloudy": 1144710,
+    "class_3_cloudy": 13317587,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 37.49671936035156,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 57.55606460571289,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 4.94721794128418,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.624332427978516,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 31.872385025024414,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 3.9770710468292236,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 23317862,
+   "range_requests": 356,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 23317862,
+   "fetched_intervals_n": 356,
+   "seconds": 80.49,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 8.815188781839165,
+     "stored_TotalCloudMaskPixel": 1.7741336364451854e-06,
+     "grid_5500x5500": 8.815188781839165,
+     "count_valid": 1.7741336364451854e-06,
+     "count_not_fill": 1.7741336364451854e-06
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 13.530983613977355,
+     "stored_TotalCloudMaskPixel": -5.8919070511365135e-08,
+     "grid_5500x5500": 13.530983613977355,
+     "count_valid": -5.8919070511365135e-08,
+     "count_not_fill": -5.8919070511365135e-08
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.1630526520279814,
+     "stored_TotalCloudMaskPixel": 1.9213406332596605e-07,
+     "grid_5500x5500": 1.1630526520279814,
+     "count_valid": 1.9213406332596605e-07,
+     "count_not_fill": 1.9213406332596605e-07
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.3222365602099204,
+     "stored_TotalCloudMaskPixel": -3.9278829433442297e-07,
+     "grid_5500x5500": 1.3222365602099204,
+     "count_valid": -3.9278829433442297e-07,
+     "count_not_fill": -3.9278829433442297e-07
+    },
+    "Clear": {
+     "stored_TotalPixel": 7.492950314280613,
+     "stored_TotalCloudMaskPixel": 2.595732979671084e-07,
+     "grid_5500x5500": 7.492950314280613,
+     "count_valid": 2.595732979671084e-07,
+     "count_not_fill": 2.595732979671084e-07
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari9",
+   "key": "AHI-L2-FLDK-Clouds/2024/06/15/0600/AHI-CMSK_v1r1_h09_s202406150600210_e202406150609404_c202406150618115.nc",
+   "size_bytes": 336588919,
+   "etag": "de117a5f5207f3e4007ef2bdd3ee7821-41",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-9'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2024-06-15T06:00:20Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 6600742,
+    "class_1_probably_clear": 1210985,
+    "class_2_probably_cloudy": 1133437,
+    "class_3_cloudy": 14193296,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 33.76078796386719,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 61.34071350097656,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 4.898498058319092,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.233645915985107,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 28.527143478393555,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 5.311615467071533,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 21622903,
+   "range_requests": 330,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 21622903,
+   "fetched_intervals_n": 330,
+   "seconds": 67.85,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 7.936897054776278,
+     "stored_TotalCloudMaskPixel": -2.5122492033347044e-06,
+     "grid_5500x5500": 7.936897054776278,
+     "count_valid": -2.5122492033347044e-06,
+     "count_not_fill": -2.5122492033347044e-06
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 14.42072672411706,
+     "stored_TotalCloudMaskPixel": 1.9756632951839492e-06,
+     "grid_5500x5500": 14.42072672411706,
+     "count_valid": 1.9756632951839492e-06,
+     "count_not_fill": 1.9756632951839492e-06
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.1515988847653729,
+     "stored_TotalCloudMaskPixel": 5.974874639491645e-08,
+     "grid_5500x5500": 1.1515988847653729,
+     "count_valid": 5.974874639491645e-08,
+     "count_not_fill": 5.974874639491645e-08
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.2303897176380003,
+     "stored_TotalCloudMaskPixel": 2.887480308189083e-07,
+     "grid_5500x5500": 1.2303897176380003,
+     "count_valid": 2.887480308189083e-07,
+     "count_not_fill": 2.887480308189083e-07
+    },
+    "Clear": {
+     "stored_TotalPixel": 6.706508767649755,
+     "stored_TotalCloudMaskPixel": -1.3704857586560593e-06,
+     "grid_5500x5500": 6.706508767649755,
+     "count_valid": -1.3704857586560593e-06,
+     "count_not_fill": -1.3704857586560593e-06
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari9",
+   "key": "AHI-L2-FLDK-Clouds/2025/06/15/0000/AHI-CMSK_v1r1_h09_s202506150000208_e202506150009402_c202506150018492.nc",
+   "size_bytes": 346297298,
+   "etag": "36d459e881480ae4c62194fa18fa2e98",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-9'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2025-06-15T00:00:20Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 6816341,
+    "class_1_probably_clear": 1258257,
+    "class_2_probably_cloudy": 1125885,
+    "class_3_cloudy": 13937977,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 34.89686965942383,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 60.23727035522461,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 4.8658599853515625,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.437946319580078,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 29.458921432495117,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 4.127604007720947,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 20648914,
+   "range_requests": 316,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 20648914,
+   "fetched_intervals_n": 316,
+   "seconds": 62.86,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 8.203983709010604,
+     "stored_TotalCloudMaskPixel": 9.82770323787463e-07,
+     "grid_5500x5500": 8.203983709010604,
+     "count_valid": 9.82770323787463e-07,
+     "count_not_fill": 9.82770323787463e-07
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 14.16131333043122,
+     "stored_TotalCloudMaskPixel": -1.2695939801687928e-06,
+     "grid_5500x5500": 14.16131333043122,
+     "count_valid": -1.2695939801687928e-06,
+     "count_not_fill": -1.2695939801687928e-06
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.143926101054042,
+     "stored_TotalCloudMaskPixel": 2.868236572695082e-07,
+     "grid_5500x5500": 1.143926101054042,
+     "count_valid": 2.868236572695082e-07,
+     "count_not_fill": 2.868236572695082e-07
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.2784190468528056,
+     "stored_TotalCloudMaskPixel": 1.4684429494593587e-07,
+     "grid_5500x5500": 1.2784190468528056,
+     "count_valid": 1.4684429494593587e-07,
+     "count_not_fill": 1.4684429494593587e-07
+    },
+    "Clear": {
+     "stored_TotalPixel": 6.925562754809167,
+     "stored_TotalCloudMaskPixel": -1.071422602194616e-06,
+     "grid_5500x5500": 6.925562754809167,
+     "count_valid": -1.071422602194616e-06,
+     "count_not_fill": -1.071422602194616e-06
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari9",
+   "key": "AHI-L2-FLDK-Clouds/2025/12/19/0000/AHI-CMSK_v1r1_h09_s202512190000203_e202512190009397_c202512190014590.nc",
+   "size_bytes": 350598080,
+   "etag": "b7a6c537ca87d1031d7eb6235c484d96",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-9'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2025-12-19T00:00:20Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 6624865,
+    "class_1_probably_clear": 1229212,
+    "class_2_probably_cloudy": 1092502,
+    "class_3_cloudy": 14191881,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 33.94382095336914,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 61.334598541259766,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 4.721584796905518,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.312419414520264,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 28.63140106201172,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 4.03764533996582,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 20755392,
+   "range_requests": 317,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 20755392,
+   "fetched_intervals_n": 317,
+   "seconds": 61.97,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 7.97993004427823,
+     "stored_TotalCloudMaskPixel": 1.8746577623574012e-06,
+     "grid_5500x5500": 7.97993004427823,
+     "count_valid": 1.8746577623574012e-06,
+     "count_not_fill": 1.8746577623574012e-06
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 14.419289450350675,
+     "stored_TotalCloudMaskPixel": 2.3753956597261094e-06,
+     "grid_5500x5500": 14.419289450350675,
+     "count_valid": 2.3753956597261094e-06,
+     "count_not_fill": 2.3753956597261094e-06
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.1100079374013854,
+     "stored_TotalCloudMaskPixel": 4.148099908007907e-08,
+     "grid_5500x5500": 1.1100079374013854,
+     "count_valid": 4.148099908007907e-08,
+     "count_not_fill": 4.148099908007907e-08
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.2489086707186106,
+     "stored_TotalCloudMaskPixel": 1.783221765805365e-07,
+     "grid_5500x5500": 1.2489086707186106,
+     "count_valid": 1.783221765805365e-07,
+     "count_not_fill": 1.783221765805365e-07
+    },
+    "Clear": {
+     "stored_TotalPixel": 6.7310208967224625,
+     "stored_TotalCloudMaskPixel": 1.2194984329028102e-06,
+     "grid_5500x5500": 6.7310208967224625,
+     "count_valid": 1.2194984329028102e-06,
+     "count_not_fill": 1.2194984329028102e-06
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari9",
+   "key": "AHI-L2-FLDK-Clouds/2026/06/15/0000/AHI-CMSK_v1r1_h09_s202606150000207_e202606150009401_c202606150015217.nc",
+   "size_bytes": 354476466,
+   "etag": "8ea6e1057aeab3a646a0d674c0fb2b59",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-9'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2026-06-15T00:00:20Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 7005746,
+    "class_1_probably_clear": 1282004,
+    "class_2_probably_cloudy": 1224325,
+    "class_3_cloudy": 13626385,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 35.81806945800781,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 58.890628814697266,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 5.2912983894348145,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.540575981140137,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 30.277494430541992,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 4.127621173858643,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 21291442,
+   "range_requests": 325,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 21291442,
+   "fetched_intervals_n": 325,
+   "seconds": 63.13,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 8.420548796850788,
+     "stored_TotalCloudMaskPixel": -1.4075554091164122e-06,
+     "grid_5500x5500": 8.420548796850788,
+     "count_valid": -1.4075554091164122e-06,
+     "count_not_fill": -1.4075554091164122e-06
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 13.844727988250987,
+     "stored_TotalCloudMaskPixel": -1.7631372131177159e-06,
+     "grid_5500x5500": 13.844727988250987,
+     "count_valid": -1.7631372131177159e-06,
+     "count_not_fill": -1.7631372131177159e-06
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.2439430175339883,
+     "stored_TotalCloudMaskPixel": -1.671674834113901e-07,
+     "grid_5500x5500": 1.2439430175339883,
+     "count_valid": -1.671674834113901e-07,
+     "count_not_fill": -1.671674834113901e-07
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.3025462290740206,
+     "stored_TotalCloudMaskPixel": -1.851215767345593e-07,
+     "grid_5500x5500": 1.3025462290740206,
+     "count_valid": -1.851215767345593e-07,
+     "count_not_fill": -1.851215767345593e-07
+    },
+    "Clear": {
+     "stored_TotalPixel": 7.118003521451083,
+     "stored_TotalCloudMaskPixel": -2.687595177519597e-07,
+     "grid_5500x5500": 7.118003521451083,
+     "count_valid": -2.687595177519597e-07,
+     "count_not_fill": -2.687595177519597e-07
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  },
+  {
+   "bucket": "noaa-himawari9",
+   "key": "AHI-L2-FLDK-Clouds/2026/12/19/0000/AHI-CMSK_v1r1_h09_s202612190000204_e202612190009398_c202612190015107.nc",
+   "size_bytes": 362999829,
+   "etag": "ea3764f5e85da07666b8fd4d855ecd5a",
+   "cloudmask": {
+    "shape": [
+     5500,
+     5500
+    ],
+    "dtype": "int8",
+    "chunks": [
+     200,
+     200
+    ],
+    "compression": "gzip",
+    "shuffle": null,
+    "fletcher32": null
+   },
+   "cloudmask_attrs": {
+    "_Netcdf4Coordinates": [
+     1,
+     0
+    ],
+    "long_name": "b'Cloud Mask'",
+    "coordinates": "b'Longitude Latitude'",
+    "_FillValue": [
+     -128
+    ],
+    "valid_range": [
+     0,
+     3
+    ],
+    "units": "b'1'",
+    "flag_values": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flag_meanings": "b'clear probably_clear probably_cloudy cloudy'",
+    "DIMENSION_LIST": [
+     "[<HDF5 object reference>]",
+     "[<HDF5 object reference>]"
+    ]
+   },
+   "history": "b'Enterprise Cloud Mask Algorithm'",
+   "fingerprint": {
+    "satellite_name": "b'Himawari-9'",
+    "instrument_name": "b'AHI'",
+    "title": "b'AHI-CMSK'",
+    "ECM_LUT_NAME": "b'v2.0/ecm2_abhi_ops_global_opt.nc'",
+    "history": "b'Enterprise Cloud Mask Algorithm'",
+    "time_coverage_start": "b'2026-12-19T00:00:20Z'"
+   },
+   "counts": {
+    "grid": 30250000,
+    "fill_-128": 7111540,
+    "valid_0_3": 23138460,
+    "not_fill": 23138460,
+    "class_0_clear": 7434756,
+    "class_1_probably_clear": 1207632,
+    "class_2_probably_cloudy": 1048980,
+    "class_3_cloudy": 13447092,
+    "other_values": {}
+   },
+   "scalars": {
+    "TotalPixel": {
+     "value": 30250000.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "TotalCloudMaskPixel": {
+     "value": 23138460.0,
+     "dtype": "int32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Total Number of Cloud Mask Pixels'",
+      "_FillValue": [
+       -999
+      ],
+      "units": "b'1'"
+     }
+    },
+    "ClearProbClear": {
+     "value": 37.35074996948242,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Clear and Probably Clear'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Cloudy": {
+     "value": 58.115760803222656,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and failed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbCloudy": {
+     "value": 4.533491134643555,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed a test for cloud and passed a test for cloud edge'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "ProbClear": {
+     "value": 5.219154357910156,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and passed tests for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "Clear": {
+     "value": 32.131595611572266,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of Pixels that passed no test for cloud and failed a test for spatial heterogeneity'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    },
+    "TerminatorPixPercent": {
+     "value": 4.037585258483887,
+     "dtype": "float32",
+     "shape": [],
+     "attrs": {
+      "long_name": "b'Percent of terminator pixels'",
+      "_FillValue": [
+       -999.0
+      ],
+      "valid_range": [
+       0.0,
+       100.0
+      ],
+      "units": "b'%'"
+     }
+    }
+   },
+   "bytes_fetched_range": 23326741,
+   "range_requests": 356,
+   "range_retries": 0,
+   "block_bytes": 65536,
+   "fetched_union_bytes": 23326741,
+   "fetched_intervals_n": 356,
+   "seconds": 69.01,
+   "percent_residuals_pp_by_denominator": {
+    "ClearProbClear": {
+     "stored_TotalPixel": 8.780872283532009,
+     "stored_TotalCloudMaskPixel": 1.475416695484455e-06,
+     "grid_5500x5500": 8.780872283532009,
+     "count_valid": 1.475416695484455e-06,
+     "count_not_fill": 1.475416695484455e-06
+    },
+    "Cloudy": {
+     "stored_TotalPixel": 13.662564109007782,
+     "stored_TotalCloudMaskPixel": 2.9020666403312134e-07,
+     "grid_5500x5500": 13.662564109007782,
+     "count_valid": 2.9020666403312134e-07,
+     "count_not_fill": 2.9020666403312134e-07
+    },
+    "ProbCloudy": {
+     "stored_TotalPixel": 1.0657886553047118,
+     "stored_TotalCloudMaskPixel": 1.4172527063038842e-07,
+     "grid_5500x5500": 1.0657886553047118,
+     "count_valid": 1.4172527063038842e-07,
+     "count_not_fill": 1.4172527063038842e-07
+    },
+    "ProbClear": {
+     "stored_TotalPixel": 1.22698245708371,
+     "stored_TotalCloudMaskPixel": -2.4442725088391626e-07,
+     "grid_5500x5500": 1.22698245708371,
+     "count_valid": -2.4442725088391626e-07,
+     "count_not_fill": -2.4442725088391626e-07
+    },
+    "Clear": {
+     "stored_TotalPixel": 7.553889826448298,
+     "stored_TotalCloudMaskPixel": 1.7198439508092633e-06,
+     "grid_5500x5500": 7.553889826448298,
+     "count_valid": 1.7198439508092633e-06,
+     "count_not_fill": 1.7198439508092633e-06
+    }
+   },
+   "exact": {
+    "TotalPixel==not_fill": false,
+    "TotalPixel==valid_0_3": false,
+    "TotalPixel==grid": true,
+    "TotalCloudMaskPixel==not_fill": true,
+    "TotalCloudMaskPixel==valid_0_3": true,
+    "TotalCloudMaskPixel==grid": false
+   },
+   "float32_ulp_at_100": 7.62939453125e-06
+  }
+ ],
+ "failures": [
+  {
+   "bucket": "noaa-himawari9",
+   "prefix": "AHI-L2-FLDK-Clouds/2022/12/13/0000/",
+   "reason": "no CMSK object (empty prefix or listing) status 200"
+  },
+  {
+   "bucket": "noaa-himawari9",
+   "prefix": "AHI-L2-FLDK-Clouds/2023/08/15/0000/",
+   "reason": "no CMSK object (empty prefix or listing) status 200"
+  }
+ ],
+ "total_range_bytes": 205773050,
+ "total_range_requests": 3144,
+ "full_file_bytes_sum": 3408453284
+}

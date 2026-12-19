@@ -1,0 +1,544 @@
+[
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261450006183_e20261450008556_c20261450009310.nc",
+  "shape": [
+   1500,
+   2500
+  ],
+  "grid": 3750000,
+  "scene_id": "CONUS",
+  "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20261450006183_e20261450008556_c20261450009310.nc",
+  "den_cands": {
+   "produced_ne40_nefill": 3702838,
+   "produced_ne40": 3702838,
+   "total": 3750000,
+   "const3702838": 3702838
+  },
+  "attrs": {
+   "Mask": {
+    "percent_good_fire_pixel_or_temporally_filtered_good_fire_pixel": 3.5108205338474363e-06,
+    "percent_saturated_fire_pixel_or_temporally_filtered_saturated_fire_pixel": 0.0,
+    "percent_cloud_contaminated_fire_pixel_or_temporally_filtered_cloud_contaminated_fire_pixel": 0.0,
+    "percent_high_probability_fire_pixel_or_temporally_filtered_high_probability_fire_pixel": 1.6203787254198687e-06,
+    "percent_medium_probability_fire_pixel_or_temporally_filtered_medium_probability_fire_pixel": 0.0,
+    "percent_low_probability_fire_pixel_or_temporally_filtered_low_probability_fire_pixel": 1.7284039131482132e-05
+   },
+   "DQF": {
+    "percent_good_quality_fire_pixel_qf": 2.2415239072870463e-05,
+    "percent_good_fire_free_land_pixel_qf": 0.23625607788562775,
+    "percent_invalid_due_to_opaque_cloud_pixel_qf": 0.1991242915391922,
+    "percent_invalid_due_to_surface_type_or_sunglint_or_LZA_threshold_exceeded_or_off_earth_or_missing_input_data_qf": 0.5679324865341187,
+    "percent_invalid_due_to_bad_input_data_qf": 0.0010478448821231723,
+    "percent_invalid_due_to_algorithm_failure_qf": 0.008353592827916145
+   }
+  },
+  "cand_counts": {
+   "dqf0_all": 83,
+   "dqf0_fire": 83,
+   "dqf1_all": 874818,
+   "dqf1_mask100": 874818,
+   "dqf2_all": 737325,
+   "dqf3_all": 2102962,
+   "dqf4_all": 3880,
+   "dqf5_all": 30932,
+   "dqf255_all": 0,
+   "mask10_30": 13,
+   "mask_low15_35": 64,
+   "mask40": 47162,
+   "maskfill-99": 0
+  },
+  "mask_hist_small": {
+   "10": 1,
+   "13": 1,
+   "15": 48,
+   "30": 12,
+   "33": 5,
+   "35": 16,
+   "40": 47162,
+   "50": 21215,
+   "127": 3880,
+   "151": 17584,
+   "153": 20446,
+   "170": 30932,
+   "201": 8812,
+   "215": 23262,
+   "220": 290,
+   "240": 22707,
+   "245": 54104
+  }
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M4_G19_s20261452250222_e20261452255023_c20261452255089.nc",
+  "shape": [
+   1500,
+   2500
+  ],
+  "grid": 3750000,
+  "scene_id": "CONUS",
+  "dataset_name": "OR_ABI-L2-FDCC-M4_G19_s20261452250222_e20261452255023_c20261452255089.nc",
+  "den_cands": {
+   "produced_ne40_nefill": 3702838,
+   "produced_ne40": 3703308,
+   "total": 3750000,
+   "const3702838": 3702838
+  },
+  "attrs": {
+   "Mask": {
+    "percent_good_fire_pixel_or_temporally_filtered_good_fire_pixel": 5.941388735664077e-06,
+    "percent_saturated_fire_pixel_or_temporally_filtered_saturated_fire_pixel": 0.0,
+    "percent_cloud_contaminated_fire_pixel_or_temporally_filtered_cloud_contaminated_fire_pixel": 2.430568201816641e-06,
+    "percent_high_probability_fire_pixel_or_temporally_filtered_high_probability_fire_pixel": 1.3503156424121698e-06,
+    "percent_medium_probability_fire_pixel_or_temporally_filtered_medium_probability_fire_pixel": 5.401262228588166e-07,
+    "percent_low_probability_fire_pixel_or_temporally_filtered_low_probability_fire_pixel": 8.912083103496116e-06
+   },
+   "DQF": {
+    "percent_good_quality_fire_pixel_qf": 1.9174482076778077e-05,
+    "percent_good_fire_free_land_pixel_qf": 0.243326336145401,
+    "percent_invalid_due_to_opaque_cloud_pixel_qf": 0.20070713758468628,
+    "percent_invalid_due_to_surface_type_or_sunglint_or_LZA_threshold_exceeded_or_off_earth_or_missing_input_data_qf": 0.9047046899795532,
+    "percent_invalid_due_to_bad_input_data_qf": 0.0008285536896437407,
+    "percent_invalid_due_to_algorithm_failure_qf": 0.0094176409766078
+   }
+  },
+  "cand_counts": {
+   "dqf0_all": 70,
+   "dqf0_fire": 70,
+   "dqf1_all": 887696,
+   "dqf1_mask100": 887696,
+   "dqf2_all": 722352,
+   "dqf3_all": 2101824,
+   "dqf4_all": 3068,
+   "dqf5_all": 34520,
+   "dqf255_all": 470,
+   "mask10_30": 22,
+   "mask_low15_35": 32,
+   "mask40": 46692,
+   "maskfill-99": 470
+  },
+  "mask_hist_small": {
+   "-99": 470,
+   "10": 22,
+   "12": 9,
+   "13": 5,
+   "14": 2,
+   "15": 32,
+   "40": 46692,
+   "50": 21215,
+   "60": 34253,
+   "127": 3068,
+   "151": 17539,
+   "153": 20453,
+   "170": 34520,
+   "201": 891,
+   "215": 25280,
+   "220": 685,
+   "240": 1442,
+   "245": 23959
+  }
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262630516174_e20262630518547_c20262630519094.nc",
+  "shape": [
+   1500,
+   2500
+  ],
+  "grid": 3750000,
+  "scene_id": "CONUS",
+  "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20262630516174_e20262630518547_c20262630519094.nc",
+  "den_cands": {
+   "produced_ne40_nefill": 3702838,
+   "produced_ne40": 3702838,
+   "total": 3750000,
+   "const3702838": 3702838
+  },
+  "attrs": {
+   "Mask": {
+    "percent_good_fire_pixel_or_temporally_filtered_good_fire_pixel": 8.101893627099344e-07,
+    "percent_saturated_fire_pixel_or_temporally_filtered_saturated_fire_pixel": 0.0,
+    "percent_cloud_contaminated_fire_pixel_or_temporally_filtered_cloud_contaminated_fire_pixel": 0.0,
+    "percent_high_probability_fire_pixel_or_temporally_filtered_high_probability_fire_pixel": 2.700631114294083e-07,
+    "percent_medium_probability_fire_pixel_or_temporally_filtered_medium_probability_fire_pixel": 0.0,
+    "percent_low_probability_fire_pixel_or_temporally_filtered_low_probability_fire_pixel": 0.00018904419266618788
+   },
+   "DQF": {
+    "percent_good_quality_fire_pixel_qf": 0.00019012443954125047,
+    "percent_good_fire_free_land_pixel_qf": 0.24289289116859436,
+    "percent_invalid_due_to_opaque_cloud_pixel_qf": 0.19673936069011688,
+    "percent_invalid_due_to_surface_type_or_sunglint_or_LZA_threshold_exceeded_or_off_earth_or_missing_input_data_qf": 0.5678476691246033,
+    "percent_invalid_due_to_bad_input_data_qf": 0.00016365826013498008,
+    "percent_invalid_due_to_algorithm_failure_qf": 0.004902996122837067
+   }
+  },
+  "cand_counts": {
+   "dqf0_all": 704,
+   "dqf0_fire": 704,
+   "dqf1_all": 899393,
+   "dqf1_mask100": 899393,
+   "dqf2_all": 728494,
+   "dqf3_all": 2102648,
+   "dqf4_all": 606,
+   "dqf5_all": 18155,
+   "dqf255_all": 0,
+   "mask10_30": 3,
+   "mask_low15_35": 700,
+   "mask40": 47162,
+   "maskfill-99": 0
+  },
+  "mask_hist_small": {
+   "15": 18,
+   "30": 3,
+   "33": 1,
+   "35": 682,
+   "40": 47162,
+   "50": 21215,
+   "126": 165,
+   "127": 441,
+   "151": 17577,
+   "153": 20462,
+   "170": 18155,
+   "220": 98,
+   "240": 89591
+  }
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20251482001180_e20251482003553_c20251482004154.nc",
+  "shape": [
+   1500,
+   2500
+  ],
+  "grid": 3750000,
+  "scene_id": "CONUS",
+  "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20251482001180_e20251482003553_c20251482004154.nc",
+  "den_cands": {
+   "produced_ne40_nefill": 3386588,
+   "produced_ne40": 3702838,
+   "total": 3750000,
+   "const3702838": 3702838
+  },
+  "attrs": {
+   "Mask": {
+    "percent_good_fire_pixel_or_temporally_filtered_good_fire_pixel": 1.9714607333298773e-05,
+    "percent_saturated_fire_pixel_or_temporally_filtered_saturated_fire_pixel": 0.0,
+    "percent_cloud_contaminated_fire_pixel_or_temporally_filtered_cloud_contaminated_fire_pixel": 4.321009782870533e-06,
+    "percent_high_probability_fire_pixel_or_temporally_filtered_high_probability_fire_pixel": 3.5108205338474363e-06,
+    "percent_medium_probability_fire_pixel_or_temporally_filtered_medium_probability_fire_pixel": 1.0802524457176332e-06,
+    "percent_low_probability_fire_pixel_or_temporally_filtered_low_probability_fire_pixel": 7.561767688457621e-06
+   },
+   "DQF": {
+    "percent_good_quality_fire_pixel_qf": 3.618845948949456e-05,
+    "percent_good_fire_free_land_pixel_qf": 0.24229766428470612,
+    "percent_invalid_due_to_opaque_cloud_pixel_qf": 0.16733624041080475,
+    "percent_invalid_due_to_surface_type_or_sunglint_or_LZA_threshold_exceeded_or_off_earth_or_missing_input_data_qf": 0.5141623616218567,
+    "percent_invalid_due_to_bad_input_data_qf": 3.672858656500466e-05,
+    "percent_invalid_due_to_algorithm_failure_qf": 0.003460048697888851
+   }
+  },
+  "cand_counts": {
+   "dqf0_all": 134,
+   "dqf0_fire": 134,
+   "dqf1_all": 897189,
+   "dqf1_mask100": 897189,
+   "dqf2_all": 619619,
+   "dqf3_all": 1903860,
+   "dqf4_all": 136,
+   "dqf5_all": 12812,
+   "dqf255_all": 316250,
+   "mask10_30": 73,
+   "mask_low15_35": 28,
+   "mask40": 47162,
+   "maskfill-99": 316250
+  },
+  "mask_hist_small": {
+   "10": 5,
+   "15": 6,
+   "30": 68,
+   "32": 16,
+   "33": 13,
+   "34": 4,
+   "35": 22,
+   "40": 47162,
+   "50": 21215,
+   "60": 70284,
+   "127": 136,
+   "151": 16043,
+   "153": 20079,
+   "170": 12811,
+   "186": 1,
+   "201": 1,
+   "220": 711
+  }
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20251242001179_e20251242003552_c20251242004151.nc",
+  "shape": [
+   1500,
+   2500
+  ],
+  "grid": 3750000,
+  "scene_id": "CONUS",
+  "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20251242001179_e20251242003552_c20251242004151.nc",
+  "den_cands": {
+   "produced_ne40_nefill": 3702838,
+   "produced_ne40": 3702838,
+   "total": 3750000,
+   "const3702838": 3702838
+  },
+  "attrs": {
+   "Mask": {
+    "percent_good_fire_pixel_or_temporally_filtered_good_fire_pixel": 2.209999911428895e-05,
+    "percent_saturated_fire_pixel_or_temporally_filtered_saturated_fire_pixel": 0.0,
+    "percent_cloud_contaminated_fire_pixel_or_temporally_filtered_cloud_contaminated_fire_pixel": 3.2000000373955118e-06,
+    "percent_high_probability_fire_pixel_or_temporally_filtered_high_probability_fire_pixel": 3.2000000373955118e-06,
+    "percent_medium_probability_fire_pixel_or_temporally_filtered_medium_probability_fire_pixel": 4.999999987376214e-07,
+    "percent_low_probability_fire_pixel_or_temporally_filtered_low_probability_fire_pixel": 8.89999955688836e-06
+   },
+   "DQF": {
+    "percent_good_quality_fire_pixel_qf": 3.809999907389283e-05,
+    "percent_good_fire_free_land_pixel_qf": 0.2955717146396637,
+    "percent_invalid_due_to_opaque_cloud_pixel_qf": 0.14721010625362396,
+    "percent_invalid_due_to_surface_type_or_sunglint_or_LZA_threshold_exceeded_or_off_earth_or_missing_input_data_qf": 0.5679590106010437,
+    "percent_invalid_due_to_bad_input_data_qf": 0.0,
+    "percent_invalid_due_to_algorithm_failure_qf": 0.0019580000080168247
+   }
+  },
+  "cand_counts": {
+   "dqf0_all": 141,
+   "dqf0_fire": 141,
+   "dqf1_all": 1094454,
+   "dqf1_mask100": 1094454,
+   "dqf2_all": 545095,
+   "dqf3_all": 2103060,
+   "dqf4_all": 0,
+   "dqf5_all": 7250,
+   "dqf255_all": 0,
+   "mask10_30": 82,
+   "mask_low15_35": 33,
+   "mask40": 47162,
+   "maskfill-99": 0
+  },
+  "mask_hist_small": {
+   "10": 5,
+   "12": 1,
+   "13": 1,
+   "15": 6,
+   "30": 77,
+   "32": 11,
+   "33": 11,
+   "34": 2,
+   "35": 27,
+   "40": 47162,
+   "50": 21215,
+   "60": 41633,
+   "151": 17584,
+   "153": 20462,
+   "170": 7250,
+   "201": 13,
+   "220": 235
+  }
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20251512001170_e20251512003544_c20251512004122.nc",
+  "shape": [
+   1500,
+   2500
+  ],
+  "grid": 3750000,
+  "scene_id": "CONUS",
+  "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20251512001170_e20251512003544_c20251512004122.nc",
+  "den_cands": {
+   "produced_ne40_nefill": 3702838,
+   "produced_ne40": 3702838,
+   "total": 3750000,
+   "const3702838": 3702838
+  },
+  "attrs": {
+   "Mask": {
+    "percent_good_fire_pixel_or_temporally_filtered_good_fire_pixel": 2.7006312848243397e-06,
+    "percent_saturated_fire_pixel_or_temporally_filtered_saturated_fire_pixel": 0.0,
+    "percent_cloud_contaminated_fire_pixel_or_temporally_filtered_cloud_contaminated_fire_pixel": 2.700631114294083e-07,
+    "percent_high_probability_fire_pixel_or_temporally_filtered_high_probability_fire_pixel": 0.0,
+    "percent_medium_probability_fire_pixel_or_temporally_filtered_medium_probability_fire_pixel": 0.0,
+    "percent_low_probability_fire_pixel_or_temporally_filtered_low_probability_fire_pixel": 3.2407574508397374e-06
+   },
+   "DQF": {
+    "percent_good_quality_fire_pixel_qf": 6.211451818671776e-06,
+    "percent_good_fire_free_land_pixel_qf": 0.28312796354293823,
+    "percent_invalid_due_to_opaque_cloud_pixel_qf": 0.11693598330020905,
+    "percent_invalid_due_to_surface_type_or_sunglint_or_LZA_threshold_exceeded_or_off_earth_or_missing_input_data_qf": 0.5171673893928528,
+    "percent_invalid_due_to_bad_input_data_qf": 3.7808838442288106e-06,
+    "percent_invalid_due_to_algorithm_failure_qf": 0.0023236230481415987
+   }
+  },
+  "cand_counts": {
+   "dqf0_all": 23,
+   "dqf0_fire": 23,
+   "dqf1_all": 1048377,
+   "dqf1_mask100": 1048377,
+   "dqf2_all": 432995,
+   "dqf3_all": 1914987,
+   "dqf4_all": 14,
+   "dqf5_all": 8604,
+   "dqf255_all": 345000,
+   "mask10_30": 53,
+   "mask_low15_35": 38,
+   "mask40": 47162,
+   "maskfill-99": 0
+  },
+  "mask_hist_small": {
+   "10": 10,
+   "12": 2,
+   "15": 15,
+   "30": 43,
+   "32": 15,
+   "33": 7,
+   "34": 1,
+   "35": 23,
+   "40": 47162,
+   "50": 21215,
+   "127": 166,
+   "151": 16948,
+   "153": 20439,
+   "170": 8767,
+   "201": 2,
+   "215": 82057,
+   "220": 828
+  }
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M4_G19_s20262582250222_e20262582255024_c20262582255108.nc",
+  "shape": [
+   1500,
+   2500
+  ],
+  "grid": 3750000,
+  "scene_id": "CONUS",
+  "dataset_name": "OR_ABI-L2-FDCC-M4_G19_s20262582250222_e20262582255024_c20262582255108.nc",
+  "den_cands": {
+   "produced_ne40_nefill": 3703308,
+   "produced_ne40": 3703308,
+   "total": 3750000,
+   "const3702838": 3702838
+  },
+  "attrs": {
+   "Mask": {
+    "percent_good_fire_pixel_or_temporally_filtered_good_fire_pixel": 8.912083103496116e-06,
+    "percent_saturated_fire_pixel_or_temporally_filtered_saturated_fire_pixel": 0.0,
+    "percent_cloud_contaminated_fire_pixel_or_temporally_filtered_cloud_contaminated_fire_pixel": 1.6203787254198687e-06,
+    "percent_high_probability_fire_pixel_or_temporally_filtered_high_probability_fire_pixel": 1.8904419221144053e-06,
+    "percent_medium_probability_fire_pixel_or_temporally_filtered_medium_probability_fire_pixel": 0.0,
+    "percent_low_probability_fire_pixel_or_temporally_filtered_low_probability_fire_pixel": 2.430568201816641e-06
+   },
+   "DQF": {
+    "percent_good_quality_fire_pixel_qf": 1.4853471839160193e-05,
+    "percent_good_fire_free_land_pixel_qf": 0.2717180848121643,
+    "percent_invalid_due_to_opaque_cloud_pixel_qf": 0.17551104724407196,
+    "percent_invalid_due_to_surface_type_or_sunglint_or_LZA_threshold_exceeded_or_off_earth_or_missing_input_data_qf": 0.9048886299133301,
+    "percent_invalid_due_to_bad_input_data_qf": 0.00030301083461381495,
+    "percent_invalid_due_to_algorithm_failure_qf": 0.0065679349936544895
+   }
+  },
+  "cand_counts": {
+   "dqf0_all": 525,
+   "dqf0_fire": 55,
+   "dqf1_all": 991936,
+   "dqf1_mask100": 991936,
+   "dqf2_all": 629667,
+   "dqf3_all": 2102510,
+   "dqf4_all": 1122,
+   "dqf5_all": 24240,
+   "dqf255_all": 0,
+   "mask10_30": 33,
+   "mask_low15_35": 9,
+   "mask40": 46692,
+   "maskfill-99": 0
+  },
+  "mask_hist_small": {
+   "0": 470,
+   "10": 33,
+   "12": 6,
+   "13": 7,
+   "15": 9,
+   "40": 46692,
+   "50": 21215,
+   "127": 1122,
+   "151": 17576,
+   "153": 20462,
+   "170": 24240,
+   "201": 16822,
+   "215": 32182,
+   "220": 425,
+   "240": 11627,
+   "245": 36649
+  }
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261480001172_e20261480003545_c20261480004556.nc",
+  "shape": [
+   1500,
+   2500
+  ],
+  "grid": 3750000,
+  "scene_id": "CONUS",
+  "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20261480001172_e20261480003545_c20261480004556.nc",
+  "den_cands": {
+   "produced_ne40_nefill": 3702838,
+   "produced_ne40": 3702838,
+   "total": 3750000,
+   "const3702838": 3702838
+  },
+  "attrs": {
+   "Mask": {
+    "percent_good_fire_pixel_or_temporally_filtered_good_fire_pixel": 3.2407574508397374e-06,
+    "percent_saturated_fire_pixel_or_temporally_filtered_saturated_fire_pixel": 0.0,
+    "percent_cloud_contaminated_fire_pixel_or_temporally_filtered_cloud_contaminated_fire_pixel": 2.1605048914352665e-06,
+    "percent_high_probability_fire_pixel_or_temporally_filtered_high_probability_fire_pixel": 2.700631114294083e-07,
+    "percent_medium_probability_fire_pixel_or_temporally_filtered_medium_probability_fire_pixel": 0.0,
+    "percent_low_probability_fire_pixel_or_temporally_filtered_low_probability_fire_pixel": 1.539359800517559e-05
+   },
+   "DQF": {
+    "percent_good_quality_fire_pixel_qf": 2.1064923203084618e-05,
+    "percent_good_fire_free_land_pixel_qf": 0.2222643792629242,
+    "percent_invalid_due_to_opaque_cloud_pixel_qf": 0.2047686129808426,
+    "percent_invalid_due_to_surface_type_or_sunglint_or_LZA_threshold_exceeded_or_off_earth_or_missing_input_data_qf": 0.5678587555885315,
+    "percent_invalid_due_to_bad_input_data_qf": 0.0007667092140763998,
+    "percent_invalid_due_to_algorithm_failure_qf": 0.017057187855243683
+   }
+  },
+  "cand_counts": {
+   "dqf0_all": 78,
+   "dqf0_fire": 78,
+   "dqf1_all": 823009,
+   "dqf1_mask100": 823009,
+   "dqf2_all": 758225,
+   "dqf3_all": 2102689,
+   "dqf4_all": 2839,
+   "dqf5_all": 63160,
+   "dqf255_all": 0,
+   "mask10_30": 12,
+   "mask_low15_35": 57,
+   "mask40": 47162,
+   "maskfill-99": 0
+  },
+  "mask_hist_small": {
+   "10": 1,
+   "12": 1,
+   "15": 34,
+   "30": 11,
+   "32": 7,
+   "33": 1,
+   "35": 23,
+   "40": 47162,
+   "50": 21215,
+   "126": 106,
+   "127": 2733,
+   "151": 17583,
+   "153": 20430,
+   "170": 63160,
+   "201": 50756,
+   "215": 19298,
+   "220": 441,
+   "240": 18942,
+   "245": 39684
+  }
+ }
+]

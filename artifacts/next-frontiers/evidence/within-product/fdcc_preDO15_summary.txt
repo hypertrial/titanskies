@@ -1,0 +1,27 @@
+files=5 -> /Volumes/Mac SSD/hypertrial/titanskies/artifacts/next-frontiers/evidence/within-product/fdcc_spot.json
+temperature: std pop n=1 med=-8.010e-05 maxabs=8.010e-05 | sample n=1 med=-2.929e-01 maxabs=2.929e-01 | pop-nonoutPUG n=1 med=-8.010e-05 maxabs=8.010e-05
+  std fill 3/5; n=0:3 n=1:1
+   OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191 n=1 storedstd=0.0 fill=False pop=0.0 out_stored=0 out_pug=1 eligmiss=0
+   OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250 n=0 storedstd=-999.0 fill=True pop=None out_stored=0 out_pug=None eligmiss=0
+   OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250 n=0 storedstd=-999.0 fill=True pop=None out_stored=0 out_pug=None eligmiss=0
+   OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211 n=0 storedstd=-999.0 fill=True pop=None out_stored=0 out_pug=None eligmiss=0
+  outlier==PUGcontract 1/5 ==PUGallfire 1/5
+area: std pop n=1 med=1.635e+00 maxabs=1.635e+00 | sample n=1 med=8.632e-01 maxabs=8.632e-01 | pop-nonoutPUG n=1 med=1.635e+00 maxabs=1.635e+00
+  std fill 3/5; n=0:3 n=1:1
+   OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191 n=1 storedstd=0.0 fill=False pop=0.0 out_stored=1 out_pug=0 eligmiss=0
+   OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250 n=0 storedstd=-999.0 fill=True pop=None out_stored=0 out_pug=None eligmiss=0
+   OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250 n=0 storedstd=-999.0 fill=True pop=None out_stored=0 out_pug=None eligmiss=0
+   OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211 n=0 storedstd=-999.0 fill=True pop=None out_stored=0 out_pug=None eligmiss=0
+  outlier==PUGcontract 0/5 ==PUGallfire 0/5
+power: std pop n=1 med=-4.873e-08 maxabs=4.873e-08 | sample n=1 med=-1.835e-01 maxabs=1.835e-01 | pop-nonoutPUG n=0
+  std fill 2/5; n=0:2 n=1:2
+   OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191 n=1 storedstd=0.0 fill=False pop=0.0 out_stored=1 out_pug=1 eligmiss=0
+   OR_ABI-L2-FDCC-M6_G16_s20250070936170_e20250070938543_c20250 n=0 storedstd=-999.0 fill=True pop=None out_stored=0 out_pug=None eligmiss=0
+   OR_ABI-L2-FDCC-M6_G18_s20250070001170_e20250070003543_c20250 n=1 storedstd=0.0 fill=False pop=0.0 out_stored=0 out_pug=0 eligmiss=0
+   OR_ABI-L2-FDCC-M6_G17_s20211520936178_e20211520938551_c20211 n=0 storedstd=-999.0 fill=True pop=None out_stored=0 out_pug=None eligmiss=0
+  outlier==PUGcontract 3/5 ==PUGallfire 3/5
+fires_detected==dq0_fireclasses: 5/5
+fires_detected==anydqf_fireclasses: 5/5
+fires_detected==dq0_mask10_30: 1/5
+fires_detected mismatch vs dq0_fireclasses: []
+fires==powercount: 1 / 5

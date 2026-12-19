@@ -1,0 +1,226 @@
+{
+ "probes": [
+  {
+   "key": "ABI-L2-RRQPEF/2026/166/00/OR_ABI-L2-RRQPEF-M6_G19_s20261660000222_e20261660009530_c20261660010007.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.00020917755318805575,
+    "mean_rainfall_rate": 0.17746935784816742,
+    "standard_deviation_rainfall_rate": 2.0359599590301514
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1523782
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/191/00/OR_ABI-L2-RRQPEF-M6_G19_s20261910000205_e20261910009514_c20261910009571.nc",
+   "vol_class": "nan",
+   "vol": "nan",
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0006850782665424049,
+    "mean_rainfall_rate": 0.17933636903762817,
+    "standard_deviation_rainfall_rate": 2.2862091064453125
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1468807
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/178/00/OR_ABI-L2-RRQPEF-M6_G19_s20261780000206_e20261780009514_c20261780010001.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.10923916846513748,
+    "standard_deviation_rainfall_rate": 1.4277479648590088
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1421717
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/184/00/OR_ABI-L2-RRQPEF-M6_G19_s20261840000212_e20261840009520_c20261840010010.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.24472254514694214,
+    "standard_deviation_rainfall_rate": 2.9275341033935547
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1587017
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/187/14/OR_ABI-L2-RRQPEF-M6_G19_s20261871410218_e20261871419526_c20261871420018.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.1773015856742859,
+    "standard_deviation_rainfall_rate": 2.035048007965088
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1798543
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/189/00/OR_ABI-L2-RRQPEF-M6_G19_s20261890000203_e20261890009511_c20261890009592.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.13668948411941528,
+    "standard_deviation_rainfall_rate": 1.5796250104904175
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1584976
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/00/OR_ABI-L2-RRQPEF-M6_G19_s20261900000204_e20261900009512_c20261900010002.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.19402824342250824,
+    "standard_deviation_rainfall_rate": 2.0887610912323
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1650448
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/00/OR_ABI-L2-RRQPEF-M6_G19_s20261900000204_e20261900009512_c20261900010002.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.19402824342250824,
+    "standard_deviation_rainfall_rate": 2.0887610912323
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1650448
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/23/OR_ABI-L2-RRQPEF-M6_G19_s20261902350205_e20261902359515_c20261902359584.nc",
+   "vol_class": "nan",
+   "vol": "nan",
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.000445130979642272,
+    "mean_rainfall_rate": 0.17730434238910675,
+    "standard_deviation_rainfall_rate": 2.2620229721069336
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1473661
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/10/OR_ABI-L2-RRQPEF-M6_G19_s20261901050207_e20261901059515_c20261901100007.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.2842797338962555,
+    "standard_deviation_rainfall_rate": 3.0759260654449463
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1488688
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/18/OR_ABI-L2-RRQPEF-M6_G19_s20261901830205_e20261901839515_c20261901839590.nc",
+   "vol_class": "nan",
+   "vol": "nan",
+   "extra_scalars": {
+    "minimum_rainfall_rate": 3.3181815524585545e-05,
+    "mean_rainfall_rate": 0.21295084059238434,
+    "standard_deviation_rainfall_rate": 2.6372458934783936
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1462819
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/13/OR_ABI-L2-RRQPEF-M6_G19_s20261901330207_e20261901339515_c20261901340002.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.22762949764728546,
+    "standard_deviation_rainfall_rate": 2.5974669456481934
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1451893
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/17/OR_ABI-L2-RRQPEF-M6_G19_s20261901700207_e20261901709516_c20261901709565.nc",
+   "vol_class": "nan",
+   "vol": "nan",
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0003541701880749315,
+    "mean_rainfall_rate": 0.21008656919002533,
+    "standard_deviation_rainfall_rate": 2.6905760765075684
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1399566
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/14/OR_ABI-L2-RRQPEF-M6_G19_s20261901410207_e20261901419515_c20261901420001.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.21548764407634735,
+    "standard_deviation_rainfall_rate": 2.5147550106048584
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1453096
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/14/OR_ABI-L2-RRQPEF-M6_G19_s20261901430207_e20261901439515_c20261901439590.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.2092060148715973,
+    "standard_deviation_rainfall_rate": 2.5037200450897217
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1449501
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/14/OR_ABI-L2-RRQPEF-M6_G19_s20261901440207_e20261901449515_c20261901449595.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.20716363191604614,
+    "standard_deviation_rainfall_rate": 2.511352062225342
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1445827
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/17/OR_ABI-L2-RRQPEF-M6_G19_s20261901710205_e20261901719515_c20261901719572.nc",
+   "vol_class": "nan",
+   "vol": "nan",
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0008729264372959733,
+    "mean_rainfall_rate": 0.2094835638999939,
+    "standard_deviation_rainfall_rate": 2.672913074493408
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1399202
+  },
+  {
+   "key": "ABI-L2-RRQPEF/2026/190/14/OR_ABI-L2-RRQPEF-M6_G19_s20261901430207_e20261901439515_c20261901439590.nc",
+   "vol_class": "fill-999",
+   "vol": -999.0,
+   "extra_scalars": {
+    "minimum_rainfall_rate": 0.0,
+    "mean_rainfall_rate": 0.2092060148715973,
+    "standard_deviation_rainfall_rate": 2.5037200450897217
+   },
+   "spatial_resolution": "2.0km at nadir",
+   "bytes": 1449501
+  }
+ ],
+ "result": {
+  "transition_day": 190,
+  "first_nan_key": "ABI-L2-RRQPEF/2026/190/17/OR_ABI-L2-RRQPEF-M6_G19_s20261901700207_e20261901709516_c20261901709565.nc",
+  "last_fill_key": "ABI-L2-RRQPEF/2026/190/14/OR_ABI-L2-RRQPEF-M6_G19_s20261901440207_e20261901449515_c20261901449595.nc"
+ },
+ "total_download_bytes": 27159492
+}

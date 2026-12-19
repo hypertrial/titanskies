@@ -1,0 +1,976 @@
+{
+ "tolerances": "mean: |stored-computed| <= scale_factor + float32_ulp(stored); std: (stored-/+tol)^2 interval contains population (and separately sample) variance (checker.py). Combined matches-* requires mean and std(either pop/sample) both match same subset; both-match -> indeterminate; empty/missing -> indeterminate.",
+ "local_monthly": [
+  {
+   "month": "2025-01",
+   "matches-positive": 16,
+   "matches-all": 0,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 16
+  },
+  {
+   "month": "2025-02",
+   "matches-positive": 32,
+   "matches-all": 0,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-03",
+   "matches-positive": 32,
+   "matches-all": 0,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-04",
+   "matches-positive": 32,
+   "matches-all": 0,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-05",
+   "matches-positive": 32,
+   "matches-all": 0,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-06",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-07",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-08",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-09",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-10",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-11",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2025-12",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-01",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-02",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-03",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-04",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-05",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-06",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-07",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-08",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-09",
+   "matches-positive": 0,
+   "matches-all": 32,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 32
+  },
+  {
+   "month": "2026-10",
+   "matches-positive": 0,
+   "matches-all": 16,
+   "matches-neither": 0,
+   "indeterminate": 0,
+   "total": 16
+  }
+ ],
+ "local_totals": {
+  "matches-positive": 144,
+  "matches-all": 528
+ },
+ "local_mean_class": {
+  "positive": 144,
+  "all": 528
+ },
+ "local_stdpop_class": {
+  "positive": 144,
+  "all": 528
+ },
+ "local_min_class_by_era": {
+  "matches-positive": {
+   "both": 123,
+   "positive": 14,
+   "all": 7
+  },
+  "matches-all": {
+   "both": 442,
+   "positive": 23,
+   "all": 63
+  }
+ },
+ "quartets": [
+  {
+   "label": "local_cache_672",
+   "first_positive": {
+    "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150000194_e20250150009502_c20250150009588.nc",
+    "scan_start": "2025-01-15T00:00:19Z",
+    "creation_filename": "2025-01-15T00:09:58Z",
+    "date_created": "2025-01-15T00:09:58.8Z",
+    "classification": "matches-positive",
+    "mean_class": "positive",
+    "std_class": "positive",
+    "spatial_resolution": null,
+    "s3_key": null,
+    "s3_etag": null,
+    "sha256": "e1f7eb6fae67eb4e102ad539e1eef5512784e75bb7ab38077fa88f57489a7df3"
+   },
+   "last_positive": {
+    "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351830211_e20251351839519_c20251351839594.nc",
+    "scan_start": "2025-05-15T18:30:21Z",
+    "creation_filename": "2025-05-15T18:39:59Z",
+    "date_created": "2025-05-15T18:39:59.4Z",
+    "classification": "matches-positive",
+    "mean_class": "positive",
+    "std_class": "positive",
+    "spatial_resolution": null,
+    "s3_key": null,
+    "s3_etag": null,
+    "sha256": "55d1a8f3ad0adc421eab9252adc6cec94d74f353308ff468cb6300e05f0025ce"
+   },
+   "first_all": {
+    "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610300211_e20251610309520_c20251610310000.nc",
+    "scan_start": "2025-06-10T03:00:21Z",
+    "creation_filename": "2025-06-10T03:10:00Z",
+    "date_created": "2025-06-10T03:10:00.0Z",
+    "classification": "matches-all",
+    "mean_class": "all",
+    "std_class": "all",
+    "spatial_resolution": null,
+    "s3_key": null,
+    "s3_etag": null,
+    "sha256": "9e8bccc6e0ad68a421b0cb909a40f163665dd11e1ef45d58f547cec97055bb6d"
+   },
+   "last_all": {
+    "file": "OR_ABI-L2-RRQPEF-M6_G19_s20262881830205_e20262881839514_c20262881839563.nc",
+    "scan_start": "2026-10-15T18:30:20Z",
+    "creation_filename": "2026-10-15T18:39:56Z",
+    "date_created": "2026-10-15T18:39:56.3Z",
+    "classification": "matches-all",
+    "mean_class": "all",
+    "std_class": "all",
+    "spatial_resolution": null,
+    "s3_key": null,
+    "s3_etag": null,
+    "sha256": "53be5b7f986d1e0dd5f2eb51ad4c5830953928acf394ea6925d6ce6667287b67"
+   }
+  },
+  {
+   "label": "G19_S3_boundary_samples_26",
+   "first_positive": {
+    "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251401200207_e20251401209515_c20251401209596.nc",
+    "scan_start": "2025-05-20T12:00:20Z",
+    "creation_filename": "2025-05-20T12:09:59Z",
+    "date_created": "2025-05-20T12:09:59.6Z",
+    "classification": "matches-positive",
+    "mean_class": "positive",
+    "std_class": "positive",
+    "spatial_resolution": "2km at nadir",
+    "s3_key": "ABI-L2-RRQPEF/2025/140/12/OR_ABI-L2-RRQPEF-M6_G19_s20251401200207_e20251401209515_c20251401209596.nc",
+    "s3_etag": "5463f05d47b1258f1653a707ee2d8895",
+    "sha256": "bf024ce57a3f07a122ef7271c1a8cb438d9f74742bd472ce6728e30ba2209ff4"
+   },
+   "last_positive": {
+    "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc",
+    "scan_start": "2025-05-21T17:30:20Z",
+    "creation_filename": "2025-05-21T17:45:49Z",
+    "date_created": "2025-05-21T17:45:49.8Z",
+    "classification": "matches-positive",
+    "mean_class": "positive",
+    "std_class": "positive",
+    "spatial_resolution": "2km at nadir",
+    "s3_key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc",
+    "s3_etag": "951e8d11e2e4cfaae8f3983d2b395bfd",
+    "sha256": "9ef256369f721e7c687f67dd2a9034bf73e3b2f965480bd23a20c1ee4d2c7b41"
+   },
+   "first_all": {
+    "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc",
+    "scan_start": "2025-05-21T17:50:20Z",
+    "creation_filename": "2025-05-21T18:07:25Z",
+    "date_created": "2025-05-21T18:07:25.9Z",
+    "classification": "matches-all",
+    "mean_class": "all",
+    "std_class": "all",
+    "spatial_resolution": "2.0km at nadir",
+    "s3_key": "ABI-L2-RRQPEF/2025/141/17/OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc",
+    "s3_etag": "a8a9c9f83ea7dec7e53abe9ca4c40dff",
+    "sha256": "acc372f12def1d68327c4a3d03116da20907b3a0af21bcef3b07531f5a5d1597"
+   },
+   "last_all": {
+    "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251561200209_e20251561209518_c20251561209594.nc",
+    "scan_start": "2025-06-05T12:00:20Z",
+    "creation_filename": "2025-06-05T12:09:59Z",
+    "date_created": "2025-06-05T12:09:59.4Z",
+    "classification": "matches-all",
+    "mean_class": "all",
+    "std_class": "all",
+    "spatial_resolution": "2.0km at nadir",
+    "s3_key": "ABI-L2-RRQPEF/2025/156/12/OR_ABI-L2-RRQPEF-M6_G19_s20251561200209_e20251561209518_c20251561209594.nc",
+    "s3_etag": "dba38cb70a79d3fd6e9edd97673fed8f",
+    "sha256": "60ca1b74e7c8dcfe6c7bd880a2f4cf8b03175990bf02cb49dc8ea093f68666a7"
+   }
+  }
+ ],
+ "G19_S3_samples_sorted": [
+  {
+   "scan_start": "2025-05-20T12:00:20Z",
+   "classification": "matches-positive",
+   "spatial_resolution": "2km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251401200207_e20251401209515_c20251401209596.nc"
+  },
+  {
+   "scan_start": "2025-05-21T12:00:20Z",
+   "classification": "matches-positive",
+   "spatial_resolution": "2km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411200207_e20251411209515_c20251411209591.nc"
+  },
+  {
+   "scan_start": "2025-05-21T15:00:20Z",
+   "classification": "matches-positive",
+   "spatial_resolution": "2km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411500208_e20251411509516_c20251411509596.nc"
+  },
+  {
+   "scan_start": "2025-05-21T16:00:20Z",
+   "classification": "matches-positive",
+   "spatial_resolution": "2km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411600208_e20251411609516_c20251411609596.nc"
+  },
+  {
+   "scan_start": "2025-05-21T17:00:20Z",
+   "classification": "matches-positive",
+   "spatial_resolution": "2km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411700205_e20251411709513_c20251411710002.nc"
+  },
+  {
+   "scan_start": "2025-05-21T17:10:20Z",
+   "classification": "matches-positive",
+   "spatial_resolution": "2km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411710205_e20251411719513_c20251411719597.nc"
+  },
+  {
+   "scan_start": "2025-05-21T17:20:20Z",
+   "classification": "matches-positive",
+   "spatial_resolution": "2km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411720205_e20251411729513_c20251411729590.nc"
+  },
+  {
+   "scan_start": "2025-05-21T17:30:20Z",
+   "classification": "matches-positive",
+   "spatial_resolution": "2km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc"
+  },
+  {
+   "scan_start": "2025-05-21T17:50:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc"
+  },
+  {
+   "scan_start": "2025-05-21T18:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251411800205_e20251411809514_c20251411809586.nc"
+  },
+  {
+   "scan_start": "2025-05-21T21:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251412100205_e20251412109514_c20251412110001.nc"
+  },
+  {
+   "scan_start": "2025-05-22T00:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251420000206_e20251420009514_c20251420009599.nc"
+  },
+  {
+   "scan_start": "2025-05-22T06:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251420600208_e20251420609516_c20251420610002.nc"
+  },
+  {
+   "scan_start": "2025-05-22T09:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251420900208_e20251420909516_c20251420909597.nc"
+  },
+  {
+   "scan_start": "2025-05-22T12:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251421200208_e20251421209517_c20251421210002.nc"
+  },
+  {
+   "scan_start": "2025-05-23T12:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251431200209_e20251431209518_c20251431209599.nc"
+  },
+  {
+   "scan_start": "2025-05-24T12:00:21Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251441200210_e20251441209518_c20251441210007.nc"
+  },
+  {
+   "scan_start": "2025-05-25T12:00:21Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251451200211_e20251451209519_c20251451210006.nc"
+  },
+  {
+   "scan_start": "2025-05-27T12:00:21Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251471200213_e20251471209521_c20251471209597.nc"
+  },
+  {
+   "scan_start": "2025-05-29T12:00:21Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251491200215_e20251491209523_c20251491210000.nc"
+  },
+  {
+   "scan_start": "2025-05-30T12:00:21Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251501200216_e20251501209524_c20251501209596.nc"
+  },
+  {
+   "scan_start": "2025-05-31T12:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251511200205_e20251511209513_c20251511209595.nc"
+  },
+  {
+   "scan_start": "2025-06-01T12:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251521200206_e20251521209514_c20251521210002.nc"
+  },
+  {
+   "scan_start": "2025-06-02T12:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251531200207_e20251531209515_c20251531210002.nc"
+  },
+  {
+   "scan_start": "2025-06-03T12:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251541200208_e20251541209516_c20251541209597.nc"
+  },
+  {
+   "scan_start": "2025-06-05T12:00:20Z",
+   "classification": "matches-all",
+   "spatial_resolution": "2.0km at nadir",
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251561200209_e20251561209518_c20251561209594.nc"
+  }
+ ],
+ "G18_samples": [
+  {
+   "scan_start": "2025-01-15T12:00:21Z",
+   "classification": "matches-positive",
+   "mean_class": "positive",
+   "spatial_resolution": "2km at nadir",
+   "s3_key": "ABI-L2-RRQPEF/2025/015/12/OR_ABI-L2-RRQPEF-M6_G18_s20250151200219_e20250151209527_c20250151210021.nc"
+  },
+  {
+   "scan_start": "2025-02-15T12:00:22Z",
+   "classification": "matches-positive",
+   "mean_class": "positive",
+   "spatial_resolution": "2km at nadir",
+   "s3_key": "ABI-L2-RRQPEF/2025/046/12/OR_ABI-L2-RRQPEF-M6_G18_s20250461200224_e20250461209532_c20250461210044.nc"
+  },
+  {
+   "scan_start": "2025-03-15T12:00:22Z",
+   "classification": "matches-positive",
+   "mean_class": "positive",
+   "spatial_resolution": "2km at nadir",
+   "s3_key": "ABI-L2-RRQPEF/2025/074/12/OR_ABI-L2-RRQPEF-M6_G18_s20250741200224_e20250741209532_c20250741210020.nc"
+  },
+  {
+   "scan_start": "2025-04-15T12:00:20Z",
+   "classification": "matches-positive",
+   "mean_class": "positive",
+   "spatial_resolution": "2km at nadir",
+   "s3_key": "ABI-L2-RRQPEF/2025/105/12/OR_ABI-L2-RRQPEF-M6_G18_s20251051200206_e20251051209514_c20251051209598.nc"
+  },
+  {
+   "scan_start": "2025-05-15T12:00:20Z",
+   "classification": "matches-positive",
+   "mean_class": "positive",
+   "spatial_resolution": "2km at nadir",
+   "s3_key": "ABI-L2-RRQPEF/2025/135/12/OR_ABI-L2-RRQPEF-M6_G18_s20251351200209_e20251351209518_c20251351209597.nc"
+  },
+  {
+   "scan_start": "2025-06-15T12:00:22Z",
+   "classification": "matches-all",
+   "mean_class": "all",
+   "spatial_resolution": "2.0km at nadir",
+   "s3_key": "ABI-L2-RRQPEF/2025/166/12/OR_ABI-L2-RRQPEF-M6_G18_s20251661200220_e20251661209528_c20251661210011.nc"
+  },
+  {
+   "scan_start": "2025-07-15T12:00:22Z",
+   "classification": "matches-all",
+   "mean_class": "all",
+   "spatial_resolution": "2.0km at nadir",
+   "s3_key": "ABI-L2-RRQPEF/2025/196/12/OR_ABI-L2-RRQPEF-M6_G18_s20251961200223_e20251961209531_c20251961210013.nc"
+  }
+ ],
+ "G16_samples": [
+  {
+   "scan_start": "2024-01-15T12:00:20Z",
+   "classification": "matches-positive",
+   "mean_class": "positive",
+   "std_class": "positive",
+   "stored_std": 7.006499767303467,
+   "computed_stdpop_pos": 7.006514938647179,
+   "spatial_resolution": "2km at nadir",
+   "s3_key": "ABI-L2-RRQPEF/2024/015/12/OR_ABI-L2-RRQPEF-M6_G16_s20240151200208_e20240151209516_c20240151210005.nc"
+  },
+  {
+   "scan_start": "2024-06-15T12:00:21Z",
+   "classification": "matches-neither",
+   "mean_class": "positive",
+   "std_class": "neither",
+   "stored_std": 16.5411319732666,
+   "computed_stdpop_pos": 16.542861733498256,
+   "spatial_resolution": "2km at nadir",
+   "s3_key": "ABI-L2-RRQPEF/2024/167/12/OR_ABI-L2-RRQPEF-M6_G16_s20241671200212_e20241671209520_c20241671210006.nc"
+  }
+ ],
+ "discriminator": {
+  "fields_checked_local": 338,
+  "perfect_constant_in_era_disjoint": [
+   {
+    "field": "global.spatial_resolution",
+    "n_distinct": 2,
+    "n_old_distinct": 1,
+    "n_new_distinct": 1,
+    "disjoint": true,
+    "majority_purity": 1.0,
+    "old_values_sample": [
+     "\"2km at nadir\""
+    ],
+    "new_values_sample": [
+     "\"2.0km at nadir\""
+    ],
+    "constant_in_old": true,
+    "constant_in_new": true
+   }
+  ],
+  "purity_ge_099_low_distinct": [
+   {
+    "field": "global.spatial_resolution",
+    "n_distinct": 2,
+    "n_old_distinct": 1,
+    "n_new_distinct": 1,
+    "disjoint": true,
+    "majority_purity": 1.0,
+    "old_values_sample": [
+     "\"2km at nadir\""
+    ],
+    "new_values_sample": [
+     "\"2.0km at nadir\""
+    ],
+    "constant_in_old": true,
+    "constant_in_new": true
+   },
+   {
+    "field": "var.DQF.attr.percent_degraded_due_to_LZA_or_latitude_threshold_exceeded_qf",
+    "n_distinct": 10,
+    "n_old_distinct": 4,
+    "n_new_distinct": 6,
+    "disjoint": true,
+    "majority_purity": 1.0,
+    "old_values_sample": [
+     "0.248614102602005",
+     "0.2535760998725891",
+     "0.2614145874977112",
+     "0.33320578932762146"
+    ],
+    "new_values_sample": [
+     "0.20333100855350494",
+     "0.23676802217960358",
+     "0.2376052439212799",
+     "0.24173001945018768",
+     "0.2466920167207718",
+     "0.3204593360424042"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": false
+   },
+   {
+    "field": "var.DQF.attr.percent_bad_quality_qf",
+    "n_distinct": 11,
+    "n_old_distinct": 4,
+    "n_new_distinct": 7,
+    "disjoint": true,
+    "majority_purity": 1.0,
+    "old_values_sample": [
+     "0.248614102602005",
+     "0.2535760998725891",
+     "0.2614145874977112",
+     "0.33320578932762146"
+    ],
+    "new_values_sample": [
+     "0.20333100855350494",
+     "0.23676802217960358",
+     "0.23676806688308716",
+     "0.2376052439212799",
+     "0.24173001945018768",
+     "0.2466920167207718"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": false
+   }
+  ],
+  "next_best_low_distinct": [
+   {
+    "field": "global.orbital_slot",
+    "n_distinct": 2,
+    "n_old_distinct": 2,
+    "n_new_distinct": 1,
+    "disjoint": false,
+    "majority_purity": 0.9048,
+    "old_values_sample": [
+     "\"GOES-East\"",
+     "\"GOES-Test\""
+    ],
+    "new_values_sample": [
+     "\"GOES-East\""
+    ],
+    "constant_in_old": false,
+    "constant_in_new": true
+   },
+   {
+    "field": "var.geospatial_lat_lon_extent.attr.geospatial_eastbound_longitude",
+    "n_distinct": 2,
+    "n_old_distinct": 2,
+    "n_new_distinct": 1,
+    "disjoint": false,
+    "majority_purity": 0.9048,
+    "old_values_sample": [
+     "-8.200499534606934",
+     "6.299499988555908"
+    ],
+    "new_values_sample": [
+     "6.299499988555908"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": true
+   },
+   {
+    "field": "var.geospatial_lat_lon_extent.attr.geospatial_lon_center",
+    "n_distinct": 2,
+    "n_old_distinct": 2,
+    "n_new_distinct": 1,
+    "disjoint": false,
+    "majority_purity": 0.9048,
+    "old_values_sample": [
+     "-75.0",
+     "-89.5"
+    ],
+    "new_values_sample": [
+     "-75.0"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": true
+   },
+   {
+    "field": "var.geospatial_lat_lon_extent.attr.geospatial_lon_nadir",
+    "n_distinct": 2,
+    "n_old_distinct": 2,
+    "n_new_distinct": 1,
+    "disjoint": false,
+    "majority_purity": 0.9048,
+    "old_values_sample": [
+     "-75.0",
+     "-89.5"
+    ],
+    "new_values_sample": [
+     "-75.0"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": true
+   },
+   {
+    "field": "var.geospatial_lat_lon_extent.attr.geospatial_westbound_longitude",
+    "n_distinct": 2,
+    "n_old_distinct": 2,
+    "n_new_distinct": 1,
+    "disjoint": false,
+    "majority_purity": 0.9048,
+    "old_values_sample": [
+     "-156.29949951171875",
+     "-170.79949951171875"
+    ],
+    "new_values_sample": [
+     "-156.29949951171875"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": true
+   },
+   {
+    "field": "var.goes_imager_projection.attr.longitude_of_projection_origin",
+    "n_distinct": 2,
+    "n_old_distinct": 2,
+    "n_new_distinct": 1,
+    "disjoint": false,
+    "majority_purity": 0.9048,
+    "old_values_sample": [
+     "-75.0",
+     "-89.5"
+    ],
+    "new_values_sample": [
+     "-75.0"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": true
+   },
+   {
+    "field": "var.nominal_satellite_subpoint_lon.value",
+    "n_distinct": 2,
+    "n_old_distinct": 2,
+    "n_new_distinct": 1,
+    "disjoint": false,
+    "majority_purity": 0.9048,
+    "old_values_sample": [
+     "-75.19999694824219",
+     "-89.5"
+    ],
+    "new_values_sample": [
+     "-75.19999694824219"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": true
+   },
+   {
+    "field": "creation_scan_delta_s",
+    "n_distinct": 13,
+    "n_old_distinct": 7,
+    "n_new_distinct": 11,
+    "disjoint": false,
+    "majority_purity": 0.7961,
+    "old_values_sample": [
+     578.0,
+     579.0,
+     580.0,
+     581.0,
+     582.0,
+     584.0
+    ],
+    "new_values_sample": [
+     575.0,
+     576.0,
+     577.0,
+     578.0,
+     579.0,
+     580.0
+    ],
+    "constant_in_old": false,
+    "constant_in_new": false
+   },
+   {
+    "field": "var.DQF.attr.percent_good_quality_qf",
+    "n_distinct": 9,
+    "n_old_distinct": 4,
+    "n_new_distinct": 7,
+    "disjoint": false,
+    "majority_purity": 0.7902,
+    "old_values_sample": [
+     "0.7952265739440918",
+     "0.8670178055763245",
+     "0.8748562932014465",
+     "0.879818320274353"
+    ],
+    "new_values_sample": [
+     "0.7961270213127136",
+     "0.833863377571106",
+     "0.8698943257331848",
+     "0.8748562932014465",
+     "0.8789810538291931",
+     "0.8798182606697083"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": false
+   },
+   {
+    "field": "var.total_pixels_with_successful_retrieval.value",
+    "n_distinct": 9,
+    "n_old_distinct": 5,
+    "n_new_distinct": 7,
+    "disjoint": false,
+    "majority_purity": 0.7902,
+    "old_values_sample": [
+     "18327087",
+     "19981614",
+     "20162264",
+     "20276619",
+     "20276620"
+    ],
+    "new_values_sample": [
+     "18347839",
+     "19217526",
+     "20047908",
+     "20162264",
+     "20257325",
+     "20276619"
+    ],
+    "constant_in_old": false,
+    "constant_in_new": false
+   },
+   {
+    "field": "date_created.frac_digits",
+    "n_distinct": 1,
+    "n_old_distinct": 1,
+    "n_new_distinct": 1,
+    "disjoint": false,
+    "majority_purity": 0.7857,
+    "old_values_sample": [
+     1
+    ],
+    "new_values_sample": [
+     1
+    ],
+    "constant_in_old": true,
+    "constant_in_new": true
+   },
+   {
+    "field": "date_created.length",
+    "n_distinct": 1,
+    "n_old_distinct": 1,
+    "n_new_distinct": 1,
+    "disjoint": false,
+    "majority_purity": 0.7857,
+    "old_values_sample": [
+     22
+    ],
+    "new_values_sample": [
+     22
+    ],
+    "constant_in_old": true,
+    "constant_in_new": true
+   }
+  ],
+  "spatial_concordance_G19S3": {
+   "n": 26,
+   "concordant_by_mean": 26,
+   "discordant": []
+  },
+  "spatial_concordance_G18": {
+   "n": 7,
+   "concordant_by_mean": 7,
+   "discordant": []
+  },
+  "spatial_concordance_G16_by_mean": {
+   "n": 2,
+   "concordant_by_mean": 2,
+   "discordant": []
+  },
+  "DQF_percent_bad_novel_values_in_S3_samples": [
+   0.0495011992752552,
+   0.14206288754940033,
+   0.23676802217960358,
+   0.23676811158657074,
+   0.248614102602005,
+   0.2566159963607788
+  ]
+ },
+ "hour17_2025-05-21_G19_listing": {
+  "keys": [
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411700205_e20251411709513_c20251411710002.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411710205_e20251411719513_c20251411719597.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411720205_e20251411729513_c20251411729590.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc"
+  ],
+  "n": 5
+ },
+ "census": {
+  "G19_2025-05-21_RRQPEF_day": {
+   "n_nc": 143,
+   "products": {
+    "RRQPEF": 143
+   },
+   "modes": {
+    "M6": 143
+   },
+   "sats": {
+    "G19": 143
+   }
+  },
+  "G19_2026-01-15_RRQPEF_day": {
+   "n_nc": 141,
+   "products": {
+    "RRQPEF": 141
+   },
+   "modes": {
+    "M6": 141
+   },
+   "sats": {
+    "G19": 141
+   }
+  },
+  "G18_2025-05-15_RRQPEF_day": {
+   "n_nc": 144,
+   "products": {
+    "RRQPEF": 144
+   },
+   "modes": {
+    "M6": 144
+   },
+   "sats": {
+    "G18": 144
+   }
+  },
+  "G16_2024-01-15_RRQPEF_day": {
+   "n_nc": 144,
+   "products": {
+    "RRQPEF": 144
+   },
+   "modes": {
+    "M6": 144
+   },
+   "sats": {
+    "G16": 144
+   }
+  },
+  "G19_RRQPEC_2025-015-12": {
+   "n_nc": 0,
+   "products": {},
+   "modes": {},
+   "sats": {}
+  },
+  "G18_RRQPEC_2025-015-12": {
+   "n_nc": 0,
+   "products": {},
+   "modes": {},
+   "sats": {}
+  },
+  "G16_RRQPEC_2025-015-12": {
+   "n_nc": 0,
+   "products": {},
+   "modes": {},
+   "sats": {}
+  },
+  "G19_RRQPEC_2025_prefix": {
+   "n_nc": 0,
+   "products": {},
+   "modes": {},
+   "sats": {}
+  },
+  "G19_RRQPEC_broad_prefix": {
+   "n_nc": 0,
+   "products": {},
+   "modes": {},
+   "sats": {}
+  }
+ }
+}

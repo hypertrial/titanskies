@@ -1,0 +1,32 @@
+[
+ {
+  "stratum": "MAY_area_raw_minus9",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20261450051183_e20261450053556_c20261450054218.nc",
+  "path": ".cache/fire/fresh/may-a/files/OR_ABI-L2-FDCC-M6_G19_s20261450051183_e20261450053556_c20261450054218.nc"
+ },
+ {
+  "stratum": "MAY_area_raw_minus9",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20261482101173_e20261482103546_c20261482104292.nc",
+  "path": ".cache/fire/fresh/may-b/files/OR_ABI-L2-FDCC-M6_G19_s20261482101173_e20261482103546_c20261482104292.nc"
+ },
+ {
+  "stratum": "MAY_singleton",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20261450721183_e20261450723556_c20261450724175.nc",
+  "path": ".cache/fire/fresh/may-a/files/OR_ABI-L2-FDCC-M6_G19_s20261450721183_e20261450723556_c20261450724175.nc"
+ },
+ {
+  "stratum": "MAY_singleton",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20261461136170_e20261461138543_c20261461139148.nc",
+  "path": ".cache/fire/fresh/may-a/files/OR_ABI-L2-FDCC-M6_G19_s20261461136170_e20261461138543_c20261461139148.nc"
+ },
+ {
+  "stratum": "MAY_large_n",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20261472006172_e20261472008545_c20261472009174.nc",
+  "path": ".cache/fire/fresh/may-a/files/OR_ABI-L2-FDCC-M6_G19_s20261472006172_e20261472008545_c20261472009174.nc"
+ },
+ {
+  "stratum": "MAY_empty_power",
+  "name": "OR_ABI-L2-FDCC-M6_G19_s20261451336183_e20261451338557_c20261451339140.nc",
+  "path": ".cache/fire/fresh/may-a/files/OR_ABI-L2-FDCC-M6_G19_s20261451336183_e20261451338557_c20261451339140.nc"
+ }
+]

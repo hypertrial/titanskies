@@ -1,0 +1,144 @@
+{
+ "G19_2025-05-21_RRQPEF_day": {
+  "sat": "G19",
+  "prefix": "ABI-L2-RRQPEF/2025/141/",
+  "n_nc": 143,
+  "products": {
+   "RRQPEF": 143
+  },
+  "modes": {
+   "M6": 143
+  },
+  "sats": {
+   "G19": 143
+  },
+  "sample_keys": [
+   "ABI-L2-RRQPEF/2025/141/00/OR_ABI-L2-RRQPEF-M6_G19_s20251410000205_e20251410009513_c20251410009587.nc",
+   "ABI-L2-RRQPEF/2025/141/00/OR_ABI-L2-RRQPEF-M6_G19_s20251410010205_e20251410019513_c20251410019597.nc",
+   "ABI-L2-RRQPEF/2025/141/00/OR_ABI-L2-RRQPEF-M6_G19_s20251410020205_e20251410029513_c20251410029594.nc"
+  ]
+ },
+ "G19_2026-01-15_RRQPEF_day": {
+  "sat": "G19",
+  "prefix": "ABI-L2-RRQPEF/2026/015/",
+  "n_nc": 141,
+  "products": {
+   "RRQPEF": 141
+  },
+  "modes": {
+   "M6": 141
+  },
+  "sats": {
+   "G19": 141
+  },
+  "sample_keys": [
+   "ABI-L2-RRQPEF/2026/015/00/OR_ABI-L2-RRQPEF-M6_G19_s20260150000212_e20260150009520_c20260150010003.nc",
+   "ABI-L2-RRQPEF/2026/015/00/OR_ABI-L2-RRQPEF-M6_G19_s20260150010212_e20260150019520_c20260150020013.nc",
+   "ABI-L2-RRQPEF/2026/015/00/OR_ABI-L2-RRQPEF-M6_G19_s20260150020212_e20260150029520_c20260150030002.nc"
+  ]
+ },
+ "G18_2025-05-15_RRQPEF_day": {
+  "sat": "G18",
+  "prefix": "ABI-L2-RRQPEF/2025/135/",
+  "n_nc": 144,
+  "products": {
+   "RRQPEF": 144
+  },
+  "modes": {
+   "M6": 144
+  },
+  "sats": {
+   "G18": 144
+  },
+  "sample_keys": [
+   "ABI-L2-RRQPEF/2025/135/00/OR_ABI-L2-RRQPEF-M6_G18_s20251350000206_e20251350009514_c20251350009599.nc",
+   "ABI-L2-RRQPEF/2025/135/00/OR_ABI-L2-RRQPEF-M6_G18_s20251350010206_e20251350019514_c20251350020002.nc",
+   "ABI-L2-RRQPEF/2025/135/00/OR_ABI-L2-RRQPEF-M6_G18_s20251350020206_e20251350029514_c20251350029596.nc"
+  ]
+ },
+ "G16_2024-01-15_RRQPEF_day": {
+  "sat": "G16",
+  "prefix": "ABI-L2-RRQPEF/2024/015/",
+  "n_nc": 144,
+  "products": {
+   "RRQPEF": 144
+  },
+  "modes": {
+   "M6": 144
+  },
+  "sats": {
+   "G16": 144
+  },
+  "sample_keys": [
+   "ABI-L2-RRQPEF/2024/015/00/OR_ABI-L2-RRQPEF-M6_G16_s20240150000205_e20240150009513_c20240150010251.nc",
+   "ABI-L2-RRQPEF/2024/015/00/OR_ABI-L2-RRQPEF-M6_G16_s20240150010205_e20240150019513_c20240150019595.nc",
+   "ABI-L2-RRQPEF/2024/015/00/OR_ABI-L2-RRQPEF-M6_G16_s20240150020205_e20240150029513_c20240150031235.nc"
+  ]
+ },
+ "G19_RRQPEC_2025-015-12": {
+  "sat": "G19",
+  "prefix": "ABI-L2-RRQPEC/2025/015/12/",
+  "n_nc": 0,
+  "products": {},
+  "modes": {},
+  "sats": {},
+  "sample_keys": []
+ },
+ "G18_RRQPEC_2025-015-12": {
+  "sat": "G18",
+  "prefix": "ABI-L2-RRQPEC/2025/015/12/",
+  "n_nc": 0,
+  "products": {},
+  "modes": {},
+  "sats": {},
+  "sample_keys": []
+ },
+ "G16_RRQPEC_2025-015-12": {
+  "sat": "G16",
+  "prefix": "ABI-L2-RRQPEC/2025/015/12/",
+  "n_nc": 0,
+  "products": {},
+  "modes": {},
+  "sats": {},
+  "sample_keys": []
+ },
+ "G19_RRQPEC_2025_prefix": {
+  "sat": "G19",
+  "prefix": "ABI-L2-RRQPEC/2025/",
+  "n_nc": 0,
+  "products": {},
+  "modes": {},
+  "sats": {},
+  "sample_keys": []
+ },
+ "G19_RRQPEC_broad_prefix": {
+  "sat": "G19",
+  "prefix": "ABI-L2-RRQPEC/",
+  "n_nc": 0,
+  "products": {},
+  "modes": {},
+  "sats": {},
+  "sample_keys": []
+ },
+ "G19_2025-141-17_keys": {
+  "keys": [
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411700205_e20251411709513_c20251411710002.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411710205_e20251411719513_c20251411719597.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411720205_e20251411729513_c20251411729590.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411730205_e20251411730205_c20251411745498.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411750205_e20251411759514_c20251411807259.nc"
+  ],
+  "n": 5
+ },
+ "G19_2025-141-18_keys": {
+  "keys": [
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411800205_e20251411809514_c20251411809586.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411810205_e20251411819514_c20251411819596.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411820205_e20251411829514_c20251411829589.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411830205_e20251411839514_c20251411839592.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411840205_e20251411849514_c20251411850008.nc",
+   "OR_ABI-L2-RRQPEF-M6_G19_s20251411850205_e20251411859514_c20251411859588.nc"
+  ],
+  "n": 6
+ }
+}

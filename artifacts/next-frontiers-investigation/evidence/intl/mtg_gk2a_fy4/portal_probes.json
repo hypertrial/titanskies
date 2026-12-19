@@ -1,0 +1,283 @@
+[
+ {
+  "label": "eumetsat_data_services",
+  "url": "https://user.eumetsat.int/data-centre/data-services",
+  "method": "GET",
+  "status": 200,
+  "final_url": "https://user.eumetsat.int/data-centre/data-services",
+  "content_type": "text/html",
+  "content_length": "7466",
+  "etag": "\"6afdae1c-1d2a\"",
+  "snippet": "<!DOCTYPE html><html lang=\"en\"><head>\n  <meta charset=\"utf-8\">\n  <title>EUMETSAT - User Portal</title>\n  <base href=\"/\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"index\">\n  <meta name=\"description\" content=\"EUMETSAT User Portal\">\n  <link rel=\"icon\" type=\"image/x-icon\" href=\"favicon.png\">\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"./assets/icon-font/icons.css\" media=\"print\" onload=\"this.media='all'\"><noscript><link rel=\"stylesheet\" href=\"./assets/icon-font/icons.css\"></noscript>\n  <link rel=\"sitemap\" type=\"application/xml\" title=\"S"
+ },
+ {
+  "label": "eumetsat_datahub_collections_guessed",
+  "url": "https://api.eumetsat.int/datahub/collections?limit=3",
+  "method": "GET",
+  "status": 404,
+  "final_url": "https://api.eumetsat.int/datahub/collections?limit=3",
+  "content_type": "application/xml; charset=UTF-8",
+  "snippet": "<am:fault xmlns:am=\"http://wso2.org/apimanager\"><am:code>404</am:code><am:type>Status report</am:type><am:message>Not Found</am:message><am:description>The requested resource is not available.</am:description></am:fault>"
+ },
+ {
+  "label": "eumetsat_data_store_api_guess1",
+  "url": "https://api.eumetsat.int/data-store/collections",
+  "method": "GET",
+  "status": 404,
+  "final_url": "https://api.eumetsat.int/data-store/collections",
+  "content_type": "application/xml; charset=UTF-8",
+  "snippet": "<am:fault xmlns:am=\"http://wso2.org/apimanager\"><am:code>404</am:code><am:type>Status report</am:type><am:message>Not Found</am:message><am:description>The requested resource is not available.</am:description></am:fault>"
+ },
+ {
+  "label": "eumetsat_product_cld_page_guess",
+  "url": "https://www.eumetsat.int/mtg-fci-l2-cloud-product-cld",
+  "method": "GET",
+  "status": 404,
+  "final_url": "https://www.eumetsat.int/mtg-fci-l2-cloud-product-cld",
+  "content_type": "text/html; charset=utf-8",
+  "snippet": "<!DOCTYPE html>\n<html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\">\n  <head>\n    <meta charset=\"utf-8\" />\n<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments)};gtag(\"js\", new Date());gtag(\"set\", \"developer_id.dMDhkMT\", true);gtag(\"config\", \"UA-84856215-3\", {\"groups\":\"default\",\"anonymize_ip\":true,\"allow_ad_personalization_signals\":false,\"custom_map\":{\"dimension1\":\"content_type\",\"dimension2\":\"Category\",\"dimension4\":\"Node_Id\",\"dimension5\":\"search_term\"},\"page_path\":\"/404.html?page=\" + document.location.pathname + document.location.search + \"&from=\" + "
+ },
+ {
+  "label": "eumetsat_cds_mtg_guess",
+  "url": "https://cds.climate.copernicus.eu/datasets/satellite-mtg-fci-l2-cloud",
+  "method": "GET",
+  "status": 404,
+  "final_url": "https://cds.climate.copernicus.eu/datasets/satellite-mtg-fci-l2-cloud",
+  "content_type": "text/html; charset=utf-8",
+  "snippet": "<!DOCTYPE html><html lang=\"en\" class=\"theme-cds\"><head><meta charSet=\"utf-8\"/><style>\n                html {\n                  font-family: &#x27;__Lato_79853d&#x27;, &#x27;__Lato_Fallback_79853d&#x27;, sans-serif;\n\n                  scroll-behavior: smooth;\n                  scroll-padding-top: 100px;\n\n                }\n              </style><title>Climate Data Store</title><meta content=\"Climate Data Store\" property=\"og:title\"/><meta content=\"website\" property=\"og:type\"/><script src=\"//virtual-assistant.climate.copernicus.eu/cads-cds-virtual-assistant-1.0.0.js\" async=\"\" id=\"virtualassistant\""
+ },
+ {
+  "label": "kma_home",
+  "url": "https://nmsc.kma.go.kr/",
+  "method": "GET",
+  "status": 200,
+  "final_url": "https://nmsc.kma.go.kr/",
+  "content_type": "text/html;charset=utf-8",
+  "content_length": "333",
+  "etag": null,
+  "snippet": "\n<!DOCTYPE html>\n<html lang=\"ko\" class=\"sub\">\n<head>\n\t<script type=\"text/javascript\">\n\t\tfunction goIndex(){\n\t\t\tlocation.href = \"/homepage/html/main/main.do\";\n//\t\t\tlocation.href = \"https://nmsc.kma.go.kr/homepage/html/main/main.do\";\n\t\t}\n\t\tgoIndex();\n\t</script>\n<title>\uad6d\uac00\uae30\uc0c1\uc704\uc131\uc13c\ud130</title>\n</head>\n<body>\n</body>\n</html>\n\n\n"
+ },
+ {
+  "label": "kma_gk2a_dataSearch",
+  "url": "https://nmsc.kma.go.kr/satellite/gk2a/dataSearch/totalDataList.do",
+  "method": "GET",
+  "status": 200,
+  "final_url": "https://nmsc.kma.go.kr/satellite/gk2a/dataSearch/totalDataList.do",
+  "content_type": "text/html;charset=utf-8",
+  "content_length": "1021",
+  "etag": null,
+  "snippet": "\r\n\r\n\r\n\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>\u2592\u2592\u2592  \uad6d\uac00\uae30\uc0c1\uc704\uc131\uc13c\ud130   \u2592\u2592\u2592</title>\r\n<link href=\"/resources/common/css/com.css\" rel=\"stylesheet\" type=\"text/css\" />\r\n\r\n<script language=\"javascript\">\r\nfunction fncGoAfterErrorPage(){\r\n    history.back(-2);\r\n}\r\n</script>\r\n</head>\r\n\r\n<body>\r\n\r\n<div style=\"width: 1000px; margin: 50px auto 50px;\">\r\n\r\n\t<p style=\"font-size: 18px; color: #000; margin-bottom: 10px; \"><img src=\"/resources/common/images/common/logo.gif\" width=\"198\" /></p>\r\n\t<div style=\"border: 0px solid #666; padding: 20px;\">\r\n\t\t\r\n\t\t<p style=\"col"
+ },
+ {
+  "label": "kma_gk2a_data",
+  "url": "https://nmsc.kma.go.kr/satellite/gk2a/data.do",
+  "method": "GET",
+  "status": 200,
+  "final_url": "https://nmsc.kma.go.kr/satellite/gk2a/data.do",
+  "content_type": "text/html;charset=utf-8",
+  "content_length": "1021",
+  "etag": null,
+  "snippet": "\r\n\r\n\r\n\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>\u2592\u2592\u2592  \uad6d\uac00\uae30\uc0c1\uc704\uc131\uc13c\ud130   \u2592\u2592\u2592</title>\r\n<link href=\"/resources/common/css/com.css\" rel=\"stylesheet\" type=\"text/css\" />\r\n\r\n<script language=\"javascript\">\r\nfunction fncGoAfterErrorPage(){\r\n    history.back(-2);\r\n}\r\n</script>\r\n</head>\r\n\r\n<body>\r\n\r\n<div style=\"width: 1000px; margin: 50px auto 50px;\">\r\n\r\n\t<p style=\"font-size: 18px; color: #000; margin-bottom: 10px; \"><img src=\"/resources/common/images/common/logo.gif\" width=\"198\" /></p>\r\n\t<div style=\"border: 0px solid #666; padding: 20px;\">\r\n\t\t\r\n\t\t<p style=\"col"
+ },
+ {
+  "label": "kma_ami_openapi_guess",
+  "url": "https://nmsc.kma.go.kr/openapi/gk2a/ami",
+  "method": "GET",
+  "status": 200,
+  "final_url": "https://nmsc.kma.go.kr/openapi/gk2a/ami",
+  "content_type": "text/html;charset=utf-8",
+  "content_length": "1019",
+  "etag": null,
+  "snippet": "\r\n\r\n\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<title>\u2592\u2592\u2592  \uad6d\uac00\uae30\uc0c1\uc704\uc131\uc13c\ud130   \u2592\u2592\u2592</title>\r\n<link href=\"/resources/common/css/com.css\" rel=\"stylesheet\" type=\"text/css\" />\r\n\r\n<script language=\"javascript\">\r\nfunction fncGoAfterErrorPage(){\r\n    history.back(-2);\r\n}\r\n</script>\r\n</head>\r\n\r\n<body>\r\n\r\n<div style=\"width: 1000px; margin: 50px auto 50px;\">\r\n\r\n\t<p style=\"font-size: 18px; color: #000; margin-bottom: 10px; \"><img src=\"/resources/common/images/common/logo.gif\" width=\"198\" /></p>\r\n\t<div style=\"border: 0px solid #666; padding: 20px;\">\r\n\t\t\r\n\t\t<p style=\"color"
+ },
+ {
+  "label": "nsmc_portal",
+  "url": "http://satellite.nsmc.org.cn/PortalSite/Default.aspx",
+  "method": "GET",
+  "status": 200,
+  "final_url": "http://satellite.nsmc.org.cn/PortalSite/Default.aspx",
+  "content_type": "text/html",
+  "content_length": "556",
+  "etag": null,
+  "snippet": "\ufeff<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<script>\r\n\r\n    var language = navigator.browserLanguage;\r\n    if (navigator.appName == 'Netscape') {\r\n        language = navigator.language;\r\n    }\r\n\r\n    var s=window.location.href;\r\n    if (language.indexOf('en-us') > -1) {\r\n       s=\"/DataPortal/en/home/index.html\";\r\n    } else {\r\n       s=\"/DataPortal/cn/home/index.html\";\r\n    }\r\n    window.location=s;\r\n\r\n</script>\r\n\r\n</html>\r\n"
+ },
+ {
+  "label": "nsmc_dataset_fy4b",
+  "url": "http://satellite.nsmc.org.cn/DataPortal/en/data/dataset.html?satelliteCode=FY4B",
+  "method": "GET",
+  "status": 200,
+  "final_url": "http://satellite.nsmc.org.cn/DataPortal/en/data/dataset.html?satelliteCode=FY4B",
+  "content_type": "text/html",
+  "content_length": "9971",
+  "etag": null,
+  "snippet": "<!DOCTYPE html>\r\n<html lang=\"zh-CN\">\r\n\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n<!-- <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> -->\r\n<title>Data Collection</title>\r\n<link rel=\"stylesheet\" href=\"../../css/assets/bootstrap.min.css\">\r\n<link rel=\"stylesheet\" href=\"../../css/assets/bootstrap-table.css\">\r\n<link rel=\"stylesheet\" href=\"../../css/assets/bootstrap-datetimepicker.min.css\">\r\n<link rel=\"stylesheet\" href=\"../../css/assets/font-awesome.min.css\">\r\n<link rel=\"stylesheet\" href=\"../../css/assets/jquery.fancybox.css\" media=\""
+ },
+ {
+  "label": "nsmc_https_try",
+  "url": "https://satellite.nsmc.org.cn/DataPortal/en/data/dataset.html?satelliteCode=FY4B",
+  "method": "GET",
+  "status": 200,
+  "final_url": "https://satellite.nsmc.org.cn/DataPortal/en/data/dataset.html?satelliteCode=FY4B",
+  "content_type": "text/html",
+  "content_length": "9971",
+  "etag": null,
+  "snippet": "<!DOCTYPE html>\r\n<html lang=\"zh-CN\">\r\n\r\n<head>\r\n<meta charset=\"utf-8\">\r\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n<!-- <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> -->\r\n<title>Data Collection</title>\r\n<link rel=\"stylesheet\" href=\"../../css/assets/bootstrap.min.css\">\r\n<link rel=\"stylesheet\" href=\"../../css/assets/bootstrap-table.css\">\r\n<link rel=\"stylesheet\" href=\"../../css/assets/bootstrap-datetimepicker.min.css\">\r\n<link rel=\"stylesheet\" href=\"../../css/assets/font-awesome.min.css\">\r\n<link rel=\"stylesheet\" href=\"../../css/assets/jquery.fancybox.css\" media=\""
+ },
+ {
+  "label": "jma_satellite_page",
+  "url": "https://www.jma.go.jp/jma/jma-eng/satellite/",
+  "method": "GET",
+  "status": 200,
+  "final_url": "https://www.jma.go.jp/jma/jma-eng/satellite/",
+  "content_type": "text/html; charset=UTF-8",
+  "content_length": "10205",
+  "etag": "\"c98727b9cef3772b22437f7957ec7eb2\"",
+  "snippet": "\ufeff<!DOCTYPE html>\n<!-- ======================================================================= -->\n<html lang=\"ja\">\n\t<head>\n\t\t<meta charset=\"UTF-8\" />\n\t\t<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n\t\t\t<!-- Loading Bootstrap -->\n\t\t<link href=\"/jma/jma-eng/satellite/css/vendor/bootstrap/css/bootstrap.min.css\" rel=\"stylesheet\">\n\t\t<!-- Loading css -->\n\t\t<link rel=\"shortcut icon\" href=\"img/favicon.ico\">\n\t\t<!-- HTML5 shim, for IE6-8 support of HTML5 elements. All other JS at the end of file. -->\n\t\t<!--[if lt IE 9]>\n\t\t"
+ },
+ {
+  "label": "cmr_TEMPO_NO2_L2",
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=TEMPO_NO2_L2&provider=LARC_CLOUD&page_size=1",
+  "status": 200,
+  "hits": 214014,
+  "sample_attrs": {},
+  "sample_granule": null,
+  "archive_info": [
+   {
+    "Checksum": {
+     "Algorithm": "MD5",
+     "Value": "8a51cc1d04a806d2c6b2f1374e234f50"
+    },
+    "Name": "TEMPO_NO2_L2_V03_20230802T151249Z_S001G01.nc",
+    "Size": 89.66697788238525,
+    "SizeUnit": "MB"
+   },
+   {
+    "Checksum": {
+     "Algorithm": "MD5",
+     "Value": "8cfb54dc408b22041c962b1a359f30bf"
+    },
+    "Name": "TEMPO_NO2_L2_V03_20230802T151249Z_S001G01.nc.met",
+    "Size": 8.580078125,
+    "SizeUnit": "KB"
+   }
+  ],
+  "collection_concept": "C2930725014-LARC_CLOUD"
+ },
+ {
+  "label": "cmr_ECO_L2_LSTE",
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=ECO_L2_LSTE&provider=LPCLOUD&page_size=1",
+  "status": 200,
+  "hits": 674543,
+  "sample_attrs": {
+   "identifier_product_doi": [
+    "10.5067/ECOSTRESS/ECO_L2_LSTE.002"
+   ],
+   "identifier_product_doi_authority": [
+    "http://doi.org"
+   ]
+  },
+  "sample_granule": null,
+  "archive_info": [
+   {
+    "Name": "Not provided",
+    "Size": 153.24,
+    "SizeUnit": "MB"
+   }
+  ],
+  "collection_concept": "C2076114664-LPCLOUD"
+ },
+ {
+  "label": "cmr_GEDI02_B",
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=GEDI02_B&provider=ORNL&page_size=1",
+  "status": 200,
+  "hits": 0,
+  "note": "0 hits with this provider filter"
+ },
+ {
+  "label": "cmr_GEDI02_B",
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=GEDI02_B&page_size=1",
+  "status": 200,
+  "hits": 216347,
+  "sample_attrs": {
+   "Reference_Ground_Track": [
+    "1683"
+   ],
+   "SEGMENT_NUMBER": [
+    "01"
+   ],
+   "identifier_product_doi_authority": [
+    "https://doi.org"
+   ],
+   "identifier_product_doi": [
+    "10.5067/GEDI/GEDI02_B.003"
+   ]
+  },
+  "sample_granule": null,
+  "archive_info": [
+   {
+    "Name": "GEDI02_B_2019094180555_O01753_01_T01683_02_004_01_V003.h5",
+    "SizeInBytes": 16411547,
+    "Checksum": {
+     "Value": "5024344c0ad7c94458763be79695da9cfca3c785a4c2aefbe9bd672cacc58c004e141651f38703155f4e665d1bb5e0d7b59e39ee4d383b008e1034fff2c69262",
+     "Algorithm": "SHA-512"
+    }
+   },
+   {
+    "Name": "GEDI02_B_2019094180555_O01753_01_T01683_02_004_01_V003.1.png",
+    "SizeInBytes": 237848,
+    "Checksum": {
+     "Value": "9254382e4ea2cb9de3b3d29e6575fdc6d34c6d144d79e0a0030a0883b3a2838d67718567707ba612449e31c664c95667e2c1e63e41e203d7e45662ff29faaf08",
+     "Algorithm": "SHA-512"
+    }
+   }
+  ],
+  "collection_concept": "C3974616135-LPCLOUD"
+ },
+ {
+  "label": "cmr_GEDI02_A",
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=GEDI02_A&provider=ORNL&page_size=1",
+  "status": 200,
+  "hits": 0,
+  "note": "0 hits with this provider filter"
+ },
+ {
+  "label": "cmr_GEDI02_A",
+  "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=GEDI02_A&page_size=1",
+  "status": 200,
+  "hits": 215870,
+  "sample_attrs": {
+   "Reference_Ground_Track": [
+    "1683"
+   ],
+   "SEGMENT_NUMBER": [
+    "01"
+   ],
+   "identifier_product_doi_authority": [
+    "https://doi.org"
+   ],
+   "identifier_product_doi": [
+    "10.5067/GEDI/GEDI02_A.003"
+   ]
+  },
+  "sample_granule": null,
+  "archive_info": [
+   {
+    "Name": "GEDI02_A_2019094180555_O01753_01_T01683_02_004_02_V003.h5",
+    "SizeInBytes": 31962277,
+    "Checksum": {
+     "Value": "e66adf6c8e914beb9ef1005a1ae56d9279b393a9e50f9a7314c7803816d23da4a84991c35ef835d575eec880e434d23e9ef8e172d74b1aeed8b56ab01c8aa8bf",
+     "Algorithm": "SHA-512"
+    }
+   },
+   {
+    "Name": "GEDI02_A_2019094180555_O01753_01_T01683_02_004_02_V003.1.png",
+    "SizeInBytes": 281825,
+    "Checksum": {
+     "Value": "c55cec7f63831ce5e996c905e312622cd3bad134c3e9d3b63d60d7759225855060758773891a8a0898d80b2380ab7839e1ebe1b767c6f8a313c23dcc7b9bbbe7",
+     "Algorithm": "SHA-512"
+    }
+   }
+  ],
+  "collection_concept": "C3974616071-LPCLOUD"
+ }
+]

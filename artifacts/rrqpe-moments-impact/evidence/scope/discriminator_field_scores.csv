@@ -1,0 +1,339 @@
+field,n_distinct,n_old_distinct,n_new_distinct,disjoint,majority_purity,old_values_sample,new_values_sample,constant_in_old,constant_in_new
+global.spatial_resolution,2,1,1,True,1.0,"['""2km at nadir""']","['""2.0km at nadir""']",True,True
+var.DQF.attr.percent_degraded_due_to_LZA_or_latitude_threshold_exceeded_qf,10,4,6,True,1.0,"['0.248614102602005', '0.2535760998725891', '0.2614145874977112', '0.33320578932762146']","['0.20333100855350494', '0.23676802217960358', '0.2376052439212799', '0.24173001945018768', '0.2466920167207718', '0.3204593360424042']",False,False
+var.DQF.attr.percent_bad_quality_qf,11,4,7,True,1.0,"['0.248614102602005', '0.2535760998725891', '0.2614145874977112', '0.33320578932762146']","['0.20333100855350494', '0.23676802217960358', '0.23676806688308716', '0.2376052439212799', '0.24173001945018768', '0.2466920167207718']",False,False
+var.DQF.attr.percent_invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_predictor_fails_validation_qf,72,30,42,True,1.0,"['0.12843969464302063', '0.12844030559062958', '0.12844650447368622', '0.12844659388065338', '0.12844669818878174', '0.1284468024969101']","['0.11010830849409103', '0.12375535815954208', '0.12375548481941223', '0.12375614047050476', '0.12375618517398834', '0.12375813722610474']",False,False
+var.DQF.attr.percent_invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_rate_predictor_fails_validation_qf,72,30,42,True,1.0,"['0.12843969464302063', '0.12844030559062958', '0.12844650447368622', '0.12844659388065338', '0.12844669818878174', '0.1284468024969101']","['0.11010830849409103', '0.12375535815954208', '0.12375548481941223', '0.12375614047050476', '0.12375618517398834', '0.12375813722610474']",False,False
+var.DQF.attr.percent_invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_predictor_fails_validation_qf,72,30,42,True,1.0,"['0.12843969464302063', '0.12844030559062958', '0.12844650447368622', '0.12844659388065338', '0.12844669818878174', '0.1284468024969101']","['0.11010830849409103', '0.12375535815954208', '0.12375548481941223', '0.12375614047050476', '0.12375618517398834', '0.12375813722610474']",False,False
+var.DQF.attr.percent_invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_rate_predictor_fails_validation_qf,72,30,42,True,1.0,"['0.12843969464302063', '0.12844030559062958', '0.12844650447368622', '0.12844659388065338', '0.12844669818878174', '0.1284468024969101']","['0.11010830849409103', '0.12375535815954208', '0.12375548481941223', '0.12375614047050476', '0.12375618517398834', '0.12375813722610474']",False,False
+var.DQF.attr.percent_invalid_due_to_missing_retrieval_coefficients_qf,72,30,42,True,1.0,"['0.12843969464302063', '0.12844030559062958', '0.12844650447368622', '0.12844659388065338', '0.12844669818878174', '0.1284468024969101']","['0.11010830849409103', '0.12375535815954208', '0.12375548481941223', '0.12375614047050476', '0.12375618517398834', '0.12375813722610474']",False,False
+var.total_rain_volume.value,146,144,2,True,1.0,"['1015700.0', '1030203.1875', '1042381.8125', '1055888.625', '1381714.75', '1389209.75']","['-999.0', 'NaN']",False,False
+var.minimum_rainfall_rate.value,203,84,119,True,1.0,"['0.00010140000085812062', '0.00010730000212788582', '0.00012490000517573208', '0.00013479999324772507', '0.0001773999974830076', '0.00017860000662039965']","['0.0', '0.00012492485984694213', '0.00013476515596266836', '0.00013567913265433162', '0.00017857404600363225', '0.00018244137754663825']",False,False
+global.dataset_name,672,144,528,True,1.0,"['""OR_ABI-L2-RRQPEF-M6_G19_s20250150000194_e20250150009502_c20250150009588.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20250150010194_e20250150019502_c20250150019585.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20250150020194_e20250150029502_c20250150029598.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20250150030194_e20250150039502_c20250150039587.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20250150600194_e20250150609502_c20250150609593.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20250150610196_e20250150619505_c20250150619589.nc""']","['""OR_ABI-L2-RRQPEF-M6_G19_s20251610300211_e20251610309520_c20251610310000.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20251610310212_e20251610319520_c20251610320014.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20251610320212_e20251610329520_c20251610330006.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20251610330212_e20251610339520_c20251610340011.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20251610900214_e20251610909522_c20251610910006.nc""', '""OR_ABI-L2-RRQPEF-M6_G19_s20251610910214_e20251610919522_c20251610920008.nc""']",False,False
+global.date_created,672,144,528,True,1.0,"['""2025-01-15T00:09:58.8Z""', '""2025-01-15T00:19:58.5Z""', '""2025-01-15T00:29:59.8Z""', '""2025-01-15T00:39:58.7Z""', '""2025-01-15T06:09:59.3Z""', '""2025-01-15T06:19:58.9Z""']","['""2025-06-10T03:10:00.0Z""', '""2025-06-10T03:20:01.4Z""', '""2025-06-10T03:30:00.6Z""', '""2025-06-10T03:40:01.1Z""', '""2025-06-10T09:10:00.6Z""', '""2025-06-10T09:20:00.8Z""']",False,False
+global.id,672,144,528,True,1.0,"['""06826077-c5b8-416f-bc8c-2927921f67e8""', '""08f95a83-5b40-4eda-b7af-e1179492343a""', '""09d5cfa2-8fae-4f63-b120-39f865a431e9""', '""0a163291-1fad-41bc-a3e2-d927d79a5e92""', '""0c785fcc-1eb4-40b6-92b0-a17dd81d74f9""', '""0e554aa3-fa26-49dc-8085-dd53ab07f3c6""']","['""00a38efa-d8f2-417a-985c-4c734130e62a""', '""00b76f34-59c8-490d-a4b0-c3fb2bab1519""', '""017acb18-6b89-46ca-bd14-ba57fbb81b78""', '""019e54f0-c011-42a9-aec9-7ad6a44b5907""', '""01caeb47-e3ca-4551-8fe7-b4b9a6396674""', '""0395dc9c-b1ca-4b09-bd70-8a37d869ce3d""']",False,False
+global.time_coverage_end,672,144,528,True,1.0,"['""2025-01-15T00:09:50.2Z""', '""2025-01-15T00:19:50.2Z""', '""2025-01-15T00:29:50.2Z""', '""2025-01-15T00:39:50.2Z""', '""2025-01-15T06:09:50.2Z""', '""2025-01-15T06:19:50.5Z""']","['""2025-06-10T03:09:52.0Z""', '""2025-06-10T03:19:52.0Z""', '""2025-06-10T03:29:52.0Z""', '""2025-06-10T03:39:52.0Z""', '""2025-06-10T09:09:52.2Z""', '""2025-06-10T09:19:52.2Z""']",False,False
+global.time_coverage_start,672,144,528,True,1.0,"['""2025-01-15T00:00:19.4Z""', '""2025-01-15T00:10:19.4Z""', '""2025-01-15T00:20:19.4Z""', '""2025-01-15T00:30:19.4Z""', '""2025-01-15T06:00:19.4Z""', '""2025-01-15T06:10:19.6Z""']","['""2025-06-10T03:00:21.1Z""', '""2025-06-10T03:10:21.2Z""', '""2025-06-10T03:20:21.2Z""', '""2025-06-10T03:30:21.2Z""', '""2025-06-10T09:00:21.4Z""', '""2025-06-10T09:10:21.4Z""']",False,False
+var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_10_2km_data,672,144,528,True,1.0,"['""OR_L2-CMIPF-M6C10_G19_s20250150000194_e20250150009502_c*.nc""', '""OR_L2-CMIPF-M6C10_G19_s20250150010194_e20250150019502_c*.nc""', '""OR_L2-CMIPF-M6C10_G19_s20250150020194_e20250150029502_c*.nc""', '""OR_L2-CMIPF-M6C10_G19_s20250150030194_e20250150039502_c*.nc""', '""OR_L2-CMIPF-M6C10_G19_s20250150600194_e20250150609502_c*.nc""', '""OR_L2-CMIPF-M6C10_G19_s20250150610196_e20250150619505_c*.nc""']","['""OR_ABI-L2-CMIPF-M6C10_G19_s20251610300211_e20251610309*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C10_G19_s20251610310212_e20251610319*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C10_G19_s20251610320212_e20251610329*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C10_G19_s20251610330212_e20251610339*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C10_G19_s20251610900214_e20251610909*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C10_G19_s20251610910214_e20251610919*_c*.nc""']",False,False
+var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_11_2km_data,672,144,528,True,1.0,"['""OR_L2-CMIPF-M6C11_G19_s20250150000194_e20250150009502_c*.nc""', '""OR_L2-CMIPF-M6C11_G19_s20250150010194_e20250150019502_c*.nc""', '""OR_L2-CMIPF-M6C11_G19_s20250150020194_e20250150029502_c*.nc""', '""OR_L2-CMIPF-M6C11_G19_s20250150030194_e20250150039502_c*.nc""', '""OR_L2-CMIPF-M6C11_G19_s20250150600194_e20250150609502_c*.nc""', '""OR_L2-CMIPF-M6C11_G19_s20250150610196_e20250150619505_c*.nc""']","['""OR_ABI-L2-CMIPF-M6C11_G19_s20251610300211_e20251610309*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C11_G19_s20251610310212_e20251610319*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C11_G19_s20251610320212_e20251610329*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C11_G19_s20251610330212_e20251610339*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C11_G19_s20251610900214_e20251610909*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C11_G19_s20251610910214_e20251610919*_c*.nc""']",False,False
+var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_14_2km_data,672,144,528,True,1.0,"['""OR_L2-CMIPF-M6C14_G19_s20250150000194_e20250150009502_c*.nc""', '""OR_L2-CMIPF-M6C14_G19_s20250150010194_e20250150019502_c*.nc""', '""OR_L2-CMIPF-M6C14_G19_s20250150020194_e20250150029502_c*.nc""', '""OR_L2-CMIPF-M6C14_G19_s20250150030194_e20250150039502_c*.nc""', '""OR_L2-CMIPF-M6C14_G19_s20250150600194_e20250150609502_c*.nc""', '""OR_L2-CMIPF-M6C14_G19_s20250150610196_e20250150619505_c*.nc""']","['""OR_ABI-L2-CMIPF-M6C14_G19_s20251610300211_e20251610309*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C14_G19_s20251610310212_e20251610319*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C14_G19_s20251610320212_e20251610329*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C14_G19_s20251610330212_e20251610339*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C14_G19_s20251610900214_e20251610909*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C14_G19_s20251610910214_e20251610919*_c*.nc""']",False,False
+var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_15_2km_data,672,144,528,True,1.0,"['""OR_L2-CMIPF-M6C15_G19_s20250150000194_e20250150009502_c*.nc""', '""OR_L2-CMIPF-M6C15_G19_s20250150010194_e20250150019502_c*.nc""', '""OR_L2-CMIPF-M6C15_G19_s20250150020194_e20250150029502_c*.nc""', '""OR_L2-CMIPF-M6C15_G19_s20250150030194_e20250150039502_c*.nc""', '""OR_L2-CMIPF-M6C15_G19_s20250150600194_e20250150609502_c*.nc""', '""OR_L2-CMIPF-M6C15_G19_s20250150610196_e20250150619505_c*.nc""']","['""OR_ABI-L2-CMIPF-M6C15_G19_s20251610300211_e20251610309*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C15_G19_s20251610310212_e20251610319*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C15_G19_s20251610320212_e20251610329*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C15_G19_s20251610330212_e20251610339*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C15_G19_s20251610900214_e20251610909*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C15_G19_s20251610910214_e20251610919*_c*.nc""']",False,False
+var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_8_2km_data,672,144,528,True,1.0,"['""OR_L2-CMIPF-M6C08_G19_s20250150000194_e20250150009502_c*.nc""', '""OR_L2-CMIPF-M6C08_G19_s20250150010194_e20250150019502_c*.nc""', '""OR_L2-CMIPF-M6C08_G19_s20250150020194_e20250150029502_c*.nc""', '""OR_L2-CMIPF-M6C08_G19_s20250150030194_e20250150039502_c*.nc""', '""OR_L2-CMIPF-M6C08_G19_s20250150600194_e20250150609502_c*.nc""', '""OR_L2-CMIPF-M6C08_G19_s20250150610196_e20250150619505_c*.nc""']","['""OR_ABI-L2-CMIPF-M6C08_G19_s20251610300211_e20251610309*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C08_G19_s20251610310212_e20251610319*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C08_G19_s20251610320212_e20251610329*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C08_G19_s20251610330212_e20251610339*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C08_G19_s20251610900214_e20251610909*_c*.nc""', '""OR_ABI-L2-CMIPF-M6C08_G19_s20251610910214_e20251610919*_c*.nc""']",False,False
+var.mean_rainfall_rate.value,672,144,528,True,1.0,"['10.582998275756836', '10.663681983947754', '10.781715393066406', '10.812260627746582', '11.180556297302246', '11.275076866149902']","['0.04338662326335907', '0.04427320882678032', '0.045570433139801025', '0.04642610624432564', '0.04865245521068573', '0.048774540424346924']",False,False
+var.standard_deviation_rainfall_rate.value,672,144,528,True,1.0,"['10.114195823669434', '10.174221992492676', '10.240885734558105', '10.510929107666016', '10.550365447998047', '10.626214027404785']","['0.5994934439659119', '0.6066728234291077', '0.6384729743003845', '0.6523923277854919', '0.6602752208709717', '0.6679036021232605']",False,False
+var.t.value,672,144,528,True,1.0,"['790171504.850203', '790172104.853531', '790172704.853559', '790173304.854371', '790193104.871591', '790193705.103149']","['802796706.607203', '802797306.613467', '802797906.615309', '802798506.612639', '802818306.867438', '802818906.867464']",False,False
+var.total_pixels_with_rain.value,672,144,528,True,1.0,"['190407', '203849', '203926', '204436', '205694', '214693']","['187774', '188029', '189787', '191220', '192050', '193630']",False,False
+size,670,144,527,False,0.9985,"[1063257, 1166736, 1167207, 1169469, 1181236, 1182990]","[1054699, 1055203, 1056264, 1057853, 1078703, 1078975]",False,False
+var.rainfall_rate_outlier_pixel_count.value,645,143,510,False,0.9881,"['1080', '1081', '1097', '1119', '1210', '1214']","['10000', '10001', '1015', '10282', '1031', '1037']",False,False
+global.orbital_slot,2,2,1,False,0.9048,"['""GOES-East""', '""GOES-Test""']","['""GOES-East""']",False,True
+var.geospatial_lat_lon_extent.attr.geospatial_eastbound_longitude,2,2,1,False,0.9048,"['-8.200499534606934', '6.299499988555908']",['6.299499988555908'],False,True
+var.geospatial_lat_lon_extent.attr.geospatial_lon_center,2,2,1,False,0.9048,"['-75.0', '-89.5']",['-75.0'],False,True
+var.geospatial_lat_lon_extent.attr.geospatial_lon_nadir,2,2,1,False,0.9048,"['-75.0', '-89.5']",['-75.0'],False,True
+var.geospatial_lat_lon_extent.attr.geospatial_westbound_longitude,2,2,1,False,0.9048,"['-156.29949951171875', '-170.79949951171875']",['-156.29949951171875'],False,True
+var.goes_imager_projection.attr.longitude_of_projection_origin,2,2,1,False,0.9048,"['-75.0', '-89.5']",['-75.0'],False,True
+var.nominal_satellite_subpoint_lon.value,2,2,1,False,0.9048,"['-75.19999694824219', '-89.5']",['-75.19999694824219'],False,True
+var.maximum_rainfall_rate.value,159,60,144,False,0.811,"['48.79977035522461', '49.047420501708984', '60.871337890625', '64.03009033203125', '74.06588745117188', '82.0017318725586']","['59.08995056152344', '60.784427642822266', '68.07901763916016', '71.303955078125', '72.73115539550781', '75.61418914794922']",False,False
+creation_scan_delta_s,13,7,11,False,0.7961,"[578.0, 579.0, 580.0, 581.0, 582.0, 584.0]","[575.0, 576.0, 577.0, 578.0, 579.0, 580.0]",False,False
+var.DQF.attr.percent_good_quality_qf,9,4,7,False,0.7902,"['0.7952265739440918', '0.8670178055763245', '0.8748562932014465', '0.879818320274353']","['0.7961270213127136', '0.833863377571106', '0.8698943257331848', '0.8748562932014465', '0.8789810538291931', '0.8798182606697083']",False,False
+var.total_pixels_with_successful_retrieval.value,9,5,7,False,0.7902,"['18327087', '19981614', '20162264', '20276619', '20276620']","['18347839', '19217526', '20047908', '20162264', '20257325', '20276619']",False,False
+date_created.frac_digits,1,1,1,False,0.7857,[1],[1],True,True
+date_created.length,1,1,1,False,0.7857,[22],[22],True,True
+dim_names,1,1,1,False,0.7857,"['{""band"": 1, ""number_of_LZA_bounds"": 2, ""number_of_SZA_bounds"": 2, ""number_of_image_bounds"": 2, ""number_of_lat_bounds"": 2, ""number_of_rainfall_rate_bounds"": 2, ""number_of_sunglint_angle_bounds"": 2, ""number_of_time_bounds"": 2, ""x"": 5424, ""y"": 5424}']","['{""band"": 1, ""number_of_LZA_bounds"": 2, ""number_of_SZA_bounds"": 2, ""number_of_image_bounds"": 2, ""number_of_lat_bounds"": 2, ""number_of_rainfall_rate_bounds"": 2, ""number_of_sunglint_angle_bounds"": 2, ""number_of_time_bounds"": 2, ""x"": 5424, ""y"": 5424}']",True,True
+file.mode_sat,1,1,1,False,0.7857,['M6_G19'],['M6_G19'],True,True
+global.Conventions,1,1,1,False,0.7857,"['""CF-1.7""']","['""CF-1.7""']",True,True
+global.Metadata_Conventions,1,1,1,False,0.7857,"['""Unidata Dataset Discovery v1.0""']","['""Unidata Dataset Discovery v1.0""']",True,True
+global.cdm_data_type,1,1,1,False,0.7857,"['""Image""']","['""Image""']",True,True
+global.institution,1,1,1,False,0.7857,"['""DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services""']","['""DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services""']",True,True
+global.instrument_ID,1,1,1,False,0.7857,"['""FM4""']","['""FM4""']",True,True
+global.instrument_type,1,1,1,False,0.7857,"['""GOES-R Series Advanced Baseline Imager (ABI)""']","['""GOES-R Series Advanced Baseline Imager (ABI)""']",True,True
+global.iso_series_metadata_id,1,1,1,False,0.7857,"['""3a3268a0-b006-11e1-afa6-0800200c9a66""']","['""3a3268a0-b006-11e1-afa6-0800200c9a66""']",True,True
+global.keywords,1,1,1,False,0.7857,"['""ATMOSPHERE > PRECIPITATION > PRECIPITATION RATE""']","['""ATMOSPHERE > PRECIPITATION > PRECIPITATION RATE""']",True,True
+global.keywords_vocabulary,1,1,1,False,0.7857,"['""NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0""']","['""NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0""']",True,True
+global.license,1,1,1,False,0.7857,"['""Unclassified data.  Access is restricted to approved users only.""']","['""Unclassified data.  Access is restricted to approved users only.""']",True,True
+global.naming_authority,1,1,1,False,0.7857,"['""gov.nesdis.noaa""']","['""gov.nesdis.noaa""']",True,True
+global.platform_ID,1,1,1,False,0.7857,"['""G19""']","['""G19""']",True,True
+global.processing_level,1,1,1,False,0.7857,"['""National Aeronautics and Space Administration (NASA) L2""']","['""National Aeronautics and Space Administration (NASA) L2""']",True,True
+global.production_data_source,1,1,1,False,0.7857,"['""Realtime""']","['""Realtime""']",True,True
+global.production_environment,1,1,1,False,0.7857,"['""OE""']","['""OE""']",True,True
+global.project,1,1,1,False,0.7857,"['""GOES""']","['""GOES""']",True,True
+global.scene_id,1,1,1,False,0.7857,"['""Full Disk""']","['""Full Disk""']",True,True
+global.standard_name_vocabulary,1,1,1,False,0.7857,"['""CF Standard Name Table (v35, 20 July 2016)""']","['""CF Standard Name Table (v35, 20 July 2016)""']",True,True
+global.summary,1,1,1,False,0.7857,"['""The Rainfall Rate - Quantitative Precipitation Estimate product consists of pixels containing the rainfall rate. This product is generated by establishing statistical relationships from matching the observed cloud top brightness temperatures with rainfall occurrence and rate as derived by microwave sensors using rainfall predictors based on brightness temperatures measured in ABI emissive bands at wavelengths of 6.17, 7.34, 8.44, 11.19, and 12.27 um. Product data is generated both day and night.""']","['""The Rainfall Rate - Quantitative Precipitation Estimate product consists of pixels containing the rainfall rate. This product is generated by establishing statistical relationships from matching the observed cloud top brightness temperatures with rainfall occurrence and rate as derived by microwave sensors using rainfall predictors based on brightness temperatures measured in ABI emissive bands at wavelengths of 6.17, 7.34, 8.44, 11.19, and 12.27 um. Product data is generated both day and night.""']",True,True
+global.timeline_id,1,1,1,False,0.7857,"['""ABI Mode 6""']","['""ABI Mode 6""']",True,True
+global.title,1,1,1,False,0.7857,"['""ABI L2 Rainfall Rate - Quantitative Precipitation Estimate""']","['""ABI L2 Rainfall Rate - Quantitative Precipitation Estimate""']",True,True
+var.DQF.attr._FillValue,1,1,1,False,0.7857,['255'],['255'],True,True
+var.DQF.attr.cell_methods,1,1,1,False,0.7857,"['""latitude: point retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point solar_zenith_angle: point t: point area: point""']","['""latitude: point retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point solar_zenith_angle: point t: point area: point""']",True,True
+var.DQF.attr.coordinates,1,1,1,False,0.7857,"['""latitude retrieval_local_zenith_angle quantitative_local_zenith_angle solar_zenith_angle t y x""']","['""latitude retrieval_local_zenith_angle quantitative_local_zenith_angle solar_zenith_angle t y x""']",True,True
+var.DQF.attr.flag_masks,1,1,1,False,0.7857,"['[1, 1, 2, 4, 8, 16, 32, 64]']","['[1, 1, 2, 4, 8, 16, 32, 64]']",True,True
+var.DQF.attr.flag_meanings,1,1,1,False,0.7857,"['""good_quality_qf bad_quality_qf degraded_due_to_LZA_or_latitude_threshold_exceeded_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_rate_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_rate_predictor_fails_validation_qf invalid_due_to_missing_retrieval_coefficients_qf""']","['""good_quality_qf bad_quality_qf degraded_due_to_LZA_or_latitude_threshold_exceeded_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_rate_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_rate_predictor_fails_validation_qf invalid_due_to_missing_retrieval_coefficients_qf""']",True,True
+var.DQF.attr.flag_values,1,1,1,False,0.7857,"['[0, 1, 2, 4, 8, 16, 32, 64]']","['[0, 1, 2, 4, 8, 16, 32, 64]']",True,True
+var.DQF.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.DQF.attr.long_name,1,1,1,False,0.7857,"['""ABI L2+ Rainfall Rate - Quantitative Precipitation Estimate Data Quality Flags""']","['""ABI L2+ Rainfall Rate - Quantitative Precipitation Estimate Data Quality Flags""']",True,True
+var.DQF.attr.number_of_qf_values,1,1,1,False,0.7857,['8'],['8'],True,True
+var.DQF.attr.standard_name,1,1,1,False,0.7857,"['""status_flag""']","['""status_flag""']",True,True
+var.DQF.attr.units,1,1,1,False,0.7857,"['""1""']","['""1""']",True,True
+var.DQF.attr.valid_range,1,1,1,False,0.7857,"['[0, 127]']","['[0, 127]']",True,True
+var.DQF.dtype,1,1,1,False,0.7857,['uint8'],['uint8'],True,True
+var.DQF.shape,1,1,1,False,0.7857,"['[5424, 5424]']","['[5424, 5424]']",True,True
+var.RRQPE.attr._FillValue,1,1,1,False,0.7857,['65535'],['65535'],True,True
+var.RRQPE.attr.add_offset,1,1,1,False,0.7857,['0.0'],['0.0'],True,True
+var.RRQPE.attr.ancillary_variables,1,1,1,False,0.7857,"['""DQF""']","['""DQF""']",True,True
+var.RRQPE.attr.cell_methods,1,1,1,False,0.7857,"['""latitude: point (good quality pixel produced) retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: sum (good quality pixel produced) solar_zenith_angle: sum (good quality pixel produced) t: point area: point""']","['""latitude: point (good quality pixel produced) retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: sum (good quality pixel produced) solar_zenith_angle: sum (good quality pixel produced) t: point area: point""']",True,True
+var.RRQPE.attr.coordinates,1,1,1,False,0.7857,"['""latitude retrieval_local_zenith_angle quantitative_local_zenith_angle solar_zenith_angle t y x""']","['""latitude retrieval_local_zenith_angle quantitative_local_zenith_angle solar_zenith_angle t y x""']",True,True
+var.RRQPE.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.RRQPE.attr.long_name,1,1,1,False,0.7857,"['""ABI L2+ Rainfall Rate - Quantitative Precipitation Estimate""']","['""ABI L2+ Rainfall Rate - Quantitative Precipitation Estimate""']",True,True
+var.RRQPE.attr.resolution,1,1,1,False,0.7857,"['""y: 0.000056 rad x: 0.000056 rad""']","['""y: 0.000056 rad x: 0.000056 rad""']",True,True
+var.RRQPE.attr.scale_factor,1,1,1,False,0.7857,['0.0015260200016200542'],['0.0015260200016200542'],True,True
+var.RRQPE.attr.standard_name,1,1,1,False,0.7857,"['""rainfall_rate""']","['""rainfall_rate""']",True,True
+var.RRQPE.attr.units,1,1,1,False,0.7857,"['""mm h-1""']","['""mm h-1""']",True,True
+var.RRQPE.attr.valid_range,1,1,1,False,0.7857,"['[0, 65530]']","['[0, 65530]']",True,True
+var.RRQPE.dtype,1,1,1,False,0.7857,['uint16'],['uint16'],True,True
+var.RRQPE.shape,1,1,1,False,0.7857,"['[5424, 5424]']","['[5424, 5424]']",True,True
+var.accounted_rainfall_rate.attr.bounds,1,1,1,False,0.7857,"['""accounted_rainfall_rate_bounds""']","['""accounted_rainfall_rate_bounds""']",True,True
+var.accounted_rainfall_rate.attr.long_name,1,1,1,False,0.7857,"['""threshold rainfall rate for including pixel in image statistics""']","['""threshold rainfall rate for including pixel in image statistics""']",True,True
+var.accounted_rainfall_rate.attr.standard_name,1,1,1,False,0.7857,"['""rainfall_rate""']","['""rainfall_rate""']",True,True
+var.accounted_rainfall_rate.attr.units,1,1,1,False,0.7857,"['""mm h-1""']","['""mm h-1""']",True,True
+var.accounted_rainfall_rate.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.accounted_rainfall_rate.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.accounted_rainfall_rate.value,1,1,1,False,0.7857,['1.0'],['1.0'],True,True
+var.accounted_rainfall_rate_bounds.attr.long_name,1,1,1,False,0.7857,"['""rainfall rate range for including pixel in image statistics""']","['""rainfall rate range for including pixel in image statistics""']",True,True
+var.accounted_rainfall_rate_bounds.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.accounted_rainfall_rate_bounds.shape,1,1,1,False,0.7857,['[2]'],['[2]'],True,True
+var.algorithm_dynamic_input_data_container.attr.long_name,1,1,1,False,0.7857,"['""container for filenames of dynamic algorithm input data""']","['""container for filenames of dynamic algorithm input data""']",True,True
+var.algorithm_dynamic_input_data_container.dtype,1,1,1,False,0.7857,['int32'],['int32'],True,True
+var.algorithm_dynamic_input_data_container.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.algorithm_product_version_container.attr.algorithm_version,1,1,1,False,0.7857,"['""OR_ABI-L2-ALG-RRQPE_v01r00.zip""']","['""OR_ABI-L2-ALG-RRQPE_v01r00.zip""']",True,True
+var.algorithm_product_version_container.attr.long_name,1,1,1,False,0.7857,"['""container for algorithm package filename and product version""']","['""container for algorithm package filename and product version""']",True,True
+var.algorithm_product_version_container.attr.product_version,1,1,1,False,0.7857,"['""v01r00""']","['""v01r00""']",True,True
+var.algorithm_product_version_container.dtype,1,1,1,False,0.7857,['int32'],['int32'],True,True
+var.algorithm_product_version_container.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.geospatial_lat_lon_extent.attr.geospatial_lat_center,1,1,1,False,0.7857,['0.0'],['0.0'],True,True
+var.geospatial_lat_lon_extent.attr.geospatial_lat_nadir,1,1,1,False,0.7857,['0.0'],['0.0'],True,True
+var.geospatial_lat_lon_extent.attr.geospatial_lat_units,1,1,1,False,0.7857,"['""degrees_north""']","['""degrees_north""']",True,True
+var.geospatial_lat_lon_extent.attr.geospatial_lon_units,1,1,1,False,0.7857,"['""degrees_east""']","['""degrees_east""']",True,True
+var.geospatial_lat_lon_extent.attr.geospatial_northbound_latitude,1,1,1,False,0.7857,['81.32820129394531'],['81.32820129394531'],True,True
+var.geospatial_lat_lon_extent.attr.geospatial_southbound_latitude,1,1,1,False,0.7857,['-81.32820129394531'],['-81.32820129394531'],True,True
+var.geospatial_lat_lon_extent.attr.long_name,1,1,1,False,0.7857,"['""geospatial latitude and longitude references""']","['""geospatial latitude and longitude references""']",True,True
+var.geospatial_lat_lon_extent.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.geospatial_lat_lon_extent.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.goes_imager_projection.attr.grid_mapping_name,1,1,1,False,0.7857,"['""geostationary""']","['""geostationary""']",True,True
+var.goes_imager_projection.attr.inverse_flattening,1,1,1,False,0.7857,['298.2572221'],['298.2572221'],True,True
+var.goes_imager_projection.attr.latitude_of_projection_origin,1,1,1,False,0.7857,['0.0'],['0.0'],True,True
+var.goes_imager_projection.attr.long_name,1,1,1,False,0.7857,"['""GOES-R ABI fixed grid projection""']","['""GOES-R ABI fixed grid projection""']",True,True
+var.goes_imager_projection.attr.perspective_point_height,1,1,1,False,0.7857,['35786023.0'],['35786023.0'],True,True
+var.goes_imager_projection.attr.semi_major_axis,1,1,1,False,0.7857,['6378137.0'],['6378137.0'],True,True
+var.goes_imager_projection.attr.semi_minor_axis,1,1,1,False,0.7857,['6356752.31414'],['6356752.31414'],True,True
+var.goes_imager_projection.attr.sweep_angle_axis,1,1,1,False,0.7857,"['""x""']","['""x""']",True,True
+var.goes_imager_projection.dtype,1,1,1,False,0.7857,['int32'],['int32'],True,True
+var.goes_imager_projection.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.latitude.attr.bounds,1,1,1,False,0.7857,"['""latitude_bounds""']","['""latitude_bounds""']",True,True
+var.latitude.attr.long_name,1,1,1,False,0.7857,"['""threshold latitude for good quality rainfall rate QPE data production""']","['""threshold latitude for good quality rainfall rate QPE data production""']",True,True
+var.latitude.attr.standard_name,1,1,1,False,0.7857,"['""latitude""']","['""latitude""']",True,True
+var.latitude.attr.units,1,1,1,False,0.7857,"['""degrees_north""']","['""degrees_north""']",True,True
+var.latitude.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.latitude.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.latitude.value,1,1,1,False,0.7857,['60.0'],['60.0'],True,True
+var.latitude_bounds.attr.long_name,1,1,1,False,0.7857,"['""latitude range where good quality rainfall rate QPE data is produced""']","['""latitude range where good quality rainfall rate QPE data is produced""']",True,True
+var.latitude_bounds.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.latitude_bounds.shape,1,1,1,False,0.7857,['[2]'],['[2]'],True,True
+var.maximum_rainfall_rate.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.maximum_rainfall_rate.attr.cell_methods,1,1,1,False,0.7857,"['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where rain""']","['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where rain""']",True,True
+var.maximum_rainfall_rate.attr.coordinates,1,1,1,False,0.7857,"['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']","['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']",True,True
+var.maximum_rainfall_rate.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.maximum_rainfall_rate.attr.long_name,1,1,1,False,0.7857,"['""maximum rainfall rate""']","['""maximum rainfall rate""']",True,True
+var.maximum_rainfall_rate.attr.standard_name,1,1,1,False,0.7857,"['""rainfall_rate""']","['""rainfall_rate""']",True,True
+var.maximum_rainfall_rate.attr.units,1,1,1,False,0.7857,"['""mm h-1""']","['""mm h-1""']",True,True
+var.maximum_rainfall_rate.attr.valid_range,1,1,1,False,0.7857,"['[1.0, 100.0]']","['[1.0, 100.0]']",True,True
+var.maximum_rainfall_rate.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.maximum_rainfall_rate.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.mean_rainfall_rate.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.mean_rainfall_rate.attr.cell_methods,1,1,1,False,0.7857,"['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where rain""']","['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where rain""']",True,True
+var.mean_rainfall_rate.attr.coordinates,1,1,1,False,0.7857,"['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']","['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']",True,True
+var.mean_rainfall_rate.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.mean_rainfall_rate.attr.long_name,1,1,1,False,0.7857,"['""mean rainfall rate""']","['""mean rainfall rate""']",True,True
+var.mean_rainfall_rate.attr.standard_name,1,1,1,False,0.7857,"['""rainfall_rate""']","['""rainfall_rate""']",True,True
+var.mean_rainfall_rate.attr.units,1,1,1,False,0.7857,"['""mm h-1""']","['""mm h-1""']",True,True
+var.mean_rainfall_rate.attr.valid_range,1,1,1,False,0.7857,"['[1.0, 100.0]']","['[1.0, 100.0]']",True,True
+var.mean_rainfall_rate.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.mean_rainfall_rate.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.minimum_rainfall_rate.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.minimum_rainfall_rate.attr.cell_methods,1,1,1,False,0.7857,"['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where rain""']","['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where rain""']",True,True
+var.minimum_rainfall_rate.attr.coordinates,1,1,1,False,0.7857,"['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']","['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']",True,True
+var.minimum_rainfall_rate.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.minimum_rainfall_rate.attr.long_name,1,1,1,False,0.7857,"['""minimum rainfall rate""']","['""minimum rainfall rate""']",True,True
+var.minimum_rainfall_rate.attr.standard_name,1,1,1,False,0.7857,"['""rainfall_rate""']","['""rainfall_rate""']",True,True
+var.minimum_rainfall_rate.attr.units,1,1,1,False,0.7857,"['""mm h-1""']","['""mm h-1""']",True,True
+var.minimum_rainfall_rate.attr.valid_range,1,1,1,False,0.7857,"['[1.0, 100.0]']","['[1.0, 100.0]']",True,True
+var.minimum_rainfall_rate.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.minimum_rainfall_rate.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.nominal_satellite_height.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.nominal_satellite_height.attr.long_name,1,1,1,False,0.7857,"['""nominal satellite height above GRS 80 ellipsoid (platform altitude)""']","['""nominal satellite height above GRS 80 ellipsoid (platform altitude)""']",True,True
+var.nominal_satellite_height.attr.standard_name,1,1,1,False,0.7857,"['""height_above_reference_ellipsoid""']","['""height_above_reference_ellipsoid""']",True,True
+var.nominal_satellite_height.attr.units,1,1,1,False,0.7857,"['""km""']","['""km""']",True,True
+var.nominal_satellite_height.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.nominal_satellite_height.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.nominal_satellite_height.value,1,1,1,False,0.7857,['35786.0234375'],['35786.0234375'],True,True
+var.nominal_satellite_subpoint_lat.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.nominal_satellite_subpoint_lat.attr.long_name,1,1,1,False,0.7857,"['""nominal satellite subpoint latitude (platform latitude)""']","['""nominal satellite subpoint latitude (platform latitude)""']",True,True
+var.nominal_satellite_subpoint_lat.attr.standard_name,1,1,1,False,0.7857,"['""latitude""']","['""latitude""']",True,True
+var.nominal_satellite_subpoint_lat.attr.units,1,1,1,False,0.7857,"['""degrees_north""']","['""degrees_north""']",True,True
+var.nominal_satellite_subpoint_lat.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.nominal_satellite_subpoint_lat.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.nominal_satellite_subpoint_lat.value,1,1,1,False,0.7857,['0.0'],['0.0'],True,True
+var.nominal_satellite_subpoint_lon.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.nominal_satellite_subpoint_lon.attr.long_name,1,1,1,False,0.7857,"['""nominal satellite subpoint longitude (platform longitude)""']","['""nominal satellite subpoint longitude (platform longitude)""']",True,True
+var.nominal_satellite_subpoint_lon.attr.standard_name,1,1,1,False,0.7857,"['""longitude""']","['""longitude""']",True,True
+var.nominal_satellite_subpoint_lon.attr.units,1,1,1,False,0.7857,"['""degrees_east""']","['""degrees_east""']",True,True
+var.nominal_satellite_subpoint_lon.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.nominal_satellite_subpoint_lon.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.percent_uncorrectable_GRB_errors.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.percent_uncorrectable_GRB_errors.attr.cell_methods,1,1,1,False,0.7857,"['""t: sum area: sum (uncorrectable GRB errors only)""']","['""t: sum area: sum (uncorrectable GRB errors only)""']",True,True
+var.percent_uncorrectable_GRB_errors.attr.coordinates,1,1,1,False,0.7857,"['""t y_image x_image""']","['""t y_image x_image""']",True,True
+var.percent_uncorrectable_GRB_errors.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.percent_uncorrectable_GRB_errors.attr.long_name,1,1,1,False,0.7857,"['""percent data lost due to uncorrectable GRB errors""']","['""percent data lost due to uncorrectable GRB errors""']",True,True
+var.percent_uncorrectable_GRB_errors.attr.units,1,1,1,False,0.7857,"['""percent""']","['""percent""']",True,True
+var.percent_uncorrectable_GRB_errors.attr.valid_range,1,1,1,False,0.7857,"['[0.0, 1.0]']","['[0.0, 1.0]']",True,True
+var.percent_uncorrectable_GRB_errors.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.percent_uncorrectable_GRB_errors.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.percent_uncorrectable_GRB_errors.value,1,1,1,False,0.7857,['0.0'],['0.0'],True,True
+var.percent_uncorrectable_L0_errors.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.percent_uncorrectable_L0_errors.attr.cell_methods,1,1,1,False,0.7857,"['""t: sum area: sum (uncorrectable L0 errors only)""']","['""t: sum area: sum (uncorrectable L0 errors only)""']",True,True
+var.percent_uncorrectable_L0_errors.attr.coordinates,1,1,1,False,0.7857,"['""t y_image x_image""']","['""t y_image x_image""']",True,True
+var.percent_uncorrectable_L0_errors.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.percent_uncorrectable_L0_errors.attr.long_name,1,1,1,False,0.7857,"['""percent data lost due to uncorrectable L0 errors""']","['""percent data lost due to uncorrectable L0 errors""']",True,True
+var.percent_uncorrectable_L0_errors.attr.units,1,1,1,False,0.7857,"['""percent""']","['""percent""']",True,True
+var.percent_uncorrectable_L0_errors.attr.valid_range,1,1,1,False,0.7857,"['[0.0, 1.0]']","['[0.0, 1.0]']",True,True
+var.percent_uncorrectable_L0_errors.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.percent_uncorrectable_L0_errors.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.percent_uncorrectable_L0_errors.value,1,1,1,False,0.7857,['0.0'],['0.0'],True,True
+var.processing_parm_version_container.attr.L2_processing_parm_version,1,1,1,False,0.7857,"['""OR_ABI-L2-PARM-RRQPE_v01r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip""']","['""OR_ABI-L2-PARM-RRQPE_v01r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip""']",True,True
+var.processing_parm_version_container.attr.long_name,1,1,1,False,0.7857,"['""container for processing parameter filenames""']","['""container for processing parameter filenames""']",True,True
+var.processing_parm_version_container.dtype,1,1,1,False,0.7857,['int32'],['int32'],True,True
+var.processing_parm_version_container.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.quantitative_local_zenith_angle.attr.bounds,1,1,1,False,0.7857,"['""quantitative_local_zenith_angle_bounds""']","['""quantitative_local_zenith_angle_bounds""']",True,True
+var.quantitative_local_zenith_angle.attr.long_name,1,1,1,False,0.7857,"['""threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality rainfall rate QPE data production""']","['""threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality rainfall rate QPE data production""']",True,True
+var.quantitative_local_zenith_angle.attr.standard_name,1,1,1,False,0.7857,"['""platform_zenith_angle""']","['""platform_zenith_angle""']",True,True
+var.quantitative_local_zenith_angle.attr.units,1,1,1,False,0.7857,"['""degree""']","['""degree""']",True,True
+var.quantitative_local_zenith_angle.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.quantitative_local_zenith_angle.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.quantitative_local_zenith_angle.value,1,1,1,False,0.7857,['70.0'],['70.0'],True,True
+var.quantitative_local_zenith_angle_bounds.attr.long_name,1,1,1,False,0.7857,"['""local zenith angle degree range where good quality rainfall rate QPE data is produced""']","['""local zenith angle degree range where good quality rainfall rate QPE data is produced""']",True,True
+var.quantitative_local_zenith_angle_bounds.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.quantitative_local_zenith_angle_bounds.shape,1,1,1,False,0.7857,['[2]'],['[2]'],True,True
+var.rainfall_rate_outlier_pixel_count.attr._FillValue,1,1,1,False,0.7857,['-1'],['-1'],True,True
+var.rainfall_rate_outlier_pixel_count.attr.cell_methods,1,1,1,False,0.7857,"['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where rain""']","['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where rain""']",True,True
+var.rainfall_rate_outlier_pixel_count.attr.coordinates,1,1,1,False,0.7857,"['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']","['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']",True,True
+var.rainfall_rate_outlier_pixel_count.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.rainfall_rate_outlier_pixel_count.attr.long_name,1,1,1,False,0.7857,"['""number of rainfall rate pixels whose value is outside valid measurement range""']","['""number of rainfall rate pixels whose value is outside valid measurement range""']",True,True
+var.rainfall_rate_outlier_pixel_count.attr.units,1,1,1,False,0.7857,"['""count""']","['""count""']",True,True
+var.rainfall_rate_outlier_pixel_count.dtype,1,1,1,False,0.7857,['int32'],['int32'],True,True
+var.rainfall_rate_outlier_pixel_count.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.retrieval_local_zenith_angle.attr.bounds,1,1,1,False,0.7857,"['""retrieval_local_zenith_angle_bounds""']","['""retrieval_local_zenith_angle_bounds""']",True,True
+var.retrieval_local_zenith_angle.attr.long_name,1,1,1,False,0.7857,"['""threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality rainfall rate QPE data production""']","['""threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality rainfall rate QPE data production""']",True,True
+var.retrieval_local_zenith_angle.attr.standard_name,1,1,1,False,0.7857,"['""platform_zenith_angle""']","['""platform_zenith_angle""']",True,True
+var.retrieval_local_zenith_angle.attr.units,1,1,1,False,0.7857,"['""degree""']","['""degree""']",True,True
+var.retrieval_local_zenith_angle.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.retrieval_local_zenith_angle.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.retrieval_local_zenith_angle.value,1,1,1,False,0.7857,['90.0'],['90.0'],True,True
+var.retrieval_local_zenith_angle_bounds.attr.long_name,1,1,1,False,0.7857,"['""local zenith angle degree range where good or degraded quality rainfall rate QPE data is produced""']","['""local zenith angle degree range where good or degraded quality rainfall rate QPE data is produced""']",True,True
+var.retrieval_local_zenith_angle_bounds.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.retrieval_local_zenith_angle_bounds.shape,1,1,1,False,0.7857,['[2]'],['[2]'],True,True
+var.solar_zenith_angle.attr.bounds,1,1,1,False,0.7857,"['""solar_zenith_angle_bounds""']","['""solar_zenith_angle_bounds""']",True,True
+var.solar_zenith_angle.attr.long_name,1,1,1,False,0.7857,"['""threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality rainfall rate QPE data production""']","['""threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality rainfall rate QPE data production""']",True,True
+var.solar_zenith_angle.attr.standard_name,1,1,1,False,0.7857,"['""solar_zenith_angle""']","['""solar_zenith_angle""']",True,True
+var.solar_zenith_angle.attr.units,1,1,1,False,0.7857,"['""degree""']","['""degree""']",True,True
+var.solar_zenith_angle.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.solar_zenith_angle.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.solar_zenith_angle.value,1,1,1,False,0.7857,['180.0'],['180.0'],True,True
+var.solar_zenith_angle_bounds.attr.long_name,1,1,1,False,0.7857,"['""solar zenith angle degree range where good quality rainfall rate QPE data is produced""']","['""solar zenith angle degree range where good quality rainfall rate QPE data is produced""']",True,True
+var.solar_zenith_angle_bounds.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.solar_zenith_angle_bounds.shape,1,1,1,False,0.7857,['[2]'],['[2]'],True,True
+var.standard_deviation_rainfall_rate.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.standard_deviation_rainfall_rate.attr.cell_methods,1,1,1,False,0.7857,"['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where rain""']","['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where rain""']",True,True
+var.standard_deviation_rainfall_rate.attr.coordinates,1,1,1,False,0.7857,"['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']","['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']",True,True
+var.standard_deviation_rainfall_rate.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.standard_deviation_rainfall_rate.attr.long_name,1,1,1,False,0.7857,"['""standard deviation of rainfall rate values""']","['""standard deviation of rainfall rate values""']",True,True
+var.standard_deviation_rainfall_rate.attr.standard_name,1,1,1,False,0.7857,"['""rainfall_rate""']","['""rainfall_rate""']",True,True
+var.standard_deviation_rainfall_rate.attr.units,1,1,1,False,0.7857,"['""mm h-1""']","['""mm h-1""']",True,True
+var.standard_deviation_rainfall_rate.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.standard_deviation_rainfall_rate.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.t.attr.axis,1,1,1,False,0.7857,"['""T""']","['""T""']",True,True
+var.t.attr.bounds,1,1,1,False,0.7857,"['""time_bounds""']","['""time_bounds""']",True,True
+var.t.attr.long_name,1,1,1,False,0.7857,"['""J2000 epoch mid-point between the start and end image scan in seconds""']","['""J2000 epoch mid-point between the start and end image scan in seconds""']",True,True
+var.t.attr.standard_name,1,1,1,False,0.7857,"['""time""']","['""time""']",True,True
+var.t.attr.units,1,1,1,False,0.7857,"['""seconds since 2000-01-01 12:00:00""']","['""seconds since 2000-01-01 12:00:00""']",True,True
+var.t.dtype,1,1,1,False,0.7857,['float64'],['float64'],True,True
+var.t.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.time_bounds.attr.long_name,1,1,1,False,0.7857,"['""Scan start and end times in seconds since epoch (2000-01-01 12:00:00)""']","['""Scan start and end times in seconds since epoch (2000-01-01 12:00:00)""']",True,True
+var.time_bounds.dtype,1,1,1,False,0.7857,['float64'],['float64'],True,True
+var.time_bounds.shape,1,1,1,False,0.7857,['[2]'],['[2]'],True,True
+var.total_pixels_with_rain.attr._FillValue,1,1,1,False,0.7857,['-1'],['-1'],True,True
+var.total_pixels_with_rain.attr.cell_methods,1,1,1,False,0.7857,"['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain""']","['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain""']",True,True
+var.total_pixels_with_rain.attr.coordinates,1,1,1,False,0.7857,"['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']","['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']",True,True
+var.total_pixels_with_rain.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.total_pixels_with_rain.attr.long_name,1,1,1,False,0.7857,"['""number of good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)""']","['""number of good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)""']",True,True
+var.total_pixels_with_rain.attr.units,1,1,1,False,0.7857,"['""count""']","['""count""']",True,True
+var.total_pixels_with_rain.dtype,1,1,1,False,0.7857,['int32'],['int32'],True,True
+var.total_pixels_with_rain.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.total_pixels_with_successful_retrieval.attr._FillValue,1,1,1,False,0.7857,['-1'],['-1'],True,True
+var.total_pixels_with_successful_retrieval.attr.cell_methods,1,1,1,False,0.7857,"['""latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only)""']","['""latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only)""']",True,True
+var.total_pixels_with_successful_retrieval.attr.coordinates,1,1,1,False,0.7857,"['""latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']","['""latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']",True,True
+var.total_pixels_with_successful_retrieval.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.total_pixels_with_successful_retrieval.attr.long_name,1,1,1,False,0.7857,"['""number of good rainfall rate algorithm retrievals""']","['""number of good rainfall rate algorithm retrievals""']",True,True
+var.total_pixels_with_successful_retrieval.attr.units,1,1,1,False,0.7857,"['""count""']","['""count""']",True,True
+var.total_pixels_with_successful_retrieval.dtype,1,1,1,False,0.7857,['int32'],['int32'],True,True
+var.total_pixels_with_successful_retrieval.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.total_rain_volume.attr._FillValue,1,1,1,False,0.7857,['-999.0'],['-999.0'],True,True
+var.total_rain_volume.attr.cell_methods,1,1,1,False,0.7857,"['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain""']","['""accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain""']",True,True
+var.total_rain_volume.attr.coordinates,1,1,1,False,0.7857,"['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']","['""accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image""']",True,True
+var.total_rain_volume.attr.grid_mapping,1,1,1,False,0.7857,"['""goes_imager_projection""']","['""goes_imager_projection""']",True,True
+var.total_rain_volume.attr.long_name,1,1,1,False,0.7857,"['""sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)""']","['""sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)""']",True,True
+var.total_rain_volume.attr.units,1,1,1,False,0.7857,"['""mm h-1""']","['""mm h-1""']",True,True
+var.total_rain_volume.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.total_rain_volume.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.x.attr.add_offset,1,1,1,False,0.7857,['-0.15184399485588074'],['-0.15184399485588074'],True,True
+var.x.attr.axis,1,1,1,False,0.7857,"['""X""']","['""X""']",True,True
+var.x.attr.long_name,1,1,1,False,0.7857,"['""GOES fixed grid projection x-coordinate""']","['""GOES fixed grid projection x-coordinate""']",True,True
+var.x.attr.scale_factor,1,1,1,False,0.7857,['5.6000000768108293e-05'],['5.6000000768108293e-05'],True,True
+var.x.attr.standard_name,1,1,1,False,0.7857,"['""projection_x_coordinate""']","['""projection_x_coordinate""']",True,True
+var.x.attr.units,1,1,1,False,0.7857,"['""rad""']","['""rad""']",True,True
+var.x.dtype,1,1,1,False,0.7857,['int16'],['int16'],True,True
+var.x.shape,1,1,1,False,0.7857,['[5424]'],['[5424]'],True,True
+var.x_image.attr.axis,1,1,1,False,0.7857,"['""X""']","['""X""']",True,True
+var.x_image.attr.long_name,1,1,1,False,0.7857,"['""GOES-R fixed grid projection x-coordinate center of image""']","['""GOES-R fixed grid projection x-coordinate center of image""']",True,True
+var.x_image.attr.standard_name,1,1,1,False,0.7857,"['""projection_x_coordinate""']","['""projection_x_coordinate""']",True,True
+var.x_image.attr.units,1,1,1,False,0.7857,"['""rad""']","['""rad""']",True,True
+var.x_image.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.x_image.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.x_image.value,1,1,1,False,0.7857,['0.0'],['0.0'],True,True
+var.x_image_bounds.attr.long_name,1,1,1,False,0.7857,"['""GOES-R fixed grid projection x-coordinate west/east extent of image""']","['""GOES-R fixed grid projection x-coordinate west/east extent of image""']",True,True
+var.x_image_bounds.attr.units,1,1,1,False,0.7857,"['""rad""']","['""rad""']",True,True
+var.x_image_bounds.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.x_image_bounds.shape,1,1,1,False,0.7857,['[2]'],['[2]'],True,True
+var.y.attr.add_offset,1,1,1,False,0.7857,['0.15184399485588074'],['0.15184399485588074'],True,True
+var.y.attr.axis,1,1,1,False,0.7857,"['""Y""']","['""Y""']",True,True
+var.y.attr.long_name,1,1,1,False,0.7857,"['""GOES fixed grid projection y-coordinate""']","['""GOES fixed grid projection y-coordinate""']",True,True
+var.y.attr.scale_factor,1,1,1,False,0.7857,['-5.6000000768108293e-05'],['-5.6000000768108293e-05'],True,True
+var.y.attr.standard_name,1,1,1,False,0.7857,"['""projection_y_coordinate""']","['""projection_y_coordinate""']",True,True
+var.y.attr.units,1,1,1,False,0.7857,"['""rad""']","['""rad""']",True,True
+var.y.dtype,1,1,1,False,0.7857,['int16'],['int16'],True,True
+var.y.shape,1,1,1,False,0.7857,['[5424]'],['[5424]'],True,True
+var.y_image.attr.axis,1,1,1,False,0.7857,"['""Y""']","['""Y""']",True,True
+var.y_image.attr.long_name,1,1,1,False,0.7857,"['""GOES-R fixed grid projection y-coordinate center of image""']","['""GOES-R fixed grid projection y-coordinate center of image""']",True,True
+var.y_image.attr.standard_name,1,1,1,False,0.7857,"['""projection_y_coordinate""']","['""projection_y_coordinate""']",True,True
+var.y_image.attr.units,1,1,1,False,0.7857,"['""rad""']","['""rad""']",True,True
+var.y_image.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.y_image.shape,1,1,1,False,0.7857,['[]'],['[]'],True,True
+var.y_image.value,1,1,1,False,0.7857,['0.0'],['0.0'],True,True
+var.y_image_bounds.attr.long_name,1,1,1,False,0.7857,"['""GOES-R fixed grid projection y-coordinate north/south extent of image""']","['""GOES-R fixed grid projection y-coordinate north/south extent of image""']",True,True
+var.y_image_bounds.attr.units,1,1,1,False,0.7857,"['""rad""']","['""rad""']",True,True
+var.y_image_bounds.dtype,1,1,1,False,0.7857,['float32'],['float32'],True,True
+var.y_image_bounds.shape,1,1,1,False,0.7857,['[2]'],['[2]'],True,True
+var_names,1,1,1,False,0.7857,"['[""DQF"", ""RRQPE"", ""accounted_rainfall_rate"", ""accounted_rainfall_rate_bounds"", ""algorithm_dynamic_input_data_container"", ""algorithm_product_version_container"", ""geospatial_lat_lon_extent"", ""goes_imager_projection"", ""latitude"", ""latitude_bounds"", ""maximum_rainfall_rate"", ""mean_rainfall_rate"", ""minimum_rainfall_rate"", ""nominal_satellite_height"", ""nominal_satellite_subpoint_lat"", ""nominal_satellite_subpoint_lon"", ""percent_uncorrectable_GRB_errors"", ""percent_uncorrectable_L0_errors"", ""processing_parm_version_container"", ""quantitative_local_zenith_angle"", ""quantitative_local_zenith_angle_bounds"", ""rainfall_rate_outlier_pixel_count"", ""retrieval_local_zenith_angle"", ""retrieval_local_zenith_angle_bounds"", ""solar_zenith_angle"", ""solar_zenith_angle_bounds"", ""standard_deviation_rainfall_rate"", ""t"", ""time_bounds"", ""total_pixels_with_rain"", ""total_pixels_with_successful_retrieval"", ""total_rain_volume"", ""x"", ""x_image"", ""x_image_bounds"", ""y"", ""y_image"", ""y_image_bounds""]']","['[""DQF"", ""RRQPE"", ""accounted_rainfall_rate"", ""accounted_rainfall_rate_bounds"", ""algorithm_dynamic_input_data_container"", ""algorithm_product_version_container"", ""geospatial_lat_lon_extent"", ""goes_imager_projection"", ""latitude"", ""latitude_bounds"", ""maximum_rainfall_rate"", ""mean_rainfall_rate"", ""minimum_rainfall_rate"", ""nominal_satellite_height"", ""nominal_satellite_subpoint_lat"", ""nominal_satellite_subpoint_lon"", ""percent_uncorrectable_GRB_errors"", ""percent_uncorrectable_L0_errors"", ""processing_parm_version_container"", ""quantitative_local_zenith_angle"", ""quantitative_local_zenith_angle_bounds"", ""rainfall_rate_outlier_pixel_count"", ""retrieval_local_zenith_angle"", ""retrieval_local_zenith_angle_bounds"", ""solar_zenith_angle"", ""solar_zenith_angle_bounds"", ""standard_deviation_rainfall_rate"", ""t"", ""time_bounds"", ""total_pixels_with_rain"", ""total_pixels_with_successful_retrieval"", ""total_rain_volume"", ""x"", ""x_image"", ""x_image_bounds"", ""y"", ""y_image"", ""y_image_bounds""]']",True,True
+global.production_site,2,1,2,False,0.7857,"['""NSOF""']","['""GCCS""', '""NSOF""']",True,False
+var.algorithm_dynamic_input_data_container.value,2,1,2,False,0.7857,['-2147483647'],"['-2147483647', '0']",True,False
+var.algorithm_product_version_container.value,2,1,2,False,0.7857,['-2147483647'],"['-2147483647', '0']",True,False
+var.geospatial_lat_lon_extent.value,2,1,2,False,0.7857,['9.969209968386869e+36'],"['0.0', '9.969209968386869e+36']",True,False
+var.goes_imager_projection.value,2,1,2,False,0.7857,['-2147483647'],"['-2147483647', '0']",True,False
+var.processing_parm_version_container.value,2,1,2,False,0.7857,['-2147483647'],"['-2147483647', '0']",True,False
+global.production_cluster,3,1,3,False,0.7857,['<ABSENT>'],"['""L2 Blue""', '""L2 Green""', '<ABSENT>']",True,False

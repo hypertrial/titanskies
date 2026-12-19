@@ -1,0 +1,124 @@
+starting budget MB 0.0 phase deep
+budget start 0
+MISS ACM 2025/090/12
+MISS ACM 2025/090/18
+OK ACM 2025/120/12 418424 cumMB 0.46
+OK ACM 2025/120/18 412951 cumMB 0.92
+OK ACM 2026/300/12 505002 cumMB 1.47
+OK ACM 2026/300/18 332216 cumMB 1.85
+OK ACM 2026/320/12 535471 cumMB 2.43
+OK ACM 2026/320/18 375146 cumMB 2.85
+OK ACM 2026/340/12 410010 cumMB 3.31
+OK ACM 2026/340/18 267568 cumMB 3.62
+OK ACM 2025/141/16 297010 cumMB 3.97
+OK ACM 2025/141/18 304436 cumMB 4.32
+MISS ACHA 2025/090/12
+MISS ACHA 2025/090/18
+ERR ACHA 2025/120/12 float() argument must be a string or a real number, not 'list'
+ERR ACHA 2025/120/18 float() argument must be a string or a real number, not 'list'
+ERR ACHA 2026/300/12 float() argument must be a string or a real number, not 'list'
+ERR ACHA 2026/300/18 float() argument must be a string or a real number, not 'list'
+ERR ACHA 2026/320/12 float() argument must be a string or a real number, not 'list'
+ERR ACHA 2026/320/18 float() argument must be a string or a real number, not 'list'
+ERR ACHA 2026/340/12 float() argument must be a string or a real number, not 'list'
+ERR ACHA 2026/340/18 float() argument must be a string or a real number, not 'list'
+ERR ACHA 2025/141/16 float() argument must be a string or a real number, not 'list'
+ERR ACHA 2025/141/18 float() argument must be a string or a real number, not 'list'
+MISS ACHA2KM 2025/090/12
+MISS ACHA2KM 2025/090/18
+ERR ACHA2KM 2025/120/12 float() argument must be a string or a real number, not 'list'
+ERR ACHA2KM 2025/120/18 float() argument must be a string or a real number, not 'list'
+ERR ACHA2KM 2026/300/12 float() argument must be a string or a real number, not 'list'
+ERR ACHA2KM 2026/300/18 float() argument must be a string or a real number, not 'list'
+ERR ACHA2KM 2026/320/12 float() argument must be a string or a real number, not 'list'
+ERR ACHA2KM 2026/320/18 float() argument must be a string or a real number, not 'list'
+ERR ACHA2KM 2026/340/12 float() argument must be a string or a real number, not 'list'
+ERR ACHA2KM 2026/340/18 float() argument must be a string or a real number, not 'list'
+ERR ACHA2KM 2025/141/16 float() argument must be a string or a real number, not 'list'
+ERR ACHA2KM 2025/141/18 float() argument must be a string or a real number, not 'list'
+MISS ACHT 2025/090/12
+MISS ACHT 2025/090/18
+OK ACHT 2025/120/12 360990 cumMB 11.15
+OK ACHT 2025/120/18 291627 cumMB 11.49
+OK ACHT 2026/300/12 252267 cumMB 11.79
+OK ACHT 2026/300/18 249385 cumMB 12.08
+OK ACHT 2026/320/12 364480 cumMB 12.49
+OK ACHT 2026/320/18 346047 cumMB 12.88
+OK ACHT 2026/340/12 466481 cumMB 13.4
+OK ACHT 2026/340/18 471985 cumMB 13.91
+OK ACHT 2025/141/16 448457 cumMB 14.41
+OK ACHT 2025/141/18 431520 cumMB 14.89
+MISS ACHP2KM 2025/090/12
+MISS ACHP2KM 2025/090/18
+ERR ACHP2KM 2025/120/12 float() argument must be a string or a real number, not 'list'
+ERR ACHP2KM 2025/120/18 float() argument must be a string or a real number, not 'list'
+ERR ACHP2KM 2026/300/12 float() argument must be a string or a real number, not 'list'
+ERR ACHP2KM 2026/300/18 float() argument must be a string or a real number, not 'list'
+ERR ACHP2KM 2026/320/12 float() argument must be a string or a real number, not 'list'
+ERR ACHP2KM 2026/320/18 float() argument must be a string or a real number, not 'list'
+ERR ACHP2KM 2026/340/12 float() argument must be a string or a real number, not 'list'
+ERR ACHP2KM 2026/340/18 float() argument must be a string or a real number, not 'list'
+ERR ACHP2KM 2025/141/16 float() argument must be a string or a real number, not 'list'
+ERR ACHP2KM 2025/141/18 float() argument must be a string or a real number, not 'list'
+MISS CTP 2025/090/12
+MISS CTP 2025/090/18
+ERR CTP 2025/120/12 float() argument must be a string or a real number, not 'list'
+ERR CTP 2025/120/18 float() argument must be a string or a real number, not 'list'
+ERR CTP 2026/300/12 float() argument must be a string or a real number, not 'list'
+ERR CTP 2026/300/18 float() argument must be a string or a real number, not 'list'
+ERR CTP 2026/320/12 float() argument must be a string or a real number, not 'list'
+ERR CTP 2026/320/18 float() argument must be a string or a real number, not 'list'
+ERR CTP 2026/340/12 float() argument must be a string or a real number, not 'list'
+ERR CTP 2026/340/18 float() argument must be a string or a real number, not 'list'
+ERR CTP 2025/141/16 float() argument must be a string or a real number, not 'list'
+ERR CTP 2025/141/18 float() argument must be a string or a real number, not 'list'
+MISS TPW 2025/090/12
+MISS TPW 2025/090/18
+ERR TPW 2025/120/12 float() argument must be a string or a real number, not 'list'
+ERR TPW 2025/120/18 float() argument must be a string or a real number, not 'list'
+ERR TPW 2026/300/12 float() argument must be a string or a real number, not 'list'
+ERR TPW 2026/300/18 float() argument must be a string or a real number, not 'list'
+ERR TPW 2026/320/12 float() argument must be a string or a real number, not 'list'
+ERR TPW 2026/320/18 float() argument must be a string or a real number, not 'list'
+ERR TPW 2026/340/12 float() argument must be a string or a real number, not 'list'
+ERR TPW 2026/340/18 float() argument must be a string or a real number, not 'list'
+ERR TPW 2025/141/16 float() argument must be a string or a real number, not 'list'
+ERR TPW 2025/141/18 float() argument must be a string or a real number, not 'list'
+MISS DSI 2025/090/12
+MISS DSI 2025/090/18
+ERR DSI 2025/120/12 float() argument must be a string or a real number, not 'list'
+ERR DSI 2025/120/18 float() argument must be a string or a real number, not 'list'
+ERR DSI 2026/300/12 float() argument must be a string or a real number, not 'list'
+ERR DSI 2026/300/18 float() argument must be a string or a real number, not 'list'
+ERR DSI 2026/320/12 float() argument must be a string or a real number, not 'list'
+ERR DSI 2026/320/18 float() argument must be a string or a real number, not 'list'
+ERR DSI 2026/340/12 float() argument must be a string or a real number, not 'list'
+ERR DSI 2026/340/18 float() argument must be a string or a real number, not 'list'
+ERR DSI 2025/141/16 float() argument must be a string or a real number, not 'list'
+ERR DSI 2025/141/18 float() argument must be a string or a real number, not 'list'
+MISS LVMP 2025/090/12
+MISS LVMP 2025/090/18
+OK LVMP 2025/120/12 672309 cumMB 26.99
+OK LVMP 2025/120/18 921780 cumMB 27.95
+OK LVMP 2026/300/12 1108839 cumMB 29.11
+OK LVMP 2026/300/18 1006115 cumMB 30.16
+OK LVMP 2026/320/12 697492 cumMB 30.9
+OK LVMP 2026/320/18 699808 cumMB 31.65
+OK LVMP 2026/340/12 481118 cumMB 32.18
+OK LVMP 2026/340/18 297432 cumMB 32.52
+OK LVMP 2025/141/16 250491 cumMB 32.82
+OK LVMP 2025/141/18 308534 cumMB 33.17
+MISS LVTP 2025/090/12
+MISS LVTP 2025/090/18
+OK LVTP 2025/120/12 649635 cumMB 33.87
+OK LVTP 2025/120/18 899222 cumMB 34.81
+OK LVTP 2026/300/12 1052720 cumMB 35.91
+OK LVTP 2026/300/18 962516 cumMB 36.92
+OK LVTP 2026/320/12 680839 cumMB 37.65
+OK LVTP 2026/320/18 683895 cumMB 38.38
+OK LVTP 2026/340/12 450352 cumMB 38.87
+OK LVTP 2026/340/18 281312 cumMB 39.2
+OK LVTP 2025/141/16 252319 cumMB 39.5
+OK LVTP 2025/141/18 313047 cumMB 39.86
+deep done budget 39859848
+FINAL budget bytes 39859848

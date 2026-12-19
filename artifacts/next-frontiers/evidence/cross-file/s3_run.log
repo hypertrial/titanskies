@@ -1,0 +1,326 @@
+ABI-L2-FDCC 288 slots 288 dup_slots_distinct_creation 0 modes ['ABI-L2-FDCC']
+pairs diffed 0
+{
+  "fdcc_timestamps_3": [
+    {
+      "file": "OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+      "size": 480822,
+      "filename_s": "2026-05-25T09:36:18.300000+00:00",
+      "filename_e": "2026-05-25T09:38:55.600000+00:00",
+      "filename_c": "2026-05-25T09:39:15.900000+00:00",
+      "time_coverage_start": "2026-05-25T09:36:18.3Z",
+      "time_coverage_end": "2026-05-25T09:38:55.6Z",
+      "date_created": "2026-05-25T09:39:15.9Z",
+      "sensing_time_from_t": "2026-05-25T09:37:37.025Z",
+      "t_raw_seconds": 832973857.025665,
+      "t_attrs": {
+        "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+        "standard_name": "time",
+        "units": "seconds since 2000-01-01 12:00:00",
+        "axis": "T",
+        "bounds": "time_bounds"
+      },
+      "diff_s_minus_tcs_s": 0.0,
+      "diff_e_minus_tce_s": 0.0,
+      "diff_c_minus_created_s": 0.0,
+      "diff_sensing_minus_s_s": 78.725,
+      "diff_sensing_minus_tcs_s": 78.725,
+      "sensing_in_[tcs,tce]": true,
+      "summary_scalars": {
+        "minimum_fire_radiative_power": 0.0,
+        "maximum_fire_radiative_power": 65.22267150878906,
+        "mean_fire_radiative_power": 65.22267150878906,
+        "minimum_fire_temperature": 0.0,
+        "minimum_fire_area": 0.0
+      },
+      "relevant_globals": {
+        "platform_ID": "G19",
+        "scene_id": "CONUS",
+        "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+        "spatial_resolution": "2.0km at nadir",
+        "time_coverage_start": "2026-05-25T09:36:18.3Z",
+        "time_coverage_end": "2026-05-25T09:38:55.6Z",
+        "date_created": "2026-05-25T09:39:15.9Z"
+      }
+    },
+    {
+      "file": "OR_ABI-L2-FDCC-M6_G19_s20261450001183_e20261450003556_c20261450004266.nc",
+      "size": 521356,
+      "filename_s": "2026-05-25T00:01:18.300000+00:00",
+      "filename_e": "2026-05-25T00:03:55.600000+00:00",
+      "filename_c": "2026-05-25T00:04:26.600000+00:00",
+      "time_coverage_start": "2026-05-25T00:01:18.3Z",
+      "time_coverage_end": "2026-05-25T00:03:55.6Z",
+      "date_created": "2026-05-25T00:04:26.6Z",
+      "sensing_time_from_t": "2026-05-25T00:02:36.978Z",
+      "t_raw_seconds": 832939356.978979,
+      "t_attrs": {
+        "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+        "standard_name": "time",
+        "units": "seconds since 2000-01-01 12:00:00",
+        "axis": "T",
+        "bounds": "time_bounds"
+      },
+      "diff_s_minus_tcs_s": 0.0,
+      "diff_e_minus_tce_s": 0.0,
+      "diff_c_minus_created_s": 0.0,
+      "diff_sensing_minus_s_s": 78.678,
+      "diff_sensing_minus_tcs_s": 78.678,
+      "sensing_in_[tcs,tce]": true,
+      "summary_scalars": {
+        "minimum_fire_radiative_power": 0.0,
+        "maximum_fire_radiative_power": 243.44491577148438,
+        "mean_fire_radiative_power": 77.82843017578125,
+        "minimum_fire_temperature": 0.0,
+        "minimum_fire_area": 0.0
+      },
+      "relevant_globals": {
+        "platform_ID": "G19",
+        "scene_id": "CONUS",
+        "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20261450001183_e20261450003556_c20261450004266.nc",
+        "spatial_resolution": "2.0km at nadir",
+        "time_coverage_start": "2026-05-25T00:01:18.3Z",
+        "time_coverage_end": "2026-05-25T00:03:55.6Z",
+        "date_created": "2026-05-25T00:04:26.6Z"
+      }
+    },
+    {
+      "file": "OR_ABI-L2-FDCC-M6_G19_s20261450006183_e20261450008556_c20261450009310.nc",
+      "size": 521061,
+      "filename_s": "2026-05-25T00:06:18.300000+00:00",
+      "filename_e": "2026-05-25T00:08:55.600000+00:00",
+      "filename_c": "2026-05-25T00:09:31+00:00",
+      "time_coverage_start": "2026-05-25T00:06:18.3Z",
+      "time_coverage_end": "2026-05-25T00:08:55.6Z",
+      "date_created": "2026-05-25T00:09:31.0Z",
+      "sensing_time_from_t": "2026-05-25T00:07:36.984Z",
+      "t_raw_seconds": 832939656.984748,
+      "t_attrs": {
+        "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+        "standard_name": "time",
+        "units": "seconds since 2000-01-01 12:00:00",
+        "axis": "T",
+        "bounds": "time_bounds"
+      },
+      "diff_s_minus_tcs_s": 0.0,
+      "diff_e_minus_tce_s": 0.0,
+      "diff_c_minus_created_s": 0.0,
+      "diff_sensing_minus_s_s": 78.684,
+      "diff_sensing_minus_tcs_s": 78.684,
+      "sensing_in_[tcs,tce]": true,
+      "summary_scalars": {
+        "minimum_fire_radiative_power": 0.0,
+        "maximum_fire_radiative_power": 284.4804382324219,
+        "mean_fire_radiative_power": 65.3223876953125,
+        "minimum_fire_temperature": 0.0,
+        "minimum_fire_area": 0.0
+      },
+      "relevant_globals": {
+        "platform_ID": "G19",
+        "scene_id": "CONUS",
+        "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20261450006183_e20261450008556_c20261450009310.nc",
+        "spatial_resolution": "2.0km at nadir",
+        "time_coverage_start": "2026-05-25T00:06:18.3Z",
+        "time_coverage_end": "2026-05-25T00:08:55.6Z",
+        "date_created": "2026-05-25T00:09:31.0Z"
+      }
+    }
+  ],
+  "fdcc_preDO15_one": {
+    "file": "OR_ABI-L2-FDCC-M6_G19_s20251410001172_e20251410003545_c20251410004143.nc",
+    "size": 465088,
+    "filename_s": "2025-05-21T00:01:17.200000+00:00",
+    "filename_e": "2025-05-21T00:03:54.500000+00:00",
+    "filename_c": "2025-05-21T00:04:14.300000+00:00",
+    "time_coverage_start": "2025-05-21T00:01:17.2Z",
+    "time_coverage_end": "2025-05-21T00:03:54.5Z",
+    "date_created": "2025-05-21T00:04:14.3Z",
+    "sensing_time_from_t": "2025-05-21T00:02:35.929Z",
+    "t_raw_seconds": 801057755.929541,
+    "t_attrs": {
+      "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+      "standard_name": "time",
+      "units": "seconds since 2000-01-01 12:00:00",
+      "axis": "T",
+      "bounds": "time_bounds"
+    },
+    "diff_s_minus_tcs_s": 0.0,
+    "diff_e_minus_tce_s": 0.0,
+    "diff_c_minus_created_s": 0.0,
+    "diff_sensing_minus_s_s": 78.729,
+    "diff_sensing_minus_tcs_s": 78.729,
+    "sensing_in_[tcs,tce]": true,
+    "summary_scalars": {
+      "minimum_fire_radiative_power": 10.593539237976074,
+      "maximum_fire_radiative_power": 151.74644470214844,
+      "mean_fire_radiative_power": 33.274497985839844,
+      "minimum_fire_temperature": 401.5701599121094,
+      "minimum_fire_area": 977.9986572265625
+    },
+    "relevant_globals": {
+      "platform_ID": "G19",
+      "scene_id": "CONUS",
+      "dataset_name": "OR_ABI-L2-FDCC-M6_G19_s20251410001172_e20251410003545_c20251410004143.nc",
+      "spatial_resolution": "2km at nadir",
+      "time_coverage_start": "2025-05-21T00:01:17.2Z",
+      "time_coverage_end": "2025-05-21T00:03:54.5Z",
+      "date_created": "2025-05-21T00:04:14.3Z"
+    }
+  },
+  "glm_2": [
+    {
+      "globals_subset": {
+        "time_coverage_start": "2026-01-15T00:00:00.0Z",
+        "time_coverage_end": "2026-01-15T00:00:20.0Z",
+        "date_created": "2026-01-15T00:00:22.4Z",
+        "platform_ID": "G19",
+        "dataset_name": "OR_GLM-L2-LCFA_G19_s20260150000000_e20260150000200_c20260150000224.nc"
+      },
+      "variables": [
+        "event_id",
+        "event_time_offset",
+        "event_lat",
+        "event_lon",
+        "event_energy",
+        "event_parent_group_id",
+        "group_id",
+        "group_time_offset",
+        "group_frame_time_offset",
+        "group_lat",
+        "group_lon",
+        "group_area",
+        "group_energy",
+        "group_parent_flash_id",
+        "group_quality_flag",
+        "flash_id",
+        "flash_time_offset_of_first_event",
+        "flash_time_offset_of_last_event",
+        "flash_frame_time_offset_of_first_event",
+        "flash_frame_time_offset_of_last_event",
+        "flash_lat",
+        "flash_lon",
+        "flash_area",
+        "flash_energy",
+        "flash_quality_flag",
+        "product_time",
+        "product_time_bounds",
+        "lightning_wavelength",
+        "lightning_wavelength_bounds",
+        "group_time_threshold",
+        "flash_time_threshold",
+        "lat_field_of_view",
+        "lat_field_of_view_bounds",
+        "goes_lat_lon_projection",
+        "event_count",
+        "group_count",
+        "flash_count",
+        "percent_navigated_L1b_events",
+        "yaw_flip_flag",
+        "nominal_satellite_subpoint_lat",
+        "nominal_satellite_height",
+        "nominal_satellite_subpoint_lon",
+        "lon_field_of_view",
+        "lon_field_of_view_bounds",
+        "percent_uncorrectable_L0_errors",
+        "algorithm_dynamic_input_data_container",
+        "processing_parm_version_container",
+        "algorithm_product_version_container"
+      ],
+      "event_time_offset": {
+        "n": 19041,
+        "decoded_min": -0.997176471108105,
+        "decoded_max": 19.652861007780302,
+        "raw_min": 10493.0,
+        "raw_max": 64625.0,
+        "attrs": {
+          "long_name": "GLM L2+ Lightning Detection: event's time of occurrence",
+          "standard_name": "time",
+          "_Unsigned": "true",
+          "scale_factor": "0.0003814756",
+          "add_offset": "-5.0",
+          "units": "seconds since 2026-01-15 00:00:00.000",
+          "axis": "T"
+        },
+        "within_0_20s_of_coverage_start": false
+      },
+      "group_time_offset": {
+        "n": 8589,
+        "decoded_min": -0.997176471108105,
+        "decoded_max": 19.652861007780302,
+        "raw_min": 10493.0,
+        "raw_max": 64625.0,
+        "attrs": {
+          "long_name": "GLM L2+ Lightning Detection: mean time of group's constituent events' times of occurrence",
+          "standard_name": "time",
+          "_Unsigned": "true",
+          "scale_factor": "0.0003814756",
+          "add_offset": "-5.0",
+          "units": "seconds since 2026-01-15 00:00:00.000",
+          "axis": "T"
+        }
+      },
+      "flash_time_offset_of_first_event": {
+        "n": 265,
+        "decoded_min": -0.997176471108105,
+        "decoded_max": 19.264900316949934,
+        "raw_min": 10493.0,
+        "raw_max": 63608.0,
+        "attrs": {
+          "long_name": "GLM L2+ Lightning Detection: time of occurrence of first constituent event in flash",
+          "standard_name": "time",
+          "_Unsigned": "true",
+          "scale_factor": "0.0003814756",
+          "add_offset": "-5.0",
+          "units": "seconds since 2026-01-15 00:00:00.000",
+          "axis": "T"
+        }
+      },
+      "flash_time_offset_of_last_event": {
+        "n": 265,
+        "decoded_min": -0.45357373321894556,
+        "decoded_max": 19.652861007780302,
+        "raw_min": 11918.0,
+        "raw_max": 64625.0,
+        "attrs": {
+          "long_name": "GLM L2+ Lightning Detection: time of occurrence of last constituent event in flash",
+          "standard_name": "time",
+          "_Unsigned": "true",
+          "scale_factor": "0.0003814756",
+          "add_offset": "-5.0",
+          "units": "seconds since 2026-01-15 00:00:00.000"
+        }
+      },
+      "event_lat": {
+        "n": 19041,
+        "decoded_min": -46.56001506606117,
+        "decoded_max": 34.96743743447587,
+        "raw_min": 9846.0,
+        "raw_max": 49982.0,
+        "attrs": {
+          "long_name": "GLM L2+ Lightning Detection: event latitude coordinate",
+          "standard_name": "latitude",
+          "_Unsigned": "true",
+          "scale_factor": "0.00203128",
+          "add_offset": "-66.56",
+          "units": "degrees_north",
+          "axis": "Y"
+        }
+      },
+      "event_lon": {
+        "n": 19041,
+        "decoded_min": -115.81149277742952,
+        "decoded_max": -28.572081027552485,
+        "raw_min": 12676.0,
+        "raw_max": 55624.0,
+        "attrs": {
+          "long_name": "GLM L2+ Lightning Detection: event longitude coordinate",
+          "standard_name": "longitude",
+          "_Unsigned": "true",
+          "scale_factor": "0.00203128",
+          "add_offset": "-141.56",
+          "units": "degrees_east",
+          "axis": "X"
+        }
+      },
+      "group_lat": {
+   

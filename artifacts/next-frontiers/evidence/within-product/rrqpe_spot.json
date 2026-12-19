@@ -1,0 +1,1234 @@
+[
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150000194_e20250150009502_c20250150009588.nc",
+  "stored_volume": 2561486.0,
+  "stored_outlier": 3928,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 267333,
+    "sum_rate": 2561501.2002876224,
+    "rel_vs_stored": -5.9341325394236936e-06,
+    "absdiff": 15.200287622399628,
+    "quant_bound_halfstep_n": 203.97775254654698
+   },
+   "rain_1to100_good": {
+    "n": 266523,
+    "sum_rate": 2480501.126815631,
+    "rel_vs_stored": 0.03264859358815697,
+    "absdiff": 80984.87318436895,
+    "quant_bound_halfstep_n": 203.35971444589086
+   },
+   "positive_all_good": {
+    "n": 298022,
+    "sum_rate": 2590771.5640877364,
+    "rel_vs_stored": -0.011303800185891135,
+    "absdiff": 29285.56408773642,
+    "quant_bound_halfstep_n": 227.3937664614059
+   },
+   "positive_lt100_good": {
+    "n": 297212,
+    "sum_rate": 2509771.490615745,
+    "rel_vs_stored": 0.020605266088016376,
+    "absdiff": 51714.509384254925,
+    "quant_bound_halfstep_n": 226.77572836074978
+   },
+   "all_lt100_good": {
+    "n": 20275810,
+    "sum_rate": 2509771.490615745,
+    "rel_vs_stored": 0.020605266088016376,
+    "absdiff": 51714.509384254925,
+    "quant_bound_halfstep_n": 15470.645804523956
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 2590771.5640877364,
+    "rel_vs_stored": -0.011303800185891135,
+    "absdiff": 29285.56408773642,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 405574,
+    "sum_rate": 3195562.9336682954,
+    "rel_vs_stored": -0.19842417340234225,
+    "absdiff": 634076.9336682954,
+    "quant_bound_halfstep_n": 309.45701806852594
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 810,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 810,
+   "good_outside_1_100_among_rain": 810,
+   "good_rate>=100_or_fill?": 810,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250410300204_e20250410309512_c20250410310002.nc",
+  "stored_volume": 2085669.0,
+  "stored_outlier": 1291,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 320050,
+    "sum_rate": 2085693.9367161556,
+    "rel_vs_stored": -1.195607644853041e-05,
+    "absdiff": 24.936716155614704,
+    "quant_bound_halfstep_n": 244.20135075924918
+   },
+   "rain_1to100_good": {
+    "n": 320014,
+    "sum_rate": 2082093.9334507338,
+    "rel_vs_stored": 0.0017170534392466764,
+    "absdiff": 3575.066549266223,
+    "quant_bound_halfstep_n": 244.17388239922002
+   },
+   "positive_all_good": {
+    "n": 342020,
+    "sum_rate": 2106950.9588970025,
+    "rel_vs_stored": -0.010100832583281245,
+    "absdiff": 21281.958897002507,
+    "quant_bound_halfstep_n": 260.9646804770455
+   },
+   "positive_lt100_good": {
+    "n": 341984,
+    "sum_rate": 2103350.9556315807,
+    "rel_vs_stored": -0.008406564574608161,
+    "absdiff": 17681.95563158067,
+    "quant_bound_halfstep_n": 260.9372121170163
+   },
+   "all_lt100_good": {
+    "n": 20276584,
+    "sum_rate": 2103350.9556315807,
+    "rel_vs_stored": -0.008406564574608161,
+    "absdiff": 17681.95563158067,
+    "quant_bound_halfstep_n": 15471.236374264583
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 2106950.9588970025,
+    "rel_vs_stored": -0.010100832583281245,
+    "absdiff": 21281.958897002507,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 431492,
+    "sum_rate": 2516316.4027022333,
+    "rel_vs_stored": -0.17114199241389824,
+    "absdiff": 430647.4027022333,
+    "quant_bound_halfstep_n": 329.2327112695202
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 36,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 36,
+   "good_outside_1_100_among_rain": 36,
+   "good_rate>=100_or_fill?": 36,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250690300202_e20250690309510_c20250690310001.nc",
+  "stored_volume": 2186395.0,
+  "stored_outlier": 7538,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 289251,
+    "sum_rate": 2186401.1622007685,
+    "rel_vs_stored": -2.8184218317353623e-06,
+    "absdiff": 6.162200768478215,
+    "quant_bound_halfstep_n": 220.70140574430116
+   },
+   "rain_1to100_good": {
+    "n": 288951,
+    "sum_rate": 2156401.13498892,
+    "rel_vs_stored": 0.013909223346441192,
+    "absdiff": 29993.86501108017,
+    "quant_bound_halfstep_n": 220.47250274405815
+   },
+   "positive_all_good": {
+    "n": 328358,
+    "sum_rate": 2223860.637655976,
+    "rel_vs_stored": -0.01684711578665571,
+    "absdiff": 37465.63765597623,
+    "quant_bound_halfstep_n": 250.5404378459789
+   },
+   "positive_lt100_good": {
+    "n": 328058,
+    "sum_rate": 2193860.6104441276,
+    "rel_vs_stored": -0.0034029556885185313,
+    "absdiff": 7465.610444127582,
+    "quant_bound_halfstep_n": 250.31153484573588
+   },
+   "all_lt100_good": {
+    "n": 20276320,
+    "sum_rate": 2193860.6104441276,
+    "rel_vs_stored": -0.0034029556885185313,
+    "absdiff": 7465.610444127582,
+    "quant_bound_halfstep_n": 15471.03493962437
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 2223860.637655976,
+    "rel_vs_stored": -0.01684711578665571,
+    "absdiff": 37465.63765597623,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 403599,
+    "sum_rate": 2668945.2837065673,
+    "rel_vs_stored": -0.1808018645614244,
+    "absdiff": 482550.28370656725,
+    "quant_bound_halfstep_n": 307.95007331692614
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 300,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 300,
+   "good_outside_1_100_among_rain": 300,
+   "good_rate>=100_or_fill?": 300,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250740000206_e20250740009514_c20250740010010.nc",
+  "stored_volume": 3827706.0,
+  "stored_outlier": 3650,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 379318,
+    "sum_rate": 3827585.754776844,
+    "rel_vs_stored": 3.1415422373257067e-05,
+    "absdiff": 120.24522315617651,
+    "quant_bound_halfstep_n": 289.42342748725787
+   },
+   "rain_1to100_good": {
+    "n": 378012,
+    "sum_rate": 3696985.636314596,
+    "rel_vs_stored": 0.03535863445109698,
+    "absdiff": 130720.36368540395,
+    "quant_bound_halfstep_n": 288.4269364262
+   },
+   "positive_all_good": {
+    "n": 414389,
+    "sum_rate": 3861356.832258036,
+    "rel_vs_stored": -0.008714768854542157,
+    "absdiff": 33650.832258035894,
+    "quant_bound_halfstep_n": 316.18295122566633
+   },
+   "positive_lt100_good": {
+    "n": 413083,
+    "sum_rate": 3730756.713795788,
+    "rel_vs_stored": 0.025986493797815258,
+    "absdiff": 96949.28620421188,
+    "quant_bound_halfstep_n": 315.18646016460843
+   },
+   "all_lt100_good": {
+    "n": 20275314,
+    "sum_rate": 3730756.713795788,
+    "rel_vs_stored": 0.025986493797815258,
+    "absdiff": 96949.28620421188,
+    "quant_bound_halfstep_n": 15470.267351563554
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 3861356.832258036,
+    "rel_vs_stored": -0.008714768854542157,
+    "absdiff": 33650.832258035894,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 518953,
+    "sum_rate": 4519270.624508831,
+    "rel_vs_stored": -0.15302571630881084,
+    "absdiff": 691564.6245088307,
+    "quant_bound_halfstep_n": 395.966328950366
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 1306,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 1306,
+   "good_outside_1_100_among_rain": 1306,
+   "good_rate>=100_or_fill?": 1306,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251000300208_e20251000309516_c20251000310007.nc",
+  "stored_volume": 4370533.5,
+  "stored_outlier": 15304,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 263497,
+    "sum_rate": 4370519.825764714,
+    "rel_vs_stored": 3.1287434518841275e-06,
+    "absdiff": 13.674235286191106,
+    "quant_bound_halfstep_n": 201.05084618343972
+   },
+   "rain_1to100_good": {
+    "n": 254713,
+    "sum_rate": 3492119.0290017854,
+    "rel_vs_stored": 0.2515419616866002,
+    "absdiff": 878414.4709982146,
+    "quant_bound_halfstep_n": 194.34856633632444
+   },
+   "positive_all_good": {
+    "n": 289217,
+    "sum_rate": 4395199.120239453,
+    "rel_vs_stored": -0.005611946026715984,
+    "absdiff": 24665.62023945339,
+    "quant_bound_halfstep_n": 220.67546340427361
+   },
+   "positive_lt100_good": {
+    "n": 280433,
+    "sum_rate": 3516798.3234765255,
+    "rel_vs_stored": 0.24275920823333308,
+    "absdiff": 853735.1765234745,
+    "quant_bound_halfstep_n": 213.97318355715834
+   },
+   "all_lt100_good": {
+    "n": 20267836,
+    "sum_rate": 3516798.3234765255,
+    "rel_vs_stored": 0.24275920823333308,
+    "absdiff": 853735.1765234745,
+    "quant_bound_halfstep_n": 15464.561562777497
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 4395199.120239453,
+    "rel_vs_stored": -0.005611946026715984,
+    "absdiff": 24665.62023945339,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 381117,
+    "sum_rate": 4794125.6517833425,
+    "rel_vs_stored": -0.08835649762867033,
+    "absdiff": 423592.1517833425,
+    "quant_bound_halfstep_n": 290.7960824787151
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 8784,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 8784,
+   "good_outside_1_100_among_rain": 8784,
+   "good_rate>=100_or_fill?": 8784,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251300300206_e20251300309514_c20251300309591.nc",
+  "stored_volume": 2808953.75,
+  "stored_outlier": 3984,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 345451,
+    "sum_rate": 2808930.3656639983,
+    "rel_vs_stored": 8.324996691819946e-06,
+    "absdiff": 23.38433600170538,
+    "quant_bound_halfstep_n": 263.5825677898247
+   },
+   "rain_1to100_good": {
+    "n": 345193,
+    "sum_rate": 2783130.3422618085,
+    "rel_vs_stored": 0.009278547736720532,
+    "absdiff": 25823.40773819154,
+    "quant_bound_halfstep_n": 263.3857112096157
+   },
+   "positive_all_good": {
+    "n": 373367,
+    "sum_rate": 2835888.3605117775,
+    "rel_vs_stored": -0.00949776827847931,
+    "absdiff": 26934.610511777457,
+    "quant_bound_halfstep_n": 284.8827549724374
+   },
+   "positive_lt100_good": {
+    "n": 373109,
+    "sum_rate": 2810088.3371095876,
+    "rel_vs_stored": -0.0004037549619364063,
+    "absdiff": 1134.587109587621,
+    "quant_bound_halfstep_n": 284.6858983922284
+   },
+   "all_lt100_good": {
+    "n": 20276362,
+    "sum_rate": 2810088.3371095876,
+    "rel_vs_stored": -0.0004037549619364063,
+    "absdiff": 1134.587109587621,
+    "quant_bound_halfstep_n": 15471.066986044403
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 2835888.3605117775,
+    "rel_vs_stored": -0.00949776827847931,
+    "absdiff": 26934.610511777457,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 575338,
+    "sum_rate": 4074539.9784741355,
+    "rel_vs_stored": -0.3106083717819065,
+    "absdiff": 1265586.2284741355,
+    "quant_bound_halfstep_n": 438.9886478460394
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 258,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 258,
+   "good_outside_1_100_among_rain": 258,
+   "good_rate>=100_or_fill?": 258,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610300211_e20251610309520_c20251610310000.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 3278,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 347475,
+    "sum_rate": 2465345.167699721,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 265.1269000314642
+   },
+   "rain_1to100_good": {
+    "n": 346944,
+    "sum_rate": 2412245.119534749,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 264.72174172103405
+   },
+   "positive_all_good": {
+    "n": 380713,
+    "sum_rate": 2497399.9945779312,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 290.48782643838786
+   },
+   "positive_lt100_good": {
+    "n": 380182,
+    "sum_rate": 2444299.946412959,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 290.08266812795773
+   },
+   "all_lt100_good": {
+    "n": 20276089,
+    "sum_rate": 2444299.946412959,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15470.858684314182
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 2497399.9945779312,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 557809,
+    "sum_rate": 3751173.0805521226,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 425.6138455418404
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 531,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 1056,
+   "good_outside_1_100_among_rain": 531,
+   "good_rate>=100_or_fill?": 531,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251910300204_e20251910309512_c20251910309590.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 1931,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 395547,
+    "sum_rate": 3462722.5823770976,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 301.8063167904038
+   },
+   "rain_1to100_good": {
+    "n": 395257,
+    "sum_rate": 3433722.5560723105,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 301.5850438901689
+   },
+   "positive_all_good": {
+    "n": 426509,
+    "sum_rate": 3492707.7369980104,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 325.43063243548386
+   },
+   "positive_lt100_good": {
+    "n": 426219,
+    "sum_rate": 3463707.7106932234,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 325.20935953524895
+   },
+   "all_lt100_good": {
+    "n": 20276330,
+    "sum_rate": 3463707.7106932234,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.042569724377
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 3492707.7369980104,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 596836,
+    "sum_rate": 5384467.841463782,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 455.39183684345335
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 290,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 384,
+   "good_outside_1_100_among_rain": 290,
+   "good_rate>=100_or_fill?": 290,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252220300207_e20252220309515_c20252220309597.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 790,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 347939,
+    "sum_rate": 2610316.584105286,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 265.48093667184
+   },
+   "rain_1to100_good": {
+    "n": 347878,
+    "sum_rate": 2604216.57857221,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 265.4343930617906
+   },
+   "positive_all_good": {
+    "n": 372192,
+    "sum_rate": 2633694.6504807645,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 283.9862182214856
+   },
+   "positive_lt100_good": {
+    "n": 372131,
+    "sum_rate": 2627594.6449476886,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 283.9396746114362
+   },
+   "all_lt100_good": {
+    "n": 20276559,
+    "sum_rate": 2627594.6449476886,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.217299014563
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 2633694.6504807645,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 516090,
+    "sum_rate": 4549229.841367776,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 393.7818313180469
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 61,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 61,
+   "good_outside_1_100_among_rain": 61,
+   "good_rate>=100_or_fill?": 61,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252530300209_e20252530309518_c20252530310000.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 3314,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 399718,
+    "sum_rate": 2535956.1733016833,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 304.9888315037824
+   },
+   "rain_1to100_good": {
+    "n": 399574,
+    "sum_rate": 2521556.160239996,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 304.8789580636658
+   },
+   "positive_all_good": {
+    "n": 435103,
+    "sum_rate": 2570156.8666158714,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 331.98794038244523
+   },
+   "positive_lt100_good": {
+    "n": 434959,
+    "sum_rate": 2555756.853554184,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 331.8780669423286
+   },
+   "all_lt100_good": {
+    "n": 20276476,
+    "sum_rate": 2555756.853554184,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.153969184496
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 2570156.8666158714,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 490631,
+    "sum_rate": 3055129.059910528,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 374.3563597074244
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 144,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 144,
+   "good_outside_1_100_among_rain": 144,
+   "good_rate>=100_or_fill?": 144,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20252830300210_e20252830309518_c20252830309595.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 12331,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 478743,
+    "sum_rate": 7032970.295095426,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 365.2856968177948
+   },
+   "rain_1to100_good": {
+    "n": 472788,
+    "sum_rate": 6437469.75494023,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 360.7419722629711
+   },
+   "positive_all_good": {
+    "n": 511014,
+    "sum_rate": 7064129.622916285,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 389.9087925539352
+   },
+   "positive_lt100_good": {
+    "n": 505059,
+    "sum_rate": 6468629.08276109,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 385.3650679991115
+   },
+   "all_lt100_good": {
+    "n": 20270665,
+    "sum_rate": 6468629.08276109,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15466.720118069788
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 7064129.622916285,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 598355,
+    "sum_rate": 7465047.895928029,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 456.5508490346838
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 5955,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 5955,
+   "good_outside_1_100_among_rain": 5955,
+   "good_rate>=100_or_fill?": 5955,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253140300215_e20253140309523_c20253140310009.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 12474,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 332509,
+    "sum_rate": 4178550.9334928957,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 253.7076923593413
+   },
+   "rain_1to100_good": {
+    "n": 325186,
+    "sum_rate": 3446250.26925167,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 248.12017012340948
+   },
+   "positive_all_good": {
+    "n": 355018,
+    "sum_rate": 4200273.857210337,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 270.8822844675742
+   },
+   "positive_lt100_good": {
+    "n": 347695,
+    "sum_rate": 3467973.1929691117,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 265.2947622316424
+   },
+   "all_lt100_good": {
+    "n": 20269297,
+    "sum_rate": 3467973.1929691117,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15465.67632038868
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 4200273.857210337,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 527906,
+    "sum_rate": 4898521.003610411,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 402.7975574876182
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 7323,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 7323,
+   "good_outside_1_100_among_rain": 7323,
+   "good_rate>=100_or_fill?": 7323,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20253440300204_e20253440309512_c20253440309591.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 3660,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 294751,
+    "sum_rate": 1622479.2055496373,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 224.8979607487563
+   },
+   "rain_1to100_good": {
+    "n": 294744,
+    "sum_rate": 1621779.2049146942,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 224.89261967875063
+   },
+   "positive_all_good": {
+    "n": 318042,
+    "sum_rate": 1645006.5173002328,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 242.66922667762265
+   },
+   "positive_lt100_good": {
+    "n": 318035,
+    "sum_rate": 1644306.5166652896,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 242.66388560761698
+   },
+   "all_lt100_good": {
+    "n": 20276613,
+    "sum_rate": 1644306.5166652896,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.258501554606
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 1645006.5173002328,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 467325,
+    "sum_rate": 2317921.7774540135,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 356.5736486285459
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 7,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 7,
+   "good_outside_1_100_among_rain": 7,
+   "good_rate>=100_or_fill?": 7,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260100300207_e20260100309515_c20260100309596.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 1191,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 279145,
+    "sum_rate": 1894602.461690689,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 212.99042667611502
+   },
+   "rain_1to100_good": {
+    "n": 279097,
+    "sum_rate": 1889802.4573367932,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 212.95380219607614
+   },
+   "positive_all_good": {
+    "n": 298483,
+    "sum_rate": 1913112.4220176595,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 227.74551407177933
+   },
+   "positive_lt100_good": {
+    "n": 298435,
+    "sum_rate": 1908312.4176637637,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 227.70888959174044
+   },
+   "all_lt100_good": {
+    "n": 20276572,
+    "sum_rate": 1908312.4176637637,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.227218144573
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 1913112.4220176595,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 430000,
+    "sum_rate": 2478653.98642507,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 328.09430034831166
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 48,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 48,
+   "good_outside_1_100_among_rain": 48,
+   "good_rate>=100_or_fill?": 48,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260410300209_e20260410309518_c20260410310003.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 5470,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 215851,
+    "sum_rate": 1729147.5977415587,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 164.69647168484516
+   },
+   "rain_1to100_good": {
+    "n": 215459,
+    "sum_rate": 1689947.5621847431,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 164.39737176452763
+   },
+   "positive_all_good": {
+    "n": 249467,
+    "sum_rate": 1761340.3096830351,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 190.34581587207504
+   },
+   "positive_lt100_good": {
+    "n": 249075,
+    "sum_rate": 1722140.2741262196,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 190.0467159517575
+   },
+   "all_lt100_good": {
+    "n": 20276228,
+    "sum_rate": 1722140.2741262196,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15470.964742704295
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 1761340.3096830351,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 349081,
+    "sum_rate": 2395024.7010458675,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 266.3522940927651
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 392,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 392,
+   "good_outside_1_100_among_rain": 392,
+   "good_rate>=100_or_fill?": 392,
+   "good_DN==fill_excluded?": 0
+  }
+ },
+ {
+  "file": "OR_ABI-L2-RRQPEF-M6_G19_s20260690300208_e20260690309517_c20260690310000.nc",
+  "stored_volume": -999.0,
+  "stored_outlier": 8426,
+  "accounted_rainfall_rate": 1.0,
+  "accounted_bounds": [
+   1.0,
+   100.0
+  ],
+  "vol_attrs": {
+   "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+   "units": "mm h-1",
+   "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+  },
+  "scale_float": 0.0015260200016200542,
+  "dn_rain_min": 656,
+  "dn100": 65530,
+  "candidates": {
+   "rain_all_good": {
+    "n": 298428,
+    "sum_rate": 2574630.1104109003,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 227.70354852173477
+   },
+   "rain_1to100_good": {
+    "n": 296839,
+    "sum_rate": 2415729.9662788087,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 226.49112563044764
+   },
+   "positive_all_good": {
+    "n": 330186,
+    "sum_rate": 2605194.8123299684,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 251.93522012745962
+   },
+   "positive_lt100_good": {
+    "n": 328597,
+    "sum_rate": 2446294.668197877,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 250.72279723617248
+   },
+   "all_lt100_good": {
+    "n": 20275031,
+    "sum_rate": 2446294.668197877,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15470.051419733325
+   },
+   "all_good": {
+    "n": 20276620,
+    "sum_rate": 2605194.8123299684,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 15471.263842624612
+   },
+   "rain_all_anydqf": {
+    "n": 415865,
+    "sum_rate": 3024563.8895033193,
+    "rel_vs_stored": null,
+    "absdiff": null,
+    "quant_bound_halfstep_n": 317.30915398686193
+   }
+  },
+  "outlier_candidates": {
+   "good_rate>=100": 1589,
+   "good_rate>100": 0,
+   "anydqf_nonfill_rate>=100": 1609,
+   "good_outside_1_100_among_rain": 1589,
+   "good_rate>=100_or_fill?": 1589,
+   "good_DN==fill_excluded?": 0
+  }
+ }
+]

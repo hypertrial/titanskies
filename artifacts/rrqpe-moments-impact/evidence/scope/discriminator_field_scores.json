@@ -1,0 +1,5704 @@
+[
+ {
+  "field": "global.spatial_resolution",
+  "n_distinct": 2,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"2km at nadir\""
+  ],
+  "new_values_sample": [
+   "\"2.0km at nadir\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.percent_degraded_due_to_LZA_or_latitude_threshold_exceeded_qf",
+  "n_distinct": 10,
+  "n_old_distinct": 4,
+  "n_new_distinct": 6,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "0.248614102602005",
+   "0.2535760998725891",
+   "0.2614145874977112",
+   "0.33320578932762146"
+  ],
+  "new_values_sample": [
+   "0.20333100855350494",
+   "0.23676802217960358",
+   "0.2376052439212799",
+   "0.24173001945018768",
+   "0.2466920167207718",
+   "0.3204593360424042"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.DQF.attr.percent_bad_quality_qf",
+  "n_distinct": 11,
+  "n_old_distinct": 4,
+  "n_new_distinct": 7,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "0.248614102602005",
+   "0.2535760998725891",
+   "0.2614145874977112",
+   "0.33320578932762146"
+  ],
+  "new_values_sample": [
+   "0.20333100855350494",
+   "0.23676802217960358",
+   "0.23676806688308716",
+   "0.2376052439212799",
+   "0.24173001945018768",
+   "0.2466920167207718"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.DQF.attr.percent_invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_predictor_fails_validation_qf",
+  "n_distinct": 72,
+  "n_old_distinct": 30,
+  "n_new_distinct": 42,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "0.12843969464302063",
+   "0.12844030559062958",
+   "0.12844650447368622",
+   "0.12844659388065338",
+   "0.12844669818878174",
+   "0.1284468024969101"
+  ],
+  "new_values_sample": [
+   "0.11010830849409103",
+   "0.12375535815954208",
+   "0.12375548481941223",
+   "0.12375614047050476",
+   "0.12375618517398834",
+   "0.12375813722610474"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.DQF.attr.percent_invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_rate_predictor_fails_validation_qf",
+  "n_distinct": 72,
+  "n_old_distinct": 30,
+  "n_new_distinct": 42,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "0.12843969464302063",
+   "0.12844030559062958",
+   "0.12844650447368622",
+   "0.12844659388065338",
+   "0.12844669818878174",
+   "0.1284468024969101"
+  ],
+  "new_values_sample": [
+   "0.11010830849409103",
+   "0.12375535815954208",
+   "0.12375548481941223",
+   "0.12375614047050476",
+   "0.12375618517398834",
+   "0.12375813722610474"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.DQF.attr.percent_invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_predictor_fails_validation_qf",
+  "n_distinct": 72,
+  "n_old_distinct": 30,
+  "n_new_distinct": 42,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "0.12843969464302063",
+   "0.12844030559062958",
+   "0.12844650447368622",
+   "0.12844659388065338",
+   "0.12844669818878174",
+   "0.1284468024969101"
+  ],
+  "new_values_sample": [
+   "0.11010830849409103",
+   "0.12375535815954208",
+   "0.12375548481941223",
+   "0.12375614047050476",
+   "0.12375618517398834",
+   "0.12375813722610474"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.DQF.attr.percent_invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_rate_predictor_fails_validation_qf",
+  "n_distinct": 72,
+  "n_old_distinct": 30,
+  "n_new_distinct": 42,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "0.12843969464302063",
+   "0.12844030559062958",
+   "0.12844650447368622",
+   "0.12844659388065338",
+   "0.12844669818878174",
+   "0.1284468024969101"
+  ],
+  "new_values_sample": [
+   "0.11010830849409103",
+   "0.12375535815954208",
+   "0.12375548481941223",
+   "0.12375614047050476",
+   "0.12375618517398834",
+   "0.12375813722610474"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.DQF.attr.percent_invalid_due_to_missing_retrieval_coefficients_qf",
+  "n_distinct": 72,
+  "n_old_distinct": 30,
+  "n_new_distinct": 42,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "0.12843969464302063",
+   "0.12844030559062958",
+   "0.12844650447368622",
+   "0.12844659388065338",
+   "0.12844669818878174",
+   "0.1284468024969101"
+  ],
+  "new_values_sample": [
+   "0.11010830849409103",
+   "0.12375535815954208",
+   "0.12375548481941223",
+   "0.12375614047050476",
+   "0.12375618517398834",
+   "0.12375813722610474"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.total_rain_volume.value",
+  "n_distinct": 146,
+  "n_old_distinct": 144,
+  "n_new_distinct": 2,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "1015700.0",
+   "1030203.1875",
+   "1042381.8125",
+   "1055888.625",
+   "1381714.75",
+   "1389209.75"
+  ],
+  "new_values_sample": [
+   "-999.0",
+   "NaN"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.minimum_rainfall_rate.value",
+  "n_distinct": 203,
+  "n_old_distinct": 84,
+  "n_new_distinct": 119,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "0.00010140000085812062",
+   "0.00010730000212788582",
+   "0.00012490000517573208",
+   "0.00013479999324772507",
+   "0.0001773999974830076",
+   "0.00017860000662039965"
+  ],
+  "new_values_sample": [
+   "0.0",
+   "0.00012492485984694213",
+   "0.00013476515596266836",
+   "0.00013567913265433162",
+   "0.00017857404600363225",
+   "0.00018244137754663825"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "global.dataset_name",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20250150000194_e20250150009502_c20250150009588.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20250150010194_e20250150019502_c20250150019585.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20250150020194_e20250150029502_c20250150029598.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20250150030194_e20250150039502_c20250150039587.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20250150600194_e20250150609502_c20250150609593.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20250150610196_e20250150619505_c20250150619589.nc\""
+  ],
+  "new_values_sample": [
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20251610300211_e20251610309520_c20251610310000.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20251610310212_e20251610319520_c20251610320014.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20251610320212_e20251610329520_c20251610330006.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20251610330212_e20251610339520_c20251610340011.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20251610900214_e20251610909522_c20251610910006.nc\"",
+   "\"OR_ABI-L2-RRQPEF-M6_G19_s20251610910214_e20251610919522_c20251610920008.nc\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "global.date_created",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"2025-01-15T00:09:58.8Z\"",
+   "\"2025-01-15T00:19:58.5Z\"",
+   "\"2025-01-15T00:29:59.8Z\"",
+   "\"2025-01-15T00:39:58.7Z\"",
+   "\"2025-01-15T06:09:59.3Z\"",
+   "\"2025-01-15T06:19:58.9Z\""
+  ],
+  "new_values_sample": [
+   "\"2025-06-10T03:10:00.0Z\"",
+   "\"2025-06-10T03:20:01.4Z\"",
+   "\"2025-06-10T03:30:00.6Z\"",
+   "\"2025-06-10T03:40:01.1Z\"",
+   "\"2025-06-10T09:10:00.6Z\"",
+   "\"2025-06-10T09:20:00.8Z\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "global.id",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"06826077-c5b8-416f-bc8c-2927921f67e8\"",
+   "\"08f95a83-5b40-4eda-b7af-e1179492343a\"",
+   "\"09d5cfa2-8fae-4f63-b120-39f865a431e9\"",
+   "\"0a163291-1fad-41bc-a3e2-d927d79a5e92\"",
+   "\"0c785fcc-1eb4-40b6-92b0-a17dd81d74f9\"",
+   "\"0e554aa3-fa26-49dc-8085-dd53ab07f3c6\""
+  ],
+  "new_values_sample": [
+   "\"00a38efa-d8f2-417a-985c-4c734130e62a\"",
+   "\"00b76f34-59c8-490d-a4b0-c3fb2bab1519\"",
+   "\"017acb18-6b89-46ca-bd14-ba57fbb81b78\"",
+   "\"019e54f0-c011-42a9-aec9-7ad6a44b5907\"",
+   "\"01caeb47-e3ca-4551-8fe7-b4b9a6396674\"",
+   "\"0395dc9c-b1ca-4b09-bd70-8a37d869ce3d\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "global.time_coverage_end",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"2025-01-15T00:09:50.2Z\"",
+   "\"2025-01-15T00:19:50.2Z\"",
+   "\"2025-01-15T00:29:50.2Z\"",
+   "\"2025-01-15T00:39:50.2Z\"",
+   "\"2025-01-15T06:09:50.2Z\"",
+   "\"2025-01-15T06:19:50.5Z\""
+  ],
+  "new_values_sample": [
+   "\"2025-06-10T03:09:52.0Z\"",
+   "\"2025-06-10T03:19:52.0Z\"",
+   "\"2025-06-10T03:29:52.0Z\"",
+   "\"2025-06-10T03:39:52.0Z\"",
+   "\"2025-06-10T09:09:52.2Z\"",
+   "\"2025-06-10T09:19:52.2Z\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "global.time_coverage_start",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"2025-01-15T00:00:19.4Z\"",
+   "\"2025-01-15T00:10:19.4Z\"",
+   "\"2025-01-15T00:20:19.4Z\"",
+   "\"2025-01-15T00:30:19.4Z\"",
+   "\"2025-01-15T06:00:19.4Z\"",
+   "\"2025-01-15T06:10:19.6Z\""
+  ],
+  "new_values_sample": [
+   "\"2025-06-10T03:00:21.1Z\"",
+   "\"2025-06-10T03:10:21.2Z\"",
+   "\"2025-06-10T03:20:21.2Z\"",
+   "\"2025-06-10T03:30:21.2Z\"",
+   "\"2025-06-10T09:00:21.4Z\"",
+   "\"2025-06-10T09:10:21.4Z\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_10_2km_data",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"OR_L2-CMIPF-M6C10_G19_s20250150000194_e20250150009502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C10_G19_s20250150010194_e20250150019502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C10_G19_s20250150020194_e20250150029502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C10_G19_s20250150030194_e20250150039502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C10_G19_s20250150600194_e20250150609502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C10_G19_s20250150610196_e20250150619505_c*.nc\""
+  ],
+  "new_values_sample": [
+   "\"OR_ABI-L2-CMIPF-M6C10_G19_s20251610300211_e20251610309*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C10_G19_s20251610310212_e20251610319*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C10_G19_s20251610320212_e20251610329*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C10_G19_s20251610330212_e20251610339*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C10_G19_s20251610900214_e20251610909*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C10_G19_s20251610910214_e20251610919*_c*.nc\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_11_2km_data",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"OR_L2-CMIPF-M6C11_G19_s20250150000194_e20250150009502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C11_G19_s20250150010194_e20250150019502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C11_G19_s20250150020194_e20250150029502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C11_G19_s20250150030194_e20250150039502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C11_G19_s20250150600194_e20250150609502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C11_G19_s20250150610196_e20250150619505_c*.nc\""
+  ],
+  "new_values_sample": [
+   "\"OR_ABI-L2-CMIPF-M6C11_G19_s20251610300211_e20251610309*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C11_G19_s20251610310212_e20251610319*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C11_G19_s20251610320212_e20251610329*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C11_G19_s20251610330212_e20251610339*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C11_G19_s20251610900214_e20251610909*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C11_G19_s20251610910214_e20251610919*_c*.nc\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_14_2km_data",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"OR_L2-CMIPF-M6C14_G19_s20250150000194_e20250150009502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C14_G19_s20250150010194_e20250150019502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C14_G19_s20250150020194_e20250150029502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C14_G19_s20250150030194_e20250150039502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C14_G19_s20250150600194_e20250150609502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C14_G19_s20250150610196_e20250150619505_c*.nc\""
+  ],
+  "new_values_sample": [
+   "\"OR_ABI-L2-CMIPF-M6C14_G19_s20251610300211_e20251610309*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C14_G19_s20251610310212_e20251610319*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C14_G19_s20251610320212_e20251610329*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C14_G19_s20251610330212_e20251610339*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C14_G19_s20251610900214_e20251610909*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C14_G19_s20251610910214_e20251610919*_c*.nc\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_15_2km_data",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"OR_L2-CMIPF-M6C15_G19_s20250150000194_e20250150009502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C15_G19_s20250150010194_e20250150019502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C15_G19_s20250150020194_e20250150029502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C15_G19_s20250150030194_e20250150039502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C15_G19_s20250150600194_e20250150609502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C15_G19_s20250150610196_e20250150619505_c*.nc\""
+  ],
+  "new_values_sample": [
+   "\"OR_ABI-L2-CMIPF-M6C15_G19_s20251610300211_e20251610309*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C15_G19_s20251610310212_e20251610319*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C15_G19_s20251610320212_e20251610329*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C15_G19_s20251610330212_e20251610339*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C15_G19_s20251610900214_e20251610909*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C15_G19_s20251610910214_e20251610919*_c*.nc\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.algorithm_dynamic_input_data_container.attr.input_ABI_L2_brightness_temperature_band_8_2km_data",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "\"OR_L2-CMIPF-M6C08_G19_s20250150000194_e20250150009502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C08_G19_s20250150010194_e20250150019502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C08_G19_s20250150020194_e20250150029502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C08_G19_s20250150030194_e20250150039502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C08_G19_s20250150600194_e20250150609502_c*.nc\"",
+   "\"OR_L2-CMIPF-M6C08_G19_s20250150610196_e20250150619505_c*.nc\""
+  ],
+  "new_values_sample": [
+   "\"OR_ABI-L2-CMIPF-M6C08_G19_s20251610300211_e20251610309*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C08_G19_s20251610310212_e20251610319*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C08_G19_s20251610320212_e20251610329*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C08_G19_s20251610330212_e20251610339*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C08_G19_s20251610900214_e20251610909*_c*.nc\"",
+   "\"OR_ABI-L2-CMIPF-M6C08_G19_s20251610910214_e20251610919*_c*.nc\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.mean_rainfall_rate.value",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "10.582998275756836",
+   "10.663681983947754",
+   "10.781715393066406",
+   "10.812260627746582",
+   "11.180556297302246",
+   "11.275076866149902"
+  ],
+  "new_values_sample": [
+   "0.04338662326335907",
+   "0.04427320882678032",
+   "0.045570433139801025",
+   "0.04642610624432564",
+   "0.04865245521068573",
+   "0.048774540424346924"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.value",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "10.114195823669434",
+   "10.174221992492676",
+   "10.240885734558105",
+   "10.510929107666016",
+   "10.550365447998047",
+   "10.626214027404785"
+  ],
+  "new_values_sample": [
+   "0.5994934439659119",
+   "0.6066728234291077",
+   "0.6384729743003845",
+   "0.6523923277854919",
+   "0.6602752208709717",
+   "0.6679036021232605"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.t.value",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "790171504.850203",
+   "790172104.853531",
+   "790172704.853559",
+   "790173304.854371",
+   "790193104.871591",
+   "790193705.103149"
+  ],
+  "new_values_sample": [
+   "802796706.607203",
+   "802797306.613467",
+   "802797906.615309",
+   "802798506.612639",
+   "802818306.867438",
+   "802818906.867464"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.total_pixels_with_rain.value",
+  "n_distinct": 672,
+  "n_old_distinct": 144,
+  "n_new_distinct": 528,
+  "disjoint": true,
+  "majority_purity": 1.0,
+  "old_values_sample": [
+   "190407",
+   "203849",
+   "203926",
+   "204436",
+   "205694",
+   "214693"
+  ],
+  "new_values_sample": [
+   "187774",
+   "188029",
+   "189787",
+   "191220",
+   "192050",
+   "193630"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "size",
+  "n_distinct": 670,
+  "n_old_distinct": 144,
+  "n_new_distinct": 527,
+  "disjoint": false,
+  "majority_purity": 0.9985,
+  "old_values_sample": [
+   1063257,
+   1166736,
+   1167207,
+   1169469,
+   1181236,
+   1182990
+  ],
+  "new_values_sample": [
+   1054699,
+   1055203,
+   1056264,
+   1057853,
+   1078703,
+   1078975
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.rainfall_rate_outlier_pixel_count.value",
+  "n_distinct": 645,
+  "n_old_distinct": 143,
+  "n_new_distinct": 510,
+  "disjoint": false,
+  "majority_purity": 0.9881,
+  "old_values_sample": [
+   "1080",
+   "1081",
+   "1097",
+   "1119",
+   "1210",
+   "1214"
+  ],
+  "new_values_sample": [
+   "10000",
+   "10001",
+   "1015",
+   "10282",
+   "1031",
+   "1037"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "global.orbital_slot",
+  "n_distinct": 2,
+  "n_old_distinct": 2,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.9048,
+  "old_values_sample": [
+   "\"GOES-East\"",
+   "\"GOES-Test\""
+  ],
+  "new_values_sample": [
+   "\"GOES-East\""
+  ],
+  "constant_in_old": false,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_eastbound_longitude",
+  "n_distinct": 2,
+  "n_old_distinct": 2,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.9048,
+  "old_values_sample": [
+   "-8.200499534606934",
+   "6.299499988555908"
+  ],
+  "new_values_sample": [
+   "6.299499988555908"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_lon_center",
+  "n_distinct": 2,
+  "n_old_distinct": 2,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.9048,
+  "old_values_sample": [
+   "-75.0",
+   "-89.5"
+  ],
+  "new_values_sample": [
+   "-75.0"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_lon_nadir",
+  "n_distinct": 2,
+  "n_old_distinct": 2,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.9048,
+  "old_values_sample": [
+   "-75.0",
+   "-89.5"
+  ],
+  "new_values_sample": [
+   "-75.0"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_westbound_longitude",
+  "n_distinct": 2,
+  "n_old_distinct": 2,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.9048,
+  "old_values_sample": [
+   "-156.29949951171875",
+   "-170.79949951171875"
+  ],
+  "new_values_sample": [
+   "-156.29949951171875"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.attr.longitude_of_projection_origin",
+  "n_distinct": 2,
+  "n_old_distinct": 2,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.9048,
+  "old_values_sample": [
+   "-75.0",
+   "-89.5"
+  ],
+  "new_values_sample": [
+   "-75.0"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lon.value",
+  "n_distinct": 2,
+  "n_old_distinct": 2,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.9048,
+  "old_values_sample": [
+   "-75.19999694824219",
+   "-89.5"
+  ],
+  "new_values_sample": [
+   "-75.19999694824219"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.value",
+  "n_distinct": 159,
+  "n_old_distinct": 60,
+  "n_new_distinct": 144,
+  "disjoint": false,
+  "majority_purity": 0.811,
+  "old_values_sample": [
+   "48.79977035522461",
+   "49.047420501708984",
+   "60.871337890625",
+   "64.03009033203125",
+   "74.06588745117188",
+   "82.0017318725586"
+  ],
+  "new_values_sample": [
+   "59.08995056152344",
+   "60.784427642822266",
+   "68.07901763916016",
+   "71.303955078125",
+   "72.73115539550781",
+   "75.61418914794922"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "creation_scan_delta_s",
+  "n_distinct": 13,
+  "n_old_distinct": 7,
+  "n_new_distinct": 11,
+  "disjoint": false,
+  "majority_purity": 0.7961,
+  "old_values_sample": [
+   578.0,
+   579.0,
+   580.0,
+   581.0,
+   582.0,
+   584.0
+  ],
+  "new_values_sample": [
+   575.0,
+   576.0,
+   577.0,
+   578.0,
+   579.0,
+   580.0
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.DQF.attr.percent_good_quality_qf",
+  "n_distinct": 9,
+  "n_old_distinct": 4,
+  "n_new_distinct": 7,
+  "disjoint": false,
+  "majority_purity": 0.7902,
+  "old_values_sample": [
+   "0.7952265739440918",
+   "0.8670178055763245",
+   "0.8748562932014465",
+   "0.879818320274353"
+  ],
+  "new_values_sample": [
+   "0.7961270213127136",
+   "0.833863377571106",
+   "0.8698943257331848",
+   "0.8748562932014465",
+   "0.8789810538291931",
+   "0.8798182606697083"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.total_pixels_with_successful_retrieval.value",
+  "n_distinct": 9,
+  "n_old_distinct": 5,
+  "n_new_distinct": 7,
+  "disjoint": false,
+  "majority_purity": 0.7902,
+  "old_values_sample": [
+   "18327087",
+   "19981614",
+   "20162264",
+   "20276619",
+   "20276620"
+  ],
+  "new_values_sample": [
+   "18347839",
+   "19217526",
+   "20047908",
+   "20162264",
+   "20257325",
+   "20276619"
+  ],
+  "constant_in_old": false,
+  "constant_in_new": false
+ },
+ {
+  "field": "date_created.frac_digits",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   1
+  ],
+  "new_values_sample": [
+   1
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "date_created.length",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   22
+  ],
+  "new_values_sample": [
+   22
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "dim_names",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "{\"band\": 1, \"number_of_LZA_bounds\": 2, \"number_of_SZA_bounds\": 2, \"number_of_image_bounds\": 2, \"number_of_lat_bounds\": 2, \"number_of_rainfall_rate_bounds\": 2, \"number_of_sunglint_angle_bounds\": 2, \"number_of_time_bounds\": 2, \"x\": 5424, \"y\": 5424}"
+  ],
+  "new_values_sample": [
+   "{\"band\": 1, \"number_of_LZA_bounds\": 2, \"number_of_SZA_bounds\": 2, \"number_of_image_bounds\": 2, \"number_of_lat_bounds\": 2, \"number_of_rainfall_rate_bounds\": 2, \"number_of_sunglint_angle_bounds\": 2, \"number_of_time_bounds\": 2, \"x\": 5424, \"y\": 5424}"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "file.mode_sat",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "M6_G19"
+  ],
+  "new_values_sample": [
+   "M6_G19"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.Conventions",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"CF-1.7\""
+  ],
+  "new_values_sample": [
+   "\"CF-1.7\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.Metadata_Conventions",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"Unidata Dataset Discovery v1.0\""
+  ],
+  "new_values_sample": [
+   "\"Unidata Dataset Discovery v1.0\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.cdm_data_type",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"Image\""
+  ],
+  "new_values_sample": [
+   "\"Image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.institution",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services\""
+  ],
+  "new_values_sample": [
+   "\"DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.instrument_ID",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"FM4\""
+  ],
+  "new_values_sample": [
+   "\"FM4\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.instrument_type",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"GOES-R Series Advanced Baseline Imager (ABI)\""
+  ],
+  "new_values_sample": [
+   "\"GOES-R Series Advanced Baseline Imager (ABI)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.iso_series_metadata_id",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"3a3268a0-b006-11e1-afa6-0800200c9a66\""
+  ],
+  "new_values_sample": [
+   "\"3a3268a0-b006-11e1-afa6-0800200c9a66\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.keywords",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"ATMOSPHERE > PRECIPITATION > PRECIPITATION RATE\""
+  ],
+  "new_values_sample": [
+   "\"ATMOSPHERE > PRECIPITATION > PRECIPITATION RATE\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.keywords_vocabulary",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0\""
+  ],
+  "new_values_sample": [
+   "\"NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.license",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"Unclassified data.  Access is restricted to approved users only.\""
+  ],
+  "new_values_sample": [
+   "\"Unclassified data.  Access is restricted to approved users only.\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.naming_authority",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"gov.nesdis.noaa\""
+  ],
+  "new_values_sample": [
+   "\"gov.nesdis.noaa\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.platform_ID",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"G19\""
+  ],
+  "new_values_sample": [
+   "\"G19\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.processing_level",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"National Aeronautics and Space Administration (NASA) L2\""
+  ],
+  "new_values_sample": [
+   "\"National Aeronautics and Space Administration (NASA) L2\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.production_data_source",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"Realtime\""
+  ],
+  "new_values_sample": [
+   "\"Realtime\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.production_environment",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"OE\""
+  ],
+  "new_values_sample": [
+   "\"OE\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.project",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"GOES\""
+  ],
+  "new_values_sample": [
+   "\"GOES\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.scene_id",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"Full Disk\""
+  ],
+  "new_values_sample": [
+   "\"Full Disk\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.standard_name_vocabulary",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"CF Standard Name Table (v35, 20 July 2016)\""
+  ],
+  "new_values_sample": [
+   "\"CF Standard Name Table (v35, 20 July 2016)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.summary",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"The Rainfall Rate - Quantitative Precipitation Estimate product consists of pixels containing the rainfall rate. This product is generated by establishing statistical relationships from matching the observed cloud top brightness temperatures with rainfall occurrence and rate as derived by microwave sensors using rainfall predictors based on brightness temperatures measured in ABI emissive bands at wavelengths of 6.17, 7.34, 8.44, 11.19, and 12.27 um. Product data is generated both day and night.\""
+  ],
+  "new_values_sample": [
+   "\"The Rainfall Rate - Quantitative Precipitation Estimate product consists of pixels containing the rainfall rate. This product is generated by establishing statistical relationships from matching the observed cloud top brightness temperatures with rainfall occurrence and rate as derived by microwave sensors using rainfall predictors based on brightness temperatures measured in ABI emissive bands at wavelengths of 6.17, 7.34, 8.44, 11.19, and 12.27 um. Product data is generated both day and night.\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.timeline_id",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"ABI Mode 6\""
+  ],
+  "new_values_sample": [
+   "\"ABI Mode 6\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.title",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"ABI L2 Rainfall Rate - Quantitative Precipitation Estimate\""
+  ],
+  "new_values_sample": [
+   "\"ABI L2 Rainfall Rate - Quantitative Precipitation Estimate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "255"
+  ],
+  "new_values_sample": [
+   "255"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude: point retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point solar_zenith_angle: point t: point area: point\""
+  ],
+  "new_values_sample": [
+   "\"latitude: point retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point solar_zenith_angle: point t: point area: point\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude retrieval_local_zenith_angle quantitative_local_zenith_angle solar_zenith_angle t y x\""
+  ],
+  "new_values_sample": [
+   "\"latitude retrieval_local_zenith_angle quantitative_local_zenith_angle solar_zenith_angle t y x\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.flag_masks",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[1, 1, 2, 4, 8, 16, 32, 64]"
+  ],
+  "new_values_sample": [
+   "[1, 1, 2, 4, 8, 16, 32, 64]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.flag_meanings",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"good_quality_qf bad_quality_qf degraded_due_to_LZA_or_latitude_threshold_exceeded_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_rate_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_rate_predictor_fails_validation_qf invalid_due_to_missing_retrieval_coefficients_qf\""
+  ],
+  "new_values_sample": [
+   "\"good_quality_qf bad_quality_qf degraded_due_to_LZA_or_latitude_threshold_exceeded_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_rate_predictor_fails_validation_qf invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_rate_predictor_fails_validation_qf invalid_due_to_missing_retrieval_coefficients_qf\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.flag_values",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[0, 1, 2, 4, 8, 16, 32, 64]"
+  ],
+  "new_values_sample": [
+   "[0, 1, 2, 4, 8, 16, 32, 64]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"ABI L2+ Rainfall Rate - Quantitative Precipitation Estimate Data Quality Flags\""
+  ],
+  "new_values_sample": [
+   "\"ABI L2+ Rainfall Rate - Quantitative Precipitation Estimate Data Quality Flags\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.number_of_qf_values",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "8"
+  ],
+  "new_values_sample": [
+   "8"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"status_flag\""
+  ],
+  "new_values_sample": [
+   "\"status_flag\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"1\""
+  ],
+  "new_values_sample": [
+   "\"1\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.attr.valid_range",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[0, 127]"
+  ],
+  "new_values_sample": [
+   "[0, 127]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "uint8"
+  ],
+  "new_values_sample": [
+   "uint8"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.DQF.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[5424, 5424]"
+  ],
+  "new_values_sample": [
+   "[5424, 5424]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "65535"
+  ],
+  "new_values_sample": [
+   "65535"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.add_offset",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0"
+  ],
+  "new_values_sample": [
+   "0.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.ancillary_variables",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"DQF\""
+  ],
+  "new_values_sample": [
+   "\"DQF\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude: point (good quality pixel produced) retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: sum (good quality pixel produced) solar_zenith_angle: sum (good quality pixel produced) t: point area: point\""
+  ],
+  "new_values_sample": [
+   "\"latitude: point (good quality pixel produced) retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: sum (good quality pixel produced) solar_zenith_angle: sum (good quality pixel produced) t: point area: point\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude retrieval_local_zenith_angle quantitative_local_zenith_angle solar_zenith_angle t y x\""
+  ],
+  "new_values_sample": [
+   "\"latitude retrieval_local_zenith_angle quantitative_local_zenith_angle solar_zenith_angle t y x\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"ABI L2+ Rainfall Rate - Quantitative Precipitation Estimate\""
+  ],
+  "new_values_sample": [
+   "\"ABI L2+ Rainfall Rate - Quantitative Precipitation Estimate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.resolution",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"y: 0.000056 rad x: 0.000056 rad\""
+  ],
+  "new_values_sample": [
+   "\"y: 0.000056 rad x: 0.000056 rad\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.scale_factor",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0015260200016200542"
+  ],
+  "new_values_sample": [
+   "0.0015260200016200542"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "new_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"mm h-1\""
+  ],
+  "new_values_sample": [
+   "\"mm h-1\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.attr.valid_range",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[0, 65530]"
+  ],
+  "new_values_sample": [
+   "[0, 65530]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "uint16"
+  ],
+  "new_values_sample": [
+   "uint16"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.RRQPE.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[5424, 5424]"
+  ],
+  "new_values_sample": [
+   "[5424, 5424]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate.attr.bounds",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate_bounds\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate_bounds\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"threshold rainfall rate for including pixel in image statistics\""
+  ],
+  "new_values_sample": [
+   "\"threshold rainfall rate for including pixel in image statistics\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "new_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"mm h-1\""
+  ],
+  "new_values_sample": [
+   "\"mm h-1\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "1.0"
+  ],
+  "new_values_sample": [
+   "1.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate_bounds.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rainfall rate range for including pixel in image statistics\""
+  ],
+  "new_values_sample": [
+   "\"rainfall rate range for including pixel in image statistics\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate_bounds.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.accounted_rainfall_rate_bounds.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[2]"
+  ],
+  "new_values_sample": [
+   "[2]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.algorithm_dynamic_input_data_container.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"container for filenames of dynamic algorithm input data\""
+  ],
+  "new_values_sample": [
+   "\"container for filenames of dynamic algorithm input data\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.algorithm_dynamic_input_data_container.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "int32"
+  ],
+  "new_values_sample": [
+   "int32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.algorithm_dynamic_input_data_container.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.algorithm_product_version_container.attr.algorithm_version",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"OR_ABI-L2-ALG-RRQPE_v01r00.zip\""
+  ],
+  "new_values_sample": [
+   "\"OR_ABI-L2-ALG-RRQPE_v01r00.zip\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.algorithm_product_version_container.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"container for algorithm package filename and product version\""
+  ],
+  "new_values_sample": [
+   "\"container for algorithm package filename and product version\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.algorithm_product_version_container.attr.product_version",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"v01r00\""
+  ],
+  "new_values_sample": [
+   "\"v01r00\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.algorithm_product_version_container.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "int32"
+  ],
+  "new_values_sample": [
+   "int32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.algorithm_product_version_container.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_lat_center",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0"
+  ],
+  "new_values_sample": [
+   "0.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_lat_nadir",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0"
+  ],
+  "new_values_sample": [
+   "0.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_lat_units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"degrees_north\""
+  ],
+  "new_values_sample": [
+   "\"degrees_north\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_lon_units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"degrees_east\""
+  ],
+  "new_values_sample": [
+   "\"degrees_east\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_northbound_latitude",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "81.32820129394531"
+  ],
+  "new_values_sample": [
+   "81.32820129394531"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.geospatial_southbound_latitude",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-81.32820129394531"
+  ],
+  "new_values_sample": [
+   "-81.32820129394531"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"geospatial latitude and longitude references\""
+  ],
+  "new_values_sample": [
+   "\"geospatial latitude and longitude references\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.attr.grid_mapping_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"geostationary\""
+  ],
+  "new_values_sample": [
+   "\"geostationary\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.attr.inverse_flattening",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "298.2572221"
+  ],
+  "new_values_sample": [
+   "298.2572221"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.attr.latitude_of_projection_origin",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0"
+  ],
+  "new_values_sample": [
+   "0.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"GOES-R ABI fixed grid projection\""
+  ],
+  "new_values_sample": [
+   "\"GOES-R ABI fixed grid projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.attr.perspective_point_height",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "35786023.0"
+  ],
+  "new_values_sample": [
+   "35786023.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.attr.semi_major_axis",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "6378137.0"
+  ],
+  "new_values_sample": [
+   "6378137.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.attr.semi_minor_axis",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "6356752.31414"
+  ],
+  "new_values_sample": [
+   "6356752.31414"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.attr.sweep_angle_axis",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"x\""
+  ],
+  "new_values_sample": [
+   "\"x\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "int32"
+  ],
+  "new_values_sample": [
+   "int32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.goes_imager_projection.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude.attr.bounds",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude_bounds\""
+  ],
+  "new_values_sample": [
+   "\"latitude_bounds\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"threshold latitude for good quality rainfall rate QPE data production\""
+  ],
+  "new_values_sample": [
+   "\"threshold latitude for good quality rainfall rate QPE data production\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude\""
+  ],
+  "new_values_sample": [
+   "\"latitude\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"degrees_north\""
+  ],
+  "new_values_sample": [
+   "\"degrees_north\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "60.0"
+  ],
+  "new_values_sample": [
+   "60.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude_bounds.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude range where good quality rainfall rate QPE data is produced\""
+  ],
+  "new_values_sample": [
+   "\"latitude range where good quality rainfall rate QPE data is produced\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude_bounds.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.latitude_bounds.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[2]"
+  ],
+  "new_values_sample": [
+   "[2]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"maximum rainfall rate\""
+  ],
+  "new_values_sample": [
+   "\"maximum rainfall rate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "new_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"mm h-1\""
+  ],
+  "new_values_sample": [
+   "\"mm h-1\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.attr.valid_range",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[1.0, 100.0]"
+  ],
+  "new_values_sample": [
+   "[1.0, 100.0]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.maximum_rainfall_rate.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"mean rainfall rate\""
+  ],
+  "new_values_sample": [
+   "\"mean rainfall rate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "new_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"mm h-1\""
+  ],
+  "new_values_sample": [
+   "\"mm h-1\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.attr.valid_range",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[1.0, 100.0]"
+  ],
+  "new_values_sample": [
+   "[1.0, 100.0]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.mean_rainfall_rate.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"minimum rainfall rate\""
+  ],
+  "new_values_sample": [
+   "\"minimum rainfall rate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "new_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"mm h-1\""
+  ],
+  "new_values_sample": [
+   "\"mm h-1\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.attr.valid_range",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[1.0, 100.0]"
+  ],
+  "new_values_sample": [
+   "[1.0, 100.0]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.minimum_rainfall_rate.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_height.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_height.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"nominal satellite height above GRS 80 ellipsoid (platform altitude)\""
+  ],
+  "new_values_sample": [
+   "\"nominal satellite height above GRS 80 ellipsoid (platform altitude)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_height.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"height_above_reference_ellipsoid\""
+  ],
+  "new_values_sample": [
+   "\"height_above_reference_ellipsoid\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_height.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"km\""
+  ],
+  "new_values_sample": [
+   "\"km\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_height.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_height.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_height.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "35786.0234375"
+  ],
+  "new_values_sample": [
+   "35786.0234375"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lat.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lat.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"nominal satellite subpoint latitude (platform latitude)\""
+  ],
+  "new_values_sample": [
+   "\"nominal satellite subpoint latitude (platform latitude)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lat.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude\""
+  ],
+  "new_values_sample": [
+   "\"latitude\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lat.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"degrees_north\""
+  ],
+  "new_values_sample": [
+   "\"degrees_north\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lat.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lat.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lat.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0"
+  ],
+  "new_values_sample": [
+   "0.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lon.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lon.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"nominal satellite subpoint longitude (platform longitude)\""
+  ],
+  "new_values_sample": [
+   "\"nominal satellite subpoint longitude (platform longitude)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lon.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"longitude\""
+  ],
+  "new_values_sample": [
+   "\"longitude\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lon.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"degrees_east\""
+  ],
+  "new_values_sample": [
+   "\"degrees_east\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lon.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.nominal_satellite_subpoint_lon.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"t: sum area: sum (uncorrectable GRB errors only)\""
+  ],
+  "new_values_sample": [
+   "\"t: sum area: sum (uncorrectable GRB errors only)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"percent data lost due to uncorrectable GRB errors\""
+  ],
+  "new_values_sample": [
+   "\"percent data lost due to uncorrectable GRB errors\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"percent\""
+  ],
+  "new_values_sample": [
+   "\"percent\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.attr.valid_range",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[0.0, 1.0]"
+  ],
+  "new_values_sample": [
+   "[0.0, 1.0]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_GRB_errors.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0"
+  ],
+  "new_values_sample": [
+   "0.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"t: sum area: sum (uncorrectable L0 errors only)\""
+  ],
+  "new_values_sample": [
+   "\"t: sum area: sum (uncorrectable L0 errors only)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"percent data lost due to uncorrectable L0 errors\""
+  ],
+  "new_values_sample": [
+   "\"percent data lost due to uncorrectable L0 errors\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"percent\""
+  ],
+  "new_values_sample": [
+   "\"percent\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.attr.valid_range",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[0.0, 1.0]"
+  ],
+  "new_values_sample": [
+   "[0.0, 1.0]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.percent_uncorrectable_L0_errors.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0"
+  ],
+  "new_values_sample": [
+   "0.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.processing_parm_version_container.attr.L2_processing_parm_version",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"OR_ABI-L2-PARM-RRQPE_v01r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip\""
+  ],
+  "new_values_sample": [
+   "\"OR_ABI-L2-PARM-RRQPE_v01r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.processing_parm_version_container.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"container for processing parameter filenames\""
+  ],
+  "new_values_sample": [
+   "\"container for processing parameter filenames\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.processing_parm_version_container.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "int32"
+  ],
+  "new_values_sample": [
+   "int32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.processing_parm_version_container.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle.attr.bounds",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"quantitative_local_zenith_angle_bounds\""
+  ],
+  "new_values_sample": [
+   "\"quantitative_local_zenith_angle_bounds\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality rainfall rate QPE data production\""
+  ],
+  "new_values_sample": [
+   "\"threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality rainfall rate QPE data production\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"platform_zenith_angle\""
+  ],
+  "new_values_sample": [
+   "\"platform_zenith_angle\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"degree\""
+  ],
+  "new_values_sample": [
+   "\"degree\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "70.0"
+  ],
+  "new_values_sample": [
+   "70.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle_bounds.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"local zenith angle degree range where good quality rainfall rate QPE data is produced\""
+  ],
+  "new_values_sample": [
+   "\"local zenith angle degree range where good quality rainfall rate QPE data is produced\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle_bounds.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.quantitative_local_zenith_angle_bounds.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[2]"
+  ],
+  "new_values_sample": [
+   "[2]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.rainfall_rate_outlier_pixel_count.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-1"
+  ],
+  "new_values_sample": [
+   "-1"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.rainfall_rate_outlier_pixel_count.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where rain\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where rain\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.rainfall_rate_outlier_pixel_count.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.rainfall_rate_outlier_pixel_count.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.rainfall_rate_outlier_pixel_count.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"number of rainfall rate pixels whose value is outside valid measurement range\""
+  ],
+  "new_values_sample": [
+   "\"number of rainfall rate pixels whose value is outside valid measurement range\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.rainfall_rate_outlier_pixel_count.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"count\""
+  ],
+  "new_values_sample": [
+   "\"count\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.rainfall_rate_outlier_pixel_count.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "int32"
+  ],
+  "new_values_sample": [
+   "int32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.rainfall_rate_outlier_pixel_count.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle.attr.bounds",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"retrieval_local_zenith_angle_bounds\""
+  ],
+  "new_values_sample": [
+   "\"retrieval_local_zenith_angle_bounds\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality rainfall rate QPE data production\""
+  ],
+  "new_values_sample": [
+   "\"threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality rainfall rate QPE data production\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"platform_zenith_angle\""
+  ],
+  "new_values_sample": [
+   "\"platform_zenith_angle\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"degree\""
+  ],
+  "new_values_sample": [
+   "\"degree\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "90.0"
+  ],
+  "new_values_sample": [
+   "90.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle_bounds.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"local zenith angle degree range where good or degraded quality rainfall rate QPE data is produced\""
+  ],
+  "new_values_sample": [
+   "\"local zenith angle degree range where good or degraded quality rainfall rate QPE data is produced\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle_bounds.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.retrieval_local_zenith_angle_bounds.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[2]"
+  ],
+  "new_values_sample": [
+   "[2]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle.attr.bounds",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"solar_zenith_angle_bounds\""
+  ],
+  "new_values_sample": [
+   "\"solar_zenith_angle_bounds\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality rainfall rate QPE data production\""
+  ],
+  "new_values_sample": [
+   "\"threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality rainfall rate QPE data production\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"solar_zenith_angle\""
+  ],
+  "new_values_sample": [
+   "\"solar_zenith_angle\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"degree\""
+  ],
+  "new_values_sample": [
+   "\"degree\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "180.0"
+  ],
+  "new_values_sample": [
+   "180.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle_bounds.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"solar zenith angle degree range where good quality rainfall rate QPE data is produced\""
+  ],
+  "new_values_sample": [
+   "\"solar zenith angle degree range where good quality rainfall rate QPE data is produced\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle_bounds.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.solar_zenith_angle_bounds.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[2]"
+  ],
+  "new_values_sample": [
+   "[2]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"standard deviation of rainfall rate values\""
+  ],
+  "new_values_sample": [
+   "\"standard deviation of rainfall rate values\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "new_values_sample": [
+   "\"rainfall_rate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"mm h-1\""
+  ],
+  "new_values_sample": [
+   "\"mm h-1\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.standard_deviation_rainfall_rate.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.t.attr.axis",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"T\""
+  ],
+  "new_values_sample": [
+   "\"T\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.t.attr.bounds",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"time_bounds\""
+  ],
+  "new_values_sample": [
+   "\"time_bounds\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.t.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"J2000 epoch mid-point between the start and end image scan in seconds\""
+  ],
+  "new_values_sample": [
+   "\"J2000 epoch mid-point between the start and end image scan in seconds\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.t.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"time\""
+  ],
+  "new_values_sample": [
+   "\"time\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.t.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"seconds since 2000-01-01 12:00:00\""
+  ],
+  "new_values_sample": [
+   "\"seconds since 2000-01-01 12:00:00\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.t.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float64"
+  ],
+  "new_values_sample": [
+   "float64"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.t.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.time_bounds.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"Scan start and end times in seconds since epoch (2000-01-01 12:00:00)\""
+  ],
+  "new_values_sample": [
+   "\"Scan start and end times in seconds since epoch (2000-01-01 12:00:00)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.time_bounds.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float64"
+  ],
+  "new_values_sample": [
+   "float64"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.time_bounds.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[2]"
+  ],
+  "new_values_sample": [
+   "[2]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_rain.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-1"
+  ],
+  "new_values_sample": [
+   "-1"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_rain.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_rain.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_rain.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_rain.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"number of good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)\""
+  ],
+  "new_values_sample": [
+   "\"number of good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_rain.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"count\""
+  ],
+  "new_values_sample": [
+   "\"count\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_rain.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "int32"
+  ],
+  "new_values_sample": [
+   "int32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_rain.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_successful_retrieval.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-1"
+  ],
+  "new_values_sample": [
+   "-1"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_successful_retrieval.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only)\""
+  ],
+  "new_values_sample": [
+   "\"latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_successful_retrieval.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_successful_retrieval.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_successful_retrieval.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"number of good rainfall rate algorithm retrievals\""
+  ],
+  "new_values_sample": [
+   "\"number of good rainfall rate algorithm retrievals\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_successful_retrieval.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"count\""
+  ],
+  "new_values_sample": [
+   "\"count\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_successful_retrieval.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "int32"
+  ],
+  "new_values_sample": [
+   "int32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_pixels_with_successful_retrieval.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_rain_volume.attr._FillValue",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-999.0"
+  ],
+  "new_values_sample": [
+   "-999.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_rain_volume.attr.cell_methods",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_rain_volume.attr.coordinates",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "new_values_sample": [
+   "\"accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_rain_volume.attr.grid_mapping",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "new_values_sample": [
+   "\"goes_imager_projection\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_rain_volume.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)\""
+  ],
+  "new_values_sample": [
+   "\"sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_rain_volume.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"mm h-1\""
+  ],
+  "new_values_sample": [
+   "\"mm h-1\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_rain_volume.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.total_rain_volume.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x.attr.add_offset",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-0.15184399485588074"
+  ],
+  "new_values_sample": [
+   "-0.15184399485588074"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x.attr.axis",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"X\""
+  ],
+  "new_values_sample": [
+   "\"X\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"GOES fixed grid projection x-coordinate\""
+  ],
+  "new_values_sample": [
+   "\"GOES fixed grid projection x-coordinate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x.attr.scale_factor",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "5.6000000768108293e-05"
+  ],
+  "new_values_sample": [
+   "5.6000000768108293e-05"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"projection_x_coordinate\""
+  ],
+  "new_values_sample": [
+   "\"projection_x_coordinate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rad\""
+  ],
+  "new_values_sample": [
+   "\"rad\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "int16"
+  ],
+  "new_values_sample": [
+   "int16"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[5424]"
+  ],
+  "new_values_sample": [
+   "[5424]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image.attr.axis",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"X\""
+  ],
+  "new_values_sample": [
+   "\"X\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"GOES-R fixed grid projection x-coordinate center of image\""
+  ],
+  "new_values_sample": [
+   "\"GOES-R fixed grid projection x-coordinate center of image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"projection_x_coordinate\""
+  ],
+  "new_values_sample": [
+   "\"projection_x_coordinate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rad\""
+  ],
+  "new_values_sample": [
+   "\"rad\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0"
+  ],
+  "new_values_sample": [
+   "0.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image_bounds.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"GOES-R fixed grid projection x-coordinate west/east extent of image\""
+  ],
+  "new_values_sample": [
+   "\"GOES-R fixed grid projection x-coordinate west/east extent of image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image_bounds.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rad\""
+  ],
+  "new_values_sample": [
+   "\"rad\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image_bounds.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.x_image_bounds.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[2]"
+  ],
+  "new_values_sample": [
+   "[2]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y.attr.add_offset",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.15184399485588074"
+  ],
+  "new_values_sample": [
+   "0.15184399485588074"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y.attr.axis",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"Y\""
+  ],
+  "new_values_sample": [
+   "\"Y\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"GOES fixed grid projection y-coordinate\""
+  ],
+  "new_values_sample": [
+   "\"GOES fixed grid projection y-coordinate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y.attr.scale_factor",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-5.6000000768108293e-05"
+  ],
+  "new_values_sample": [
+   "-5.6000000768108293e-05"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"projection_y_coordinate\""
+  ],
+  "new_values_sample": [
+   "\"projection_y_coordinate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rad\""
+  ],
+  "new_values_sample": [
+   "\"rad\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "int16"
+  ],
+  "new_values_sample": [
+   "int16"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[5424]"
+  ],
+  "new_values_sample": [
+   "[5424]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image.attr.axis",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"Y\""
+  ],
+  "new_values_sample": [
+   "\"Y\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"GOES-R fixed grid projection y-coordinate center of image\""
+  ],
+  "new_values_sample": [
+   "\"GOES-R fixed grid projection y-coordinate center of image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image.attr.standard_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"projection_y_coordinate\""
+  ],
+  "new_values_sample": [
+   "\"projection_y_coordinate\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rad\""
+  ],
+  "new_values_sample": [
+   "\"rad\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[]"
+  ],
+  "new_values_sample": [
+   "[]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image.value",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "0.0"
+  ],
+  "new_values_sample": [
+   "0.0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image_bounds.attr.long_name",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"GOES-R fixed grid projection y-coordinate north/south extent of image\""
+  ],
+  "new_values_sample": [
+   "\"GOES-R fixed grid projection y-coordinate north/south extent of image\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image_bounds.attr.units",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"rad\""
+  ],
+  "new_values_sample": [
+   "\"rad\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image_bounds.dtype",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "float32"
+  ],
+  "new_values_sample": [
+   "float32"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var.y_image_bounds.shape",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[2]"
+  ],
+  "new_values_sample": [
+   "[2]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "var_names",
+  "n_distinct": 1,
+  "n_old_distinct": 1,
+  "n_new_distinct": 1,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "[\"DQF\", \"RRQPE\", \"accounted_rainfall_rate\", \"accounted_rainfall_rate_bounds\", \"algorithm_dynamic_input_data_container\", \"algorithm_product_version_container\", \"geospatial_lat_lon_extent\", \"goes_imager_projection\", \"latitude\", \"latitude_bounds\", \"maximum_rainfall_rate\", \"mean_rainfall_rate\", \"minimum_rainfall_rate\", \"nominal_satellite_height\", \"nominal_satellite_subpoint_lat\", \"nominal_satellite_subpoint_lon\", \"percent_uncorrectable_GRB_errors\", \"percent_uncorrectable_L0_errors\", \"processing_parm_version_container\", \"quantitative_local_zenith_angle\", \"quantitative_local_zenith_angle_bounds\", \"rainfall_rate_outlier_pixel_count\", \"retrieval_local_zenith_angle\", \"retrieval_local_zenith_angle_bounds\", \"solar_zenith_angle\", \"solar_zenith_angle_bounds\", \"standard_deviation_rainfall_rate\", \"t\", \"time_bounds\", \"total_pixels_with_rain\", \"total_pixels_with_successful_retrieval\", \"total_rain_volume\", \"x\", \"x_image\", \"x_image_bounds\", \"y\", \"y_image\", \"y_image_bounds\"]"
+  ],
+  "new_values_sample": [
+   "[\"DQF\", \"RRQPE\", \"accounted_rainfall_rate\", \"accounted_rainfall_rate_bounds\", \"algorithm_dynamic_input_data_container\", \"algorithm_product_version_container\", \"geospatial_lat_lon_extent\", \"goes_imager_projection\", \"latitude\", \"latitude_bounds\", \"maximum_rainfall_rate\", \"mean_rainfall_rate\", \"minimum_rainfall_rate\", \"nominal_satellite_height\", \"nominal_satellite_subpoint_lat\", \"nominal_satellite_subpoint_lon\", \"percent_uncorrectable_GRB_errors\", \"percent_uncorrectable_L0_errors\", \"processing_parm_version_container\", \"quantitative_local_zenith_angle\", \"quantitative_local_zenith_angle_bounds\", \"rainfall_rate_outlier_pixel_count\", \"retrieval_local_zenith_angle\", \"retrieval_local_zenith_angle_bounds\", \"solar_zenith_angle\", \"solar_zenith_angle_bounds\", \"standard_deviation_rainfall_rate\", \"t\", \"time_bounds\", \"total_pixels_with_rain\", \"total_pixels_with_successful_retrieval\", \"total_rain_volume\", \"x\", \"x_image\", \"x_image_bounds\", \"y\", \"y_image\", \"y_image_bounds\"]"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": true
+ },
+ {
+  "field": "global.production_site",
+  "n_distinct": 2,
+  "n_old_distinct": 1,
+  "n_new_distinct": 2,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "\"NSOF\""
+  ],
+  "new_values_sample": [
+   "\"GCCS\"",
+   "\"NSOF\""
+  ],
+  "constant_in_old": true,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.algorithm_dynamic_input_data_container.value",
+  "n_distinct": 2,
+  "n_old_distinct": 1,
+  "n_new_distinct": 2,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-2147483647"
+  ],
+  "new_values_sample": [
+   "-2147483647",
+   "0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.algorithm_product_version_container.value",
+  "n_distinct": 2,
+  "n_old_distinct": 1,
+  "n_new_distinct": 2,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-2147483647"
+  ],
+  "new_values_sample": [
+   "-2147483647",
+   "0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.geospatial_lat_lon_extent.value",
+  "n_distinct": 2,
+  "n_old_distinct": 1,
+  "n_new_distinct": 2,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "9.969209968386869e+36"
+  ],
+  "new_values_sample": [
+   "0.0",
+   "9.969209968386869e+36"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.goes_imager_projection.value",
+  "n_distinct": 2,
+  "n_old_distinct": 1,
+  "n_new_distinct": 2,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-2147483647"
+  ],
+  "new_values_sample": [
+   "-2147483647",
+   "0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": false
+ },
+ {
+  "field": "var.processing_parm_version_container.value",
+  "n_distinct": 2,
+  "n_old_distinct": 1,
+  "n_new_distinct": 2,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "-2147483647"
+  ],
+  "new_values_sample": [
+   "-2147483647",
+   "0"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": false
+ },
+ {
+  "field": "global.production_cluster",
+  "n_distinct": 3,
+  "n_old_distinct": 1,
+  "n_new_distinct": 3,
+  "disjoint": false,
+  "majority_purity": 0.7857,
+  "old_values_sample": [
+   "<ABSENT>"
+  ],
+  "new_values_sample": [
+   "\"L2 Blue\"",
+   "\"L2 Green\"",
+   "<ABSENT>"
+  ],
+  "constant_in_old": true,
+  "constant_in_new": false
+ }
+]

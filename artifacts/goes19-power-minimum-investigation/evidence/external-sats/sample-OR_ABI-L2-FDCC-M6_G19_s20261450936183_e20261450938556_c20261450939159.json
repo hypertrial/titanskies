@@ -1,0 +1,896 @@
+{
+ "file": "artifacts/goes19-power-minimum-investigation/evidence/external-sats/nc/OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+ "name": "OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+ "sha256": "63b8c63e315f15def5ba14592ec51e400de6d2cc161908edf168e4a587bdeb01",
+ "size": 480822,
+ "prod": {
+  "kind": "fire-scan-summary",
+  "schemaVersion": 1,
+  "interpretationId": "fire-interpretation-v2",
+  "source": {
+   "url": "file:///Volumes/Mac%20SSD/hypertrial/titanskies/artifacts/goes19-power-minimum-investigation/evidence/external-sats/nc/OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+   "sha256": "63b8c63e315f15def5ba14592ec51e400de6d2cc161908edf168e4a587bdeb01",
+   "satellite": "G19",
+   "platformId": "G19",
+   "product": "ABI-L2-FDCC",
+   "datasetName": "OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+   "sceneId": "CONUS",
+   "scanStart": "2026-05-25T09:36:18.3Z",
+   "scanEnd": "2026-05-25T09:38:55.6Z",
+   "sensingTime": "2026-05-25T09:37:37.025Z",
+   "created": "2026-05-25T09:39:15.9Z"
+  },
+  "firePixelCount": 1,
+  "quantities": {
+   "temperature": {
+    "units": "K",
+    "excludedStatistics": {
+     "minimum": {
+      "raw": "0.0",
+      "reason": "out_of_range",
+      "validRange": [
+       "600",
+       "1200"
+      ]
+     }
+    },
+    "checkedStats": [
+     "mean",
+     "maximum"
+    ],
+    "possiblyClippedPixels": 0,
+    "reported": {
+     "count": 1,
+     "minimum": null,
+     "mean": "5319267/8192",
+     "maximum": "5319267/8192"
+    },
+    "recomputed": {
+     "count": 1,
+     "minimum": "43573960375/67108864",
+     "mean": "43573960375/67108864",
+     "maximum": "43573960375/67108864"
+    },
+    "validation": {
+     "count": "pass",
+     "minimum": "unknown",
+     "mean": "pass",
+     "maximum": "pass"
+    },
+    "verification": "SAT",
+    "verificationReduction": "witness-pairs"
+   },
+   "area": {
+    "units": "m2",
+    "excludedStatistics": {
+     "minimum": {
+      "raw": "0.0",
+      "reason": "out_of_range",
+      "validRange": [
+       "4000",
+       "4000000"
+      ]
+     }
+    },
+    "checkedStats": [
+     "mean",
+     "maximum"
+    ],
+    "possiblyClippedPixels": 0,
+    "reported": {
+     "count": 1,
+     "minimum": null,
+     "mean": "7812055/1024",
+     "maximum": "7812055/1024"
+    },
+    "recomputed": {
+     "count": 1,
+     "minimum": "501927115/65536",
+     "mean": "501927115/65536",
+     "maximum": "501927115/65536"
+    },
+    "validation": {
+     "count": "pass",
+     "minimum": "unknown",
+     "mean": "pass",
+     "maximum": "pass"
+    },
+    "verification": "SAT",
+    "verificationReduction": "witness-pairs"
+   },
+   "power": {
+    "units": "MW",
+    "excludedStatistics": {},
+    "checkedStats": [
+     "minimum",
+     "mean",
+     "maximum"
+    ],
+    "possiblyClippedPixels": 0,
+    "reported": {
+     "count": 1,
+     "minimum": "0",
+     "mean": "4274433/65536",
+     "maximum": "4274433/65536"
+    },
+    "recomputed": {
+     "count": 1,
+     "minimum": "4274433/65536",
+     "mean": "4274433/65536",
+     "maximum": "4274433/65536"
+    },
+    "validation": {
+     "count": "pass",
+     "minimum": "fail",
+     "mean": "pass",
+     "maximum": "pass"
+    },
+    "verification": "UNSAT",
+    "verificationReduction": "aggregate"
+   }
+  },
+  "validationStatus": "fail",
+  "findings": [
+   {
+    "rule": "FIRE-VAL-009-declared-valid-ranges",
+    "quantity": "temperature",
+    "status": "unknown",
+    "message": "temperature minimum: raw 0.0 outside declared valid_range [600.000000, 1200.000000], treated as missing"
+   },
+   {
+    "rule": "FIRE-VAL-009-declared-valid-ranges",
+    "quantity": "area",
+    "status": "unknown",
+    "message": "area minimum: raw 0.0 outside declared valid_range [4000.000000, 4000000.000000], treated as missing"
+   },
+   {
+    "rule": "FIRE-VAL-011-reported-vs-recomputed-minimum",
+    "quantity": "power",
+    "status": "fail",
+    "message": "power minimum: reported 0.000000 vs recomputed 65.222672 (possible range [65.222668, 65.222675], rounding tolerance 0.000004)"
+   }
+  ],
+  "contradictions": [
+   {
+    "quantity": "power",
+    "status": "UNSAT"
+   }
+  ],
+  "evidenceDigests": [
+   "fe47a27ab8f05a572c9133537390d62d873d4decc246b4f5cd96c3d1488f6e6a",
+   "f04cc990c575428d5c4a9c148df46916706f340d46d788e361dbf7a77d6ee0b3"
+  ],
+  "outlierCounts": {
+   "temperature": 0,
+   "area": 1,
+   "power": 1
+  },
+  "withoutMinimum": {
+   "temperature": {
+    "status": "SAT",
+    "reduction": "witness-pairs",
+    "checkedStats": [
+     "mean",
+     "maximum"
+    ]
+   },
+   "area": {
+    "status": "SAT",
+    "reduction": "witness-pairs",
+    "checkedStats": [
+     "mean",
+     "maximum"
+    ]
+   },
+   "power": {
+    "status": "SAT",
+    "reduction": "witness-pairs",
+    "checkedStats": [
+     "mean",
+     "maximum"
+    ]
+   }
+  },
+  "standardDeviation": {
+   "temperature": {
+    "recomputed_variance_exact": "0",
+    "recomputed_std_float": 0.0,
+    "reported_std_raw_float": 7.62939453125e-06,
+    "reported_std_attrs": {
+     "long_name": "standard deviation of fire temperature values",
+     "standard_name": "fire_temperature",
+     "_FillValue": [
+      -999.0
+     ],
+     "units": "K",
+     "coordinates": "sunglint_angle local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    }
+   },
+   "area": {
+    "recomputed_variance_exact": "0",
+    "recomputed_std_float": 0.0,
+    "reported_std_raw_float": -999.0,
+    "reported_std_attrs": {
+     "long_name": "standard deviation of fire area values",
+     "standard_name": "fire_area",
+     "_FillValue": [
+      -999.0
+     ],
+     "units": "m2",
+     "coordinates": "sunglint_angle local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    }
+   },
+   "power": {
+    "recomputed_variance_exact": "0",
+    "recomputed_std_float": 0.0,
+    "reported_std_raw_float": -999.0,
+    "reported_std_attrs": {
+     "long_name": "standard deviation of fire radiative power values",
+     "standard_name": "fire_radiative_power",
+     "_FillValue": [
+      -999.0
+     ],
+     "units": "MW",
+     "coordinates": "sunglint_angle local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+    }
+   }
+  }
+ },
+ "independent": {
+  "quantities": {
+   "power": {
+    "reported": {
+     "minimum": "0",
+     "mean": "4274433/65536",
+     "maximum": "4274433/65536"
+    },
+    "metadata": {
+     "minimum": {
+      "units": "MW",
+      "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+     },
+     "mean": {
+      "units": "MW",
+      "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+     },
+     "maximum": {
+      "units": "MW",
+      "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or fire temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+     }
+    },
+    "count_units": "count",
+    "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land",
+    "pixel_units": "MW",
+    "outlier_candidate_75_50000": 1,
+    "count": 1,
+    "reported_count": 1,
+    "minimum": "4274433/65536",
+    "maximum": "4274433/65536",
+    "mean": "4274433/65536",
+    "population_variance": "0"
+   },
+   "temperature": {
+    "reported": {
+     "minimum": null,
+     "mean": "5319267/8192",
+     "maximum": "5319267/8192"
+    },
+    "metadata": {
+     "minimum": {
+      "units": "K",
+      "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+     },
+     "mean": {
+      "units": "K",
+      "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+     },
+     "maximum": {
+      "units": "K",
+      "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+     }
+    },
+    "count_units": "count",
+    "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land",
+    "pixel_units": "K",
+    "outlier_candidate_75_50000": null,
+    "count": 1,
+    "reported_count": 1,
+    "minimum": "43573960375/67108864",
+    "maximum": "43573960375/67108864",
+    "mean": "43573960375/67108864",
+    "population_variance": "0"
+   },
+   "area": {
+    "reported": {
+     "minimum": null,
+     "mean": "7812055/1024",
+     "maximum": "7812055/1024"
+    },
+    "metadata": {
+     "minimum": {
+      "units": "m2",
+      "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+     },
+     "mean": {
+      "units": "m2",
+      "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+     },
+     "maximum": {
+      "units": "m2",
+      "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+     }
+    },
+    "count_units": "count",
+    "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land",
+    "pixel_units": "m2",
+    "outlier_candidate_75_50000": null,
+    "count": 1,
+    "reported_count": 1,
+    "minimum": "501927115/65536",
+    "maximum": "501927115/65536",
+    "mean": "501927115/65536",
+    "population_variance": "0"
+   }
+  },
+  "all_power_strictly_positive": true,
+  "all_power_count": 1,
+  "all_power_lower": "17097731/262144",
+  "flag_metadata": {
+   "Mask": {
+    "values": [
+     0,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     40,
+     50,
+     60,
+     100,
+     120,
+     121,
+     123,
+     124,
+     125,
+     126,
+     127,
+     150,
+     151,
+     152,
+     153,
+     170,
+     180,
+     182,
+     185,
+     186,
+     187,
+     188,
+     200,
+     201,
+     205,
+     210,
+     215,
+     220,
+     225,
+     230,
+     240,
+     245
+    ],
+    "meanings": "unprocessed_pixel good_fire_pixel saturated_fire_pixel cloud_contaminated_fire_pixel high_probability_fire_pixel medium_probability_fire_pixel low_probability_fire_pixel temporally_filtered_good_fire_pixel temporally_filtered_saturated_fire_pixel temporally_filtered_cloud_contaminated_fire_pixel temporally_filtered_high_probability_fire_pixel temporally_filtered_medium_probability_fire_pixel temporally_filtered_low_probability_fire_pixel off_earth_pixel LZA_block_out_zone SZA_or_glint_angle_block_out_zone processed_no_fire_pixel missing_input_3.89um_pixel missing_input_11.19um_pixel saturated_input_3.89um_pixel saturated_input_11.19um_pixel invalid_input_radiance_value below_threshold_input_3.89um_pixel below_threshold_input_11.19um_pixel invalid_ecosystem_UMD_land_cover_type_sea_water_or_MODIS_land_mask_types_or_framework_desert_mask_type_bright_desert invalid_ecosystem_USGS_type_sea_water invalid_ecosystem_USGS_types_coastline_fringe_or_compound_coastlines invalid_ecosystem_USGS_types_inland_water_or_water_and_island_fringe_or_land_and_water_shore_or_land_and_water_rivers no_background_value_could_be_computed conversion_error_between_BT_and_radiance conversion_error_radiance_to_adjusted_BT modified_Dozier_technique_bisection_method_invalid_computed_BT modifed_Dozier_technique_Newton_method_invalid_computed_radiance modifed_Dozier_technique_Newton_method_invalid_computed_fire_brighness_temp modifed_Dozier_technique_Newton_method_invalid_computed_fire_area cloud_pixel_detected_by_11.19um_threshold_test cloud_pixel_detected_by_3.89um_minus_11.19um_threshold_and_freezing_test cloud_pixel_detected_by_negative_difference_3.89um_minus_11.19um_threshold_test cloud_pixel_detected_by_positive_difference_3.89um_minus_11.19um_threshold_test cloud_pixel_detected_by_albedo_threshold_test cloud_pixel_detected_by_12.27um_threshold_test cloud_pixel_detected_by_negative_difference_11.19um_minus_12.27um_threshold_test cloud_pixel_detected_by_positive_difference_11.19um_minus_12.27um_threshold_test cloud_edge_pixel_detected_by_along_scan_reflectivity_and_3.89um_threshold_test cloud_edge_pixel_detected_by_along_scan_reflectivity_and_albedo_threshold_test"
+   },
+   "DQF": {
+    "values": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "meanings": "good_quality_fire_pixel_qf good_quality_fire_free_land_pixel_qf invalid_due_to_opaque_cloud_pixel_qf invalid_due_to_surface_type_or_sunglint_or_LZA_threshold_exceeded_or_off_earth_or_missing_input_data_qf invalid_due_to_bad_input_data_qf invalid_due_to_algorithm_failure_qf"
+   }
+  }
+ },
+ "populations": {
+  "grid_shape": [
+   1500,
+   2500
+  ],
+  "mask_counts": {
+   "30": 1,
+   "40": 47162,
+   "50": 21215,
+   "100": 909875,
+   "126": 126,
+   "127": 279,
+   "150": 1996415,
+   "151": 17577,
+   "153": 20453,
+   "170": 5879,
+   "200": 494041,
+   "201": 105453,
+   "220": 267,
+   "240": 131213,
+   "245": 44
+  },
+  "dqf_counts": {
+   "0": 1,
+   "1": 909875,
+   "2": 731018,
+   "3": 2102822,
+   "4": 405,
+   "5": 5879
+  },
+  "quantities": {
+   "temperature": {
+    "variable_meta": {
+     "dtype": "uint16",
+     "scale_factor": "7373475/134217728",
+     "add_offset": "400",
+     "fill": "65535",
+     "valid_range": [
+      0,
+      65530
+     ],
+     "units": "K",
+     "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+    },
+    "populations": {
+     "P0_ours": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "43573960375/67108864",
+      "minimum_float": 649.3026074022055,
+      "maximum_float": 649.3026074022055,
+      "mean_float": 649.3026074022055,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 4538,
+       "decoded_float": 649.3026074022055
+      },
+      "mean_exact": "43573960375/67108864",
+      "maximum_exact": "43573960375/67108864"
+     },
+     "P1_firemask_dqf0": {
+      "population": "P1_firemask_dqf0",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "43573960375/67108864",
+      "minimum_float": 649.3026074022055,
+      "maximum_float": 649.3026074022055,
+      "mean_float": 649.3026074022055,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 4538,
+       "decoded_float": 649.3026074022055
+      },
+      "mean_exact": "43573960375/67108864",
+      "maximum_exact": "43573960375/67108864"
+     },
+     "P2_firemask_anydqf": {
+      "population": "P2_firemask_anydqf",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "43573960375/67108864",
+      "minimum_float": 649.3026074022055,
+      "maximum_float": 649.3026074022055,
+      "mean_float": 649.3026074022055,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 4538,
+       "decoded_float": 649.3026074022055
+      },
+      "mean_exact": "43573960375/67108864",
+      "maximum_exact": "43573960375/67108864"
+     },
+     "P3_plus_saturated": {
+      "population": "P3_plus_saturated",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "43573960375/67108864",
+      "minimum_float": 649.3026074022055,
+      "maximum_float": 649.3026074022055,
+      "mean_float": 649.3026074022055,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 4538,
+       "decoded_float": 649.3026074022055
+      },
+      "mean_exact": "43573960375/67108864",
+      "maximum_exact": "43573960375/67108864"
+     },
+     "P4_wholegrid_present": {
+      "population": "P4_wholegrid_present",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "43573960375/67108864",
+      "minimum_float": 649.3026074022055,
+      "maximum_float": 649.3026074022055,
+      "mean_float": 649.3026074022055,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 4538,
+       "decoded_float": 649.3026074022055
+      },
+      "mean_exact": "43573960375/67108864",
+      "maximum_exact": "43573960375/67108864"
+     },
+     "P6_eligmask_anydqf": {
+      "population": "P6_eligmask_anydqf",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "43573960375/67108864",
+      "minimum_float": 649.3026074022055,
+      "maximum_float": 649.3026074022055,
+      "mean_float": 649.3026074022055,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 4538,
+       "decoded_float": 649.3026074022055
+      },
+      "mean_exact": "43573960375/67108864",
+      "maximum_exact": "43573960375/67108864"
+     },
+     "P5_fill_as_zero_wholegrid": {
+      "population": "P5_fill_as_zero_wholegrid",
+      "n": 3750000,
+      "n_fill_as_zero": 3749999,
+      "n_zero": 3749999,
+      "minimum": "0",
+      "minimum_float": 0.0,
+      "maximum_float": 649.3026074022055,
+      "mean_float": 0.00017314736197392145
+     }
+    }
+   },
+   "area": {
+    "variable_meta": {
+     "dtype": "uint16",
+     "scale_factor": "15985541/262144",
+     "add_offset": "4000",
+     "fill": "65535",
+     "valid_range": [
+      0,
+      65530
+     ],
+     "units": "m2",
+     "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+    },
+    "populations": {
+     "P0_ours": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "501927115/65536",
+      "minimum_float": 7658.79997253418,
+      "maximum_float": 7658.79997253418,
+      "mean_float": 7658.79997253418,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 60,
+       "decoded_float": 7658.79997253418
+      },
+      "mean_exact": "501927115/65536",
+      "maximum_exact": "501927115/65536"
+     },
+     "P1_firemask_dqf0": {
+      "population": "P1_firemask_dqf0",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "501927115/65536",
+      "minimum_float": 7658.79997253418,
+      "maximum_float": 7658.79997253418,
+      "mean_float": 7658.79997253418,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 60,
+       "decoded_float": 7658.79997253418
+      },
+      "mean_exact": "501927115/65536",
+      "maximum_exact": "501927115/65536"
+     },
+     "P2_firemask_anydqf": {
+      "population": "P2_firemask_anydqf",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "501927115/65536",
+      "minimum_float": 7658.79997253418,
+      "maximum_float": 7658.79997253418,
+      "mean_float": 7658.79997253418,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 60,
+       "decoded_float": 7658.79997253418
+      },
+      "mean_exact": "501927115/65536",
+      "maximum_exact": "501927115/65536"
+     },
+     "P3_plus_saturated": {
+      "population": "P3_plus_saturated",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "501927115/65536",
+      "minimum_float": 7658.79997253418,
+      "maximum_float": 7658.79997253418,
+      "mean_float": 7658.79997253418,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 60,
+       "decoded_float": 7658.79997253418
+      },
+      "mean_exact": "501927115/65536",
+      "maximum_exact": "501927115/65536"
+     },
+     "P4_wholegrid_present": {
+      "population": "P4_wholegrid_present",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "501927115/65536",
+      "minimum_float": 7658.79997253418,
+      "maximum_float": 7658.79997253418,
+      "mean_float": 7658.79997253418,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 60,
+       "decoded_float": 7658.79997253418
+      },
+      "mean_exact": "501927115/65536",
+      "maximum_exact": "501927115/65536"
+     },
+     "P6_eligmask_anydqf": {
+      "population": "P6_eligmask_anydqf",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "501927115/65536",
+      "minimum_float": 7658.79997253418,
+      "maximum_float": 7658.79997253418,
+      "mean_float": 7658.79997253418,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 60,
+       "decoded_float": 7658.79997253418
+      },
+      "mean_exact": "501927115/65536",
+      "maximum_exact": "501927115/65536"
+     },
+     "P5_fill_as_zero_wholegrid": {
+      "population": "P5_fill_as_zero_wholegrid",
+      "n": 3750000,
+      "n_fill_as_zero": 3749999,
+      "n_zero": 3749999,
+      "minimum": "0",
+      "minimum_float": 0.0,
+      "maximum_float": 7658.79997253418,
+      "mean_float": 0.002042346659342448
+     }
+    }
+   },
+   "power": {
+    "variable_meta": {
+     "dtype": "float32",
+     "scale_factor": null,
+     "add_offset": null,
+     "fill": "-9",
+     "valid_range": [
+      0.0,
+      200000.0
+     ],
+     "units": "MW",
+     "cell_methods": "sunglint_angle: point (no pixel produced) local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point"
+    },
+    "populations": {
+     "P0_ours": {
+      "population": "P0_ours",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "4274433/65536",
+      "minimum_float": 65.22267150878906,
+      "maximum_float": 65.22267150878906,
+      "mean_float": 65.22267150878906,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 65.22267150878906,
+       "decoded_float": 65.22267150878906
+      },
+      "mean_exact": "4274433/65536",
+      "maximum_exact": "4274433/65536"
+     },
+     "P1_firemask_dqf0": {
+      "population": "P1_firemask_dqf0",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "4274433/65536",
+      "minimum_float": 65.22267150878906,
+      "maximum_float": 65.22267150878906,
+      "mean_float": 65.22267150878906,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 65.22267150878906,
+       "decoded_float": 65.22267150878906
+      },
+      "mean_exact": "4274433/65536",
+      "maximum_exact": "4274433/65536"
+     },
+     "P2_firemask_anydqf": {
+      "population": "P2_firemask_anydqf",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "4274433/65536",
+      "minimum_float": 65.22267150878906,
+      "maximum_float": 65.22267150878906,
+      "mean_float": 65.22267150878906,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 65.22267150878906,
+       "decoded_float": 65.22267150878906
+      },
+      "mean_exact": "4274433/65536",
+      "maximum_exact": "4274433/65536"
+     },
+     "P3_plus_saturated": {
+      "population": "P3_plus_saturated",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "4274433/65536",
+      "minimum_float": 65.22267150878906,
+      "maximum_float": 65.22267150878906,
+      "mean_float": 65.22267150878906,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 65.22267150878906,
+       "decoded_float": 65.22267150878906
+      },
+      "mean_exact": "4274433/65536",
+      "maximum_exact": "4274433/65536"
+     },
+     "P4_wholegrid_present": {
+      "population": "P4_wholegrid_present",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "4274433/65536",
+      "minimum_float": 65.22267150878906,
+      "maximum_float": 65.22267150878906,
+      "mean_float": 65.22267150878906,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 65.22267150878906,
+       "decoded_float": 65.22267150878906
+      },
+      "mean_exact": "4274433/65536",
+      "maximum_exact": "4274433/65536"
+     },
+     "P6_eligmask_anydqf": {
+      "population": "P6_eligmask_anydqf",
+      "n": 1,
+      "n_zero": 0,
+      "minimum": "4274433/65536",
+      "minimum_float": 65.22267150878906,
+      "maximum_float": 65.22267150878906,
+      "mean_float": 65.22267150878906,
+      "argmin": {
+       "row": 1204,
+       "col": 421,
+       "mask": 30,
+       "dqf": 0,
+       "raw": 65.22267150878906,
+       "decoded_float": 65.22267150878906
+      },
+      "mean_exact": "4274433/65536",
+      "maximum_exact": "4274433/65536"
+     },
+     "P5_fill_as_zero_wholegrid": {
+      "population": "P5_fill_as_zero_wholegrid",
+      "n": 3750000,
+      "n_fill_as_zero": 3749999,
+      "n_zero": 3749999,
+      "minimum": "0",
+      "minimum_float": 0.0,
+      "maximum_float": 65.22267150878906,
+      "mean_float": 1.739271240234375e-05
+     }
+    },
+    "power_zero_present_by_mask_dqf": {},
+    "power_present_anywhere_n": 1,
+    "power_present_zero_n": 0
+   }
+  }
+ },
+ "reader_agreement": {
+  "temperature": {
+   "prod_recomputed_count": 1,
+   "indep_count": 1,
+   "counts_agree": true,
+   "prod_recomputed_minimum": "43573960375/67108864",
+   "indep_minimum": "43573960375/67108864",
+   "prod_reported_count": 1,
+   "indep_reported_count": 1,
+   "reported_counts_agree": true
+  },
+  "area": {
+   "prod_recomputed_count": 1,
+   "indep_count": 1,
+   "counts_agree": true,
+   "prod_recomputed_minimum": "501927115/65536",
+   "indep_minimum": "501927115/65536",
+   "prod_reported_count": 1,
+   "indep_reported_count": 1,
+   "reported_counts_agree": true
+  },
+  "power": {
+   "prod_recomputed_count": 1,
+   "indep_count": 1,
+   "counts_agree": true,
+   "prod_recomputed_minimum": "4274433/65536",
+   "indep_minimum": "4274433/65536",
+   "prod_reported_count": 1,
+   "indep_reported_count": 1,
+   "reported_counts_agree": true
+  }
+ }
+}

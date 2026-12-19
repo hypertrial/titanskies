@@ -1,0 +1,51 @@
+{
+  "kind": "goes-window-audit",
+  "schemaVersion": 1,
+  "window": {
+    "start": "2026-09-01T00:00:00Z",
+    "end": "2026-11-30T23:59:59Z"
+  },
+  "interpretationId": "fire-interpretation-v2",
+  "expectedSlots": 26208,
+  "coveredSlots": 26125,
+  "missingSlots": 83,
+  "discoveredObjects": 26125,
+  "failedRows": 0,
+  "quantityTable": {
+    "temperature": {
+      "compatible": 16218,
+      "contradictory": 0,
+      "inconclusive": 4986,
+      "noEligibleReadings": 4921
+    },
+    "area": {
+      "compatible": 20113,
+      "contradictory": 0,
+      "inconclusive": 1081,
+      "noEligibleReadings": 4931
+    },
+    "power": {
+      "compatible": 0,
+      "contradictory": 23370,
+      "inconclusive": 0,
+      "noEligibleReadings": 2755
+    }
+  },
+  "minima": {
+    "temperature": {
+      "comparable": 0,
+      "reportedZero": 0,
+      "calculatedZero": 0
+    },
+    "area": {
+      "comparable": 0,
+      "reportedZero": 0,
+      "calculatedZero": 0
+    },
+    "power": {
+      "comparable": 23370,
+      "reportedZero": 23370,
+      "calculatedZero": 0
+    }
+  }
+}

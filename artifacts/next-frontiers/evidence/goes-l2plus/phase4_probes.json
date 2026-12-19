@@ -1,0 +1,2233 @@
+[
+  {
+    "bucket": "noaa-goes19",
+    "key": "ABI-L2-FSCC/2025/141/16/OR_ABI-L2-FSCC-M6_G19_s20251411601173_e20251411603546_c20251411605197.nc",
+    "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FSCC/2025/141/16/OR_ABI-L2-FSCC-M6_G19_s20251411601173_e20251411603546_c20251411605197.nc",
+    "listing_size": 331252,
+    "listing_etag": "\"f23580bbf22f06a51fb60f0646396d12\"",
+    "head_size": 331252,
+    "head_etag": "\"f23580bbf22f06a51fb60f0646396d12\"",
+    "last_modified": "Wed, 21 May 2025 16:05:35 GMT",
+    "method": "full_download_small",
+    "sha256": "f2d3e4a6e438b1cc101ee3eb07552c905d1705adeb0b32da0ed58e0b75766d3c",
+    "globals": {
+      "naming_authority": "gov.nesdis.noaa",
+      "Conventions": "CF-1.7",
+      "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+      "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+      "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+      "project": "GOES",
+      "production_site": "NSOF",
+      "production_environment": "OE",
+      "spatial_resolution": "2.0km at nadir",
+      "orbital_slot": "GOES-East",
+      "platform_ID": "G19",
+      "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+      "scene_id": "CONUS",
+      "instrument_ID": "FM4",
+      "dataset_name": "OR_ABI-L2-FSCC-M6_G19_s20251411601173_e20251411603546_c20251411605197.nc",
+      "iso_series_metadata_id": "e7ce8b20-b00a-11e1-afa6-0800200c9a66",
+      "title": "ABI L2 Snow Cover",
+      "summary": "The Snow Cover product consists of pixels containing the fractional amount of snow therein. The product is generated using spectral mixture analysis with a look-up table containing spectral reflectances of individual surfaces calculated from a radiative transfer model, and also a physical retrieval utilizing a spectral library lookup table to take into account the dependency of reflectance on snow grain size, and local and solar zenith angles. Product data is generated during the day.",
+      "keywords": "CRYOSPHERE > SNOW/ICE > SNOW COVER",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+      "license": "Unclassified data.  Access is restricted to approved users only.",
+      "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+      "date_created": "2025-05-21T16:05:19.7Z",
+      "cdm_data_type": "Image",
+      "time_coverage_start": "2025-05-21T16:01:17.3Z",
+      "time_coverage_end": "2025-05-21T16:03:54.6Z",
+      "timeline_id": "ABI Mode 6",
+      "production_data_source": "Realtime",
+      "id": "5eff682a-b65d-4ae9-a6bd-adc40bf5eda5"
+    },
+    "groups": [],
+    "datasets": [
+      {
+        "name": "DQF",
+        "shape": [
+          1500,
+          2500
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "_FillValue": 125,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2+ Snow Cover data quality flags",
+          "standard_name": "status_flag",
+          "valid_range": "[  0 128]",
+          "units": "1",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point quantitative_solar_zenith_angle: t: point area: point",
+          "flag_values": "[  0 105 110 111 112 113 114 121 122 124 125 128]",
+          "flag_meanings": "good_retrieval water cloud rejected_snow_due_inconsist_with_snow_clim rejected_snow_inconsist_with_surf_temp_clim rejected_snow_failed_spatial_consist_test rejected_snow_failed_temp_uniformity_test night_insufficient_solar_illumination undetermined bad_pixel_SDR fill_value no_retrieval",
+          "number_of_qf_values": 12,
+          "percent_good_quality_retrieval_qf": 0.22707879543304443,
+          "percent_water_qf": 0.5584456920623779,
+          "percent_cloud_qf": 0.21444685757160187,
+          "percent_rej_snow_inconsistent_with_snow_climatology_qf": 4.861136403633282e-06,
+          "percent_rej_snow_inconsistent_with_temperature_climatology_qf": 0.0,
+          "percent_rej_snow_with_failed_spatial_consistency_test_qf": 2.376555494265631e-05,
+          "percent_rej_snow_with_failed_temperature_uniformity_test_qf": 0.0,
+          "percent_night_with_insufficient_solar_illumination_with_no_snow_retrieval_qf": 0.0,
+          "percent_bad_pixel_qf": 0.0,
+          "percent_undetermined_qf": 0.0,
+          "percent_fill_value_no_ABI_coverage_qf": 0.0,
+          "percent_noretrieval_qf": 0.0
+        }
+      },
+      {
+        "name": "FSC",
+        "shape": [
+          1500,
+          2500
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "_FillValue": 125,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2+ Snow Cover, which contains fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "valid_range": "[  0 255]",
+          "units": "percent",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (good quality pixel produced) retrieval_solar_zenith_angle: point (good or degraded quality pixel produced) quantitative_solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+          "ancillary_variables": "DQF"
+        }
+      },
+      {
+        "name": "algorithm_dynamic_input_data_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for filenames of dynamic algorithm input data",
+          "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPC-M6C07_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPC-M6C13_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPC-M6C14_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "OR_I_ABI-L2-CMIPC-M6C02_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_3_2km_data": "OR_I_ABI-L2-CMIPC-M6C03_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_5_2km_data": "OR_I_ABI-L2-CMIPC-M6C05_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_ABI_L2_auxiliary_sun_satellite_relative_azimuth_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_ABI_L2_4_level_cloud_mask_data": "OR_ABI-L2-ACMC-M6_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_ABI_L2_cloud_mask_granule_level_quality_flag_data": "OR_ABI-L2-ACMC-M6_G19_s20251411601173_e20251411603546_c*.nc",
+          "input_dynamic_ancillary_global_snow_mask_data": "null",
+          "input_ABI_L2_auxiliary_local_zenith_angle_data": "null",
+          "input_ABI_L2_auxiliary_lat_lon_position_data": "null",
+          "input_ABI_L2_intermediate_product_land_surface_temperature_climatology_data": "null"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "algorithm_product_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for algorithm package filename and product version",
+          "algorithm_version": "OR_ABI-L2-ALG-FSC_v02r00.zip",
+          "product_version": "v02r00"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "band",
+        "shape": [
+          1
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         1"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "cloud_mask_degradation_flag",
+        "shape": [],
+        "dtype": "int64",
+        "attrs": {
+          "long_name": "Cloud Mask Granule Level Degradation Quality Flag",
+          "flag_masks": "[ 0  1 63]",
+          "flag_meanings": "valid_channels channel_missing algorithm_failure",
+          "_FillValue": -999,
+          "valid_range": "[ 0 63]",
+          "units": "1"
+        },
+        "value": 0
+      },
+      {
+        "name": "geospatial_lat_lon_extent",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "geospatial latitude and longitude references",
+          "geospatial_westbound_longitude": -152.10928344726562,
+          "geospatial_northbound_latitude": 56.761451721191406,
+          "geospatial_eastbound_longitude": -52.94688034057617,
+          "geospatial_southbound_latitude": 14.57133960723877,
+          "geospatial_lat_center": 30.0830020904541,
+          "geospatial_lon_center": -87.09695434570312,
+          "geospatial_lat_nadir": 0.0,
+          "geospatial_lon_nadir": -75.0,
+          "geospatial_lat_units": "degrees_north",
+          "geospatial_lon_units": "degrees_east"
+        },
+        "value": 9.969209968386869e+36
+      },
+      {
+        "name": "goes_imager_projection",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "GOES-R ABI fixed grid projection",
+          "grid_mapping_name": "geostationary",
+          "perspective_point_height": 35786023.0,
+          "semi_major_axis": 6378137.0,
+          "semi_minor_axis": 6356752.31414,
+          "inverse_flattening": 298.2572221,
+          "latitude_of_projection_origin": 0.0,
+          "longitude_of_projection_origin": -75.0,
+          "sweep_angle_axis": "x"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "maximum_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "maximum fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": 100.0
+      },
+      {
+        "name": "mean_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "mean fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": 44.403892517089844
+      },
+      {
+        "name": "minimum_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "minimum fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "nominal_satellite_height",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+          "standard_name": "height_above_reference_ellipsoid",
+          "_FillValue": -999.0,
+          "units": "km"
+        },
+        "value": 35786.0234375
+      },
+      {
+        "name": "nominal_satellite_subpoint_lat",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint latitude (platform latitude)",
+          "standard_name": "latitude",
+          "_FillValue": -999.0,
+          "units": "degrees_north"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "nominal_satellite_subpoint_lon",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint longitude (platform longitude)",
+          "standard_name": "longitude",
+          "_FillValue": -999.0,
+          "units": "degrees_east"
+        },
+        "value": -75.19999694824219
+      },
+      {
+        "name": "number_of_LZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_SZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": [
+            "<HDF5 object reference>",
+            0
+          ]
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "outlier_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of snow cover pixels whose value is outside valid measurement range",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where clear_sky over land"
+        },
+        "value": 2862002
+      },
+      {
+        "name": "percent_uncorrectable_GRB_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable GRB errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "percent_uncorrectable_L0_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable L0 errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "processing_parm_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for processing parameter filenames",
+          "L2_processing_parm_version": "OR_ABI-L2-PARM-FSC_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "quantitative_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality snow cover data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_local_zenith_angle_bounds"
+        },
+        "value": 67.0
+      },
+      {
+        "name": "quantitative_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "quantitative_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality snow cover data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_solar_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "quantitative_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality snow cover data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_local_zenith_angle_bounds"
+        },
+        "value": 90.0
+      },
+      {
+        "name": "retrieval_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good or degraded quality snow cover data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_solar_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "retrieval_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good or degraded quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "standard_deviations_of_snow_fractions",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "standard deviation of fraction of pixel covered by snow values",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": 26.313247680664062
+      },
+      {
+        "name": "t",
+        "shape": [],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00",
+          "axis": "T",
+          "bounds": "time_bounds"
+        },
+        "value": 801115356.001802
+      },
+      {
+        "name": "time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "x",
+        "shape": [
+          2500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "x",
+          "_Netcdf4Dimid": 1,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 1) (<HDF5 object reference>, 1)]",
+          "scale_factor": 5.6000000768108293e-05,
+          "add_offset": -0.10133200138807297,
+          "units": "rad",
+          "axis": "X",
+          "long_name": "GOES fixed grid projection x-coordinate",
+          "standard_name": "projection_x_coordinate"
+        }
+      },
+      {
+        "name": "x_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+          "standard_name": "projection_x_coordinate",
+          "units": "rad",
+          "axis": "X"
+        },
+        "value": -0.03136000037193298
+      },
+      {
+        "name": "x_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "y",
+        "shape": [
+          1500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "y",
+          "_Netcdf4Dimid": 0,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]",
+          "scale_factor": -5.6000000768108293e-05,
+          "add_offset": 0.12821200489997864,
+          "units": "rad",
+          "axis": "Y",
+          "long_name": "GOES fixed grid projection y-coordinate",
+          "standard_name": "projection_y_coordinate"
+        }
+      },
+      {
+        "name": "y_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+          "standard_name": "projection_y_coordinate",
+          "units": "rad",
+          "axis": "Y"
+        },
+        "value": 0.0862400010228157
+      },
+      {
+        "name": "y_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      }
+    ],
+    "dataset_names": [
+      "DQF",
+      "FSC",
+      "algorithm_dynamic_input_data_container",
+      "algorithm_product_version_container",
+      "band",
+      "cloud_mask_degradation_flag",
+      "geospatial_lat_lon_extent",
+      "goes_imager_projection",
+      "maximum_snow_fraction",
+      "mean_snow_fraction",
+      "minimum_snow_fraction",
+      "nominal_satellite_height",
+      "nominal_satellite_subpoint_lat",
+      "nominal_satellite_subpoint_lon",
+      "number_of_LZA_bounds",
+      "number_of_SZA_bounds",
+      "number_of_image_bounds",
+      "number_of_time_bounds",
+      "outlier_pixel_count",
+      "percent_uncorrectable_GRB_errors",
+      "percent_uncorrectable_L0_errors",
+      "processing_parm_version_container",
+      "quantitative_local_zenith_angle",
+      "quantitative_local_zenith_angle_bounds",
+      "quantitative_solar_zenith_angle",
+      "quantitative_solar_zenith_angle_bounds",
+      "retrieval_local_zenith_angle",
+      "retrieval_local_zenith_angle_bounds",
+      "retrieval_solar_zenith_angle",
+      "retrieval_solar_zenith_angle_bounds",
+      "standard_deviations_of_snow_fractions",
+      "t",
+      "time_bounds",
+      "x",
+      "x_image",
+      "x_image_bounds",
+      "y",
+      "y_image",
+      "y_image_bounds"
+    ],
+    "bytes_fetched": 331252,
+    "ok": true,
+    "phase4": "fscc_before_16"
+  },
+  {
+    "bucket": "noaa-goes19",
+    "key": "ABI-L2-FSCC/2025/141/18/OR_ABI-L2-FSCC-M6_G19_s20251411801173_e20251411803546_c20251411805121.nc",
+    "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-FSCC/2025/141/18/OR_ABI-L2-FSCC-M6_G19_s20251411801173_e20251411803546_c20251411805121.nc",
+    "listing_size": 329457,
+    "listing_etag": "\"b443ed4ebbcefa9143e7809706d095f8\"",
+    "head_size": 329457,
+    "head_etag": "\"b443ed4ebbcefa9143e7809706d095f8\"",
+    "last_modified": "Wed, 21 May 2025 18:05:28 GMT",
+    "method": "full_download_small",
+    "sha256": "7b97ae83d31b6222e7e36a0ccce49fe84bdaeaeb40c0e7e36dc8fd2d2820bae3",
+    "globals": {
+      "naming_authority": "gov.nesdis.noaa",
+      "Conventions": "CF-1.7",
+      "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+      "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+      "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+      "project": "GOES",
+      "production_site": "NSOF",
+      "production_environment": "OE",
+      "spatial_resolution": "2.0km at nadir",
+      "orbital_slot": "GOES-East",
+      "platform_ID": "G19",
+      "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+      "scene_id": "CONUS",
+      "instrument_ID": "FM4",
+      "dataset_name": "OR_ABI-L2-FSCC-M6_G19_s20251411801173_e20251411803546_c20251411805121.nc",
+      "iso_series_metadata_id": "e7ce8b20-b00a-11e1-afa6-0800200c9a66",
+      "title": "ABI L2 Snow Cover",
+      "summary": "The Snow Cover product consists of pixels containing the fractional amount of snow therein. The product is generated using spectral mixture analysis with a look-up table containing spectral reflectances of individual surfaces calculated from a radiative transfer model, and also a physical retrieval utilizing a spectral library lookup table to take into account the dependency of reflectance on snow grain size, and local and solar zenith angles. Product data is generated during the day.",
+      "keywords": "CRYOSPHERE > SNOW/ICE > SNOW COVER",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+      "license": "Unclassified data.  Access is restricted to approved users only.",
+      "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+      "date_created": "2025-05-21T18:05:12.1Z",
+      "cdm_data_type": "Image",
+      "time_coverage_start": "2025-05-21T18:01:17.3Z",
+      "time_coverage_end": "2025-05-21T18:03:54.6Z",
+      "timeline_id": "ABI Mode 6",
+      "production_data_source": "Realtime",
+      "id": "eff5482a-138a-4f78-8b9a-d6a9ef555843"
+    },
+    "groups": [],
+    "datasets": [
+      {
+        "name": "DQF",
+        "shape": [
+          1500,
+          2500
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "_FillValue": 125,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2+ Snow Cover data quality flags",
+          "standard_name": "status_flag",
+          "valid_range": "[  0 128]",
+          "units": "1",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point quantitative_solar_zenith_angle: t: point area: point",
+          "flag_values": "[  0 105 110 111 112 113 114 121 122 124 125 128]",
+          "flag_meanings": "good_retrieval water cloud rejected_snow_due_inconsist_with_snow_clim rejected_snow_inconsist_with_surf_temp_clim rejected_snow_failed_spatial_consist_test rejected_snow_failed_temp_uniformity_test night_insufficient_solar_illumination undetermined bad_pixel_SDR fill_value no_retrieval",
+          "number_of_qf_values": 12,
+          "percent_good_quality_retrieval_qf": 0.22381967306137085,
+          "percent_water_qf": 0.5584456920623779,
+          "percent_cloud_qf": 0.21771301329135895,
+          "percent_rej_snow_inconsistent_with_snow_climatology_qf": 5.671325652656378e-06,
+          "percent_rej_snow_inconsistent_with_temperature_climatology_qf": 0.0,
+          "percent_rej_snow_with_failed_spatial_consistency_test_qf": 1.593372508068569e-05,
+          "percent_rej_snow_with_failed_temperature_uniformity_test_qf": 0.0,
+          "percent_night_with_insufficient_solar_illumination_with_no_snow_retrieval_qf": 0.0,
+          "percent_bad_pixel_qf": 0.0,
+          "percent_undetermined_qf": 0.0,
+          "percent_fill_value_no_ABI_coverage_qf": 0.0,
+          "percent_noretrieval_qf": 0.0
+        }
+      },
+      {
+        "name": "FSC",
+        "shape": [
+          1500,
+          2500
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "_FillValue": 125,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2+ Snow Cover, which contains fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "valid_range": "[  0 255]",
+          "units": "percent",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (good quality pixel produced) retrieval_solar_zenith_angle: point (good or degraded quality pixel produced) quantitative_solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+          "ancillary_variables": "DQF"
+        }
+      },
+      {
+        "name": "algorithm_dynamic_input_data_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for filenames of dynamic algorithm input data",
+          "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPC-M6C07_G19_s20251411801173_e20251411803*_c*.nc",
+          "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPC-M6C13_G19_s20251411801173_e20251411803*_c*.nc",
+          "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPC-M6C14_G19_s20251411801173_e20251411803*_c*.nc",
+          "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20251411801173_e20251411803*_c*.nc",
+          "input_ABI_L2_auxiliary_sun_satellite_relative_azimuth_angle_data": "OR_I_ABI-L2-AUXC-M6_G19_s20251411801173_e20251411803*_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "OR_I_ABI-L2-CMIPC-M6C02_G19_s20251411801173_e20251411803*_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_3_2km_data": "OR_I_ABI-L2-CMIPC-M6C03_G19_s20251411801173_e20251411803*_c*.nc",
+          "input_ABI_L2_intermediate_product_reflectance_band_5_2km_data": "OR_I_ABI-L2-CMIPC-M6C05_G19_s20251411801173_e20251411803*_c*.nc",
+          "input_ABI_L2_4_level_cloud_mask_data": "OR_ABI-L2-ACMC-M6_G19_s20251411801173_e20251411803546_c*.nc",
+          "input_ABI_L2_cloud_mask_granule_level_quality_flag_data": "OR_ABI-L2-ACMC-M6_G19_s20251411801173_e20251411803546_c*.nc",
+          "input_dynamic_ancillary_global_snow_mask_data": "OR_I_ANC-GlobalSnowMask_s*_e*_c*.nc"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "algorithm_product_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for algorithm package filename and product version",
+          "algorithm_version": "OR_ABI-L2-ALG-FSC_v02r00.zip",
+          "product_version": "v02r00"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "band",
+        "shape": [
+          1
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         1"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "cloud_mask_degradation_flag",
+        "shape": [],
+        "dtype": "int64",
+        "attrs": {
+          "long_name": "Cloud Mask Granule Level Degradation Quality Flag",
+          "flag_masks": "[ 0  1 63]",
+          "flag_meanings": "valid_channels channel_missing algorithm_failure",
+          "_FillValue": -999,
+          "valid_range": "[ 0 63]",
+          "units": "1"
+        },
+        "value": 0
+      },
+      {
+        "name": "geospatial_lat_lon_extent",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "geospatial latitude and longitude references",
+          "geospatial_westbound_longitude": -152.10928344726562,
+          "geospatial_northbound_latitude": 56.761451721191406,
+          "geospatial_eastbound_longitude": -52.94688034057617,
+          "geospatial_southbound_latitude": 14.57133960723877,
+          "geospatial_lat_center": 30.0830020904541,
+          "geospatial_lon_center": -87.09695434570312,
+          "geospatial_lat_nadir": 0.0,
+          "geospatial_lon_nadir": -75.0,
+          "geospatial_lat_units": "degrees_north",
+          "geospatial_lon_units": "degrees_east"
+        },
+        "value": 9.969209968386869e+36
+      },
+      {
+        "name": "goes_imager_projection",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "GOES-R ABI fixed grid projection",
+          "grid_mapping_name": "geostationary",
+          "perspective_point_height": 35786023.0,
+          "semi_major_axis": 6378137.0,
+          "semi_minor_axis": 6356752.31414,
+          "inverse_flattening": 298.2572221,
+          "latitude_of_projection_origin": 0.0,
+          "longitude_of_projection_origin": -75.0,
+          "sweep_angle_axis": "x"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "maximum_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "maximum fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": 90.0
+      },
+      {
+        "name": "mean_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "mean fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": 24.54347801208496
+      },
+      {
+        "name": "minimum_snow_fraction",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "minimum fraction of pixel covered by snow",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": 1.0
+      },
+      {
+        "name": "nominal_satellite_height",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+          "standard_name": "height_above_reference_ellipsoid",
+          "_FillValue": -999.0,
+          "units": "km"
+        },
+        "value": 35786.0234375
+      },
+      {
+        "name": "nominal_satellite_subpoint_lat",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint latitude (platform latitude)",
+          "standard_name": "latitude",
+          "_FillValue": -999.0,
+          "units": "degrees_north"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "nominal_satellite_subpoint_lon",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint longitude (platform longitude)",
+          "standard_name": "longitude",
+          "_FillValue": -999.0,
+          "units": "degrees_east"
+        },
+        "value": -75.19999694824219
+      },
+      {
+        "name": "number_of_LZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_SZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": [
+            "<HDF5 object reference>",
+            0
+          ]
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "outlier_pixel_count",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of snow cover pixels whose value is outside valid measurement range",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where clear_sky over land"
+        },
+        "value": 2874070
+      },
+      {
+        "name": "percent_uncorrectable_GRB_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable GRB errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "percent_uncorrectable_L0_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable L0 errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "processing_parm_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for processing parameter filenames",
+          "L2_processing_parm_version": "OR_ABI-L2-PARM-FSC_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "quantitative_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality snow cover data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_local_zenith_angle_bounds"
+        },
+        "value": 67.0
+      },
+      {
+        "name": "quantitative_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "quantitative_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality snow cover data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_solar_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "quantitative_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality snow cover data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_local_zenith_angle_bounds"
+        },
+        "value": 90.0
+      },
+      {
+        "name": "retrieval_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good or degraded quality snow cover data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_solar_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "retrieval_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good or degraded quality snow cover data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "standard_deviations_of_snow_fractions",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "standard deviation of fraction of pixel covered by snow values",
+          "standard_name": "surface_snow_area_fraction",
+          "_FillValue": -999.0,
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle quantitative_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum quantitative_solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where clear_sky over land"
+        },
+        "value": 23.58907127380371
+      },
+      {
+        "name": "t",
+        "shape": [],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00",
+          "axis": "T",
+          "bounds": "time_bounds"
+        },
+        "value": 801122556.014532
+      },
+      {
+        "name": "time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "x",
+        "shape": [
+          2500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "x",
+          "_Netcdf4Dimid": 1,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 1) (<HDF5 object reference>, 1)]",
+          "scale_factor": 5.6000000768108293e-05,
+          "add_offset": -0.10133200138807297,
+          "units": "rad",
+          "axis": "X",
+          "long_name": "GOES fixed grid projection x-coordinate",
+          "standard_name": "projection_x_coordinate"
+        }
+      },
+      {
+        "name": "x_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+          "standard_name": "projection_x_coordinate",
+          "units": "rad",
+          "axis": "X"
+        },
+        "value": -0.03136000037193298
+      },
+      {
+        "name": "x_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "y",
+        "shape": [
+          1500
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "y",
+          "_Netcdf4Dimid": 0,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]",
+          "scale_factor": -5.6000000768108293e-05,
+          "add_offset": 0.12821200489997864,
+          "units": "rad",
+          "axis": "Y",
+          "long_name": "GOES fixed grid projection y-coordinate",
+          "standard_name": "projection_y_coordinate"
+        }
+      },
+      {
+        "name": "y_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+          "standard_name": "projection_y_coordinate",
+          "units": "rad",
+          "axis": "Y"
+        },
+        "value": 0.0862400010228157
+      },
+      {
+        "name": "y_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      }
+    ],
+    "dataset_names": [
+      "DQF",
+      "FSC",
+      "algorithm_dynamic_input_data_container",
+      "algorithm_product_version_container",
+      "band",
+      "cloud_mask_degradation_flag",
+      "geospatial_lat_lon_extent",
+      "goes_imager_projection",
+      "maximum_snow_fraction",
+      "mean_snow_fraction",
+      "minimum_snow_fraction",
+      "nominal_satellite_height",
+      "nominal_satellite_subpoint_lat",
+      "nominal_satellite_subpoint_lon",
+      "number_of_LZA_bounds",
+      "number_of_SZA_bounds",
+      "number_of_image_bounds",
+      "number_of_time_bounds",
+      "outlier_pixel_count",
+      "percent_uncorrectable_GRB_errors",
+      "percent_uncorrectable_L0_errors",
+      "processing_parm_version_container",
+      "quantitative_local_zenith_angle",
+      "quantitative_local_zenith_angle_bounds",
+      "quantitative_solar_zenith_angle",
+      "quantitative_solar_zenith_angle_bounds",
+      "retrieval_local_zenith_angle",
+      "retrieval_local_zenith_angle_bounds",
+      "retrieval_solar_zenith_angle",
+      "retrieval_solar_zenith_angle_bounds",
+      "standard_deviations_of_snow_fractions",
+      "t",
+      "time_bounds",
+      "x",
+      "x_image",
+      "x_image_bounds",
+      "y",
+      "y_image",
+      "y_image_bounds"
+    ],
+    "bytes_fetched": 329457,
+    "ok": true,
+    "phase4": "fscc_after_18"
+  },
+  {
+    "bucket": "noaa-goes19",
+    "key": "ABI-L2-AICEF/2025/141/15/OR_ABI-L2-AICEF-M6_G19_s20251411500208_e20251411509516_c20251411514460.nc",
+    "url": "https://noaa-goes19.s3.amazonaws.com/ABI-L2-AICEF/2025/141/15/OR_ABI-L2-AICEF-M6_G19_s20251411500208_e20251411509516_c20251411514460.nc",
+    "listing_size": 6708321,
+    "listing_etag": "\"e4ffeea87d366d227ae97ad3e5f70668\"",
+    "head_size": 6708321,
+    "head_etag": "\"e4ffeea87d366d227ae97ad3e5f70668\"",
+    "last_modified": "Wed, 21 May 2025 15:15:10 GMT",
+    "method": "range_header",
+    "sha256": null,
+    "sha256_note": "not computed: range-header only, full file not downloaded",
+    "globals": {
+      "naming_authority": "gov.nesdis.noaa",
+      "Conventions": "CF-1.7",
+      "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+      "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+      "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+      "project": "GOES",
+      "production_site": "NSOF",
+      "production_environment": "OE",
+      "spatial_resolution": "2.0km at nadir",
+      "orbital_slot": "GOES-East",
+      "platform_ID": "G19",
+      "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+      "scene_id": "Full Disk",
+      "instrument_ID": "FM4",
+      "dataset_name": "OR_ABI-L2-AICEF-M6_G19_s20251411500208_e20251411509516_c20251411514460.nc",
+      "iso_series_metadata_id": "e7ce8b20-b00a-11e1-afa6-0800200c9a66",
+      "title": "ABI L2 Cryosphere Ice Concentration",
+      "summary": "GOES Cryosphere Ice Concentration",
+      "keywords": "CRYOSPHERE > ICE CONCENTRATION AND EXTENT > ICE CONCENTRATION",
+      "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+      "license": "Unclassified data.  Access is restricted to approved users only.",
+      "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+      "cdm_data_type": "Image",
+      "date_created": "2025-05-21T15:14:46.0Z",
+      "time_coverage_start": "2025-05-21T15:00:20.8Z",
+      "time_coverage_end": "2025-05-21T15:09:51.6Z",
+      "timeline_id": "ABI Mode 6",
+      "production_data_source": "Realtime",
+      "id": "3f6fe3f8-82cc-4921-992e-a4d8af9ac061"
+    },
+    "groups": [],
+    "datasets": [
+      {
+        "name": "DQF",
+        "shape": [
+          5424,
+          5424
+        ],
+        "dtype": "uint16",
+        "attrs": {
+          "_FillValue": 65535,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2 Cryosphere Ice Concentration Data Quality Flags",
+          "standard_name": "status_flag",
+          "valid_range": "[0 3]",
+          "units": "1",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point quantitative_local_zenith_angle: point retrieval_solar_zenith_angle: point quantitative_solar_zenith_angle: t: point area: point",
+          "flag_values": "[0 1 2 3]",
+          "flag_meanings": "normal nonretrievable uncertain bad_data",
+          "number_of_qf_values": 4,
+          "potentially_geo_pixel_count_used_as_percent_denominator": 23046372
+        }
+      },
+      {
+        "name": "IceConc",
+        "shape": [
+          5424,
+          5424
+        ],
+        "dtype": "uint16",
+        "attrs": {
+          "_FillValue": 65535,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2 Cryosphere Ice Concentration",
+          "standard_name": "ice_concentration",
+          "valid_range": "[    0 65530]",
+          "scale_factor": 0.0015260200016200542,
+          "add_offset": 0.0,
+          "units": "percent",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (good quality pixel produced) retrieval_solar_zenith_angle: point (good or degraded quality pixel produced) quantitative_solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+          "ancillary_variables": "DQF"
+        }
+      },
+      {
+        "name": "Mask",
+        "shape": [
+          5424,
+          5424
+        ],
+        "dtype": "int8",
+        "attrs": {
+          "_FillValue": -99,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2 Cryosphere Ice Mask",
+          "standard_name": "ice_mask",
+          "valid_range": "[-128  127]",
+          "units": "1",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (good quality pixel produced) retrieval_solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+          "flag_values": "[-3 -2 -1  0  1  2]",
+          "flag_meanings": "non_retrieval water land cloud day_ice night_ice",
+          "ancillary_variables": "DQF",
+          "clear_pixel_definition": "no cloud detected and failed a test for high values of spatial heterogeneity",
+          "probably_clear_pixel_definition": "no cloud detected but passed a test for high values of spatial heterogeneity and one or more neighboring pixels identified as cloudy. pixel is possibly cloud-contaminated",
+          "probably_cloudy_pixel_definition": "cloud detected but likely contains a cloud edge, since one or more neighboring pixels are clear. pixel is probably cloud-contaminated",
+          "cloudy_pixel_definition": "cloud detected and failed a test for cloud edges"
+        }
+      },
+      {
+        "name": "PQI",
+        "shape": [
+          5424,
+          5424
+        ],
+        "dtype": "uint32",
+        "attrs": {
+          "_FillValue": 0,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2 Cryosphere Ice Concentration product quality indicator",
+          "units": "1",
+          "grid_mapping": "goes_imager_projection",
+          "coordinates": "y x",
+          "flag_meanings": "normal nonretrievable uncertain bad_data cloud_mask_clear cloud_mask_probably_clear cloud_mask_probably_cloudy cloud_mask_cloudy day_night_qf sunglint_qf cloud_shadow_qf off_earth_qf solar_zenith_angle_qf satellite_zenith_angle_qf reflectance_band_2_qf reflectance_band_3_qf reflectance_band_5_qf brightness_temp_band_14_qf brightness_temp_band_15_qf Unused_Bit_15 surface_in-land_water surface_land surface_sea_water surface_other reflectance_test_ice_cover_detection_qf NDSI_test_ice_cover_detection_qf skin_temp_test_ice_cover_detection_qf visable_band_tie-pont_qf Unused_Bit_23 read_input_qf Unused_Bit_25 Unused_Bit_26 Unused_Bit_27 Unused_Bit_28 Unused_Bit_29 Unused_Bit_30 Unused_Bit_31",
+          "number_of_qf_values": 37
+        }
+      },
+      {
+        "name": "Temp",
+        "shape": [
+          5424,
+          5424
+        ],
+        "dtype": "uint16",
+        "attrs": {
+          "_FillValue": 65535,
+          "DIMENSION_LIST": "[array([<HDF5 object reference>], dtype=object)\n array([<HDF5 object reference>], dtype=object)]",
+          "_Netcdf4Dimid": 0,
+          "long_name": "ABI L2 Cryosphere Ice Surface Temperature",
+          "standard_name": "ice_temperature",
+          "valid_range": "[    0 65530]",
+          "scale_factor": 0.0026705299969762564,
+          "add_offset": 100.0,
+          "units": "kelvin",
+          "resolution": "y: 0.000056 rad x: 0.000056 rad",
+          "coordinates": "retrieval_local_zenith_angle quantitative_local_zenith_angle retrieval_solar_zenith_angle quantitative_solar_zenith_angle t y x",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "retrieval_local_zenith_angle: point (good or degraded quality pixel produced) quantitative_local_zenith_angle: point (good quality pixel produced) retrieval_solar_zenith_angle: point (good or degraded quality pixel produced) quantitative_solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+          "ancillary_variables": "DQF"
+        }
+      },
+      {
+        "name": "algorithm_disabled_due_to_mitigation",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "Status flag indicating if the algorithm was disabled due to upstream degradation",
+          "_FillValue": -1,
+          "flag_value": "[0 1]",
+          "flag_meanings": "unset set",
+          "valid_range": "[0 1]",
+          "units": "1"
+        },
+        "value": 0
+      },
+      {
+        "name": "algorithm_dynamic_input_data_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for filenames of dynamic algorithm input data",
+          "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXF-M6_G19_s20251411500208_e20251411509516_c*.nc",
+          "input_ABI_L2_auxiliary_local_zenith_angle_data": "null",
+          "input_ABI_L2_auxiliary_land_mask_data": "null",
+          "input_ABI_L2_auxiliary_lat_lon_position_data": "null",
+          "input_ABI_L2_intermediate_product_reflectance_band_1_2km_data": "null",
+          "input_ABI_L2_intermediate_product_reflectance_band_2_2km_data": "null",
+          "input_ABI_L2_intermediate_product_reflectance_band_3_2km_data": "null",
+          "input_ABI_L2_intermediate_product_reflectance_band_5_2km_data": "null",
+          "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPF-M6C14_G19_s2025-05-21T15:00:20.8Z_e2025-05-21T15:09:51.6Z_c*.nc",
+          "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPF-M6C15_G19_s2025-05-21T15:00:20.8Z_e2025-05-21T15:09:51.6Z_c*.nc",
+          "input_ABI_L2_intermediate_product_cloud_mask_data_information_flag_data": "OR_I_ABI-L2-ACMDIFF-M6_G19_s20251411500208_e20251411509516_c*.nc",
+          "input_ABI_L2_4_level_cloud_mask_data": "OR_ABI-L2-ACMF-M6_G19_s20251411500208_e20251411509516_c*.nc",
+          "input_ABI_L2_cloud_mask_granule_level_quality_flag_data": "OR_ABI-L2-ACMF-M6_G19_s20251411500208_e20251411509516_c*.nc",
+          "input_ABI_L2_intermediate_product_cloud_top_cloud_shadow_flag_data": "OR_I_ABI-L2-ACHF-M6_G19_s20251411500208_e20251411509516_c*.nc"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "algorithm_product_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for algorithm package filename and product version",
+          "algorithm_version": "OR_ABI-L2-ALG-AICE_v02r00.zip",
+          "product_version": "v02r00"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "band",
+        "shape": [
+          1
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         1"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "geospatial_lat_lon_extent",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "geospatial latitude and longitude references",
+          "geospatial_westbound_longitude": -156.29949951171875,
+          "geospatial_northbound_latitude": 81.32820129394531,
+          "geospatial_eastbound_longitude": 6.299499988555908,
+          "geospatial_southbound_latitude": -81.32820129394531,
+          "geospatial_lat_center": 0.0,
+          "geospatial_lon_center": -75.0,
+          "geospatial_lat_nadir": 0.0,
+          "geospatial_lon_nadir": -75.0,
+          "geospatial_lat_units": "degrees_north",
+          "geospatial_lon_units": "degrees_east"
+        },
+        "value": 9.969209968386869e+36
+      },
+      {
+        "name": "goes_imager_projection",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "GOES-R ABI fixed grid projection",
+          "grid_mapping_name": "geostationary",
+          "perspective_point_height": 35786023.0,
+          "semi_major_axis": 6378137.0,
+          "semi_minor_axis": 6356752.31414,
+          "inverse_flattening": 298.2572221,
+          "latitude_of_projection_origin": 0.0,
+          "longitude_of_projection_origin": -75.0,
+          "sweep_angle_axis": "x"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "granule_level_quality_flag",
+        "shape": [],
+        "dtype": "int64",
+        "attrs": {
+          "long_name": "Cloud Mask Granule Level Degradation Quality Flag",
+          "flag_masks": "[ 0  1 63]",
+          "flag_meanings": "valid_channels channel_missing algorithm_failure",
+          "_FillValue": -999,
+          "valid_range": "[ 0 63]",
+          "units": "1"
+        },
+        "value": 0
+      },
+      {
+        "name": "maximum_ice_retrieval",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "maximum ice concentration retrieval",
+          "standard_name": "ice_concentration_retrieval",
+          "_FillValue": -999.0,
+          "valid_range": "[    0. 20000.]",
+          "units": "m",
+          "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: variable[@name='x']/values rad comment: good quality pixels only) where ice retrieval"
+        },
+        "value": 100.0
+      },
+      {
+        "name": "mean_ice_retrieval",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "mean ice concentration retrieval",
+          "standard_name": "ice_concentration_retrieval",
+          "_FillValue": -999.0,
+          "valid_range": "[    0. 20000.]",
+          "units": "m",
+          "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: variable[@name='x']/values rad comment: good quality pixels only) where ice retrieval"
+        },
+        "value": 91.94322967529297
+      },
+      {
+        "name": "minimum_ice_retrieval",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "minimum ice concentration retrieval",
+          "standard_name": "ice_concentration_retrieval",
+          "_FillValue": -999.0,
+          "valid_range": "[    0. 20000.]",
+          "units": "m",
+          "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: variable[@name='x']/values rad comment: good quality pixels only) where ice retrieval"
+        },
+        "value": 11.842315673828125
+      },
+      {
+        "name": "nominal_satellite_height",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+          "standard_name": "height_above_reference_ellipsoid",
+          "_FillValue": -999.0,
+          "units": "km"
+        },
+        "value": 35786.0234375
+      },
+      {
+        "name": "nominal_satellite_subpoint_lat",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint latitude (platform latitude)",
+          "standard_name": "latitude",
+          "_FillValue": -999.0,
+          "units": "degrees_north"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "nominal_satellite_subpoint_lon",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "nominal satellite subpoint longitude (platform longitude)",
+          "standard_name": "longitude",
+          "_FillValue": -999.0,
+          "units": "degrees_east"
+        },
+        "value": -75.19999694824219
+      },
+      {
+        "name": "number_of_LZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_SZA_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_bad_data_pixels",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of bad data  pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where bad data"
+        },
+        "value": 1703954
+      },
+      {
+        "name": "number_of_day_pixels",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of day pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where day"
+        },
+        "value": 18124
+      },
+      {
+        "name": "number_of_ice_retrievals",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of valid ice cover and retrieval pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where valid ice cover and retrieval"
+        },
+        "value": 33349
+      },
+      {
+        "name": "number_of_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)]"
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_night_pixels",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of night pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where night"
+        },
+        "value": 15225
+      },
+      {
+        "name": "number_of_nonretrievable_pixels",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of nonretrievable pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where nonretrievable"
+        },
+        "value": 3378
+      },
+      {
+        "name": "number_of_normal_pixels",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of normal pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where normal"
+        },
+        "value": 33349
+      },
+      {
+        "name": "number_of_terminator_pixels",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of terminator pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where terminator"
+        },
+        "value": 1707332
+      },
+      {
+        "name": "number_of_time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+          "REFERENCE_LIST": [
+            "<HDF5 object reference>",
+            0
+          ]
+        },
+        "value": "[0. 0.]"
+      },
+      {
+        "name": "number_of_uncertain_pixels",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of uncertain pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where uncertain"
+        },
+        "value": 21305691
+      },
+      {
+        "name": "number_of_water_pixels",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "number of water pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where water"
+        },
+        "value": 4349504
+      },
+      {
+        "name": "percent_ice_retrieval_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent of ice retrieval pixels that do not exceed local zenith angle threshold",
+          "standard_name": "clear_sky_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where ice retrieval"
+        },
+        "value": 0.8508049249649048
+      },
+      {
+        "name": "percent_terminator_pixels",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent of terminator pixels that do not exceed local zenith angle threshold",
+          "standard_name": "clear_sky_area_fraction",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where terminator"
+        },
+        "value": 9.966043472290039
+      },
+      {
+        "name": "percent_uncorrectable_GRB_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable GRB errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "percent_uncorrectable_L0_errors",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "percent data lost due to uncorrectable L0 errors",
+          "_FillValue": -999.0,
+          "valid_range": "[0. 1.]",
+          "units": "percent",
+          "coordinates": "t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "processing_parm_version_container",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "container for processing parameter filenames",
+          "L2_processing_parm_version": "OR_ABI-L2-PARM-AICE_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip"
+        },
+        "value": -2147483647
+      },
+      {
+        "name": "quantitative_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality ice concentration and extent data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_local_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "quantitative_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality ice concentration and extent data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "quantitative_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality ice concentration and extent data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "quantitative_solar_zenith_angle_bounds"
+        },
+        "value": 85.0
+      },
+      {
+        "name": "quantitative_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good quality ice concentration and extent data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_local_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good or degraded quality ice concentration and extent data production",
+          "standard_name": "platform_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_local_zenith_angle_bounds"
+        },
+        "value": 80.0
+      },
+      {
+        "name": "retrieval_local_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "local zenith angle degree range where good quality ice concentration and extent data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "retrieval_solar_zenith_angle",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good or degraded quality ice concentration and extent data production",
+          "standard_name": "solar_zenith_angle",
+          "units": "degree",
+          "bounds": "retrieval_solar_zenith_angle_bounds"
+        },
+        "value": 85.0
+      },
+      {
+        "name": "retrieval_solar_zenith_angle_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "solar zenith angle degree range where good or degraded quality ice concentration and extent data is produced",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "size_searchwindow",
+        "shape": [],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "size of search window pixels that do not exceed local zenith angle threshold",
+          "_FillValue": -1,
+          "units": "count",
+          "coordinates": "quantitative_local_zenith_angle retrieval_solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "quantitative_local_zenith_angle: sum retrieval_solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where search window size"
+        },
+        "value": 50
+      },
+      {
+        "name": "std_dev_ice_retrieval",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "standard deviation of ice concentration retrieval values",
+          "standard_name": "ice_concentration_retrieval",
+          "_FillValue": -999.0,
+          "units": "m",
+          "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+          "grid_mapping": "goes_imager_projection",
+          "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: variable[@name='x']/@value rad comment: good quality pixels only) where ice retrieval"
+        },
+        "value": 15.171351432800293
+      },
+      {
+        "name": "t",
+        "shape": [],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+          "standard_name": "time",
+          "units": "seconds since 2000-01-01 12:00:00",
+          "axis": "T",
+          "bounds": "time_bounds"
+        },
+        "value": 801111906.208742
+      },
+      {
+        "name": "time_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "x",
+        "shape": [
+          5424
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "x",
+          "_Netcdf4Dimid": 1,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 1) (<HDF5 object reference>, 1)\n (<HDF5 object reference>, 1) (<HDF5 object reference>, 1)\n (<HDF5 object reference>, 1)]",
+          "scale_factor": 5.6000000768108293e-05,
+          "add_offset": -0.15184399485588074,
+          "units": "rad",
+          "axis": "X",
+          "long_name": "GOES fixed grid projection x-coordinate",
+          "standard_name": "projection_x_coordinate"
+        }
+      },
+      {
+        "name": "x_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+          "standard_name": "projection_x_coordinate",
+          "units": "rad",
+          "axis": "X"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "x_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      },
+      {
+        "name": "y",
+        "shape": [
+          5424
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "y",
+          "_Netcdf4Dimid": 0,
+          "REFERENCE_LIST": "[(<HDF5 object reference>, 0) (<HDF5 object reference>, 0)\n (<HDF5 object reference>, 0) (<HDF5 object reference>, 0)\n (<HDF5 object reference>, 0)]",
+          "scale_factor": -5.6000000768108293e-05,
+          "add_offset": 0.15184399485588074,
+          "units": "rad",
+          "axis": "Y",
+          "long_name": "GOES fixed grid projection y-coordinate",
+          "standard_name": "projection_y_coordinate"
+        }
+      },
+      {
+        "name": "y_image",
+        "shape": [],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+          "standard_name": "projection_y_coordinate",
+          "units": "rad",
+          "axis": "Y"
+        },
+        "value": 0.0
+      },
+      {
+        "name": "y_image_bounds",
+        "shape": [
+          2
+        ],
+        "dtype": "float32",
+        "attrs": {
+          "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+          "units": "rad",
+          "DIMENSION_LIST": "[<HDF5 object reference>]"
+        }
+      }
+    ],
+    "dataset_names": [
+      "DQF",
+      "IceConc",
+      "Mask",
+      "PQI",
+      "Temp",
+      "algorithm_disabled_due_to_mitigation",
+      "algorithm_dynamic_input_data_container",
+      "algorithm_product_version_container",
+      "band",
+      "geospatial_lat_lon_extent",
+      "goes_imager_projection",
+      "granule_level_quality_flag",
+      "maximum_ice_retrieval",
+      "mean_ice_retrieval",
+      "minimum_ice_retrieval",
+      "nominal_satellite_height",
+      "nominal_satellite_subpoint_lat",
+      "nominal_satellite_subpoint_lon",
+      "number_of_LZA_bounds",
+      "number_of_SZA_bounds",
+      "number_of_bad_data_pixels",
+      "number_of_day_pixels",
+      "number_of_ice_retrievals",
+      "number_of_image_bounds",
+      "number_of_night_pixels",
+      "number_of_nonretrievable_pixels",
+      "number_of_normal_pixels",
+      "number_of_terminator_pixels",
+      "number_of_time_bounds",
+      "number_of_uncertain_pixels",
+      "number_of_water_pixels",
+      "percent_ice_retrieval_pixels",
+      "percent_terminator_pixels",
+      "percent_uncorrectable_GRB_errors",
+      "percent_uncorrectable_L0_errors",
+      "processing_parm_version_container",
+      "quantitative_local_zenith_angle",
+      "quantitative_local_zenith_angle_bounds",
+      "quantitative_solar_zenith_angle",
+      "quantitative_solar_zenith_angle_bounds",
+      "retrieval_local_zenith_angle",
+      "retrieval_local_zenith_angle_bounds",
+      "retrieval_solar_zenith_angle",
+      "retrieval_solar_zenith_angle_bounds",
+      "size_searchwindow",
+      "std_dev_ice_retrieval",
+      "t",
+      "time_bounds",
+      "x",
+      "x_image",
+      "x_image_bounds",
+      "y",
+      "y_image",
+      "y_image_bounds"
+    ],
+    "bytes_fetched": 1694817,
+    "range_requests": 52,
+    "ok": true,
+    "phase4": "aice_before_15"
+  },
+  {
+    "phase4": "list_RRQPE",
+    "slot": "2026/160/12/",
+    "n": 5,
+    "first": "ABI-L2-RRQPEF/2026/160/12/OR_ABI-L2-RRQPEF-M6_G19_s20261601200219_e20261601209527_c20261601210006.nc"
+  },
+  {
+    "phase4": "list_RRQPE",
+    "slot": "2026/100/12/",
+    "n": 5,
+    "first": "ABI-L2-RRQPEF/2026/100/12/OR_ABI-L2-RRQPEF-M6_G19_s20261001200214_e20261001209522_c20261001210001.nc"
+  },
+  {
+    "phase4": "list_RRQPE",
+    "slot": "2026/050/12/",
+    "n": 5,
+    "first": "ABI-L2-RRQPEF/2026/050/12/OR_ABI-L2-RRQPEF-M6_G19_s20260501200207_e20260501209515_c20260501209593.nc"
+  },
+  {
+    "phase4": "list_RRQPE",
+    "slot": "2025/353/12/",
+    "n": 5,
+    "first": "ABI-L2-RRQPEF/2025/353/12/OR_ABI-L2-RRQPEF-M6_G19_s20253531200215_e20253531209524_c20253531210004.nc"
+  }
+]

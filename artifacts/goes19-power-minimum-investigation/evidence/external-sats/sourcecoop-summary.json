@@ -1,0 +1,933 @@
+{
+ "source_collection_url": "https://data.source.coop/mmidzik/goes-fdc/goes-18-fdcc/collection.json",
+ "store_url": "https://data.source.coop/mmidzik/goes-fdc/goes-18-fdcc/icechunk",
+ "noaa_virtual_prefix": "https://noaa-goes18.s3.amazonaws.com/",
+ "collection_id": "goes-18-fdcc",
+ "collection_title": "GOES-18 ABI L2 Fire/Hot Spot Characterization, CONUS (virtual Zarr)",
+ "collection_temporal_extent": {
+  "interval": [
+   [
+    "2025-01-07T00:02:35Z",
+    "2025-01-20T23:57:35Z"
+   ]
+  ]
+ },
+ "n_time_steps": 3996,
+ "time_first": "2025-01-07T00:02:35.732040960",
+ "time_last": "2025-01-20T23:57:35.727800064",
+ "dimensions": {
+  "time": 3996,
+  "y": 1500,
+  "x": 2500
+ },
+ "quantities": [
+  {
+   "quantity": "temperature",
+   "suffix": "temperature",
+   "count_var": "total_number_of_pixels_with_fire_temperature",
+   "n_minimum_negative_finite": 0,
+   "negative_minimum_examples": [],
+   "n_scans": 3996,
+   "n_finite_minimum": 2604,
+   "n_nan_minimum": 1392,
+   "n_minimum_eq_0": 0,
+   "n_minimum_nonzero_finite": 2604,
+   "n_nonempty_count_gt0": 2604,
+   "n_nonempty_and_min_eq_0": 0,
+   "n_nonempty_and_min_nonzero": 2604,
+   "n_empty_count_eq0": 1392,
+   "minimum_value_overall_finite": 400.0256652832031,
+   "maximum_of_minimum_series": 2272.76171875,
+   "most_common_minima_among_nonempty": [
+    {
+     "value": 400.0256652832031,
+     "n": 1
+    },
+    {
+     "value": 400.0552062988281,
+     "n": 1
+    },
+    {
+     "value": 400.0871276855469,
+     "n": 1
+    },
+    {
+     "value": 400.1705322265625,
+     "n": 1
+    },
+    {
+     "value": 400.2158508300781,
+     "n": 1
+    },
+    {
+     "value": 400.2601013183594,
+     "n": 1
+    },
+    {
+     "value": 400.2610778808594,
+     "n": 1
+    },
+    {
+     "value": 400.3598327636719,
+     "n": 1
+    },
+    {
+     "value": 400.4211120605469,
+     "n": 1
+    },
+    {
+     "value": 400.4786682128906,
+     "n": 1
+    }
+   ],
+   "nonzero_minimum_examples_nonempty": [
+    {
+     "index": 2,
+     "time": "2025-01-07T00:12:35.729735936",
+     "minimum": 591.9806518554688,
+     "mean": 591.9806518554688,
+     "maximum": 591.9806518554688,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 3,
+     "time": "2025-01-07T00:17:35.730690048",
+     "minimum": 548.1979370117188,
+     "mean": 566.68359375,
+     "maximum": 585.1692504882812,
+     "std": 18.485671997070312,
+     "count": 2.0
+    },
+    {
+     "index": 4,
+     "time": "2025-01-07T00:22:35.736371072",
+     "minimum": 531.2534790039062,
+     "mean": 547.87158203125,
+     "maximum": 564.48974609375,
+     "std": 16.61812973022461,
+     "count": 2.0
+    },
+    {
+     "index": 5,
+     "time": "2025-01-07T00:27:35.729291008",
+     "minimum": 533.4107666015625,
+     "mean": 549.9306640625,
+     "maximum": 566.4505004882812,
+     "std": 16.51985740661621,
+     "count": 2.0
+    },
+    {
+     "index": 6,
+     "time": "2025-01-07T00:32:35.734441984",
+     "minimum": 401.6830749511719,
+     "mean": 488.48126220703125,
+     "maximum": 541.7630615234375,
+     "std": 61.90375900268555,
+     "count": 3.0
+    },
+    {
+     "index": 7,
+     "time": "2025-01-07T00:37:35.732103040",
+     "minimum": 520.2468872070312,
+     "mean": 529.2532958984375,
+     "maximum": 538.2596435546875,
+     "std": 9.006383895874023,
+     "count": 2.0
+    },
+    {
+     "index": 8,
+     "time": "2025-01-07T00:42:35.732682880",
+     "minimum": 522.93896484375,
+     "mean": 532.2970581054688,
+     "maximum": 541.6552124023438,
+     "std": 9.358122825622559,
+     "count": 2.0
+    },
+    {
+     "index": 9,
+     "time": "2025-01-07T00:47:35.735901952",
+     "minimum": 545.9967651367188,
+     "mean": 545.9967651367188,
+     "maximum": 545.9967651367188,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 11,
+     "time": "2025-01-07T00:57:35.736177024",
+     "minimum": 402.6690979003906,
+     "mean": 402.6690979003906,
+     "maximum": 402.6690979003906,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 12,
+     "time": "2025-01-07T01:02:35.736984960",
+     "minimum": 515.7457275390625,
+     "mean": 515.7457275390625,
+     "maximum": 515.7457275390625,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 28,
+     "time": "2025-01-07T02:22:35.743436032",
+     "minimum": 402.91375732421875,
+     "mean": 402.91375732421875,
+     "maximum": 402.91375732421875,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 30,
+     "time": "2025-01-07T02:32:35.743521024",
+     "minimum": 403.0034484863281,
+     "mean": 403.0034484863281,
+     "maximum": 403.0034484863281,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 31,
+     "time": "2025-01-07T02:37:35.744967040",
+     "minimum": 400.0552062988281,
+     "mean": 400.0552062988281,
+     "maximum": 400.0552062988281,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 33,
+     "time": "2025-01-07T02:47:35.746153984",
+     "minimum": 409.4579772949219,
+     "mean": 409.4579772949219,
+     "maximum": 409.4579772949219,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 35,
+     "time": "2025-01-07T02:57:35.745640960",
+     "minimum": 404.233642578125,
+     "mean": 404.233642578125,
+     "maximum": 404.233642578125,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 42,
+     "time": "2025-01-07T03:32:35.770589056",
+     "minimum": 413.5234680175781,
+     "mean": 413.5234680175781,
+     "maximum": 413.5234680175781,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 44,
+     "time": "2025-01-07T03:42:35.753491072",
+     "minimum": 429.2629699707031,
+     "mean": 429.2629699707031,
+     "maximum": 429.2629699707031,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 45,
+     "time": "2025-01-07T03:47:35.751384960",
+     "minimum": 417.2168273925781,
+     "mean": 417.2168273925781,
+     "maximum": 417.2168273925781,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 46,
+     "time": "2025-01-07T03:52:35.752854016",
+     "minimum": 405.149658203125,
+     "mean": 405.149658203125,
+     "maximum": 405.149658203125,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 47,
+     "time": "2025-01-07T03:57:35.751464064",
+     "minimum": 411.64404296875,
+     "mean": 411.64404296875,
+     "maximum": 411.64404296875,
+     "std": 0.0,
+     "count": 1.0
+    }
+   ],
+   "var_attrs": {
+    "minimum": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "minimum fire temperature",
+      "standard_name": "fire_temperature",
+      "valid_range": [
+       600.0,
+       1200.0
+      ],
+      "units": "K"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    },
+    "mean": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "mean fire temperature",
+      "standard_name": "fire_temperature",
+      "valid_range": [
+       600.0,
+       1200.0
+      ],
+      "units": "K"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    },
+    "maximum": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "maximum fire temperature",
+      "standard_name": "fire_temperature",
+      "valid_range": [
+       600.0,
+       1200.0
+      ],
+      "units": "K"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    },
+    "standard_deviation": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "standard deviation of fire temperature values",
+      "standard_name": "fire_temperature",
+      "units": "K"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    }
+   }
+  },
+  {
+   "quantity": "area",
+   "suffix": "area",
+   "count_var": "total_number_of_pixels_with_fire_area",
+   "n_minimum_negative_finite": 3,
+   "negative_minimum_examples": [
+    {
+     "index": 500,
+     "time": "2025-01-08T17:42:36.011467008",
+     "minimum": -9.0,
+     "mean": 168903.765625,
+     "maximum": 414087.53125,
+     "count": 7.0
+    },
+    {
+     "index": 3039,
+     "time": "2025-01-17T16:17:37.469890048",
+     "minimum": -9.0,
+     "mean": 50492.77734375,
+     "maximum": 130372.671875,
+     "count": 6.0
+    },
+    {
+     "index": 3040,
+     "time": "2025-01-17T16:22:37.465134080",
+     "minimum": -9.0,
+     "mean": 50246.234375,
+     "maximum": 127712.6328125,
+     "count": 6.0
+    }
+   ],
+   "n_scans": 3996,
+   "n_finite_minimum": 2604,
+   "n_nan_minimum": 1392,
+   "n_minimum_eq_0": 0,
+   "n_minimum_nonzero_finite": 2604,
+   "n_nonempty_count_gt0": 2604,
+   "n_nonempty_and_min_eq_0": 0,
+   "n_nonempty_and_min_nonzero": 2604,
+   "n_empty_count_eq0": 1392,
+   "minimum_value_overall_finite": -9.0,
+   "maximum_of_minimum_series": 732341.125,
+   "most_common_minima_among_nonempty": [
+    {
+     "value": -9.0,
+     "n": 3
+    },
+    {
+     "value": 131.9898681640625,
+     "n": 1
+    },
+    {
+     "value": 194.97445678710938,
+     "n": 1
+    },
+    {
+     "value": 200.177490234375,
+     "n": 1
+    },
+    {
+     "value": 202.05763244628906,
+     "n": 1
+    },
+    {
+     "value": 220.9170379638672,
+     "n": 1
+    },
+    {
+     "value": 227.3128662109375,
+     "n": 1
+    },
+    {
+     "value": 227.321533203125,
+     "n": 1
+    },
+    {
+     "value": 227.67311096191406,
+     "n": 1
+    },
+    {
+     "value": 233.29904174804688,
+     "n": 1
+    }
+   ],
+   "nonzero_minimum_examples_nonempty": [
+    {
+     "index": 2,
+     "time": "2025-01-07T00:12:35.729735936",
+     "minimum": 52277.5859375,
+     "mean": 52277.5859375,
+     "maximum": 52277.5859375,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 3,
+     "time": "2025-01-07T00:17:35.730690048",
+     "minimum": 66655.7578125,
+     "mean": 77626.1484375,
+     "maximum": 88596.53125,
+     "std": 10970.3857421875,
+     "count": 2.0
+    },
+    {
+     "index": 4,
+     "time": "2025-01-07T00:22:35.736371072",
+     "minimum": 84445.484375,
+     "mean": 93339.0859375,
+     "maximum": 102232.6875,
+     "std": 8893.5986328125,
+     "count": 2.0
+    },
+    {
+     "index": 5,
+     "time": "2025-01-07T00:27:35.729291008",
+     "minimum": 89471.671875,
+     "mean": 97764.8984375,
+     "maximum": 106058.125,
+     "std": 8293.228515625,
+     "count": 2.0
+    },
+    {
+     "index": 6,
+     "time": "2025-01-07T00:32:35.734441984",
+     "minimum": 105913.96875,
+     "mean": 293026.34375,
+     "maximum": 661435.125,
+     "std": 260515.15625,
+     "count": 3.0
+    },
+    {
+     "index": 7,
+     "time": "2025-01-07T00:37:35.732103040",
+     "minimum": 107423.8046875,
+     "mean": 110849.5703125,
+     "maximum": 114275.34375,
+     "std": 3425.76806640625,
+     "count": 2.0
+    },
+    {
+     "index": 8,
+     "time": "2025-01-07T00:42:35.732682880",
+     "minimum": 107868.328125,
+     "mean": 108298.4765625,
+     "maximum": 108728.625,
+     "std": 430.1494445800781,
+     "count": 2.0
+    },
+    {
+     "index": 9,
+     "time": "2025-01-07T00:47:35.735901952",
+     "minimum": 101946.859375,
+     "mean": 101946.859375,
+     "maximum": 101946.859375,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 11,
+     "time": "2025-01-07T00:57:35.736177024",
+     "minimum": 379193.8125,
+     "mean": 379193.8125,
+     "maximum": 379193.8125,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 12,
+     "time": "2025-01-07T01:02:35.736984960",
+     "minimum": 126626.4296875,
+     "mean": 126626.4296875,
+     "maximum": 126626.4296875,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 28,
+     "time": "2025-01-07T02:22:35.743436032",
+     "minimum": 380813.84375,
+     "mean": 380813.84375,
+     "maximum": 380813.84375,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 30,
+     "time": "2025-01-07T02:32:35.743521024",
+     "minimum": 367148.34375,
+     "mean": 367148.34375,
+     "maximum": 367148.34375,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 31,
+     "time": "2025-01-07T02:37:35.744967040",
+     "minimum": 400087.3125,
+     "mean": 400087.3125,
+     "maximum": 400087.3125,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 33,
+     "time": "2025-01-07T02:47:35.746153984",
+     "minimum": 354711.375,
+     "mean": 354711.375,
+     "maximum": 354711.375,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 35,
+     "time": "2025-01-07T02:57:35.745640960",
+     "minimum": 411149.3125,
+     "mean": 411149.3125,
+     "maximum": 411149.3125,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 42,
+     "time": "2025-01-07T03:32:35.770589056",
+     "minimum": 266566.40625,
+     "mean": 266566.40625,
+     "maximum": 266566.40625,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 44,
+     "time": "2025-01-07T03:42:35.753491072",
+     "minimum": 195451.375,
+     "mean": 195451.375,
+     "maximum": 195451.375,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 45,
+     "time": "2025-01-07T03:47:35.751384960",
+     "minimum": 230041.0,
+     "mean": 230041.0,
+     "maximum": 230041.0,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 46,
+     "time": "2025-01-07T03:52:35.752854016",
+     "minimum": 277892.75,
+     "mean": 277892.75,
+     "maximum": 277892.75,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 47,
+     "time": "2025-01-07T03:57:35.751464064",
+     "minimum": 244027.015625,
+     "mean": 244027.015625,
+     "maximum": 244027.015625,
+     "std": 0.0,
+     "count": 1.0
+    }
+   ],
+   "var_attrs": {
+    "minimum": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "minimum fire area",
+      "standard_name": "fire_area",
+      "valid_range": [
+       4000.0,
+       4000000.0
+      ],
+      "units": "m2"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    },
+    "mean": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "mean fire area",
+      "standard_name": "fire_area",
+      "valid_range": [
+       4000.0,
+       4000000.0
+      ],
+      "units": "m2"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    },
+    "maximum": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "maximum fire area",
+      "standard_name": "fire_area",
+      "valid_range": [
+       4000.0,
+       4000000.0
+      ],
+      "units": "m2"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    },
+    "standard_deviation": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "standard deviation of fire area values",
+      "standard_name": "fire_area",
+      "units": "m2"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+    }
+   }
+  },
+  {
+   "quantity": "power",
+   "suffix": "radiative_power",
+   "count_var": "total_number_of_pixels_with_fire_radiative_power",
+   "n_minimum_negative_finite": 0,
+   "negative_minimum_examples": [],
+   "n_scans": 3996,
+   "n_finite_minimum": 3264,
+   "n_nan_minimum": 732,
+   "n_minimum_eq_0": 0,
+   "n_minimum_nonzero_finite": 3264,
+   "n_nonempty_count_gt0": 3264,
+   "n_nonempty_and_min_eq_0": 0,
+   "n_nonempty_and_min_nonzero": 3264,
+   "n_empty_count_eq0": 732,
+   "minimum_value_overall_finite": 19.2768611907959,
+   "maximum_of_minimum_series": 660.1483764648438,
+   "most_common_minima_among_nonempty": [
+    {
+     "value": 166.14166259765625,
+     "n": 2
+    },
+    {
+     "value": 19.2768611907959,
+     "n": 1
+    },
+    {
+     "value": 21.055795669555664,
+     "n": 1
+    },
+    {
+     "value": 21.155702590942383,
+     "n": 1
+    },
+    {
+     "value": 21.17729949951172,
+     "n": 1
+    },
+    {
+     "value": 21.951255798339844,
+     "n": 1
+    },
+    {
+     "value": 22.587093353271484,
+     "n": 1
+    },
+    {
+     "value": 22.60019874572754,
+     "n": 1
+    },
+    {
+     "value": 23.319772720336914,
+     "n": 1
+    },
+    {
+     "value": 23.38957977294922,
+     "n": 1
+    }
+   ],
+   "nonzero_minimum_examples_nonempty": [
+    {
+     "index": 0,
+     "time": "2025-01-07T00:02:35.732040960",
+     "minimum": 263.7395935058594,
+     "mean": 263.7395935058594,
+     "maximum": 263.7395935058594,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 1,
+     "time": "2025-01-07T00:07:35.727761024",
+     "minimum": 124.08818817138672,
+     "mean": 124.08818817138672,
+     "maximum": 124.08818817138672,
+     "std": 0.0,
+     "count": 1.0
+    },
+    {
+     "index": 2,
+     "time": "2025-01-07T00:12:35.729735936",
+     "minimum": 147.0802764892578,
+     "mean": 239.950439453125,
+     "maximum": 315.432373046875,
+     "std": 69.8205795288086,
+     "count": 3.0
+    },
+    {
+     "index": 3,
+     "time": "2025-01-07T00:17:35.730690048",
+     "minimum": 137.0653076171875,
+     "mean": 235.71975708007812,
+     "maximum": 305.1327209472656,
+     "std": 71.66106414794922,
+     "count": 3.0
+    },
+    {
+     "index": 4,
+     "time": "2025-01-07T00:22:35.736371072",
+     "minimum": 24.173471450805664,
+     "mean": 194.00042724609375,
+     "maximum": 306.7738952636719,
+     "std": 105.2958755493164,
+     "count": 4.0
+    },
+    {
+     "index": 5,
+     "time": "2025-01-07T00:27:35.729291008",
+     "minimum": 212.37857055664062,
+     "mean": 269.3488464355469,
+     "maximum": 332.49371337890625,
+     "std": 49.23078155517578,
+     "count": 3.0
+    },
+    {
+     "index": 6,
+     "time": "2025-01-07T00:32:35.734441984",
+     "minimum": 164.3378448486328,
+     "mean": 231.6934814453125,
+     "maximum": 292.439208984375,
+     "std": 52.505611419677734,
+     "count": 3.0
+    },
+    {
+     "index": 7,
+     "time": "2025-01-07T00:37:35.732103040",
+     "minimum": 137.53529357910156,
+     "mean": 219.76039123535156,
+     "maximum": 283.7403869628906,
+     "std": 61.06632995605469,
+     "count": 3.0
+    },
+    {
+     "index": 8,
+     "time": "2025-01-07T00:42:35.732682880",
+     "minimum": 136.64346313476562,
+     "mean": 222.99151611328125,
+     "maximum": 297.44189453125,
+     "std": 66.18257141113281,
+     "count": 3.0
+    },
+    {
+     "index": 9,
+     "time": "2025-01-07T00:47:35.735901952",
+     "minimum": 161.09339904785156,
+     "mean": 232.47959899902344,
+     "maximum": 296.7800598144531,
+     "std": 55.6199836730957,
+     "count": 3.0
+    },
+    {
+     "index": 10,
+     "time": "2025-01-07T00:52:35.736299008",
+     "minimum": 90.72924041748047,
+     "mean": 181.19822692871094,
+     "maximum": 252.2207489013672,
+     "std": 59.72246170043945,
+     "count": 4.0
+    },
+    {
+     "index": 11,
+     "time": "2025-01-07T00:57:35.736177024",
+     "minimum": 96.47569274902344,
+     "mean": 184.53387451171875,
+     "maximum": 262.466552734375,
+     "std": 61.40082550048828,
+     "count": 4.0
+    },
+    {
+     "index": 12,
+     "time": "2025-01-07T01:02:35.736984960",
+     "minimum": 167.28335571289062,
+     "mean": 204.70530700683594,
+     "maximum": 247.91851806640625,
+     "std": 33.172889709472656,
+     "count": 3.0
+    },
+    {
+     "index": 13,
+     "time": "2025-01-07T01:07:35.736248064",
+     "minimum": 124.05703735351562,
+     "mean": 191.8859405517578,
+     "maximum": 253.87307739257812,
+     "std": 53.15791320800781,
+     "count": 3.0
+    },
+    {
+     "index": 14,
+     "time": "2025-01-07T01:12:35.737741952",
+     "minimum": 127.80564880371094,
+     "mean": 185.4258575439453,
+     "maximum": 243.04608154296875,
+     "std": 57.620216369628906,
+     "count": 2.0
+    },
+    {
+     "index": 15,
+     "time": "2025-01-07T01:17:35.735682048",
+     "minimum": 141.2010498046875,
+     "mean": 190.1520538330078,
+     "maximum": 239.10304260253906,
+     "std": 48.95099639892578,
+     "count": 2.0
+    },
+    {
+     "index": 16,
+     "time": "2025-01-07T01:22:35.737303040",
+     "minimum": 139.3986053466797,
+     "mean": 190.41567993164062,
+     "maximum": 241.4327392578125,
+     "std": 51.01706314086914,
+     "count": 2.0
+    },
+    {
+     "index": 17,
+     "time": "2025-01-07T01:27:35.739310976",
+     "minimum": 110.94718170166016,
+     "mean": 179.232421875,
+     "maximum": 247.5176544189453,
+     "std": 68.28524017333984,
+     "count": 2.0
+    },
+    {
+     "index": 18,
+     "time": "2025-01-07T01:32:35.739273984",
+     "minimum": 140.69033813476562,
+     "mean": 181.1547393798828,
+     "maximum": 221.619140625,
+     "std": 40.46440124511719,
+     "count": 2.0
+    },
+    {
+     "index": 19,
+     "time": "2025-01-07T01:37:35.739645952",
+     "minimum": 118.50312805175781,
+     "mean": 184.1326141357422,
+     "maximum": 249.7620849609375,
+     "std": 65.62947845458984,
+     "count": 2.0
+    }
+   ],
+   "var_attrs": {
+    "minimum": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "minimum fire radiative power",
+      "standard_name": "fire_radiative_power",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+    },
+    "mean": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "mean fire radiative power",
+      "standard_name": "fire_radiative_power",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+    },
+    "maximum": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "maximum fire radiative power",
+      "standard_name": "fire_radiative_power",
+      "valid_range": [
+       0.0,
+       200000.0
+      ],
+      "units": "MW"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or fire temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+    },
+    "standard_deviation": {
+     "dtype": "float32",
+     "attrs": {
+      "long_name": "standard deviation of fire radiative power values",
+      "standard_name": "fire_radiative_power",
+      "units": "MW"
+     },
+     "cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+    }
+   }
+  }
+ ],
+ "libs": {
+  "zarr": "3.4.2",
+  "xarray": "2026.12.0",
+  "icechunk": "2.5.0",
+  "install": "uv pip install --python .venv/bin/python 'zarr>=3' icechunk xarray  (repo .venv only)"
+ },
+ "notes": "1-D per-scan summary vars only; no pixel (time,y,x) reads. mask_and_scale default (summary vars are float32, no scale_factor in attrs). Branch main."
+}

@@ -1,0 +1,251 @@
+5.17 Rainfall Rate (Quantitative Precipitation Estimate) Product
+
+5.17.1    Description
+The Rainfall Rate Quantitative Precipitation Estimate (QPE) product contains an image with pixel values
+identifying the rainfall rate. The product includes data quality information that provides an assessment of
+the rainfall rate data values for on-earth pixels, including an indication of good or degraded quality, or
+invalid, and the rationale.
+The units of measure for the rainfall rate value are “millimeters per hour”.
+The Rainfall Rate (QPE) product image is produced on the ABI fixed grid at 2 km resolution for the Full
+Disk coverage region. Product data is produced for geolocated source data to local zenith angles of 90
+degrees for both daytime and nighttime conditions. The Rainfall Rate (QPE) performance requirements are
+summarized in Table 5.17.1, Rainfall Rate (QPE) Performance Requirements. Good quality pixels as
+prescribed by the algorithm are those that satisfy the measurement performance conditions identified therein
+except as noted.
+
+                     Table 5.17.1      Rainfall Rate (QPE) Performance Requirements
+                                                Measurement                                          Mapping
+                                                                               Performance
+  Region            Range              Accuracy              Precision                               Accuracy
+                                                                               Conditions [1]
+ Full Disk        0 to 100          6 mm/hour at 10       9 mm/hour at 10     LZA ≤ 70 degrees         2 km
+                  mm/hour           mm/hr rate, with       mm/hour rate,
+                                    higher values at        with higher
+                                      higher rates        values at higher
+                                                               rates
+[1] Conditions for good quality prescribed by the algorithm also include latitude ≤ +/-60 degrees.
+
+
+Metadata in the Rainfall Rate (QPE) product provides statistical and other properties of the product image
+and supports diagnosis of algorithm anomalies. Specific metadata includes:
+    •    Start, midpoint, and end time of the product image observation period.
+    •    Number of pixels where retrieval is successful.
+    •    Number of pixels with rain.
+    •    Total rainfall rate in product image.
+    •    Number of rainfall rate pixels whose values are outside the required measurement range.
+    •    Minimum, maximum, mean, and standard deviation of the rainfall rate values in the product
+         image.
+
+Note that the total rain area (total_pixels_with_rain variable) and total rain volume (total_rain_volume)
+variables are based on good quality pixels and rain rate being greater than 1 mm/h; the remaining rain
+statistics are based on good quality pixels and rain rate (RRQPE variable) being between 0 and 100 mm/h
+(exclusive).
+These statistics are calculated using good quality pixels. The percentages of pixels assigned to each DQF
+value are also included in the product.
+The detailed description of the ISO series metadata for the Rainfall Rate (QPE) product is located in the
+standalone Appendix X, ISO Series Metadata.
+
+
+
+
+                                                        414              NON-Export Controlled Information
+Effective Date: Date of Last Signature                                    416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R/Code 416                                                  Version 2.5
+
+
+5.17.2   Dynamic Source Data
+The Rainfall Rate (QPE) product is derived using processed ABI Level 1b emissive band images from the
+current observation.
+The primary sensor data used by the Rainfall Rate (QPE) algorithm is identified in Table 5.17.2, Primary
+Sensor Data.
+
+                                  Table 5.17.2    Primary Sensor Data
+ Dynamic Data Category                     Dynamic Data Type
+ ABI L2+ Final Products                    input_ABI_L2_brightness_temperature_band_8_2km_data
+                                           input_ABI_L2_brightness_temperature_band_10_2km_data
+                                           input_ABI_L2_brightness_temperature_band_11_2km_data
+                                           input_ABI_L2_brightness_temperature_band_14_2km_data
+                                           input_ABI_L2_brightness_temperature_band_15_2km_data
+Refer to Appendix C, Dynamic Source Data, for a description of each of the individual types of dynamic
+source data used to generate this product.
+
+5.17.3   Level 2+ Semi-Static Source Data
+There are two categories of semi-static source data employed in the GOES-R ABI Rainfall Rate (QPE)
+ground-processing algorithm:
+    •    Algorithm-specific parameters
+    •    Gridded parameters
+
+The algorithm-specific parameters represent parameters unique to the ABI Rainfall Rate (Quantitative
+Precipitation Estimate) algorithm. Some of these parameters may be tuned for the specific characteristics
+                                                          units                 degree                                                               string
+                                                          bounds                solar_zenith_angle_bounds                                            string
+ solar_zenith_angle_bounds      float   number_of_SZ      long_name             solar zenith angle degree range where good quality rainfall rate     string
+ value = 0.0 180.0                      A_bounds = 2                            QPE data is produced
+ latitude                       float   n/a               long_name             threshold latitude for good quality rainfall rate QPE data           string
+ value = 60.0                                                                   production
+                                                          standard_name         latitude                                                             string
+                                                          units                 degrees_north                                                        string
+                                                          bounds                latitude_bounds                                                      string
+ latitude_bounds                float   number_of_lat_    long_name             latitude range where good quality rainfall rate QPE data is          string
+ value = -60.0 60.0                     bounds = 2                              produced
+ accounted_rainfall_rate        float   n/a               long_name             threshold rainfall rate for including pixel in image statistics      string
+ value = 1.0                                              standard_name         rainfall_rate                                                        string
+                                                          units                 mm h-1                                                               string
+                                                          bounds                accounted_rainfall_rate_bounds                                       string
+ accounted_rainfall_rate_bo     float   number_of_rain    long_name             rainfall rate range for including pixel in image statistics          string
+ unds                                   fall_rate_bound
+ value = 1.0 100.0                      s=2
+ y_image                        float   n/a               long_name             GOES-R fixed grid projection y-coordinate center of image            string
+ value = see note [1]                                     standard_name         projection_y_coordinate                                              string
+                                                          units                 rad                                                                  string
+
+
+
+
+                                                                          420                                    NON-Export Controlled Information
+Effective Date: Date of Last Signature                                                                                  416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R/Code 416                                                                                                Version 2.5
+
+
+                          Variable                                                                    Attribute
+                                                      _FillValue              -1                                                               int
+                                                      units                   count                                                            string
+
+
+
+
+                                                                      423                                      NON-Export Controlled Information
+Effective Date: Date of Last Signature                                                                              416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R/Code 416                                                                                            Version 2.5
+
+
+                         Variable                                                                  Attribute
+            Name                Type          Shape          Name                                          Value                                 Type
+                                                      coordinates           accounted_rainfall_rate latitude                                   string
+                                                                            quantitative_local_zenith_angle solar_zenith_angle t y_image
+                                                                            x_image
+                                                      grid_mapping          goes_imager_projection                                             string
+                                                      cell_methods          accounted_rainfall_rate: sum latitude: sum                         string
+                                                                            quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+                                                                            t: sum area: sum (interval: 0.000056 rad comment: good
+                                                                            quality pixels only) where rain
+ total_rain_volume              float   n/a           long_name             sum of rainfall rate for good quality pixels where it is raining   string
+                                                                            (i.e., where rainfall_rate is > 1 mm h-1)
+                                                      _FillValue            -999.0                                                             float
+                                                      units                 mm h-1                                                             string
+                                                      coordinates           accounted_rainfall_rate latitude                                   string
+                                                                            quantitative_local_zenith_angle solar_zenith_angle t y_image
+                                                                            x_image
+                                                      grid_mapping          goes_imager_projection                                             string
+                                                      cell_methods          accounted_rainfall_rate: sum latitude: sum                         string
+                                                                            quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+                                                                            t: sum area: sum (interval: 0.000056 rad comment: good
+                                                                            quality pixels only) where rain
+ rainfall_rate_outlier_pixel_   int     n/a           long_name             number of rainfall rate pixels whose value is outside valid        string
+ count                                                                      measurement range
+                                                      _FillValue            -1                                                                 int
+                                                      units                 count                                                              string
+                                                      coordinates           accounted_rainfall_rate latitude                                   string
+                                                                            quantitative_local_zenith_angle solar_zenith_angle t y_image
+                                                                            x_image
+                                                      grid_mapping          goes_imager_projection                                             string
+                                                      cell_methods          accounted_rainfall_rate: sum latitude: sum                         string
+                                                                            quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+                                                                            t: sum area: sum (interval: 0.000056 rad comment: good
+                                                                            quality pixels whose values are outside valid measurement
+                                                                            range only) where rain
+ minimum_rainfall_rate          float   n/a           long_name             minimum rainfall rate                                              string
+                                                      standard_name         rainfall_rate                                                      string
+                                                      _FillValue            -999.0                                                             float
+                                                      valid_range           1.0 100.0                                                          float
+
+
+
+
+                                                                      424                                    NON-Export Controlled Information
+Effective Date: Date of Last Signature                                                                          416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R/Code 416                                                                                        Version 2.5
+
+
+                         Variable                                                             Attribute
+           Name                 Type         Shape         Name                                      Value                                  Type
+                                                     units                 mm h-1                                                         string
+                                                     coordinates           accounted_rainfall_rate latitude                               string
+                                                                           quantitative_local_zenith_angle solar_zenith_angle t y_image
+                                                                           x_image
+                                                     grid_mapping          goes_imager_projection                                         string
+                                                     cell_methods          accounted_rainfall_rate: sum latitude: sum                     string
+                                                                           quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+                                                                           t: sum area: minimum (interval: 0.000056 rad comment: good
+                                                                           quality pixels only) where rain
+ maximum_rainfall_rate         float   n/a           long_name             maximum rainfall rate                                          string
+                                                     standard_name         rainfall_rate                                                  string
+                                                     _FillValue            -999.0                                                         float
+                                                     valid_range           1.0 100.0                                                      float
+                                                     units                 mm h-1                                                         string
+                                                     coordinates           accounted_rainfall_rate latitude                               string
+                                                                           quantitative_local_zenith_angle solar_zenith_angle t y_image
+                                                                           x_image
+                                                     grid_mapping          goes_imager_projection                                         string
+                                                     cell_methods          accounted_rainfall_rate: sum latitude: sum                     string
+                                                                           quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+                                                                           t: sum area: maximum (interval: 0.000056 rad comment: good
+                                                                           quality pixels only) where rain
+ mean_rainfall_rate            float   n/a           long_name             mean rainfall rate                                             string
+                                                     standard_name         rainfall_rate                                                  string
+                                                     _FillValue            -999.0                                                         float
+                                                     valid_range           1.0 100.0                                                      float
+                                                     units                 mm h-1                                                         string
+                                                     coordinates           accounted_rainfall_rate latitude                               string
+                                                                           quantitative_local_zenith_angle solar_zenith_angle t y_image
+                                                                           x_image
+                                                     grid_mapping          goes_imager_projection                                         string
+                                                     cell_methods          accounted_rainfall_rate: sum latitude: sum                     string
+                                                                           quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+                                                                           t: sum area: mean (interval: 0.000056 rad comment: good
+                                                                           quality pixels only) where rain
+ standard_deviation_rainfall   float   n/a           long_name             standard deviation of rainfall rate values                     string
+ _rate                                               standard_name         rainfall_rate                                                  string
+
+
+
+
+                                                                     425                                  NON-Export Controlled Information
+Effective Date: Date of Last Signature                                                                          416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R/Code 416                                                                                        Version 2.5
+
+
+                        Variable                                                              Attribute
+           Name                Type          Shape          Name                                     Value                                  Type
+                                                     _FillValue            -999.0                                                         float
+                                                     units                 mm h-1                                                         string
+                                                     coordinates           accounted_rainfall_rate latitude                               string
+                                                                           quantitative_local_zenith_angle solar_zenith_angle t y_image
+                                                                           x_image
+                                                     grid_mapping          goes_imager_projection                                         string
+                                                     cell_methods          accounted_rainfall_rate: sum latitude: sum                     string
+                                                                           quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+                                                                           t: sum area: standard_deviation (interval: 0.000056 rad
+                                                                           comment: good quality pixels only) where rain
+ percent_uncorrectable_GR      float   n/a           long_name             percent data lost due to uncorrectable GRB errors              string
+ B_errors                                            _FillValue            -999.0                                                         float
+                                                     valid_range           0.0 1.0                                                        float
+                                                     units                 percent                                                        string
+                                                     coordinates           t y_image x_image                                              string
+                                                     grid_mapping          goes_imager_projection                                         string
+                                                     cell_methods          t: sum area: sum (uncorrectable GRB errors only)               string
+ percent_uncorrectable_L0_     float   n/a           long_name             percent data lost due to uncorrectable L0 errors               string
+ errors                                              _FillValue            -999.0                                                         float
+                                                     valid_range           0.0 1.0                                                        float
+                                                     units                 percent                                                        string
+                                                     coordinates           t y_image x_image                                              string
+                                                     grid_mapping          goes_imager_projection                                         string
+                                                     cell_methods          t: sum area: sum (uncorrectable L0 errors only)                string
+ nominal_satellite_subpoint_   float   n/a           long_name             nominal satellite subpoint latitude (platform latitude)        string
+ lat                                                 standard_name         latitude                                                       string
+ value = 0.00                                        _FillValue            -999.0                                                         float
+                                                     units                 degrees_north                                                  string
+ nominal_satellite_subpoint_   float   n/a           long_name             nominal satellite subpoint longitude (platform longitude)      string
+ lon                                                 standard_name         longitude                                                      string
+ value = see note [1]                                _FillValue            -999.0                                                         float
+                                                     units                 degrees_east                                                   string

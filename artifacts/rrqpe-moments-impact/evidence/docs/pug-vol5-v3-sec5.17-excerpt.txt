@@ -1,0 +1,821 @@
+20880:                                                                    422                                  NON-Export Controlled Information
+20881: 
+20882: Effective Date: September 11, 2025                                              416-R-PUG-L2 Plus-0349 Vol 5
+20883: Responsible Organization: GOES-R Program/Code 410                                                Version 3.0
+20884: 
+20885: 
+20886: 
+20887: 5.17 RAINFALL RATE (QUANTITATIVE PRECIPITATION ESTIMATE) PRODUCT
+20888: 5.17.1 Description
+20889: The Rainfall Rate Quantitative Precipitation Estimate (QPE) product contains an image with pixel values
+20890: identifying the rainfall rate. The product includes data quality information that provides an assessment of
+20891: the rainfall rate data values for on-earth pixels, including an indication of good or degraded quality, or
+20892: invalid, and the rationale.
+20893: The units of measure for the rainfall rate value are “millimeters per hour”.
+20894: The Rainfall Rate (QPE) product image is produced on the ABI fixed grid at 2 km resolution for the Full
+20895: Disk coverage region. Product data is produced for geolocated source data to local zenith angles of 90
+20896: degrees for both daytime and nighttime conditions. The Rainfall Rate (QPE) performance requirements are
+20897: summarized in Table 5.17.1, Rainfall Rate (QPE) Performance Requirements. Good quality pixels as
+20898: prescribed by the algorithm are those that satisfy the measurement performance conditions identified therein
+20899: except as noted.
+20900: 
+20901:                      Table 5.17.1      Rainfall Rate (QPE) Performance Requirements
+20902:                                                 Measurement                                          Mapping
+20903:                                                                                Performance
+20904:   Region            Range              Accuracy              Precision                               Accuracy
+20905:                                                                                Conditions [1]
+20906:  Full Disk        0 to 100          6 mm/hour at 10       9 mm/hour at 10     LZA ≤ 70 degrees         2 km
+20907:                   mm/hour           mm/hr rate, with       mm/hour rate,
+20908:                                     higher values at        with higher
+20909:                                       higher rates        values at higher
+20910:                                                                rates
+20911: [1] Conditions for good quality prescribed by the algorithm also include latitude ≤ +/-60 degrees.
+20912: 
+20913: 
+20914: Metadata in the Rainfall Rate (QPE) product provides statistical and other properties of the product image
+20915: and supports diagnosis of algorithm anomalies. Specific metadata includes:
+20916:     •    Start, midpoint, and end time of the product image observation period.
+20917:     •    Number of pixels where retrieval is successful.
+20918:     •    Number of pixels with rain.
+20919:     •    Total rainfall rate in product image.
+20920:     •    Number of rainfall rate pixels whose values are outside the required measurement range.
+20921:     •    Minimum, maximum, mean, and standard deviation of the rainfall rate values in the product
+20922:          image.
+20923: 
+20924: Note that the total rain area (total_pixels_with_rain variable) and total rain volume (total_rain_volume)
+20925: variables are based on good quality pixels and rain rate being greater than 1 mm/h; the remaining rain
+20926: statistics are based on good quality pixels and rain rate (RRQPE variable) being between 0 and 100 mm/h
+20927: (exclusive).
+20928: These statistics are calculated using good quality pixels. The percentages of pixels assigned to each DQF
+20929: value are also included in the product.
+20930: The detailed description of the ISO series metadata for the Rainfall Rate (QPE) product is located in the
+20931: standalone Appendix X, ISO Series Metadata.
+20932: 
+20933: 
+20934: 
+20935: 
+20936:      Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+20937:                                                  423            NON-Export Controlled Information
+20938: 
+20939: Effective Date: September 11, 2025                                      416-R-PUG-L2 Plus-0349 Vol 5
+20940: Responsible Organization: GOES-R Program/Code 410                                        Version 3.0
+20941: 
+20942: 
+20943: 5.17.2 Dynamic Source Data
+20944: The Rainfall Rate (QPE) product is derived using processed ABI Level 1b emissive band images from the
+20945: current observation.
+20946: The primary sensor data used by the Rainfall Rate (QPE) algorithm is identified in Table 5.17.2, Primary
+20947: Sensor Data.
+20948: 
+20949:                                  Table 5.17.2    Primary Sensor Data
+20950:  Dynamic Data Category                    Dynamic Data Type
+20951:  ABI L2+ Final Products                   input_ABI_L2_brightness_temperature_band_8_2km_data
+20952:                                           input_ABI_L2_brightness_temperature_band_10_2km_data
+20953:                                           input_ABI_L2_brightness_temperature_band_11_2km_data
+20954:                                           input_ABI_L2_brightness_temperature_band_14_2km_data
+20955:                                           input_ABI_L2_brightness_temperature_band_15_2km_data
+20956: Refer to Appendix C, Dynamic Source Data, for a description of each of the individual types of dynamic
+20957: source data used to generate this product.
+20958: 
+20959: 5.17.3 Level 2+ Semi-Static Source Data
+20960: There are two categories of semi-static source data employed in the GOES-R ABI Rainfall Rate (QPE)
+20961: ground-processing algorithm:
+20962:     •   Algorithm-specific parameters
+20963:     •   Gridded parameters
+20964: 
+20965: The algorithm-specific parameters represent parameters unique to the ABI Rainfall Rate (Quantitative
+20966: Precipitation Estimate) algorithm. Some of these parameters may be tuned for the specific characteristics
+20967: of the ABI instrument. The algorithm parameters include:
+20968:     • Spatial uniformity parameters
+20969:     • Rainfall detection and rate predictor offsets
+20970:     • Rain class brightness temperature difference and latitude regime thresholds
+20971:     • Coefficient and predictor validity thresholds
+20972:     • Upper bound for rainfall rate bias adjustment
+20973:     • Thresholds for assignment of quality flags
+20974:     • Minimum/maximum valid range/outlier thresholds for rainfall rate
+20975: The retrieval coefficient table is a distinct set of parameters that may be updated more frequently during
+20976: operations. It includes:
+20977:     • Rain detection IDs, regression coefficients, and thresholds for each rain class
+20978:     • Rainfall rate IDs and regression coefficient for each rain class
+20979:     • Rainfall rate bias correction look-up table as a function of rain rate and rain class
+20980: 
+20981: The category of gridded parameters used in the generation of the Rainfall Rate (QPE) product is projection
+20982: and mapping. The specific types of gridded semi-static source data in the category used in the generation
+20983: of the Rainfall Rate (QPE) product are identified in Table 5.17.3 Gridded Semi-Static Source Data.
+20984: 
+20985:                            Table 5.17.3    Gridded Semi-Static Source Data
+20986: Gridded Semi-    Gridded Semi-Static Data Type
+20987: Static Source
+20988: Data Category
+20989: Projection and   input_ABI_L2_slot_specific_semi_static_lat_lon_position_2km_data
+20990: Mapping          input_ABI_L2_semi_static_local_zenith_angle_data
+20991: 
+20992: 
+20993: 
+20994: 
+20995:      Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+20996:                                                  424            NON-Export Controlled Information
+20997: 
+20998: Effective Date: September 11, 2025                                                 416-R-PUG-L2 Plus-0349 Vol 5
+20999: Responsible Organization: GOES-R Program/Code 410                                                   Version 3.0
+21000: 
+21001: 
+21002: Refer to Appendix D, Gridded Semi-Static Source Data, for a description of each of the individual types of
+21003: gridded semi-static source data used to generate this product.
+21004: 
+21005: Semi-static source data files from the two categories above are contained in a single zip file. The filename
+21006: conventions for the ABI Level 2 semi-static source data files are located in Appendix A, Table A.3-1.
+21007: Following are the file names of coverage parameters within the ABI semi-static source data zip file. In this
+21008: case the file names describe the content.
+21009:         • ABI_FD_2km_LatLonPosition.bin
+21010:         • ABI_FD_2km_LocalAzimuth.bin
+21011:         • ABI_FD_2km_LocalZenith.bin
+21012:         • ABI_FD_2km_SemiStaticMasks_GM.bin
+21013:         • Auxiliary_Params.bin
+21014:         • LibraryServices_DMI_ABI_Parameters.bin (CCR-03893)
+21015:         • Imagery_Params.bin
+21016:         • L2ServicesSharedLibrary_Params_G##.bin see note [1] (CCR-03893)
+21017:         • NWP_StaticMasks_GM_AllOnes.bin
+21018:         • NWP_StaticMasks_GM_OnesLt80.bin
+21019:         • RRCE_CoefficientTable.bin
+21020:         • RRPE_SemiStaticParameters.bin
+21021: 
+21022: Note 1: The two pound signs, “##”, represent the four satellite numbers in the GOES-R series. Possible values are
+21023: 16, 17, 18, or 19. For semi-static data with this marking, all four files will be delivered in the semi-static source data
+21024: zip file (CCR-03893)
+21025: 
+21026: 5.17.4 Coordinates
+21027: The coordinates associated with data variables in the Rainfall Rate (QPE) product are identified in
+21028: Table 5.17.4, Rainfall Rate (QPE) Product Coordinates.
+21029: 
+21030:                           Table 5.17.4      Rainfall Rate (QPE) Product Coordinates
+21031:   Rainfall Rate (QPE) Product Data
+21032:                                                                            Coordinates
+21033:                  Quantity
+21034:  rainfall rate data                         • Observation time period
+21035:  rainfall rate data quality flags           • N/S elevation and E/W scanning angles for pixel geo-location
+21036:                                             • Local zenith angle ranges for good, and good or degraded quality
+21037:                                               data production
+21038:                                             • Latitude range for good quality data production
+21039:  good retrieval count                       • Observation time period
+21040:                                             • N/S elevation and E/W scanning angle extents for image geo-location
+21041:                                             • Latitude range for good quality data production
+21042:                                             • Local zenith angle range for good quality data production
+21043: 
+21044:  rain pixel count                           •   Observation time period
+21045:  rain volume                                •   N/S elevation and E/W scanning angle extents for image geo-location
+21046:  rainfall rate outlier pixel count          •   Accounted rainfall rate range
+21047:  rainfall rate minimum, maximum,            •   Local zenith angle range for good quality data production
+21048:  mean, and standard deviation values        •   Latitude range for good quality data production
+21049:  data transmission error percentages        •   Observation time period
+21050:                                             •   N/S elevation and E/W scanning angle extents for image geo-location
+21051: 
+21052: 5.17.5 Production Notes
+21053: 
+21054: 
+21055:      Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21056:                                                  425            NON-Export Controlled Information
+21057: 
+21058: Effective Date: September 11, 2025                                           416-R-PUG-L2 Plus-0349 Vol 5
+21059: Responsible Organization: GOES-R Program/Code 410                                             Version 3.0
+21060: 
+21061: 
+21062: The Rainfall Rate (QPE) product is generated by the GOES-R ABI Rainfall Rate (QPE) ground processing
+21063: algorithm. Rainfall rate is obtained using a two-step process that involves the detection of pixels where rain
+21064: is occurring and the retrieval of rainfall rate for those pixels. The algorithm includes eight linear and eight
+21065: non-linear predictors based on brightness temperatures measured in five emissive ABI bands 8, 10, 11, 14,
+21066: and 15 with central wavelengths of 6.17, 7.34. 8.44, 11.19, and 12.27 µm, respectively. As a result of the
+21067: spectral range of the ABI instrument not being capable of penetrating optically thick clouds where
+21068: precipitation is occurring, the algorithm uses retrieval coefficients that are established based on a statistical
+21069: correlation of the observed cloud top brightness temperatures with rainfall occurrence and rate as detected
+21070: by sources capable of penetrating optically thick clouds, such as microwave observations. The retrieval
+21071: coefficients used by the algorithm are managed as Level 2+ semi-static source data in the ground system.
+21072: Pixels in the product image with out-of-range values are assigned the minimum or maximum value in the
+21073: valid range. The ABI Level 1b source data is not parallax corrected.
+21074: The algorithm generates product quality information that flags conditions resulting in out-of-range rain rate
+21075: retrievals, and classifies the conditions associated with the retrievals based on water, ice, or overshooting
+21076: top cloud, and latitude. The Rainfall Rate (QPE) algorithm final and intermediate diagnostic information
+21077: product files are available in the GOES-R ground system’s two-day revolving storage to support anomaly
+21078: resolution and algorithm analysis.
+21079: Refer to Appendix B, Product Refresh Rates, Horizontal Resolution, and Mapping Accuracies, for detailed
+21080: Level 2+ product refresh rate. Due to the dynamic nature of new products with varied latency, as well as
+21081: various end points for data distribution (e.g., NOAA Open Data Dissemination (NODD), PDA, etc.), any
+21082: requests for current data latencies should be directed to SPSD.UserServices@noaa.gov.
+21083: For additional details on the Rainfall Rate (QPE) ground processing algorithm, and the expected
+21084: performance, refer to the NOAA NESDIS Center for Satellite Applications and Research GOES-R
+21085: Advanced Baseline Imager Algorithm Theoretical Basis Document for ABI Rainfall Rate. This document
+21086: is located at
+21087: https://www.star.nesdis.noaa.gov/goesr/documents/ATBDs/Baseline/ATBD_GOES-
+21088: R_Rainrate_v2.6_Oct2013.pdf (CCR-03893)
+21089: 
+21090: 
+21091: 
+21092: 
+21093:      Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21094:                                                  426            NON-Export Controlled Information
+21095: 
+21096: Effective Date: September 11, 2025                                            416-R-PUG-L2 Plus-0349 Vol 5
+21097: Responsible Organization: GOES-R Program/Code 410                                              Version 3.0
+21098: 
+21099: 
+21100: 5.17.6 Data Fields
+21101: The Rainfall Rate (QPE) product is delivered using the netCDF-4 file format. Its global attributes and the variables are defined in the tables that
+21102: follow. Following the product specification tables is a subordinate paragraph containing a table that describes the values and meanings for the flag
+21103: variable in the product.
+21104: The filename conventions for the Rainfall Rate (QPE) product are located in Appendix A.
+21105: 
+21106:                                               Table 5.17.6-1 Rainfall Rate (QPE): Global Attributes
+21107:    Global Attribute Name                                                             Value                                                             Type
+21108:  id                          attribute is added dynamically when the file is created.                                                                string
+21109:  dataset_name                refer to filename conventions for L2+ products in Appendix A.                                                           string
+21110:  naming_authority            gov.nesdis.noaa                                                                                                         string
+21111:                              DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration,
+21112:  institution                 National Environmental Satellite, Data, and Information Services                                                        string
+21113:  project                     GOES                                                                                                                    string
+21114:  iso_series_metadata_id      3a3268a0-b006-11e1-afa6-0800200c9a66                                                                                    string
+21115:  Conventions                 CF-1.7                                                                                                                  string
+21116:  Metadata_Conventions        Unidata Dataset Discovery v1.0                                                                                          string
+21117:  keywords_vocabulary         NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0                                    string
+21118:  standard_name_vocabular
+21119:  y                           CF Standard Name Table (v35, 20 July 2016)                                                                              string
+21120:  title                       ABI L2 Rainfall Rate - Quantitative Precipitation Estimate                                                              string
+21121:                              The Rainfall Rate - Quantitative Precipitation Estimate product consists of pixels containing the rainfall rate. This
+21122:                              product is generated by establishing statistical relationships from matching the observed cloud top brightness
+21123:                              temperatures with rainfall occurrence and rate as derived by microwave sensors using rainfall predictors based on
+21124:                              brightness temperatures measured in ABI emissive bands at wavelengths of 6.17, 7.34, 8.44, 11.19, and 12.27 µm.
+21125:  summary                     Product data is generated both day and night.                                                                           string
+21126:  license                     Unclassified data. Access is restricted to approved users only.                                                         string
+21127:  keywords                    ATMOSPHERE > PRECIPITATION > PRECIPITATION RATE                                                                         string
+21128:  cdm_data_type               Image                                                                                                                   string
+21129:  orbital_slot                possible values are GOES-East, GOES-West, GOES-Test, and GOES-Storage.                                                  string
+21130:  platform_ID                 possible values are G16, G17, G18, G19.                                                                                 string
+21131:  instrument_type             GOES R Series Advanced Baseline Imager                                                                                  string
+21132:  instrument_ID               serial number of the instrument.                                                                                        string
+21133:  processing_level            National Aeronautics and Space Administration (NASA) L2                                                                 string
+21134:  date_created                format is YYYY-MM-DD"T"HH:MM:SS.s"Z".                                                                                   string
+21135:  production_site             NSOF                                                                                                                    string
+21136:  production_environment      possible values are OE and DE. (CCR-03702)                                                                              string
+21137: 
+21138: 
+21139: 
+21140:                            Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21141:                                                                        427                                  NON-Export Controlled Information
+21142: 
+21143: Effective Date: September 11, 2025                                            416-R-PUG-L2 Plus-0349 Vol 5
+21144: Responsible Organization: GOES-R Program/Code 410                                              Version 3.0
+21145: 
+21146: 
+21147:  production_data_source         possible values are Realtime, Simulated, Playback, and Test.                                                           string
+21148:  timeline_id                    possible values are ABI Mode 3, ABI Mode 4 and ABI Mode 6.                                                             string
+21149:  scene_id                       Full Disk                                                                                                              string
+21150:  spatial_resolution             2km at nadir                                                                                                           string
+21151:  time_coverage_start            format is YYYY-MM-DD"T"HH:MM:SS.s"Z".                                                                                  string
+21152:  time_coverage_end              format is YYYY-MM-DD"T"HH:MM:SS.s"Z".                                                                                  string
+21153: 
+21154: 
+21155: 
+21156: 
+21157:                                                      Table 5.17.6-2 Rainfall Rate (QPE): Variables
+21158:                           Variable                                                                       Attribute
+21159:            Name                  Type           Shape                Name                                       Value                                    Type
+21160:  y                             short       y = see note [1]   long_name           GOES-R fixed grid projection y-coordinate                            string
+21161:                                                               standard_name       projection_y_coordinate                                              string
+21162:                                                               scale_factor        see note [1]                                                         float
+21163:                                                               add_offset          see note [1]                                                         float
+21164:                                                               units               rad                                                                  string
+21165:                                                               axis                Y                                                                    string
+21166:  x                              short      x = see note [1]   long_name           GOES-R fixed grid projection x-coordinate                            string
+21167:                                                               standard_name       projection_x_coordinate                                              string
+21168:                                                               scale_factor        see note [1]                                                         float
+21169:                                                               add_offset          see note [1]                                                         float
+21170:                                                               units               rad                                                                  string
+21171:                                                               axis                X                                                                    string
+21172:  t                              double     n/a                long_name           J2000 epoch mid-point between the start and end image scan in        string
+21173:                                                                                   seconds since 2000-01-01 12:00:00
+21174:                                                               standard_name       time                                                                 string
+21175:                                                               units               seconds since 2000-01-01 12:00:00                                    string
+21176:                                                               axis                T                                                                    string
+21177:                                                               bounds              time_bounds                                                          string
+21178:  time_bounds                    double     number_of_tim      long_name           scan start and end times in seconds since epoch (2000-01-01          string
+21179:                                            e_bounds = 2                           12:00:00)
+21180:  retrieval_local_zenith_angle   float      n/a                long_name           threshold angle between the line of sight to the satellite and the   string
+21181:  value = 90.0                                                                     local zenith at the observation target for good or degraded
+21182:                                                                                   quality rainfall rate QPE data production
+21183:                                                               standard_name       platform_zenith_angle                                                string
+21184:                                                               units               degree                                                               string
+21185:                                                               bounds              retrieval_local_zenith_angle_bounds                                  string
+21186: 
+21187: 
+21188: 
+21189:                            Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21190:                                                                        428                                  NON-Export Controlled Information
+21191: 
+21192: Effective Date: September 11, 2025                                        416-R-PUG-L2 Plus-0349 Vol 5
+21193: Responsible Organization: GOES-R Program/Code 410                                          Version 3.0
+21194: 
+21195: 
+21196:                          Variable                                                                   Attribute
+21197:             Name                Type          Shape             Name                                        Value                                    Type
+21198:  quantitative_local_zenith_a float      n/a               long_name           threshold angle between the line of sight to the satellite and the   string
+21199:  ngle                                                                         local zenith at the observation target for good quality rainfall
+21200:  value = 70.0                                                                 rate QPE data production
+21201:                                                           standard_name       platform_zenith_angle                                                string
+21202:                                                           units               degree                                                               string
+21203:                                                           bounds              quantitative_local_zenith_angle_bounds                               string
+21204:  retrieval_local_zenith_angle   float   number_of_LZ      long_name           local zenith angle degree range where good or degraded quality       string
+21205:  _bounds                                A_bounds = 2                          rainfall rate QPE data is produced
+21206:  value = 0.0 90.0
+21207:  quantitative_local_zenith_a    float   number_of_LZ      long_name           local zenith angle degree range where good quality rainfall rate     string
+21208:  ngle_bounds                            A_bounds = 2                          QPE data is produced
+21209:  value = 0.0 70.0
+21210:  solar_zenith_angle             float   n/a               long_name           threshold angle between the line of sight to the sun and the         string
+21211:  value = 180.0                                                                local zenith at the observation target for good quality rainfall
+21212:                                                                               rate QPE data production
+21213:                                                           standard_name       solar_zenith_angle                                                   string
+21214:                                                           units               degree                                                               string
+21215:                                                           bounds              solar_zenith_angle_bounds                                            string
+21216:  solar_zenith_angle_bounds      float   number_of_SZ      long_name           solar zenith angle degree range where good quality rainfall rate     string
+21217:  value = 0.0 180.0                      A_bounds = 2                          QPE data is produced
+21218:  latitude                       float   n/a               long_name           threshold latitude for good quality rainfall rate QPE data           string
+21219:  value = 60.0                                                                 production
+21220:                                                           standard_name       latitude                                                             string
+21221:                                                           units               degrees_north                                                        string
+21222:                                                           bounds              latitude_bounds                                                      string
+21223:  latitude_bounds                float   number_of_lat_    long_name           latitude range where good quality rainfall rate QPE data is          string
+21224:  value = -60.0 60.0                     bounds = 2                            produced
+21225:  accounted_rainfall_rate        float   n/a               long_name           threshold rainfall rate for including pixel in image statistics      string
+21226:  value = 1.0                                              standard_name       rainfall_rate                                                        string
+21227:                                                           units               mm h-1                                                               string
+21228:                                                           bounds              accounted_rainfall_rate_bounds                                       string
+21229:  accounted_rainfall_rate_bo     float   number_of_rain    long_name           rainfall rate range for including pixel in image statistics          string
+21230:  unds                                   fall_rate_bound
+21231:  value = 1.0 100.0                      s=2
+21232:  y_image                        float   n/a               long_name           GOES-R fixed grid projection y-coordinate center of image            string
+21233:  value = see note [1]                                     standard_name       projection_y_coordinate                                              string
+21234:                                                           units               rad                                                                  string
+21235: 
+21236: 
+21237: 
+21238:                            Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21239:                                                                        429                                  NON-Export Controlled Information
+21240: 
+21241: Effective Date: September 11, 2025                                          416-R-PUG-L2 Plus-0349 Vol 5
+21242: Responsible Organization: GOES-R Program/Code 410                                            Version 3.0
+21243: 
+21244: 
+21245:                           Variable                                                                    Attribute
+21246:             Name                 Type       Shape                 Name                                       Value                                  Type
+21247:                                                            axis                   Y                                                               string
+21248:                                                            bounds                 y_image_bounds                                                  string
+21249:  y_image_bounds                float    number_of_ima      long_name              GOES-R fixed grid projection y-coordinate north/south extent    string
+21250:  value = see note [1]                   ge_bounds = 2                             of image
+21251:  x_image                       float    n/a                long_name              GOES-R fixed grid projection x-coordinate center of image       string
+21252:  value = see note [1]                                      standard_name          projection_x_coordinate                                         string
+21253:                                                            units                  rad                                                             string
+21254:                                                            axis                   X                                                               string
+21255:                                                            bounds                 x_image_bounds                                                  string
+21256:  x_image_bounds                float    number_of_ima      long_name              GOES-R fixed grid projection x-coordinate west/east extent of   string
+21257:  value = see note [1]                   ge_bounds = 2                             image
+21258:  goes_imager_projection        int      n/a                long_name              GOES-R ABI fixed grid projection                                string
+21259:                                                            grid_mapping_nam       geostationary                                                   string
+21260:                                                            e
+21261:                                                            perspective_point_h    35786023                                                        double
+21262:                                                            eight
+21263:                                                            semi_major_axis        6378137                                                         double
+21264:                                                            semi_minor_axis        6356752.31414                                                   double
+21265:                                                            inverse_flattening     298.2572221                                                     double
+21266:                                                            latitude_of_projecti   0                                                               double
+21267:                                                            on_origin
+21268:                                                            longitude_of_projec    see note [1]                                                    double
+21269:                                                            tion_origin
+21270:                                                            sweep_angle_axis       x                                                               string
+21271:  RRQPE                         short    y = see note [1]   long_name              ABI L2+ Rainfall Rate - Quantitative Prediction Estimate        string
+21272:                                         x = see note [1]   standard_name          rainfall_rate                                                   string
+21273:                                                            _Unsigned              TRUE                                                            string
+21274:                                                            _FillValue             65535                                                           short
+21275:                                                            valid_range            0 65530                                                         short
+21276:                                                            scale_factor           0.00152602                                                      float
+21277:                                                            add_offset             0                                                               float
+21278:                                                            units                  mm h-1                                                          string
+21279:                                                            resolution             y: 0.000056 rad x: 0.000056 rad                                 string
+21280:                                                            coordinates            latitude retrieval_local_zenith_angle                           string
+21281:                                                                                   quantitative_local_zenith_angle solar_zenith_angle t y x
+21282:                                                            grid_mapping           goes_imager_projection                                          string
+21283: 
+21284: 
+21285: 
+21286: 
+21287:                            Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21288:                                                                        430                                  NON-Export Controlled Information
+21289: 
+21290: Effective Date: September 11, 2025                                   416-R-PUG-L2 Plus-0349 Vol 5
+21291: Responsible Organization: GOES-R Program/Code 410                                     Version 3.0
+21292: 
+21293: 
+21294:                    Variable                                                                      Attribute
+21295:          Name             Type       Shape                Name                                           Value                              Type
+21296:                                                     cell_methods          latitude: point (good quality pixel produced)                   string
+21297:                                                                           retrieval_local_zenith_angle: point (good or degraded quality
+21298:                                                                           pixel produced) quantitative_local_zenith_angle: sum (good
+21299:                                                                           quality pixel produced) solar_zenith_angle: sum (good quality
+21300:                                                                           pixel produced) t: point area: point
+21301:                                                     ancillary_variables   DQF                                                             string
+21302:  DQF                    byte     y = see note [1]   long_name             ABI L2+ Rainfall Rate - Quantitative Prediction Estimate data   string
+21303:                                  x = see note [1]                         quality flags
+21304:                                                     standard_name         status_flag                                                     string
+21305:                                                     _Unsigned             TRUE                                                            string
+21306:                                                     _FillValue            255                                                             byte
+21307:                                                     valid_range           0 127                                                           byte
+21308:                                                     units                 1                                                               string
+21309:                                                     coordinates           latitude retrieval_local_zenith_angle                           string
+21310:                                                                           quantitative_local_zenith_angle solar_zenith_angle t y x
+21311:                                                     grid_mapping          goes_imager_projection                                          string
+21312:                                                     cell_methods          latitude: point retrieval_local_zenith_angle: point             string
+21313:                                                                           quantitative_local_zenith_angle: point solar_zenith_angle:
+21314:                                                                           point t: point area: point
+21315:                                                     flag_masks            see note [flags and meanings]                                   byte
+21316:                                                     flag_values           see note [flags and meanings]                                   byte
+21317:                                                     flag_meanings         see note [flags and meanings]                                   string
+21318:                                                     number_of_qf_valu     8                                                               byte
+21319:                                                     es
+21320:                                                     percent_good_qualit   see note [2] (CCR-03893)                                        float
+21321:                                                     y_qf
+21322:                                                     percent_bad_quality   see note [2] (CCR-03893)                                        float
+21323:                                                     _qf
+21324:                                                     percent_degraded_d    see note [2] (CCR-03893)                                        float
+21325:                                                     ue_to_LZA_or_latit
+21326:                                                     ude_threshold_exce
+21327:                                                     eded_qf
+21328:                                                     percent_invalid_due   see note [2] (CCR-03893)                                        float
+21329:                                                     _to_bad_or_missing
+21330:                                                     _brightness_temp_d
+21331:                                                     ata_or_1st_rain_pre
+21332: 
+21333: 
+21334: 
+21335: 
+21336:                     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21337:                                                                 431                                  NON-Export Controlled Information
+21338: 
+21339: Effective Date: September 11, 2025                                        416-R-PUG-L2 Plus-0349 Vol 5
+21340: Responsible Organization: GOES-R Program/Code 410                                          Version 3.0
+21341: 
+21342: 
+21343:                           Variable                                                                   Attribute
+21344:            Name                  Type         Shape             Name                                        Value                                 Type
+21345:                                                         dictor_fails_validati
+21346:                                                         on_qf
+21347:                                                         percent_invalid_due     see note [2] (CCR-03893)                                         float
+21348:                                                         _to_bad_or_missing
+21349:                                                         _brightness_temp_d
+21350:                                                         ata_or_2nd_rain_pr
+21351:                                                         edictor_fails_validat
+21352:                                                         ion_qf
+21353:                                                         percent_invalid_due     see note [2] (CCR-03893)                                         float
+21354:                                                         _to_bad_or_missing
+21355:                                                         _brightness_temp_d
+21356:                                                         ata_or_1st_rain_rate
+21357:                                                         _predictor_fails_val
+21358:                                                         idation_qf
+21359:                                                         percent_invalid_due     see note [2] (CCR-03893)                                         float
+21360:                                                         _to_bad_or_missing
+21361:                                                         _brightness_temp_d
+21362:                                                         ata_or_2nd_rain_rat
+21363:                                                         e_predictor_fails_va
+21364:                                                         lidation_qf
+21365:                                                         percent_invalid_due     see note [2] (CCR-03893)                                         float
+21366:                                                         _to_missing_retriev
+21367:                                                         al_coefficients_qf
+21368:  total_pixels_with_successfu   int      n/a             long_name               number of good rainfall rate algorithm retrievals                string
+21369:  l_retrieval                                            _FillValue              -1                                                               int
+21370:                                                         units                   count                                                            string
+21371:                                                         coordinates             latitude quantitative_local_zenith_angle solar_zenith_angle t    string
+21372:                                                                                 y_image x_image
+21373:                                                         grid_mapping            goes_imager_projection                                           string
+21374:                                                         cell_methods            latitude: sum quantitative_local_zenith_angle: sum               string
+21375:                                                                                 solar_zenith_angle: sum t: sum area: sum (interval: 0.000056
+21376:                                                                                 rad comment: good quality pixels only)
+21377:  total_pixels_with_rain        int      n/a             long_name               number of good quality pixels where it is raining (i.e., where   string
+21378:                                                                                 rainfall_rate is > 1 mm h-1)
+21379:                                                         _FillValue              -1                                                               int
+21380:                                                         units                   count                                                            string
+21381: 
+21382: 
+21383: 
+21384: 
+21385:                            Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21386:                                                                        432                                  NON-Export Controlled Information
+21387: 
+21388: Effective Date: September 11, 2025                                       416-R-PUG-L2 Plus-0349 Vol 5
+21389: Responsible Organization: GOES-R Program/Code 410                                         Version 3.0
+21390: 
+21391: 
+21392:                          Variable                                                                   Attribute
+21393:             Name                Type           Shape            Name                                        Value                                 Type
+21394:                                                          coordinates         accounted_rainfall_rate latitude                                   string
+21395:                                                                              quantitative_local_zenith_angle solar_zenith_angle t y_image
+21396:                                                                              x_image
+21397:                                                          grid_mapping        goes_imager_projection                                             string
+21398:                                                          cell_methods        accounted_rainfall_rate: sum latitude: sum                         string
+21399:                                                                              quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+21400:                                                                              t: sum area: sum (interval: 0.000056 rad comment: good
+21401:                                                                              quality pixels only) where rain
+21402:  total_rain_volume              float    n/a             long_name           sum of rainfall rate for good quality pixels where it is raining   string
+21403:                                                                              (i.e., where rainfall_rate is > 1 mm h-1)
+21404:                                                          _FillValue          -999.0                                                             float
+21405:                                                          units               mm h-1                                                             string
+21406:                                                          coordinates         accounted_rainfall_rate latitude                                   string
+21407:                                                                              quantitative_local_zenith_angle solar_zenith_angle t y_image
+21408:                                                                              x_image
+21409:                                                          grid_mapping        goes_imager_projection                                             string
+21410:                                                          cell_methods        accounted_rainfall_rate: sum latitude: sum                         string
+21411:                                                                              quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+21412:                                                                              t: sum area: sum (interval: 0.000056 rad comment: good
+21413:                                                                              quality pixels only) where rain
+21414:  rainfall_rate_outlier_pixel_   int      n/a             long_name           number of rainfall rate pixels whose value is outside valid        string
+21415:  count                                                                       measurement range
+21416:                                                          _FillValue          -1                                                                 int
+21417:                                                          units               count                                                              string
+21418:                                                          coordinates         accounted_rainfall_rate latitude                                   string
+21419:                                                                              quantitative_local_zenith_angle solar_zenith_angle t y_image
+21420:                                                                              x_image
+21421:                                                          grid_mapping        goes_imager_projection                                             string
+21422:                                                          cell_methods        accounted_rainfall_rate: sum latitude: sum                         string
+21423:                                                                              quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+21424:                                                                              t: sum area: sum (interval: 0.000056 rad comment: good
+21425:                                                                              quality pixels whose values are outside valid measurement
+21426:                                                                              range only) where rain
+21427:  minimum_rainfall_rate          float    n/a             long_name           minimum rainfall rate                                              string
+21428:                                                          standard_name       rainfall_rate                                                      string
+21429:                                                          _FillValue          -999.0                                                             float
+21430:                                                          valid_range         1.0 100.0                                                          float
+21431: 
+21432: 
+21433: 
+21434:                             Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21435:                                                                         433                                  NON-Export Controlled Information
+21436: 
+21437: Effective Date: September 11, 2025                                      416-R-PUG-L2 Plus-0349 Vol 5
+21438: Responsible Organization: GOES-R Program/Code 410                                        Version 3.0
+21439: 
+21440: 
+21441:                          Variable                                                              Attribute
+21442:            Name                 Type          Shape           Name                                    Value                                  Type
+21443:                                                         units               mm h-1                                                         string
+21444:                                                         coordinates         accounted_rainfall_rate latitude                               string
+21445:                                                                             quantitative_local_zenith_angle solar_zenith_angle t y_image
+21446:                                                                             x_image
+21447:                                                         grid_mapping        goes_imager_projection                                         string
+21448:                                                         cell_methods        accounted_rainfall_rate: sum latitude: sum                     string
+21449:                                                                             quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+21450:                                                                             t: sum area: minimum (interval: 0.000056 rad comment: good
+21451:                                                                             quality pixels only) where rain
+21452:  maximum_rainfall_rate         float    n/a             long_name           maximum rainfall rate                                          string
+21453:                                                         standard_name       rainfall_rate                                                  string
+21454:                                                         _FillValue          -999.0                                                         float
+21455:                                                         valid_range         1.0 100.0                                                      float
+21456:                                                         units               mm h-1                                                         string
+21457:                                                         coordinates         accounted_rainfall_rate latitude                               string
+21458:                                                                             quantitative_local_zenith_angle solar_zenith_angle t y_image
+21459:                                                                             x_image
+21460:                                                         grid_mapping        goes_imager_projection                                         string
+21461:                                                         cell_methods        accounted_rainfall_rate: sum latitude: sum                     string
+21462:                                                                             quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+21463:                                                                             t: sum area: maximum (interval: 0.000056 rad comment: good
+21464:                                                                             quality pixels only) where rain
+21465:  mean_rainfall_rate            float    n/a             long_name           mean rainfall rate                                             string
+21466:                                                         standard_name       rainfall_rate                                                  string
+21467:                                                         _FillValue          -999.0                                                         float
+21468:                                                         valid_range         1.0 100.0                                                      float
+21469:                                                         units               mm h-1                                                         string
+21470:                                                         coordinates         accounted_rainfall_rate latitude                               string
+21471:                                                                             quantitative_local_zenith_angle solar_zenith_angle t y_image
+21472:                                                                             x_image
+21473:                                                         grid_mapping        goes_imager_projection                                         string
+21474:                                                         cell_methods        accounted_rainfall_rate: sum latitude: sum                     string
+21475:                                                                             quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+21476:                                                                             t: sum area: mean (interval: 0.000056 rad comment: good
+21477:                                                                             quality pixels only) where rain
+21478:  standard_deviation_rainfall   float    n/a             long_name           standard deviation of rainfall rate values                     string
+21479:  _rate                                                  standard_name       rainfall_rate                                                  string
+21480: 
+21481: 
+21482: 
+21483:                            Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21484:                                                                        434                                  NON-Export Controlled Information
+21485: 
+21486: Effective Date: September 11, 2025                                       416-R-PUG-L2 Plus-0349 Vol 5
+21487: Responsible Organization: GOES-R Program/Code 410                                         Version 3.0
+21488: 
+21489: 
+21490:                         Variable                                                                Attribute
+21491:            Name                Type            Shape            Name                                   Value                                  Type
+21492:                                                          _FillValue          -999.0                                                         float
+21493:                                                          units               mm h-1                                                         string
+21494:                                                          coordinates         accounted_rainfall_rate latitude                               string
+21495:                                                                              quantitative_local_zenith_angle solar_zenith_angle t y_image
+21496:                                                                              x_image
+21497:                                                          grid_mapping        goes_imager_projection                                         string
+21498:                                                          cell_methods        accounted_rainfall_rate: sum latitude: sum                     string
+21499:                                                                              quantitative_local_zenith_angle: sum solar_zenith_angle: sum
+21500:                                                                              t: sum area: standard_deviation (interval: 0.000056 rad
+21501:                                                                              comment: good quality pixels only) where rain
+21502:  percent_uncorrectable_GR      float     n/a             long_name           percent data lost due to uncorrectable GRB errors              string
+21503:  B_errors                                                _FillValue          -999.0                                                         float
+21504:                                                          valid_range         0.0 1.0                                                        float
+21505:                                                          units               percent                                                        string
+21506:                                                          coordinates         t y_image x_image                                              string
+21507:                                                          grid_mapping        goes_imager_projection                                         string
+21508:                                                          cell_methods        t: sum area: sum (uncorrectable GRB errors only)               string
+21509:  percent_uncorrectable_L0_     float     n/a             long_name           percent data lost due to uncorrectable L0 errors               string
+21510:  errors                                                  _FillValue          -999.0                                                         float
+21511:                                                          valid_range         0.0 1.0                                                        float
+21512:                                                          units               percent                                                        string
+21513:                                                          coordinates         t y_image x_image                                              string
+21514:                                                          grid_mapping        goes_imager_projection                                         string
+21515:                                                          cell_methods        t: sum area: sum (uncorrectable L0 errors only)                string
+21516:  nominal_satellite_subpoint_   float     n/a             long_name           nominal satellite subpoint latitude (platform latitude)        string
+21517:  lat                                                     standard_name       latitude                                                       string
+21518:  value = 0.00                                            _FillValue          -999.0                                                         float
+21519:                                                          units               degrees_north                                                  string
+21520:  nominal_satellite_subpoint_   float     n/a             long_name           nominal satellite subpoint longitude (platform longitude)      string
+21521:  lon                                                     standard_name       longitude                                                      string
+21522:  value = see note [1]                                    _FillValue          -999.0                                                         float
+21523:                                                          units               degrees_east                                                   string
+21524:  nominal_satellite_height      float     n/a             long_name           nominal satellite height above GRS 80 ellipsoid (platform      string
+21525:  value = 35786.023                                                           altitude)
+21526:                                                          standard_name       height_above_reference_ellipsoid                               string
+21527:                                                          _FillValue          -999.0                                                         float
+21528:                                                          units               km                                                             string
+21529: 
+21530: 
+21531: 
+21532:                             Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21533:                                                                         435                                  NON-Export Controlled Information
+21534: 
+21535: Effective Date: September 11, 2025                                     416-R-PUG-L2 Plus-0349 Vol 5
+21536: Responsible Organization: GOES-R Program/Code 410                                       Version 3.0
+21537: 
+21538: 
+21539:                          Variable                                                                  Attribute
+21540:             Name                Type         Shape           Name                                          Value                            Type
+21541:  geospatial_lat_lon_extent    float    n/a            long_name              geospatial latitude and longitude references                 string
+21542:                                                       geospatial_westbou     see note [1]                                                 float
+21543:                                                       nd_longitude
+21544:                                                       geospatial_northbou    see note [1]                                                 float
+21545:                                                       nd_latitude
+21546:                                                       geospatial_eastboun    see note [1]                                                 float
+21547:                                                       d_longitude
+21548:                                                       geospatial_southbou    see note [1]                                                 float
+21549:                                                       nd_latitude
+21550:                                                       geospatial_lat_cente   see note [1]                                                 float
+21551:                                                       r
+21552:                                                       geospatial_lon_cent    see note [1]                                                 float
+21553:                                                       er
+21554:                                                       geospatial_lat_nadir   0                                                            float
+21555:                                                       geospatial_lon_nadi    see note [1]                                                 float
+21556:                                                       r
+21557:                                                       geospatial_lat_units   degrees_north                                                string
+21558:                                                       geospatial_lon_unit    degrees_east                                                 string
+21559:                                                       s
+21560:  algorithm_dynamic_input_d   int       n/a            long_name              container for filenames of dynamic algorithm input data      string
+21561:  ata_container                                        input_ABI_L2_brig      refer to filename conventions for L2+ products in Appendix   string
+21562:                                                       htness_temperature     A of PUG L2+ volume.
+21563:                                                       _band_8_2km_data
+21564:                                                       input_ABI_L2_brig      refer to filename conventions for L2+ products in Appendix   string
+21565:                                                       htness_temperature     A of PUG L2+ volume.
+21566:                                                       _band_10_2km_dat
+21567:                                                       a
+21568:                                                       input_ABI_L2_brig      refer to filename conventions for L2+ products in Appendix   string
+21569:                                                       htness_temperature     A of PUG L2+ volume.
+21570:                                                       _band_11_2km_dat
+21571:                                                       a
+21572:                                                       input_ABI_L2_brig      refer to filename conventions for L2+ products in Appendix   string
+21573:                                                       htness_temperature     A of PUG L2+ volume.
+21574:                                                       _band_14_2km_dat
+21575:                                                       a
+21576:                                                       input_ABI_L2_brig      refer to filename conventions for L2+ products in Appendix   string
+21577:                                                       htness_temperature     A of PUG L2+ volume.
+21578: 
+21579: 
+21580: 
+21581:                          Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21582:                                                                      436                                  NON-Export Controlled Information
+21583: 
+21584: Effective Date: September 11, 2025                                            416-R-PUG-L2 Plus-0349 Vol 5
+21585: Responsible Organization: GOES-R Program/Code 410                                              Version 3.0
+21586: 
+21587: 
+21588:                          Variable                                                                      Attribute
+21589:             Name                Type            Shape               Name                                      Value                                  Type
+21590:                                                             _band_15_2km_dat
+21591:                                                             a
+21592:  processing_parm_version_c     int        n/a               long_name               container for processing parameter filenames                     string
+21593:  ontainer                                                   L2_processing_par       refer to filename conventions for L2+ Semi-Static parameter      string
+21594:                                                             m_version               filenames in Appendix A.
+21595:  algorithm_product_version_ int             n/a             long_name               container for algorithm package filename and product version     string
+21596:  container                                                  algorithm_version       refer to filename conventions for L2+ algorithm packages in      string
+21597:                                                                                     Appendix A.
+21598:                                                              product_version        format is vVVrRR where VV is major release # and RR is           string
+21599:                                                                                     minor revision #.
+21600: Note 1: Coverage region and horizontal spatial resolution related sizing and extent variable and attribute values are located in paragraph 4.2.6, Product Data
+21601:           Structures, and paragraph 4.2.7, Standard Coordinate Data, in the ABI Fixed Grid section.
+21602: Note 2: Dynamic value which is represented as a fraction between 0 and 1. (CCR-03893)
+21603: Note “flags and meanings”: Flag values and meanings are located in paragraph 5.17.6.1, Rainfall Rate (QPE) Product Flag Values and Meanings.
+21604: 
+21605: 
+21606: 5.17.6.1     Rainfall Rate (QPE) Product Flag Values and Meanings
+21607: 
+21608:                               Table 5.17.6.1 Rainfall Rate (QPE) Product Data Quality Flag Values and Meanings
+21609:                                                                  Data Quality Flags (DQF)
+21610:              Flag Mask      Flag Value                                               Flag Meaning
+21611:             1              0               good_quality_qf
+21612:             1              1               bad_quality_qf
+21613:             2              2               degraded_due_to_LZA_or_latitude_threshold_exceeded_qf
+21614:             4              4               invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_predictor_fails_validation_qf
+21615:             8              8               invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_predictor_fails_validation_qf
+21616:             16             16              invalid_due_to_bad_or_missing_brightness_temp_data_or_1st_rain_rate_predictor_fails_validation_qf
+21617:             32             32              invalid_due_to_bad_or_missing_brightness_temp_data_or_2nd_rain_rate_predictor_fails_validation_qf
+21618:             64             64              invalid_due_to_missing_retrieval_coefficients_qf
+21619: 
+21620: 
+21621: 
+21622: 
+21623:                            Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21624:                                                                        437                                  NON-Export Controlled Information
+21625: 
+21626: Effective Date: September 11, 2025                                           416-R-PUG-L2 Plus-0349 Vol 5
+21627: Responsible Organization: GOES-R Program/Code 410                                             Version 3.0
+21628: 
+21629: 
+21630: 
+21631: 5.18 DERIVED MOTION WINDS PRODUCT
+21632: 5.18.1        Description
+21633: The Derived Motion Winds product contains a list of wind vectors identifying their location, wind speed,
+21634: wind direction, air pressure and temperature, and local zenith angle. The product includes data quality
+21635: information for each wind vector, including an indication of good quality or invalid, and the rationale.
+21636: The product name includes the word “derived” because the wind vectors are derived by tracking
+21637: environmental features, specifically clouds and clear sky water vapor over multiple ABI observations. The
+21638: type of feature tracked varies as a function of the ABI band. Derived Motion Wind product files are
+21639: generated for the ABI reflective and emissive band that are used to track features
+21640: The units of measure for the wind vector quantities are identified in Table 5.18.1-1 Wind Vector Quantities
+21641: Units of Measure.
+21642: 
+21643:                          Table 5.18.1-1 Wind Vector Quantities Units of Measure
+21644:                                   Wind Vector Quantity      Units of Measure
+21645:                                   Speed                     meters per second
+21646:                                   Direction                 degrees
+21647:                                   Pressure                  hectopascals
+21648:                                   Air temperature           kelvin
+21649: 
+21650: 
+21651: Product data is produced for geolocated source data to local zenith angles of 70 degrees. However, product
+21652: data production varies as a function of the solar zenith angle. Refer to Table 5.18.1-2, Band-Specific
+21653: Derived Motion Wind Product Files. (CCR-03893)
+21654: 
+21655:                   Table 5.18.1-2 Band-Specific Derived Motion Wind Product Files
+21656:                                                     Feature Tracked
+21657:                               Central                                           Solar Zenith
+21658:                    ABI                                        Clear Sky
+21659:                              Wavelength          Cloud                          Angle Range
+21660:                    Band                                      Water Vapor
+21661:                                (um)
+21662:                                                                                     0 to 80
+21663:                      2           0.64              X
+21664:                                                                                    degrees
+21665:                                                                                   90 to 180
+21666:                       7           3.89             X
+21667:                                                                                    degrees
+21668:                                                                                    0 to 180
+21669:                      8 [1]
+21670:                                   6.17             X               X
+21671:                                                                                    degrees
+21672:                                                                                    0 to 180
+21673:                       9           6.93                             X
+21674:                                                                                    degrees
+21675:                                                                                    0 to 180
+21676:                      10           7.34                             X
+21677:                                                                                    degrees
+21678:                                                                                    0 to 180
+21679:                      14          11.19             X
+21680:                                                                                    degrees
+21681:            [1] Both a cloud and clear sky water vapor based product file are generated for ABI band 8.
+21682: 
+21683: 
+21684: The Derived Motion Winds product is produced using ABI Full Disk, CONUS, and Mesoscale coverage
+21685: region observations. The Derived Motion Winds performance requirements are summarized in
+21686: Table 5.18.1-3, Derived Motion Winds Performance Requirements. Good quality pixels as prescribed by
+21687: the algorithm are those that satisfy the measurement range and performance conditions identified therein
+21688: except as noted.
+21689: 
+21690: 
+21691: 
+21692: 
+21693:      Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+21694:                                                  438            NON-Export Controlled Information
+21695: 
+21696: Effective Date: September 11, 2025                                             416-R-PUG-L2 Plus-0349 Vol 5
+21697: Responsible Organization: GOES-R Program/Code 410                                               Version 3.0
+21698: 
+21699: 
+21700:                    Table 5.18.1-3 Derived Motion Winds Performance Requirements

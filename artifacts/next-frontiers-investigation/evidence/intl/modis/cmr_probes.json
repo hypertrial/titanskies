@@ -1,0 +1,1448 @@
+{
+ "credential_gate": {
+  "EARTHDATA_TOKEN": "ABSENT",
+  "CDSE_TOKEN": "ABSENT",
+  "CDSE_PASSWORD": "ABSENT"
+ },
+ "queries": [
+  {
+   "kind": "cmr_collection",
+   "short_name": "MOD14",
+   "provider": "LPCLOUD",
+   "url": "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MOD14&provider=LPCLOUD&page_size=2",
+   "status": 200,
+   "hits": 1,
+   "collections": [
+    {
+     "collection_concept_id": "C2271754179-LPCLOUD",
+     "version_id": null,
+     "title": "MOD14",
+     "dataset_id": null,
+     "science_description": [
+      {
+       "Category": "EARTH SCIENCE",
+       "Topic": "BIOSPHERE",
+       "Term": "ECOLOGICAL DYNAMICS",
+       "VariableLevel1": "FIRE ECOLOGY",
+       "VariableLevel2": "FIRE OCCURRENCE"
+      }
+     ]
+    }
+   ],
+   "collection_additional_attributes": [
+    {
+     "Name": "FIREPIXELS",
+     "DataType": "INT",
+     "Description": "The number of pixels identified as fire within the granule",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTGOODQUALITY",
+     "DataType": "INT",
+     "Description": "Percent of pixels with good quality",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTNOTPRODUCEDCLOUD",
+     "DataType": "INT",
+     "Description": "Percent of pixels under cloud",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTNOTPRODUCEDOTHER",
+     "DataType": "INT",
+     "Description": "Percent of pixels not produced due to some reason other than cloud",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTOTHERQUALITY",
+     "DataType": "INT",
+     "Description": "Percent of pixels with not so good quality",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "GRANULENUMBER",
+     "DataType": "INT",
+     "Description": "The number of the granule for the day starting at midnight. Example: The granule from 00:00:00 to 00:00:05 will be granule number 1. The granule from 00:01:00 to 00:01:05 will be granule number 13",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "PROCESSVERSION",
+     "DataType": "STRING",
+     "Description": "Version of the process software that generated the product.",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "identifier_product_doi",
+     "DataType": "STRING",
+     "Description": "Digital object identifier that uniquely identifies this data product",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "identifier_product_doi_authority",
+     "DataType": "STRING",
+     "Description": "URL of the digital object identifier resolving authority",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "PERCENTLAND",
+     "DataType": "INT",
+     "Description": "Percentage of pixels in this file which were sent through the land processing path.",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    }
+   ]
+  },
+  {
+   "kind": "cmr_collection",
+   "short_name": "MYD14",
+   "provider": "LPCLOUD",
+   "url": "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MYD14&provider=LPCLOUD&page_size=2",
+   "status": 200,
+   "hits": 1,
+   "collections": [
+    {
+     "collection_concept_id": "C2278858993-LPCLOUD",
+     "version_id": null,
+     "title": "MYD14",
+     "dataset_id": null,
+     "science_description": [
+      {
+       "Category": "EARTH SCIENCE",
+       "Topic": "LAND SURFACE",
+       "Term": "SURFACE THERMAL PROPERTIES",
+       "VariableLevel1": "LAND SURFACE TEMPERATURE"
+      }
+     ]
+    }
+   ],
+   "collection_additional_attributes": [
+    {
+     "Name": "FIREPIXELS",
+     "DataType": "INT",
+     "Description": "The number of pixels identified as fire within the granule",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTGOODQUALITY",
+     "DataType": "INT",
+     "Description": "Percent of pixels with good quality",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTNOTPRODUCEDCLOUD",
+     "DataType": "INT",
+     "Description": "Percent of pixels under cloud",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTNOTPRODUCEDOTHER",
+     "DataType": "INT",
+     "Description": "Percent of pixels not produced due to some reason other than cloud",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTOTHERQUALITY",
+     "DataType": "INT",
+     "Description": "Percent of pixels with not so good quality",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "GRANULENUMBER",
+     "DataType": "INT",
+     "Description": "The number of the granule for the day starting at midnight. Example: The granule from 00:00:00 to 00:00:05 will be granule number 1. The granule from 00:01:00 to 00:01:05 will be granule number 13",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "PROCESSVERSION",
+     "DataType": "STRING",
+     "Description": "Version of the process software that generated the product.",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "identifier_product_doi",
+     "DataType": "STRING",
+     "Description": "Digital object identifier that uniquely identifies this data product",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "identifier_product_doi_authority",
+     "DataType": "STRING",
+     "Description": "URL of the digital object identifier resolving authority",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "PERCENTLAND",
+     "DataType": "INT",
+     "Description": "Percentage of pixels in this file which were sent through the land processing path",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    }
+   ]
+  },
+  {
+   "kind": "cmr_collection",
+   "short_name": "MOD35_L2",
+   "provider": "LAADS",
+   "url": "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MOD35_L2&provider=LAADS&page_size=2",
+   "status": 200,
+   "hits": 1,
+   "collections": [
+    {
+     "collection_concept_id": "C1443561895-LAADS",
+     "version_id": null,
+     "title": "MOD35_L2",
+     "dataset_id": null,
+     "science_description": [
+      {
+       "Category": "EARTH SCIENCE",
+       "Topic": "ATMOSPHERE",
+       "Term": "CLOUDS"
+      }
+     ]
+    }
+   ],
+   "collection_additional_attributes": [
+    {
+     "Name": "ClearPct250m",
+     "DataType": "FLOAT",
+     "Description": "None",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "CloudCoverPct250m",
+     "DataType": "FLOAT",
+     "Description": "None",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "SuccessfulRetrievalPct",
+     "DataType": "FLOAT",
+     "Description": "None",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    }
+   ]
+  },
+  {
+   "kind": "cmr_collection",
+   "short_name": "MYD35_L2",
+   "provider": "LAADS",
+   "url": "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MYD35_L2&provider=LAADS&page_size=2",
+   "status": 200,
+   "hits": 1,
+   "collections": [
+    {
+     "collection_concept_id": "C1443715587-LAADS",
+     "version_id": null,
+     "title": "MYD35_L2",
+     "dataset_id": null,
+     "science_description": [
+      {
+       "Category": "EARTH SCIENCE",
+       "Topic": "ATMOSPHERE",
+       "Term": "CLOUDS"
+      }
+     ]
+    }
+   ],
+   "collection_additional_attributes": [
+    {
+     "Name": "ClearPct250m",
+     "DataType": "FLOAT",
+     "Description": "None",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "CloudCoverPct250m",
+     "DataType": "FLOAT",
+     "Description": "None",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "SuccessfulRetrievalPct",
+     "DataType": "FLOAT",
+     "Description": "None",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    }
+   ]
+  },
+  {
+   "kind": "cmr_collection",
+   "short_name": "MOD14A1",
+   "provider": "LPCLOUD",
+   "url": "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=MOD14A1&provider=LPCLOUD&page_size=2",
+   "status": 200,
+   "hits": 1,
+   "collections": [
+    {
+     "collection_concept_id": "C2565791013-LPCLOUD",
+     "version_id": null,
+     "title": "MOD14A1",
+     "dataset_id": null,
+     "science_description": [
+      {
+       "Category": "EARTH SCIENCE",
+       "Topic": "BIOSPHERE",
+       "Term": "ECOLOGICAL DYNAMICS",
+       "VariableLevel1": "FIRE ECOLOGY",
+       "VariableLevel2": "FIRE OCCURRENCE"
+      }
+     ]
+    }
+   ],
+   "collection_additional_attributes": [
+    {
+     "Name": "FIREPIXELS",
+     "DataType": "INT",
+     "Description": "The number of pixels identified as fire within the granule",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "HORIZONTALTILENUMBER",
+     "DataType": "INT",
+     "Description": "Horizontal tile number of a grid, which increases from left to right.",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTGOODQUALITY",
+     "DataType": "INT",
+     "Description": "Percent of pixels with good quality",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTNOTPRODUCEDCLOUD",
+     "DataType": "INT",
+     "Description": "Percent of pixels under cloud",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTNOTPRODUCEDOTHER",
+     "DataType": "INT",
+     "Description": "Percent of pixels not produced due to some reason other than cloud",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "QAPERCENTOTHERQUALITY",
+     "DataType": "INT",
+     "Description": "Percent of pixels with not so good quality",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "VERTICALTILENUMBER",
+     "DataType": "INT",
+     "Description": "Vertical tile number of a grid, which increases from top to bottom.",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "NUMBERGRIDCELLSCONTAININGFIRE",
+     "DataType": "INT",
+     "Description": "The number of L3 grid cells in this L3 land tile that have been identified by the L3 MODIS fire detection algorithm as containing fire.",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "PROCESSVERSION",
+     "DataType": "STRING",
+     "Description": "Version of the process software that generated the product.",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "TileID",
+     "DataType": "INT",
+     "Description": "MODIS Land tile identification number which represents a geographical area on the surface of the Earth bounded by latitude and longitude coordinates.",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "identifier_product_doi",
+     "DataType": "STRING",
+     "Description": "Digital object identifier that uniquely identifies this data product",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    },
+    {
+     "Name": "identifier_product_doi_authority",
+     "DataType": "STRING",
+     "Description": "URL of the digital object identifier resolving authority",
+     "ParameterRange": null,
+     "MeasurementUnit": null
+    }
+   ]
+  },
+  {
+   "kind": "cmr_granules",
+   "short_name": "MOD14",
+   "provider": "LPCLOUD",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MOD14&provider=LPCLOUD&page_size=3&temporal=2026-01-01T00%3A00%3A00Z%2C2026-01-02T00%3A00%3A00Z",
+   "status": 200,
+   "hits": 260,
+   "samples": [
+    {
+     "granule_ur": "MOD14.A2025365.2355.061.2026001042546",
+     "temporal": {
+      "BeginningDateTime": "2025-12-31T23:55:00.000Z",
+      "EndingDateTime": "2026-01-01T00:00:00.000Z"
+     },
+     "additional_attributes": {
+      "PercentLand": [
+       "0"
+      ],
+      "identifier_product_doi": [
+       "10.5067/MODIS/MOD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.2777528762817383,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2025365.2355.061.2026001042546/MOD14.A2025365.2355.061.2026001042546.hdf",
+      "s3://lp-prod-protected/MOD14.061/MOD14.A2025365.2355.061.2026001042546/MOD14.A2025365.2355.061.2026001042546.hdf",
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2025365.2355.061.2026001042546/MOD14.A2025365.2355.061.2026001042546.cmr.xml"
+     ]
+    },
+    {
+     "granule_ur": "MOD14.A2026001.0000.061.2026001081731",
+     "temporal": {
+      "BeginningDateTime": "2026-01-01T00:00:00.000Z",
+      "EndingDateTime": "2026-01-01T00:05:00.000Z"
+     },
+     "additional_attributes": {
+      "PercentLand": [
+       "8"
+      ],
+      "identifier_product_doi": [
+       "10.5067/MODIS/MOD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.30567073822021484,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2026001.0000.061.2026001081731/MOD14.A2026001.0000.061.2026001081731.hdf",
+      "s3://lp-prod-protected/MOD14.061/MOD14.A2026001.0000.061.2026001081731/MOD14.A2026001.0000.061.2026001081731.hdf",
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2026001.0000.061.2026001081731/MOD14.A2026001.0000.061.2026001081731.cmr.xml"
+     ]
+    },
+    {
+     "granule_ur": "MOD14.A2026001.0005.061.2026001081725",
+     "temporal": {
+      "BeginningDateTime": "2026-01-01T00:05:00.000Z",
+      "EndingDateTime": "2026-01-01T00:10:00.000Z"
+     },
+     "additional_attributes": {
+      "PercentLand": [
+       "49"
+      ],
+      "identifier_product_doi": [
+       "10.5067/MODIS/MOD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.40451812744140625,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2026001.0005.061.2026001081725/MOD14.A2026001.0005.061.2026001081725.hdf",
+      "s3://lp-prod-protected/MOD14.061/MOD14.A2026001.0005.061.2026001081725/MOD14.A2026001.0005.061.2026001081725.hdf",
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2026001.0005.061.2026001081725/MOD14.A2026001.0005.061.2026001081725.cmr.xml"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cmr_granules",
+   "short_name": "MYD14",
+   "provider": "LPCLOUD",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MYD14&provider=LPCLOUD&page_size=3&temporal=2026-01-01T00%3A00%3A00Z%2C2026-01-02T00%3A00%3A00Z",
+   "status": 200,
+   "hits": 290,
+   "samples": [
+    {
+     "granule_ur": "MYD14.A2025365.2355.061.2026001111040",
+     "temporal": {
+      "BeginningDateTime": "2025-12-31T23:55:00.000Z",
+      "EndingDateTime": "2026-01-01T00:00:00.000Z"
+     },
+     "additional_attributes": {
+      "identifier_product_doi": [
+       "10.5067/MODIS/MYD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.3610544204711914,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MYD14.061/MYD14.A2025365.2355.061.2026001111040/MYD14.A2025365.2355.061.2026001111040.hdf",
+      "s3://lp-prod-protected/MYD14.061/MYD14.A2025365.2355.061.2026001111040/MYD14.A2025365.2355.061.2026001111040.hdf",
+      "https://doi.org/10.5067/MODIS/MYD14.061"
+     ]
+    },
+    {
+     "granule_ur": "MYD14.A2026001.0000.061.2026001111108",
+     "temporal": {
+      "BeginningDateTime": "2026-01-01T00:00:00.000Z",
+      "EndingDateTime": "2026-01-01T00:05:00.000Z"
+     },
+     "additional_attributes": {
+      "identifier_product_doi": [
+       "10.5067/MODIS/MYD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.41547393798828125,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MYD14.061/MYD14.A2026001.0000.061.2026001111108/MYD14.A2026001.0000.061.2026001111108.hdf",
+      "s3://lp-prod-protected/MYD14.061/MYD14.A2026001.0000.061.2026001111108/MYD14.A2026001.0000.061.2026001111108.hdf",
+      "https://doi.org/10.5067/MODIS/MYD14.061"
+     ]
+    },
+    {
+     "granule_ur": "MYD14.A2026001.0005.061.2026001110340",
+     "temporal": {
+      "BeginningDateTime": "2026-01-01T00:05:00.000Z",
+      "EndingDateTime": "2026-01-01T00:10:00.000Z"
+     },
+     "additional_attributes": {
+      "identifier_product_doi": [
+       "10.5067/MODIS/MYD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.29793262481689453,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MYD14.061/MYD14.A2026001.0005.061.2026001110340/MYD14.A2026001.0005.061.2026001110340.hdf",
+      "s3://lp-prod-protected/MYD14.061/MYD14.A2026001.0005.061.2026001110340/MYD14.A2026001.0005.061.2026001110340.hdf",
+      "https://doi.org/10.5067/MODIS/MYD14.061"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cmr_granules",
+   "short_name": "MOD14",
+   "provider": "LPCLOUD",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MOD14&provider=LPCLOUD&page_size=3&temporal=2002-07-04T00%3A00%3A00Z%2C2002-07-05T00%3A00%3A00Z",
+   "status": 200,
+   "hits": 290,
+   "samples": [
+    {
+     "granule_ur": "MOD14.A2002184.2355.061.2020071111631",
+     "temporal": {
+      "BeginningDateTime": "2002-07-03T23:55:00.000Z",
+      "EndingDateTime": "2002-07-04T00:00:00.000Z"
+     },
+     "additional_attributes": {
+      "QAPERCENTGOODQUALITY": [
+       "100"
+      ],
+      "QAPERCENTOTHERQUALITY": [
+       "0"
+      ],
+      "QAPERCENTNOTPRODUCEDCLOUD": [
+       "39"
+      ],
+      "QAPERCENTNOTPRODUCEDOTHER": [
+       "0"
+      ],
+      "FIREPIXELS": [
+       "56"
+      ],
+      "GRANULENUMBER": [
+       "1"
+      ],
+      "PROCESSVERSION": [
+       "6.2.3"
+      ],
+      "identifier_product_doi": [
+       "10.5067/MODIS/MOD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.365332,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2002184.2355.061.2020071111631/MOD14.A2002184.2355.061.2020071111631.hdf",
+      "s3://lp-prod-protected/MOD14.061/MOD14.A2002184.2355.061.2020071111631/MOD14.A2002184.2355.061.2020071111631.hdf",
+      "https://doi.org/10.5067/MODIS/MOD14.061"
+     ]
+    },
+    {
+     "granule_ur": "MOD14.A2002185.0000.061.2020071112905",
+     "temporal": {
+      "BeginningDateTime": "2002-07-04T00:00:00.000Z",
+      "EndingDateTime": "2002-07-04T00:05:00.000Z"
+     },
+     "additional_attributes": {
+      "QAPERCENTGOODQUALITY": [
+       "100"
+      ],
+      "QAPERCENTOTHERQUALITY": [
+       "0"
+      ],
+      "QAPERCENTNOTPRODUCEDCLOUD": [
+       "38"
+      ],
+      "QAPERCENTNOTPRODUCEDOTHER": [
+       "0"
+      ],
+      "FIREPIXELS": [
+       "0"
+      ],
+      "GRANULENUMBER": [
+       "2"
+      ],
+      "PROCESSVERSION": [
+       "6.2.3"
+      ],
+      "identifier_product_doi": [
+       "10.5067/MODIS/MOD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.288606,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2002185.0000.061.2020071112905/MOD14.A2002185.0000.061.2020071112905.hdf",
+      "s3://lp-prod-protected/MOD14.061/MOD14.A2002185.0000.061.2020071112905/MOD14.A2002185.0000.061.2020071112905.hdf",
+      "https://doi.org/10.5067/MODIS/MOD14.061"
+     ]
+    },
+    {
+     "granule_ur": "MOD14.A2002185.0005.061.2020071111548",
+     "temporal": {
+      "BeginningDateTime": "2002-07-04T00:05:00.000Z",
+      "EndingDateTime": "2002-07-04T00:10:00.000Z"
+     },
+     "additional_attributes": {
+      "QAPERCENTGOODQUALITY": [
+       "100"
+      ],
+      "QAPERCENTOTHERQUALITY": [
+       "0"
+      ],
+      "QAPERCENTNOTPRODUCEDCLOUD": [
+       "99"
+      ],
+      "QAPERCENTNOTPRODUCEDOTHER": [
+       "0"
+      ],
+      "FIREPIXELS": [
+       "0"
+      ],
+      "GRANULENUMBER": [
+       "3"
+      ],
+      "PROCESSVERSION": [
+       "6.2.3"
+      ],
+      "identifier_product_doi": [
+       "10.5067/MODIS/MOD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.196155,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2002185.0005.061.2020071111548/MOD14.A2002185.0005.061.2020071111548.hdf",
+      "s3://lp-prod-protected/MOD14.061/MOD14.A2002185.0005.061.2020071111548/MOD14.A2002185.0005.061.2020071111548.hdf",
+      "https://doi.org/10.5067/MODIS/MOD14.061"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cmr_granules",
+   "short_name": "MYD14",
+   "provider": "LPCLOUD",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MYD14&provider=LPCLOUD&page_size=3&temporal=2002-07-04T00%3A00%3A00Z%2C2002-07-05T00%3A00%3A00Z",
+   "status": 200,
+   "hits": 289,
+   "samples": [
+    {
+     "granule_ur": "MYD14.A2002185.0000.061.2020071093516",
+     "temporal": {
+      "BeginningDateTime": "2002-07-04T00:00:00.000Z",
+      "EndingDateTime": "2002-07-04T00:05:00.000Z"
+     },
+     "additional_attributes": {
+      "QAPERCENTGOODQUALITY": [
+       "100"
+      ],
+      "QAPERCENTOTHERQUALITY": [
+       "0"
+      ],
+      "QAPERCENTNOTPRODUCEDCLOUD": [
+       "2"
+      ],
+      "QAPERCENTNOTPRODUCEDOTHER": [
+       "3"
+      ],
+      "FIREPIXELS": [
+       "8"
+      ],
+      "GRANULENUMBER": [
+       "2"
+      ],
+      "PROCESSVERSION": [
+       "6.2.3"
+      ],
+      "identifier_product_doi": [
+       "10.5067/MODIS/MYD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.265873,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MYD14.061/MYD14.A2002185.0000.061.2020071093516/MYD14.A2002185.0000.061.2020071093516.hdf",
+      "s3://lp-prod-protected/MYD14.061/MYD14.A2002185.0000.061.2020071093516/MYD14.A2002185.0000.061.2020071093516.hdf",
+      "https://doi.org/10.5067/MODIS/MYD14.061"
+     ]
+    },
+    {
+     "granule_ur": "MYD14.A2002185.0005.061.2020071092639",
+     "temporal": {
+      "BeginningDateTime": "2002-07-04T00:05:00.000Z",
+      "EndingDateTime": "2002-07-04T00:10:00.000Z"
+     },
+     "additional_attributes": {
+      "QAPERCENTGOODQUALITY": [
+       "100"
+      ],
+      "QAPERCENTOTHERQUALITY": [
+       "0"
+      ],
+      "QAPERCENTNOTPRODUCEDCLOUD": [
+       "3"
+      ],
+      "QAPERCENTNOTPRODUCEDOTHER": [
+       "0"
+      ],
+      "FIREPIXELS": [
+       "4"
+      ],
+      "GRANULENUMBER": [
+       "3"
+      ],
+      "PROCESSVERSION": [
+       "6.2.3"
+      ],
+      "identifier_product_doi": [
+       "10.5067/MODIS/MYD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.165168,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MYD14.061/MYD14.A2002185.0005.061.2020071092639/MYD14.A2002185.0005.061.2020071092639.hdf",
+      "s3://lp-prod-protected/MYD14.061/MYD14.A2002185.0005.061.2020071092639/MYD14.A2002185.0005.061.2020071092639.hdf",
+      "https://doi.org/10.5067/MODIS/MYD14.061"
+     ]
+    },
+    {
+     "granule_ur": "MYD14.A2002185.0010.061.2020071092637",
+     "temporal": {
+      "BeginningDateTime": "2002-07-04T00:10:00.000Z",
+      "EndingDateTime": "2002-07-04T00:15:00.000Z"
+     },
+     "additional_attributes": {
+      "QAPERCENTGOODQUALITY": [
+       "100"
+      ],
+      "QAPERCENTOTHERQUALITY": [
+       "0"
+      ],
+      "QAPERCENTNOTPRODUCEDCLOUD": [
+       "34"
+      ],
+      "QAPERCENTNOTPRODUCEDOTHER": [
+       "0"
+      ],
+      "FIREPIXELS": [
+       "61"
+      ],
+      "GRANULENUMBER": [
+       "4"
+      ],
+      "PROCESSVERSION": [
+       "6.2.3"
+      ],
+      "identifier_product_doi": [
+       "10.5067/MODIS/MYD14.061"
+      ],
+      "identifier_product_doi_authority": [
+       "http://dx.doi.org"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 0.30586,
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [],
+     "related_urls_sample": [
+      "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MYD14.061/MYD14.A2002185.0010.061.2020071092637/MYD14.A2002185.0010.061.2020071092637.hdf",
+      "s3://lp-prod-protected/MYD14.061/MYD14.A2002185.0010.061.2020071092637/MYD14.A2002185.0010.061.2020071092637.hdf",
+      "https://doi.org/10.5067/MODIS/MYD14.061"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cmr_granules",
+   "short_name": "MOD35_L2",
+   "provider": "LAADS",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MOD35_L2&provider=LAADS&page_size=3&temporal=2026-01-01T00%3A00%3A00Z%2C2026-01-02T00%3A00%3A00Z",
+   "status": 200,
+   "hits": 260,
+   "samples": [
+    {
+     "granule_ur": "LAADS:9330967132",
+     "temporal": {
+      "BeginningDateTime": "2025-12-31T23:55:00.000Z",
+      "EndingDateTime": "2026-01-01T00:00:00.000Z"
+     },
+     "additional_attributes": {
+      "ClearPct250m": [
+       "19.38"
+      ],
+      "CloudCoverPct250m": [
+       "80.62"
+      ],
+      "SuccessfulRetrievalPct": [
+       "100"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 13.3481760025024,
+       "SizeInBytes": 13996577,
+       "Checksum": {
+        "Value": "d5cbd0ca80657aac7d1f6fdce8b86111",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [
+      {
+       "Name": "Not provided",
+       "Size": 13.3481760025024,
+       "SizeInBytes": 13996577,
+       "Checksum": {
+        "Value": "d5cbd0ca80657aac7d1f6fdce8b86111",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "related_urls_sample": [
+      "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2025365.2355.061.2026001092307.hdf",
+      "s3://prod-lads/MOD35_L2/MOD35_L2.A2025365.2355.061.2026001092307.hdf",
+      "https://ladsweb.modaps.eosdis.nasa.gov/opendap/RemoteResources/laads/allData/61/MOD35_L2/2025/365/MOD35_L2.A2025365.2355.061.2026001092307.hdf.html"
+     ]
+    },
+    {
+     "granule_ur": "LAADS:9331224766",
+     "temporal": {
+      "BeginningDateTime": "2026-01-01T00:00:00.000Z",
+      "EndingDateTime": "2026-01-01T00:05:00.000Z"
+     },
+     "additional_attributes": {
+      "ClearPct250m": [
+       "13.74"
+      ],
+      "CloudCoverPct250m": [
+       "86.26"
+      ],
+      "SuccessfulRetrievalPct": [
+       "100"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 12.7274570465088,
+       "SizeInBytes": 13345706,
+       "Checksum": {
+        "Value": "eefb2fbf4d782e1d1cdf65de27500755",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [
+      {
+       "Name": "Not provided",
+       "Size": 12.7274570465088,
+       "SizeInBytes": 13345706,
+       "Checksum": {
+        "Value": "eefb2fbf4d782e1d1cdf65de27500755",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "related_urls_sample": [
+      "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2026001.0000.061.2026001131407.hdf",
+      "s3://prod-lads/MOD35_L2/MOD35_L2.A2026001.0000.061.2026001131407.hdf",
+      "https://ladsweb.modaps.eosdis.nasa.gov/opendap/RemoteResources/laads/allData/61/MOD35_L2/2026/001/MOD35_L2.A2026001.0000.061.2026001131407.hdf.html"
+     ]
+    },
+    {
+     "granule_ur": "LAADS:9331225747",
+     "temporal": {
+      "BeginningDateTime": "2026-01-01T00:05:00.000Z",
+      "EndingDateTime": "2026-01-01T00:10:00.000Z"
+     },
+     "additional_attributes": {
+      "ClearPct250m": [
+       "8.69"
+      ],
+      "CloudCoverPct250m": [
+       "91.31"
+      ],
+      "SuccessfulRetrievalPct": [
+       "100"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 11.9635438919067,
+       "SizeInBytes": 12544685,
+       "Checksum": {
+        "Value": "ee509e6f5ab50091c5ad731343ec7206",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [
+      {
+       "Name": "Not provided",
+       "Size": 11.9635438919067,
+       "SizeInBytes": 12544685,
+       "Checksum": {
+        "Value": "ee509e6f5ab50091c5ad731343ec7206",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "related_urls_sample": [
+      "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2026001.0005.061.2026001131439.hdf",
+      "s3://prod-lads/MOD35_L2/MOD35_L2.A2026001.0005.061.2026001131439.hdf",
+      "https://ladsweb.modaps.eosdis.nasa.gov/opendap/RemoteResources/laads/allData/61/MOD35_L2/2026/001/MOD35_L2.A2026001.0005.061.2026001131439.hdf.html"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cmr_granules",
+   "short_name": "MYD35_L2",
+   "provider": "LAADS",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MYD35_L2&provider=LAADS&page_size=3&temporal=2026-01-01T00%3A00%3A00Z%2C2026-01-02T00%3A00%3A00Z",
+   "status": 200,
+   "hits": 290,
+   "samples": [
+    {
+     "granule_ur": "LAADS:9331440812",
+     "temporal": {
+      "BeginningDateTime": "2025-12-31T23:55:00.000Z",
+      "EndingDateTime": "2026-01-01T00:00:00.000Z"
+     },
+     "additional_attributes": {
+      "ClearPct250m": [
+       "0"
+      ],
+      "CloudCoverPct250m": [
+       "0"
+      ],
+      "SuccessfulRetrievalPct": [
+       "100"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 2.07709503173828,
+       "SizeInBytes": 2177992,
+       "Checksum": {
+        "Value": "b1ec7c30e7671e44503bb291c0eb8cd5",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [
+      {
+       "Name": "Not provided",
+       "Size": 2.07709503173828,
+       "SizeInBytes": 2177992,
+       "Checksum": {
+        "Value": "b1ec7c30e7671e44503bb291c0eb8cd5",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "related_urls_sample": [
+      "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MYD35_L2/MYD35_L2.A2025365.2355.061.2026001160632.hdf",
+      "s3://prod-lads/MYD35_L2/MYD35_L2.A2025365.2355.061.2026001160632.hdf",
+      "https://ladsweb.modaps.eosdis.nasa.gov/opendap/RemoteResources/laads/allData/61/MYD35_L2/2025/365/MYD35_L2.A2025365.2355.061.2026001160632.hdf.html"
+     ]
+    },
+    {
+     "granule_ur": "LAADS:9331442739",
+     "temporal": {
+      "BeginningDateTime": "2026-01-01T00:00:00.000Z",
+      "EndingDateTime": "2026-01-01T00:05:00.000Z"
+     },
+     "additional_attributes": {
+      "ClearPct250m": [
+       "0"
+      ],
+      "CloudCoverPct250m": [
+       "0"
+      ],
+      "SuccessfulRetrievalPct": [
+       "100"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 2.29569435119629,
+       "SizeInBytes": 2407210,
+       "Checksum": {
+        "Value": "816ef395451a121bd7cd7df008c2e086",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [
+      {
+       "Name": "Not provided",
+       "Size": 2.29569435119629,
+       "SizeInBytes": 2407210,
+       "Checksum": {
+        "Value": "816ef395451a121bd7cd7df008c2e086",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "related_urls_sample": [
+      "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MYD35_L2/MYD35_L2.A2026001.0000.061.2026001160734.hdf",
+      "s3://prod-lads/MYD35_L2/MYD35_L2.A2026001.0000.061.2026001160734.hdf",
+      "https://ladsweb.modaps.eosdis.nasa.gov/opendap/RemoteResources/laads/allData/61/MYD35_L2/2026/001/MYD35_L2.A2026001.0000.061.2026001160734.hdf.html"
+     ]
+    },
+    {
+     "granule_ur": "LAADS:9331430717",
+     "temporal": {
+      "BeginningDateTime": "2026-01-01T00:05:00.000Z",
+      "EndingDateTime": "2026-01-01T00:10:00.000Z"
+     },
+     "additional_attributes": {
+      "ClearPct250m": [
+       "0"
+      ],
+      "CloudCoverPct250m": [
+       "0"
+      ],
+      "SuccessfulRetrievalPct": [
+       "100"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 2.99720287322998,
+       "SizeInBytes": 3142795,
+       "Checksum": {
+        "Value": "799294524796a5b583fca766abde1d47",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [
+      {
+       "Name": "Not provided",
+       "Size": 2.99720287322998,
+       "SizeInBytes": 3142795,
+       "Checksum": {
+        "Value": "799294524796a5b583fca766abde1d47",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "related_urls_sample": [
+      "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MYD35_L2/MYD35_L2.A2026001.0005.061.2026001155933.hdf",
+      "s3://prod-lads/MYD35_L2/MYD35_L2.A2026001.0005.061.2026001155933.hdf",
+      "https://ladsweb.modaps.eosdis.nasa.gov/opendap/RemoteResources/laads/allData/61/MYD35_L2/2026/001/MYD35_L2.A2026001.0005.061.2026001155933.hdf.html"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cmr_granules",
+   "short_name": "MOD35_L2",
+   "provider": "LAADS",
+   "url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?short_name=MOD35_L2&provider=LAADS&page_size=3&temporal=2000-03-01T00%3A00%3A00Z%2C2000-03-02T00%3A00%3A00Z",
+   "status": 200,
+   "hits": 246,
+   "samples": [
+    {
+     "granule_ur": "LAADS:2742657849",
+     "temporal": {
+      "BeginningDateTime": "2000-02-29T23:55:00.000Z",
+      "EndingDateTime": "2000-03-01T00:00:00.000Z"
+     },
+     "additional_attributes": {
+      "ClearPct250m": [
+       "34.02"
+      ],
+      "CloudCoverPct250m": [
+       "65.98"
+      ],
+      "SuccessfulRetrievalPct": [
+       "100"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 13.3813457489014,
+       "SizeInBytes": 14031358,
+       "Checksum": {
+        "Value": "57a5e4cb59d05522f95933b8a13b2853",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [
+      {
+       "Name": "Not provided",
+       "Size": 13.3813457489014,
+       "SizeInBytes": 14031358,
+       "Checksum": {
+        "Value": "57a5e4cb59d05522f95933b8a13b2853",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "related_urls_sample": [
+      "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2000060.2355.061.2017202185842.hdf",
+      "s3://prod-lads/MOD35_L2/MOD35_L2.A2000060.2355.061.2017202185842.hdf",
+      "https://ladsweb.modaps.eosdis.nasa.gov/opendap/RemoteResources/laads/allData/61/MOD35_L2/2000/060/MOD35_L2.A2000060.2355.061.2017202185842.hdf.html"
+     ]
+    },
+    {
+     "granule_ur": "LAADS:2742654569",
+     "temporal": {
+      "BeginningDateTime": "2000-03-01T00:00:00.000Z",
+      "EndingDateTime": "2000-03-01T00:05:00.000Z"
+     },
+     "additional_attributes": {
+      "ClearPct250m": [
+       "46.21"
+      ],
+      "CloudCoverPct250m": [
+       "53.79"
+      ],
+      "SuccessfulRetrievalPct": [
+       "100"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 13.9394369125366,
+       "SizeInBytes": 14616559,
+       "Checksum": {
+        "Value": "59a6f914dd89d20553cd7b9818207689",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [
+      {
+       "Name": "Not provided",
+       "Size": 13.9394369125366,
+       "SizeInBytes": 14616559,
+       "Checksum": {
+        "Value": "59a6f914dd89d20553cd7b9818207689",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "related_urls_sample": [
+      "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2000061.0000.061.2017202185947.hdf",
+      "s3://prod-lads/MOD35_L2/MOD35_L2.A2000061.0000.061.2017202185947.hdf",
+      "https://ladsweb.modaps.eosdis.nasa.gov/opendap/RemoteResources/laads/allData/61/MOD35_L2/2000/061/MOD35_L2.A2000061.0000.061.2017202185947.hdf.html"
+     ]
+    },
+    {
+     "granule_ur": "LAADS:2742657643",
+     "temporal": {
+      "BeginningDateTime": "2000-03-01T00:05:00.000Z",
+      "EndingDateTime": "2000-03-01T00:10:00.000Z"
+     },
+     "additional_attributes": {
+      "ClearPct250m": [
+       "25.56"
+      ],
+      "CloudCoverPct250m": [
+       "74.44"
+      ],
+      "SuccessfulRetrievalPct": [
+       "100"
+      ]
+     },
+     "archive_info": [
+      {
+       "Name": "Not provided",
+       "Size": 11.977801322937,
+       "SizeInBytes": 12559635,
+       "Checksum": {
+        "Value": "6e67e90e6255fe819a56cc640794cd20",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "checksums": [
+      {
+       "Name": "Not provided",
+       "Size": 11.977801322937,
+       "SizeInBytes": 12559635,
+       "Checksum": {
+        "Value": "6e67e90e6255fe819a56cc640794cd20",
+        "Algorithm": "MD5"
+       },
+       "SizeUnit": "MB"
+      }
+     ],
+     "related_urls_sample": [
+      "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2000061.0005.061.2017202185927.hdf",
+      "s3://prod-lads/MOD35_L2/MOD35_L2.A2000061.0005.061.2017202185927.hdf",
+      "https://ladsweb.modaps.eosdis.nasa.gov/opendap/RemoteResources/laads/allData/61/MOD35_L2/2000/061/MOD35_L2.A2000061.0005.061.2017202185927.hdf.html"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "earthdata_anonymous_probe_GET",
+   "url": "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2000055.0000.061.2017202185902.hdf",
+   "status": 401,
+   "content_type": "text/html; charset=utf-8",
+   "snippet": "HTTP Basic: Access denied.\n"
+  },
+  {
+   "kind": "earthdata_anonymous_probe_GET_LPDAAC_guessed_path_may_404_before_auth",
+   "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2026001.0000.061.2026002000000.hdf",
+   "status": 401,
+   "content_type": "text/html; charset=utf-8",
+   "snippet": "HTTP Basic: Access denied.\n"
+  },
+  {
+   "kind": "cdse_odata",
+   "name": "slstr_frp_top3",
+   "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=contains(Name,'SL_2_FRP')&$top=3&$select=Name,Id,ContentLength,S3Path",
+   "status": 200,
+   "value_count": 3,
+   "products": [
+    {
+     "Name": "S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+     "Id": "0a9798ab-9366-4fa3-80e7-eaae981d7dcf",
+     "ContentLength": 68757484,
+     "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+     "Checksum": null
+    },
+    {
+     "Name": "S3B_SL_2_FRP____20201231T235916_20210101T000216_20210102T043741_0179_047_245_3600_LN2_O_NT_004.SEN3",
+     "Id": "6dcaf73c-a2c1-42b8-8fb3-58a2822e7bf5",
+     "ContentLength": 70559169,
+     "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T235916_20210101T000216_20210102T043741_0179_047_245_3600_LN2_O_NT_004.SEN3",
+     "Checksum": null
+    },
+    {
+     "Name": "S3A_SL_2_FRP____20201231T214040_20201231T214340_20210102T023346_0179_066_385_5040_LN2_O_NT_004.SEN3",
+     "Id": "24a5876e-c7d6-4629-ae08-c7bfa4028e6d",
+     "ContentLength": 69040767,
+     "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T214040_20201231T214340_20210102T023346_0179_066_385_5040_LN2_O_NT_004.SEN3",
+     "Checksum": null
+    }
+   ]
+  },
+  {
+   "kind": "cdse_odata",
+   "name": "slstr_frp_expand_checksum",
+   "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=contains(Name,'SL_2_FRP')&$top=1&$expand=Checksum",
+   "status": 400,
+   "value_count": 0,
+   "products": []
+  },
+  {
+   "kind": "cdse_odata",
+   "name": "slstr_frp_expand_attrs",
+   "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=contains(Name,'SL_2_FRP')&$top=1&$expand=Attributes,Checksum",
+   "status": 400,
+   "value_count": 0,
+   "products": []
+  },
+  {
+   "kind": "cdse_odata_checksum_endpoint",
+   "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Checksum",
+   "status": 404,
+   "snippet": "{\"detail\":\"Not Found\"}"
+  },
+  {
+   "kind": "cdse_anonymous_download_probe_range",
+   "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/$value",
+   "status": 401,
+   "content_type": "application/json; charset=utf-8",
+   "snippet": "{\"trace-id\":\"fa53acd9e85984a9f8c15154076417e8\",\"code\":\"DAT-ZIP-604\",\"message\":\"Token not found\"}"
+  },
+  {
+   "kind": "cdse_odata_nodes_probe",
+   "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes",
+   "status": 200,
+   "snippet": "{\"result\":[{\"Id\":\"S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3\",\"Name\":\"S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3\",\"Nodes\":{\"uri\":\"https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes\"},\"ContentLength\":0,\"ChildrenNumber\":16}]}"
+  }
+ ]
+}

@@ -1,0 +1,523 @@
+{
+ "product_full": {
+  "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)",
+  "status": 200,
+  "keys": [
+   "@odata.context",
+   "@odata.mediaContentType",
+   "Id",
+   "Name",
+   "ContentType",
+   "ContentLength",
+   "OriginDate",
+   "PublicationDate",
+   "ModificationDate",
+   "Online",
+   "EvictionDate",
+   "S3Path",
+   "Checksum",
+   "ContentDate",
+   "Footprint",
+   "GeoFootprint"
+  ],
+  "body": {
+   "@odata.context": "$metadata#Products/$entity",
+   "@odata.mediaContentType": "application/octet-stream",
+   "Id": "0a9798ab-9366-4fa3-80e7-eaae981d7dcf",
+   "Name": "S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+   "ContentType": "application/octet-stream",
+   "ContentLength": 68757484,
+   "OriginDate": "2020-11-18T20:24:21.158069Z",
+   "PublicationDate": "2023-04-13T01:50:28.208976Z",
+   "ModificationDate": "2025-11-10T04:55:14.457582Z",
+   "Online": true,
+   "EvictionDate": "9999-12-31T23:59:59.999999Z",
+   "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+   "Checksum": [
+    {
+     "Value": "51a549604e745eaa1ddd0c5be5ab252b",
+     "Algorithm": "MD5",
+     "ChecksumDate": "2025-11-10T04:55:13.976662Z"
+    },
+    {
+     "Value": "3a7aef63252ae99836424187406244d60fc3fcd894e403ec0240a700f1b7419a",
+     "Algorithm": "BLAKE3",
+     "ChecksumDate": "2025-11-10T04:55:14.103664Z"
+    }
+   ],
+   "ContentDate": {
+    "Start": "2020-11-17T15:43:51.752000Z",
+    "End": "2020-11-17T15:46:51.752000Z"
+   },
+   "Footprint": "geography'SRID=4326;POLYGON ((107.669 -25.8525, 107.186 -25.9904, 106.691 -26.1222, 106.207 -26.26, 105.718 -26.3924, 105.237 -26.5329, 104.739 -26.6596, 104.256 -26.791, 103.755 -26.9177, 103.258 -27.0398, 102.768 -27.1667, 102.267 -27.2864, 101.774 -27.4117, 101.271 -27.5235, 100.772 -27.6411, 100.273 -27.755, 99.7738 -27.8666, 99.2733 -27.9844, 98.7649 -28.0916, 98.2594 -28.197, 97.7559 -28.3076, 97.248 -28.4087, 96.7357 -28.5082, 96.2291 -28.613, 95.7214 -28.7057, 95.2153 -28.804, 94.6942 -28.8969, 94.1811 -28.9921, 93.6749 -29.0779, 93.1596 -29.1654, 92.9554 -29.2028, 93.529 -31.8086, 94.1235 -34.4562, 94.7321 -37.1015, 95.3582 -39.7443, 95.5906 -39.7109, 96.1775 -39.6245, 96.7537 -39.5389, 97.3374 -39.4431, 97.917 -39.3436, 98.4932 -39.2524, 99.0677 -39.1463, 99.6442 -39.0468, 100.211 -38.9352, 100.786 -38.8288, 101.358 -38.7191, 101.915 -38.5989, 102.489 -38.4822, 103.055 -38.3624, 103.617 -38.2399, 104.178 -38.1142, 104.723 -37.9832, 105.287 -37.8573, 105.837 -37.7172, 106.396 -37.5816, 106.933 -37.4451, 107.49 -37.3056, 108.038 -37.1661, 108.578 -37.0094, 109.119 -36.8672, 109.663 -36.7167, 110.202 -36.5618, 110.734 -36.4006, 111.269 -36.2442, 111.796 -36.0826, 110.654 -33.532, 109.59 -30.9686, 108.592 -28.3939, 107.669 -25.8525))'",
+   "GeoFootprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       107.669,
+       -25.8525
+      ],
+      [
+       107.186,
+       -25.9904
+      ],
+      [
+       106.691,
+       -26.1222
+      ],
+      [
+       106.207,
+       -26.26
+      ],
+      [
+       105.718,
+       -26.3924
+      ],
+      [
+       105.237,
+       -26.5329
+      ],
+      [
+       104.739,
+       -26.6596
+      ],
+      [
+       104.256,
+       -26.791
+      ],
+      [
+       103.755,
+       -26.9177
+      ],
+      [
+       103.258,
+       -27.0398
+      ],
+      [
+       102.768,
+       -27.1667
+      ],
+      [
+       102.267,
+       -27.2864
+      ],
+      [
+       101.774,
+       -27.4117
+      ],
+      [
+       101.271,
+       -27.5235
+      ],
+      [
+       100.772,
+       -27.6411
+      ],
+      [
+       100.273,
+       -27.755
+      ],
+      [
+       99.7738,
+       -27.8666
+      ],
+      [
+       99.2733,
+       -27.9844
+      ],
+      [
+       98.7649,
+       -28.0916
+      ],
+      [
+       98.2594,
+       -28.197
+      ],
+      [
+       97.7559,
+       -28.3076
+      ],
+      [
+       97.248,
+       -28.4087
+      ],
+      [
+       96.7357,
+       -28.5082
+      ],
+      [
+       96.2291,
+       -28.613
+      ],
+      [
+       95.7214,
+       -28.7057
+      ],
+      [
+       95.2153,
+       -28.804
+      ],
+      [
+       94.6942,
+       -28.8969
+      ],
+      [
+       94.1811,
+       -28.9921
+      ],
+      [
+       93.6749,
+       -29.0779
+      ],
+      [
+       93.1596,
+       -29.1654
+      ],
+      [
+       92.9554,
+       -29.2028
+      ],
+      [
+       93.529,
+       -31.8086
+      ],
+      [
+       94.1235,
+       -34.4562
+      ],
+      [
+       94.7321,
+       -37.1015
+      ],
+      [
+       95.3582,
+       -39.7443
+      ],
+      [
+       95.5906,
+       -39.7109
+      ],
+      [
+       96.1775,
+       -39.6245
+      ],
+      [
+       96.7537,
+       -39.5389
+      ],
+      [
+       97.3374,
+       -39.4431
+      ],
+      [
+       97.917,
+       -39.3436
+      ],
+      [
+       98.4932,
+       -39.2524
+      ],
+      [
+       99.0677,
+       -39.1463
+      ],
+      [
+       99.6442,
+       -39.0468
+      ],
+      [
+       100.211,
+       -38.9352
+      ],
+      [
+       100.786,
+       -38.8288
+      ],
+      [
+       101.358,
+       -38.7191
+      ],
+      [
+       101.915,
+       -38.5989
+      ],
+      [
+       102.489,
+       -38.4822
+      ],
+      [
+       103.055,
+       -38.3624
+      ],
+      [
+       103.617,
+       -38.2399
+      ],
+      [
+       104.178,
+       -38.1142
+      ],
+      [
+       104.723,
+       -37.9832
+      ],
+      [
+       105.287,
+       -37.8573
+      ],
+      [
+       105.837,
+       -37.7172
+      ],
+      [
+       106.396,
+       -37.5816
+      ],
+      [
+       106.933,
+       -37.4451
+      ],
+      [
+       107.49,
+       -37.3056
+      ],
+      [
+       108.038,
+       -37.1661
+      ],
+      [
+       108.578,
+       -37.0094
+      ],
+      [
+       109.119,
+       -36.8672
+      ],
+      [
+       109.663,
+       -36.7167
+      ],
+      [
+       110.202,
+       -36.5618
+      ],
+      [
+       110.734,
+       -36.4006
+      ],
+      [
+       111.269,
+       -36.2442
+      ],
+      [
+       111.796,
+       -36.0826
+      ],
+      [
+       110.654,
+       -33.532
+      ],
+      [
+       109.59,
+       -30.9686
+      ],
+      [
+       108.592,
+       -28.3939
+      ],
+      [
+       107.669,
+       -25.8525
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "s5p_full_first": {
+  "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=contains(Name,'S5P_OFFL_L2__NO2')&$top=1",
+  "status": 200,
+  "keys": [
+   "@odata.mediaContentType",
+   "Id",
+   "Name",
+   "ContentType",
+   "ContentLength",
+   "OriginDate",
+   "PublicationDate",
+   "ModificationDate",
+   "Online",
+   "EvictionDate",
+   "S3Path",
+   "Checksum",
+   "ContentDate",
+   "Footprint",
+   "GeoFootprint"
+  ],
+  "checksum": [
+   {
+    "Value": "6cf4d3cbf6dd20bf3783a95bdebb7080",
+    "Algorithm": "MD5",
+    "ChecksumDate": "2026-02-27T19:44:45.829558Z"
+   },
+   {
+    "Value": "035f7eadfabe3a72c5ac9ab1b28cdba645e057d4208457c0d610fb25da597625",
+    "Algorithm": "BLAKE3",
+    "ChecksumDate": "2026-02-27T19:44:46.600732Z"
+   }
+  ]
+ },
+ "sen3_children": {
+  "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes",
+  "status": 200,
+  "body": {
+   "result": [
+    {
+     "Id": "cartesian_in.nc",
+     "Name": "cartesian_in.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(cartesian_in.nc)/Nodes"
+     },
+     "ContentLength": 4722336,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "quicklook.jpg",
+     "Name": "quicklook.jpg",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(quicklook.jpg)/Nodes"
+     },
+     "ContentLength": 8657,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "FRP_in.nc",
+     "Name": "FRP_in.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(FRP_in.nc)/Nodes"
+     },
+     "ContentLength": 208677,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "cartesian_tx.nc",
+     "Name": "cartesian_tx.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(cartesian_tx.nc)/Nodes"
+     },
+     "ContentLength": 41865,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "flags_fn.nc",
+     "Name": "flags_fn.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(flags_fn.nc)/Nodes"
+     },
+     "ContentLength": 1135139,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "geodetic_in.nc",
+     "Name": "geodetic_in.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(geodetic_in.nc)/Nodes"
+     },
+     "ContentLength": 7462714,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "geodetic_tx.nc",
+     "Name": "geodetic_tx.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(geodetic_tx.nc)/Nodes"
+     },
+     "ContentLength": 1680569,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "indices_in.nc",
+     "Name": "indices_in.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(indices_in.nc)/Nodes"
+     },
+     "ContentLength": 915410,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "xfdumanifest.xml",
+     "Name": "xfdumanifest.xml",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(xfdumanifest.xml)/Nodes"
+     },
+     "ContentLength": 130926,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "geodetic_fn.nc",
+     "Name": "geodetic_fn.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(geodetic_fn.nc)/Nodes"
+     },
+     "ContentLength": 7494315,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "geometry_tn.nc",
+     "Name": "geometry_tn.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(geometry_tn.nc)/Nodes"
+     },
+     "ContentLength": 3418475,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "cartesian_fn.nc",
+     "Name": "cartesian_fn.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(cartesian_fn.nc)/Nodes"
+     },
+     "ContentLength": 4771574,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "flags_in.nc",
+     "Name": "flags_in.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(flags_in.nc)/Nodes"
+     },
+     "ContentLength": 1576640,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "indices_fn.nc",
+     "Name": "indices_fn.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(indices_fn.nc)/Nodes"
+     },
+     "ContentLength": 952078,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "met_tx.nc",
+     "Name": "met_tx.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(met_tx.nc)/Nodes"
+     },
+     "ContentLength": 34168222,
+     "ChildrenNumber": 0
+    },
+    {
+     "Id": "time_in.nc",
+     "Name": "time_in.nc",
+     "Nodes": {
+      "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(time_in.nc)/Nodes"
+     },
+     "ContentLength": 64489,
+     "ChildrenNumber": 0
+    }
+   ]
+  }
+ }
+}

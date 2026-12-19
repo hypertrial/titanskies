@@ -1,0 +1,81 @@
+0/672 OR_ABI-L2-RRQPEF-M6_G19_s20250150000194_e20250150009502_c20250150009588.nc
+100/672 OR_ABI-L2-RRQPEF-M6_G19_s20251050600205_e20251050609513_c20251050610000.nc
+200/672 OR_ABI-L2-RRQPEF-M6_G19_s20251961200211_e20251961209520_c20251961210002.nc
+300/672 OR_ABI-L2-RRQPEF-M6_G19_s20252881800204_e20252881809512_c20252881809595.nc
+400/672 OR_ABI-L2-RRQPEF-M6_G19_s20260410300209_e20260410309518_c20260410310003.nc
+500/672 OR_ABI-L2-RRQPEF-M6_G19_s20261300900217_e20261300909525_c20261300910004.nc
+600/672 OR_ABI-L2-RRQPEF-M6_G19_s20262221500211_e20262221509520_c20262221509586.nc
+{
+  "files_processed": 672,
+  "mean_class_counts_all_files": {
+    "pos_only": 144,
+    "all_only": 528
+  },
+  "early_positive_era_pos_only_files": {
+    "n_files": 144,
+    "ratio_mean": {
+      "n": 144,
+      "min": 30.449048120343658,
+      "p10": 37.49801369888579,
+      "median": 54.82632029404638,
+      "p90": 70.710941431,
+      "max": 86.57153591952796
+    },
+    "ratio_std": {
+      "n": 144,
+      "min": 4.628232816571421,
+      "p10": 5.072675917355336,
+      "median": 6.160421258327626,
+      "p90": 7.1733142558580685,
+      "max": 7.717589531935827
+    },
+    "f_pos": {
+      "n": 144,
+      "min": 0.011551140792159952,
+      "p10": 0.014142082993022106,
+      "median": 0.018239416403731917,
+      "p90": 0.02666809057893933,
+      "max": 0.03284174914262356
+    },
+    "mean_class_counts": {
+      "pos_only": 144
+    },
+    "std_class_pop_counts": {
+      "pos_only": 144
+    },
+    "std_class_any_counts": {
+      "pos_only": 144
+    },
+    "min_class_counts": {
+      "both": 123,
+      "pos_only": 14,
+      "all_only": 7
+    }
+  },
+  "step_may_to_jun": {
+    "consistent_all_may": 0.13029941170142903,
+    "consistent_all_jun": 0.11863223789984834,
+    "consistent_step_jun_minus_may": -0.011667173801580694,
+    "naive_stored_may": 6.4014168628842425,
+    "naive_stored_jun": 0.1186321936406434,
+    "naive_step_jun_minus_may": -6.282784669243599,
+    "artificial_component_of_step": -6.271117495442018,
+    "definition_effect_may_pos_minus_all": 6.271083416430282,
+    "definition_effect_june_counterfactual_pos_minus_all": 6.244320557179142,
+    "naive_step_pct_of_consistent_may": -4821.805860213791,
+    "consistent_step_pct_of_consistent_may": -8.954126230681005,
+    "artificial_pct_of_consistent_may": -4812.85173398311
+  },
+  "annual_2025_sampled_files_only": {
+    "n_files": 368,
+    "n_pos_only_files": 144,
+    "pooled_all_good_mean": 0.14545734114338596,
+    "pooled_all_good_n": 7458302277,
+    "pooled_positive_only_mean": 7.215264892716402,
+    "naive_decoded_definition_switch_mean": 0.2360360111462611,
+    "naive_stored_literal_mean": 0.23602534127414163,
+    "naive_stored_bias_pct_vs_all": 62.26430334752055,
+    "naive_decoded_bias_pct_vs_all": 62.27163874361374,
+    "note": "672 local files are the 10th+15th-day audit frames, not a continuous archive; 'annual' = pooled over sampled 2025 files only."
+  }
+}

@@ -1,0 +1,4599 @@
+[
+ {
+  "product": "ACHT",
+  "prefix": "ABI-L2-ACHTM",
+  "era": "boundary_pair_before",
+  "key": "ABI-L2-ACHTM/2025/141/17/OR_ABI-L2-ACHTM2-M6_G19_s20251411700552_e20251411701009_c20251411701436.nc",
+  "size": 271579,
+  "etag_listing": "\"ac8d7a9835af09a25df46a92e0adc51b\"",
+  "etag": "\"ac8d7a9835af09a25df46a92e0adc51b\"",
+  "method": "range_pixels_8k_acht_reread",
+  "s_time": "2025-05-21 17:00:55",
+  "spatial_resolution": "2.0km at nadir",
+  "ok": true,
+  "globals": {
+   "naming_authority": "gov.nesdis.noaa",
+   "Conventions": "CF-1.7",
+   "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+   "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+   "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+   "project": "GOES",
+   "production_site": "NSOF",
+   "production_environment": "OE",
+   "spatial_resolution": "2.0km at nadir",
+   "orbital_slot": "GOES-East",
+   "platform_ID": "G19",
+   "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+   "scene_id": "Mesoscale",
+   "instrument_ID": "FM4",
+   "dataset_name": "OR_ABI-L2-ACHTM2-M6_G19_s20251411700552_e20251411701009_c20251411701436.nc",
+   "iso_series_metadata_id": "8c98eff0-afda-11e1-afa6-0800200c9a66",
+   "title": "ABI L2 Cloud Top Temperature",
+   "summary": "The Cloud Top Temperature product consists of the temperature at the top of clouds. The product is derived using a physical retrieval composed of a radiative transfer model that calculates clear sky radiances, which is then used to compute the air temperature at cloud top. Product data is generated both day and night.",
+   "keywords": "ATMOSPHERE > CLOUDS > CLOUD TOP TEMPERATURE",
+   "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+   "license": "Unclassified data.  Access is restricted to approved users only.",
+   "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+   "cdm_data_type": "Image",
+   "date_created": "2025-05-21T17:01:43.6Z",
+   "time_coverage_start": "2025-05-21T17:00:55.2Z",
+   "time_coverage_end": "2025-05-21T17:01:00.9Z",
+   "timeline_id": "ABI Mode 6",
+   "production_data_source": "Realtime",
+   "id": "95f00559-65dd-4d86-b311-c38c8f0f52ce"
+  },
+  "dynamic_container_info": null,
+  "datasets": [
+   {
+    "name": "DQF",
+    "shape": [
+     500,
+     500
+    ],
+    "dtype": "uint8",
+    "attrs": {
+     "_FillValue": 255,
+     "_Netcdf4Dimid": 0,
+     "long_name": "ABI L2+ Cloud Top Temperature data quality flags",
+     "standard_name": "status_flag",
+     "valid_range": [
+      0,
+      3
+     ],
+     "units": "1",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y x",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: point solar_zenith_angle: point t: point area: point",
+     "flag_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "flag_meanings": "good_quality_qf marginal_quality_qf retrieval_attempted_qf bad_quality_qf opaque_retrieval_qf",
+     "number_of_qf_values": 5,
+     "percent_good_quality_qf": 0.4523639976978302,
+     "percent_marginal_quality_qf": 0.004147999919950962,
+     "percent_retrieval_attempted_qf": 0.00018400000408291817,
+     "percent_bad_quality_qf": 0.5433040261268616,
+     "percent_opaque_retrieval_qf": 0.0
+    }
+   },
+   {
+    "name": "TEMP",
+    "shape": [
+     500,
+     500
+    ],
+    "dtype": "uint16",
+    "attrs": {
+     "_FillValue": 65535,
+     "_Netcdf4Dimid": 0,
+     "long_name": "ABI L2+ Cloud Top Temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "valid_range": [
+      0,
+      65530
+     ],
+     "scale_factor": 0.0024416300002485514,
+     "add_offset": 180.0,
+     "units": "K",
+     "resolution": "y: 0.000056 rad x: 0.000056 rad",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y x",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+     "ancillary_variables": "DQF"
+    }
+   },
+   {
+    "name": "algorithm_dynamic_input_data_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for filenames of dynamic algorithm input data",
+     "input_ABI_L2_brightness_temperature_band_11_2km_data": "OR_ABI-L2-CMIPM2-M6C11_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPM2-M6C13_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPM2-M6C14_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPM2-M6C15_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_16_2km_data": "OR_ABI-L2-CMIPM2-M6C16_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPM2-M6C07_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_9_2km_data": "OR_ABI-L2-CMIPM2-M6C09_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L1b_radiance_band_11_2km_data": "OR_ABI-L2-RadM2-M6C11_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L1b_radiance_band_13_2km_data": "OR_ABI-L2-RadM2-M6C13_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L1b_radiance_band_14_2km_data": "OR_ABI-L2-RadM2-M6C14_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L1b_radiance_band_15_2km_data": "OR_ABI-L2-RadM2-M6C15_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L1b_radiance_band_16_2km_data": "OR_ABI-L2-RadM2-M6C16_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L1b_radiance_band_7_2km_data": "OR_ABI-L2-RadM2-M6C07_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L1b_radiance_band_9_2km_data": "OR_ABI-L2-RadM2-M6C09_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_dynamic_ancillary_NWP_pressure_profile_data": "null",
+     "input_dynamic_ancillary_global_snow_mask_data": "null",
+     "input_dynamic_ancillary_NWP_geopotential_height_profile_data": "null",
+     "input_dynamic_ancillary_NWP_surface_air_temperature_data": "null",
+     "input_dynamic_ancillary_NWP_surface_geopotential_height_data": "null",
+     "input_dynamic_ancillary_NWP_surface_level_index_data": "null",
+     "input_dynamic_ancillary_NWP_surface_pressure_data": "null",
+     "input_dynamic_ancillary_NWP_two_km_surface_temperature_data": "null",
+     "input_dynamic_ancillary_NWP_temperature_profile_data": "null",
+     "input_dynamic_ancillary_NWP_tropopause_geopotential_height_data": "null",
+     "input_dynamic_ancillary_NWP_tropopause_level_index_data": "null",
+     "input_dynamic_ancillary_NWP_tropopause_pressure_data": "null",
+     "input_dynamic_ancillary_NWP_tropopause_temperature_data": "null",
+     "input_ABI_L2_auxiliary_cosine_local_zenith_angle_data": "null",
+     "input_ABI_L2_auxiliary_local_azimuth_angle_data": "null",
+     "input_ABI_L2_auxiliary_local_zenith_angle_data": "null",
+     "input_ABI_L2_auxiliary_solar_azimuth_angle_data": "OR_I_ABI-L2-AUXM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_cloud_phase_uncertainties_data": "OR_I_ABI-L2-ACMM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_probability_data": "OR_ABI-L2-ACMM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_intermediate_product_4_level_cloud_mask_data": "OR_ABI-L2-ACMM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_ice_cloud_probabilities_data": "OR_I_ABI-L2-ACMM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_type_data": "OR_I_ABI-L2-ACTPTYPEM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_altitude_data": "OR_I_ABI-L2-EOCHM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_pressure_data": "OR_I_ABI-L2-EOCHM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_temperature_data": "OR_I_ABI-L2-EOCHM2-M6_G19_s20251411700552_e20251411701009_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_11_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_13_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_14_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_15_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_16_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_7_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_9_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_11_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_13_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_14_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_15_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_16_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_7_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_9_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_11_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_13_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_14_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_15_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_16_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_7_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_9_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_11_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_13_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_14_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_15_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_16_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_7_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_9_profile_data": "null"
+    },
+    "container_text": -2147483647
+   },
+   {
+    "name": "algorithm_product_version_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for algorithm package filename and product version",
+     "algorithm_version": "OR_ABI-L2-ALG-ACH_v02r00.zip",
+     "product_version": "v02r00"
+    },
+    "container_text": -2147483647
+   },
+   {
+    "name": "band",
+    "shape": [
+     1
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         1"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "cloud_pixels",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "number of cloudy or probably cloudy pixels",
+     "_FillValue": -1,
+     "units": "count",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: based on temporally coincident intermediate 4-level cloud mask produced by clear sky mask algorithm) where cloud"
+    },
+    "value": 143556
+   },
+   {
+    "name": "geospatial_lat_lon_extent",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "geospatial latitude and longitude references",
+     "geospatial_westbound_longitude": -95.22870635986328,
+     "geospatial_northbound_latitude": 44.29443359375,
+     "geospatial_eastbound_longitude": -80.18829345703125,
+     "geospatial_southbound_latitude": 30.901350021362305,
+     "geospatial_lat_center": 37.061431884765625,
+     "geospatial_lon_center": -86.61126708984375,
+     "geospatial_lat_nadir": 0.0,
+     "geospatial_lon_nadir": -75.0,
+     "geospatial_lat_units": "degrees_north",
+     "geospatial_lon_units": "degrees_east"
+    },
+    "value": 9.969209968386869e+36
+   },
+   {
+    "name": "goes_imager_projection",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "GOES-R ABI fixed grid projection",
+     "grid_mapping_name": "geostationary",
+     "perspective_point_height": 35786023.0,
+     "semi_major_axis": 6378137.0,
+     "semi_minor_axis": 6356752.31414,
+     "inverse_flattening": 298.2572221,
+     "latitude_of_projection_origin": 0.0,
+     "longitude_of_projection_origin": -75.0,
+     "sweep_angle_axis": "x"
+    },
+    "value": -2147483647
+   },
+   {
+    "name": "granule_level_quality_flag",
+    "shape": [],
+    "dtype": "int64",
+    "attrs": {
+     "long_name": "Cloud Height Granule Level Degradation Quality Flag",
+     "flag_masks": [
+      0,
+      1,
+      63
+     ],
+     "flag_meanings": "valid_channels channel_missing algorithm_failure",
+     "_FillValue": -999,
+     "valid_range": [
+      0,
+      63
+     ],
+     "units": "1"
+    },
+    "value": 0
+   },
+   {
+    "name": "local_zenith_angle",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality cloud top temperature, pressure and height data production",
+     "standard_name": "platform_zenith_angle",
+     "units": "degree",
+     "bounds": "local_zenith_angle_bounds"
+    },
+    "value": 70.0
+   },
+   {
+    "name": "local_zenith_angle_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "local zenith angle degree range where good quality cloud top temperature, pressure and height data is produced"
+    },
+    "value": [
+     0.0,
+     70.0
+    ]
+   },
+   {
+    "name": "maximum_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "maximum cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 307.9571533203125
+   },
+   {
+    "name": "mean_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "mean cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 267.5688171386719
+   },
+   {
+    "name": "minimum_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "minimum cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 190.9490966796875
+   },
+   {
+    "name": "nominal_satellite_height",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+     "standard_name": "height_above_reference_ellipsoid",
+     "_FillValue": -999.0,
+     "units": "km"
+    },
+    "value": 35786.0234375
+   },
+   {
+    "name": "nominal_satellite_subpoint_lat",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "nominal satellite subpoint latitude (platform latitude)",
+     "standard_name": "latitude",
+     "_FillValue": -999.0,
+     "units": "degrees_north"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "nominal_satellite_subpoint_lon",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "nominal satellite subpoint longitude (platform longitude)",
+     "standard_name": "longitude",
+     "_FillValue": -999.0,
+     "units": "degrees_east"
+    },
+    "value": -75.19999694824219
+   },
+   {
+    "name": "number_of_LZA_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_SZA_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       0
+      ],
+      [
+       "<HDF5 object reference>",
+       0
+      ]
+     ]
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_time_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "outlier_pixels",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "number of cloud top temperature pixels whose value is outside valid measurement range",
+     "_FillValue": -1,
+     "units": "count",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where cloud"
+    },
+    "value": 21
+   },
+   {
+    "name": "percent_uncorrectable_GRB_errors",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "percent data lost due to uncorrectable GRB errors",
+     "_FillValue": -999.0,
+     "valid_range": [
+      0.0,
+      1.0
+     ],
+     "units": "percent",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "percent_uncorrectable_L0_errors",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "percent data lost due to uncorrectable L0 errors",
+     "_FillValue": -999.0,
+     "valid_range": [
+      0.0,
+      1.0
+     ],
+     "units": "percent",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "processing_parm_version_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for processing parameter filenames",
+     "L2_processing_parm_version": "OR_ABI-L2-PARM-ACH_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip, OR_ANC-L2-PARM-TARP_v01r00.zip"
+    },
+    "container_text": -2147483647
+   },
+   {
+    "name": "solar_zenith_angle",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality cloud top temperature, pressure and height data production",
+     "standard_name": "solar_zenith_angle",
+     "units": "degree",
+     "bounds": "solar_zenith_angle_bounds"
+    },
+    "value": 180.0
+   },
+   {
+    "name": "solar_zenith_angle_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "solar zenith angle degree range where good quality cloud top temperature, pressure and height data is produced"
+    },
+    "value": [
+     0.0,
+     180.0
+    ]
+   },
+   {
+    "name": "std_dev_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "standard deviation of cloud top temperature values",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 16.794279098510742
+   },
+   {
+    "name": "t",
+    "shape": [],
+    "dtype": "float64",
+    "attrs": {
+     "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+     "standard_name": "time",
+     "units": "seconds since 2000-01-01 12:00:00",
+     "axis": "T",
+     "bounds": "time_bounds"
+    },
+    "value": 801118858.088683
+   },
+   {
+    "name": "time_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float64",
+    "attrs": {
+     "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)"
+    },
+    "value": [
+     801118855.217146,
+     801118860.960219
+    ]
+   },
+   {
+    "name": "x",
+    "shape": [
+     500
+    ],
+    "dtype": "int16",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "x",
+     "_Netcdf4Dimid": 1,
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       1
+      ],
+      [
+       "<HDF5 object reference>",
+       1
+      ]
+     ],
+     "scale_factor": 5.6000000768108293e-05,
+     "add_offset": -0.041439998894929886,
+     "units": "rad",
+     "axis": "X",
+     "long_name": "GOES fixed grid projection x-coordinate",
+     "standard_name": "projection_x_coordinate"
+    }
+   },
+   {
+    "name": "x_image",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+     "standard_name": "projection_x_coordinate",
+     "units": "rad",
+     "axis": "X"
+    },
+    "value": -0.02744000032544136
+   },
+   {
+    "name": "x_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+     "units": "rad"
+    },
+    "value": [
+     -0.041439998894929886,
+     -0.013439999893307686
+    ]
+   },
+   {
+    "name": "y",
+    "shape": [
+     500
+    ],
+    "dtype": "int16",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "y",
+     "_Netcdf4Dimid": 0,
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       0
+      ],
+      [
+       "<HDF5 object reference>",
+       0
+      ]
+     ],
+     "scale_factor": -5.6000000768108293e-05,
+     "add_offset": 0.11648000031709671,
+     "units": "rad",
+     "axis": "Y",
+     "long_name": "GOES fixed grid projection y-coordinate",
+     "standard_name": "projection_y_coordinate"
+    }
+   },
+   {
+    "name": "y_image",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+     "standard_name": "projection_y_coordinate",
+     "units": "rad",
+     "axis": "Y"
+    },
+    "value": 0.10248000174760818
+   },
+   {
+    "name": "y_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+     "units": "rad"
+    },
+    "value": [
+     0.11648000031709671,
+     0.08848000317811966
+    ]
+   }
+  ],
+  "percent_tests": [
+   {
+    "dataset": "DQF",
+    "shape": [
+     500,
+     500
+    ],
+    "fill": 255,
+    "total": 250000,
+    "produced": 250000,
+    "histogram": {
+     "0": 113091,
+     "1": 1037,
+     "2": 46,
+     "3": 135826
+    },
+    "tests": [
+     {
+      "meaning": "good_quality_qf",
+      "flag_value": 0,
+      "attr": "percent_good_quality_qf",
+      "stored": 0.4523639976978302,
+      "count": 113091,
+      "candidates": {
+       "total_grid_points": {
+        "count": 113091,
+        "denominator": 250000,
+        "fraction_count/den": "113091/250000",
+        "float64": 0.452364,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 2.3021697881375758e-09,
+        "frac100_ulp32": 55399890
+       },
+       "produced_nonfill": {
+        "count": 113091,
+        "denominator": 250000,
+        "fraction_count/den": "113091/250000",
+        "float64": 0.452364,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 2.3021697881375758e-09,
+        "frac100_ulp32": 55399890
+       }
+      }
+     },
+     {
+      "meaning": "marginal_quality_qf",
+      "flag_value": 1,
+      "attr": "percent_marginal_quality_qf",
+      "stored": 0.004147999919950962,
+      "count": 1037,
+      "candidates": {
+       "total_grid_points": {
+        "count": 1037,
+        "denominator": 250000,
+        "fraction_count/den": "1037/250000",
+        "float64": 0.004148,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 8.004903771091643e-11,
+        "frac100_ulp32": 55342264
+       },
+       "produced_nonfill": {
+        "count": 1037,
+        "denominator": 250000,
+        "fraction_count/den": "1037/250000",
+        "float64": 0.004148,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 8.004903771091643e-11,
+        "frac100_ulp32": 55342264
+       }
+      }
+     },
+     {
+      "meaning": "retrieval_attempted_qf",
+      "flag_value": 2,
+      "attr": "percent_retrieval_attempted_qf",
+      "stored": 0.00018400000408291817,
+      "count": 46,
+      "candidates": {
+       "total_grid_points": {
+        "count": 46,
+        "denominator": 250000,
+        "fraction_count/den": "23/125000",
+        "float64": 0.000184,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -4.082918166970276e-12,
+        "frac100_ulp32": 55954297
+       },
+       "produced_nonfill": {
+        "count": 46,
+        "denominator": 250000,
+        "fraction_count/den": "23/125000",
+        "float64": 0.000184,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -4.082918166970276e-12,
+        "frac100_ulp32": 55954297
+       }
+      }
+     },
+     {
+      "meaning": "bad_quality_qf",
+      "flag_value": 3,
+      "attr": "percent_bad_quality_qf",
+      "stored": 0.5433040261268616,
+      "count": 135826,
+      "candidates": {
+       "total_grid_points": {
+        "count": 135826,
+        "denominator": 250000,
+        "fraction_count/den": "67913/125000",
+        "float64": 0.543304,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -2.6126861563113835e-08,
+        "frac100_ulp32": 55458907
+       },
+       "produced_nonfill": {
+        "count": 135826,
+        "denominator": 250000,
+        "fraction_count/den": "67913/125000",
+        "float64": 0.543304,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -2.6126861563113835e-08,
+        "frac100_ulp32": 55458907
+       }
+      }
+     },
+     {
+      "meaning": "opaque_retrieval_qf",
+      "flag_value": 4,
+      "attr": "percent_opaque_retrieval_qf",
+      "stored": 0.0,
+      "count": 0,
+      "candidates": {
+       "total_grid_points": {
+        "count": 0,
+        "denominator": 250000,
+        "fraction_count/den": "0/1",
+        "float64": 0.0,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 0.0,
+        "frac100_ulp32": 0
+       },
+       "produced_nonfill": {
+        "count": 0,
+        "denominator": 250000,
+        "fraction_count/den": "0/1",
+        "float64": 0.0,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 0.0,
+        "frac100_ulp32": 0
+       }
+      }
+     }
+    ],
+    "unmapped_percent_attrs": {}
+   }
+  ],
+  "scalars": {
+   "band": 0.0,
+   "cloud_pixels": 143556,
+   "geospatial_lat_lon_extent": 9.969209968386869e+36,
+   "goes_imager_projection": -2147483647,
+   "granule_level_quality_flag": 0,
+   "local_zenith_angle": 70.0,
+   "maximum_cloud_top_temperature": 307.9571533203125,
+   "mean_cloud_top_temperature": 267.5688171386719,
+   "minimum_cloud_top_temperature": 190.9490966796875,
+   "nominal_satellite_height": 35786.0234375,
+   "nominal_satellite_subpoint_lat": 0.0,
+   "nominal_satellite_subpoint_lon": -75.19999694824219,
+   "outlier_pixels": 21,
+   "percent_uncorrectable_GRB_errors": 0.0,
+   "percent_uncorrectable_L0_errors": 0.0,
+   "solar_zenith_angle": 180.0,
+   "std_dev_cloud_top_temperature": 16.794279098510742,
+   "t": 801118858.088683,
+   "x_image": -0.02744000032544136,
+   "y_image": 0.10248000174760818
+  },
+  "envelope": [
+   {
+    "grid": "TEMP",
+    "dqF": "DQF",
+    "scale_factor": 0.0024416300002485514,
+    "add_offset": 180.0,
+    "fill": 65535,
+    "valid_range_packed": [
+     0,
+     65530
+    ],
+    "cell_methods": "local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+    "units": "K",
+    "dqf_histogram": {
+     "0": 113091,
+     "1": 1037,
+     "2": 46,
+     "3": 135826
+    },
+    "populations": {
+     "produced_valid_any_dqf": {
+      "n": 114128,
+      "min": 184.0433392804116,
+      "max": 307.9560617930256,
+      "mean": 267.13021074715755,
+      "std_pop_ddof0": 17.38198759394697,
+      "std_samp_ddof1": 17.3820637457319,
+      "exact_fraction_minmax": [
+       "98807515407/536870912",
+       "661330607003/2147483648"
+      ],
+      "packed_min": 1656,
+      "packed_max": 52406,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 190.9490966796875,
+        "recomputed": 184.0433392804116,
+        "diff": -6.905757399275899,
+        "ulp32": 452576
+       },
+       "max": {
+        "stored": 307.9571533203125,
+        "recomputed": 307.9560617930256,
+        "diff": -0.0010915272869169712,
+        "ulp32": 36
+       },
+       "mean": {
+        "stored": 267.5688171386719,
+        "recomputed": 267.13021074715755,
+        "diff": -0.4386063915143268,
+        "ulp32": 14372
+       },
+       "std": {
+        "stored": 16.794279098510742,
+        "recomputed": 17.38198759394697,
+        "diff": 0.5877084954362282,
+        "ulp32": 308129
+       },
+       "std_samp": {
+        "stored": 16.794279098510742,
+        "recomputed": 17.3820637457319,
+        "diff": 0.5877846472211594,
+        "ulp32": 308168
+       }
+      }
+     },
+     "good_only": {
+      "n": 113091,
+      "min": 190.9482689211145,
+      "max": 307.9560617930256,
+      "mean": 267.56881681280134,
+      "std_pop_ddof0": 16.79427966658221,
+      "std_samp_ddof1": 16.794353918251417,
+      "exact_fraction_minmax": [
+       "205029142561/1073741824",
+       "661330607003/2147483648"
+      ],
+      "packed_min": 4484,
+      "packed_max": 52406,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 190.9490966796875,
+        "recomputed": 190.9482689211145,
+        "diff": -0.0008277585729956627,
+        "ulp32": 54
+       },
+       "max": {
+        "stored": 307.9571533203125,
+        "recomputed": 307.9560617930256,
+        "diff": -0.0010915272869169712,
+        "ulp32": 36
+       },
+       "mean": {
+        "stored": 267.5688171386719,
+        "recomputed": 267.56881681280134,
+        "diff": -3.2587053055976867e-07,
+        "ulp32": 0
+       },
+       "std": {
+        "stored": 16.794279098510742,
+        "recomputed": 16.79427966658221,
+        "diff": 5.680714671996157e-07,
+        "ulp32": 0
+       },
+       "std_samp": {
+        "stored": 16.794279098510742,
+        "recomputed": 16.794353918251417,
+        "diff": 7.481974067502506e-05,
+        "ulp32": 39
+       }
+      }
+     },
+     "good_or_next": {
+      "n": 114128,
+      "min": 184.0433392804116,
+      "max": 307.9560617930256,
+      "mean": 267.13021074715755,
+      "std_pop_ddof0": 17.38198759394697,
+      "std_samp_ddof1": 17.3820637457319,
+      "exact_fraction_minmax": [
+       "98807515407/536870912",
+       "661330607003/2147483648"
+      ],
+      "packed_min": 1656,
+      "packed_max": 52406,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 190.9490966796875,
+        "recomputed": 184.0433392804116,
+        "diff": -6.905757399275899,
+        "ulp32": 452576
+       },
+       "max": {
+        "stored": 307.9571533203125,
+        "recomputed": 307.9560617930256,
+        "diff": -0.0010915272869169712,
+        "ulp32": 36
+       },
+       "mean": {
+        "stored": 267.5688171386719,
+        "recomputed": 267.13021074715755,
+        "diff": -0.4386063915143268,
+        "ulp32": 14372
+       },
+       "std": {
+        "stored": 16.794279098510742,
+        "recomputed": 17.38198759394697,
+        "diff": 0.5877084954362282,
+        "ulp32": 308129
+       },
+       "std_samp": {
+        "stored": 16.794279098510742,
+        "recomputed": 17.3820637457319,
+        "diff": 0.5877846472211594,
+        "ulp32": 308168
+       }
+      }
+     },
+     "good_or_next_two": {
+      "n": 114128,
+      "min": 184.0433392804116,
+      "max": 307.9560617930256,
+      "mean": 267.13021074715755,
+      "std_pop_ddof0": 17.38198759394697,
+      "std_samp_ddof1": 17.3820637457319,
+      "exact_fraction_minmax": [
+       "98807515407/536870912",
+       "661330607003/2147483648"
+      ],
+      "packed_min": 1656,
+      "packed_max": 52406,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 190.9490966796875,
+        "recomputed": 184.0433392804116,
+        "diff": -6.905757399275899,
+        "ulp32": 452576
+       },
+       "max": {
+        "stored": 307.9571533203125,
+        "recomputed": 307.9560617930256,
+        "diff": -0.0010915272869169712,
+        "ulp32": 36
+       },
+       "mean": {
+        "stored": 267.5688171386719,
+        "recomputed": 267.13021074715755,
+        "diff": -0.4386063915143268,
+        "ulp32": 14372
+       },
+       "std": {
+        "stored": 16.794279098510742,
+        "recomputed": 17.38198759394697,
+        "diff": 0.5877084954362282,
+        "ulp32": 308129
+       },
+       "std_samp": {
+        "stored": 16.794279098510742,
+        "recomputed": 17.3820637457319,
+        "diff": 0.5877846472211594,
+        "ulp32": 308168
+       }
+      }
+     },
+     "dqf_nonfill_valid": {
+      "n": 114128,
+      "min": 184.0433392804116,
+      "max": 307.9560617930256,
+      "mean": 267.13021074715755,
+      "std_pop_ddof0": 17.38198759394697,
+      "std_samp_ddof1": 17.3820637457319,
+      "exact_fraction_minmax": [
+       "98807515407/536870912",
+       "661330607003/2147483648"
+      ],
+      "packed_min": 1656,
+      "packed_max": 52406,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 190.9490966796875,
+        "recomputed": 184.0433392804116,
+        "diff": -6.905757399275899,
+        "ulp32": 452576
+       },
+       "max": {
+        "stored": 307.9571533203125,
+        "recomputed": 307.9560617930256,
+        "diff": -0.0010915272869169712,
+        "ulp32": 36
+       },
+       "mean": {
+        "stored": 267.5688171386719,
+        "recomputed": 267.13021074715755,
+        "diff": -0.4386063915143268,
+        "ulp32": 14372
+       },
+       "std": {
+        "stored": 16.794279098510742,
+        "recomputed": 17.38198759394697,
+        "diff": 0.5877084954362282,
+        "ulp32": 308129
+       },
+       "std_samp": {
+        "stored": 16.794279098510742,
+        "recomputed": 17.3820637457319,
+        "diff": 0.5877846472211594,
+        "ulp32": 308168
+       }
+      }
+     }
+    },
+    "scalar_names": {
+     "min": "minimum_cloud_top_temperature",
+     "max": "maximum_cloud_top_temperature",
+     "mean": "mean_cloud_top_temperature",
+     "std": "std_dev_cloud_top_temperature"
+    }
+   }
+  ],
+  "sha256": "f733a77f67932f0c8566d9db8fba4d3e9ab4aad40a91493996298e43865929ff",
+  "bytes_fetched_range": 271579,
+  "range_requests": 34
+ },
+ {
+  "product": "ACHT",
+  "prefix": "ABI-L2-ACHTM",
+  "era": "boundary_pair_after",
+  "key": "ABI-L2-ACHTM/2025/141/17/OR_ABI-L2-ACHTM1-M6_G19_s20251411754252_e20251411754309_c20251411755053.nc",
+  "size": 431842,
+  "etag_listing": "\"cd860fc2df2e822e45b9f20416d29a36\"",
+  "etag": "\"cd860fc2df2e822e45b9f20416d29a36\"",
+  "method": "range_pixels_8k_acht_reread",
+  "s_time": "2025-05-21 17:54:25",
+  "spatial_resolution": "2.0km at nadir",
+  "ok": true,
+  "globals": {
+   "naming_authority": "gov.nesdis.noaa",
+   "Conventions": "CF-1.7",
+   "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+   "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+   "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+   "project": "GOES",
+   "production_site": "NSOF",
+   "production_environment": "OE",
+   "spatial_resolution": "2.0km at nadir",
+   "orbital_slot": "GOES-East",
+   "platform_ID": "G19",
+   "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+   "scene_id": "Mesoscale",
+   "instrument_ID": "FM4",
+   "dataset_name": "OR_ABI-L2-ACHTM1-M6_G19_s20251411754252_e20251411754309_c20251411755053.nc",
+   "iso_series_metadata_id": "8c98eff0-afda-11e1-afa6-0800200c9a66",
+   "title": "ABI L2 Cloud Top Temperature",
+   "summary": "The Cloud Top Temperature product consists of the temperature at the top of clouds. The product is derived using a physical retrieval composed of a radiative transfer model that calculates clear sky radiances, which is then used to compute the air temperature at cloud top. Product data is generated both day and night.",
+   "keywords": "ATMOSPHERE > CLOUDS > CLOUD TOP TEMPERATURE",
+   "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+   "license": "Unclassified data.  Access is restricted to approved users only.",
+   "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+   "cdm_data_type": "Image",
+   "date_created": "2025-05-21T17:55:05.3Z",
+   "time_coverage_start": "2025-05-21T17:54:25.2Z",
+   "time_coverage_end": "2025-05-21T17:54:30.9Z",
+   "timeline_id": "ABI Mode 6",
+   "production_data_source": "Realtime",
+   "id": "cb145752-37cc-4a32-8d04-8b597cca6dee"
+  },
+  "dynamic_container_info": null,
+  "datasets": [
+   {
+    "name": "DQF",
+    "shape": [
+     500,
+     500
+    ],
+    "dtype": "uint8",
+    "attrs": {
+     "_FillValue": 255,
+     "_Netcdf4Dimid": 0,
+     "long_name": "ABI L2+ Cloud Top Temperature data quality flags",
+     "standard_name": "status_flag",
+     "valid_range": [
+      0,
+      3
+     ],
+     "units": "1",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y x",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: point solar_zenith_angle: point t: point area: point",
+     "flag_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "flag_meanings": "good_quality_qf marginal_quality_qf retrieval_attempted_qf bad_quality_qf opaque_retrieval_qf",
+     "number_of_qf_values": 5,
+     "percent_good_quality_qf": 0.8386960029602051,
+     "percent_marginal_quality_qf": 0.0031079999171197414,
+     "percent_retrieval_attempted_qf": 0.0005600000149570405,
+     "percent_bad_quality_qf": 0.15763600170612335,
+     "percent_opaque_retrieval_qf": 0.0
+    }
+   },
+   {
+    "name": "TEMP",
+    "shape": [
+     500,
+     500
+    ],
+    "dtype": "uint16",
+    "attrs": {
+     "_FillValue": 65535,
+     "_Netcdf4Dimid": 0,
+     "long_name": "ABI L2+ Cloud Top Temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "valid_range": [
+      0,
+      65530
+     ],
+     "scale_factor": 0.0024416300002485514,
+     "add_offset": 180.0,
+     "units": "K",
+     "resolution": "y: 0.000056 rad x: 0.000056 rad",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y x",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+     "ancillary_variables": "DQF"
+    }
+   },
+   {
+    "name": "algorithm_dynamic_input_data_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for filenames of dynamic algorithm input data",
+     "input_ABI_L2_brightness_temperature_band_11_2km_data": "OR_ABI-L2-CMIPM1-M6C11_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPM1-M6C13_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPM1-M6C14_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPM1-M6C15_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_16_2km_data": "OR_ABI-L2-CMIPM1-M6C16_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPM1-M6C07_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_9_2km_data": "OR_ABI-L2-CMIPM1-M6C09_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L1b_radiance_band_11_2km_data": "OR_ABI-L1b-RadM1-M6C11_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L1b_radiance_band_13_2km_data": "OR_ABI-L1b-RadM1-M6C13_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L1b_radiance_band_14_2km_data": "OR_ABI-L1b-RadM1-M6C14_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L1b_radiance_band_15_2km_data": "OR_ABI-L1b-RadM1-M6C15_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L1b_radiance_band_16_2km_data": "OR_ABI-L1b-RadM1-M6C16_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L1b_radiance_band_7_2km_data": "OR_ABI-L1b-RadM1-M6C07_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L1b_radiance_band_9_2km_data": "OR_ABI-L1b-RadM1-M6C09_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_dynamic_ancillary_global_snow_mask_data": "OR_I_ANC-GlobalSnowMask_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_geopotential_height_profile_data": "OR_I_ANC-GeoHgt-101-TI_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_air_temperature_data": "OR_I_ANC-SurAirTemp_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_geopotential_height_data": "OR_I_ANC-SurGeoHgt-TI_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_level_index_data": "OR_I_ANC-SurIdx-Der_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_pressure_data": "OR_I_ANC-SurPress-TI_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_temperature_data": "OR_I_ANC-SurTemp20_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_temperature_profile_data": "OR_I_ANC-TempPro-101_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_tropopause_geopotential_height_data": "OR_I_ANC-TropGeoHgt_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_tropopause_level_index_data": "OR_I_ANC-TroIdx-Der_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_tropopause_pressure_data": "OR_I_ANC-TropPress_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_tropopause_temperature_data": "OR_I_ANC-TropTemp_s*_e*_c*.nc",
+     "input_ABI_L2_auxiliary_solar_azimuth_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20251411754252_e20251411754*_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_cloud_phase_uncertainties_data": "OR_I_ABI-L2-ACMM1-M6_G19_s20251411754252_e20251411754309_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_probability_data": "OR_ABI-L2-ACMM1-M6_G19_s20251411754252_e20251411754309_c*.nc",
+     "input_ABI_L2_4_level_cloud_mask_data": "OR_ABI-L2-ACMM1-M6_G19_s20251411754252_e20251411754309_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_ice_cloud_probabilities_data": "OR_I_ABI-L2-ACMM1-M6_G19_s20251411754252_e20251411754309_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_type_data": "OR_I_ABI-L2-ACTPTYPEM1-M6_G19_s20251411754252_e20251411754309_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_altitude_data": "OR_I_ABI-L2-EOCHM1-M6_G19_s20251411754252_e20251411754309_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_pressure_data": "OR_I_ABI-L2-EOCHM1-M6_G19_s20251411754252_e20251411754309_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_temperature_data": "OR_I_ABI-L2-EOCHM1-M6_G19_s20251411754252_e20251411754309_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_11_data": "OR_I_ABI-L2-TARPEF_C11_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_13_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_14_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_15_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_16_data": "OR_I_ABI-L2-TARPEF_C16_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_7_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_9_data": "OR_I_ABI-L2-TARPEF_C09_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_11_profile_data": "OR_I_ABI-L2-TARPEF_C11_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_13_profile_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_14_profile_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_15_profile_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_16_profile_data": "OR_I_ABI-L2-TARPEF_C16_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_7_profile_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_9_profile_data": "OR_I_ABI-L2-TARPEF_C09_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_11_profile_data": "OR_I_ABI-L2-TARPEF_C11_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_13_profile_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_14_profile_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_15_profile_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_16_profile_data": "OR_I_ABI-L2-TARPEF_C16_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_7_profile_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_9_profile_data": "OR_I_ABI-L2-TARPEF_C09_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_11_profile_data": "OR_I_ABI-L2-TARPEF_C11_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_13_profile_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_14_profile_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_15_profile_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_16_profile_data": "OR_I_ABI-L2-TARPEF_C16_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_7_profile_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_9_profile_data": "OR_I_ABI-L2-TARPEF_C09_s*_e*_c*.nc"
+    },
+    "container_text": -2147483647
+   },
+   {
+    "name": "algorithm_product_version_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for algorithm package filename and product version",
+     "algorithm_version": "OR_ABI-L2-ALG-ACH_v02r00.zip",
+     "product_version": "v02r00"
+    },
+    "container_text": -2147483647
+   },
+   {
+    "name": "band",
+    "shape": [
+     1
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         1"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "cloud_pixels",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "number of cloudy or probably cloudy pixels",
+     "_FillValue": -1,
+     "units": "count",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: based on temporally coincident intermediate 4-level cloud mask produced by clear sky mask algorithm) where cloud"
+    },
+    "value": 306382
+   },
+   {
+    "name": "geospatial_lat_lon_extent",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "geospatial latitude and longitude references",
+     "geospatial_westbound_longitude": -81.85240173339844,
+     "geospatial_northbound_latitude": 45.72596740722656,
+     "geospatial_eastbound_longitude": -68.14759826660156,
+     "geospatial_southbound_latitude": 32.27376937866211,
+     "geospatial_lat_center": 38.49225616455078,
+     "geospatial_lon_center": -75.0,
+     "geospatial_lat_nadir": 0.0,
+     "geospatial_lon_nadir": -75.0,
+     "geospatial_lat_units": "degrees_north",
+     "geospatial_lon_units": "degrees_east"
+    },
+    "value": 9.969209968386869e+36
+   },
+   {
+    "name": "goes_imager_projection",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "GOES-R ABI fixed grid projection",
+     "grid_mapping_name": "geostationary",
+     "perspective_point_height": 35786023.0,
+     "semi_major_axis": 6378137.0,
+     "semi_minor_axis": 6356752.31414,
+     "inverse_flattening": 298.2572221,
+     "latitude_of_projection_origin": 0.0,
+     "longitude_of_projection_origin": -75.0,
+     "sweep_angle_axis": "x"
+    },
+    "value": -2147483647
+   },
+   {
+    "name": "granule_level_quality_flag",
+    "shape": [],
+    "dtype": "int64",
+    "attrs": {
+     "long_name": "Cloud Height Granule Level Degradation Quality Flag",
+     "flag_masks": [
+      0,
+      1,
+      63
+     ],
+     "flag_meanings": "valid_channels channel_missing algorithm_failure",
+     "_FillValue": -999,
+     "valid_range": [
+      0,
+      63
+     ],
+     "units": "1"
+    },
+    "value": 0
+   },
+   {
+    "name": "local_zenith_angle",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality cloud top temperature, pressure and height data production",
+     "standard_name": "platform_zenith_angle",
+     "units": "degree",
+     "bounds": "local_zenith_angle_bounds"
+    },
+    "value": 70.0
+   },
+   {
+    "name": "local_zenith_angle_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "local zenith angle degree range where good quality cloud top temperature, pressure and height data is produced"
+    },
+    "value": [
+     0.0,
+     70.0
+    ]
+   },
+   {
+    "name": "maximum_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "maximum cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 305.12542724609375
+   },
+   {
+    "name": "mean_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "mean cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 254.16790771484375
+   },
+   {
+    "name": "minimum_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "minimum cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 195.04000854492188
+   },
+   {
+    "name": "nominal_satellite_height",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+     "standard_name": "height_above_reference_ellipsoid",
+     "_FillValue": -999.0,
+     "units": "km"
+    },
+    "value": 35786.0234375
+   },
+   {
+    "name": "nominal_satellite_subpoint_lat",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "nominal satellite subpoint latitude (platform latitude)",
+     "standard_name": "latitude",
+     "_FillValue": -999.0,
+     "units": "degrees_north"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "nominal_satellite_subpoint_lon",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "nominal satellite subpoint longitude (platform longitude)",
+     "standard_name": "longitude",
+     "_FillValue": -999.0,
+     "units": "degrees_east"
+    },
+    "value": -75.19999694824219
+   },
+   {
+    "name": "number_of_LZA_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_SZA_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       0
+      ],
+      [
+       "<HDF5 object reference>",
+       0
+      ]
+     ]
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_time_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "outlier_pixels",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "number of cloud top temperature pixels whose value is outside valid measurement range",
+     "_FillValue": -1,
+     "units": "count",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where cloud"
+    },
+    "value": 33
+   },
+   {
+    "name": "percent_uncorrectable_GRB_errors",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "percent data lost due to uncorrectable GRB errors",
+     "_FillValue": -999.0,
+     "valid_range": [
+      0.0,
+      1.0
+     ],
+     "units": "percent",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "percent_uncorrectable_L0_errors",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "percent data lost due to uncorrectable L0 errors",
+     "_FillValue": -999.0,
+     "valid_range": [
+      0.0,
+      1.0
+     ],
+     "units": "percent",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "processing_parm_version_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for processing parameter filenames",
+     "L2_processing_parm_version": "OR_ABI-L2-PARM-ACH_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip, OR_ANC-L2-PARM-TARP_v01r00.zip"
+    },
+    "container_text": -2147483647
+   },
+   {
+    "name": "solar_zenith_angle",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality cloud top temperature, pressure and height data production",
+     "standard_name": "solar_zenith_angle",
+     "units": "degree",
+     "bounds": "solar_zenith_angle_bounds"
+    },
+    "value": 180.0
+   },
+   {
+    "name": "solar_zenith_angle_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "solar zenith angle degree range where good quality cloud top temperature, pressure and height data is produced"
+    },
+    "value": [
+     0.0,
+     180.0
+    ]
+   },
+   {
+    "name": "std_dev_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "standard deviation of cloud top temperature values",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 19.938709259033203
+   },
+   {
+    "name": "t",
+    "shape": [],
+    "dtype": "float64",
+    "attrs": {
+     "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+     "standard_name": "time",
+     "units": "seconds since 2000-01-01 12:00:00",
+     "axis": "T",
+     "bounds": "time_bounds"
+    },
+    "value": 801122068.10271
+   },
+   {
+    "name": "time_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float64",
+    "attrs": {
+     "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)"
+    },
+    "value": [
+     801122065.220547,
+     801122070.984874
+    ]
+   },
+   {
+    "name": "x",
+    "shape": [
+     500
+    ],
+    "dtype": "int16",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "x",
+     "_Netcdf4Dimid": 1,
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       1
+      ],
+      [
+       "<HDF5 object reference>",
+       1
+      ]
+     ],
+     "scale_factor": 5.6000000768108293e-05,
+     "add_offset": -0.014000000432133675,
+     "units": "rad",
+     "axis": "X",
+     "long_name": "GOES fixed grid projection x-coordinate",
+     "standard_name": "projection_x_coordinate"
+    }
+   },
+   {
+    "name": "x_image",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+     "standard_name": "projection_x_coordinate",
+     "units": "rad",
+     "axis": "X"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "x_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+     "units": "rad"
+    },
+    "value": [
+     -0.014000000432133675,
+     0.014000000432133675
+    ]
+   },
+   {
+    "name": "y",
+    "shape": [
+     500
+    ],
+    "dtype": "int16",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "y",
+     "_Netcdf4Dimid": 0,
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       0
+      ],
+      [
+       "<HDF5 object reference>",
+       0
+      ]
+     ],
+     "scale_factor": -5.6000000768108293e-05,
+     "add_offset": 0.11984000355005264,
+     "units": "rad",
+     "axis": "Y",
+     "long_name": "GOES fixed grid projection y-coordinate",
+     "standard_name": "projection_y_coordinate"
+    }
+   },
+   {
+    "name": "y_image",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+     "standard_name": "projection_y_coordinate",
+     "units": "rad",
+     "axis": "Y"
+    },
+    "value": 0.10583999752998352
+   },
+   {
+    "name": "y_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+     "units": "rad"
+    },
+    "value": [
+     0.11984000355005264,
+     0.091839998960495
+    ]
+   }
+  ],
+  "percent_tests": [
+   {
+    "dataset": "DQF",
+    "shape": [
+     500,
+     500
+    ],
+    "fill": 255,
+    "total": 250000,
+    "produced": 250000,
+    "histogram": {
+     "0": 209674,
+     "1": 777,
+     "2": 140,
+     "3": 39409
+    },
+    "tests": [
+     {
+      "meaning": "good_quality_qf",
+      "flag_value": 0,
+      "attr": "percent_good_quality_qf",
+      "stored": 0.8386960029602051,
+      "count": 209674,
+      "candidates": {
+       "total_grid_points": {
+        "count": 209674,
+        "denominator": 250000,
+        "fraction_count/den": "104837/125000",
+        "float64": 0.838696,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -2.9602050810595415e-09,
+        "frac100_ulp32": 55642228
+       },
+       "produced_nonfill": {
+        "count": 209674,
+        "denominator": 250000,
+        "fraction_count/den": "104837/125000",
+        "float64": 0.838696,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -2.9602050810595415e-09,
+        "frac100_ulp32": 55642228
+       }
+      }
+     },
+     {
+      "meaning": "marginal_quality_qf",
+      "flag_value": 1,
+      "attr": "percent_marginal_quality_qf",
+      "stored": 0.0031079999171197414,
+      "count": 777,
+      "candidates": {
+       "total_grid_points": {
+        "count": 777,
+        "denominator": 250000,
+        "fraction_count/den": "777/250000",
+        "float64": 0.003108,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 8.288025864569559e-11,
+        "frac100_ulp32": 55800215
+       },
+       "produced_nonfill": {
+        "count": 777,
+        "denominator": 250000,
+        "fraction_count/den": "777/250000",
+        "float64": 0.003108,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 8.288025864569559e-11,
+        "frac100_ulp32": 55800215
+       }
+      }
+     },
+     {
+      "meaning": "retrieval_attempted_qf",
+      "flag_value": 2,
+      "attr": "percent_retrieval_attempted_qf",
+      "stored": 0.0005600000149570405,
+      "count": 140,
+      "candidates": {
+       "total_grid_points": {
+        "count": 140,
+        "denominator": 250000,
+        "fraction_count/den": "7/12500",
+        "float64": 0.00056,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -1.4957040597382565e-11,
+        "frac100_ulp32": 55743307
+       },
+       "produced_nonfill": {
+        "count": 140,
+        "denominator": 250000,
+        "fraction_count/den": "7/12500",
+        "float64": 0.00056,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -1.4957040597382565e-11,
+        "frac100_ulp32": 55743307
+       }
+      }
+     },
+     {
+      "meaning": "bad_quality_qf",
+      "flag_value": 3,
+      "attr": "percent_bad_quality_qf",
+      "stored": 0.15763600170612335,
+      "count": 39409,
+      "candidates": {
+       "total_grid_points": {
+        "count": 39409,
+        "denominator": 250000,
+        "fraction_count/den": "39409/250000",
+        "float64": 0.157636,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -1.7061233537063458e-09,
+        "frac100_ulp32": 56282208
+       },
+       "produced_nonfill": {
+        "count": 39409,
+        "denominator": 250000,
+        "fraction_count/den": "39409/250000",
+        "float64": 0.157636,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -1.7061233537063458e-09,
+        "frac100_ulp32": 56282208
+       }
+      }
+     },
+     {
+      "meaning": "opaque_retrieval_qf",
+      "flag_value": 4,
+      "attr": "percent_opaque_retrieval_qf",
+      "stored": 0.0,
+      "count": 0,
+      "candidates": {
+       "total_grid_points": {
+        "count": 0,
+        "denominator": 250000,
+        "fraction_count/den": "0/1",
+        "float64": 0.0,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 0.0,
+        "frac100_ulp32": 0
+       },
+       "produced_nonfill": {
+        "count": 0,
+        "denominator": 250000,
+        "fraction_count/den": "0/1",
+        "float64": 0.0,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 0.0,
+        "frac100_ulp32": 0
+       }
+      }
+     }
+    ],
+    "unmapped_percent_attrs": {}
+   }
+  ],
+  "scalars": {
+   "band": 0.0,
+   "cloud_pixels": 306382,
+   "geospatial_lat_lon_extent": 9.969209968386869e+36,
+   "goes_imager_projection": -2147483647,
+   "granule_level_quality_flag": 0,
+   "local_zenith_angle": 70.0,
+   "maximum_cloud_top_temperature": 305.12542724609375,
+   "mean_cloud_top_temperature": 254.16790771484375,
+   "minimum_cloud_top_temperature": 195.04000854492188,
+   "nominal_satellite_height": 35786.0234375,
+   "nominal_satellite_subpoint_lat": 0.0,
+   "nominal_satellite_subpoint_lon": -75.19999694824219,
+   "outlier_pixels": 33,
+   "percent_uncorrectable_GRB_errors": 0.0,
+   "percent_uncorrectable_L0_errors": 0.0,
+   "solar_zenith_angle": 180.0,
+   "std_dev_cloud_top_temperature": 19.938709259033203,
+   "t": 801122068.10271,
+   "x_image": 0.0,
+   "y_image": 0.10583999752998352
+  },
+  "envelope": [
+   {
+    "grid": "TEMP",
+    "dqF": "DQF",
+    "scale_factor": 0.0024416300002485514,
+    "add_offset": 180.0,
+    "fill": 65535,
+    "valid_range_packed": [
+     0,
+     65530
+    ],
+    "cell_methods": "local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+    "units": "K",
+    "dqf_histogram": {
+     "0": 209674,
+     "1": 777,
+     "2": 140,
+     "3": 39409
+    },
+    "populations": {
+     "produced_valid_any_dqf": {
+      "n": 210451,
+      "min": 193.3825740313623,
+      "max": 305.1262126227375,
+      "mean": 254.09106810704648,
+      "std_pop_ddof0": 19.972938469981127,
+      "std_samp_ddof1": 19.972985922855308,
+      "exact_fraction_minmax": [
+       "830571831081/4294967296",
+       "1310507104367/4294967296"
+      ],
+      "packed_min": 5481,
+      "packed_max": 51247,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 195.04000854492188,
+        "recomputed": 193.3825740313623,
+        "diff": -1.657434513559565,
+        "ulp32": 108622
+       },
+       "max": {
+        "stored": 305.12542724609375,
+        "recomputed": 305.1262126227375,
+        "diff": 0.0007853766437619925,
+        "ulp32": 26
+       },
+       "mean": {
+        "stored": 254.16790771484375,
+        "recomputed": 254.09106810704648,
+        "diff": -0.07683960779726817,
+        "ulp32": 5036
+       },
+       "std": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.972938469981127,
+        "diff": 0.03422921094792386,
+        "ulp32": 17946
+       },
+       "std_samp": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.972985922855308,
+        "diff": 0.034276663822105036,
+        "ulp32": 17971
+       }
+      }
+     },
+     "good_only": {
+      "n": 209674,
+      "min": 195.04044080153108,
+      "max": 305.1262126227375,
+      "mean": 254.16791515112794,
+      "std_pop_ddof0": 19.938711566284372,
+      "std_samp_ddof1": 19.93875911338818,
+      "exact_fraction_minmax": [
+       "52355769665/268435456",
+       "1310507104367/4294967296"
+      ],
+      "packed_min": 6160,
+      "packed_max": 51247,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 195.04000854492188,
+        "recomputed": 195.04044080153108,
+        "diff": 0.0004322566092014313,
+        "ulp32": 28
+       },
+       "max": {
+        "stored": 305.12542724609375,
+        "recomputed": 305.1262126227375,
+        "diff": 0.0007853766437619925,
+        "ulp32": 26
+       },
+       "mean": {
+        "stored": 254.16790771484375,
+        "recomputed": 254.16791515112794,
+        "diff": 7.436284192863241e-06,
+        "ulp32": 0
+       },
+       "std": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.938711566284372,
+        "diff": 2.307251168787161e-06,
+        "ulp32": 1
+       },
+       "std_samp": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.93875911338818,
+        "diff": 4.985435497673052e-05,
+        "ulp32": 26
+       }
+      }
+     },
+     "good_or_next": {
+      "n": 210451,
+      "min": 193.3825740313623,
+      "max": 305.1262126227375,
+      "mean": 254.09106810704648,
+      "std_pop_ddof0": 19.972938469981127,
+      "std_samp_ddof1": 19.972985922855308,
+      "exact_fraction_minmax": [
+       "830571831081/4294967296",
+       "1310507104367/4294967296"
+      ],
+      "packed_min": 5481,
+      "packed_max": 51247,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 195.04000854492188,
+        "recomputed": 193.3825740313623,
+        "diff": -1.657434513559565,
+        "ulp32": 108622
+       },
+       "max": {
+        "stored": 305.12542724609375,
+        "recomputed": 305.1262126227375,
+        "diff": 0.0007853766437619925,
+        "ulp32": 26
+       },
+       "mean": {
+        "stored": 254.16790771484375,
+        "recomputed": 254.09106810704648,
+        "diff": -0.07683960779726817,
+        "ulp32": 5036
+       },
+       "std": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.972938469981127,
+        "diff": 0.03422921094792386,
+        "ulp32": 17946
+       },
+       "std_samp": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.972985922855308,
+        "diff": 0.034276663822105036,
+        "ulp32": 17971
+       }
+      }
+     },
+     "good_or_next_two": {
+      "n": 210451,
+      "min": 193.3825740313623,
+      "max": 305.1262126227375,
+      "mean": 254.09106810704648,
+      "std_pop_ddof0": 19.972938469981127,
+      "std_samp_ddof1": 19.972985922855308,
+      "exact_fraction_minmax": [
+       "830571831081/4294967296",
+       "1310507104367/4294967296"
+      ],
+      "packed_min": 5481,
+      "packed_max": 51247,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 195.04000854492188,
+        "recomputed": 193.3825740313623,
+        "diff": -1.657434513559565,
+        "ulp32": 108622
+       },
+       "max": {
+        "stored": 305.12542724609375,
+        "recomputed": 305.1262126227375,
+        "diff": 0.0007853766437619925,
+        "ulp32": 26
+       },
+       "mean": {
+        "stored": 254.16790771484375,
+        "recomputed": 254.09106810704648,
+        "diff": -0.07683960779726817,
+        "ulp32": 5036
+       },
+       "std": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.972938469981127,
+        "diff": 0.03422921094792386,
+        "ulp32": 17946
+       },
+       "std_samp": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.972985922855308,
+        "diff": 0.034276663822105036,
+        "ulp32": 17971
+       }
+      }
+     },
+     "dqf_nonfill_valid": {
+      "n": 210451,
+      "min": 193.3825740313623,
+      "max": 305.1262126227375,
+      "mean": 254.09106810704648,
+      "std_pop_ddof0": 19.972938469981127,
+      "std_samp_ddof1": 19.972985922855308,
+      "exact_fraction_minmax": [
+       "830571831081/4294967296",
+       "1310507104367/4294967296"
+      ],
+      "packed_min": 5481,
+      "packed_max": 51247,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 195.04000854492188,
+        "recomputed": 193.3825740313623,
+        "diff": -1.657434513559565,
+        "ulp32": 108622
+       },
+       "max": {
+        "stored": 305.12542724609375,
+        "recomputed": 305.1262126227375,
+        "diff": 0.0007853766437619925,
+        "ulp32": 26
+       },
+       "mean": {
+        "stored": 254.16790771484375,
+        "recomputed": 254.09106810704648,
+        "diff": -0.07683960779726817,
+        "ulp32": 5036
+       },
+       "std": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.972938469981127,
+        "diff": 0.03422921094792386,
+        "ulp32": 17946
+       },
+       "std_samp": {
+        "stored": 19.938709259033203,
+        "recomputed": 19.972985922855308,
+        "diff": 0.034276663822105036,
+        "ulp32": 17971
+       }
+      }
+     }
+    },
+    "scalar_names": {
+     "min": "minimum_cloud_top_temperature",
+     "max": "maximum_cloud_top_temperature",
+     "mean": "mean_cloud_top_temperature",
+     "std": "std_dev_cloud_top_temperature"
+    }
+   }
+  ],
+  "sha256": "fad1d0377df1cd1f6af0da6ff73e659e20f4320179ac0d79950981fc369e6329",
+  "bytes_fetched_range": 431842,
+  "range_requests": 53
+ },
+ {
+  "product": "ACHT",
+  "prefix": "ABI-L2-ACHTM",
+  "era": "deep pre-DO15 2025/120/12",
+  "key": "ABI-L2-ACHTM/2025/120/12/OR_ABI-L2-ACHTM1-M6_G19_s20251201200282_e20251201200340_c20251201201175.nc",
+  "size": 360990,
+  "etag_listing": "\"0a8b4aba3dd7578cea564ae0c77c841f\"",
+  "etag": "\"0a8b4aba3dd7578cea564ae0c77c841f\"",
+  "method": "range_pixels_8k_acht_reread",
+  "s_time": "2025-04-30 12:00:28",
+  "spatial_resolution": "2.0km at nadir",
+  "ok": true,
+  "globals": {
+   "naming_authority": "gov.nesdis.noaa",
+   "Conventions": "CF-1.7",
+   "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+   "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+   "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+   "project": "GOES",
+   "production_site": "NSOF",
+   "production_environment": "OE",
+   "spatial_resolution": "2.0km at nadir",
+   "orbital_slot": "GOES-East",
+   "platform_ID": "G19",
+   "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+   "scene_id": "Mesoscale",
+   "instrument_ID": "FM4",
+   "dataset_name": "OR_ABI-L2-ACHTM1-M6_G19_s20251201200282_e20251201200340_c20251201201175.nc",
+   "iso_series_metadata_id": "8c98eff0-afda-11e1-afa6-0800200c9a66",
+   "title": "ABI L2 Cloud Top Temperature",
+   "summary": "The Cloud Top Temperature product consists of the temperature at the top of clouds. The product is derived using a physical retrieval composed of a radiative transfer model that calculates clear sky radiances, which is then used to compute the air temperature at cloud top. Product data is generated both day and night.",
+   "keywords": "ATMOSPHERE > CLOUDS > CLOUD TOP TEMPERATURE",
+   "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+   "license": "Unclassified data.  Access is restricted to approved users only.",
+   "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+   "cdm_data_type": "Image",
+   "date_created": "2025-04-30T12:01:17.5Z",
+   "time_coverage_start": "2025-04-30T12:00:28.2Z",
+   "time_coverage_end": "2025-04-30T12:00:34.0Z",
+   "timeline_id": "ABI Mode 6",
+   "production_data_source": "Realtime",
+   "id": "0a5249bc-814d-46a7-9384-137ca3920dfa"
+  },
+  "dynamic_container_info": null,
+  "datasets": [
+   {
+    "name": "DQF",
+    "shape": [
+     500,
+     500
+    ],
+    "dtype": "uint8",
+    "attrs": {
+     "_FillValue": 255,
+     "_Netcdf4Dimid": 0,
+     "long_name": "ABI L2+ Cloud Top Temperature data quality flags",
+     "standard_name": "status_flag",
+     "valid_range": [
+      0,
+      3
+     ],
+     "units": "1",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y x",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: point solar_zenith_angle: point t: point area: point",
+     "flag_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "flag_meanings": "good_quality_qf marginal_quality_qf retrieval_attempted_qf bad_quality_qf opaque_retrieval_qf",
+     "number_of_qf_values": 5,
+     "percent_good_quality_qf": 0.47947201132774353,
+     "percent_marginal_quality_qf": 0.11765199899673462,
+     "percent_retrieval_attempted_qf": 0.027160000056028366,
+     "percent_bad_quality_qf": 0.3757160007953644,
+     "percent_opaque_retrieval_qf": 0.0
+    }
+   },
+   {
+    "name": "TEMP",
+    "shape": [
+     500,
+     500
+    ],
+    "dtype": "uint16",
+    "attrs": {
+     "_FillValue": 65535,
+     "_Netcdf4Dimid": 0,
+     "long_name": "ABI L2+ Cloud Top Temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "valid_range": [
+      0,
+      65530
+     ],
+     "scale_factor": 0.0024416300002485514,
+     "add_offset": 180.0,
+     "units": "K",
+     "resolution": "y: 0.000056 rad x: 0.000056 rad",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y x",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+     "ancillary_variables": "DQF"
+    }
+   },
+   {
+    "name": "algorithm_dynamic_input_data_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for filenames of dynamic algorithm input data",
+     "input_ABI_L2_brightness_temperature_band_11_2km_data": "OR_ABI-L2-CMIPM1-M6C11_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPM1-M6C13_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPM1-M6C14_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPM1-M6C15_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_16_2km_data": "OR_ABI-L2-CMIPM1-M6C16_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPM1-M6C07_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_9_2km_data": "OR_ABI-L2-CMIPM1-M6C09_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L1b_radiance_band_11_2km_data": "OR_ABI-L2-RadM1-M6C11_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L1b_radiance_band_13_2km_data": "OR_ABI-L2-RadM1-M6C13_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L1b_radiance_band_14_2km_data": "OR_ABI-L2-RadM1-M6C14_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L1b_radiance_band_15_2km_data": "OR_ABI-L2-RadM1-M6C15_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L1b_radiance_band_16_2km_data": "OR_ABI-L2-RadM1-M6C16_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L1b_radiance_band_7_2km_data": "OR_ABI-L2-RadM1-M6C07_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L1b_radiance_band_9_2km_data": "OR_ABI-L2-RadM1-M6C09_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_dynamic_ancillary_NWP_pressure_profile_data": "null",
+     "input_dynamic_ancillary_global_snow_mask_data": "null",
+     "input_dynamic_ancillary_NWP_geopotential_height_profile_data": "null",
+     "input_dynamic_ancillary_NWP_surface_air_temperature_data": "null",
+     "input_dynamic_ancillary_NWP_surface_geopotential_height_data": "null",
+     "input_dynamic_ancillary_NWP_surface_level_index_data": "null",
+     "input_dynamic_ancillary_NWP_surface_pressure_data": "null",
+     "input_dynamic_ancillary_NWP_two_km_surface_temperature_data": "null",
+     "input_dynamic_ancillary_NWP_temperature_profile_data": "null",
+     "input_dynamic_ancillary_NWP_tropopause_geopotential_height_data": "null",
+     "input_dynamic_ancillary_NWP_tropopause_level_index_data": "null",
+     "input_dynamic_ancillary_NWP_tropopause_pressure_data": "null",
+     "input_dynamic_ancillary_NWP_tropopause_temperature_data": "null",
+     "input_ABI_L2_auxiliary_cosine_local_zenith_angle_data": "null",
+     "input_ABI_L2_auxiliary_local_azimuth_angle_data": "null",
+     "input_ABI_L2_auxiliary_local_zenith_angle_data": "null",
+     "input_ABI_L2_auxiliary_solar_azimuth_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_cloud_phase_uncertainties_data": "OR_I_ABI-L2-ACMM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_probability_data": "OR_ABI-L2-ACMM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_intermediate_product_4_level_cloud_mask_data": "OR_ABI-L2-ACMM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_ice_cloud_probabilities_data": "OR_I_ABI-L2-ACMM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_type_data": "OR_I_ABI-L2-ACTPTYPEM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_altitude_data": "OR_I_ABI-L2-EOCHM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_pressure_data": "OR_I_ABI-L2-EOCHM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_temperature_data": "OR_I_ABI-L2-EOCHM1-M6_G19_s20251201200282_e20251201200340_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_11_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_13_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_14_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_15_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_16_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_7_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_9_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_11_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_13_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_14_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_15_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_16_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_7_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_9_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_11_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_13_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_14_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_15_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_16_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_7_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_9_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_11_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_13_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_14_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_15_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_16_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_7_profile_data": "null",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_9_profile_data": "null"
+    },
+    "container_text": -2147483647
+   },
+   {
+    "name": "algorithm_product_version_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for algorithm package filename and product version",
+     "algorithm_version": "OR_ABI-L2-ALG-ACH_v02r00.zip",
+     "product_version": "v02r00"
+    },
+    "container_text": -2147483647
+   },
+   {
+    "name": "band",
+    "shape": [
+     1
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         1"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "cloud_pixels",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "number of cloudy or probably cloudy pixels",
+     "_FillValue": -1,
+     "units": "count",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: based on temporally coincident intermediate 4-level cloud mask produced by clear sky mask algorithm) where cloud"
+    },
+    "value": 232312
+   },
+   {
+    "name": "geospatial_lat_lon_extent",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "geospatial latitude and longitude references",
+     "geospatial_westbound_longitude": -81.85240173339844,
+     "geospatial_northbound_latitude": 45.72596740722656,
+     "geospatial_eastbound_longitude": -68.14759826660156,
+     "geospatial_southbound_latitude": 32.27376937866211,
+     "geospatial_lat_center": 38.49225616455078,
+     "geospatial_lon_center": -75.0,
+     "geospatial_lat_nadir": 0.0,
+     "geospatial_lon_nadir": -75.0,
+     "geospatial_lat_units": "degrees_north",
+     "geospatial_lon_units": "degrees_east"
+    },
+    "value": 9.969209968386869e+36
+   },
+   {
+    "name": "goes_imager_projection",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "GOES-R ABI fixed grid projection",
+     "grid_mapping_name": "geostationary",
+     "perspective_point_height": 35786023.0,
+     "semi_major_axis": 6378137.0,
+     "semi_minor_axis": 6356752.31414,
+     "inverse_flattening": 298.2572221,
+     "latitude_of_projection_origin": 0.0,
+     "longitude_of_projection_origin": -75.0,
+     "sweep_angle_axis": "x"
+    },
+    "value": -2147483647
+   },
+   {
+    "name": "granule_level_quality_flag",
+    "shape": [],
+    "dtype": "int64",
+    "attrs": {
+     "long_name": "Cloud Height Granule Level Degradation Quality Flag",
+     "flag_masks": [
+      0,
+      1,
+      63
+     ],
+     "flag_meanings": "valid_channels channel_missing algorithm_failure",
+     "_FillValue": -999,
+     "valid_range": [
+      0,
+      63
+     ],
+     "units": "1"
+    },
+    "value": 0
+   },
+   {
+    "name": "local_zenith_angle",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality cloud top temperature, pressure and height data production",
+     "standard_name": "platform_zenith_angle",
+     "units": "degree",
+     "bounds": "local_zenith_angle_bounds"
+    },
+    "value": 70.0
+   },
+   {
+    "name": "local_zenith_angle_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "local zenith angle degree range where good quality cloud top temperature, pressure and height data is produced"
+    },
+    "value": [
+     0.0,
+     70.0
+    ]
+   },
+   {
+    "name": "maximum_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "maximum cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 299.89532470703125
+   },
+   {
+    "name": "mean_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "mean cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 259.9215393066406
+   },
+   {
+    "name": "minimum_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "minimum cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 170.0
+   },
+   {
+    "name": "nominal_satellite_height",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+     "standard_name": "height_above_reference_ellipsoid",
+     "_FillValue": -999.0,
+     "units": "km"
+    },
+    "value": 35786.0234375
+   },
+   {
+    "name": "nominal_satellite_subpoint_lat",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "nominal satellite subpoint latitude (platform latitude)",
+     "standard_name": "latitude",
+     "_FillValue": -999.0,
+     "units": "degrees_north"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "nominal_satellite_subpoint_lon",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "nominal satellite subpoint longitude (platform longitude)",
+     "standard_name": "longitude",
+     "_FillValue": -999.0,
+     "units": "degrees_east"
+    },
+    "value": -75.19999694824219
+   },
+   {
+    "name": "number_of_LZA_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_SZA_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       0
+      ],
+      [
+       "<HDF5 object reference>",
+       0
+      ]
+     ]
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_time_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "outlier_pixels",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "number of cloud top temperature pixels whose value is outside valid measurement range",
+     "_FillValue": -1,
+     "units": "count",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where cloud"
+    },
+    "value": 8
+   },
+   {
+    "name": "percent_uncorrectable_GRB_errors",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "percent data lost due to uncorrectable GRB errors",
+     "_FillValue": -999.0,
+     "valid_range": [
+      0.0,
+      1.0
+     ],
+     "units": "percent",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "percent_uncorrectable_L0_errors",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "percent data lost due to uncorrectable L0 errors",
+     "_FillValue": -999.0,
+     "valid_range": [
+      0.0,
+      1.0
+     ],
+     "units": "percent",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "processing_parm_version_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for processing parameter filenames",
+     "L2_processing_parm_version": "OR_ABI-L2-PARM-ACH_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip, OR_ANC-L2-PARM-TARP_v01r00.zip"
+    },
+    "container_text": -2147483647
+   },
+   {
+    "name": "solar_zenith_angle",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality cloud top temperature, pressure and height data production",
+     "standard_name": "solar_zenith_angle",
+     "units": "degree",
+     "bounds": "solar_zenith_angle_bounds"
+    },
+    "value": 180.0
+   },
+   {
+    "name": "solar_zenith_angle_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "solar zenith angle degree range where good quality cloud top temperature, pressure and height data is produced"
+    },
+    "value": [
+     0.0,
+     180.0
+    ]
+   },
+   {
+    "name": "std_dev_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "standard deviation of cloud top temperature values",
+     "standard_name": "air_temperature_at_cloud_top",
+     "_FillValue": -999.0,
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 23.281267166137695
+   },
+   {
+    "name": "t",
+    "shape": [],
+    "dtype": "float64",
+    "attrs": {
+     "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+     "standard_name": "time",
+     "units": "seconds since 2000-01-01 12:00:00",
+     "axis": "T",
+     "bounds": "time_bounds"
+    },
+    "value": 799286431.152674
+   },
+   {
+    "name": "time_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float64",
+    "attrs": {
+     "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)"
+    },
+    "value": [
+     799286428.285645,
+     799286434.019703
+    ]
+   },
+   {
+    "name": "x",
+    "shape": [
+     500
+    ],
+    "dtype": "int16",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "x",
+     "_Netcdf4Dimid": 1,
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       1
+      ],
+      [
+       "<HDF5 object reference>",
+       1
+      ]
+     ],
+     "scale_factor": 5.6000000768108293e-05,
+     "add_offset": -0.014000000432133675,
+     "units": "rad",
+     "axis": "X",
+     "long_name": "GOES fixed grid projection x-coordinate",
+     "standard_name": "projection_x_coordinate"
+    }
+   },
+   {
+    "name": "x_image",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+     "standard_name": "projection_x_coordinate",
+     "units": "rad",
+     "axis": "X"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "x_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+     "units": "rad"
+    },
+    "value": [
+     -0.014000000432133675,
+     0.014000000432133675
+    ]
+   },
+   {
+    "name": "y",
+    "shape": [
+     500
+    ],
+    "dtype": "int16",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "y",
+     "_Netcdf4Dimid": 0,
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       0
+      ],
+      [
+       "<HDF5 object reference>",
+       0
+      ]
+     ],
+     "scale_factor": -5.6000000768108293e-05,
+     "add_offset": 0.11984000355005264,
+     "units": "rad",
+     "axis": "Y",
+     "long_name": "GOES fixed grid projection y-coordinate",
+     "standard_name": "projection_y_coordinate"
+    }
+   },
+   {
+    "name": "y_image",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+     "standard_name": "projection_y_coordinate",
+     "units": "rad",
+     "axis": "Y"
+    },
+    "value": 0.10583999752998352
+   },
+   {
+    "name": "y_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+     "units": "rad"
+    },
+    "value": [
+     0.11984000355005264,
+     0.091839998960495
+    ]
+   }
+  ],
+  "percent_tests": [
+   {
+    "dataset": "DQF",
+    "shape": [
+     500,
+     500
+    ],
+    "fill": 255,
+    "total": 250000,
+    "produced": 250000,
+    "histogram": {
+     "0": 119868,
+     "1": 29413,
+     "2": 6790,
+     "3": 93929
+    },
+    "tests": [
+     {
+      "meaning": "good_quality_qf",
+      "flag_value": 0,
+      "attr": "percent_good_quality_qf",
+      "stored": 0.47947201132774353,
+      "count": 119868,
+      "candidates": {
+       "total_grid_points": {
+        "count": 119868,
+        "denominator": 250000,
+        "fraction_count/den": "29967/62500",
+        "float64": 0.479472,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -1.1327743520972433e-08,
+        "frac100_ulp32": 55200916
+       },
+       "produced_nonfill": {
+        "count": 119868,
+        "denominator": 250000,
+        "fraction_count/den": "29967/62500",
+        "float64": 0.479472,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -1.1327743520972433e-08,
+        "frac100_ulp32": 55200916
+       }
+      }
+     },
+     {
+      "meaning": "marginal_quality_qf",
+      "flag_value": 1,
+      "attr": "percent_marginal_quality_qf",
+      "stored": 0.11765199899673462,
+      "count": 29413,
+      "candidates": {
+       "total_grid_points": {
+        "count": 29413,
+        "denominator": 250000,
+        "fraction_count/den": "29413/250000",
+        "float64": 0.117652,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 1.0032653874336717e-09,
+        "frac100_ulp32": 55265978
+       },
+       "produced_nonfill": {
+        "count": 29413,
+        "denominator": 250000,
+        "fraction_count/den": "29413/250000",
+        "float64": 0.117652,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 1.0032653874336717e-09,
+        "frac100_ulp32": 55265978
+       }
+      }
+     },
+     {
+      "meaning": "retrieval_attempted_qf",
+      "flag_value": 2,
+      "attr": "percent_retrieval_attempted_qf",
+      "stored": 0.027160000056028366,
+      "count": 6790,
+      "candidates": {
+       "total_grid_points": {
+        "count": 6790,
+        "denominator": 250000,
+        "fraction_count/den": "679/25000",
+        "float64": 0.02716,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -5.6028365974514216e-11,
+        "frac100_ulp32": 55530572
+       },
+       "produced_nonfill": {
+        "count": 6790,
+        "denominator": 250000,
+        "fraction_count/den": "679/25000",
+        "float64": 0.02716,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -5.6028365974514216e-11,
+        "frac100_ulp32": 55530572
+       }
+      }
+     },
+     {
+      "meaning": "bad_quality_qf",
+      "flag_value": 3,
+      "attr": "percent_bad_quality_qf",
+      "stored": 0.3757160007953644,
+      "count": 93929,
+      "candidates": {
+       "total_grid_points": {
+        "count": 93929,
+        "denominator": 250000,
+        "fraction_count/den": "93929/250000",
+        "float64": 0.375716,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -7.953643854641257e-10,
+        "frac100_ulp32": 55962489
+       },
+       "produced_nonfill": {
+        "count": 93929,
+        "denominator": 250000,
+        "fraction_count/den": "93929/250000",
+        "float64": 0.375716,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -7.953643854641257e-10,
+        "frac100_ulp32": 55962489
+       }
+      }
+     },
+     {
+      "meaning": "opaque_retrieval_qf",
+      "flag_value": 4,
+      "attr": "percent_opaque_retrieval_qf",
+      "stored": 0.0,
+      "count": 0,
+      "candidates": {
+       "total_grid_points": {
+        "count": 0,
+        "denominator": 250000,
+        "fraction_count/den": "0/1",
+        "float64": 0.0,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 0.0,
+        "frac100_ulp32": 0
+       },
+       "produced_nonfill": {
+        "count": 0,
+        "denominator": 250000,
+        "fraction_count/den": "0/1",
+        "float64": 0.0,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 0.0,
+        "frac100_ulp32": 0
+       }
+      }
+     }
+    ],
+    "unmapped_percent_attrs": {}
+   }
+  ],
+  "scalars": {
+   "band": 0.0,
+   "cloud_pixels": 232312,
+   "geospatial_lat_lon_extent": 9.969209968386869e+36,
+   "goes_imager_projection": -2147483647,
+   "granule_level_quality_flag": 0,
+   "local_zenith_angle": 70.0,
+   "maximum_cloud_top_temperature": 299.89532470703125,
+   "mean_cloud_top_temperature": 259.9215393066406,
+   "minimum_cloud_top_temperature": 170.0,
+   "nominal_satellite_height": 35786.0234375,
+   "nominal_satellite_subpoint_lat": 0.0,
+   "nominal_satellite_subpoint_lon": -75.19999694824219,
+   "outlier_pixels": 8,
+   "percent_uncorrectable_GRB_errors": 0.0,
+   "percent_uncorrectable_L0_errors": 0.0,
+   "solar_zenith_angle": 180.0,
+   "std_dev_cloud_top_temperature": 23.281267166137695,
+   "t": 799286431.152674,
+   "x_image": 0.0,
+   "y_image": 0.10583999752998352
+  },
+  "envelope": [
+   {
+    "grid": "TEMP",
+    "dqF": "DQF",
+    "scale_factor": 0.0024416300002485514,
+    "add_offset": 180.0,
+    "fill": 65535,
+    "valid_range_packed": [
+     0,
+     65530
+    ],
+    "cell_methods": "local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+    "units": "K",
+    "dqf_histogram": {
+     "0": 119868,
+     "1": 29413,
+     "2": 6790,
+     "3": 93929
+    },
+    "populations": {
+     "produced_valid_any_dqf": {
+      "n": 149281,
+      "min": 180.0,
+      "max": 299.8962411622051,
+      "mean": 251.7482668098798,
+      "std_pop_ddof0": 28.12993468115911,
+      "std_samp_ddof1": 28.13002889970001,
+      "exact_fraction_minmax": [
+       "180",
+       "1288044547985/4294967296"
+      ],
+      "packed_min": 0,
+      "packed_max": 49105,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 299.89532470703125,
+        "recomputed": 299.8962411622051,
+        "diff": 0.0009164551738649607,
+        "ulp32": 30
+       },
+       "mean": {
+        "stored": 259.9215393066406,
+        "recomputed": 251.7482668098798,
+        "diff": -8.17327249676083,
+        "ulp32": 407143
+       },
+       "std": {
+        "stored": 23.281267166137695,
+        "recomputed": 28.12993468115911,
+        "diff": 4.848667515021415,
+        "ulp32": 2542098
+       },
+       "std_samp": {
+        "stored": 23.281267166137695,
+        "recomputed": 28.13002889970001,
+        "diff": 4.848761733562316,
+        "ulp32": 2542148
+       }
+      }
+     },
+     "good_only": {
+      "n": 119868,
+      "min": 180.0,
+      "max": 299.8962411622051,
+      "mean": 259.9217002941464,
+      "std_pop_ddof0": 23.280652183656937,
+      "std_samp_ddof1": 23.28074929380247,
+      "exact_fraction_minmax": [
+       "180",
+       "1288044547985/4294967296"
+      ],
+      "packed_min": 0,
+      "packed_max": 49105,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 299.89532470703125,
+        "recomputed": 299.8962411622051,
+        "diff": 0.0009164551738649607,
+        "ulp32": 30
+       },
+       "mean": {
+        "stored": 259.9215393066406,
+        "recomputed": 259.9217002941464,
+        "diff": 0.00016098750575110898,
+        "ulp32": 5
+       },
+       "std": {
+        "stored": 23.281267166137695,
+        "recomputed": 23.280652183656937,
+        "diff": -0.0006149824807586413,
+        "ulp32": 322
+       },
+       "std_samp": {
+        "stored": 23.281267166137695,
+        "recomputed": 23.28074929380247,
+        "diff": -0.000517872335226599,
+        "ulp32": 272
+       }
+      }
+     },
+     "good_or_next": {
+      "n": 149281,
+      "min": 180.0,
+      "max": 299.8962411622051,
+      "mean": 251.7482668098798,
+      "std_pop_ddof0": 28.12993468115911,
+      "std_samp_ddof1": 28.13002889970001,
+      "exact_fraction_minmax": [
+       "180",
+       "1288044547985/4294967296"
+      ],
+      "packed_min": 0,
+      "packed_max": 49105,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 299.89532470703125,
+        "recomputed": 299.8962411622051,
+        "diff": 0.0009164551738649607,
+        "ulp32": 30
+       },
+       "mean": {
+        "stored": 259.9215393066406,
+        "recomputed": 251.7482668098798,
+        "diff": -8.17327249676083,
+        "ulp32": 407143
+       },
+       "std": {
+        "stored": 23.281267166137695,
+        "recomputed": 28.12993468115911,
+        "diff": 4.848667515021415,
+        "ulp32": 2542098
+       },
+       "std_samp": {
+        "stored": 23.281267166137695,
+        "recomputed": 28.13002889970001,
+        "diff": 4.848761733562316,
+        "ulp32": 2542148
+       }
+      }
+     },
+     "good_or_next_two": {
+      "n": 149281,
+      "min": 180.0,
+      "max": 299.8962411622051,
+      "mean": 251.7482668098798,
+      "std_pop_ddof0": 28.12993468115911,
+      "std_samp_ddof1": 28.13002889970001,
+      "exact_fraction_minmax": [
+       "180",
+       "1288044547985/4294967296"
+      ],
+      "packed_min": 0,
+      "packed_max": 49105,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 299.89532470703125,
+        "recomputed": 299.8962411622051,
+        "diff": 0.0009164551738649607,
+        "ulp32": 30
+       },
+       "mean": {
+        "stored": 259.9215393066406,
+        "recomputed": 251.7482668098798,
+        "diff": -8.17327249676083,
+        "ulp32": 407143
+       },
+       "std": {
+        "stored": 23.281267166137695,
+        "recomputed": 28.12993468115911,
+        "diff": 4.848667515021415,
+        "ulp32": 2542098
+       },
+       "std_samp": {
+        "stored": 23.281267166137695,
+        "recomputed": 28.13002889970001,
+        "diff": 4.848761733562316,
+        "ulp32": 2542148
+       }
+      }
+     },
+     "dqf_nonfill_valid": {
+      "n": 149281,
+      "min": 180.0,
+      "max": 299.8962411622051,
+      "mean": 251.7482668098798,
+      "std_pop_ddof0": 28.12993468115911,
+      "std_samp_ddof1": 28.13002889970001,
+      "exact_fraction_minmax": [
+       "180",
+       "1288044547985/4294967296"
+      ],
+      "packed_min": 0,
+      "packed_max": 49105,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 299.89532470703125,
+        "recomputed": 299.8962411622051,
+        "diff": 0.0009164551738649607,
+        "ulp32": 30
+       },
+       "mean": {
+        "stored": 259.9215393066406,
+        "recomputed": 251.7482668098798,
+        "diff": -8.17327249676083,
+        "ulp32": 407143
+       },
+       "std": {
+        "stored": 23.281267166137695,
+        "recomputed": 28.12993468115911,
+        "diff": 4.848667515021415,
+        "ulp32": 2542098
+       },
+       "std_samp": {
+        "stored": 23.281267166137695,
+        "recomputed": 28.13002889970001,
+        "diff": 4.848761733562316,
+        "ulp32": 2542148
+       }
+      }
+     }
+    },
+    "scalar_names": {
+     "min": "minimum_cloud_top_temperature",
+     "max": "maximum_cloud_top_temperature",
+     "mean": "mean_cloud_top_temperature",
+     "std": "std_dev_cloud_top_temperature"
+    }
+   }
+  ],
+  "sha256": "f34eef41920b3385533e12534345357452539826d1d5118fb3a088cb71cba3cd",
+  "bytes_fetched_range": 360990,
+  "range_requests": 45
+ },
+ {
+  "product": "ACHT",
+  "prefix": "ABI-L2-ACHTM",
+  "era": "deep current 2026/340/18",
+  "key": "ABI-L2-ACHTM/2026/340/18/OR_ABI-L2-ACHTM1-M6_G19_s20263401800291_e20263401800349_c20263401801064.nc",
+  "size": 471985,
+  "etag_listing": "\"77e3791f7204c8b5899b374e6c4b4acd\"",
+  "etag": "\"77e3791f7204c8b5899b374e6c4b4acd\"",
+  "method": "range_pixels_8k_acht_reread",
+  "s_time": "2026-12-06 18:00:29",
+  "spatial_resolution": "2.0km at nadir",
+  "ok": true,
+  "globals": {
+   "_NCProperties": "version=2,netcdf=4.9.3,hdf5=1.14.6",
+   "naming_authority": "gov.nesdis.noaa",
+   "Conventions": "CF-1.7",
+   "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+   "standard_name_vocabulary": "CF Standard Name Table (v35, 20 July 2016)",
+   "institution": "DOC/NOAA/NESDIS > U.S. Department of Commerce, National Oceanic and Atmospheric Administration, National Environmental Satellite, Data, and Information Services",
+   "project": "GOES",
+   "production_site": "GCCS",
+   "production_environment": "OE",
+   "production_cluster": "L2 Green",
+   "spatial_resolution": "2.0km at nadir",
+   "orbital_slot": "GOES-East",
+   "platform_ID": "G19",
+   "instrument_type": "GOES-R Series Advanced Baseline Imager (ABI)",
+   "scene_id": "Mesoscale",
+   "instrument_ID": "FM4",
+   "dataset_name": "OR_ABI-L2-ACHTM1-M6_G19_s20263401800291_e20263401800349_c20263401801064.nc",
+   "keywords_vocabulary": "NASA Global Change Master Directory (GCMD) Earth Science Keywords, Version 7.0.0.0.0",
+   "license": "Unclassified data.  Access is restricted to approved users only.",
+   "processing_level": "National Aeronautics and Space Administration (NASA) L2",
+   "cdm_data_type": "Image",
+   "iso_series_metadata_id": "8c98eff0-afda-11e1-afa6-0800200c9a66",
+   "title": "ABI L2 Cloud Top Temperature",
+   "summary": "The Cloud Top Temperature product consists of the temperature at the top of clouds. The product is derived using a physical retrieval composed of a radiative transfer model that calculates clear sky radiances, which is then used to compute the air temperature at cloud top. Product data is generated both day and night.",
+   "keywords": "ATMOSPHERE > CLOUDS > CLOUD TOP TEMPERATURE",
+   "date_created": "2026-12-06T18:01:06.4Z",
+   "time_coverage_start": "2026-12-06T18:00:29.1Z",
+   "time_coverage_end": "2026-12-06T18:00:34.9Z",
+   "timeline_id": "ABI Mode 6",
+   "production_data_source": "Realtime",
+   "id": "b5117c44-1069-46dd-9e5e-989b177c288c"
+  },
+  "dynamic_container_info": null,
+  "datasets": [
+   {
+    "name": "DQF",
+    "shape": [
+     500,
+     500
+    ],
+    "dtype": "uint8",
+    "attrs": {
+     "_FillValue": 255,
+     "valid_range": [
+      0,
+      3
+     ],
+     "flag_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "number_of_qf_values": 5,
+     "percent_good_quality_qf": 0.788815975189209,
+     "percent_marginal_quality_qf": 0.09188800305128098,
+     "percent_retrieval_attempted_qf": 0.015507999807596207,
+     "percent_bad_quality_qf": 0.10378800332546234,
+     "percent_opaque_retrieval_qf": 0.0,
+     "long_name": "ABI L2+ Cloud Top Temperature data quality flags",
+     "standard_name": "status_flag",
+     "units": "1",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y x",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: point solar_zenith_angle: point t: point area: point",
+     "flag_meanings": "good_quality_qf marginal_quality_qf retrieval_attempted_qf bad_quality_qf opaque_retrieval_qf"
+    }
+   },
+   {
+    "name": "TEMP",
+    "shape": [
+     500,
+     500
+    ],
+    "dtype": "uint16",
+    "attrs": {
+     "_FillValue": 65535,
+     "valid_range": [
+      0,
+      65530
+     ],
+     "scale_factor": 0.0024416300002485514,
+     "add_offset": 180.0,
+     "long_name": "ABI L2+ Cloud Top Temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "units": "K",
+     "resolution": "y: 0.000056 rad x: 0.000056 rad",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y x",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+     "ancillary_variables": "DQF"
+    }
+   },
+   {
+    "name": "algorithm_dynamic_input_data_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for filenames of dynamic algorithm input data",
+     "input_ABI_L2_brightness_temperature_band_11_2km_data": "OR_ABI-L2-CMIPM1-M6C11_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_13_2km_data": "OR_ABI-L2-CMIPM1-M6C13_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_14_2km_data": "OR_ABI-L2-CMIPM1-M6C14_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_15_2km_data": "OR_ABI-L2-CMIPM1-M6C15_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_16_2km_data": "OR_ABI-L2-CMIPM1-M6C16_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_7_2km_data": "OR_ABI-L2-CMIPM1-M6C07_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L2_brightness_temperature_band_9_2km_data": "OR_ABI-L2-CMIPM1-M6C09_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L1b_radiance_band_11_2km_data": "OR_ABI-L1b-RadM1-M6C11_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L1b_radiance_band_13_2km_data": "OR_ABI-L1b-RadM1-M6C13_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L1b_radiance_band_14_2km_data": "OR_ABI-L1b-RadM1-M6C14_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L1b_radiance_band_15_2km_data": "OR_ABI-L1b-RadM1-M6C15_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L1b_radiance_band_16_2km_data": "OR_ABI-L1b-RadM1-M6C16_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L1b_radiance_band_7_2km_data": "OR_ABI-L1b-RadM1-M6C07_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L1b_radiance_band_9_2km_data": "OR_ABI-L1b-RadM1-M6C09_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_dynamic_ancillary_global_snow_mask_data": "OR_I_ANC-GlobalSnowMask_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_geopotential_height_profile_data": "OR_I_ANC-GeoHgt-101-TI_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_air_temperature_data": "OR_I_ANC-SurAirTemp_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_geopotential_height_data": "OR_I_ANC-SurGeoHgt-TI_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_level_index_data": "OR_I_ANC-SurIdx-Der_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_pressure_data": "OR_I_ANC-SurPress-TI_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_surface_temperature_data": "OR_I_ANC-SurTemp20_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_temperature_profile_data": "OR_I_ANC-TempPro-101_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_tropopause_geopotential_height_data": "OR_I_ANC-TropGeoHgt_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_tropopause_level_index_data": "OR_I_ANC-TroIdx-Der_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_tropopause_pressure_data": "OR_I_ANC-TropPress_s*_e*_c*.nc",
+     "input_dynamic_ancillary_NWP_tropopause_temperature_data": "OR_I_ANC-TropTemp_s*_e*_c*.nc",
+     "input_ABI_L2_auxiliary_solar_azimuth_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L2_auxiliary_solar_zenith_angle_data": "OR_I_ABI-L2-AUXM1-M6_G19_s20263401800291_e20263401800*_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_cloud_phase_uncertainties_data": "OR_I_ABI-L2-ACMM1-M6_G19_s20263401800291_e20263401800349_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_probability_data": "OR_ABI-L2-ACMM1-M6_G19_s20263401800291_e20263401800349_c*.nc",
+     "input_ABI_L2_4_level_cloud_mask_data": "OR_ABI-L2-ACMM1-M6_G19_s20263401800291_e20263401800349_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_mask_ice_cloud_probabilities_data": "OR_I_ABI-L2-ACMM1-M6_G19_s20263401800291_e20263401800349_c*.nc",
+     "input_ABI_L2_intermediate_product_cloud_type_data": "OR_I_ABI-L2-ACTPTYPEM1-M6_G19_s20263401800291_e20263401800349_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_altitude_data": "OR_I_ABI-L2-EOCHM1-M6_G19_s20263401800291_e20263401800349_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_pressure_data": "OR_I_ABI-L2-EOCHM1-M6_G19_s20263401800291_e20263401800349_c*.nc",
+     "input_ABI_L2_intermediate_product_opaque_cloud_top_temperature_data": "OR_I_ABI-L2-EOCHM1-M6_G19_s20263401800291_e20263401800349_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_11_data": "OR_I_ABI-L2-TARPEF_C11_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_13_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_14_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_15_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_16_data": "OR_I_ABI-L2-TARPEF_C16_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_7_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_9_data": "OR_I_ABI-L2-TARPEF_C09_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_11_profile_data": "OR_I_ABI-L2-TARPEF_C11_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_13_profile_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_14_profile_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_15_profile_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_16_profile_data": "OR_I_ABI-L2-TARPEF_C16_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_7_profile_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_radiance_band_9_profile_data": "OR_I_ABI-L2-TARPEF_C09_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_11_profile_data": "OR_I_ABI-L2-TARPEF_C11_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_13_profile_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_14_profile_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_15_profile_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_16_profile_data": "OR_I_ABI-L2-TARPEF_C16_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_7_profile_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_clear_sky_transmittance_band_9_profile_data": "OR_I_ABI-L2-TARPEF_C09_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_11_profile_data": "OR_I_ABI-L2-TARPEF_C11_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_13_profile_data": "OR_I_ABI-L2-TARPEF_C13_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_14_profile_data": "OR_I_ABI-L2-TARPEF_C14_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_15_profile_data": "OR_I_ABI-L2-TARPEF_C15_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_16_profile_data": "OR_I_ABI-L2-TARPEF_C16_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_7_profile_data": "OR_I_ABI-L2-TARPEF_C07_s*_e*_c*.nc",
+     "input_ABI_L2_intermediate_product_CRTM_cloudy_sky_radiance_band_9_profile_data": "OR_I_ABI-L2-TARPEF_C09_s*_e*_c*.nc"
+    },
+    "container_text": 0
+   },
+   {
+    "name": "algorithm_product_version_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for algorithm package filename and product version",
+     "algorithm_version": "OR_ABI-L2-ALG-ACH_v02r00.zip",
+     "product_version": "v02r00"
+    },
+    "container_text": 0
+   },
+   {
+    "name": "band",
+    "shape": [
+     1
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         1",
+     "_Netcdf4Dimid": 3
+    },
+    "value": 0.0
+   },
+   {
+    "name": "cloud_pixels",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "_FillValue": -1,
+     "long_name": "number of cloudy or probably cloudy pixels",
+     "units": "count",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (interval: 0.000056 rad comment: based on temporally coincident intermediate 4-level cloud mask produced by clear sky mask algorithm) where cloud"
+    },
+    "value": 322517
+   },
+   {
+    "name": "geospatial_lat_lon_extent",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "geospatial_westbound_longitude": -81.85240173339844,
+     "geospatial_northbound_latitude": 45.72596740722656,
+     "geospatial_eastbound_longitude": -68.14759826660156,
+     "geospatial_southbound_latitude": 32.27376937866211,
+     "geospatial_lat_center": 38.49225616455078,
+     "geospatial_lon_center": -75.0,
+     "geospatial_lat_nadir": 0.0,
+     "geospatial_lon_nadir": -75.0,
+     "long_name": "geospatial latitude and longitude references",
+     "geospatial_lat_units": "degrees_north",
+     "geospatial_lon_units": "degrees_east"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "goes_imager_projection",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "perspective_point_height": 35786023.0,
+     "semi_major_axis": 6378137.0,
+     "semi_minor_axis": 6356752.31414,
+     "inverse_flattening": 298.2572221,
+     "latitude_of_projection_origin": 0.0,
+     "longitude_of_projection_origin": -75.0,
+     "long_name": "GOES-R ABI fixed grid projection",
+     "grid_mapping_name": "geostationary",
+     "sweep_angle_axis": "x"
+    },
+    "value": 0
+   },
+   {
+    "name": "granule_level_quality_flag",
+    "shape": [],
+    "dtype": "int64",
+    "attrs": {
+     "flag_masks": [
+      0,
+      1,
+      63
+     ],
+     "_FillValue": -999,
+     "valid_range": [
+      0,
+      63
+     ],
+     "long_name": "Cloud Height Granule Level Degradation Quality Flag",
+     "flag_meanings": "valid_channels channel_missing algorithm_failure",
+     "units": "1"
+    },
+    "value": 0
+   },
+   {
+    "name": "local_zenith_angle",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "threshold angle between the line of sight to the satellite and the local zenith at the observation target for good quality cloud top temperature, pressure and height data production",
+     "standard_name": "platform_zenith_angle",
+     "units": "degree",
+     "bounds": "local_zenith_angle_bounds"
+    },
+    "value": 70.0
+   },
+   {
+    "name": "local_zenith_angle_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "local zenith angle degree range where good quality cloud top temperature, pressure and height data is produced"
+    },
+    "value": [
+     0.0,
+     70.0
+    ]
+   },
+   {
+    "name": "maximum_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "long_name": "maximum cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: maximum (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 302.072021484375
+   },
+   {
+    "name": "mean_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "long_name": "mean cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 243.92945861816406
+   },
+   {
+    "name": "minimum_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "_FillValue": -999.0,
+     "valid_range": [
+      180.0,
+      340.0
+     ],
+     "long_name": "minimum cloud top temperature",
+     "standard_name": "air_temperature_at_cloud_top",
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 170.0
+   },
+   {
+    "name": "nominal_satellite_height",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "_FillValue": -999.0,
+     "long_name": "nominal satellite height above GRS 80 ellipsoid (platform altitude)",
+     "standard_name": "height_above_reference_ellipsoid",
+     "units": "km"
+    },
+    "value": 35786.0234375
+   },
+   {
+    "name": "nominal_satellite_subpoint_lat",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "_FillValue": -999.0,
+     "long_name": "nominal satellite subpoint latitude (platform latitude)",
+     "standard_name": "latitude",
+     "units": "degrees_north"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "nominal_satellite_subpoint_lon",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "_FillValue": -999.0,
+     "long_name": "nominal satellite subpoint longitude (platform longitude)",
+     "standard_name": "longitude",
+     "units": "degrees_east"
+    },
+    "value": -75.19999694824219
+   },
+   {
+    "name": "number_of_LZA_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "_Netcdf4Dimid": 5,
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_SZA_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "_Netcdf4Dimid": 6,
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "_Netcdf4Dimid": 4,
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       0
+      ],
+      [
+       "<HDF5 object reference>",
+       0
+      ]
+     ]
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "number_of_time_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": ">f4",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "This is a netCDF dimension but not a netCDF variable.         2",
+     "_Netcdf4Dimid": 2,
+     "REFERENCE_LIST": "(<HDF5 object reference>, 0)"
+    },
+    "value": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "name": "outlier_pixels",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "_FillValue": -1,
+     "long_name": "number of cloud top temperature pixels whose value is outside valid measurement range",
+     "units": "count",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels whose values are outside valid measurement range only) where cloud"
+    },
+    "value": 213
+   },
+   {
+    "name": "percent_uncorrectable_GRB_errors",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "_FillValue": -999.0,
+     "valid_range": [
+      0.0,
+      1.0
+     ],
+     "long_name": "percent data lost due to uncorrectable GRB errors",
+     "units": "percent",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (uncorrectable GRB errors only)"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "percent_uncorrectable_L0_errors",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "_FillValue": -999.0,
+     "valid_range": [
+      0.0,
+      1.0
+     ],
+     "long_name": "percent data lost due to uncorrectable L0 errors",
+     "units": "percent",
+     "coordinates": "t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "t: sum area: sum (uncorrectable L0 errors only)"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "processing_parm_version_container",
+    "shape": [],
+    "dtype": "int32",
+    "attrs": {
+     "long_name": "container for processing parameter filenames",
+     "L2_processing_parm_version": "OR_ABI-L2-PARM-ACH_v02r00.zip, OR_ANC-L2-PARM-SEMISTATIC_v01r00.zip, OR_ANC-L2-PARM-ANCILLARY_v01r00.zip, OR_ABI-L2-PARM-AUXILIARY_v01r00.zip, OR_ANC-L2-PARM-TARP_v01r00.zip"
+    },
+    "container_text": 0
+   },
+   {
+    "name": "solar_zenith_angle",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "threshold angle between the line of sight to the sun and the local zenith at the observation target for good quality cloud top temperature, pressure and height data production",
+     "standard_name": "solar_zenith_angle",
+     "units": "degree",
+     "bounds": "solar_zenith_angle_bounds"
+    },
+    "value": 180.0
+   },
+   {
+    "name": "solar_zenith_angle_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "solar zenith angle degree range where good quality cloud top temperature, pressure and height data is produced"
+    },
+    "value": [
+     0.0,
+     180.0
+    ]
+   },
+   {
+    "name": "std_dev_cloud_top_temperature",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "_FillValue": -999.0,
+     "long_name": "standard deviation of cloud top temperature values",
+     "standard_name": "air_temperature_at_cloud_top",
+     "units": "K",
+     "coordinates": "local_zenith_angle solar_zenith_angle t y_image x_image",
+     "grid_mapping": "goes_imager_projection",
+     "cell_methods": "local_zenith_angle: sum solar_zenith_angle: sum t: sum area: standard_deviation (interval: 0.000056 rad comment: good quality pixels only) where cloud"
+    },
+    "value": 24.128379821777344
+   },
+   {
+    "name": "t",
+    "shape": [],
+    "dtype": "float64",
+    "attrs": {
+     "long_name": "J2000 epoch mid-point between the start and end image scan in seconds",
+     "standard_name": "time",
+     "units": "seconds since 2000-01-01 12:00:00",
+     "axis": "T",
+     "bounds": "time_bounds"
+    },
+    "value": 849852032.085499
+   },
+   {
+    "name": "time_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float64",
+    "attrs": {
+     "long_name": "Scan start and end times in seconds since epoch (2000-01-01 12:00:00)"
+    },
+    "value": [
+     849852029.197569,
+     849852034.973428
+    ]
+   },
+   {
+    "name": "x",
+    "shape": [
+     500
+    ],
+    "dtype": "int16",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "x",
+     "_Netcdf4Dimid": 1,
+     "scale_factor": 5.6000000768108293e-05,
+     "add_offset": -0.014000000432133675,
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       1
+      ],
+      [
+       "<HDF5 object reference>",
+       1
+      ]
+     ],
+     "units": "rad",
+     "axis": "X",
+     "long_name": "GOES fixed grid projection x-coordinate",
+     "standard_name": "projection_x_coordinate"
+    }
+   },
+   {
+    "name": "x_image",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection x-coordinate center of image",
+     "standard_name": "projection_x_coordinate",
+     "units": "rad",
+     "axis": "X"
+    },
+    "value": 0.0
+   },
+   {
+    "name": "x_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection x-coordinate west/east extent of image",
+     "units": "rad"
+    },
+    "value": [
+     -0.014000000432133675,
+     0.014000000432133675
+    ]
+   },
+   {
+    "name": "y",
+    "shape": [
+     500
+    ],
+    "dtype": "int16",
+    "attrs": {
+     "CLASS": "DIMENSION_SCALE",
+     "NAME": "y",
+     "_Netcdf4Dimid": 0,
+     "scale_factor": -5.6000000768108293e-05,
+     "add_offset": 0.11984000355005264,
+     "REFERENCE_LIST": [
+      [
+       "<HDF5 object reference>",
+       0
+      ],
+      [
+       "<HDF5 object reference>",
+       0
+      ]
+     ],
+     "units": "rad",
+     "axis": "Y",
+     "long_name": "GOES fixed grid projection y-coordinate",
+     "standard_name": "projection_y_coordinate"
+    }
+   },
+   {
+    "name": "y_image",
+    "shape": [],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection y-coordinate center of image",
+     "standard_name": "projection_y_coordinate",
+     "units": "rad",
+     "axis": "Y"
+    },
+    "value": 0.10583999752998352
+   },
+   {
+    "name": "y_image_bounds",
+    "shape": [
+     2
+    ],
+    "dtype": "float32",
+    "attrs": {
+     "long_name": "GOES-R fixed grid projection y-coordinate north/south extent of image",
+     "units": "rad"
+    },
+    "value": [
+     0.11984000355005264,
+     0.091839998960495
+    ]
+   }
+  ],
+  "percent_tests": [
+   {
+    "dataset": "DQF",
+    "shape": [
+     500,
+     500
+    ],
+    "fill": 255,
+    "total": 250000,
+    "produced": 250000,
+    "histogram": {
+     "0": 197204,
+     "1": 22972,
+     "2": 3877,
+     "3": 25947
+    },
+    "tests": [
+     {
+      "meaning": "good_quality_qf",
+      "flag_value": 0,
+      "attr": "percent_good_quality_qf",
+      "stored": 0.788815975189209,
+      "count": 197204,
+      "candidates": {
+       "total_grid_points": {
+        "count": 197204,
+        "denominator": 250000,
+        "fraction_count/den": "49301/62500",
+        "float64": 0.788816,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 2.4810790977269903e-08,
+        "frac100_ulp32": 55825289
+       },
+       "produced_nonfill": {
+        "count": 197204,
+        "denominator": 250000,
+        "fraction_count/den": "49301/62500",
+        "float64": 0.788816,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 2.4810790977269903e-08,
+        "frac100_ulp32": 55825289
+       }
+      }
+     },
+     {
+      "meaning": "marginal_quality_qf",
+      "flag_value": 1,
+      "attr": "percent_marginal_quality_qf",
+      "stored": 0.09188800305128098,
+      "count": 22972,
+      "candidates": {
+       "total_grid_points": {
+        "count": 22972,
+        "denominator": 250000,
+        "fraction_count/den": "5743/62500",
+        "float64": 0.091888,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -3.0512809778837635e-09,
+        "frac100_ulp32": 56022412
+       },
+       "produced_nonfill": {
+        "count": 22972,
+        "denominator": 250000,
+        "fraction_count/den": "5743/62500",
+        "float64": 0.091888,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -3.0512809778837635e-09,
+        "frac100_ulp32": 56022412
+       }
+      }
+     },
+     {
+      "meaning": "retrieval_attempted_qf",
+      "flag_value": 2,
+      "attr": "percent_retrieval_attempted_qf",
+      "stored": 0.015507999807596207,
+      "count": 3877,
+      "candidates": {
+       "total_grid_points": {
+        "count": 3877,
+        "denominator": 250000,
+        "fraction_count/den": "3877/250000",
+        "float64": 0.015508,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 1.9240379255103246e-10,
+        "frac100_ulp32": 55077721
+       },
+       "produced_nonfill": {
+        "count": 3877,
+        "denominator": 250000,
+        "fraction_count/den": "3877/250000",
+        "float64": 0.015508,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 1.9240379255103246e-10,
+        "frac100_ulp32": 55077721
+       }
+      }
+     },
+     {
+      "meaning": "bad_quality_qf",
+      "flag_value": 3,
+      "attr": "percent_bad_quality_qf",
+      "stored": 0.10378800332546234,
+      "count": 25947,
+      "candidates": {
+       "total_grid_points": {
+        "count": 25947,
+        "denominator": 250000,
+        "fraction_count/den": "25947/250000",
+        "float64": 0.103788,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -3.3254623360567948e-09,
+        "frac100_ulp32": 55673027
+       },
+       "produced_nonfill": {
+        "count": 25947,
+        "denominator": 250000,
+        "fraction_count/den": "25947/250000",
+        "float64": 0.103788,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": -3.3254623360567948e-09,
+        "frac100_ulp32": 55673027
+       }
+      }
+     },
+     {
+      "meaning": "opaque_retrieval_qf",
+      "flag_value": 4,
+      "attr": "percent_opaque_retrieval_qf",
+      "stored": 0.0,
+      "count": 0,
+      "candidates": {
+       "total_grid_points": {
+        "count": 0,
+        "denominator": 250000,
+        "fraction_count/den": "0/1",
+        "float64": 0.0,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 0.0,
+        "frac100_ulp32": 0
+       },
+       "produced_nonfill": {
+        "count": 0,
+        "denominator": 250000,
+        "fraction_count/den": "0/1",
+        "float64": 0.0,
+        "ulp32_vs_stored": 0,
+        "diff_vs_stored": 0.0,
+        "frac100_ulp32": 0
+       }
+      }
+     }
+    ],
+    "unmapped_percent_attrs": {}
+   }
+  ],
+  "scalars": {
+   "band": 0.0,
+   "cloud_pixels": 322517,
+   "geospatial_lat_lon_extent": 0.0,
+   "goes_imager_projection": 0,
+   "granule_level_quality_flag": 0,
+   "local_zenith_angle": 70.0,
+   "maximum_cloud_top_temperature": 302.072021484375,
+   "mean_cloud_top_temperature": 243.92945861816406,
+   "minimum_cloud_top_temperature": 170.0,
+   "nominal_satellite_height": 35786.0234375,
+   "nominal_satellite_subpoint_lat": 0.0,
+   "nominal_satellite_subpoint_lon": -75.19999694824219,
+   "outlier_pixels": 213,
+   "percent_uncorrectable_GRB_errors": 0.0,
+   "percent_uncorrectable_L0_errors": 0.0,
+   "solar_zenith_angle": 180.0,
+   "std_dev_cloud_top_temperature": 24.128379821777344,
+   "t": 849852032.085499,
+   "x_image": 0.0,
+   "y_image": 0.10583999752998352
+  },
+  "envelope": [
+   {
+    "grid": "TEMP",
+    "dqF": "DQF",
+    "scale_factor": 0.0024416300002485514,
+    "add_offset": 180.0,
+    "fill": 65535,
+    "valid_range_packed": [
+     0,
+     65530
+    ],
+    "cell_methods": "local_zenith_angle: point (good quality pixel produced) solar_zenith_angle: point (good quality pixel produced) t: point area: point",
+    "units": "K",
+    "dqf_histogram": {
+     "0": 197204,
+     "1": 22972,
+     "2": 3877,
+     "3": 25947
+    },
+    "populations": {
+     "produced_valid_any_dqf": {
+      "n": 220176,
+      "min": 180.0,
+      "max": 302.0717334924266,
+      "mean": 241.03494288441493,
+      "std_pop_ddof0": 24.88916389856818,
+      "std_samp_ddof1": 24.889220419825453,
+      "exact_fraction_minmax": [
+       "180",
+       "324347054099/1073741824"
+      ],
+      "packed_min": 0,
+      "packed_max": 49996,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 302.072021484375,
+        "recomputed": 302.0717334924266,
+        "diff": -0.0002879919484257698,
+        "ulp32": 9
+       },
+       "mean": {
+        "stored": 243.92945861816406,
+        "recomputed": 241.03494288441493,
+        "diff": -2.894515733749131,
+        "ulp32": 189695
+       },
+       "std": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.88916389856818,
+        "diff": 0.7607840767908378,
+        "ulp32": 398870
+       },
+       "std_samp": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.889220419825453,
+        "diff": 0.7608405980481088,
+        "ulp32": 398900
+       }
+      }
+     },
+     "good_only": {
+      "n": 197204,
+      "min": 180.0,
+      "max": 302.0717334924266,
+      "mean": 243.92954032825546,
+      "std_pop_ddof0": 24.128179419092014,
+      "std_samp_ddof1": 24.128240595009295,
+      "exact_fraction_minmax": [
+       "180",
+       "324347054099/1073741824"
+      ],
+      "packed_min": 0,
+      "packed_max": 49996,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 302.072021484375,
+        "recomputed": 302.0717334924266,
+        "diff": -0.0002879919484257698,
+        "ulp32": 9
+       },
+       "mean": {
+        "stored": 243.92945861816406,
+        "recomputed": 243.92954032825546,
+        "diff": 8.171009139346097e-05,
+        "ulp32": 5
+       },
+       "std": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.128179419092014,
+        "diff": -0.00020040268532994787,
+        "ulp32": 105
+       },
+       "std_samp": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.128240595009295,
+        "diff": -0.0001392267680486725,
+        "ulp32": 73
+       }
+      }
+     },
+     "good_or_next": {
+      "n": 220176,
+      "min": 180.0,
+      "max": 302.0717334924266,
+      "mean": 241.03494288441493,
+      "std_pop_ddof0": 24.88916389856818,
+      "std_samp_ddof1": 24.889220419825453,
+      "exact_fraction_minmax": [
+       "180",
+       "324347054099/1073741824"
+      ],
+      "packed_min": 0,
+      "packed_max": 49996,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 302.072021484375,
+        "recomputed": 302.0717334924266,
+        "diff": -0.0002879919484257698,
+        "ulp32": 9
+       },
+       "mean": {
+        "stored": 243.92945861816406,
+        "recomputed": 241.03494288441493,
+        "diff": -2.894515733749131,
+        "ulp32": 189695
+       },
+       "std": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.88916389856818,
+        "diff": 0.7607840767908378,
+        "ulp32": 398870
+       },
+       "std_samp": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.889220419825453,
+        "diff": 0.7608405980481088,
+        "ulp32": 398900
+       }
+      }
+     },
+     "good_or_next_two": {
+      "n": 220176,
+      "min": 180.0,
+      "max": 302.0717334924266,
+      "mean": 241.03494288441493,
+      "std_pop_ddof0": 24.88916389856818,
+      "std_samp_ddof1": 24.889220419825453,
+      "exact_fraction_minmax": [
+       "180",
+       "324347054099/1073741824"
+      ],
+      "packed_min": 0,
+      "packed_max": 49996,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 302.072021484375,
+        "recomputed": 302.0717334924266,
+        "diff": -0.0002879919484257698,
+        "ulp32": 9
+       },
+       "mean": {
+        "stored": 243.92945861816406,
+        "recomputed": 241.03494288441493,
+        "diff": -2.894515733749131,
+        "ulp32": 189695
+       },
+       "std": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.88916389856818,
+        "diff": 0.7607840767908378,
+        "ulp32": 398870
+       },
+       "std_samp": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.889220419825453,
+        "diff": 0.7608405980481088,
+        "ulp32": 398900
+       }
+      }
+     },
+     "dqf_nonfill_valid": {
+      "n": 220176,
+      "min": 180.0,
+      "max": 302.0717334924266,
+      "mean": 241.03494288441493,
+      "std_pop_ddof0": 24.88916389856818,
+      "std_samp_ddof1": 24.889220419825453,
+      "exact_fraction_minmax": [
+       "180",
+       "324347054099/1073741824"
+      ],
+      "packed_min": 0,
+      "packed_max": 49996,
+      "diffs_vs_stored": {
+       "min": {
+        "stored": 170.0,
+        "recomputed": 180.0,
+        "diff": 10.0,
+        "ulp32": 655360
+       },
+       "max": {
+        "stored": 302.072021484375,
+        "recomputed": 302.0717334924266,
+        "diff": -0.0002879919484257698,
+        "ulp32": 9
+       },
+       "mean": {
+        "stored": 243.92945861816406,
+        "recomputed": 241.03494288441493,
+        "diff": -2.894515733749131,
+        "ulp32": 189695
+       },
+       "std": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.88916389856818,
+        "diff": 0.7607840767908378,
+        "ulp32": 398870
+       },
+       "std_samp": {
+        "stored": 24.128379821777344,
+        "recomputed": 24.889220419825453,
+        "diff": 0.7608405980481088,
+        "ulp32": 398900
+       }
+      }
+     }
+    },
+    "scalar_names": {
+     "min": "minimum_cloud_top_temperature",
+     "max": "maximum_cloud_top_temperature",
+     "mean": "mean_cloud_top_temperature",
+     "std": "std_dev_cloud_top_temperature"
+    }
+   }
+  ],
+  "sha256": "19c37a40eae0ad1c3971d9b55e998ad60c482073291fb58792f254d51abdd568",
+  "bytes_fetched_range": 471985,
+  "range_requests": 58
+ }
+]

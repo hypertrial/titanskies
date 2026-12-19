@@ -1,0 +1,81 @@
+picks 16
+s20250150000194_e202 vol 2561486.0 out 3928
+   rain_all_good            n=   267333 rel=-5.934e-06 absdiff=15.200 quantbound=203.978 ratio=0.075
+   rain_1to100_good         n=   266523 rel=+3.265e-02 absdiff=80984.873 quantbound=203.360 ratio=398.235
+   positive_all_good        n=   298022 rel=-1.130e-02 absdiff=29285.564 quantbound=227.394 ratio=128.788
+   positive_lt100_good      n=   297212 rel=+2.061e-02 absdiff=51714.509 quantbound=226.776 ratio=228.043
+   all_lt100_good           n= 20275810 rel=+2.061e-02 absdiff=51714.509 quantbound=15470.646 ratio=3.343
+   all_good                 n= 20276620 rel=-1.130e-02 absdiff=29285.564 quantbound=15471.264 ratio=1.893
+   rain_all_anydqf          n=   405574 rel=-1.984e-01 absdiff=634076.934 quantbound=309.457 ratio=2048.998
+   outlier cands {'good_rate>=100': 810, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 810, 'good_outside_1_100_among_rain': 810, 'good_rate>=100_or_fill?': 810, 'good_DN==fill_excluded?': 0}
+s20250410300204_e202 vol 2085669.0 out 1291
+   rain_all_good            n=   320050 rel=-1.196e-05 absdiff=24.937 quantbound=244.201 ratio=0.102
+   rain_1to100_good         n=   320014 rel=+1.717e-03 absdiff=3575.067 quantbound=244.174 ratio=14.641
+   positive_all_good        n=   342020 rel=-1.010e-02 absdiff=21281.959 quantbound=260.965 ratio=81.551
+   positive_lt100_good      n=   341984 rel=-8.407e-03 absdiff=17681.956 quantbound=260.937 ratio=67.763
+   all_lt100_good           n= 20276584 rel=-8.407e-03 absdiff=17681.956 quantbound=15471.236 ratio=1.143
+   all_good                 n= 20276620 rel=-1.010e-02 absdiff=21281.959 quantbound=15471.264 ratio=1.376
+   rain_all_anydqf          n=   431492 rel=-1.711e-01 absdiff=430647.403 quantbound=329.233 ratio=1308.033
+   outlier cands {'good_rate>=100': 36, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 36, 'good_outside_1_100_among_rain': 36, 'good_rate>=100_or_fill?': 36, 'good_DN==fill_excluded?': 0}
+s20250690300202_e202 vol 2186395.0 out 7538
+   rain_all_good            n=   289251 rel=-2.818e-06 absdiff=6.162 quantbound=220.701 ratio=0.028
+   rain_1to100_good         n=   288951 rel=+1.391e-02 absdiff=29993.865 quantbound=220.473 ratio=136.044
+   positive_all_good        n=   328358 rel=-1.685e-02 absdiff=37465.638 quantbound=250.540 ratio=149.539
+   positive_lt100_good      n=   328058 rel=-3.403e-03 absdiff=7465.610 quantbound=250.312 ratio=29.825
+   all_lt100_good           n= 20276320 rel=-3.403e-03 absdiff=7465.610 quantbound=15471.035 ratio=0.483
+   all_good                 n= 20276620 rel=-1.685e-02 absdiff=37465.638 quantbound=15471.264 ratio=2.422
+   rain_all_anydqf          n=   403599 rel=-1.808e-01 absdiff=482550.284 quantbound=307.950 ratio=1566.976
+   outlier cands {'good_rate>=100': 300, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 300, 'good_outside_1_100_among_rain': 300, 'good_rate>=100_or_fill?': 300, 'good_DN==fill_excluded?': 0}
+s20250740000206_e202 vol 3827706.0 out 3650
+   rain_all_good            n=   379318 rel=+3.142e-05 absdiff=120.245 quantbound=289.423 ratio=0.415
+   rain_1to100_good         n=   378012 rel=+3.536e-02 absdiff=130720.364 quantbound=288.427 ratio=453.218
+   positive_all_good        n=   414389 rel=-8.715e-03 absdiff=33650.832 quantbound=316.183 ratio=106.428
+   positive_lt100_good      n=   413083 rel=+2.599e-02 absdiff=96949.286 quantbound=315.186 ratio=307.593
+   all_lt100_good           n= 20275314 rel=+2.599e-02 absdiff=96949.286 quantbound=15470.267 ratio=6.267
+   all_good                 n= 20276620 rel=-8.715e-03 absdiff=33650.832 quantbound=15471.264 ratio=2.175
+   rain_all_anydqf          n=   518953 rel=-1.530e-01 absdiff=691564.625 quantbound=395.966 ratio=1746.524
+   outlier cands {'good_rate>=100': 1306, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 1306, 'good_outside_1_100_among_rain': 1306, 'good_rate>=100_or_fill?': 1306, 'good_DN==fill_excluded?': 0}
+s20251000300208_e202 vol 4370533.5 out 15304
+   rain_all_good            n=   263497 rel=+3.129e-06 absdiff=13.674 quantbound=201.051 ratio=0.068
+   rain_1to100_good         n=   254713 rel=+2.515e-01 absdiff=878414.471 quantbound=194.349 ratio=4519.789
+   positive_all_good        n=   289217 rel=-5.612e-03 absdiff=24665.620 quantbound=220.675 ratio=111.773
+   positive_lt100_good      n=   280433 rel=+2.428e-01 absdiff=853735.177 quantbound=213.973 ratio=3989.917
+   all_lt100_good           n= 20267836 rel=+2.428e-01 absdiff=853735.177 quantbound=15464.562 ratio=55.206
+   all_good                 n= 20276620 rel=-5.612e-03 absdiff=24665.620 quantbound=15471.264 ratio=1.594
+   rain_all_anydqf          n=   381117 rel=-8.836e-02 absdiff=423592.152 quantbound=290.796 ratio=1456.664
+   outlier cands {'good_rate>=100': 8784, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 8784, 'good_outside_1_100_among_rain': 8784, 'good_rate>=100_or_fill?': 8784, 'good_DN==fill_excluded?': 0}
+s20251300300206_e202 vol 2808953.75 out 3984
+   rain_all_good            n=   345451 rel=+8.325e-06 absdiff=23.384 quantbound=263.583 ratio=0.089
+   rain_1to100_good         n=   345193 rel=+9.279e-03 absdiff=25823.408 quantbound=263.386 ratio=98.044
+   positive_all_good        n=   373367 rel=-9.498e-03 absdiff=26934.611 quantbound=284.883 ratio=94.546
+   positive_lt100_good      n=   373109 rel=-4.038e-04 absdiff=1134.587 quantbound=284.686 ratio=3.985
+   all_lt100_good           n= 20276362 rel=-4.038e-04 absdiff=1134.587 quantbound=15471.067 ratio=0.073
+   all_good                 n= 20276620 rel=-9.498e-03 absdiff=26934.611 quantbound=15471.264 ratio=1.741
+   rain_all_anydqf          n=   575338 rel=-3.106e-01 absdiff=1265586.228 quantbound=438.989 ratio=2882.959
+   outlier cands {'good_rate>=100': 258, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 258, 'good_outside_1_100_among_rain': 258, 'good_rate>=100_or_fill?': 258, 'good_DN==fill_excluded?': 0}
+s20251610300211_e202 vol -999.0 out 3278
+   outlier cands {'good_rate>=100': 531, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 1056, 'good_outside_1_100_among_rain': 531, 'good_rate>=100_or_fill?': 531, 'good_DN==fill_excluded?': 0}
+s20251910300204_e202 vol -999.0 out 1931
+   outlier cands {'good_rate>=100': 290, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 384, 'good_outside_1_100_among_rain': 290, 'good_rate>=100_or_fill?': 290, 'good_DN==fill_excluded?': 0}
+s20252220300207_e202 vol -999.0 out 790
+   outlier cands {'good_rate>=100': 61, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 61, 'good_outside_1_100_among_rain': 61, 'good_rate>=100_or_fill?': 61, 'good_DN==fill_excluded?': 0}
+s20252530300209_e202 vol -999.0 out 3314
+   outlier cands {'good_rate>=100': 144, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 144, 'good_outside_1_100_among_rain': 144, 'good_rate>=100_or_fill?': 144, 'good_DN==fill_excluded?': 0}
+s20252830300210_e202 vol -999.0 out 12331
+   outlier cands {'good_rate>=100': 5955, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 5955, 'good_outside_1_100_among_rain': 5955, 'good_rate>=100_or_fill?': 5955, 'good_DN==fill_excluded?': 0}
+s20253140300215_e202 vol -999.0 out 12474
+   outlier cands {'good_rate>=100': 7323, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 7323, 'good_outside_1_100_among_rain': 7323, 'good_rate>=100_or_fill?': 7323, 'good_DN==fill_excluded?': 0}
+s20253440300204_e202 vol -999.0 out 3660
+   outlier cands {'good_rate>=100': 7, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 7, 'good_outside_1_100_among_rain': 7, 'good_rate>=100_or_fill?': 7, 'good_DN==fill_excluded?': 0}
+s20260100300207_e202 vol -999.0 out 1191
+   outlier cands {'good_rate>=100': 48, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 48, 'good_outside_1_100_among_rain': 48, 'good_rate>=100_or_fill?': 48, 'good_DN==fill_excluded?': 0}
+s20260410300209_e202 vol -999.0 out 5470
+   outlier cands {'good_rate>=100': 392, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 392, 'good_outside_1_100_among_rain': 392, 'good_rate>=100_or_fill?': 392, 'good_DN==fill_excluded?': 0}
+s20260690300208_e202 vol -999.0 out 8426
+   outlier cands {'good_rate>=100': 1589, 'good_rate>100': 0, 'anydqf_nonfill_rate>=100': 1609, 'good_outside_1_100_among_rain': 1589, 'good_rate>=100_or_fill?': 1589, 'good_DN==fill_excluded?': 0}
+scan total=672 numeric=144 fill=528
+numeric date range s20250150000194_ .. s20251351830211_
+fill date range s20251610300211_ .. s20262881830205_
+last numeric OR_ABI-L2-RRQPEF-M6_G19_s20251351830211_e20251351839519_c20251351839594.nc
+first fill OR_ABI-L2-RRQPEF-M6_G19_s20251610300211_e20251610309520_c20251610310000.nc
+numeric after first fill (filename order): ['OR_ABI-L2-RRQPEF-M6_G19_s20261910300205_e20261910309516_c20261910309587.nc', 'OR_ABI-L2-RRQPEF-M6_G19_s20261910310205_e20261910319515_c20261910319568.nc', 'OR_ABI-L2-RRQPEF-M6_G19_s20261910320205_e20261910329514_c20261910329588.nc', 'OR_ABI-L2-RRQPEF-M6_G19_s20261910330205_e20261910339514_c20261910339566.nc', 'OR_ABI-L2-RRQPEF-M6_G19_s20261910900208_e20261910909516_c20261910909591.nc'] 112

@@ -1,0 +1,114 @@
+[
+ {
+  "month": "2026-06",
+  "key": "ABI-L2-FDCC/2026/153/08/OR_ABI-L2-FDCC-M6_G19_s20261530801177_e20261530803550_c20261530804156.nc",
+  "powerScalars": {
+   "minimum": 0.0,
+   "mean": -999.0,
+   "maximum": 0.0,
+   "standard_deviation": -999.0,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+  },
+  "tempScalars": {
+   "minimum": 0.0,
+   "mean": -999.0,
+   "maximum": 0.0,
+   "standard_deviation": -999.0,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+  },
+  "areaScalars": {
+   "minimum": 0.0,
+   "mean": -999.0,
+   "maximum": 0.0,
+   "standard_deviation": -999.0,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+  }
+ },
+ {
+  "month": "2026-06",
+  "key": "ABI-L2-FDCC/2026/153/11/OR_ABI-L2-FDCC-M6_G19_s20261531116177_e20261531118550_c20261531119202.nc",
+  "powerScalars": {
+   "minimum": 0.0,
+   "mean": -999.0,
+   "maximum": 0.0,
+   "standard_deviation": -999.0,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+  },
+  "tempScalars": {
+   "minimum": 0.0,
+   "mean": -999.0,
+   "maximum": 0.0,
+   "standard_deviation": -999.0,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+  },
+  "areaScalars": {
+   "minimum": 0.0,
+   "mean": -999.0,
+   "maximum": 0.0,
+   "standard_deviation": -999.0,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+  }
+ },
+ {
+  "month": "2026-09",
+  "key": "ABI-L2-FDCC/2026/252/08/OR_ABI-L2-FDCC-M6_G19_s20262520846178_e20262520848551_c20262520849069.nc",
+  "powerScalars": {
+   "minimum": 0.0,
+   "mean": NaN,
+   "maximum": 0.0,
+   "standard_deviation": NaN,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+  },
+  "tempScalars": {
+   "minimum": 0.0,
+   "mean": NaN,
+   "maximum": 0.0,
+   "standard_deviation": NaN,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+  },
+  "areaScalars": {
+   "minimum": 0.0,
+   "mean": NaN,
+   "maximum": 0.0,
+   "standard_deviation": NaN,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+  }
+ },
+ {
+  "month": "2026-09",
+  "key": "ABI-L2-FDCC/2026/252/11/OR_ABI-L2-FDCC-M6_G19_s20262521101178_e20262521103551_c20262521104054.nc",
+  "powerScalars": {
+   "minimum": 0.0,
+   "mean": NaN,
+   "maximum": 0.0,
+   "standard_deviation": NaN,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel, high_probability_fire_pixel, medium_probability_fire_pixel, temporally_filtered_good_fire_pixel, temporally_filtered_high_probability_fire_pixel, or temporally_filtered_medium_probability_fire_pixel where adjacent region has sufficient non-fire, clear pixels only) where fire over land"
+  },
+  "tempScalars": {
+   "minimum": 0.0,
+   "mean": NaN,
+   "maximum": 0.0,
+   "standard_deviation": NaN,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+  },
+  "areaScalars": {
+   "minimum": 0.0,
+   "mean": NaN,
+   "maximum": 0.0,
+   "standard_deviation": NaN,
+   "count": 0.0,
+   "count_cell_methods": "sunglint_angle: sum (no pixel produced) local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality fire pixels with fire mask values of good_fire_pixel or temporally_filtered_good_fire_pixel only) where fire over land"
+  }
+ }
+]

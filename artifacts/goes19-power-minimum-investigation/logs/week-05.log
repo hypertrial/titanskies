@@ -1,0 +1,28 @@
+{
+  "discovered": 2300,
+  "range": {
+    "end": "2026-10-06T23:59:59Z",
+    "start": "2026-09-29T00:00:00Z"
+  },
+  "summary": {
+    "area": {
+      "missingMinimum": 1883,
+      "positiveDecodedMinima": 1883,
+      "reportedMinusNine": 0,
+      "reportedOther": 0,
+      "reportedZeroMinimum": 0
+    },
+    "failures": 0,
+    "power": {
+      "missingMinimum": 0,
+      "positiveDecodedMinima": 2034,
+      "reportedZeroMinimum": 2034
+    },
+    "scansExamined": 2300,
+    "temperature": {
+      "missingMinimum": 1883,
+      "positiveDecodedMinima": 1883,
+      "reportedZeroMinimum": 0
+    }
+  }
+}
