@@ -2,13 +2,16 @@
 
 Frozen sample frame: months 2026-01..2026-10, 34 evenly spaced items per
 month from the Copernicus Data Space STAC search (anonymous metadata
-search; first 100 results per month), for a 340-item frame. Downloads of
-the SCL band and MTD_TL.xml need CDSE OAuth2 credentials supplied through
-the environment (``CDSE_CLIENT_ID`` / ``CDSE_CLIENT_SECRET``, client
-credentials grant) — never committed, never logged. Without them every
-sampled unit is recorded ``unavailable`` with a ``NoCredentials`` failure
-and the audit decides nothing: that outcome fails the promotion gate by
-design rather than fabricating a sample.
+search; first 100 results per month), for a 340-item frame. CDSE asset
+hrefs are ``s3://eodata/...``, so downloads need CDSE **S3 keys**
+(``CDSE_S3_ACCESS_KEY`` / ``CDSE_S3_SECRET_KEY``, from the CDSE S3
+credentials manager) supplied through the environment — never committed,
+never logged. Sentinel Hub OAuth client credentials
+(``CDSE_CLIENT_ID`` / ``CDSE_CLIENT_SECRET``) yield tokens the OData/S3
+download services reject (`DAT-ZIP-609`) and are not sufficient. Without
+S3 keys every sampled unit is recorded ``unavailable`` and the audit
+decides nothing: that outcome fails the promotion gate by design rather
+than fabricating a sample.
 
 With credentials, each tile is decided by
 :func:`ingest.sentinel2.checker.check_scl_percentages` (no supplier
@@ -22,11 +25,13 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import hmac
 import json
 import os
 import sys
 import urllib.parse
 import urllib.request
+from datetime import UTC, datetime
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -112,10 +117,88 @@ def _download(url: str, dest: Path, token: str) -> None:
     tmp.replace(dest)
 
 
+class MissingS3Credentials(RuntimeError):
+    """An s3:// CDSE asset needs S3 keys (CDSE_S3_ACCESS_KEY/CDSE_S3_SECRET_KEY)."""
+
+
+def _s3_credentials() -> tuple[str, str] | None:
+    access_key = os.environ.get("CDSE_S3_ACCESS_KEY") or os.environ.get("CDSE_ACCESS_KEY_ID")
+    secret_key = os.environ.get("CDSE_S3_SECRET_KEY") or os.environ.get("CDSE_SECRET_ACCESS_KEY")
+    if access_key and secret_key:
+        return access_key, secret_key
+    return None
+
+
+def _download_s3(href: str, dest: Path, access_key: str, secret_key: str) -> None:
+    """GET one s3://eodata/... object via SigV4 (stdlib only, no boto3 dependency)."""
+    bucket, _, key = href.removeprefix("s3://").partition("/")
+    host = "eodata.dataspace.copernicus.eu"
+    region = "eu-west-1"
+    now = datetime.now(UTC)
+    amz_date = now.strftime("%Y%m%dT%H%M%SZ")
+    date_stamp = now.strftime("%Y%m%d")
+    canonical_uri = "/" + bucket + "/" + urllib.parse.quote(key, safe="/")
+    canonical_headers = f"host:{host}\nx-amz-content-sha256:UNSIGNED-PAYLOAD\nx-amz-date:{amz_date}\n"
+    signed_headers = "host;x-amz-content-sha256;x-amz-date"
+    canonical_request = "\n".join(["GET", canonical_uri, "", canonical_headers, signed_headers, "UNSIGNED-PAYLOAD"])
+    scope = f"{date_stamp}/{region}/s3/aws4_request"
+    string_to_sign = "\n".join(["AWS4-HMAC-SHA256", amz_date, scope, hashlib.sha256(canonical_request.encode()).hexdigest()])
+
+    def _sign(key_bytes: bytes, message: str) -> bytes:
+        return hmac.new(key_bytes, message.encode(), hashlib.sha256).digest()
+
+    signing_key = _sign(_sign(_sign(_sign(b"AWS4" + secret_key.encode(), date_stamp), region), "s3"), "aws4_request")
+    signature = hmac.new(signing_key, string_to_sign.encode(), hashlib.sha256).hexdigest()
+    authorization = f"AWS4-HMAC-SHA256 Credential={access_key}/{scope}, SignedHeaders={signed_headers}, Signature={signature}"
+    url = f"https://{host}{canonical_uri}"
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Authorization": authorization,
+            "x-amz-content-sha256": "UNSIGNED-PAYLOAD",
+            "x-amz-date": amz_date,
+        },
+    )
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    with urllib.request.urlopen(request, timeout=600) as response, tmp.open("wb") as out:
+        while True:
+            chunk = response.read(1 << 20)
+            if not chunk:
+                break
+            out.write(chunk)
+    tmp.replace(dest)
+
+
+def _download_asset(asset: dict[str, Any], dest: Path, token: str | None, s3_credentials: tuple[str, str] | None) -> None:
+    href = str(asset["href"])
+    if href.startswith("s3://"):
+        if s3_credentials is None:
+            raise MissingS3Credentials(
+                "CDSE asset href is s3:// but no S3 keys are set (CDSE_S3_ACCESS_KEY/CDSE_S3_SECRET_KEY in .env); "
+                "Sentinel Hub OAuth client credentials (CDSE_CLIENT_ID/SECRET) cannot download eodata objects"
+            )
+        _download_s3(href, dest, s3_credentials[0], s3_credentials[1])
+        return
+    if token is None:
+        raise MissingS3Credentials("HTTPS asset download needs an OAuth token (CDSE_CLIENT_ID/CDSE_CLIENT_SECRET)")
+    _download(href, dest, token)
+
+
 def _asset(item: dict[str, Any], *needles: str) -> dict[str, Any] | None:
     for key, asset in item.get("assets", {}).items():
         upper = key.upper()
         if all(needle in upper for needle in needles):
+            return asset
+    return None
+
+
+def _metadata_asset(item: dict[str, Any]) -> dict[str, Any] | None:
+    """MTD_TL.xml asset: CDSE keys it `granule_metadata` (title/href carry the filename)."""
+    for asset in item.get("assets", {}).values():
+        href = str(asset.get("href", ""))
+        title = str(asset.get("title", ""))
+        if href.upper().endswith("MTD_TL.XML") or title.upper() == "MTD_TL.XML":
             return asset
     return None
 
@@ -145,9 +228,11 @@ def main() -> int:
         token = _access_token()
     except Exception as error:
         credentials_error = f"{type(error).__name__}: {error}"[:200]
-    has_credentials = token is not None
+    s3_credentials = _s3_credentials()
+    has_credentials = token is not None or s3_credentials is not None
     print(
-        f"cdse credentials: {'present' if has_credentials else 'absent'}" + (f" ({credentials_error})" if credentials_error else ""),
+        f"cdse credentials: oauth_token={'present' if token else 'absent'} s3_keys={'present' if s3_credentials else 'absent'}"
+        + (f" ({credentials_error})" if credentials_error else ""),
         flush=True,
     )
 
@@ -159,22 +244,24 @@ def main() -> int:
         row: dict[str, Any] = {"itemId": item_id, "processingVersion": item.get("properties", {}).get("processing:version")}
         if not has_credentials:
             failures["NoCredentials"] = failures.get("NoCredentials", 0) + 1
-            detail = credentials_error or "CDSE_CLIENT_ID/CDSE_CLIENT_SECRET not set in environment"
+            detail = (
+                credentials_error
+                or "neither S3 keys (CDSE_S3_ACCESS_KEY/CDSE_S3_SECRET_KEY) nor OAuth client credentials set in environment"
+            )
             row.update({"conclusive": "unavailable", "status": "unavailable", "error": f"NoCredentials: {detail}"})
             rows.append(row)
             continue
-        assert token is not None
         try:
             scl_asset = _asset(item, "SCL", "20M")
-            metadata_asset = _asset(item, "MTD_TL")
+            metadata_asset = _metadata_asset(item)
             if scl_asset is None or metadata_asset is None:
                 raise ValueError("SCL_20m or MTD_TL.xml asset missing from STAC item")
             scl_path = files_dir / f"{item_id}_SCL.tif"
             xml_path = files_dir / f"{item_id}_MTD_TL.xml"
             if not scl_path.exists():
-                _download(str(scl_asset["href"]), scl_path, token)
+                _download_asset(scl_asset, scl_path, token, s3_credentials)
             if not xml_path.exists():
-                _download(str(metadata_asset["href"]), xml_path, token)
+                _download_asset(metadata_asset, xml_path, token, s3_credentials)
             metadata = parse_tile_metadata(xml_path)
             tolerance = Fraction(1, 2 * 10**metadata.percentage_decimals) if metadata.percentage_decimals else Fraction(1, 20)
             counts = count_scl(read_scl_band(scl_path))
