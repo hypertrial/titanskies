@@ -97,7 +97,10 @@ for asset in assets:
     if not accepted(str(asset.get("license") or "")):
         failures.append(f"asset:{asset.get('origin', 'unknown')}:{asset.get('license', 'UNKNOWN')}")
 static_files = [
-    path.relative_to(ROOT).as_posix() for directory in (ROOT / "public", ROOT / "shared") for path in directory.rglob("*") if path.is_file()
+    path.relative_to(ROOT).as_posix()
+    for directory in (ROOT / "public", ROOT / "shared")
+    for path in directory.rglob("*")
+    if path.is_file() and path.name != ".DS_Store"
 ]
 for extra in (
     ROOT / "app/icon.png",
