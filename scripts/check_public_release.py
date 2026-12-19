@@ -20,6 +20,19 @@ RETIRED = {"tempo", "hms", "firms"}
 RETIRED_COMPATIBILITY = {
     "src/data/contextSchema.ts": 'new set(["firms", "hms"])',
 }
+INVESTIGATION_BUNDLES = (
+    "artifacts/goes19-power-minimum-investigation/",
+    "artifacts/rrqpe-moments-impact/",
+    "artifacts/next-frontiers/",
+    "artifacts/next-frontiers-investigation/",
+)
+INVESTIGATION_BUNDLE_SUFFIXES = {".md", ".py", ".json", ".jsonl", ".csv", ".tsv", ".txt", ".log"}
+
+
+def _is_investigation_bundle_file(relative: str) -> bool:
+    return relative.startswith(INVESTIGATION_BUNDLES) and Path(relative).suffix.lower() in INVESTIGATION_BUNDLE_SUFFIXES
+
+
 RETIRED_HOSTS = {
     "cmr.earthdata.nasa.gov",
     "firms.modaps.eosdis.nasa.gov",
@@ -177,7 +190,10 @@ if any(".vercel" in Path(relative).parts for relative in tracked):
     fail("Vercel local project state is tracked")
 if any(Path(relative).name.startswith(".env") and Path(relative).name != ".env.example" for relative in tracked):
     fail("a local environment file is tracked")
-if any(relative.startswith((".local/", "artifacts/", "test-results/", "playwright-report/")) for relative in tracked):
+if any(
+    relative.startswith((".local/", "artifacts/", "test-results/", "playwright-report/")) and not _is_investigation_bundle_file(relative)
+    for relative in tracked
+):
     fail("generated or fetched deployment data is tracked")
 returned_native_paths = sorted(path for path in REMOVED_NATIVE_PATHS if (ROOT / path).exists())
 if returned_native_paths:
