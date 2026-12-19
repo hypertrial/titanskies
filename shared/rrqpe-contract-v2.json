@@ -1,0 +1,55 @@
+{
+  "version": "rrqpe/v2",
+  "contractVersion": 2,
+  "productId": "GOES19-ABI-L2-RRQPEF",
+  "datasetName": "abi-l2-rrqpef",
+  "product": {
+    "id": "GOES19-ABI-L2-RRQPEF",
+    "title": "GOES-19 ABI Level-2 Rainfall Rate QPE (RRQPEF)",
+    "datasetName": "abi-l2-rrqpef"
+  },
+  "interpretation": {
+    "id": "rrqpe-v2",
+    "version": 2,
+    "basis": "GOES-19 ABI-L2-RRQPEF full-disk files. Pre-flight Dec 2026 on real files (2026 days 200 and 306) pinned against PUG Vol.5 section 5.17: RRQPE is uint16 DN with float32 scale_factor 0.00152602 and add_offset 0, _FillValue 65535, valid_range 0..65530; DQF 0 is good quality. total_pixels_with_rain is exactly good pixels with DN >= 656 (rate > 1 mm/h, since DN 655*scale < 1 < 656*scale) at that packing scale. Contract v2 rescopes the v1 claim after the December 2026 real-data audit (352 files) failed only the moments sub-claims: stored mean/standard-deviation over positive-rate good pixels pre-mid-2025 (provider definition change, no in-file discriminator) and stored minimum equal to the smallest positive float rate, which is not DN-decidable. The v2 verdict therefore claims ONLY the successful-pixel count, the rain-pixel count, and the maximum over good pixels with rate < 100 mm/h. The stored minimum, mean, and standard-deviation are still computed and reported as diagnostics (against the same one-packing-step-plus-ulp envelope, over the same < 100 mm/h subset) but never enter a verdict. total_rain_volume (stored NaN in pre-flight files) and rainfall_rate_outlier_pixel_count (no candidate definition matched) remain diagnostic-only. The GOES-19 RRQPEF stream in the public bucket ends at 2026 day 306 (observed Dec 2026); the claim is over the archived files."
+  },
+  "validation": {
+    "ruleSetVersion": "rrqpe-2"
+  },
+  "verification": {
+    "solver": "z3"
+  },
+  "claim": {
+    "satellite": "GOES-19",
+    "rateVariable": "RRQPE",
+    "dqfVariable": "DQF",
+    "goodDqf": 0,
+    "fillDn": 65535,
+    "rainThresholdMmH": "1",
+    "maximumRateCeilingMmH": "100",
+    "verdictSubclaims": [
+      "successful_pixels",
+      "rain_pixels",
+      "maximum"
+    ],
+    "diagnosticSubclaims": [
+      "minimum",
+      "mean",
+      "standard_deviation"
+    ],
+    "toleranceBasis": "Counts (successful pixels, rain pixels with DN >= 656) are exact integers decidable from DN/DQF alone and carry no tolerance. Only the maximum carries an envelope: stored statistics are computed on unquantized float rainfall rates in the provider pipeline; DN values are those rates quantized to the packing step (scale_factor), so each pixel carries up to half a packing step of quantization error. Pre-flight on real files showed stored statistics also sitting on both sides of DN-derived values by more than the pure half-step bound (stored maximum below the DN-derived value by up to 4e-4 mm/h), consistent with provider float32 accumulation/rounding slack in the statistics pipeline on top of quantization. The v2 maximum envelope is therefore one full packing step each way (half step quantization plus half step pipeline slack, stated a priori from the file's own scale_factor), widened by one float32 ulp of the stored maximum. The December 2026 audit passed the maximum sub-claim on 352/352 files under this envelope. Minimum/mean/standard-deviation are diagnostics only under v2 (never verdict): the audit showed the stored mean/standard-deviation describe positive-rate pixels before mid-2025 and all good pixels thereafter, and the stored minimum is the smallest positive float rate, so none of the three is DN-decidable under a single frozen definition; they are reported against the same envelope for transparency but can never flip a verdict."
+  },
+  "namespace": {
+    "manifests": "rrqpe/manifests",
+    "assets": "rrqpe/assets",
+    "latest": "rrqpe/latest.json",
+    "status": "rrqpe/status.json"
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  }
+}

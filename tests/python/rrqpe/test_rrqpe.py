@@ -11,7 +11,7 @@ import pytest
 from ingest.rrqpe.checker import check_rrqpe, count_rrqpe
 from ingest.rrqpe.contract import load_contract
 from ingest.rrqpe.evidence import build_evidence, verify_seal
-from ingest.rrqpe.lean import LeanUnavailableError, check_rrqpe_moments_lean, lean_binary
+from ingest.rrqpe.lean import LeanUnavailableError, build_lean_line, check_rrqpe_lean, lean_binary
 from ingest.rrqpe.reader import RrqpeFileData, RrqpeReadError, read_rrqpe
 
 SUPPLIER = {"supplier_checksum": "b" * 32}
@@ -105,7 +105,12 @@ def test_exact_statistics_are_sat_and_lean_agrees(dn: list[int], dqf: list[int])
     result = check_rrqpe(data, provenance=SUPPLIER)
     assert result.status == "SAT", result.detail
     assert result.smtlib
-    assert check_rrqpe_moments_lean(data, count_rrqpe(data)) == "SAT"
+    # v2 verdict sub-claims are exactly counts + maximum.
+    assert [name for name, _ in result.subclaims] == ["successful_pixels", "rain_pixels", "maximum"]
+    assert check_rrqpe_lean(data, count_rrqpe(data)) == "SAT"
+    line = build_lean_line(data, count_rrqpe(data))
+    assert line.startswith("RRQPE2 ")
+    assert len(line.split()) == 12
 
 
 def test_within_one_step_envelope_is_sat() -> None:
@@ -127,12 +132,42 @@ def test_within_one_step_envelope_is_sat() -> None:
     )
     result = check_rrqpe(shifted, provenance=SUPPLIER)
     assert result.status == "SAT", result.detail
-    assert check_rrqpe_moments_lean(shifted, count_rrqpe(shifted)) == "SAT"
+    assert check_rrqpe_lean(shifted, count_rrqpe(shifted)) == "SAT"
 
 
-def test_beyond_envelope_mean_is_unsat_and_lean_agrees() -> None:
+def test_beyond_envelope_mean_is_diagnostic_only_not_verdict() -> None:
+    # v2: mean (and minimum/std) mismatches are reported diagnostics and
+    # must NOT flip the verdict; Lean is not even sent the mean.
     data = _data([0, 1000, 2000], [0, 0, 0])
-    assert data.stored_mean is not None
+    assert data.stored_mean is not None and data.stored_min is not None and data.stored_std is not None
+    bad = RrqpeFileData(
+        dn=data.dn,
+        dqf=data.dqf,
+        scale=data.scale,
+        offset=data.offset,
+        stored_rain_pixels=data.stored_rain_pixels,
+        stored_successful_pixels=data.stored_successful_pixels,
+        stored_outlier_pixels=0,
+        stored_volume=float("nan"),
+        stored_min=data.stored_min + SCALE * 50,
+        stored_max=data.stored_max,
+        stored_mean=data.stored_mean + SCALE * 5,
+        stored_std=data.stored_std + SCALE * 5,
+    )
+    result = check_rrqpe(bad, provenance=SUPPLIER)
+    assert result.status == "SAT", result.detail
+    assert dict(result.diagnostic_subclaims) == {
+        "minimum": "UNSAT",
+        "mean": "UNSAT",
+        "standard_deviation": "UNSAT",
+    }
+    assert "mean" not in dict(result.subclaims)
+    assert check_rrqpe_lean(bad, count_rrqpe(bad)) == "SAT"
+
+
+def test_beyond_envelope_maximum_is_unsat_and_lean_agrees() -> None:
+    data = _data([0, 1000, 2000], [0, 0, 0])
+    assert data.stored_max is not None
     bad = RrqpeFileData(
         dn=data.dn,
         dqf=data.dqf,
@@ -143,14 +178,22 @@ def test_beyond_envelope_mean_is_unsat_and_lean_agrees() -> None:
         stored_outlier_pixels=0,
         stored_volume=float("nan"),
         stored_min=data.stored_min,
-        stored_max=data.stored_max,
-        stored_mean=data.stored_mean + SCALE * 5,
+        stored_max=data.stored_max + SCALE * 5,
+        stored_mean=data.stored_mean,
         stored_std=data.stored_std,
     )
     result = check_rrqpe(bad, provenance=SUPPLIER)
     assert result.status == "UNSAT"
-    assert dict(result.subclaims)["mean"] == "UNSAT"
-    assert check_rrqpe_moments_lean(bad, count_rrqpe(bad)) == "UNSAT"
+    assert dict(result.subclaims)["maximum"] == "UNSAT"
+    assert check_rrqpe_lean(bad, count_rrqpe(bad)) == "UNSAT"
+
+
+def test_successful_count_mismatch_unsat_and_lean_agrees() -> None:
+    data = _data([0, 500], [0, 0], stored_successful=99)
+    result = check_rrqpe(data, provenance=SUPPLIER)
+    assert result.status == "UNSAT"
+    assert dict(result.subclaims)["successful_pixels"] == "UNSAT"
+    assert check_rrqpe_lean(data, count_rrqpe(data)) == "UNSAT"
 
 
 def test_rain_count_mismatch_unsat_and_gated() -> None:
@@ -165,49 +208,93 @@ def test_rain_count_mismatch_unsat_and_gated() -> None:
 def test_empty_moments_subset_is_unknown() -> None:
     data = _data([500, 600], [3, 3])
     result = check_rrqpe(data, provenance=SUPPLIER)
-    assert dict(result.subclaims)["mean"] == "UNKNOWN"
+    assert dict(result.subclaims)["maximum"] == "UNKNOWN"
+    assert dict(result.subclaims)["successful_pixels"] == "SAT"
+    assert dict(result.diagnostic_subclaims)["mean"] == "UNKNOWN"
     assert result.status == "UNKNOWN"
-    assert check_rrqpe_moments_lean(data, count_rrqpe(data)) == "UNKNOWN"
+    assert check_rrqpe_lean(data, count_rrqpe(data)) == "UNKNOWN"
 
 
-def test_missing_stored_scalar_is_unknown() -> None:
+def test_missing_stored_maximum_is_unknown_but_missing_mean_is_diagnostic() -> None:
     data = _data([0, 1000], [0, 0])
-    missing = RrqpeFileData(
-        dn=data.dn,
-        dqf=data.dqf,
-        scale=data.scale,
-        offset=data.offset,
-        stored_rain_pixels=data.stored_rain_pixels,
-        stored_successful_pixels=data.stored_successful_pixels,
-        stored_outlier_pixels=0,
-        stored_volume=float("nan"),
-        stored_min=data.stored_min,
-        stored_max=data.stored_max,
-        stored_mean=None,
-        stored_std=data.stored_std,
-    )
-    assert check_rrqpe(missing, provenance=SUPPLIER).status == "UNKNOWN"
-    assert check_rrqpe_moments_lean(missing, count_rrqpe(missing)) == "UNKNOWN"
+
+    def variant(**overrides: object) -> RrqpeFileData:
+        fields: dict[str, object] = {
+            "dn": data.dn,
+            "dqf": data.dqf,
+            "scale": data.scale,
+            "offset": data.offset,
+            "stored_rain_pixels": data.stored_rain_pixels,
+            "stored_successful_pixels": data.stored_successful_pixels,
+            "stored_outlier_pixels": 0,
+            "stored_volume": float("nan"),
+            "stored_min": data.stored_min,
+            "stored_max": data.stored_max,
+            "stored_mean": data.stored_mean,
+            "stored_std": data.stored_std,
+        }
+        fields.update(overrides)
+        return RrqpeFileData(**fields)  # type: ignore[arg-type]
+
+    missing_max = variant(stored_max=None)
+    result = check_rrqpe(missing_max, provenance=SUPPLIER)
+    assert dict(result.subclaims)["maximum"] == "UNKNOWN"
+    assert result.status == "UNKNOWN"
+    assert check_rrqpe_lean(missing_max, count_rrqpe(missing_max)) == "UNKNOWN"
+
+    missing_mean = variant(stored_mean=None)
+    result = check_rrqpe(missing_mean, provenance=SUPPLIER)
+    # Mean is diagnostic-only under v2: its absence cannot flip the verdict.
+    assert result.status == "SAT", result.detail
+    assert dict(result.diagnostic_subclaims)["mean"] == "UNKNOWN"
+    assert check_rrqpe_lean(missing_mean, count_rrqpe(missing_mean)) == "SAT"
 
 
 def test_missing_lean_binary_fails_not_skips(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("TITANSKIES_RRQPE_LEAN_BIN", str(tmp_path / "no-such-binary"))
     data = _data([0, 1000], [0, 0])
     with pytest.raises(LeanUnavailableError):
-        check_rrqpe_moments_lean(data, count_rrqpe(data))
+        check_rrqpe_lean(data, count_rrqpe(data))
 
 
 def test_lean_binary_is_present_for_this_suite() -> None:
     assert lean_binary().exists(), "build the Lean checker (titanskies_rrqpe) first"
 
 
+def test_lean_rejects_malformed_and_v1_lines() -> None:
+    import subprocess
+
+    binary = lean_binary()
+    for line in (
+        "RRQPE1 3 3000 5000000 0 2000 1 0 2000 1000 1 1 1 1 1 1 10 20",  # v1 tag retired
+        "RRQPE2 1 2 3",  # wrong arity
+        "RRQPE2 x 1 1 1 1 1 10 1 0 1 1",  # non-integer
+        "RRQPE2 1 1 1 1 1 2 10 1 0 1 1",  # maxPresent not 0/1
+        "RRQPE2 1 1 1 1 1 1 10 0 0 1 1",  # D <= 0
+        "RRQPE2 0 1 1 1 1 1 10 1 0 1 1",  # n == 0 with maxPresent == 1
+    ):
+        completed = subprocess.run([str(binary)], input=line + "\n", capture_output=True, text=True, timeout=30, check=False)
+        assert completed.returncode == 0
+        assert completed.stdout.strip() == "error", line
+
+
 def test_contract_fields_and_hash() -> None:
     contract = load_contract()
-    assert contract.version == "rrqpe/v1"
+    assert contract.version == "rrqpe/v2"
+    assert contract.contract_version == 2
+    assert contract.interpretation_id == "rrqpe-v2"
+    assert contract.rule_set_version == "rrqpe-2"
     assert contract.product_id == "GOES19-ABI-L2-RRQPEF"
     assert contract.satellite == "GOES-19"
     assert contract.rain_threshold_mm_h == Fraction(1)
     assert contract.moments_ceiling_mm_h == Fraction(100)
+    assert contract.maximum_ceiling_mm_h == Fraction(100)
+    assert contract.verdict_subclaims == ("successful_pixels", "rain_pixels", "maximum")
+    assert contract.diagnostic_subclaims == ("minimum", "mean", "standard_deviation")
+    # v1 file remains loadable for provenance but hashes differently.
+    v1 = load_contract(Path(__file__).resolve().parents[3] / "shared" / "rrqpe-contract-v1.json")
+    assert v1.version == "rrqpe/v1"
+    assert v1.content_sha256 != contract.content_sha256
 
 
 def test_evidence_is_sealed_and_verifies() -> None:
@@ -223,7 +310,19 @@ def test_evidence_is_sealed_and_verifies() -> None:
         provenance=SUPPLIER,
     )
     assert record["kind"] == "rrqpe-evidence"
+    assert record["schemaVersion"] == 2
+    assert record["validator"]["contractVersion"] == "rrqpe/v2"
+    assert record["validator"]["contractContentSha256"] == contract.content_sha256
+    assert record["validator"]["interpretationId"] == "rrqpe-v2"
+    assert record["validator"]["ruleSetVersion"] == "rrqpe-2"
     assert record["result"]["status"] == "UNSAT"
+    assert record["result"]["subclaims"]["rain_pixels"] == "UNSAT"
+    assert "mean" not in record["result"]["subclaims"]
+    assert record["result"]["diagnosticsNotClaimed"]["diagnosticSubclaims"] == {
+        "minimum": "SAT",
+        "mean": "SAT",
+        "standard_deviation": "SAT",
+    }
     assert record["result"]["diagnosticsNotClaimed"]["storedOutlierPixelCount"] == 999
     assert record["result"]["diagnosticsNotClaimed"]["storedTotalRainVolume"] is None
     assert verify_seal(record)
@@ -257,6 +356,9 @@ def test_reader_round_trip_and_missing_variable(tmp_path: Path) -> None:
     read_back = read_rrqpe(path)
     assert read_back.scale == Fraction(float(np.float32(0.01)))
     assert read_back.stored_successful_pixels == 3
+    # NetCDF write scaling in this synthetic file makes the DN-derived
+    # maximum differ from the stored scalar, so either verdict is
+    # acceptable here; the round-trip under test is the reader itself.
     assert check_rrqpe(read_back, provenance=SUPPLIER).status in {"SAT", "UNSAT"}
 
     bad_path = tmp_path / "bad.nc"

@@ -14,7 +14,7 @@ from ingest.rrqpe.contract import RrqpeContract
 from ingest.rrqpe.reader import RrqpeFileData
 from ingest.verification.core import canonical_json_bytes, seal_record, validator_record
 
-EVIDENCE_SCHEMA_VERSION = 1
+EVIDENCE_SCHEMA_VERSION = 2
 EVIDENCE_KIND = "rrqpe-evidence"
 
 
@@ -82,7 +82,14 @@ def build_evidence(
             "diagnosticsNotClaimed": {
                 "storedOutlierPixelCount": data.stored_outlier_pixels,
                 "storedTotalRainVolume": None if math.isnan(data.stored_volume) else data.stored_volume,
-                "note": "outlier-count definition is unpinned and total_rain_volume is stored NaN in pre-flight files; diagnostics only",
+                "diagnosticSubclaims": {name: sub for name, sub in result.diagnostic_subclaims},
+                "note": (
+                    "minimum/mean/standard-deviation are diagnostic-only under contract v2 "
+                    "(mean/std stored over positive-rate pixels pre-mid-2025; minimum is the "
+                    "smallest positive float, not DN-decidable) and never enter a verdict; "
+                    "outlier-count definition is unpinned and total_rain_volume is stored NaN "
+                    "in pre-flight files; diagnostics only"
+                ),
             },
         },
         "constraint": {"smtlib": result.smtlib} if result.smtlib else {},
@@ -98,11 +105,13 @@ def build_evidence(
             "acceptedSupplierChecksumKeys": list(SUPPLIER_CHECKSUM_KEYS),
         },
         "explanation": (
-            "Good-quality (DQF=0) pixel counts and the stored minimum/maximum/mean/standard-deviation over "
-            "good pixels with rainfall rate below 100 mm/h must agree with the DN-derived exact rational "
-            "statistics inside the one-full-packing-step envelope plus one float32 ulp; the solver "
-            f"result is {result.status}. Consistency is internal to this file and does not establish that "
-            "the estimated rainfall matches rain that fell."
+            "Contract v2 verdict: good-quality (DQF=0) successful and rain pixel counts must match the "
+            "stored counts exactly, and the stored maximum over good pixels with rainfall rate below "
+            "100 mm/h must agree with the DN-derived exact maximum inside the one-full-packing-step "
+            "envelope plus one float32 ulp. Stored minimum/mean/standard-deviation are reported as "
+            "diagnostics only (see diagnosticsNotClaimed) and never enter a verdict; "
+            f"the solver result is {result.status}. Consistency is internal to this file and does not "
+            "establish that the estimated rainfall matches rain that fell."
         ),
     }
     return seal_record(record)

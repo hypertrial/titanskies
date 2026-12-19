@@ -1,4 +1,8 @@
-"""Versioned GOES-19 ABI RRQPE contract (`shared/rrqpe-contract-v1.json`)."""
+"""Versioned GOES-19 ABI RRQPE contract (`shared/rrqpe-contract-v2.json`).
+
+v2 is the default. The v1 file remains on disk for provenance of the
+December 2026 discovery audit but no longer decides verdicts.
+"""
 
 from __future__ import annotations
 
@@ -11,7 +15,8 @@ from typing import Any
 from ingest.verification.core import contract_content_sha256
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONTRACT_PATH = REPO_ROOT / "shared" / "rrqpe-contract-v1.json"
+DEFAULT_CONTRACT_PATH = REPO_ROOT / "shared" / "rrqpe-contract-v2.json"
+V1_CONTRACT_PATH = REPO_ROOT / "shared" / "rrqpe-contract-v1.json"
 
 
 @dataclass(frozen=True)
@@ -32,6 +37,13 @@ class RrqpeContract:
     fill_dn: int
     rain_threshold_mm_h: Fraction
     moments_ceiling_mm_h: Fraction
+    verdict_subclaims: tuple[str, ...] = ("successful_pixels", "rain_pixels", "maximum")
+    diagnostic_subclaims: tuple[str, ...] = ("minimum", "mean", "standard_deviation")
+
+    @property
+    def maximum_ceiling_mm_h(self) -> Fraction:
+        """Rate ceiling for the verdict maximum sub-claim (same subset as v1 moments)."""
+        return self.moments_ceiling_mm_h
 
 
 def load_contract(path: Path | None = None) -> RrqpeContract:
@@ -56,5 +68,9 @@ def load_contract(path: Path | None = None) -> RrqpeContract:
         good_dqf=int(claim["goodDqf"]),
         fill_dn=int(claim["fillDn"]),
         rain_threshold_mm_h=Fraction(str(claim["rainThresholdMmH"])),
-        moments_ceiling_mm_h=Fraction(str(claim["momentsRateCeilingMmH"])),
+        moments_ceiling_mm_h=Fraction(
+            str(claim["maximumRateCeilingMmH"] if "maximumRateCeilingMmH" in claim else claim["momentsRateCeilingMmH"])
+        ),
+        verdict_subclaims=tuple(str(name) for name in claim.get("verdictSubclaims", ("successful_pixels", "rain_pixels", "maximum"))),
+        diagnostic_subclaims=tuple(str(name) for name in claim.get("diagnosticSubclaims", ("minimum", "mean", "standard_deviation"))),
     )

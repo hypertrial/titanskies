@@ -4,9 +4,10 @@ DN/DQF are read unscaled (``set_auto_maskandscale(False)``); the packing
 ``scale_factor``/``add_offset`` float32 attributes are converted to exact
 ``Fraction``s (float32 values are exact binary rationals). Stored scalar
 statistics are read as exact float32 ``Fraction``s; the _FillValue -999
-marks a missing scalar, and the non-claimed ``total_rain_volume`` (stored
-NaN in pre-flight files) and outlier count are carried as diagnostics
-only.
+marks a missing scalar. Under contract v2 the stored maximum is a
+verdict field; stored minimum/mean/standard-deviation, the
+``total_rain_volume`` (stored NaN in pre-flight files), and the outlier
+count are carried as diagnostics only.
 """
 
 from __future__ import annotations

@@ -1,70 +1,67 @@
-/-- GOES-19 ABI RRQPE moments checker (DN-space sufficient statistics).
+/-- GOES-19 ABI RRQPE checker (contract v2: counts + maximum).
 
     Stdin format (one query per line), all integers, built by
     `ingest/rrqpe/lean.py`:
 
-    `RRQPE1 <n> <sumDN> <sumsqDN> <minDN> <maxDN> <D>
-     <storedMinDN_S> <storedMaxDN_S> <storedMeanDN_S>
-     <tolMinLo_S> <tolMinHi_S> <tolMaxLo_S> <tolMaxHi_S>
-     <tolMeanLo_S> <tolMeanHi_S> <stdLoDN_S> <stdHiDN_S>`
+    `RRQPE2 <n> <successfulComputed> <successfulStored> <rainComputed>
+     <rainStored> <maxPresent> <maxDN> <D> <storedMaxDN_S> <tolMaxLo_S>
+     <tolMaxHi_S>`
 
-    All `*_S` values are DN-unit quantities multiplied by the positive
-    common scale `D` (stored statistics converted from mm/h by the exact
-    packing scale). Lo/hi tolerances are equal (one full packing step plus
-    one float32 ulp, in DN units) and are carried as explicit pairs.
+    `n` is the count of good pixels with rate < 100 mm/h. `maxPresent`
+    is 1 iff `n > 0` and a stored maximum exists; when it is 0 the
+    max fields are ignored placeholders (the bridge sends maxDN = -1,
+    D = 1, storedMax_S = 0, tolerances 0). All `*_S` values are DN-unit
+    quantities multiplied by the positive common scale `D` (stored
+    maximum converted from mm/h by the exact packing scale; tolerances
+    are one full packing step plus one float32 ulp, in DN units).
     Output per line is `SAT`, `UNSAT`, `UNKNOWN`, or `error`:
 
-    - `UNKNOWN` if `n == 0` (no moments subset pixels);
-    - `SAT` iff the DN-space minimum, maximum, and mean each lie within
-      their asymmetric tolerances of the stored values, and the stored
-      standard deviation interval contains the population standard
-      deviation `sqrt(n*sumSq - sum^2)/n` or the sample standard
-      deviation `sqrt((n*sumSq - sum^2)/(n*(n-1)))`;
-    - `UNSAT` otherwise;
+    - `SAT` iff both counts match exactly and the DN-space maximum
+      lies within its asymmetric tolerances of the stored maximum;
+    - `UNSAT` iff either count mismatches (exact, no tolerance) or,
+      with a present maximum, the maximum lies outside its envelope;
+    - `UNKNOWN` iff both counts match but the maximum is not decidable
+      (`n == 0` or `maxPresent == 0`) — the empty case mirrors the
+      Python bridge returning UNKNOWN for an empty subset;
     - `error` on malformed lines (wrong tag/arity, non-integer fields,
-      negative counts/tolerances, `D <= 0`, `minDN > maxDN`).
+      negative counts, `maxPresent` not in {0, 1}, negative tolerances,
+      `D <= 0`, present maximum with `maxDN < 0`, or `n == 0` with
+      `maxPresent == 1`).
 
-    All comparisons are exact integer arithmetic (squared forms for the
-    standard deviation, avoiding division and square roots). -/
+    Counts take precedence over UNKNOWN (UNSAT dominates), matching
+    the Python verdict aggregation. Minimum/mean/standard-deviation
+    are diagnostic-only under contract v2 and are not sent to Lean. -/
 def verdict (tokens : List String) : String :=
   match tokens with
-  | "RRQPE1" :: nS :: sumS :: sumsqS :: minS :: maxS :: dS
-      :: sminS :: smaxS :: smeanS :: tminLoS :: tminHiS :: tmaxLoS :: tmaxHiS
-      :: tmeanLoS :: tmeanHiS :: sloS :: shiS :: [] => Id.run do
-      let parsed := [nS, sumS, sumsqS, minS, maxS, dS, sminS, smaxS, smeanS, tminLoS,
-        tminHiS, tmaxLoS, tmaxHiS, tmeanLoS, tmeanHiS, sloS, shiS].mapM String.toInt?
+  | "RRQPE2" :: nS :: succCompS :: succStoredS :: rainCompS :: rainStoredS
+      :: presentS :: maxS :: dS :: smaxS :: tmaxLoS :: tmaxHiS :: [] => Id.run do
+      let parsed := [nS, succCompS, succStoredS, rainCompS, rainStoredS, presentS,
+        maxS, dS, smaxS, tmaxLoS, tmaxHiS].mapM String.toInt?
       match parsed with
       | none => return "error"
       | some xs =>
         let n := xs[0]!
-        let sumDN := xs[1]!
-        let sumsqDN := xs[2]!
-        let minDN := xs[3]!
-        let maxDN := xs[4]!
-        let d := xs[5]!
-        let smin := xs[6]!
-        let smax := xs[7]!
-        let smean := xs[8]!
-        let tminLo := xs[9]!
-        let tminHi := xs[10]!
-        let tmaxLo := xs[11]!
-        let tmaxHi := xs[12]!
-        let tmeanLo := xs[13]!
-        let tmeanHi := xs[14]!
-        let slo := xs[15]!
-        let shi := xs[16]!
-        if n < 0 || sumDN < 0 || sumsqDN < 0 || minDN < 0 || maxDN < 0 || d <= 0
-            || tminLo < 0 || tminHi < 0 || tmaxLo < 0 || tmaxHi < 0
-            || tmeanLo < 0 || tmeanHi < 0 || slo < 0 || shi < slo || minDN > maxDN then
+        let succComp := xs[1]!
+        let succStored := xs[2]!
+        let rainComp := xs[3]!
+        let rainStored := xs[4]!
+        let maxPresent := xs[5]!
+        let maxDN := xs[6]!
+        let d := xs[7]!
+        let smax := xs[8]!
+        let tmaxLo := xs[9]!
+        let tmaxHi := xs[10]!
+        if n < 0 || succComp < 0 || succStored < 0 || rainComp < 0 || rainStored < 0
+            || (maxPresent != 0 && maxPresent != 1) || d <= 0
+            || tmaxLo < 0 || tmaxHi < 0
+            || (maxPresent == 1 && maxDN < 0)
+            || (n == 0 && maxPresent == 1) then
           return "error"
-        if n == 0 then return "UNKNOWN"
-        let meanOk := smean * n - tmeanLo * n ≤ sumDN * d && sumDN * d ≤ smean * n + tmeanHi * n
-        let minOk := smin - tminLo ≤ minDN * d && minDN * d ≤ smin + tminHi
+        let countsOk := succComp == succStored && rainComp == rainStored
+        if !countsOk then return "UNSAT"
+        if n == 0 || maxPresent == 0 then return "UNKNOWN"
         let maxOk := smax - tmaxLo ≤ maxDN * d && maxDN * d ≤ smax + tmaxHi
-        let a := n * sumsqDN - sumDN * sumDN
-        let popOk := slo * slo * n * n ≤ a * d * d && a * d * d ≤ shi * shi * n * n
-        let sampOk := (1 < n) && (slo * slo * (n * (n - 1)) ≤ a * d * d) && (a * d * d ≤ shi * shi * (n * (n - 1)))
-        if meanOk && minOk && maxOk && (popOk || sampOk) then return "SAT"
+        if maxOk then return "SAT"
         return "UNSAT"
   | _ => "error"
 

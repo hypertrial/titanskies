@@ -1,23 +1,29 @@
 """GOES-19 ABI RRQPE rainfall-rate consistency check (exact arithmetic).
 
-Promoted claims (pinned by Dec 2026 pre-flight, see
-``shared/rrqpe-contract-v1.json``): over good-quality pixels (DQF=0,
-non-fill), ``total_pixels_with_rain`` counts rate > 1 mm/h and
-``total_pixels_with_successful_retrieval`` counts good pixels; the stored
-minimum/maximum/mean/standard-deviation describe good pixels with
-rate < 100 mm/h (zeros included). Stored statistics are computed on
-unquantized float rates; DN quantization (half a packing step) plus
-provider float32 accumulation slack (half a step) gives an a-priori
-envelope of one full packing step each way plus one float32 ulp, pinned
-by pre-flight files whose stored statistics sit on both sides of the
-DN-derived values. Standard deviation: population or sample convention,
-either inside the envelope.
-``total_rain_volume`` (stored NaN in pre-flight files) and the outlier
-count (no candidate definition matched) are diagnostics only.
+Contract v2 verdict claims ONLY (see ``shared/rrqpe-contract-v2.json``):
+over good-quality pixels (DQF=0, non-fill), ``total_pixels_with_rain``
+counts rate > 1 mm/h (DN >= 656 at the file packing scale) and
+``total_pixels_with_successful_retrieval`` counts good pixels; and the
+stored maximum describes good pixels with rate < 100 mm/h inside a
+one-packing-step-plus-one-float32-ulp envelope (stored statistics are
+computed on unquantized float rates; DN quantization half a step plus
+provider float32 accumulation slack half a step). Counts are exact and
+carry no tolerance.
 
-UNSAT requires supplier provenance (same gate and accepted keys as
-Landsat; the NOAA S3 ETag qualifies). Without it a contradiction is
-UNKNOWN while the exported SMT-LIB still encodes it.
+The stored minimum, mean, and standard-deviation are diagnostic-only
+under v2: still computed and reported against the same envelope over
+the same < 100 mm/h subset, but never in a verdict. The December 2026
+audit showed mean/std stored over positive-rate pixels pre-mid-2025 and
+minimum equal to the smallest positive float (not DN-decidable), so
+none is decidable under one frozen definition. ``total_rain_volume``
+(stored NaN in pre-flight files) and the outlier count (no candidate
+definition matched) are likewise diagnostics only.
+
+An empty < 100 mm/h subset or a missing stored maximum makes the
+maximum sub-claim UNKNOWN (counts remain decidable). UNSAT requires
+supplier provenance (same gate and accepted keys as Landsat; the NOAA S3
+ETag qualifies). Without it a contradiction is UNKNOWN while the
+exported SMT-LIB still encodes it.
 """
 
 from __future__ import annotations
@@ -128,6 +134,7 @@ class RrqpeResult:
     status: str
     detail: str
     counts: RrqpeCounts
+    # Verdict sub-claims only: successful_pixels, rain_pixels, maximum.
     subclaims: tuple[tuple[str, str], ...]
     computed_min: Fraction | None
     computed_max: Fraction | None
@@ -139,6 +146,13 @@ class RrqpeResult:
     provenance_verified: bool
     stored_outlier_pixels: int
     stored_volume: float
+    # Diagnostic-only comparisons (minimum/mean/standard_deviation):
+    # reported for transparency, never aggregated into ``status``.
+    diagnostic_subclaims: tuple[tuple[str, str], ...] = (
+        ("minimum", UNKNOWN),
+        ("mean", UNKNOWN),
+        ("standard_deviation", UNKNOWN),
+    )
 
 
 def check_rrqpe(
@@ -151,7 +165,11 @@ def check_rrqpe(
     provenance: Mapping[str, Any] | None = None,
     timeout_ms: int = 10000,
 ) -> RrqpeResult:
-    """Decide all promoted RRQPE sub-claims for one file (see module docstring)."""
+    """Decide the v2 verdict sub-claims (counts + maximum) for one file.
+
+    Minimum/mean/standard-deviation are computed as diagnostics only
+    (``diagnostic_subclaims``) and never affect ``status``.
+    """
     counts = count_rrqpe(
         data,
         good_dqf=good_dqf,
@@ -169,7 +187,14 @@ def check_rrqpe(
         ("rain_pixels", SAT if counts.rain_pixels == data.stored_rain_pixels else UNSAT),
     ]
     computed_min = computed_max = computed_mean = computed_variance = None
-    moments_unknown = counts.moments_n == 0 or None in (data.stored_min, data.stored_max, data.stored_mean, data.stored_std)
+    diagnostic_subclaims: list[tuple[str, str]] = [
+        ("minimum", UNKNOWN),
+        ("mean", UNKNOWN),
+        ("standard_deviation", UNKNOWN),
+    ]
+    # Maximum is UNKNOWN when the <100 mm/h subset is empty or the stored
+    # maximum is missing; counts remain decidable either way.
+    maximum_unknown = counts.moments_n == 0 or counts.max_dn is None or data.stored_max is None
     solver = z3.Solver()
     for name, computed_count, stored_count in (
         ("successful", counts.successful, data.stored_successful_pixels),
@@ -178,53 +203,50 @@ def check_rrqpe(
         variable = z3.Int(name)
         solver.add(variable == computed_count)
         solver.add(variable == stored_count)
-    if not moments_unknown and counts.min_dn is not None and counts.max_dn is not None:
+    if counts.moments_n > 0 and counts.min_dn is not None and counts.max_dn is not None:
         n = counts.moments_n
         computed_min = offset + scale * counts.min_dn
         computed_max = offset + scale * counts.max_dn
         computed_mean = offset + scale * Fraction(counts.sum_dn, n)
         computed_variance = scale * scale * (Fraction(counts.sumsq_dn, n) - Fraction(counts.sum_dn, n) ** 2)
-        assert data.stored_min is not None and data.stored_max is not None and data.stored_mean is not None and data.stored_std is not None
-        ulps = {
-            "minimum": float32_ulp(data.stored_min),
-            "maximum": float32_ulp(data.stored_max),
-            "mean": float32_ulp(data.stored_mean),
-        }
-        computed_by_name = {"minimum": computed_min, "maximum": computed_max, "mean": computed_mean}
-        stored_by_name = {"minimum": data.stored_min, "maximum": data.stored_max, "mean": data.stored_mean}
-        checks = {name: abs(stored_by_name[name] - computed_by_name[name]) <= step + ulps[name] for name in ("minimum", "maximum", "mean")}
-        std_tolerance = step + float32_ulp(data.stored_std)
-        std_lo = max(Fraction(0), data.stored_std - std_tolerance)
-        std_hi = data.stored_std + std_tolerance
-        population_ok = std_lo * std_lo <= computed_variance <= std_hi * std_hi
-        sample_ok = n > 1 and std_lo * std_lo <= computed_variance * n / (n - 1) <= std_hi * std_hi
-        checks["standard_deviation"] = bool(population_ok or sample_ok)
-        for name, ok in checks.items():
-            subclaims.append((name, SAT if ok else UNSAT))
-        # Z3 mirror encoding of the same claims.
-        bounds = {
-            "minimum": (computed_min, data.stored_min, ulps["minimum"]),
-            "maximum": (computed_max, data.stored_max, ulps["maximum"]),
-            "mean": (computed_mean, data.stored_mean, ulps["mean"]),
-        }
-        for name, (computed_value, stored_value, ulp) in bounds.items():
-            variable = z3.Real(name)
-            solver.add(variable == z3_real(computed_value))
-            solver.add(variable >= z3_real(stored_value - step - ulp))
-            solver.add(variable <= z3_real(stored_value + step + ulp))
-        variance = z3.Real("population_variance")
-        solver.add(variance == z3_real(computed_variance))
-        population_clause = z3.And(variance >= z3_real(std_lo * std_lo), variance <= z3_real(std_hi * std_hi))
-        if n > 1:
-            sample_clause = z3.And(
-                variance * n >= z3_real(std_lo * std_lo * (n - 1)),
-                variance * n <= z3_real(std_hi * std_hi * (n - 1)),
-            )
-            solver.add(z3.Or(population_clause, sample_clause))
+        # Diagnostics only (never verdict): same envelope as v1, per-field.
+        diag: dict[str, str] = {}
+        if data.stored_min is None:
+            diag["minimum"] = UNKNOWN
         else:
-            solver.add(population_clause)
-    elif moments_unknown:
-        subclaims.extend([("minimum", UNKNOWN), ("maximum", UNKNOWN), ("mean", UNKNOWN), ("standard_deviation", UNKNOWN)])
+            diag["minimum"] = SAT if abs(data.stored_min - computed_min) <= step + float32_ulp(data.stored_min) else UNSAT
+        if data.stored_mean is None:
+            diag["mean"] = UNKNOWN
+        else:
+            diag["mean"] = SAT if abs(data.stored_mean - computed_mean) <= step + float32_ulp(data.stored_mean) else UNSAT
+        if data.stored_std is None:
+            diag["standard_deviation"] = UNKNOWN
+        else:
+            std_tolerance = step + float32_ulp(data.stored_std)
+            std_lo = max(Fraction(0), data.stored_std - std_tolerance)
+            std_hi = data.stored_std + std_tolerance
+            population_ok = std_lo * std_lo <= computed_variance <= std_hi * std_hi
+            sample_ok = n > 1 and std_lo * std_lo <= computed_variance * n / (n - 1) <= std_hi * std_hi
+            diag["standard_deviation"] = SAT if (population_ok or sample_ok) else UNSAT
+        diagnostic_subclaims = [
+            ("minimum", diag["minimum"]),
+            ("mean", diag["mean"]),
+            ("standard_deviation", diag["standard_deviation"]),
+        ]
+        if maximum_unknown:
+            subclaims.append(("maximum", UNKNOWN))
+        else:
+            assert data.stored_max is not None and computed_max is not None
+            max_ulp = float32_ulp(data.stored_max)
+            maximum_ok = abs(data.stored_max - computed_max) <= step + max_ulp
+            subclaims.append(("maximum", SAT if maximum_ok else UNSAT))
+            # Z3 mirror encoding of the verdict maximum claim only.
+            variable = z3.Real("maximum")
+            solver.add(variable == z3_real(computed_max))
+            solver.add(variable >= z3_real(data.stored_max - step - max_ulp))
+            solver.add(variable <= z3_real(data.stored_max + step + max_ulp))
+    else:
+        subclaims.append(("maximum", UNKNOWN))
     smtlib = solver.to_smt2()
     statuses = [status for _, status in subclaims]
     if UNSAT in statuses:
@@ -233,12 +255,13 @@ def check_rrqpe(
         status = UNKNOWN
     else:
         status = SAT
-    solver_status, solver_detail = run_solver(solver, timeout_ms) if not moments_unknown else (UNKNOWN, "")
+    solver_status, solver_detail = run_solver(solver, timeout_ms) if not maximum_unknown else (UNKNOWN, "")
     # The Python exact comparisons above are authoritative; the Z3 run is a
     # replayable mirror. Only a solver-side UNSAT/SAT contradiction with the
     # exact result would be reported in the detail.
     detail_parts = [f"{name}={substatus}" for name, substatus in subclaims]
     detail = " ".join(detail_parts)
+    detail += " diagnostics(not in verdict): " + " ".join(f"{name}={substatus}" for name, substatus in diagnostic_subclaims)
     if solver_status not in (status, UNKNOWN) and solver_status != ERROR:
         detail += f" (z3 mirror: {solver_status}: {solver_detail[:120]})"
     version = z3.get_version_string()
@@ -264,6 +287,7 @@ def check_rrqpe(
             provenance_verified=False,
             stored_outlier_pixels=data.stored_outlier_pixels,
             stored_volume=data.stored_volume,
+            diagnostic_subclaims=tuple(diagnostic_subclaims),
         )
     return RrqpeResult(
         status=status,
@@ -280,4 +304,5 @@ def check_rrqpe(
         provenance_verified=verified,
         stored_outlier_pixels=data.stored_outlier_pixels,
         stored_volume=data.stored_volume,
+        diagnostic_subclaims=tuple(diagnostic_subclaims),
     )
