@@ -5,7 +5,15 @@ from pathlib import Path
 
 import pytest
 
-from ingest.imerg.checker import check_daily_cell, check_monthly, exact_fraction_from_float32
+from ingest.imerg.checker import (
+    accumulation_error_bound,
+    accumulation_interval,
+    check_daily_cell,
+    check_monthly,
+    exact_fraction_from_float32,
+    float32_half_ulp_bound,
+    float32_interval,
+)
 from ingest.imerg.lean import (
     LeanUnavailableError,
     build_daily_line,
@@ -33,6 +41,18 @@ DAILY_CASES = [
     _daily_case(F(0), f32(0.0)),
     _daily_case(F(1, 3), f32(16.0)),
     ([F(1)] + [F(0)] * 47, f32(1.0)),
+]
+
+# Contract v2 widened-boundary cases: S == 12, D exactly B away is SAT in
+# Python and Lean; one half-ulp beyond the bound is UNSAT in both.  The
+# SAT cases sit outside the old v1 float32-neighbour interval.
+_WIDENED_RATES = [F(1, 2)] * 48
+_WIDENED_BOUND = accumulation_error_bound(_WIDENED_RATES)
+DAILY_CASES += [
+    (_WIDENED_RATES, F(12) - _WIDENED_BOUND),
+    (_WIDENED_RATES, F(12) + _WIDENED_BOUND),
+    (_WIDENED_RATES, F(12) - _WIDENED_BOUND - float32_half_ulp_bound(F(12))),
+    (_WIDENED_RATES, F(12) + _WIDENED_BOUND + float32_half_ulp_bound(F(12))),
 ]
 
 # (daily values, monthly) covering both ratio edges, outside, and zero-sum.
@@ -67,6 +87,21 @@ def test_daily_line_is_scaled_integer_format() -> None:
     assert tokens[4] == "48"
     assert len(tokens) == 5 + 48
     assert all("." not in token and "/" not in token for token in tokens)
+
+
+def test_daily_line_uses_widened_endpoints_format_unchanged() -> None:
+    # The widened SAT case is outside the v1 float32-neighbour interval,
+    # yet Lean (unchanged verdictDaily, unchanged IMERG1 format) agrees
+    # with Python because the bridge sends the wider scaled endpoints.
+    daily = F(12) - _WIDENED_BOUND
+    _base_lo, base_hi = float32_interval(daily)
+    assert F(12) > base_hi  # v1 would reject this cell
+    lo, hi = accumulation_interval(_WIDENED_RATES, daily)
+    assert lo <= F(12) <= hi
+    tokens = build_daily_line(_WIDENED_RATES, daily).split()
+    assert tokens[0] == "IMERG1" and tokens[4] == "48" and len(tokens) == 53
+    assert check_daily_cell(_WIDENED_RATES, daily).status == "SAT"
+    assert check_daily_lean(_WIDENED_RATES, daily) == "SAT"
 
 
 def test_monthly_line_is_scaled_integer_format() -> None:

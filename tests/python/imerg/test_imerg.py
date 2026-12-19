@@ -11,15 +11,18 @@ from ingest.imerg.checker import (
     SAT,
     UNKNOWN,
     UNSAT,
+    accumulation_error_bound,
+    accumulation_interval,
     check_daily_cell,
     check_daily_grid,
     check_monthly,
     exact_fraction_from_float32,
+    float32_half_ulp_bound,
     float32_interval,
     z3_check_daily_cell,
     z3_check_monthly,
 )
-from ingest.imerg.contract import load_contract
+from ingest.imerg.contract import CONTRACT_V1_PATH, CONTRACT_V2_PATH, load_contract
 from ingest.imerg.evidence import build_daily_evidence, build_monthly_evidence, verify_seal
 from ingest.imerg.reader import read_precipitation_cal
 from ingest.verification.core import contract_content_sha256
@@ -73,10 +76,88 @@ def test_daily_boundary_at_float32_interval_edges() -> None:
     # Effective accumulation is half the row sum, so double the targets.
     assert check_daily_cell(row(2 * hi), daily).status == SAT
     assert check_daily_cell(row(2 * lo), daily).status == SAT
+    # Contract v2: just beyond the old float32-neighbour edges is now
+    # inside the widened accumulation interval (these were UNSAT under v1).
     above = 2 * hi + (hi - daily)
     below = 2 * lo - (daily - lo)
-    assert check_daily_cell(row(above), daily).status == UNSAT
-    assert check_daily_cell(row(below), daily).status == UNSAT
+    assert check_daily_cell(row(above), daily).status == SAT
+    assert check_daily_cell(row(below), daily).status == SAT
+
+
+def test_daily_boundary_at_accumulation_bound_edges() -> None:
+    rates = [F(1, 2)] * 48  # S == 12 exactly
+    total = F(12)
+    bound = accumulation_error_bound(rates)
+    assert bound > 0
+    # S exactly at D + B (upper widened edge) and at D - B (lower edge): SAT.
+    assert check_daily_cell(rates, total - bound).status == SAT
+    assert check_daily_cell(rates, total + bound).status == SAT
+    # One half-ulp beyond the bound on either side: UNSAT.
+    step = float32_half_ulp_bound(total)
+    assert check_daily_cell(rates, total - bound - step).status == UNSAT
+    assert check_daily_cell(rates, total + bound + step).status == UNSAT
+    result = check_daily_cell(rates, total)
+    assert result.accumulation_bound == bound
+    assert result.base_interval_lo is not None and result.interval_lo is not None
+    assert result.interval_lo <= result.base_interval_lo
+    assert result.base_interval_hi is not None and result.interval_hi is not None
+    assert result.interval_hi >= result.base_interval_hi
+
+
+def test_accumulation_interval_widens_float32_interval() -> None:
+    rates = [F(1, 2)] * 48
+    daily = f32(12.0)
+    base_lo, base_hi = float32_interval(daily)
+    lo, hi = accumulation_interval(rates, daily)
+    bound = accumulation_error_bound(rates)
+    assert lo == min(base_lo, daily - bound)
+    assert hi == max(base_hi, daily + bound)
+    assert lo < base_lo and hi > base_hi
+
+
+def test_half_ulp_bound_lemma_spot_checks() -> None:
+    assert float32_half_ulp_bound(F(0)) == F(1, 2**150)
+    assert float32_half_ulp_bound(F(1)) == F(1, 2**24)
+    # Just below a binade boundary the spacing (and half-spacing) halves.
+    assert float32_half_ulp_bound(F(1) - F(1, 2**25)) == F(1, 2**25)
+    assert float32_half_ulp_bound(F(1, 10)) == F(1, 2**28)  # binade [2^-4, 2^-3)
+    assert float32_half_ulp_bound(F(12)) < float32_half_ulp_bound(F(24))
+
+
+def test_accumulation_bound_from_actual_values_not_flat() -> None:
+    zero = accumulation_error_bound([F(0)] * 48)
+    assert 0 < zero < F(1, 2**100)
+    concentrated_first = accumulation_error_bound([F(24)] + [F(0)] * 47)
+    spread = accumulation_error_bound([F(1, 2)] * 48)
+    concentrated_last = accumulation_error_bound([F(0)] * 47 + [F(24)])
+    # Same exact total S == 12, different actual partial sums -> different B.
+    assert concentrated_first > spread > concentrated_last > zero
+    assert accumulation_error_bound([F(1)] * 48) > spread
+
+
+@pytest.mark.parametrize(
+    "rate_values",
+    [[0.1] * 48, [1.234] * 48, [0.01, 3.3] * 24, [0.0] * 47 + [5.0], [2.5, 0.0, 0.25] * 16],
+)
+def test_simulated_float32_sequential_sum_within_bound(rate_values: list[float]) -> None:
+    rates = [f32(value) for value in rate_values]
+    total = sum(rates, F(0)) * F(1, 2)
+    bound = accumulation_error_bound(rates)
+    # Independent simulation of the modelled pipeline in actual float32:
+    # halve each term in float32, accumulate sequentially, store float32.
+    acc = np.float32(0)
+    for value in rate_values:
+        acc = np.float32(acc + np.float32(np.float32(value) / np.float32(2)))
+    simulated = F(float(acc))
+    assert abs(simulated - total) <= bound
+    assert check_daily_cell(rates, simulated).status == SAT
+    # The rates-first variant (sum rates in float32, halve at the end) too.
+    acc_rates = np.float32(0)
+    for value in rate_values:
+        acc_rates = np.float32(acc_rates + np.float32(value))
+    simulated_rates_first = F(float(np.float32(acc_rates / np.float32(2))))
+    assert abs(simulated_rates_first - total) <= bound
+    assert check_daily_cell(rates, simulated_rates_first).status == SAT
 
 
 def test_missing_half_hour_is_unavailable_never_zero_filled() -> None:
@@ -87,6 +168,7 @@ def test_missing_half_hour_is_unavailable_never_zero_filled() -> None:
     assert grid.cells[0].status == UNKNOWN
     # A missing daily value is unavailable too, and a short row never sums.
     assert check_daily_grid([[F(1)] * 48], [None]).unavailable == 1
+    assert check_daily_cell([], f32(0.0)).status == UNKNOWN
     assert check_daily_cell([F(1)] * 47, f32(47.0)).status == UNKNOWN
     # Negative half-hourly values are unavailable (pilot valid mask), not summed.
     assert check_daily_cell([F(-1)] + [F(1)] * 47, f32(46.0)).status == UNKNOWN
@@ -133,16 +215,26 @@ def test_monthly_unavailable_and_z3() -> None:
 
 def test_contract_hash_and_fields() -> None:
     contract = load_contract()
-    assert contract.version == "imerg/v1"
+    assert contract.version == "imerg/v2"
+    assert contract.contract_version == 2
     assert contract.product_id == "GPM_3IMERG"
     assert contract.title == "IMERG Final Run V07"
-    assert contract.interpretation_id == "imerg-v07-v1"
+    assert contract.interpretation_id == "imerg-v07-v2"
+    assert contract.interpretation_version == 2
+    assert contract.rule_set_version == 2
     assert contract.calibration_lo == F(1, 5)
     assert contract.calibration_hi == F(3)
     assert contract.content_sha256 == contract_content_sha256(contract.raw)
+    assert "accumulation" in str(contract.raw["claim"]["dailyAccumulationError"]).lower()
+    assert contract.raw["claim"]["accumulationErrorModel"]["terms"] == 48
     tampered = dict(contract.raw)
     tampered["version"] = "imerg/v9"
     assert contract_content_sha256(tampered) != contract.content_sha256
+    # Contract v1 remains loadable when pinned explicitly.
+    v1 = load_contract(CONTRACT_V1_PATH)
+    assert v1.version == "imerg/v1"
+    assert v1.interpretation_id == "imerg-v07-v1"
+    assert load_contract(CONTRACT_V2_PATH).content_sha256 == contract.content_sha256
 
 
 def test_evidence_seal_round_trip() -> None:
@@ -153,6 +245,9 @@ def test_evidence_seal_round_trip() -> None:
     record = records[0]
     assert record["kind"] == "imerg-evidence"
     assert record["validator"]["contractContentSha256"] == contract.content_sha256
+    assert record["validator"]["interpretationId"] == "imerg-v07-v2"
+    assert record["accumulationBound"] is not None
+    assert len(record["baseInterval"]) == 2 and len(record["interval"]) == 2
     assert verify_seal(record)
     record["counts"]["infeasible"] = 99
     assert not verify_seal(record)

@@ -1,15 +1,21 @@
 """Exact IMERG accumulation checker (daily feasibility and monthly interval feasibility).
 
-Claim (see ``shared/imerg-contract-v1.json`` and ``docs/IMERG_VERIFICATION.md``):
+Claim (see ``shared/imerg-contract-v2.json`` and ``docs/IMERG_VERIFICATION.md``):
 
-- Daily: for each grid cell, ``S`` is the exact sum of the 48 half-hourly
-  ``precipitationCal`` values, each converted exactly from float32
-  (``Fraction(float(np.float32(x)))`` is exact).  Against the published daily
-  accumulation ``D`` (converted the same way) the cell is feasible iff ``S``
-  lies in the closed float32 rounding interval of ``D``,
-  ``[nextafter(D, -inf), nextafter(D, +inf)]`` computed in float32 and then
-  converted exactly.  Any missing/nonfinite half-hour (``None`` at the grid
-  level, or a wrong-length / negative row at the cell level) makes the cell
+- Daily (contract ``imerg-v07-v2``): for each grid cell, ``S`` is half the
+  exact sum of the 48 half-hourly ``precipitationCal`` rates, each converted
+  exactly from float32 (``Fraction(float(np.float32(x)))`` is exact).
+  Against the published daily accumulation ``D`` (converted the same way)
+  the cell is feasible iff ``S`` lies in the widened closed interval
+  ``[min(nextafter(D, -inf), D - B), max(nextafter(D, +inf), D + B)]``
+  (float32 neighbours and ``B`` computed exactly as ``Fraction`` values),
+  where ``B`` is the first-principles float32 accumulation-error bound
+  derived below (:func:`accumulation_error_bound`).  The neighbouring
+  endpoints are the v1 float32 rounding interval; ``B`` widens it to cover
+  a provider that halved each rate and summed the 48 terms sequentially in
+  float32 (round-to-nearest-even) before storing the daily float32.  Any
+  missing/nonfinite half-hour (``None`` at the grid level, or a
+  wrong-length / negative row at the cell level) makes the cell
   unavailable -- never zero-filled.
 - Monthly: feasibility only, never exact equality.  With ``M`` the published
   monthly value, feasible iff some ratio ``r`` in ``[1/5, 3]`` (the contract
@@ -73,6 +79,176 @@ def float32_interval(value: Fraction) -> tuple[Fraction, Fraction]:
     return Fraction(float(lo32)), Fraction(float(hi32))
 
 
+# ---------------------------------------------------------------------------
+# Float32 accumulation-error bound (contract imerg-v07-v2, daily claim)
+# ---------------------------------------------------------------------------
+#
+# Derivation from first principles.  Model the provider pipeline as:
+#   a_i = r_i / 2   (r_i the exact float32 half-hourly rate, 0.5 h each)
+#   ahat_i = fl32(a_i)                      (halving/conversion rounding)
+#   phat_0 = ahat_0;  phat_k = fl32(phat_{k-1} + ahat_k)   (sequential sum)
+#   D = fl32(phat_47)                       (final storage; phat is float32,
+#                                            so this last rounding can only
+#                                            widen the bound if counted)
+# where fl32 is round-to-nearest-even binary32.  Let P_k = a_0+...+a_k be
+# the exact partial sums (all a_i >= 0, so P_k is nondecreasing) and let
+# B_k be a bound, built step by step below, with |phat_k - P_k| <= B_k.
+#
+# Lemma (half-ulp).  For any exact y with fl32(y) finite,
+# |fl32(y) - y| <= (1/2) * spacing(m) for every magnitude m >= |y|, where
+# spacing(m) is the float32 spacing of the binade containing m
+# (2^(e-23) for 2^e <= m < 2^(e+1), e >= -126; the constant subnormal
+# spacing 2^-149 for m < 2^-126; half of that, 2^-150, at m = 0).
+# Proof sketch: inside one binade the representable spacing is constant,
+# so the largest rounding error is half that spacing (ties included).
+# A value just below a binade boundary 2^(e+1) rounds with error at most
+# half the spacing *below* the boundary, which is half the spacing above
+# it; hence the bound in terms of the binade of m (not of fl32(y)) covers
+# the boundary case too.  Subnormals have constant spacing 2^-149.
+# :func:`float32_half_ulp_bound` is exactly this half-spacing, computed
+# with Fractions from the magnitude's exact binary exponent.
+#
+# Step bound.  The simulated pre-rounding partial phat_{k-1} + ahat_k
+# differs from P_k by at most B_{k-1} + |ahat_k - a_k|, and its magnitude
+# is at most the envelope P_k + B_{k-1} + |ahat_k - a_k|.  The lemma then
+# bounds this step's rounding by the half-ulp at that envelope, so
+#   B_k = B_{k-1} + |ahat_k - a_k| + half_ulp(P_k + B_{k-1} + |ahat_k - a_k|).
+# |ahat_k - a_k| is the *exact* halving/conversion error of the actual
+# term (zero unless halving underflows into the subnormal range, where
+# bits are rounded away); it is computed exactly, not bounded by a fit.
+# Summing the recurrence over the 48 chronological steps and adding one
+# final-storage half-ulp at the final envelope P_47 + B_47 gives B with
+# |D - S| <= B for S = P_47.  Every quantity comes from the cell's actual
+# rates and partial sums -- no fitted multiplier anywhere.  (Summing the
+# rates in float32 first and halving at the end gives the same bound:
+# every partial and its spacing scale by the exact power of two 1/2.)
+#
+# Rate-storage term.  The pipeline above accumulates the stored float32
+# rates.  If the provider instead accumulated the pre-storage rates
+# r_orig,k (with fl32(r_orig,k) = r_k, the stored value we read), then
+# |r_orig,k - r_k| <= half_ulp(r_k) by the lemma, contributing half of
+# that here.  Adding half_ulp(r_k)/2 per term to term_error therefore
+# bounds BOTH pipeline variants with one interval: the term is zero-cost
+# conservatism for the from-stored variant and exactly the missing error
+# for the from-original variant.  (Discovery replay of the six cached
+# days showed 9 of 14,184 v1-UNSAT cells a fraction of an ulp beyond the
+# bound without this term, all consistent with this pipeline variant;
+# the term was added from the derivation, not fitted to those cells.)
+
+_FLOAT32_MAX = Fraction(float(np.finfo(np.float32).max))
+
+
+def _pow2(exponent: int) -> Fraction:
+    return Fraction(1 << exponent) if exponent >= 0 else Fraction(1, 1 << -exponent)
+
+
+def _floor_log2(value: Fraction) -> int:
+    """Exact ``floor(log2(value))`` for a positive ``Fraction``."""
+    exponent = value.numerator.bit_length() - value.denominator.bit_length()
+    while value < _pow2(exponent):
+        exponent -= 1
+    while value >= _pow2(exponent + 1):
+        exponent += 1
+    return exponent
+
+
+def float32_half_ulp_bound(magnitude: Fraction) -> Fraction:
+    """Half-spacing bound on one float32 rounding at ``magnitude`` (lemma above).
+
+    Returns the exact ``Fraction`` half of the float32 spacing of the
+    binade containing ``magnitude`` (half the subnormal spacing below the
+    smallest normal, and half the smallest subnormal at zero).  Raises
+    ``ValueError`` beyond the largest finite float32, where a rounding
+    could overflow to infinity and no finite bound exists.
+    """
+    magnitude = abs(magnitude)
+    if magnitude > _FLOAT32_MAX:
+        raise ValueError(f"magnitude is outside the float32 range: {magnitude}")
+    if magnitude == 0:
+        return _pow2(-150)
+    exponent = _floor_log2(magnitude)
+    spacing_exponent = -149 if exponent < -126 else exponent - 23
+    return _pow2(spacing_exponent - 1)
+
+
+def _float32_round(value: Fraction) -> Fraction:
+    """Exact ``fl32(value)`` for values arising here (exact float32 halves).
+
+    ``value`` is a halved exact float32 rate, hence exactly representable
+    in float64 (a 24-bit mantissa scaled by a power of two sits far inside
+    float64's normal range), so ``float(value)`` is exact and the float32
+    conversion is the single intended rounding.
+    """
+    try:
+        as_float = float(value)
+    except OverflowError as error:
+        raise ValueError(f"value is outside the float32 range: {value}") from error
+    with np.errstate(over="ignore", invalid="ignore"):
+        rounded = np.float32(as_float)
+    if not bool(np.isfinite(rounded)):
+        raise ValueError(f"value is outside the float32 range: {value}")
+    return Fraction(float(rounded))
+
+
+def accumulation_error_bound(half_hours: Sequence[Fraction]) -> Fraction:
+    """Exact float32 accumulation-error bound ``B`` for one daily cell.
+
+    ``B`` bounds ``|D - S|`` for any published daily ``D`` produced by the
+    modelled pipeline (halve each of the 48 rates, sum sequentially in
+    float32 in chronological order, store float32), where ``S`` is half
+    the exact rate sum.  Computed by the recurrence in the derivation
+    comment above from the cell's actual partial sums: per-step exact
+    halving errors, per-step half-ulps at the running magnitude envelope,
+    plus one final-storage half-ulp.
+
+    Raises ``ValueError`` for a wrong-length row, a ``None`` or negative
+    rate, or a magnitude envelope beyond the finite float32 range.
+    """
+    values = tuple(half_hours)
+    if len(values) != HALF_HOURS_PER_DAY:
+        raise ValueError(f"expected {HALF_HOURS_PER_DAY} half-hourly values, got {len(values)}")
+    if any(value is None or value < 0 for value in values):
+        raise ValueError("negative or missing half-hourly value")
+    partial = Fraction(0)
+    bound = Fraction(0)
+    for rate in values:
+        term = rate * Fraction(1, 2)
+        # Exact halving error plus the rate-storage half-ulp (halved):
+        # covers accumulation from pre-storage rates as well as stored.
+        term_error = abs(_float32_round(term) - term) + float32_half_ulp_bound(rate) * Fraction(1, 2)
+        partial += term
+        envelope = partial + bound + term_error
+        bound += term_error + float32_half_ulp_bound(envelope)
+    bound += float32_half_ulp_bound(partial + bound)
+    return bound
+
+
+def _accumulation_interval_and_bound(half_hours: Sequence[Fraction], daily: Fraction) -> tuple[Fraction, Fraction, Fraction]:
+    """Widened daily interval for ``S`` plus the bound ``B`` that defines it."""
+    if daily < 0:
+        raise ValueError("negative daily value")
+    bound = accumulation_error_bound(half_hours)
+    base_lo, base_hi = float32_interval(daily)
+    lo = min(base_lo, daily - bound)
+    hi = max(base_hi, daily + bound)
+    return lo, hi, bound
+
+
+def accumulation_interval(half_hours: Sequence[Fraction], daily: Fraction) -> tuple[Fraction, Fraction]:
+    """Closed widened daily interval that ``S`` must lie in (contract v2).
+
+    The union hull of the v1 float32 rounding interval of ``daily`` and
+    ``[daily - B, daily + B]``, where ``B`` is
+    :func:`accumulation_error_bound` for this cell's actual half-hourly
+    rates.  Endpoints are exact Fractions, so the Python bridge can
+    scale them to integers for the unchanged Lean ``IMERG1`` format.
+    Raises ``ValueError`` on unavailable inputs (wrong length, missing,
+    negative, or float32-range overflow).
+    """
+    lo, hi, _bound = _accumulation_interval_and_bound(half_hours, daily)
+    return lo, hi
+
+
 @dataclass(frozen=True)
 class Z3Decision:
     """One exported Z3 encoding and its outcome (mirrors the fire checker)."""
@@ -94,6 +270,11 @@ class DailyCellResult:
     total: Fraction | None = None
     interval_lo: Fraction | None = None
     interval_hi: Fraction | None = None
+    # Contract v2 widening: the accumulation-error bound B and the v1
+    # float32-neighbour endpoints it widens (None when unavailable).
+    accumulation_bound: Fraction | None = None
+    base_interval_lo: Fraction | None = None
+    base_interval_hi: Fraction | None = None
     reason: str = ""
     cell_index: int | None = None
 
@@ -196,7 +377,10 @@ def check_daily_cell(half_hours: Sequence[Fraction], daily: Fraction) -> DailyCe
     is half the sum of the 48 rates (each rate applies for 0.5 hours; the
     pilot accumulated with the same ``* 0.5`` factor).  A row that is not
     exactly 48 values, or contains a negative value (the pilot excluded
-    negatives), is unavailable, as is a negative ``daily``.
+    negatives), is unavailable, as is a negative ``daily``.  Feasibility
+    (contract v2) is ``S`` in :func:`accumulation_interval` -- the v1
+    float32-neighbour interval of ``daily`` widened by the accumulation
+    bound ``B`` for this cell's actual rates.
     """
     values: tuple[Fraction | None, ...] = tuple(half_hours)
     if len(values) != HALF_HOURS_PER_DAY:
@@ -212,11 +396,23 @@ def check_daily_cell(half_hours: Sequence[Fraction], daily: Fraction) -> DailyCe
         return DailyCellResult(status=UNKNOWN, half_hours=values, daily=daily, reason="negative daily value")
     total = sum((value for value in values if value is not None), Fraction(0)) * Fraction(1, 2)
     try:
-        lo, hi = float32_interval(daily)
+        complete = tuple(value for value in values if value is not None)
+        lo, hi, bound = _accumulation_interval_and_bound(complete, daily)
+        base_lo, base_hi = float32_interval(daily)
     except ValueError as error:
         return DailyCellResult(status=UNKNOWN, half_hours=values, daily=daily, total=total, reason=str(error))
     status = SAT if lo <= total <= hi else UNSAT
-    return DailyCellResult(status=status, half_hours=values, daily=daily, total=total, interval_lo=lo, interval_hi=hi)
+    return DailyCellResult(
+        status=status,
+        half_hours=values,
+        daily=daily,
+        total=total,
+        interval_lo=lo,
+        interval_hi=hi,
+        accumulation_bound=bound,
+        base_interval_lo=base_lo,
+        base_interval_hi=base_hi,
+    )
 
 
 def _grid_cells(

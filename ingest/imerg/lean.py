@@ -4,6 +4,8 @@ The bridge scales exact `Fraction` values by their common denominator and
 sends one documented scaled-integer line per claim to the Lean executable:
 
 - daily:   `IMERG1 <scale> <lo> <hi> <n> <x1> ... <xn>` -- SAT iff `lo <= sum(x) <= hi`
+  (format unchanged in contract v2; only the Python-computed endpoints
+  `lo`/`hi` are wider -- see `build_daily_line`)
 - monthly: `IMONTH1 <scale> <sumDailyScaled> <lo> <hi>` -- SAT iff the scaled
   achievable interval `[sum/5, 3*sum]` intersects `[lo, hi]`
 
@@ -23,7 +25,7 @@ from collections.abc import Sequence
 from fractions import Fraction
 from pathlib import Path
 
-from ingest.imerg.checker import HALF_HOURS_PER_DAY, float32_interval
+from ingest.imerg.checker import HALF_HOURS_PER_DAY, accumulation_interval, float32_interval
 from ingest.verification.core import common_denominator, scaled_int
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -61,13 +63,19 @@ def build_daily_line(half_hours: Sequence[Fraction], daily: Fraction) -> str:
     ``2 * scale``, so the Lean test ``lo <= Σx <= hi`` over the sent
     integers decides ``Σ(values) / 2`` against ``[lo, hi]`` in unscaled
     terms. The Lean checker itself is unchanged.
+
+    Contract v2: ``[lo, hi]`` is the widened accumulation interval
+    (`accumulation_interval`), not the v1 float32-neighbour interval.
+    The endpoints are Python-computed exact Fractions scaled to integers
+    here, so the documented `IMERG1` line format and Lean's
+    `verdictDaily` need no change at all.
     """
     values = list(half_hours)
     if len(values) != HALF_HOURS_PER_DAY:
         raise ValueError(f"expected {HALF_HOURS_PER_DAY} half-hourly values, got {len(values)}")
     if any(value < 0 for value in values) or daily < 0:
         raise ValueError("negative values are unavailable and are never sent to the Lean checker")
-    lo, hi = float32_interval(daily)
+    lo, hi = accumulation_interval(values, daily)
     scale = common_denominator([*values, lo, hi])
     tokens = ["IMERG1", str(scale), str(scaled_int(lo, 2 * scale)), str(scaled_int(hi, 2 * scale)), str(len(values))]
     tokens.extend(str(scaled_int(value, scale)) for value in values)

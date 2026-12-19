@@ -73,6 +73,11 @@ def build_daily_evidence(
             "sum": _fraction_text(counterexample.total),
             "daily": _fraction_text(counterexample.daily),
             "interval": [_fraction_text(counterexample.interval_lo), _fraction_text(counterexample.interval_hi)],
+            "baseInterval": [
+                _fraction_text(counterexample.base_interval_lo),
+                _fraction_text(counterexample.base_interval_hi),
+            ],
+            "accumulationBound": _fraction_text(counterexample.accumulation_bound),
             "counts": {
                 "feasible": result.feasible,
                 "infeasible": result.infeasible,
@@ -94,7 +99,10 @@ def build_daily_evidence(
             },
             "explanation": (
                 "The exact sum of the 48 half-hourly precipitationCal values in this cell lies outside "
-                "the float32 rounding interval of the published daily accumulation. This is an internal "
+                "the widened daily interval (the float32 rounding interval of the published daily "
+                "accumulation widened by the contract v2 float32 accumulation-error bound for this "
+                "cell's actual rates; `interval` is the widened interval and `baseInterval` the "
+                "unwidened float32-neighbour interval). This is an internal "
                 "inconsistency between the provider's own half-hourly and daily granules; it does not "
                 "establish rainfall accuracy or inaccuracy against the ground."
             ),

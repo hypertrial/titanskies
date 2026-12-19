@@ -1,0 +1,59 @@
+{
+  "version": "imerg/v2",
+  "contractVersion": 2,
+  "productId": "GPM_3IMERG",
+  "datasetName": "GPM_3IMERGDF",
+  "product": {
+    "id": "GPM_3IMERG",
+    "title": "IMERG Final Run V07",
+    "datasetName": "GPM_3IMERGDF",
+    "datasets": {
+      "halfHourly": "GPM_3IMERGHH",
+      "daily": "GPM_3IMERGDF",
+      "monthly": "GPM_3IMERGM"
+    }
+  },
+  "interpretation": {
+    "id": "imerg-v07-v2",
+    "version": 2,
+    "basis": "NASA GPM IMERG Final Run V07 (V07B granules) as used by the February 2024 pilot in research/pilot/imerg.py and research/pilot/catalog.py, following the V07 Technical Documentation (TDOC) documentation set for the Final Run: half-hourly calibrated precipitation rates (Grid/precipitationCal in the pilot layout; precipitation at root or under Grid in the V07 GES DISC cloud layout), embedded CF times inside the named granule intervals, published daily accumulations, and gauge calibration applied only at monthly scale with documented ratio bounds 0.2 to 3. Version 2 supersedes the version 1 daily claim only: the closed float32-neighbour interval of the published daily accumulation is widened by a first-principles float32 accumulation-error bound (claim.dailyAccumulationError) that models sequential float32 summation of the 48 half-hourly terms. The monthly claim is unchanged from version 1."
+  },
+  "validation": {
+    "ruleSetVersion": 2
+  },
+  "verification": {
+    "solver": "z3",
+    "solverTimeoutSeconds": 30
+  },
+  "claim": {
+    "field": "precipitationCal or precipitation",
+    "group": "Grid or root",
+    "halfHoursPerDay": 48,
+    "dailyFloat32Rounding": "For each grid cell let S be half the exact sum of the 48 half-hourly precipitation rates, each converted exactly from float32 (Fraction(float(np.float32(x)))) (each rate applies for 0.5 hours, as in the pilot accumulation), and let D be the published daily accumulation converted exactly the same way. The base interval is the closed float32 rounding interval [nextafter(D, -inf), nextafter(D, +inf)] computed in float32 and converted exactly. The version 2 daily claim widens this base interval by the accumulation-error bound B of claim.dailyAccumulationError; any missing or nonfinite half-hour makes the cell unavailable, never zero-filled.",
+    "dailyAccumulationError": "Model the provider accumulation as sequential float32 (round-to-nearest-even) summation in chronological order: a_i = r_i/2 for the exact float32 rates r_i, each term converted/halved in float32, partial sums rounded to float32 at each of the 48 steps, and the result stored as float32. Lemma: rounding an exact value of magnitude at most m to float32 errs by at most half the float32 spacing of the binade containing m (half-spacing 2^(e-24) for 2^e <= m < 2^(e+1) with e >= -126; half the constant subnormal spacing, 2^-150, below the smallest normal). With exact partial sums P_k = a_0+...+a_k (nonnegative terms, so P_k is nondecreasing) and actual per-term halving errors |fl32(a_i)-a_i| (zero unless halving underflows into the subnormal range), the accumulated bound is B = sum over the 48 steps of [exact halving error of the term + half the float32 half-ulp of the stored rate (the rate-storage term, covering accumulation from pre-storage rates) + half-ulp at the step envelope P_k + (bound so far) + (term error)] plus one final-storage half-ulp at the final envelope P_47 + (bound so far), all computed exactly with Fractions from the cell's actual rates and partial sums (accumulation_error_bound in ingest/imerg/checker.py). The cell is feasible iff S lies in [min(nextafter(D,-inf), D-B), max(nextafter(D,+inf), D+B)]. Summing the rates in float32 first and halving at the end yields the same bound, since every partial and its spacing scale by the exact power of two 1/2.",
+    "accumulationErrorModel": {
+      "terms": 48,
+      "summation": "sequential chronological float32 (round-to-nearest-even), each rate halved before summing",
+      "finalStorageRounding": true,
+      "bound": "sum of per-step (exact halving error + halved rate-storage half-ulp + half-ulp at actual partial-sum envelopes) plus one final-storage half-ulp; covers accumulation from stored or pre-storage rates; exact Fraction arithmetic; no fitted multiplier"
+    },
+    "monthlyClaim": "Interval feasibility only, never exact equality: feasible iff there exists a calibration ratio r in [1/5, 3] such that the published monthly accumulation M (the monthly mean rate multiplied by the hours in the month; the pilot used x696 for February 2024) lies within the float32 rounding interval of r * (sum of the published daily values).",
+    "calibrationRatioBounds": [
+      "1/5",
+      "3"
+    ]
+  },
+  "namespace": {
+    "manifests": "imerg/manifests",
+    "assets": "imerg/assets",
+    "latest": "imerg/latest.json",
+    "status": "imerg/status.json"
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  }
+}

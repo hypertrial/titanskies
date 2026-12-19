@@ -1,4 +1,11 @@
-"""Versioned IMERG Final Run V07 contract (`shared/imerg-contract-v1.json`)."""
+"""Versioned IMERG Final Run V07 contract (`shared/imerg-contract-v2.json` by default).
+
+Contract v1 (`shared/imerg-contract-v1.json`, interpretation `imerg-v07-v1`)
+remains on disk for callers that pin it explicitly via ``load_contract(path)``;
+the default is v2 (interpretation `imerg-v07-v2`), whose daily claim widens
+the v1 float32-neighbour interval by the float32 accumulation-error bound.
+The monthly claim is identical in both versions.
+"""
 
 from __future__ import annotations
 
@@ -11,7 +18,9 @@ from typing import Any
 from ingest.verification.core import contract_content_sha256
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONTRACT_PATH = REPO_ROOT / "shared" / "imerg-contract-v1.json"
+CONTRACT_V1_PATH = REPO_ROOT / "shared" / "imerg-contract-v1.json"
+CONTRACT_V2_PATH = REPO_ROOT / "shared" / "imerg-contract-v2.json"
+DEFAULT_CONTRACT_PATH = CONTRACT_V2_PATH
 
 
 @dataclass(frozen=True)

@@ -1,4 +1,4 @@
-"""IMERG Final Run V07 accumulation verification (imerg/v1)."""
+"""IMERG Final Run V07 accumulation verification (imerg/v2)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,8 @@ from ingest.imerg.checker import (
     DailyGridResult,
     MonthlyResult,
     Z3Decision,
+    accumulation_error_bound,
+    accumulation_interval,
     check_daily_cell,
     check_daily_grid,
     check_monthly,
@@ -27,6 +29,8 @@ __all__ = [
     "MonthlyResult",
     "Z3Decision",
     "__version__",
+    "accumulation_error_bound",
+    "accumulation_interval",
     "build_daily_evidence",
     "build_monthly_evidence",
     "check_daily_cell",
@@ -42,4 +46,4 @@ __all__ = [
     "z3_check_monthly",
 ]
 
-__version__ = "imerg-v1"
+__version__ = "imerg-v2"
