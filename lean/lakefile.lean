@@ -13,3 +13,5 @@ lean_exe titanskies_imerg where
   root := `ImergMain
 lean_exe titanskies_glm where
   root := `GlmMain
+lean_exe titanskies_rrqpe where
+  root := `RrqpeMain

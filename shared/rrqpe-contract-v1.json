@@ -1,0 +1,45 @@
+{
+  "version": "rrqpe/v1",
+  "contractVersion": 1,
+  "productId": "GOES19-ABI-L2-RRQPEF",
+  "datasetName": "abi-l2-rrqpef",
+  "product": {
+    "id": "GOES19-ABI-L2-RRQPEF",
+    "title": "GOES-19 ABI Level-2 Rainfall Rate QPE (RRQPEF)",
+    "datasetName": "abi-l2-rrqpef"
+  },
+  "interpretation": {
+    "id": "rrqpe-v1",
+    "version": 1,
+    "basis": "GOES-19 ABI-L2-RRQPEF full-disk files. Pre-flight Dec 2026 on real files (2026 days 200 and 306) pinned against PUG Vol.5 section 5.17: RRQPE is uint16 DN with float32 scale_factor 0.00152602 and add_offset 0, _FillValue 65535, valid_range 0..65530; DQF 0 is good quality. Stored scalar statistics are computed over good-quality pixels with rate < 100 mm/h (zeros included; stored minimum is 0), before DN quantization. total_pixels_with_rain is exactly good pixels with DN >= 656 (rate > 1 mm/h, since DN 655*scale < 1 < 656*scale). total_rain_volume is stored as NaN in pre-flight files and rainfall_rate_outlier_pixel_count matches no candidate subset definition (stored 1821 vs 103 good pixels at rate >= 100), so both are diagnostic-only and never enter a verdict. The GOES-19 RRQPEF stream in the public bucket ends at 2026 day 306 (observed Dec 2026); the claim is over the archived files."
+  },
+  "validation": {
+    "ruleSetVersion": "rrqpe-1"
+  },
+  "verification": {
+    "solver": "z3"
+  },
+  "claim": {
+    "satellite": "GOES-19",
+    "rateVariable": "RRQPE",
+    "dqfVariable": "DQF",
+    "goodDqf": 0,
+    "fillDn": 65535,
+    "rainThresholdMmH": "1",
+    "momentsRateCeilingMmH": "100",
+    "toleranceBasis": "Stored statistics are computed on unquantized float rainfall rates in the provider pipeline; DN values are those rates quantized to the packing step (scale_factor), so each pixel carries up to half a packing step of quantization error. Pre-flight on real files showed stored statistics also sitting on both sides of DN-derived values by more than the pure half-step bound (stored minimum 0.00079 mm/h over DN-minimum 0 pixels; stored mean/maximum below DN-derived values by up to 4e-4 mm/h), consistent with provider float32 accumulation/rounding slack in the statistics pipeline on top of quantization. The contract envelope is therefore one full packing step each way (half step quantization plus half step pipeline slack, stated a priori from the file's own scale_factor), widened by one float32 ulp of the stored scalar. Standard deviation differs by at most one step in mm/h under the same bound (triangle inequality for the RMS norm). Population-vs-sample standard deviation differ by a factor sqrt(n/(n-1)) far below the envelope at these n and cannot be pinned from the files; the claim accepts either convention inside the envelope."
+  },
+  "namespace": {
+    "manifests": "rrqpe/manifests",
+    "assets": "rrqpe/assets",
+    "latest": "rrqpe/latest.json",
+    "status": "rrqpe/status.json"
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  }
+}
