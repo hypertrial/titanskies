@@ -1,0 +1,109 @@
+# FDCF census search log — 2026-12-19
+
+Auth / tool limits:
+## GitHub code search API (gh api search/code, authenticated as mattfaltyn via gh keyring oauth, scopes repo/read:org)
+Note: gh api search/code requires Accept vue-preview? Modern API works authenticated. Rate limit logged.
+
+### q='minimum_fire_temperature'
+exit=0
+total_count=10 incomplete=False
+- NCAR/lrose-core :: codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc :: https://github.com/NCAR/lrose-core/blob/9d37598af4fcca266575bdc9d6822104a98d85d4/codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc
+- isheetasnh/wildfire-detection :: stream_api_data.py :: https://github.com/isheetasnh/wildfire-detection/blob/b2436f02e592580881cfdcd4d051731394b0b356/stream_api_data.py
+- isheetasnh/wildfire-detection :: data-experiments/read_data.py :: https://github.com/isheetasnh/wildfire-detection/blob/b2436f02e592580881cfdcd4d051731394b0b356/data-experiments/read_data.py
+- isheetasnh/wildfire-detection :: data-experiments/stream_data.py :: https://github.com/isheetasnh/wildfire-detection/blob/b2436f02e592580881cfdcd4d051731394b0b356/data-experiments/stream_data.py
+- ForczykResearch/Goes16 :: SRC/ReadL2Fire.m :: https://github.com/ForczykResearch/Goes16/blob/1386b88f9abaf0192a2a19193ea07e2b52b7a066/SRC/ReadL2Fire.m
+- ksharonin/kerchunkC :: code/jupyter/sliderule_testing.ipynb :: https://github.com/ksharonin/kerchunkC/blob/20196b77adfcf9e96badde01bce33a2395a7e98a/code/jupyter/sliderule_testing.ipynb
+- ForczykResearch/Goes16 :: ReadManyL2FireFiles.m :: https://github.com/ForczykResearch/Goes16/blob/1386b88f9abaf0192a2a19193ea07e2b52b7a066/ReadManyL2FireFiles.m
+- ForczykResearch/Goes16 :: SRC/ReadManyL2FireFiles.m :: https://github.com/ForczykResearch/Goes16/blob/1386b88f9abaf0192a2a19193ea07e2b52b7a066/SRC/ReadManyL2FireFiles.m
+- mmidzik/goes-fdc-catalog :: catalog/goes-18-fdcc/collection.json :: https://github.com/mmidzik/goes-fdc-catalog/blob/93609bab38199e606bb0a591f3e92722f4d4bb38/catalog/goes-18-fdcc/collection.json
+- cedardevs/onestop-test-data :: GOES/collections/C01520.xml :: https://github.com/cedardevs/onestop-test-data/blob/3db888ef655fde54e8ff2fe1c046c23f9f2c2347/GOES/collections/C01520.xml
+
+### q='minimum_fire_area'
+exit=0
+total_count=13 incomplete=False
+- NCAR/lrose-core :: codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc :: https://github.com/NCAR/lrose-core/blob/9d37598af4fcca266575bdc9d6822104a98d85d4/codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc
+- jretz/peri-scribe :: src/peri_scribe/presentation/index.py :: https://github.com/jretz/peri-scribe/blob/4ae8ae875c5f68882fec60ca5ee6f45cd4e8fd62/src/peri_scribe/presentation/index.py
+- jretz/peri-scribe :: src/peri_scribe/kml/builder.py :: https://github.com/jretz/peri-scribe/blob/4ae8ae875c5f68882fec60ca5ee6f45cd4e8fd62/src/peri_scribe/kml/builder.py
+- jretz/peri-scribe :: src/peri_scribe/kml/prepared_inputs.py :: https://github.com/jretz/peri-scribe/blob/4ae8ae875c5f68882fec60ca5ee6f45cd4e8fd62/src/peri_scribe/kml/prepared_inputs.py
+- jretz/peri-scribe :: src/peri_scribe/presentation/selection.py :: https://github.com/jretz/peri-scribe/blob/4ae8ae875c5f68882fec60ca5ee6f45cd4e8fd62/src/peri_scribe/presentation/selection.py
+- ForczykResearch/Goes16 :: SRC/ReadL2Fire.m :: https://github.com/ForczykResearch/Goes16/blob/1386b88f9abaf0192a2a19193ea07e2b52b7a066/SRC/ReadL2Fire.m
+- ksharonin/kerchunkC :: code/jupyter/sliderule_testing.ipynb :: https://github.com/ksharonin/kerchunkC/blob/20196b77adfcf9e96badde01bce33a2395a7e98a/code/jupyter/sliderule_testing.ipynb
+- ForczykResearch/Goes16 :: ReadManyL2FireFiles.m :: https://github.com/ForczykResearch/Goes16/blob/1386b88f9abaf0192a2a19193ea07e2b52b7a066/ReadManyL2FireFiles.m
+- ForczykResearch/Goes16 :: SRC/ReadManyL2FireFiles.m :: https://github.com/ForczykResearch/Goes16/blob/1386b88f9abaf0192a2a19193ea07e2b52b7a066/SRC/ReadManyL2FireFiles.m
+- mmidzik/goes-fdc-catalog :: catalog/goes-18-fdcc/collection.json :: https://github.com/mmidzik/goes-fdc-catalog/blob/93609bab38199e606bb0a591f3e92722f4d4bb38/catalog/goes-18-fdcc/collection.json
+- cedardevs/onestop-test-data :: GOES/collections/C01520.xml :: https://github.com/cedardevs/onestop-test-data/blob/3db888ef655fde54e8ff2fe1c046c23f9f2c2347/GOES/collections/C01520.xml
+- jretz/peri-scribe :: tests/tests/standard/peri_scribe/presentation/test_selection.py :: https://github.com/jretz/peri-scribe/blob/4ae8ae875c5f68882fec60ca5ee6f45cd4e8fd62/tests/tests/standard/peri_scribe/presentation/test_selection.py
+- jretz/peri-scribe :: tests/formal/helpers/kmz_preparation.py :: https://github.com/jretz/peri-scribe/blob/4ae8ae875c5f68882fec60ca5ee6f45cd4e8fd62/tests/formal/helpers/kmz_preparation.py
+
+### q='minimum_fire_radiative_power'
+exit=0
+total_count=7 incomplete=False
+- NCAR/lrose-core :: codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc :: https://github.com/NCAR/lrose-core/blob/9d37598af4fcca266575bdc9d6822104a98d85d4/codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc
+- ForczykResearch/Goes16 :: SRC/ReadL2Fire.m :: https://github.com/ForczykResearch/Goes16/blob/1386b88f9abaf0192a2a19193ea07e2b52b7a066/SRC/ReadL2Fire.m
+- ksharonin/kerchunkC :: code/jupyter/sliderule_testing.ipynb :: https://github.com/ksharonin/kerchunkC/blob/20196b77adfcf9e96badde01bce33a2395a7e98a/code/jupyter/sliderule_testing.ipynb
+- ForczykResearch/Goes16 :: ReadManyL2FireFiles.m :: https://github.com/ForczykResearch/Goes16/blob/1386b88f9abaf0192a2a19193ea07e2b52b7a066/ReadManyL2FireFiles.m
+- ForczykResearch/Goes16 :: SRC/ReadManyL2FireFiles.m :: https://github.com/ForczykResearch/Goes16/blob/1386b88f9abaf0192a2a19193ea07e2b52b7a066/SRC/ReadManyL2FireFiles.m
+- mmidzik/goes-fdc-catalog :: catalog/goes-18-fdcc/collection.json :: https://github.com/mmidzik/goes-fdc-catalog/blob/93609bab38199e606bb0a591f3e92722f4d4bb38/catalog/goes-18-fdcc/collection.json
+- cedardevs/onestop-test-data :: GOES/collections/C01520.xml :: https://github.com/cedardevs/onestop-test-data/blob/3db888ef655fde54e8ff2fe1c046c23f9f2c2347/GOES/collections/C01520.xml
+
+### q='minimum_fire_temperature FDCF'
+exit=0
+total_count=4 incomplete=False
+- isheetasnh/wildfire-detection :: stream_api_data.py :: https://github.com/isheetasnh/wildfire-detection/blob/b2436f02e592580881cfdcd4d051731394b0b356/stream_api_data.py
+- isheetasnh/wildfire-detection :: data-experiments/stream_data.py :: https://github.com/isheetasnh/wildfire-detection/blob/b2436f02e592580881cfdcd4d051731394b0b356/data-experiments/stream_data.py
+- isheetasnh/wildfire-detection :: data-experiments/read_data.py :: https://github.com/isheetasnh/wildfire-detection/blob/b2436f02e592580881cfdcd4d051731394b0b356/data-experiments/read_data.py
+- cedardevs/onestop-test-data :: GOES/collections/C01520.xml :: https://github.com/cedardevs/onestop-test-data/blob/3db888ef655fde54e8ff2fe1c046c23f9f2c2347/GOES/collections/C01520.xml
+
+### q='minimum_fire_temperature ABI-L2-FDCF'
+exit=0
+total_count=3 incomplete=False
+- isheetasnh/wildfire-detection :: data-experiments/stream_data.py :: https://github.com/isheetasnh/wildfire-detection/blob/b2436f02e592580881cfdcd4d051731394b0b356/data-experiments/stream_data.py
+- isheetasnh/wildfire-detection :: data-experiments/read_data.py :: https://github.com/isheetasnh/wildfire-detection/blob/b2436f02e592580881cfdcd4d051731394b0b356/data-experiments/read_data.py
+- cedardevs/onestop-test-data :: GOES/collections/C01520.xml :: https://github.com/cedardevs/onestop-test-data/blob/3db888ef655fde54e8ff2fe1c046c23f9f2c2347/GOES/collections/C01520.xml
+
+### q='minimum_fire_temperature FDCC'
+exit=0
+total_count=2 incomplete=False
+- mmidzik/goes-fdc-catalog :: catalog/goes-18-fdcc/collection.json :: https://github.com/mmidzik/goes-fdc-catalog/blob/93609bab38199e606bb0a591f3e92722f4d4bb38/catalog/goes-18-fdcc/collection.json
+- ksharonin/kerchunkC :: code/jupyter/sliderule_testing.ipynb :: https://github.com/ksharonin/kerchunkC/blob/20196b77adfcf9e96badde01bce33a2395a7e98a/code/jupyter/sliderule_testing.ipynb
+
+### q='minimum_fire_area FDCF'
+exit=0
+total_count=1 incomplete=False
+- cedardevs/onestop-test-data :: GOES/collections/C01520.xml :: https://github.com/cedardevs/onestop-test-data/blob/3db888ef655fde54e8ff2fe1c046c23f9f2c2347/GOES/collections/C01520.xml
+
+### q='minimum_fire_area ABI-L2-FDCF'
+exit=0
+total_count=1 incomplete=False
+- cedardevs/onestop-test-data :: GOES/collections/C01520.xml :: https://github.com/cedardevs/onestop-test-data/blob/3db888ef655fde54e8ff2fe1c046c23f9f2c2347/GOES/collections/C01520.xml
+
+### q='minimum_fire_area FDCC'
+exit=0
+total_count=2 incomplete=False
+- mmidzik/goes-fdc-catalog :: catalog/goes-18-fdcc/collection.json :: https://github.com/mmidzik/goes-fdc-catalog/blob/93609bab38199e606bb0a591f3e92722f4d4bb38/catalog/goes-18-fdcc/collection.json
+- ksharonin/kerchunkC :: code/jupyter/sliderule_testing.ipynb :: https://github.com/ksharonin/kerchunkC/blob/20196b77adfcf9e96badde01bce33a2395a7e98a/code/jupyter/sliderule_testing.ipynb
+
+### q='minimum_fire_radiative_power FDCF'
+exit=0
+total_count=1 incomplete=False
+- cedardevs/onestop-test-data :: GOES/collections/C01520.xml :: https://github.com/cedardevs/onestop-test-data/blob/3db888ef655fde54e8ff2fe1c046c23f9f2c2347/GOES/collections/C01520.xml
+
+### q='minimum_fire_radiative_power ABI-L2-FDCF'
+exit=1
+gh: API rate limit exceeded for user ID 76570855. If you reach out to GitHub Support for help, please include the request ID 8F13:24C4B6:BE66BEE:1235524B:6B26EDDF and timestamp 2026-12-19 20:49:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)
+
+
+### q='minimum_fire_radiative_power FDCC'
+exit=1
+gh: API rate limit exceeded for user ID 76570855. If you reach out to GitHub Support for help, please include the request ID 8F14:2981C7:BCE0A81:1209F764:6B26EDDF and timestamp 2026-12-19 20:49:35 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)
+
+
+### q='ABI-L2-FDCF'
+exit=1
+gh: API rate limit exceeded for user ID 76570855. If you reach out to GitHub Support for help, please include the request ID 8F15:1C2F45:C06B656:125BC76D:6B26EDE0 and timestamp 2026-12-19 20:49:36 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)
+
+
+### q='OR_ABI-L2-FDCF'
+exit=1
+gh: API rate limit exceeded for user ID 76570855. If you reach out to GitHub Support for help, please include the request ID 8F16:2981C7:BCE1640:120A0886:6B26EDE0 and timestamp 2026-12-19 20:49:37 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (HTTP 403)
+

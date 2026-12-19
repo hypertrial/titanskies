@@ -1,0 +1,18 @@
+grep.app fire_temperature_outlier_pixel_count: status=429 total=None repos=None
+grep.app fire_area_outlier_pixel_count: status=429 total=None repos=None
+grep.app fire_radiative_power_outlier_pixel_count: status=429 total=None repos=None
+grep.app pat fire_area_outlier_pixel_count>0: status=429 total=None
+grep.app pat outlier_pixel_count>0: status=429 total=None
+grep.app pat outlierCounts: status=429 total=None
+sourcegraph fire_temperature_outlier_pixel_count: status=200 len=5287
+githubapi fire_temperature_outlier_pixel_count: status=401
+githubapi fire_area_outlier_pixel_count: status=401
+githubapi fire_radiative_power_outlier_pixel_count: status=401
+satpy yaml: status=200 outlier_mentions=0 fire=4
+EE NOAA/GOES/16/ABI/L2/FDCF: status=404
+EE NOAA/GOES/16/ABI/L2/FDCC: status=404
+EE NOAA/GOES/18/ABI/L2/FDCF: status=404
+EE NOAA/GOES/19/ABI/L2/FDCF: status=404
+EE NOAA/GOES/17/ABI/L2/FDCF: status=404
+goes2go repos: [('blaylockbk/goes2go', "Download and process GOES-16 and GOES-17 data from NOAA's archive on AWS using Python."), ('conda-forge/goes2go-feedstock', 'A conda-smithy repository for goes2go.'), ('sagemathinc/cse-goes2go', None)]
+wrote consumer_census_remote.json

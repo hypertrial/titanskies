@@ -1,0 +1,690 @@
+
+## NCAR/lrose-core :: codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc :: https://raw.githubusercontent.com/NCAR/lrose-core/HEAD/codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc bytes=113932
+3096: const char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_TEMPERATURE_AND_AREA =
+3097:   "total_number_of_pixels_with_fire_temperature_and_area";
+3098: const char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_RADIATIVE_POWER =
+3099:   "total_number_of_pixels_with_fire_radiative_power";
+3100: const char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =
+3101:   "fire_temperature_outlier_pixel_count";
+3102: const char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =
+---
+3102: const char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =
+3103:   "fire_area_outlier_pixel_count";
+3104: const char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =
+3105:   "fire_radiative_power_outlier_pixel_count";
+3106: const char* GoesRnetCDF2Mdv::MIN_FIRE_TEMPERATURE = "minimum_fire_temperature";
+3107: const char* GoesRnetCDF2Mdv::MAX_FIRE_TEMPERATURE = "maximum_fire_temperature";
+3108: const char* GoesRnetCDF2Mdv::MEAN_FIRE_TEMPERATURE = "mean_fire_temperature";
+---
+3103:   "fire_area_outlier_pixel_count";
+3104: const char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =
+3105:   "fire_radiative_power_outlier_pixel_count";
+3106: const char* GoesRnetCDF2Mdv::MIN_FIRE_TEMPERATURE = "minimum_fire_temperature";
+3107: const char* GoesRnetCDF2Mdv::MAX_FIRE_TEMPERATURE = "maximum_fire_temperature";
+3108: const char* GoesRnetCDF2Mdv::MEAN_FIRE_TEMPERATURE = "mean_fire_temperature";
+3109: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_TEMPERATURE =
+---
+3108: const char* GoesRnetCDF2Mdv::MEAN_FIRE_TEMPERATURE = "mean_fire_temperature";
+3109: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_TEMPERATURE =
+3110:   "standard_deviation_fire_temperature";
+3111: const char* GoesRnetCDF2Mdv::MIN_FIRE_AREA = "minimum_fire_area";
+3112: const char* GoesRnetCDF2Mdv::MAX_FIRE_AREA = "maximum_fire_area";
+3113: const char* GoesRnetCDF2Mdv::MEAN_FIRE_AREA = "mean_fire_area";
+3114: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_AREA = "standard_deviation_fire_area";
+---
+3112: const char* GoesRnetCDF2Mdv::MAX_FIRE_AREA = "maximum_fire_area";
+3113: const char* GoesRnetCDF2Mdv::MEAN_FIRE_AREA = "mean_fire_area";
+3114: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_AREA = "standard_deviation_fire_area";
+3115: const char* GoesRnetCDF2Mdv::MIN_FIRE_RADIATIVE_POWER = "minimum_fire_radiative_power";
+3116: const char* GoesRnetCDF2Mdv::MAX_FIRE_RADIATIVE_POWER = "maximum_fire_radiative_power";
+3117: const char* GoesRnetCDF2Mdv::MEAN_FIRE_RADIATIVE_POWER = "mean_fire_radiative_power";
+3118: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_RADIATIVE_POWER =
+---
+3113: const char* GoesRnetCDF2Mdv::MEAN_FIRE_AREA = "mean_fire_area";
+3114: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_AREA = "standard_deviation_fire_area";
+3115: const char* GoesRnetCDF2Mdv::MIN_FIRE_RADIATIVE_POWER = "minimum_fire_radiative_power";
+3116: const char* GoesRnetCDF2Mdv::MAX_FIRE_RADIATIVE_POWER = "maximum_fire_radiative_power";
+3117: const char* GoesRnetCDF2Mdv::MEAN_FIRE_RADIATIVE_POWER = "mean_fire_radiative_power";
+3118: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_RADIATIVE_POWER =
+3119:   "standard_deviation_fire_radiative_power";
+---
+3114: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_AREA = "standard_deviation_fire_area";
+3115: const char* GoesRnetCDF2Mdv::MIN_FIRE_RADIATIVE_POWER = "minimum_fire_radiative_power";
+3116: const char* GoesRnetCDF2Mdv::MAX_FIRE_RADIATIVE_POWER = "maximum_fire_radiative_power";
+3117: const char* GoesRnetCDF2Mdv::MEAN_FIRE_RADIATIVE_POWER = "mean_fire_radiative_power";
+3118: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_RADIATIVE_POWER =
+3119:   "standard_deviation_fire_radiative_power";
+3120: 
+---
+3116: const char* GoesRnetCDF2Mdv::MAX_FIRE_RADIATIVE_POWER = "maximum_fire_radiative_power";
+3117: const char* GoesRnetCDF2Mdv::MEAN_FIRE_RADIATIVE_POWER = "mean_fire_radiative_power";
+3118: const char* GoesRnetCDF2Mdv::STD_DEV_FIRE_RADIATIVE_POWER =
+3119:   "standard_deviation_fire_radiative_power";
+3120: 
+3121: 
+3122: // Level-2 Land surface Temp File (K99)
+---
+
+## isheetasnh/wildfire-detection :: stream_api_data.py :: https://raw.githubusercontent.com/isheetasnh/wildfire-detection/HEAD/stream_api_data.py bytes=3961
+17: def read_fdcf_data(ds): 
+18:     # Use the pre-calculated statistics
+19:     total_fire_pixels = ds['total_number_of_pixels_with_fires_detected'].values
+20:     min_fire_temp = ds['minimum_fire_temperature'].values
+21:     max_fire_temp = ds['maximum_fire_temperature'].values
+22:     mean_fire_temp = ds['mean_fire_temperature'].values
+23:     box_west = {"lat_min": 32.0, "lat_max": 48.0, "lon_min": -124.0, "lon_max": -110.0}
+---
+69:     """
+70:     Stream data from S3 and process it.
+71:     
+72:     param data_path: the type of data to stream: FDCF, MCMIPC
+73:     param processed_files_set: A set of s3 keys that have already been processed.
+74:     """ 
+75:     fs = s3fs.S3FileSystem(anon=True, client_kwargs={"region_name": AWS_REGION})
+---
+
+## isheetasnh/wildfire-detection :: data-experiments/read_data.py :: https://raw.githubusercontent.com/isheetasnh/wildfire-detection/HEAD/data-experiments/read_data.py bytes=3722
+4: import numpy as np
+5: 
+6: def read_fdcf_data(): 
+7:     file = "OR_ABI-L2-FDCF-M6_G19_s20250010000205_e20250010009513_c20250010010497.nc"
+8:     ds = xr.open_dataset(file) 
+9:     # 1. Define all codes that mean "fire" based on your 'flag_meanings' output
+10:     # We include all probabilities and filtered pixels
+---
+57:     # We can access these directly without recalculating them ourselves. This will be faster when working with real time data.
+58:     # --- Use the pre-calculated statistics --- 
+59:     print(f"Total Pixels (from metadata): {ds['total_number_of_pixels_with_fires_detected'].values}")
+60:     print(f"Min Temp (from metadata):   {ds['minimum_fire_temperature'].values} K")
+61:     print(f"Max Temp (from metadata):   {ds['maximum_fire_temperature'].values} K")
+62:     print(f"Mean Temp (from metadata):  {ds['mean_fire_temperature'].values} K")
+63: 
+---
+
+## isheetasnh/wildfire-detection :: data-experiments/stream_data.py :: https://raw.githubusercontent.com/isheetasnh/wildfire-detection/HEAD/data-experiments/stream_data.py bytes=4689
+18: def read_fdcf_data(ds): 
+19:     # Use the pre-calculated statistics
+20:     total_fire_pixels = ds['total_number_of_pixels_with_fires_detected'].values
+21:     min_fire_temp = ds['minimum_fire_temperature'].values
+22:     max_fire_temp = ds['maximum_fire_temperature'].values
+23:     mean_fire_temp = ds['mean_fire_temperature'].values
+24: 
+---
+59:     """
+60:     Stream data from S3 and process it.
+61:     
+62:     param data_path: the type of data to stream: FDCF, MCMIPC
+63:     param processed_files_set: A set of s3 keys that have already been processed.
+64:     """ 
+65:     fs = s3fs.S3FileSystem(anon=True, client_kwargs={"region_name": AWS_REGION})
+---
+63:     param processed_files_set: A set of s3 keys that have already been processed.
+64:     """ 
+65:     fs = s3fs.S3FileSystem(anon=True, client_kwargs={"region_name": AWS_REGION})
+66:     # data_path = "ABI-L2-FDCF" # This is passed in, no need to hardcode
+67:     
+68:     lookback_hours = 3
+69:     now = dt.datetime.utcnow()
+---
+128:         processed_files = set() 
+129:         
+130:         try:
+131:             stream_data("ABI-L2-FDCF", processed_files)
+132:         except Exception as e:
+133:             print(f"An unexpected error occurred in stream_data: {e}")
+134:             
+---
+
+## ForczykResearch/Goes16 :: SRC/ReadL2Fire.m :: https://raw.githubusercontent.com/ForczykResearch/Goes16/HEAD/SRC/ReadL2Fire.m bytes=96733
+329:         a240=strcmp(varname,'solar_zenith_angle_bounds');
+330:         a250=strcmp(varname,'total_number_of_pixels_with_fires_detected');
+331:         a260=strcmp(varname,'total_number_of_pixels_with_fire_temperature');
+332:         a270=strcmp(varname,'total_number_of_pixels_with_fire_radiative_power');
+333:         a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+334:         a290=strcmp(varname,'fire_area_outlier_pixel_count');
+335:         a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+---
+332:         a270=strcmp(varname,'total_number_of_pixels_with_fire_radiative_power');
+333:         a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+334:         a290=strcmp(varname,'fire_area_outlier_pixel_count');
+335:         a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+336:         a310=strcmp(varname,'minimum_fire_temperature');
+337:         a320=strcmp(varname,'maximum_fire_temperature');
+338:         a330=strcmp(varname,'mean_fire_temperature');
+---
+333:         a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+334:         a290=strcmp(varname,'fire_area_outlier_pixel_count');
+335:         a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+336:         a310=strcmp(varname,'minimum_fire_temperature');
+337:         a320=strcmp(varname,'maximum_fire_temperature');
+338:         a330=strcmp(varname,'mean_fire_temperature');
+339:         a340=strcmp(varname,'standard_deviation_fire_temperature');
+---
+337:         a320=strcmp(varname,'maximum_fire_temperature');
+338:         a330=strcmp(varname,'mean_fire_temperature');
+339:         a340=strcmp(varname,'standard_deviation_fire_temperature');
+340:         a350=strcmp(varname,'minimum_fire_area');
+341:         a360=strcmp(varname,'maximum_fire_area');
+342:         a370=strcmp(varname,'mean_fire_area');
+343:         a380=strcmp(varname,'standard_deviation_fire_area');
+---
+341:         a360=strcmp(varname,'maximum_fire_area');
+342:         a370=strcmp(varname,'mean_fire_area');
+343:         a380=strcmp(varname,'standard_deviation_fire_area');
+344:         a390=strcmp(varname,'minimum_fire_radiative_power');
+345:         a400=strcmp(varname,'maximum_fire_radiative_power');
+346:         a410=strcmp(varname,'mean_fire_radiative_power');
+347:         a420=strcmp(varname,'standard_deviation_fire_radiative_power');
+---
+342:         a370=strcmp(varname,'mean_fire_area');
+343:         a380=strcmp(varname,'standard_deviation_fire_area');
+344:         a390=strcmp(varname,'minimum_fire_radiative_power');
+345:         a400=strcmp(varname,'maximum_fire_radiative_power');
+346:         a410=strcmp(varname,'mean_fire_radiative_power');
+347:         a420=strcmp(varname,'standard_deviation_fire_radiative_power');
+348:         a430=strcmp(varname,'algorithm_dynamic_input_data_container');
+---
+343:         a380=strcmp(varname,'standard_deviation_fire_area');
+344:         a390=strcmp(varname,'minimum_fire_radiative_power');
+345:         a400=strcmp(varname,'maximum_fire_radiative_power');
+346:         a410=strcmp(varname,'mean_fire_radiative_power');
+347:         a420=strcmp(varname,'standard_deviation_fire_radiative_power');
+348:         a430=strcmp(varname,'algorithm_dynamic_input_data_container');
+349:         a440=strcmp(varname,'processing_parm_version_container');
+---
+344:         a390=strcmp(varname,'minimum_fire_radiative_power');
+345:         a400=strcmp(varname,'maximum_fire_radiative_power');
+346:         a410=strcmp(varname,'mean_fire_radiative_power');
+347:         a420=strcmp(varname,'standard_deviation_fire_radiative_power');
+348:         a430=strcmp(varname,'algorithm_dynamic_input_data_container');
+349:         a440=strcmp(varname,'processing_parm_version_container');
+350:         a450=strcmp(varname,'algorithm_product_version_container');
+---
+2107:             PixelFireDataS.values2=total_number_of_pixels_with_fire_temperature;
+2108:         end
+2109:         if(a270==1)
+2110:             PixelFireDataS.values3=total_number_of_pixels_with_fire_radiative_power;
+2111:         end
+2112:         if(a280==1)
+2113:            FireOutlierPixelS.values1=fire_temperature_outlier_pixel_count; 
+---
+2116:            FireOutlierPixelS.values2=fire_area_outlier_pixel_count; 
+2117:         end
+2118:         if(a300==1)
+2119:            FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;
+2120:         end
+2121:         if(a310==1)
+2122:             FireTempS.values1=minimum_fire_temperature;
+---
+2119:            FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;
+2120:         end
+2121:         if(a310==1)
+2122:             FireTempS.values1=minimum_fire_temperature;
+2123:         end
+2124:         if(a320==1)
+2125:             FireTempS.values2=maximum_fire_temperature;
+---
+2131:             FireTempS.values4=standard_deviation_fire_temperature;
+2132:         end
+2133:         if(a350==1)
+2134:             FireAreaS.values1=minimum_fire_area;
+2135:         end
+2136:         if(a360==1)
+2137:             FireAreaS.values2=maximum_fire_area;
+---
+2143:             FireAreaS.values4=standard_deviation_fire_area;
+2144:         end
+2145:         if(a390==1)
+2146:             FirePowerS.values1=minimum_fire_radiative_power;
+2147:         end
+2148:         if(a400==1)
+2149:             FirePowerS.values2=maximum_fire_radiative_power;
+---
+2146:             FirePowerS.values1=minimum_fire_radiative_power;
+2147:         end
+2148:         if(a400==1)
+2149:             FirePowerS.values2=maximum_fire_radiative_power;
+2150:         end
+2151:         if(a410==1)
+2152:             FirePowerS.values3=mean_fire_radiative_power;
+---
+2149:             FirePowerS.values2=maximum_fire_radiative_power;
+2150:         end
+2151:         if(a410==1)
+2152:             FirePowerS.values3=mean_fire_radiative_power;
+2153:         end
+2154:         if(a420==1)
+2155:             FirePowerS.values4=standard_deviation_fire_radiative_power;
+---
+2152:             FirePowerS.values3=mean_fire_radiative_power;
+2153:         end
+2154:         if(a420==1)
+2155:             FirePowerS.values4=standard_deviation_fire_radiative_power;
+2156:         end
+2157:         if(a430==1)
+2158:             AlgoDynamicInputDataS.values=algorithm_dynamic_input_data_container;
+---
+
+## ForczykResearch/Goes16 :: SRC/ReadManyL2FireFiles.m :: https://raw.githubusercontent.com/ForczykResearch/Goes16/HEAD/SRC/ReadManyL2FireFiles.m bytes=91999
+330:         a240=strcmp(varname,'solar_zenith_angle_bounds');
+331:         a250=strcmp(varname,'total_number_of_pixels_with_fires_detected');
+332:         a260=strcmp(varname,'total_number_of_pixels_with_fire_temperature');
+333:         a270=strcmp(varname,'total_number_of_pixels_with_fire_radiative_power');
+334:         a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+335:         a290=strcmp(varname,'fire_area_outlier_pixel_count');
+336:         a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+---
+333:         a270=strcmp(varname,'total_number_of_pixels_with_fire_radiative_power');
+334:         a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+335:         a290=strcmp(varname,'fire_area_outlier_pixel_count');
+336:         a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+337:         a310=strcmp(varname,'minimum_fire_temperature');
+338:         a320=strcmp(varname,'maximum_fire_temperature');
+339:         a330=strcmp(varname,'mean_fire_temperature');
+---
+334:         a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+335:         a290=strcmp(varname,'fire_area_outlier_pixel_count');
+336:         a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+337:         a310=strcmp(varname,'minimum_fire_temperature');
+338:         a320=strcmp(varname,'maximum_fire_temperature');
+339:         a330=strcmp(varname,'mean_fire_temperature');
+340:         a340=strcmp(varname,'standard_deviation_fire_temperature');
+---
+338:         a320=strcmp(varname,'maximum_fire_temperature');
+339:         a330=strcmp(varname,'mean_fire_temperature');
+340:         a340=strcmp(varname,'standard_deviation_fire_temperature');
+341:         a350=strcmp(varname,'minimum_fire_area');
+342:         a360=strcmp(varname,'maximum_fire_area');
+343:         a370=strcmp(varname,'mean_fire_area');
+344:         a380=strcmp(varname,'standard_deviation_fire_area');
+---
+342:         a360=strcmp(varname,'maximum_fire_area');
+343:         a370=strcmp(varname,'mean_fire_area');
+344:         a380=strcmp(varname,'standard_deviation_fire_area');
+345:         a390=strcmp(varname,'minimum_fire_radiative_power');
+346:         a400=strcmp(varname,'maximum_fire_radiative_power');
+347:         a410=strcmp(varname,'mean_fire_radiative_power');
+348:         a420=strcmp(varname,'standard_deviation_fire_radiative_power');
+---
+343:         a370=strcmp(varname,'mean_fire_area');
+344:         a380=strcmp(varname,'standard_deviation_fire_area');
+345:         a390=strcmp(varname,'minimum_fire_radiative_power');
+346:         a400=strcmp(varname,'maximum_fire_radiative_power');
+347:         a410=strcmp(varname,'mean_fire_radiative_power');
+348:         a420=strcmp(varname,'standard_deviation_fire_radiative_power');
+349:         a430=strcmp(varname,'algorithm_dynamic_input_data_container');
+---
+344:         a380=strcmp(varname,'standard_deviation_fire_area');
+345:         a390=strcmp(varname,'minimum_fire_radiative_power');
+346:         a400=strcmp(varname,'maximum_fire_radiative_power');
+347:         a410=strcmp(varname,'mean_fire_radiative_power');
+348:         a420=strcmp(varname,'standard_deviation_fire_radiative_power');
+349:         a430=strcmp(varname,'algorithm_dynamic_input_data_container');
+350:         a440=strcmp(varname,'processing_parm_version_container');
+---
+345:         a390=strcmp(varname,'minimum_fire_radiative_power');
+346:         a400=strcmp(varname,'maximum_fire_radiative_power');
+347:         a410=strcmp(varname,'mean_fire_radiative_power');
+348:         a420=strcmp(varname,'standard_deviation_fire_radiative_power');
+349:         a430=strcmp(varname,'algorithm_dynamic_input_data_container');
+350:         a440=strcmp(varname,'processing_parm_version_container');
+351:         a450=strcmp(varname,'algorithm_product_version_container');
+---
+2113:             PixelFireDataS.values2=total_number_of_pixels_with_fire_temperature;
+2114:         end
+2115:         if(a270==1)
+2116:             PixelFireDataS.values3=total_number_of_pixels_with_fire_radiative_power;
+2117:         end
+2118:         if(a280==1)
+2119:            FireOutlierPixelS.values1=fire_temperature_outlier_pixel_count; 
+---
+2122:            FireOutlierPixelS.values2=fire_area_outlier_pixel_count; 
+2123:         end
+2124:         if(a300==1)
+2125:            FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;
+2126:         end
+2127:         if(a310==1)
+2128:             FireTempS.values1=minimum_fire_temperature;
+---
+2125:            FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;
+2126:         end
+2127:         if(a310==1)
+2128:             FireTempS.values1=minimum_fire_temperature;
+2129:         end
+2130:         if(a320==1)
+2131:             FireTempS.values2=maximum_fire_temperature;
+---
+2137:             FireTempS.values4=standard_deviation_fire_temperature;
+2138:         end
+2139:         if(a350==1)
+2140:             FireAreaS.values1=minimum_fire_area;
+2141:         end
+2142:         if(a360==1)
+2143:             FireAreaS.values2=maximum_fire_area;
+---
+2149:             FireAreaS.values4=standard_deviation_fire_area;
+2150:         end
+2151:         if(a390==1)
+2152:             FirePowerS.values1=minimum_fire_radiative_power;
+2153:         end
+2154:         if(a400==1)
+2155:             FirePowerS.values2=maximum_fire_radiative_power;
+---
+2152:             FirePowerS.values1=minimum_fire_radiative_power;
+2153:         end
+2154:         if(a400==1)
+2155:             FirePowerS.values2=maximum_fire_radiative_power;
+2156:         end
+2157:         if(a410==1)
+2158:             FirePowerS.values3=mean_fire_radiative_power;
+---
+2155:             FirePowerS.values2=maximum_fire_radiative_power;
+2156:         end
+2157:         if(a410==1)
+2158:             FirePowerS.values3=mean_fire_radiative_power;
+2159:         end
+2160:         if(a420==1)
+2161:             FirePowerS.values4=standard_deviation_fire_radiative_power;
+---
+2158:             FirePowerS.values3=mean_fire_radiative_power;
+2159:         end
+2160:         if(a420==1)
+2161:             FirePowerS.values4=standard_deviation_fire_radiative_power;
+2162:         end
+2163:         if(a430==1)
+2164:             AlgoDynamicInputDataS.values=algorithm_dynamic_input_data_container;
+---
+
+## ksharonin/kerchunkC :: code/jupyter/sliderule_testing.ipynb :: https://raw.githubusercontent.com/ksharonin/kerchunkC/HEAD/code/jupyter/sliderule_testing.ipynb bytes=11517
+46:     "    with fsspec.open(outputfile, mode=\"wt\", **storage_options_out) as f:\n",
+47:     "        ujson.dump(refs, f)\n",
+48:     "\n",
+49:     "URL = \"/Users/katrinasharonin/Downloads/OR_ABI-L2-FDCC-M3_G17_s20182390052191_e20182390054564_c20182390055159.nc\"\n",
+50:     "# URL = \"/Users/katrinasharonin/Downloads/h5ex_d_gzip.h5\"\n",
+51:     "OUTPUTFILE = \"/Users/katrinasharonin/Downloads/kerchunkC/jsons/sliderule_md_inspect.json\"\n",
+52:     "\n",
+---
+71:      "name": "stdout",
+72:      "output_type": "stream",
+73:      "text": [
+74:       "{'long_name': 'ABI L2+ Fire-Hot Spot Characterization: Fire Radiative Power', 'standard_name': 'fire_radiative_power', 'valid_range': array([     0., 200000.], dtype=float32), 'units': 'MW', 'resolution': 'y: 0.000056 rad x: 0.000056 rad', 'gr
+75:       "fire_radiative_power\n"
+76:      ]
+77:     }
+---
+72:      "output_type": "stream",
+73:      "text": [
+74:       "{'long_name': 'ABI L2+ Fire-Hot Spot Characterization: Fire Radiative Power', 'standard_name': 'fire_radiative_power', 'valid_range': array([     0., 200000.], dtype=float32), 'units': 'MW', 'resolution': 'y: 0.000056 rad x: 0.000056 rad', 'gr
+75:       "fire_radiative_power\n"
+76:      ]
+77:     }
+78:    ],
+---
+125:       "total_number_of_pixels_with_fires_detected\n",
+126:       "total_number_of_pixels_with_fire_temperature\n",
+127:       "total_number_of_pixels_with_fire_area\n",
+128:       "total_number_of_pixels_with_fire_radiative_power\n",
+129:       "fire_temperature_outlier_pixel_count\n",
+130:       "fire_area_outlier_pixel_count\n",
+131:       "fire_radiative_power_outlier_pixel_count\n",
+---
+128:       "total_number_of_pixels_with_fire_radiative_power\n",
+129:       "fire_temperature_outlier_pixel_count\n",
+130:       "fire_area_outlier_pixel_count\n",
+131:       "fire_radiative_power_outlier_pixel_count\n",
+132:       "minimum_fire_temperature\n",
+133:       "maximum_fire_temperature\n",
+134:       "mean_fire_temperature\n",
+---
+129:       "fire_temperature_outlier_pixel_count\n",
+130:       "fire_area_outlier_pixel_count\n",
+131:       "fire_radiative_power_outlier_pixel_count\n",
+132:       "minimum_fire_temperature\n",
+133:       "maximum_fire_temperature\n",
+134:       "mean_fire_temperature\n",
+135:       "standard_deviation_fire_temperature\n",
+---
+133:       "maximum_fire_temperature\n",
+134:       "mean_fire_temperature\n",
+135:       "standard_deviation_fire_temperature\n",
+136:       "minimum_fire_area\n",
+137:       "maximum_fire_area\n",
+138:       "mean_fire_area\n",
+139:       "standard_deviation_fire_area\n",
+---
+137:       "maximum_fire_area\n",
+138:       "mean_fire_area\n",
+139:       "standard_deviation_fire_area\n",
+140:       "minimum_fire_radiative_power\n",
+141:       "maximum_fire_radiative_power\n",
+142:       "mean_fire_radiative_power\n",
+143:       "standard_deviation_fire_radiative_power\n",
+---
+138:       "mean_fire_area\n",
+139:       "standard_deviation_fire_area\n",
+140:       "minimum_fire_radiative_power\n",
+141:       "maximum_fire_radiative_power\n",
+142:       "mean_fire_radiative_power\n",
+143:       "standard_deviation_fire_radiative_power\n",
+144:       "algorithm_dynamic_input_data_container\n",
+---
+139:       "standard_deviation_fire_area\n",
+140:       "minimum_fire_radiative_power\n",
+141:       "maximum_fire_radiative_power\n",
+142:       "mean_fire_radiative_power\n",
+143:       "standard_deviation_fire_radiative_power\n",
+144:       "algorithm_dynamic_input_data_container\n",
+145:       "processing_parm_version_container\n",
+---
+140:       "minimum_fire_radiative_power\n",
+141:       "maximum_fire_radiative_power\n",
+142:       "mean_fire_radiative_power\n",
+143:       "standard_deviation_fire_radiative_power\n",
+144:       "algorithm_dynamic_input_data_container\n",
+145:       "processing_parm_version_container\n",
+146:       "algorithm_product_version_container\n",
+---
+
+## mmidzik/goes-fdc-catalog :: catalog/goes-18-fdcc/collection.json :: https://raw.githubusercontent.com/mmidzik/goes-fdc-catalog/HEAD/catalog/goes-18-fdcc/collection.json bytes=12608
+11:   ],
+12:   "id": "goes-18-fdcc",
+13:   "title": "GOES-18 ABI L2 Fire/Hot Spot Characterization, CONUS (virtual Zarr)",
+14:   "description": "A demo for the Palisades and Eaton fires near Los Angeles in January 2025. It covers only the scans from 2025-01-07 to 2025-01-20 (UTC), a short part of the GOES-18 record, and the time range may be extended. Fire mask, fire radiati
+15:   "license": "CC0-1.0",
+16:   "keywords": [
+17:     "GOES-18",
+---
+159:       "unit": "count",
+160:       "description": "Number of pixels with fire area reported whose value is outside valid measurement range"
+161:     },
+162:     "fire_radiative_power_outlier_pixel_count": {
+163:       "type": "data",
+164:       "dimensions": [
+165:         "time"
+---
+193:       "unit": "m2",
+194:       "description": "Maximum fire area"
+195:     },
+196:     "maximum_fire_radiative_power": {
+197:       "type": "data",
+198:       "dimensions": [
+199:         "time"
+---
+217:       "unit": "m2",
+218:       "description": "Mean fire area"
+219:     },
+220:     "mean_fire_radiative_power": {
+221:       "type": "data",
+222:       "dimensions": [
+223:         "time"
+---
+233:       "unit": "K",
+234:       "description": "Mean fire temperature"
+235:     },
+236:     "minimum_fire_area": {
+237:       "type": "data",
+238:       "dimensions": [
+239:         "time"
+---
+241:       "unit": "m2",
+242:       "description": "Minimum fire area"
+243:     },
+244:     "minimum_fire_radiative_power": {
+245:       "type": "data",
+246:       "dimensions": [
+247:         "time"
+---
+249:       "unit": "MW",
+250:       "description": "Minimum fire radiative power"
+251:     },
+252:     "minimum_fire_temperature": {
+253:       "type": "data",
+254:       "dimensions": [
+255:         "time"
+---
+281:       "unit": "m2",
+282:       "description": "Standard deviation of fire area values"
+283:     },
+284:     "standard_deviation_fire_radiative_power": {
+285:       "type": "data",
+286:       "dimensions": [
+287:         "time"
+---
+305:       "unit": "count",
+306:       "description": "Total number of pixels with fire area reported"
+307:     },
+308:     "total_number_of_pixels_with_fire_radiative_power": {
+309:       "type": "data",
+310:       "dimensions": [
+311:         "time"
+---
+
+## cedardevs/onestop-test-data :: GOES/collections/C01520.xml :: https://raw.githubusercontent.com/cedardevs/onestop-test-data/HEAD/GOES/collections/C01520.xml bytes=191738
+221:                   <gco:CharacterString>NOAA GOES-R Series Advanced Baseline Imager (ABI) Level 2 Fire/Hot Spot Characterization (FDC)</gco:CharacterString>
+222:                </gmd:title>
+223:                <gmd:alternateTitle>
+224:                   <gco:CharacterString>ABI-L2-FDC</gco:CharacterString>
+225:                </gmd:alternateTitle>
+226:                <gmd:date>
+227:                   <gmd:CI_Date>
+---
+1415:    <gmd:contentInfo>
+1416:       <gmi:MI_CoverageDescription>
+1417:          <gmd:attributeDescription>
+1418:             <gco:RecordType>OR_ABI-L2-FDCF-M3_G16_sYYYYDDDHHMMSS_eYYYYDDDHHMMSS_cYYYYDDDHHMMSS.nc</gco:RecordType>
+1419:          </gmd:attributeDescription>
+1420:          <gmd:contentType>
+1421:             <gmd:MD_CoverageContentTypeCode codeList="https://data.noaa.gov/resources/iso19139/schema/resources/Codelist/gmxCodelists.xml#MD_CoverageContentTypeCode"
+---
+1504:                   </gco:MemberName>
+1505:                </gmd:sequenceIdentifier>
+1506:                <gmd:descriptor>
+1507:                   <gco:CharacterString>ABI L2+ Fire-Hot Spot Characterization: Fire Radiative Power (fire_radiative_power)</gco:CharacterString>
+1508:                </gmd:descriptor>
+1509:                <gmd:units xlink:href="http://example.org/someUnitsDictionary.xml#MW"/>
+1510:             </gmd:MD_Band>
+---
+2012:                <gmd:sequenceIdentifier>
+2013:                   <gco:MemberName>
+2014:                      <gco:aName>
+2015:                         <gco:CharacterString>total_number_of_pixels_with_fire_radiative_power</gco:CharacterString>
+2016:                      </gco:aName>
+2017:                      <gco:attributeType>
+2018:                         <gco:TypeName>
+---
+2078:                <gmd:sequenceIdentifier>
+2079:                   <gco:MemberName>
+2080:                      <gco:aName>
+2081:                         <gco:CharacterString>fire_radiative_power_outlier_pixel_count</gco:CharacterString>
+2082:                      </gco:aName>
+2083:                      <gco:attributeType>
+2084:                         <gco:TypeName>
+---
+2100:                <gmd:sequenceIdentifier>
+2101:                   <gco:MemberName>
+2102:                      <gco:aName>
+2103:                         <gco:CharacterString>minimum_fire_temperature</gco:CharacterString>
+2104:                      </gco:aName>
+2105:                      <gco:attributeType>
+2106:                         <gco:TypeName>
+---
+2188:                <gmd:sequenceIdentifier>
+2189:                   <gco:MemberName>
+2190:                      <gco:aName>
+2191:                         <gco:CharacterString>minimum_fire_area</gco:CharacterString>
+2192:                      </gco:aName>
+2193:                      <gco:attributeType>
+2194:                         <gco:TypeName>
+---
+2276:                <gmd:sequenceIdentifier>
+2277:                   <gco:MemberName>
+2278:                      <gco:aName>
+2279:                         <gco:CharacterString>minimum_fire_radiative_power</gco:CharacterString>
+2280:                      </gco:aName>
+2281:                      <gco:attributeType>
+2282:                         <gco:TypeName>
+---
+2288:                   </gco:MemberName>
+2289:                </gmd:sequenceIdentifier>
+2290:                <gmd:descriptor>
+2291:                   <gco:CharacterString>minimum fire radiative power (fire_radiative_power)</gco:CharacterString>
+2292:                </gmd:descriptor>
+2293:                <gmd:units xlink:href="http://example.org/someUnitsDictionary.xml#MW"/>
+2294:             </gmd:MD_Band>
+---
+2298:                <gmd:sequenceIdentifier>
+2299:                   <gco:MemberName>
+2300:                      <gco:aName>
+2301:                         <gco:CharacterString>maximum_fire_radiative_power</gco:CharacterString>
+2302:                      </gco:aName>
+2303:                      <gco:attributeType>
+2304:                         <gco:TypeName>
+---
+2310:                   </gco:MemberName>
+2311:                </gmd:sequenceIdentifier>
+2312:                <gmd:descriptor>
+2313:                   <gco:CharacterString>maximum fire radiative power (fire_radiative_power)</gco:CharacterString>
+2314:                </gmd:descriptor>
+2315:                <gmd:units xlink:href="http://example.org/someUnitsDictionary.xml#MW"/>
+2316:             </gmd:MD_Band>
+---
+2320:                <gmd:sequenceIdentifier>
+2321:                   <gco:MemberName>
+2322:                      <gco:aName>
+2323:                         <gco:CharacterString>mean_fire_radiative_power</gco:CharacterString>
+2324:                      </gco:aName>
+2325:                      <gco:attributeType>
+2326:                         <gco:TypeName>
+---
+2332:                   </gco:MemberName>
+2333:                </gmd:sequenceIdentifier>
+2334:                <gmd:descriptor>
+2335:                   <gco:CharacterString>mean fire radiative power (fire_radiative_power)</gco:CharacterString>
+2336:                </gmd:descriptor>
+2337:                <gmd:units xlink:href="http://example.org/someUnitsDictionary.xml#MW"/>
+2338:             </gmd:MD_Band>
+---
+2342:                <gmd:sequenceIdentifier>
+2343:                   <gco:MemberName>
+2344:                      <gco:aName>
+2345:                         <gco:CharacterString>standard_deviation_fire_radiative_power</gco:CharacterString>
+2346:                      </gco:aName>
+2347:                      <gco:attributeType>
+2348:                         <gco:TypeName>
+---
+2354:                   </gco:MemberName>
+2355:                </gmd:sequenceIdentifier>
+2356:                <gmd:descriptor>
+2357:                   <gco:CharacterString>standard deviation of fire radiative power values (fire_radiative_power)</gco:CharacterString>
+2358:                </gmd:descriptor>
+2359:                <gmd:units xlink:href="http://example.org/someUnitsDictionary.xml#MW"/>
+2360:             </gmd:MD_Band>
+---
+
+## jretz/peri-scribe :: src/peri_scribe/presentation/index.py :: https://raw.githubusercontent.com/jretz/peri-scribe/HEAD/src/peri_scribe/presentation/index.py bytes=4630
+
+## jretz/peri-scribe :: src/peri_scribe/kml/builder.py :: https://raw.githubusercontent.com/jretz/peri-scribe/HEAD/src/peri_scribe/kml/builder.py bytes=18695
+
+## jretz/peri-scribe :: src/peri_scribe/kml/prepared_inputs.py :: https://raw.githubusercontent.com/jretz/peri-scribe/HEAD/src/peri_scribe/kml/prepared_inputs.py bytes=18525
+
+## jretz/peri-scribe :: src/peri_scribe/presentation/selection.py :: https://raw.githubusercontent.com/jretz/peri-scribe/HEAD/src/peri_scribe/presentation/selection.py bytes=24351

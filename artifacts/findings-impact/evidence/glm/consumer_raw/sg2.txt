@@ -1,0 +1,18 @@
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":210,"skipped":[],"trace":"https://console.cloud.google.com/traces/list?tid=73837c0637a212b276dd9961efaafdfc\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":5010,"skipped":[],"trace":"https://console.cloud.google.com/traces/list?tid=73837c0637a212b276dd9961efaafdfc\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":10011,"skipped":[],"trace":"https://console.cloud.google.com/traces/list?tid=73837c0637a212b276dd9961efaafdfc\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":15011,"skipped":[],"trace":"https://console.cloud.google.com/traces/list?tid=73837c0637a212b276dd9961efaafdfc\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":true,"matchCount":0,"durationMs":17575,"skipped":[{"reason":"backend-missing","title":"1 backend unavailable","message":"Some results may be missing because some search backends were down or overloaded. This is likely transient, so retry your search.","severity":"warn"}],"trace":"https://console.cloud.google.com/traces/list?tid=73837c0637a212b276dd9961efaafdfc\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: done
+data: {}
+

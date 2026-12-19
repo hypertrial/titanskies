@@ -1,0 +1,88 @@
+gh fire_temperature_outlier_pixel_count: rc=0 hits=12
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh: static const char* FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT;
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: const char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: "fire_temperature_outlier_pixel_count";
+   ForczykResearch/Goes16:SRC/ReadL2Fire.m: a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+   ForczykResearch/Goes16:SRC/ReadL2Fire.m: FireOutlierPixelS.values1=fire_temperature_outlier_pixel_count;
+   ksharonin/kerchunkC:code/jupyter/sliderule_testing.ipynb: "fire_temperature_outlier_pixel_count\n",
+   ForczykResearch/Goes16:ReadManyL2FireFiles.m: a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+   ForczykResearch/Goes16:ReadManyL2FireFiles.m: FireOutlierPixelS.values1=fire_temperature_outlier_pixel_count;
+   ForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+   ForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: FireOutlierPixelS.values1=fire_temperature_outlier_pixel_count;
+   mmidzik/goes-fdc-catalog:catalog/goes-18-fdcc/collection.json: "fire_temperature_outlier_pixel_count": {
+   cedardevs/onestop-test-data:GOES/collections/C01520.xml: <gco:CharacterString>fire_temperature_outlier_pixel_count</gco:CharacterString>
+gh fire_area_outlier_pixel_count: rc=0 hits=12
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh: static const char* FIRE_AREA_OUTLIER_PIXEL_COUNT;
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: const char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: "fire_area_outlier_pixel_count";
+   ForczykResearch/Goes16:SRC/ReadL2Fire.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');
+   ForczykResearch/Goes16:SRC/ReadL2Fire.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;
+   ksharonin/kerchunkC:code/jupyter/sliderule_testing.ipynb: "fire_area_outlier_pixel_count\n",
+   ForczykResearch/Goes16:ReadManyL2FireFiles.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');
+   ForczykResearch/Goes16:ReadManyL2FireFiles.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;
+   ForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');
+   ForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;
+   mmidzik/goes-fdc-catalog:catalog/goes-18-fdcc/collection.json: "fire_area_outlier_pixel_count": {
+   cedardevs/onestop-test-data:GOES/collections/C01520.xml: <gco:CharacterString>fire_area_outlier_pixel_count</gco:CharacterString>
+gh fire_radiative_power_outlier_pixel_count: rc=0 hits=12
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh: static const char* FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT;
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: const char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: "fire_radiative_power_outlier_pixel_count";
+   ForczykResearch/Goes16:SRC/ReadL2Fire.m: a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+   ForczykResearch/Goes16:SRC/ReadL2Fire.m: FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;
+   ksharonin/kerchunkC:code/jupyter/sliderule_testing.ipynb: "fire_radiative_power_outlier_pixel_count\n",
+   ForczykResearch/Goes16:ReadManyL2FireFiles.m: a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+   ForczykResearch/Goes16:ReadManyL2FireFiles.m: FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;
+   ForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+   ForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;
+   mmidzik/goes-fdc-catalog:catalog/goes-18-fdcc/collection.json: "fire_radiative_power_outlier_pixel_count": {
+   cedardevs/onestop-test-data:GOES/collections/C01520.xml: <gco:CharacterString>fire_radiative_power_outlier_pixel_count</gco:CharacterString>
+gh pat FIRE_AREA_OUTLIER_PIXEL_COUNT: rc=0 hits=12
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh: static const char* FIRE_AREA_OUTLIER_PIXEL_COUNT;
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: const char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =
+   NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: "fire_area_outlier_pixel_count";
+   ForczykResearch/Goes16:SRC/ReadL2Fire.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');
+   ForczykResearch/Goes16:SRC/ReadL2Fire.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;
+   ksharonin/kerchunkC:code/jupyter/sliderule_testing.ipynb: "fire_area_outlier_pixel_count\n",
+   ForczykResearch/Goes16:ReadManyL2FireFiles.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');
+   ForczykResearch/Goes16:ReadManyL2FireFiles.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;
+gh pat fire_area_outlier_pixel_count>0: rc=0 hits=0
+gh pat outlier_pixel_count" fire: rc=0 hits=0
+NCAR codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: 200 outlier_lines=21
+    const char* GoesRnetCDF2Mdv::OUTLIER_PIXELS = "outlier_pixels";
+    const char* GoesRnetCDF2Mdv::OUTLIER_PIXEL_COUNT = "outlier_pixel_count";
+    const char* GoesRnetCDF2Mdv::AOD550_OUTLIER_PIXEL_COUNT = "aod550_outlier_pixel_count";
+    const char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =
+    "fire_temperature_outlier_pixel_count";
+    const char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =
+    "fire_area_outlier_pixel_count";
+    const char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =
+    "fire_radiative_power_outlier_pixel_count";
+    const char* GoesRnetCDF2Mdv::CAPE_OUTLIER_PIXEL_COUNT = "CAPE_outlier_pixel_count";
+    const char* GoesRnetCDF2Mdv::LIFTED_INDEX_OUTLIER_PIXEL_COUNT =
+    "lifted_index_outlier_pixel_count";
+NCAR codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh: 200 outlier_lines=15
+    static const char* OUTLIER_PIXELS;
+    static const char* OUTLIER_PIXEL_COUNT;
+    static const char* AOD550_OUTLIER_PIXEL_COUNT;
+    static const char* FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT;
+    static const char* FIRE_AREA_OUTLIER_PIXEL_COUNT;
+    static const char* FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT;
+    static const char* CAPE_OUTLIER_PIXEL_COUNT;
+    static const char* LIFTED_INDEX_OUTLIER_PIXEL_COUNT;
+    static const char* SHOWALTER_INDEX_OUTLIER_PIXEL_COUNT;
+    static const char* TOTAL_TOTALS_INDEX_OUTLIER_PIXEL_COUNT;
+    static const char* K_INDEX_OUTLIER_PIXEL_COUNT;
+    static const char* OUTLIER_PSD_DAY;
+Forczyk: 200
+     | global BandDataS MetaDataS; | global CMIS DQF2S tS yS xS tBS goesImagerS yImgS yImgBS; | global xImgS xImgBS SatDataS GeoSpatialS SunGlintS; | global ReflectanceS AlgoS ErrorS EarthSunS VersionContainerS; | global GoesWaveBand ESunS kappa0S PlanckS FocalPlaneS; | global GOESFileName OutlierPS Clo
+    global TempS Algo2S ProcessParamTS AlgoProductTS Error1S CloudPixelsS; | global EventIDS EventTimeS EventLocS EventEnergyS; | global GroupIDS GQFS FlashDataS FlashData2S FlashQFS; | global ProductTimeS LightningWaveS NavL1bS YawFlipFlagS LonFOVS LatFOVS; | global ProcessParamVersionContainerS AlgoPr
+    PixelFireDataS=struct('values1',[],'long_name1',[],'FillValue1',[],'units1',[],... |     'coordinates1',[],'grid_mapping1',[],'cell_methods1',[],... |     'values2',[],'long_name2',[],'FillValue2',[],'units2',[],... |     'coordinates2',[],'grid_mapping2',[],'cell_methods2',[],... |     'values3',[]
+        'FillValue3',[],'units3',[]); | GeoSpatialS=struct('values',[],'long_name',[],'geospatial_westbound_longitude',[],... |     'geospatial_northbound_latitude',[],'geospatial_eastbound_longitude',[],... |     'geospatial_southbound_latitude',[],'geospatial_lat_center',[],... |     'geospatial_lon_c
+satpy fire contexts: 4
+        name: KI |     file_type: abi_l2_dsi |     file_key: KI |  |   # --- Fire (Hot Spot Characterization) Products --- |   fire_area: |     name: Area |     file_type: abi_l2_fdc |     file_key: Area |  |   fire_temp:
+        file_type: abi_l2_dsi |     file_key: KI |  |   # --- Fire (Hot Spot Characterization) Products --- |   fire_area: |     name: Area |     file_type: abi_l2_fdc |     file_key: Area |  |   fire_temp: |     name: Temp
+        name: Area |     file_type: abi_l2_fdc |     file_key: Area |  |   fire_temp: |     name: Temp |     file_type: abi_l2_fdc |     file_key: Temp |  |   radiative_power: |     name: Power
+        name: Power |     file_type: abi_l2_fdc |     file_key: Power |  |   fire_mask: |     name: Mask |     file_type: abi_l2_fdc |     file_key: Mask |  |   # --- Snow Cover --- |   snow_cover_fraction:
+goes2go fire_paths: ['docs/_build/html/_images/DayLandCloudFire.png', 'docs/_build/html/_images/FireTemperature.png', 'docs/_build/html/_static/DayLandCloudFire.png', 'docs/_build/html/_static/FireTemperature.png', 'docs/_static/DayLandCloudFire.png', 'docs/_static/FireTemperature.png', 'images/DayLandCloudFire.png', 'images/FireTemperature.png'] readme outlier/fdc: 0 0
+wrote consumer_followups.json

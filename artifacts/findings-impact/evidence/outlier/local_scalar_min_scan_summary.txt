@@ -1,0 +1,90 @@
+files to scan 3303
+500
+1000
+1500
+2000
+2500
+3000
+
+== ALL: n=3303
+ temperature: outlier!=0 in 0; outlier==count in 568/3303
+ area: outlier!=0 in 2735; outlier==count in 3303/3303
+ power: outlier!=0 in 2833; outlier==count in 1212/3303
+ area_min (count>0, finite, non-fill): n=2735 smallest10=[-9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0]
+ area_min==0.0: 2621; 0<min<4000: 49; 0<min<=4: 0; min<0: 39
+ temp_max max=3007.33 files>1200K: 385
+
+== pre_DO15: n=44
+ temperature: outlier!=0 in 0; outlier==count in 6/44
+ area: outlier!=0 in 38; outlier==count in 44/44
+ power: outlier!=0 in 29; outlier==count in 5/44
+ area_min (count>0, finite, non-fill): n=38 smallest10=[-9.0, 227.48043823242188, 237.9771270751953, 283.44732666015625, 325.95233154296875, 333.6239318847656, 344.7771301269531, 353.6932067871094, 481.3013916015625, 488.2373962402344]
+ area_min==0.0: 0; 0<min<4000: 24; 0<min<=4: 0; min<0: 1
+ temp_max max=2897.48 files>1200K: 16
+
+== boundary_pm7d: n=74
+ temperature: outlier!=0 in 0; outlier==count in 10/74
+ area: outlier!=0 in 64; outlier==count in 74/74
+ power: outlier!=0 in 63; outlier==count in 24/74
+ area_min (count>0, finite, non-fill): n=64 smallest10=[-9.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+ area_min==0.0: 25; 0<min<4000: 25; 0<min<=4: 0; min<0: 1
+ temp_max max=2646.78 files>1200K: 25
+
+== post_DO15: n=3185
+ temperature: outlier!=0 in 0; outlier==count in 552/3185
+ area: outlier!=0 in 2633; outlier==count in 3185/3185
+ power: outlier!=0 in 2741; outlier==count in 1183/3185
+ area_min (count>0, finite, non-fill): n=2633 smallest10=[-9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0]
+ area_min==0.0: 2596; 0<min<4000: 0; 0<min<=4: 0; min<0: 37
+ temp_max max=3007.33 files>1200K: 344
+
+== G16: n=9
+ temperature: outlier!=0 in 0; outlier==count in 1/9
+ area: outlier!=0 in 8; outlier==count in 9/9
+ power: outlier!=0 in 7; outlier==count in 2/9
+ area_min (count>0, finite, non-fill): n=8 smallest10=[344.7771301269531, 488.2373962402344, 958.6751708984375, 1039.5303955078125, 1490.3397216796875, 4275.08056640625, 20991.001953125, 34935.04296875]
+ area_min==0.0: 0; 0<min<4000: 5; 0<min<=4: 0; min<0: 0
+ temp_max max=2550.14 files>1200K: 2
+
+== G17: n=4
+ temperature: outlier!=0 in 0; outlier==count in 2/4
+ area: outlier!=0 in 2; outlier==count in 4/4
+ power: outlier!=0 in 2; outlier==count in 3/4
+ area_min (count>0, finite, non-fill): n=2 smallest10=[30267.533203125, 130059.96875]
+ area_min==0.0: 0; 0<min<4000: 0; 0<min<=4: 0; min<0: 0
+ temp_max max=519.87 files>1200K: 0
+
+== G18: n=76
+ temperature: outlier!=0 in 0; outlier==count in 17/76
+ area: outlier!=0 in 59; outlier==count in 76/76
+ power: outlier!=0 in 42; outlier==count in 22/76
+ area_min (count>0, finite, non-fill): n=59 smallest10=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+ area_min==0.0: 32; 0<min<4000: 9; 0<min<=4: 0; min<0: 0
+ temp_max max=2225.94 files>1200K: 10
+
+== G19: n=3214
+ temperature: outlier!=0 in 0; outlier==count in 548/3214
+ area: outlier!=0 in 2666; outlier==count in 3214/3214
+ power: outlier!=0 in 2782; outlier==count in 1185/3214
+ area_min (count>0, finite, non-fill): n=2666 smallest10=[-9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0, -9.0]
+ area_min==0.0: 2589; 0<min<4000: 35; 0<min<=4: 0; min<0: 39
+ temp_max max=3007.33 files>1200K: 373
+
+wrote /Volumes/Mac SSD/hypertrial/titanskies/artifacts/findings-impact/evidence/outlier/local_scalar_min_scan.json 3303 errors 0
+
+files 0<area_min<4000 (smallest 15):
+  227.4804 G19 pre_DO15 OR_ABI-L2-FDCC-M6_G19_s20251252001180_e20251252003553_c20251252004141.nc cnt=166 aout=166 tout=0
+  228.2617 G19 boundary_pm7d OR_ABI-L2-FDCC-M6_G19_s20251362001180_e20251362003553_c20251362004161.nc cnt=172 aout=172 tout=0
+  237.9771 G19 pre_DO15 OR_ABI-L2-FDCC-M6_G19_s20251272001171_e20251272003544_c20251272004147.nc cnt=280 aout=280 tout=0
+  283.4473 G19 pre_DO15 OR_ABI-L2-FDCC-M6_G19_s20251282001172_e20251282003545_c20251282004150.nc cnt=164 aout=164 tout=0
+  325.9523 G19 pre_DO15 OR_ABI-L2-FDCC-M6_G19_s20251332001177_e20251332003550_c20251332004170.nc cnt=175 aout=175 tout=0
+  326.9703 G19 boundary_pm7d OR_ABI-L2-FDCC-M6_G19_s20251382001170_e20251382003543_c20251382004166.nc cnt=109 aout=109 tout=0
+  333.6239 G19 pre_DO15 OR_ABI-L2-FDCC-M6_G19_s20251232031178_e20251232033551_c20251232034143.nc cnt=112 aout=112 tout=0
+  344.7771 G16 pre_DO15 OR_ABI-L2-FDCC-M6_G16_s20250932031172_e20250932033545_c20250932034138.nc cnt=153 aout=153 tout=0
+  353.6932 G19 pre_DO15 OR_ABI-L2-FDCC-M6_G19_s20250932031170_e20250932033543_c20250932034162.nc cnt=152 aout=152 tout=0
+  357.6995 G19 boundary_pm7d OR_ABI-L2-FDCC-M6_G19_s20251392001171_e20251392003544_c20251392004160.nc cnt=171 aout=171 tout=0
+  481.3014 G19 pre_DO15 OR_ABI-L2-FDCC-M6_G19_s20251302001174_e20251302003547_c20251302004142.nc cnt=53 aout=53 tout=0
+  488.2374 G16 pre_DO15 OR_ABI-L2-FDCC-M6_G16_s20250622031170_e20250622033543_c20250622034134.nc cnt=44 aout=44 tout=0
+  540.4412 G19 boundary_pm7d OR_ABI-L2-FDCC-M6_G19_s20251372001181_e20251372003554_c20251372004131.nc cnt=136 aout=136 tout=0
+  588.2769 G19 boundary_pm7d OR_ABI-L2-FDCC-M6_G19_s20251352001179_e20251352003552_c20251352004149.nc cnt=135 aout=135 tout=0
+  594.8243 G19 pre_DO15 OR_ABI-L2-FDCC-M6_G19_s20251262001170_e20251262003543_c20251262004165.nc cnt=242 aout=242 tout=0

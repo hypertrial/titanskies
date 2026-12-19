@@ -25,6 +25,7 @@ INVESTIGATION_BUNDLES = (
     "artifacts/rrqpe-moments-impact/",
     "artifacts/next-frontiers/",
     "artifacts/next-frontiers-investigation/",
+    "artifacts/findings-impact/",
 )
 INVESTIGATION_BUNDLE_SUFFIXES = {".md", ".py", ".json", ".jsonl", ".csv", ".tsv", ".txt", ".log"}
 

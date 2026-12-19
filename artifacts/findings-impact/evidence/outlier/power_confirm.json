@@ -1,0 +1,146 @@
+[
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20242401901181_e20242401903554_c20242401904138.nc",
+  "n_contract_present": 15,
+  "stored_count": 15,
+  "stored_outlier": 0,
+  "pug_strict_point": 0,
+  "pug_incl_point": 0,
+  "certain_out": 0,
+  "possible_out": 0,
+  "stored_in_envelope": true,
+  "pixel_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "summary_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "n_below75": 0,
+  "n_above50000": 0,
+  "match_strict": true,
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/findings-impact/evidence/outlier/s3_files/OR_ABI-L2-FDCC-M6_G18_s20242401901181_e20242401903554_c20242401904138.nc",
+  "in_laneA_185": false
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20242401931181_e20242401933555_c20242401934127.nc",
+  "n_contract_present": 25,
+  "stored_count": 25,
+  "stored_outlier": 4,
+  "pug_strict_point": 4,
+  "pug_incl_point": 4,
+  "certain_out": 4,
+  "possible_out": 4,
+  "stored_in_envelope": true,
+  "pixel_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "summary_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "n_below75": 4,
+  "n_above50000": 0,
+  "match_strict": true,
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/findings-impact/evidence/outlier/s3_files/OR_ABI-L2-FDCC-M6_G18_s20242401931181_e20242401933555_c20242401934127.nc",
+  "in_laneA_185": false
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20242401956181_e20242401958554_c20242401959117.nc",
+  "n_contract_present": 23,
+  "stored_count": 23,
+  "stored_outlier": 2,
+  "pug_strict_point": 2,
+  "pug_incl_point": 2,
+  "certain_out": 2,
+  "possible_out": 2,
+  "stored_in_envelope": true,
+  "pixel_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "summary_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "n_below75": 2,
+  "n_above50000": 0,
+  "match_strict": true,
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/findings-impact/evidence/outlier/s3_files/OR_ABI-L2-FDCC-M6_G18_s20242401956181_e20242401958554_c20242401959117.nc",
+  "in_laneA_185": false
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251001901185_e20251001903558_c20251001904121.nc",
+  "n_contract_present": 4,
+  "stored_count": 4,
+  "stored_outlier": 1,
+  "pug_strict_point": 1,
+  "pug_incl_point": 1,
+  "certain_out": 1,
+  "possible_out": 1,
+  "stored_in_envelope": true,
+  "pixel_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "summary_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "n_below75": 1,
+  "n_above50000": 0,
+  "match_strict": true,
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/findings-impact/evidence/outlier/s3_files/OR_ABI-L2-FDCC-M6_G18_s20251001901185_e20251001903558_c20251001904121.nc",
+  "in_laneA_185": false
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251001931185_e20251001933558_c20251001934120.nc",
+  "n_contract_present": 8,
+  "stored_count": 8,
+  "stored_outlier": 1,
+  "pug_strict_point": 1,
+  "pug_incl_point": 1,
+  "certain_out": 1,
+  "possible_out": 1,
+  "stored_in_envelope": true,
+  "pixel_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "summary_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "n_below75": 1,
+  "n_above50000": 0,
+  "match_strict": true,
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/findings-impact/evidence/outlier/s3_files/OR_ABI-L2-FDCC-M6_G18_s20251001931185_e20251001933558_c20251001934120.nc",
+  "in_laneA_185": false
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251001956185_e20251001958558_c20251001959118.nc",
+  "n_contract_present": 10,
+  "stored_count": 10,
+  "stored_outlier": 2,
+  "pug_strict_point": 2,
+  "pug_incl_point": 2,
+  "certain_out": 2,
+  "possible_out": 2,
+  "stored_in_envelope": true,
+  "pixel_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "summary_valid_range_file": [
+   0.0,
+   200000.0
+  ],
+  "n_below75": 2,
+  "n_above50000": 0,
+  "match_strict": true,
+  "path": "/Volumes/Mac SSD/hypertrial/titanskies/artifacts/findings-impact/evidence/outlier/s3_files/OR_ABI-L2-FDCC-M6_G18_s20251001956185_e20251001958558_c20251001959118.nc",
+  "in_laneA_185": false
+ }
+]

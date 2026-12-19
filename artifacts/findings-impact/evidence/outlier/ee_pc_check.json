@@ -1,0 +1,40 @@
+{
+ "NOAA_GOES_16_FDCC": {
+  "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_16_FDCC",
+  "status": 200,
+  "bands_table_first_col": [],
+  "outlier_mentions": 0
+ },
+ "NOAA_GOES_18_FDCC": {
+  "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_18_FDCC",
+  "status": 200,
+  "bands_table_first_col": [],
+  "outlier_mentions": 0
+ },
+ "NOAA_GOES_19_FDCC": {
+  "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_19_FDCC",
+  "status": 200,
+  "bands_table_first_col": [],
+  "outlier_mentions": 0
+ },
+ "NOAA_GOES_16_FDCF": {
+  "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_16_FDCF",
+  "status": 200,
+  "bands_table_first_col": [],
+  "outlier_mentions": 0
+ },
+ "NOAA_GOES_18_FDCF": {
+  "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_18_FDCF",
+  "status": 200,
+  "bands_table_first_col": [],
+  "outlier_mentions": 0
+ },
+ "planetary_computer": {
+  "status": 200,
+  "n_collections": 144,
+  "goes_or_fire": [
+   "goes-cmi",
+   "goes-glm"
+  ]
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "gh:fire_temperature_outlier_pixel_count": {
+  "returncode": 0,
+  "stdout": "NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh: static const char* FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT;\nNCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: const char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =\nNCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: \"fire_temperature_outlier_pixel_count\";\nForczykResearch/Goes16:SRC/ReadL2Fire.m: a280=strcmp(varname,'fire_temperature_outlier_pixel_count');\nForczykResearch/Goes16:SRC/ReadL2Fire.m: FireOutlierPixelS.values1=fire_temperature_outlier_pixel_count;\nksharonin/kerchunkC:code/jupyter/sliderule_testing.ipynb: \"fire_temperature_outlier_pixel_count\\n\",\nForczykResearch/Goes16:ReadManyL2FireFiles.m: a280=strcmp(varname,'fire_temperature_outlier_pixel_count');\nForczykResearch/Goes16:ReadManyL2FireFiles.m: FireOutlierPixelS.values1=fire_temperature_outlier_pixel_count;\nForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: a280=strcmp(varname,'fire_temperature_outlier_pixel_count');\nForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: FireOutlierPixelS.values1=fire_temperature_outlier_pixel_count;\nmmidzik/goes-fdc-catalog:catalog/goes-18-fdcc/collection.json: \"fire_temperature_outlier_pixel_count\": {\ncedardevs/onestop-test-data:GOES/collections/C01520.xml: <gco:CharacterString>fire_temperature_outlier_pixel_count</gco:CharacterString>\n",
+  "stderr": ""
+ },
+ "gh:fire_area_outlier_pixel_count": {
+  "returncode": 0,
+  "stdout": "NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh: static const char* FIRE_AREA_OUTLIER_PIXEL_COUNT;\nNCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: const char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =\nNCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: \"fire_area_outlier_pixel_count\";\nForczykResearch/Goes16:SRC/ReadL2Fire.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');\nForczykResearch/Goes16:SRC/ReadL2Fire.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;\nksharonin/kerchunkC:code/jupyter/sliderule_testing.ipynb: \"fire_area_outlier_pixel_count\\n\",\nForczykResearch/Goes16:ReadManyL2FireFiles.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');\nForczykResearch/Goes16:ReadManyL2FireFiles.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;\nForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');\nForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;\nmmidzik/goes-fdc-catalog:catalog/goes-18-fdcc/collection.json: \"fire_area_outlier_pixel_count\": {\ncedardevs/onestop-test-data:GOES/collections/C01520.xml: <gco:CharacterString>fire_area_outlier_pixel_count</gco:CharacterString>\n",
+  "stderr": ""
+ },
+ "gh:fire_radiative_power_outlier_pixel_count": {
+  "returncode": 0,
+  "stdout": "NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh: static const char* FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT;\nNCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: const char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =\nNCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: \"fire_radiative_power_outlier_pixel_count\";\nForczykResearch/Goes16:SRC/ReadL2Fire.m: a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');\nForczykResearch/Goes16:SRC/ReadL2Fire.m: FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;\nksharonin/kerchunkC:code/jupyter/sliderule_testing.ipynb: \"fire_radiative_power_outlier_pixel_count\\n\",\nForczykResearch/Goes16:ReadManyL2FireFiles.m: a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');\nForczykResearch/Goes16:ReadManyL2FireFiles.m: FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;\nForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');\nForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: FireOutlierPixelS.values3=fire_radiative_power_outlier_pixel_count;\nmmidzik/goes-fdc-catalog:catalog/goes-18-fdcc/collection.json: \"fire_radiative_power_outlier_pixel_count\": {\ncedardevs/onestop-test-data:GOES/collections/C01520.xml: <gco:CharacterString>fire_radiative_power_outlier_pixel_count</gco:CharacterString>\n",
+  "stderr": ""
+ },
+ "gh_pat:FIRE_AREA_OUTLIER_PIXEL_COUNT": {
+  "returncode": 0,
+  "stdout": "NCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh: static const char* FIRE_AREA_OUTLIER_PIXEL_COUNT;\nNCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: const char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =\nNCAR/lrose-core:codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc: \"fire_area_outlier_pixel_count\";\nForczykResearch/Goes16:SRC/ReadL2Fire.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');\nForczykResearch/Goes16:SRC/ReadL2Fire.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;\nksharonin/kerchunkC:code/jupyter/sliderule_testing.ipynb: \"fire_area_outlier_pixel_count\\n\",\nForczykResearch/Goes16:ReadManyL2FireFiles.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');\nForczykResearch/Goes16:ReadManyL2FireFiles.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;\nForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: a290=strcmp(varname,'fire_area_outlier_pixel_count');\nForczykResearch/Goes16:SRC/ReadManyL2FireFiles.m: FireOutlierPixelS.values2=fire_area_outlier_pixel_count;\nmmidzik/goes-fdc-catalog:catalog/goes-18-fdcc/collection.json: \"fire_area_outlier_pixel_count\": {\ncedardevs/onestop-test-data:GOES/collections/C01520.xml: <gco:CharacterString>fire_area_outlier_pixel_count</gco:CharacterString>\n",
+  "stderr": ""
+ },
+ "gh_pat:fire_area_outlier_pixel_count>0": {
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ""
+ },
+ "gh_pat:outlier_pixel_count\" fire": {
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ""
+ },
+ "raw:NCAR/lrose-core/codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.cc": {
+  "status": 200,
+  "branch": "master",
+  "outlier_contexts": [
+   "  \"night_solar_zenith_angle_bounds\";\nconst char* GoesRnetCDF2Mdv::DATA_QUALITY_FLAG_OVERALL = \"DQF_Overall\";\nconst char* GoesRnetCDF2Mdv::DATA_QUALITY_FLAG_RETRIEVAL = \"DQF_Retrieval\";\nconst char* GoesRnetCDF2Mdv::DATA_QUALITY_FLAG_SKINTEMP = \"DQF_SkinTemp\";\nconst char* GoesRnetCDF2Mdv::PERCENT_UNCORRECTABLE_GRB_ERRORS =\n  \"percent_uncorrectable_GRB_errors\";\nconst char* GoesRnetCDF2Mdv::OUTLIER_PIXELS = \"outlier_pixels\";\nconst char* GoesRnetCDF2Mdv::CLOUD_PIXELS = \"cloud_pixels\";\nconst char* GoesRnetCDF2Mdv::OUTLIER_PIXEL_COUNT = \"outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::PERCENT_TERMINATOR_PIXELS =\n  \"percent_terminator_pixels\";\nconst char* GoesRnetCDF2Mdv::DAY_CLOUD_PIXELS = \"daytime_cloud_pixels\";\nconst char* GoesRnetCDF2Mdv::NIGHT_CLOUD_PIXELS = \"nighttime_cloud_pixels\";\nconst char* GoesRnetCDF2Mdv::PERCENT_DAY_PIXEL = \"percent_daytime_pixel\";\nconst char* GoesRnetCDF2Mdv::LATITUDE = \"latitude_bounds\";\nconst char* GoesRnetCDF2Mdv::SOUNDING_EMISSIVE_WAVELENGTHS =\n  \"sounding_emissive_wavelengths\";",
+   "const char* GoesRnetCDF2Mdv::DATA_QUALITY_FLAG_RETRIEVAL = \"DQF_Retrieval\";\nconst char* GoesRnetCDF2Mdv::DATA_QUALITY_FLAG_SKINTEMP = \"DQF_SkinTemp\";\nconst char* GoesRnetCDF2Mdv::PERCENT_UNCORRECTABLE_GRB_ERRORS =\n  \"percent_uncorrectable_GRB_errors\";\nconst char* GoesRnetCDF2Mdv::OUTLIER_PIXELS = \"outlier_pixels\";\nconst char* GoesRnetCDF2Mdv::CLOUD_PIXELS = \"cloud_pixels\";\nconst char* GoesRnetCDF2Mdv::OUTLIER_PIXEL_COUNT = \"outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::PERCENT_TERMINATOR_PIXELS =\n  \"percent_terminator_pixels\";\nconst char* GoesRnetCDF2Mdv::DAY_CLOUD_PIXELS = \"daytime_cloud_pixels\";\nconst char* GoesRnetCDF2Mdv::NIGHT_CLOUD_PIXELS = \"nighttime_cloud_pixels\";\nconst char* GoesRnetCDF2Mdv::PERCENT_DAY_PIXEL = \"percent_daytime_pixel\";\nconst char* GoesRnetCDF2Mdv::LATITUDE = \"latitude_bounds\";\nconst char* GoesRnetCDF2Mdv::SOUNDING_EMISSIVE_WAVELENGTHS =\n  \"sounding_emissive_wavelengths\";\nconst char* GoesRnetCDF2Mdv::SOUNDING_EMISSIVE_BAND_IDS = \"sounding_emissive_band_ids\";\nconst char* GoesRnetCDF2Mdv::TOTAL_ATTEMPTED_RETRIEVALS = \"total_attempted_retrievals\";",
+   "const char* GoesRnetCDF2Mdv::AOD550_RETRIEVALS_ATTEMPTED_LAND =\n\"aod550_retrievals_attempted_land\";\nconst char* GoesRnetCDF2Mdv::AOD550_RETRIEVALS_ATTEMPTED_SEA =\n\"aod550_retrievals_attempted_sea\";\nconst char* GoesRnetCDF2Mdv::AOD550_GOOD_LZA_RETRIEVALS_ATTEMPTED =\n\"aod550_good_LZA_retrievals_attempted\";\nconst char* GoesRnetCDF2Mdv::AOD550_OUTLIER_PIXEL_COUNT = \"aod550_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::MIN_AOD550_LAND = \"min_aod550_land\";\nconst char* GoesRnetCDF2Mdv::MAX_AOD550_LAND = \"min_aod550_land\";\nconst char* GoesRnetCDF2Mdv::MEAN_AOD550_LAND = \"mean_aod550_land\";\nconst char* GoesRnetCDF2Mdv::STD_DEV_AOD550_LAND = \"std_dev_aod550_land\";\nconst char* GoesRnetCDF2Mdv::MIN_AOD550_SEA = \"min_aod550_sea\";\nconst char* GoesRnetCDF2Mdv::MAX_AOD550_SEA = \"max_aod550_sea\";\nconst char* GoesRnetCDF2Mdv::MEAN_AOD550_SEA = \"mean_aod550_sea\";\nconst char* GoesRnetCDF2Mdv::STD_DEV_AOD550_SEA = \"std_dev_aod550_sea\";\nconst char* GoesRnetCDF2Mdv::SENSOR_BAND_MIN_AOD_LAND = \"sensor_band_min_aod_land\";\nconst char* GoesRnetCDF2Mdv::SENSOR_BAND_MAX_AOD_LAND = \"sensor_band_max_aod_land\";",
+   "const char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRES_DETECTED =\n  \"total_number_of_pixels_with_fires_detected\";\nconst char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_TEMPERATURE_AND_AREA =\n  \"total_number_of_pixels_with_fire_temperature_and_area\";\nconst char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_RADIATIVE_POWER =\n  \"total_number_of_pixels_with_fire_radiative_power\";\nconst char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =\n  \"fire_temperature_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =\n  \"fire_area_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =\n  \"fire_radiative_power_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::MIN_FIRE_TEMPERATURE = \"minimum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MAX_FIRE_TEMPERATURE = \"maximum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MEAN_FIRE_TEMPERATURE = \"mean_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::STD_DEV_FIRE_TEMPERATURE =\n  \"standard_deviation_fire_temperature\";",
+   "  \"total_number_of_pixels_with_fires_detected\";\nconst char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_TEMPERATURE_AND_AREA =\n  \"total_number_of_pixels_with_fire_temperature_and_area\";\nconst char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_RADIATIVE_POWER =\n  \"total_number_of_pixels_with_fire_radiative_power\";\nconst char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =\n  \"fire_temperature_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =\n  \"fire_area_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =\n  \"fire_radiative_power_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::MIN_FIRE_TEMPERATURE = \"minimum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MAX_FIRE_TEMPERATURE = \"maximum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MEAN_FIRE_TEMPERATURE = \"mean_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::STD_DEV_FIRE_TEMPERATURE =\n  \"standard_deviation_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MIN_FIRE_AREA = \"minimum_fire_area\";",
+   "const char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_TEMPERATURE_AND_AREA =\n  \"total_number_of_pixels_with_fire_temperature_and_area\";\nconst char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_RADIATIVE_POWER =\n  \"total_number_of_pixels_with_fire_radiative_power\";\nconst char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =\n  \"fire_temperature_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =\n  \"fire_area_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =\n  \"fire_radiative_power_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::MIN_FIRE_TEMPERATURE = \"minimum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MAX_FIRE_TEMPERATURE = \"maximum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MEAN_FIRE_TEMPERATURE = \"mean_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::STD_DEV_FIRE_TEMPERATURE =\n  \"standard_deviation_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MIN_FIRE_AREA = \"minimum_fire_area\";\nconst char* GoesRnetCDF2Mdv::MAX_FIRE_AREA = \"maximum_fire_area\";",
+   "  \"total_number_of_pixels_with_fire_temperature_and_area\";\nconst char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_RADIATIVE_POWER =\n  \"total_number_of_pixels_with_fire_radiative_power\";\nconst char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =\n  \"fire_temperature_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =\n  \"fire_area_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =\n  \"fire_radiative_power_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::MIN_FIRE_TEMPERATURE = \"minimum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MAX_FIRE_TEMPERATURE = \"maximum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MEAN_FIRE_TEMPERATURE = \"mean_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::STD_DEV_FIRE_TEMPERATURE =\n  \"standard_deviation_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MIN_FIRE_AREA = \"minimum_fire_area\";\nconst char* GoesRnetCDF2Mdv::MAX_FIRE_AREA = \"maximum_fire_area\";\nconst char* GoesRnetCDF2Mdv::MEAN_FIRE_AREA = \"mean_fire_area\";",
+   "const char* GoesRnetCDF2Mdv::TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_RADIATIVE_POWER =\n  \"total_number_of_pixels_with_fire_radiative_power\";\nconst char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =\n  \"fire_temperature_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =\n  \"fire_area_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =\n  \"fire_radiative_power_outlier_pixel_count\";\nconst char* GoesRnetCDF2Mdv::MIN_FIRE_TEMPERATURE = \"minimum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MAX_FIRE_TEMPERATURE = \"maximum_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MEAN_FIRE_TEMPERATURE = \"mean_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::STD_DEV_FIRE_TEMPERATURE =\n  \"standard_deviation_fire_temperature\";\nconst char* GoesRnetCDF2Mdv::MIN_FIRE_AREA = \"minimum_fire_area\";\nconst char* GoesRnetCDF2Mdv::MAX_FIRE_AREA = \"maximum_fire_area\";\nconst char* GoesRnetCDF2Mdv::MEAN_FIRE_AREA = \"mean_fire_area\";\nconst char* GoesRnetCDF2Mdv::STD_DEV_FIRE_AREA = \"standard_deviation_fire_area\";"
+  ],
+  "outlier_lines": [
+   "const char* GoesRnetCDF2Mdv::OUTLIER_PIXELS = \"outlier_pixels\";",
+   "const char* GoesRnetCDF2Mdv::OUTLIER_PIXEL_COUNT = \"outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::AOD550_OUTLIER_PIXEL_COUNT = \"aod550_outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT =",
+   "\"fire_temperature_outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::FIRE_AREA_OUTLIER_PIXEL_COUNT =",
+   "\"fire_area_outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT =",
+   "\"fire_radiative_power_outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::CAPE_OUTLIER_PIXEL_COUNT = \"CAPE_outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::LIFTED_INDEX_OUTLIER_PIXEL_COUNT =",
+   "\"lifted_index_outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::K_INDEX_OUTLIER_PIXEL_COUNT = \"k_index_outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::SHOWALTER_INDEX_OUTLIER_PIXEL_COUNT =",
+   "\"showalter_index_outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::TOTAL_TOTALS_INDEX_OUTLIER_PIXEL_COUNT =",
+   "\"total_totals_index_outlier_pixel_count\";",
+   "const char* GoesRnetCDF2Mdv::OUTLIER_PSD_DAY = \"outlier_PSD_day\";",
+   "const char* GoesRnetCDF2Mdv::OUTLIER_PSD_NIGHT = \"outlier_PSD_night\";",
+   "const char* GoesRnetCDF2Mdv::OUTLIER_COD_DAY = \"outlier_COD_day\";",
+   "const char* GoesRnetCDF2Mdv::OUTLIER_COD_NIGHT = \"outlier_COD_night\";"
+  ]
+ },
+ "raw:NCAR/lrose-core/codebase/apps/ingest/src/GoesRnetCDF2Mdv/GoesRnetCDF2Mdv.hh": {
+  "status": 200,
+  "branch": "master",
+  "outlier_contexts": [
+   "  static const char* DAY_SOLAR_ZENITH_ANGLE_BOUNDS;\n  static const char* NIGHT_SOLAR_ZENITH_ANGLE_BOUNDS;\n  static const char* DATA_QUALITY_FLAG_OVERALL;\n  static const char* DATA_QUALITY_FLAG_RETRIEVAL;\n  static const char* DATA_QUALITY_FLAG_SKINTEMP;\n  static const char* PERCENT_UNCORRECTABLE_GRB_ERRORS;\n  static const char* OUTLIER_PIXELS;\n  static const char* CLOUD_PIXELS;\n  static const char* OUTLIER_PIXEL_COUNT;\n  static const char* DAY_CLOUD_PIXELS;\n  static const char* NIGHT_CLOUD_PIXELS;\n  static const char* PERCENT_DAY_PIXEL;\n  static const char* PERCENT_NIGHT_PIXELS;\n  static const char* PERCENT_TERMINATOR_PIXELS;\n  static const char* LATITUDE;\n  static const char* LATITUDE_BOUNDS;\n  static const char* SOUNDING_EMISSIVE_WAVELENGTHS;",
+   "  static const char* DATA_QUALITY_FLAG_OVERALL;\n  static const char* DATA_QUALITY_FLAG_RETRIEVAL;\n  static const char* DATA_QUALITY_FLAG_SKINTEMP;\n  static const char* PERCENT_UNCORRECTABLE_GRB_ERRORS;\n  static const char* OUTLIER_PIXELS;\n  static const char* CLOUD_PIXELS;\n  static const char* OUTLIER_PIXEL_COUNT;\n  static const char* DAY_CLOUD_PIXELS;\n  static const char* NIGHT_CLOUD_PIXELS;\n  static const char* PERCENT_DAY_PIXEL;\n  static const char* PERCENT_NIGHT_PIXELS;\n  static const char* PERCENT_TERMINATOR_PIXELS;\n  static const char* LATITUDE;\n  static const char* LATITUDE_BOUNDS;\n  static const char* SOUNDING_EMISSIVE_WAVELENGTHS;\n  static const char* SOUNDING_EMISSIVE_BAND_IDS;\n  static const char* TOTAL_ATTEMPTED_RETRIEVALS;",
+   "  static const char* SEA_SENSOR_BAND_IDS;\n  static const char* SNOW_FREE_LAND_AND_ICE_FREE_SEA;\n  static const char* GOES_LAT_LON_PROJECTION;\n  static const char* AOD550_RETRIEVALS_ATTEMPTED_LAND;\n  static const char* AOD550_RETRIEVALS_ATTEMPTED_SEA;\n  static const char* AOD550_GOOD_LZA_RETRIEVALS_ATTEMPTED;\n  static const char* AOD550_OUTLIER_PIXEL_COUNT;\n  static const char* MIN_AOD550_LAND;\n  static const char* MAX_AOD550_LAND;\n  static const char* MEAN_AOD550_LAND;\n  static const char* STD_DEV_AOD550_LAND;\n  static const char* MIN_AOD550_SEA;\n  static const char* MAX_AOD550_SEA;\n  static const char* MEAN_AOD550_SEA;\n  static const char* STD_DEV_AOD550_SEA;\n  static const char* SENSOR_BAND_MIN_AOD_LAND;\n  static const char* SENSOR_BAND_MAX_AOD_LAND;",
+   "  static const char* FIRE_TEMP;\n  static const char* FIRE_MASK;\n  static const char* FIRE_POWER;\n  static const char* TOTAL_NUMBER_OF_PIXELS_WITH_FIRES_DETECTED;\n  static const char* TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_TEMPERATURE_AND_AREA;\n  static const char* TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_RADIATIVE_POWER;\n  static const char* FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT;\n  static const char* FIRE_AREA_OUTLIER_PIXEL_COUNT;\n  static const char* FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT;\n  static const char* MIN_FIRE_TEMPERATURE;\n  static const char* MAX_FIRE_TEMPERATURE;\n  static const char* MEAN_FIRE_TEMPERATURE;\n  static const char* STD_DEV_FIRE_TEMPERATURE;\n  static const char* MIN_FIRE_AREA;\n  static const char* MAX_FIRE_AREA;\n  static const char* MEAN_FIRE_AREA;\n  static const char* STD_DEV_FIRE_AREA;",
+   "  static const char* FIRE_MASK;\n  static const char* FIRE_POWER;\n  static const char* TOTAL_NUMBER_OF_PIXELS_WITH_FIRES_DETECTED;\n  static const char* TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_TEMPERATURE_AND_AREA;\n  static const char* TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_RADIATIVE_POWER;\n  static const char* FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT;\n  static const char* FIRE_AREA_OUTLIER_PIXEL_COUNT;\n  static const char* FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT;\n  static const char* MIN_FIRE_TEMPERATURE;\n  static const char* MAX_FIRE_TEMPERATURE;\n  static const char* MEAN_FIRE_TEMPERATURE;\n  static const char* STD_DEV_FIRE_TEMPERATURE;\n  static const char* MIN_FIRE_AREA;\n  static const char* MAX_FIRE_AREA;\n  static const char* MEAN_FIRE_AREA;\n  static const char* STD_DEV_FIRE_AREA;\n  static const char* MIN_FIRE_RADIATIVE_POWER;",
+   "  static const char* FIRE_POWER;\n  static const char* TOTAL_NUMBER_OF_PIXELS_WITH_FIRES_DETECTED;\n  static const char* TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_TEMPERATURE_AND_AREA;\n  static const char* TOTAL_NUMBER_OF_PIXELS_WITH_FIRE_RADIATIVE_POWER;\n  static const char* FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT;\n  static const char* FIRE_AREA_OUTLIER_PIXEL_COUNT;\n  static const char* FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT;\n  static const char* MIN_FIRE_TEMPERATURE;\n  static const char* MAX_FIRE_TEMPERATURE;\n  static const char* MEAN_FIRE_TEMPERATURE;\n  static const char* STD_DEV_FIRE_TEMPERATURE;\n  static const char* MIN_FIRE_AREA;\n  static const char* MAX_FIRE_AREA;\n  static const char* MEAN_FIRE_AREA;\n  static const char* STD_DEV_FIRE_AREA;\n  static const char* MIN_FIRE_RADIATIVE_POWER;\n  static const char* MAX_FIRE_RADIATIVE_POWER;",
+   "  static const char* LIFTED_INDEX;\n  static const char* CAPE;\n  static const char* TOTAL_TOTALS;\n  static const char* SHOWALTER_INDEX;\n  static const char* K_INDEX;\n  static const char* FINAL_AIR_PRESSURE;\n  static const char* CAPE_OUTLIER_PIXEL_COUNT;\n  static const char* LIFTED_INDEX_OUTLIER_PIXEL_COUNT;\n  static const char* SHOWALTER_INDEX_OUTLIER_PIXEL_COUNT;\n  static const char* TOTAL_TOTALS_INDEX_OUTLIER_PIXEL_COUNT;\n  static const char* K_INDEX_OUTLIER_PIXEL_COUNT;\n  static const char* MIN_CAPE;\n  static const char* MAX_CAPE;\n  static const char* MEAN_CAPE;\n  static const char* STD_DEV_CAPE;\n  static const char* MIN_LIFTED_INDEX;\n  static const char* MAX_LIFTED_INDEX;",
+   "  static const char* CAPE;\n  static const char* TOTAL_TOTALS;\n  static const char* SHOWALTER_INDEX;\n  static const char* K_INDEX;\n  static const char* FINAL_AIR_PRESSURE;\n  static const char* CAPE_OUTLIER_PIXEL_COUNT;\n  static const char* LIFTED_INDEX_OUTLIER_PIXEL_COUNT;\n  static const char* SHOWALTER_INDEX_OUTLIER_PIXEL_COUNT;\n  static const char* TOTAL_TOTALS_INDEX_OUTLIER_PIXEL_COUNT;\n  static const char* K_INDEX_OUTLIER_PIXEL_COUNT;\n  static const char* MIN_CAPE;\n  static const char* MAX_CAPE;\n  static const char* MEAN_CAPE;\n  static const char* STD_DEV_CAPE;\n  static const char* MIN_LIFTED_INDEX;\n  static const char* MAX_LIFTED_INDEX;\n  static const char* MEAN_LIFTED_INDEX;"
+  ],
+  "outlier_lines": [
+   "static const char* OUTLIER_PIXELS;",
+   "static const char* OUTLIER_PIXEL_COUNT;",
+   "static const char* AOD550_OUTLIER_PIXEL_COUNT;",
+   "static const char* FIRE_TEMPERATURE_OUTLIER_PIXEL_COUNT;",
+   "static const char* FIRE_AREA_OUTLIER_PIXEL_COUNT;",
+   "static const char* FIRE_RADIATIVE_POWER_OUTLIER_PIXEL_COUNT;",
+   "static const char* CAPE_OUTLIER_PIXEL_COUNT;",
+   "static const char* LIFTED_INDEX_OUTLIER_PIXEL_COUNT;",
+   "static const char* SHOWALTER_INDEX_OUTLIER_PIXEL_COUNT;",
+   "static const char* TOTAL_TOTALS_INDEX_OUTLIER_PIXEL_COUNT;",
+   "static const char* K_INDEX_OUTLIER_PIXEL_COUNT;",
+   "static const char* OUTLIER_PSD_DAY;",
+   "static const char* OUTLIER_PSD_NIGHT;",
+   "static const char* OUTLIER_COD_DAY;",
+   "static const char* OUTLIER_COD_NIGHT;"
+  ]
+ },
+ "raw:ForczykResearch/Goes16/SRC/ReadL2Fire.m": {
+  "status": 200,
+  "branch": "master",
+  "outlier_contexts": [
+   "\nglobal BandDataS MetaDataS;\nglobal CMIS DQF2S tS yS xS tBS goesImagerS yImgS yImgBS;\nglobal xImgS xImgBS SatDataS GeoSpatialS SunGlintS;\nglobal ReflectanceS AlgoS ErrorS EarthSunS VersionContainerS;\nglobal GoesWaveBand ESunS kappa0S PlanckS FocalPlaneS;\nglobal GOESFileName OutlierPS CloudTopTS LZAS LZABS SZAS SZABS;\nglobal TempS Algo2S ProcessParamTS AlgoProductTS Error1S CloudPixelsS;\nglobal EventIDS EventTimeS EventLocS EventEnergyS;\nglobal GroupIDS GQFS FlashDataS FlashData2S FlashQFS;\nglobal ProductTimeS LightningWaveS NavL1bS YawFlipFlagS LonFOVS LatFOVS;\nglobal ProcessParamVersionContainerS AlgoProdVersionContS;\nglobal AreaS MaskS PowerS DQFS PixelFireDataS;\nglobal FireOutlierPixelS FireTempS FireAreaS FirePowerS AlgoDynamicInputDataS;\nglobal GRB_ErrorsS L0_ErrorsS;\nglobal westEdge eastEdge northEdge southEdge;\nglobal westEdge1 eastEdge1 northEdge1 southEdge1;",
+   "global TempS Algo2S ProcessParamTS AlgoProductTS Error1S CloudPixelsS;\nglobal EventIDS EventTimeS EventLocS EventEnergyS;\nglobal GroupIDS GQFS FlashDataS FlashData2S FlashQFS;\nglobal ProductTimeS LightningWaveS NavL1bS YawFlipFlagS LonFOVS LatFOVS;\nglobal ProcessParamVersionContainerS AlgoProdVersionContS;\nglobal AreaS MaskS PowerS DQFS PixelFireDataS;\nglobal FireOutlierPixelS FireTempS FireAreaS FirePowerS AlgoDynamicInputDataS;\nglobal GRB_ErrorsS L0_ErrorsS;\nglobal westEdge eastEdge northEdge southEdge;\nglobal westEdge1 eastEdge1 northEdge1 southEdge1;\nglobal isaveGOESLightningData;\nglobal FlashEnergy FlashDuration FlashLats FlashLons;\nglobal CountyBoundaries StateFIPSFile;\nglobal StateFIPSCodes FireDetails FireLabels;\nglobal NationalCountiesShp;\nglobal USAStatesShapeFileList USAStatesFileName;\n% additional paths needed for mapping",
+   "PixelFireDataS=struct('values1',[],'long_name1',[],'FillValue1',[],'units1',[],...\n    'coordinates1',[],'grid_mapping1',[],'cell_methods1',[],...\n    'values2',[],'long_name2',[],'FillValue2',[],'units2',[],...\n    'coordinates2',[],'grid_mapping2',[],'cell_methods2',[],...\n    'values3',[],'long_name3',[],'FillValue3',[],'units3',[],...\n    'coordinates3',[],'grid_mapping3',[],'cell_methods3',[]);\nFireOutlierPixelS=struct('values1',[],'long_name1',[],'FillValue1',[],...\n    'units1',[],'coordinates1',[],'grid_mapping1',[],'cell_methods1',[],...\n    'values2',[],'long_name2',[],'FillValue2',[],'units2',[],'coordinates2',[],...\n    'grid_mapping2',[],'cell_methods2',[],'values3',[],'long_name3',[],...\n    'FillValue3',[],'units3',[],'coordinates3',[],'grid_mapping3',[]);\nFireTempS=struct('values1',[],'long_name1',[],'standard_name1',[],'FillValue1',[],...\n    'valid_range1',[],'units1',[],'coordinates1',[],'grid_mapping1',[],'cell_methods1',[],...\n    'values2',[],'long_name2',[],'standard_name2',[],'FillValue2',[],...\n    'valid_range2',[],'units2',[],'coordinates2',[],'grid_mapping2',[],'cell_methods2',[],...\n    'values3',[],'long_name3',[],'standard_name3',[],'FillValue3',[],...\n    'valid_range3',[],'units3',[],'coordinates3',[],'grid_mapping3',[],'cell_methods3',[],...",
+   "    'FillValue3',[],'units3',[]);\nGeoSpatialS=struct('values',[],'long_name',[],'geospatial_westbound_longitude',[],...\n    'geospatial_northbound_latitude',[],'geospatial_eastbound_longitude',[],...\n    'geospatial_southbound_latitude',[],'geospatial_lat_center',[],...\n    'geospatial_lon_center',[],'geospatial_lat_nadir',[],'geospatial_lon_nadir',[],...\n    'geospatial_lat_units',[],'geospatial_lon_units',[]);\nOutlierPS=struct('values',[],'long_name',[],'FillValue',[],'units',[],...\n    'coordinates',[],'grid_mapping',[],'cell_methods',[]);\nBandDataS=struct('values',[],'long_name',[],'standard_name',[],'units',[]);\nReflectanceS=struct('values1',[],'long_name1',[],'standard_name1',[],...\n    'FillValue1',[],'valid_range1',[],'units1',[],'coordinates1',[],'grid_mapping1',[],...\n    'cell_methods1',[],'values2',[],'long_name2',[],'standard_name2',[],...\n    'FillValue2',[],'valid_range2',[],'units2',[],'coordinates2',[],'grid_mapping2',[],...\n    'cell_methods2',[],'values3',[],'long_name3',[],'standard_name3',[],...\n    'FillValue3',[],'valid_range3',[],'units3',[],'coordinates3',[],'grid_mapping3',[],...\n    'cell_methods3',[],'values4',[],'long_name4',[],'standard_name4',[],...\n    'FillValue4',[],'valid_range4',[],'units4',[],'coordinates4',[],'grid_mapping4',[],...",
+   "        a220=strcmp(varname,'local_zenith_angle_bounds');\n        a230=strcmp(varname,'solar_zenith_angle');\n        a240=strcmp(varname,'solar_zenith_angle_bounds');\n        a250=strcmp(varname,'total_number_of_pixels_with_fires_detected');\n        a260=strcmp(varname,'total_number_of_pixels_with_fire_temperature');\n        a270=strcmp(varname,'total_number_of_pixels_with_fire_radiative_power');\n        a280=strcmp(varname,'fire_temperature_outlier_pixel_count');\n        a290=strcmp(varname,'fire_area_outlier_pixel_count');\n        a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');\n        a310=strcmp(varname,'minimum_fire_temperature');\n        a320=strcmp(varname,'maximum_fire_temperature');\n        a330=strcmp(varname,'mean_fire_temperature');\n        a340=strcmp(varname,'standard_deviation_fire_temperature');\n        a350=strcmp(varname,'minimum_fire_area');\n        a360=strcmp(varname,'maximum_fire_area');\n        a370=strcmp(varname,'mean_fire_area');\n        a380=strcmp(varname,'standard_deviation_fire_area');",
+   "        a230=strcmp(varname,'solar_zenith_angle');\n        a240=strcmp(varname,'solar_zenith_angle_bounds');\n        a250=strcmp(varname,'total_number_of_pixels_with_fires_detected');\n        a260=strcmp(varname,'total_number_of_pixels_with_fire_temperature');\n        a270=strcmp(varname,'total_number_of_pixels_with_fire_radiative_power');\n        a280=strcmp(varname,'fire_temperature_outlier_pixel_count');\n        a290=strcmp(varname,'fire_area_outlier_pixel_count');\n        a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');\n        a310=strcmp(varname,'minimum_fire_temperature');\n        a320=strcmp(varname,'maximum_fire_temperature');\n        a330=strcmp(varname,'mean_fire_temperature');\n        a340=strcmp(varname,'standard_deviation_fire_temperature');\n        a350=strcmp(varname,'minimum_fire_area');\n        a360=strcmp(varname,'maximum_fire_area');\n        a370=strcmp(varname,'mean_fire_area');\n        a380=strcmp(varname,'standard_deviation_fire_area');\n        a390=strcmp(varname,'minimum_fire_radiative_power');",
+   "        a240=strcmp(varname,'solar_zenith_angle_bounds');\n        a250=strcmp(varname,'total_number_of_pixels_with_fires_detected');\n        a260=strcmp(varname,'total_number_of_pixels_with_fire_temperature');\n        a270=strcmp(varname,'total_number_of_pixels_with_fire_radiative_power');\n        a280=strcmp(varname,'fire_temperature_outlier_pixel_count');\n        a290=strcmp(varname,'fire_area_outlier_pixel_count');\n        a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');\n        a310=strcmp(varname,'minimum_fire_temperature');\n        a320=strcmp(varname,'maximum_fire_temperature');\n        a330=strcmp(varname,'mean_fire_temperature');\n        a340=strcmp(varname,'standard_deviation_fire_temperature');\n        a350=strcmp(varname,'minimum_fire_area');\n        a360=strcmp(varname,'maximum_fire_area');\n        a370=strcmp(varname,'mean_fire_area');\n        a380=strcmp(varname,'standard_deviation_fire_area');\n        a390=strcmp(varname,'minimum_fire_radiative_power');\n        a400=strcmp(varname,'maximum_fire_radiative_power');",
+   "                disp([attname1 ':  ' num2str(attname2)])\n                dispstr=strcat(attname1,': ',num2str(attname2));\n                fprintf(fid,'%s\\n',dispstr);\n            end\n            a1=strcmp(attname1,'long_name');\n            if(a1==1)\n                FireOutlierPixelS.long_name1=attname2;\n            end\n            a1=strcmp(attname1,'_FillValue');\n            if(a1==1)\n                FireOutlierPixelS.FillValue1=attname2;\n            end\n            a1=strcmp(attname1,'units');\n            if(a1==1)\n                FireOutlierPixelS.units1=attname2;\n            end\n            a1=strcmp(attname1,'coordinates');"
+  ]
+ },
+ "satpy_fire_context": [
+  "    name: KI\n    file_type: abi_l2_dsi\n    file_key: KI\n\n  # --- Fire (Hot Spot Characterization) Products ---\n  fire_area:\n    name: Area\n    file_type: abi_l2_fdc\n    file_key: Area\n\n  fire_temp:",
+  "    file_type: abi_l2_dsi\n    file_key: KI\n\n  # --- Fire (Hot Spot Characterization) Products ---\n  fire_area:\n    name: Area\n    file_type: abi_l2_fdc\n    file_key: Area\n\n  fire_temp:\n    name: Temp",
+  "    name: Area\n    file_type: abi_l2_fdc\n    file_key: Area\n\n  fire_temp:\n    name: Temp\n    file_type: abi_l2_fdc\n    file_key: Temp\n\n  radiative_power:\n    name: Power",
+  "    name: Power\n    file_type: abi_l2_fdc\n    file_key: Power\n\n  fire_mask:\n    name: Mask\n    file_type: abi_l2_fdc\n    file_key: Mask\n\n  # --- Snow Cover ---\n  snow_cover_fraction:"
+ ],
+ "goes2go": {
+  "tree_status": 200,
+  "paths_sample": [
+   ".gitattributes",
+   ".github",
+   ".github/workflows",
+   ".github/workflows/release_to_pypi.yml",
+   ".github/workflows/tests-python.yml",
+   ".gitignore",
+   ".readthedocs.yml",
+   ".vscode",
+   ".vscode/extensions.json",
+   ".vscode/goes2go.code-snippets",
+   ".vscode/launch.json",
+   ".vscode/settings.json",
+   ".vscode/tasks.json",
+   "CITATION.cff",
+   "LICENSE",
+   "MANIFEST.in",
+   "README.md",
+   "Untitled-1.ipynb",
+   "docs",
+   "docs/.nojekyll",
+   "docs/404.html",
+   "docs/404.rst",
+   "docs/Makefile",
+   "docs/_build",
+   "docs/_build/doctrees",
+   "docs/_build/doctrees/404.doctree",
+   "docs/_build/doctrees/environment.pickle",
+   "docs/_build/doctrees/goes2go.doctree",
+   "docs/_build/doctrees/index.doctree",
+   "docs/_build/doctrees/nbsphinx",
+   "docs/_build/doctrees/nbsphinx/user_guide",
+   "docs/_build/doctrees/nbsphinx/user_guide/DEMO_rgb_recipes.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_derived_motion_winds.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_download_goes_latest.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_download_goes_nearesttime.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_download_goes_timerange.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_rgb_Color-IR_Overlay.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_rgb_gamma-correction_NaturalColor.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_rgb_recipes.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_rgb_recipies copy 2.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_rgb_recipies.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/DEMO_total-precipitable-water.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/Solar_Data.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/Untitled-1.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/field-of-view_ABI.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/field-of-view_GLM.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/field-of-view_GLM_Edges.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/issues",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/issues/19_nearest_time_rgb.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/issues/discussion10.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/issues/issue4.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/issues/issue5.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/issues/issue7.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/logo.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide/notebooks/mapping_GOES16_TrueColor_Cartopy.ipynb",
+   "docs/_build/doctrees/nbsphinx/user_guide_DEMO_rgb_recipes_10_0.png",
+   "docs/_build/doctrees/nbsphinx/user_guide_DEMO_rgb_recipes_13_0.png",
+   "docs/_build/doctrees/nbsphinx/user_guide_DEMO_rgb_recipes_14_0.png",
+   "docs/_build/doctrees/nbsphinx/user_guide_DEMO_rgb_recipes_18_1.png"
+  ],
+  "fire_paths": [
+   "docs/_build/html/_images/DayLandCloudFire.png",
+   "docs/_build/html/_images/FireTemperature.png",
+   "docs/_build/html/_static/DayLandCloudFire.png",
+   "docs/_build/html/_static/FireTemperature.png",
+   "docs/_static/DayLandCloudFire.png",
+   "docs/_static/FireTemperature.png",
+   "images/DayLandCloudFire.png",
+   "images/FireTemperature.png"
+  ],
+  "readme_status": 200,
+  "readme_fire_context": [],
+  "readme_outlier_hits": 0,
+  "readme_fdc_hits": 0
+ }
+}

@@ -1,0 +1,68 @@
+
+=== NCAR/lrose-core GoesRnetCDF2Mdv.cc ===
+GoesRnetCDF2Mdv.cc lines=3298
+FIRE_TEMPERATURE_OUTLIER: occurrences=1 at lines [3100] (definition/declaration only => never read/written)
+FIRE_AREA_OUTLIER: occurrences=1 at lines [3102] (definition/declaration only => never read/written)
+FIRE_RADIATIVE_POWER_OUTLIER: occurrences=1 at lines [3104] (definition/declaration only => never read/written)
+
+=== ForczykResearch/Goes16 SRC/ReadL2Fire.m ===
+SRC/ReadL2Fire.m: lines=2409 outlier_lines=29 FireOutlier_comparisons=[]
+  24: global GOESFileName OutlierPS CloudTopTS LZAS LZABS SZAS SZABS;
+  31: global FireOutlierPixelS FireTempS FireAreaS FirePowerS AlgoDynamicInputDataS;
+  137: FireOutlierPixelS=struct('values1',[],'long_name1',[],'FillValue1',[],...
+  234: OutlierPS=struct('values',[],'long_name',[],'FillValue',[],'units',[],...
+  333: a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+  334: a290=strcmp(varname,'fire_area_outlier_pixel_count');
+  335: a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+  1279: FireOutlierPixelS.long_name1=attname2;
+  1283: FireOutlierPixelS.FillValue1=attname2;
+  1287: FireOutlierPixelS.units1=attname2;
+  1291: FireOutlierPixelS.coordinates1=attname2;
+  1295: FireOutlierPixelS.grid_mapping1=attname2;
+
+=== ForczykResearch/Goes16 ReadManyL2FireFiles.m ===
+ReadManyL2FireFiles.m: lines=2302 outlier_lines=29 FireOutlier_comparisons=[]
+  18: global GOESFileName OutlierPS CloudTopTS LZAS LZABS SZAS SZABS;
+  25: global FireOutlierPixelS FireTempS FireAreaS FirePowerS AlgoDynamicInputDataS;
+  135: FireOutlierPixelS=struct('values1',[],'long_name1',[],'FillValue1',[],...
+  233: OutlierPS=struct('values',[],'long_name',[],'FillValue',[],'units',[],...
+  334: a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+  335: a290=strcmp(varname,'fire_area_outlier_pixel_count');
+  336: a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+  1283: FireOutlierPixelS.long_name1=attname2;
+  1287: FireOutlierPixelS.FillValue1=attname2;
+  1291: FireOutlierPixelS.units1=attname2;
+  1295: FireOutlierPixelS.coordinates1=attname2;
+  1299: FireOutlierPixelS.grid_mapping1=attname2;
+
+=== ForczykResearch/Goes16 SRC/ReadManyL2FireFiles.m ===
+SRC/ReadManyL2FireFiles.m: lines=2302 outlier_lines=29 FireOutlier_comparisons=[]
+  18: global GOESFileName OutlierPS CloudTopTS LZAS LZABS SZAS SZABS;
+  25: global FireOutlierPixelS FireTempS FireAreaS FirePowerS AlgoDynamicInputDataS;
+  135: FireOutlierPixelS=struct('values1',[],'long_name1',[],'FillValue1',[],...
+  233: OutlierPS=struct('values',[],'long_name',[],'FillValue',[],'units',[],...
+  334: a280=strcmp(varname,'fire_temperature_outlier_pixel_count');
+  335: a290=strcmp(varname,'fire_area_outlier_pixel_count');
+  336: a300=strcmp(varname,'fire_radiative_power_outlier_pixel_count');
+  1283: FireOutlierPixelS.long_name1=attname2;
+  1287: FireOutlierPixelS.FillValue1=attname2;
+  1291: FireOutlierPixelS.units1=attname2;
+  1295: FireOutlierPixelS.coordinates1=attname2;
+  1299: FireOutlierPixelS.grid_mapping1=attname2;
+
+=== mmidzik/goes-fdc-catalog collection.json ===
+collection.json lines=468 outlier_hits=3 (STAC-style catalog variable listing, descriptions copied from file long_name)
+    }, |     "fire_area_outlier_pixel_count": { |       "type": "data", |       "dimensions": [ |         "time" |       ], |       "unit": "count", |       "description": "Number of pixels with fire area reported whose value is outside valid measurement range" |     },
+    }, |     "fire_radiative_power_outlier_pixel_count": { |       "type": "data", |       "dimensions": [ |         "time" |       ], |       "unit": "count", |       "description": "Number of pixels with fire radiative power reported whose value is outside valid measurement range" |     },
+
+=== ksharonin/kerchunkC sliderule_testing.ipynb ===
+sliderule_testing.ipynb outlier lines=3 (kerchunk reference variable-name list)
+  129: "fire_temperature_outlier_pixel_count\n",
+  130: "fire_area_outlier_pixel_count\n",
+  131: "fire_radiative_power_outlier_pixel_count\n",
+
+=== cedardevs/onestop-test-data GOES/collections/C01520.xml ===
+C01520.xml outlier lines=3 (OneStop ISO metadata test collection)
+  2037: <gco:CharacterString>fire_temperature_outlier_pixel_count</gco:CharacterString>
+  2059: <gco:CharacterString>fire_area_outlier_pixel_count</gco:CharacterString>
+  2081: <gco:CharacterString>fire_radiative_power_outlier_pixel_count</gco:CharacterString>

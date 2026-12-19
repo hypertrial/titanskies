@@ -1,0 +1,119 @@
+PUG Vol5 v3.0 (Effective 2025-09-11) s5.32.5 Production Notes + s5.32.6 GLM variable table excerpts
+--- Production Notes (v3.0 lines 32797-32810 approx) ---
+particular product instance. These algorithms are designed subject to requirements for the maximum event,
+group, and flash rates to ensure that ground system processing operates at the data rate for lightning in the
+sensor’s field of view.
+Refer to Appendix B, Product Refresh Rates, Horizontal Resolution, and Mapping Accuracies, for detailed
+Level 2+ product refresh rate. Due to the dynamic nature of new products with varied latency, as well as
+various end points for data distribution (e.g., NOAA Open Data Dissemination (NODD), PDA, etc.), any
+requests for current data latencies should be directed to SPSD.UserServices@noaa.gov.
+For additional details on the Level 2+ Lightning Detection ground processing algorithm, and the expected
+performance, refer to the NOAA NESDIS Center for Satellite Applications and Research GOES-R
+Advanced Baseline Imager Algorithm Theoretical Basis Document for the GLM Lightning Cluster-Filter
+Algorithm. This document is located at
+
+https://www.star.nesdis.noaa.gov/goesr/documents/ATBDs/Baseline/ATBD_GOES-
+R_GLM_v3.0_Jul2012.pdf (CCR-03893)
+
+
+
+
+     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                 680            NON-Export Controlled Information
+Effective Date: September 11, 2025                                           416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                             Version 3.0
+
+
+5.32.6     Data Fields
+The Lightning Detection product is delivered using the netCDF-4 file format. This product does not conform to the netCDF classic data model
+--- event/group/flash time_offset rows (no valid_range rows present) ---
+ event_time_offset         short     number_of_events =    long_name        GLM L2+ Lightning Detection: event’s time of occurrence           string
+                                     unlimited             standard_name    time                                                              string
+                                                           _Unsigned        TRUE                                                              string
+                                                           scale_factor     3.814756E-4                                                       float
+                                                           add_offset       -5.0                                                              float
+                                                           units            seconds since see note [2]                                        string
+                                                           axis             T                                                                 string
+ group_time_offset         short     number_of_groups =    long_name        GLM L2+ Lightning Detection: mean time of group’s constituent     string
+                                     unlimited                              events’ times of occurrence
+                                                           standard_name    time                                                              string
+                                                           _Unsigned        TRUE                                                              string
+                                                           scale_factor     3.814756E-4                                                       float
+                                                           add_offset       -5.0                                                              float
+                                                           units            seconds since see note [2]                                        string
+                                                           axis             T                                                                 string
+ flash_time_offset_of_f    short     number_of_flashes =   long_name        GLM L2+ Lightning Detection: time of occurrence of first          string
+ irst_event                          unlimited                              constituent event in flash
+
+
+
+                            Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+                                                   683                                                       NON-Export Controlled Information
+Effective Date: September 11, 2025                                         416-R-PUG-L2 Plus-0349 Vol 5
+Responsible Organization: GOES-R Program/Code 410                                           Version 3.0
+
+
+                          Variable                                                                Attribute
+         Name              Type             Shape                Name                                    Value                                 Type
+                                                           standard_name    time                                                             string
+                                                           _Unsigned        TRUE                                                             string
+                                                           scale_factor     3.814756E-4                                                      float
+                                                           add_offset       -5.0                                                             float
+                                                           units            seconds since see note [2]                                       string
+                                                           axis             T                                                                string
+ flash_time_offset_of_l    short     number_of_flashes =   long_name        GLM L2+ Lightning Detection: time of occurrence of last          string
+ ast_event                           unlimited                              constituent event in flash
+                                                           standard_name    time                                                             string
+                                                           _Unsigned        TRUE                                                             string
+                                                           scale_factor     3.814756E-4                                                      float
+                                                           add_offset       -5.0                                                             float
+                                                           units            seconds since see note [2]                                       string
+ group_frame_time_off      short     number_of_groups =    long_name        GLM L2+ Lightning Detection: mean frame time of group’s          string
+ set                                 unlimited                              constituent events’ times of occurrence
+                                                           standard_name    time                                                             string
+                                                           scale_factor     3.814756E-4                                                      float
+                                                           _Unsigned        TRUE                                                             string
+                                                           add_offset       -5.0                                                             float
+                                                           units            seconds since see note [2]                                       string
+                                                           axis             T                                                                string
+ flash_frame_time_offs     short     number_of_flashes =   long_name        GLM L2+ Lightning Detection: frame time of occurrence of first   string
+--- event_energy cell_methods row ---
+                                                         s
+                                                         inverse_flattenin    298.2572221                                                             double
+                                                         g
+                                                         longitude_of_pri     0                                                                       double
+                                                         me_meridian
+ event_energy              short   number_of_events =    long_name            GLM L2+ Lightning Detection: event radiant energy                       string
+                                   unlimited             standard_name        lightning_radiant_energy                                                string
+                                                         _Unsigned            TRUE                                                                    string
+                                                         _FillValue           65535                                                                   short
+                                                         scale_factor         1.52597E-15                                                             float
+                                                         add_offset           0.0                                                                     float
+                                                         units                J                                                                       string
+                                                         coordinates          event_parent_group_id event_id lightning_wavelength                     string
+                                                                              event_time_offset event_lat event_lon
+                                                         grid_mapping         goes_lat_lon_projection                                                 string
+                                                         cell_methods         lightning_wavelength: sum event_time_offset: point (sensor pixels       string
+                                                                              have 2 ms integration time) area: sum (interval: 8 km comment:
+                                                                              resolution of sensor data at nadir, filtered events only) where cloud
+ group_area                short   number_of_groups =    long_name            GLM L2+ Lightning Detection: group area coverage (pixels                string
+                                   unlimited                                  containing at least one constituent event only)
+                                                         _Unsigned            TRUE                                                                    string
+=== PUG Vol5 v2.5 event_time_offset row ===
+32182: event_time_offset         short     number_of_events =    long_name         GLM L2+ Lightning Detection: event’s time of occurrence           string
+32183-                                     unlimited             standard_name     time                                                              string
+32184-                                                           _Unsigned         TRUE                                                              string
+32185-                                                           scale_factor      3.814756E-4                                                       float
+32186-                                                           add_offset        -5.0                                                              float
+32187-                                                           units             seconds since see note [2]                                        string
+32188-                                                           axis              T                                                                 string
+32189- group_time_offset         short     number_of_groups =    long_name         GLM L2+ Lightning Detection: mean time of group’s constituent     string
+32190-                                     unlimited                               events’ times of occurrence
+not distinguished. The wavelength of the radiant energy sensed by the instrument is from 776.87 to 777.87
+nm at half the maximum of the spectral response function.
+The Level 1b and Level 2+ processing algorithms are executed at a cadence of once per second. The flashes
+for which processing has completed are included in the nominally 20.5 second products. This means that
+event, group, time stamp values may be prior to the nominally 20.5 second period associated with the
+particular product instance. These algorithms are designed subject to requirements for the maximum event,
+group, and flash rates to ensure that ground system processing operates at the data rate for lightning in the
+sensor’s field of view.

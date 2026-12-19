@@ -1,0 +1,33 @@
+ATBD GOES-R GLM v3.0 Jul2012 excerpts (pdftotext -layout)
+--- buffering (l.302-303) ---
+entries are planned and possibly have not been formally implemented within the similar
+requirements tables of the F&PS. For data rates < 20,000 events s-1, the LCFA uses 1 s
+for input buffering, less than 1 s for processing, and 1 s for output buffering. The LCFA
+has been allocated 4 s of the 20 s VAGL shown in Table 2.
+                                                                                            9
+
+--- time tag / delta definition (l.888-905) ---
+Time: Each flash and child/grandchild group/event sets will need a precision time tag.
+The time of each item (flash/group/event) will be the time of the first event in that item.
+Flashes will be provided with the full GOES-R time tag which is a 56 bit structure
+representing the number of seconds from the epoch time (currently 1/1/2000) and the
+                                                                                        29
+
+number of microseconds from the start of the day. Note that if the base time
+representation of the mission changes from this, the time will be stored in whatever
+format designated for the mission (as long as the time has sub-millisecond resolution).
+The times for the groups and events linked to the parent/grandparent flash will be a delta-
+time between the start of the flash (first event in the flash) represented by the number of
+GLM frames (2 ms) between the start of the flash and the start of the individual group or
+event. For example, in Table 4, the time associated with group “a” will be 0 (started at
+the same frame as the parent flash) and the time associated with group “c” will be 175
+(started 350 ms after the start of the parent flash, which is 175 GLM frames later).
+Determining the precision time of a particular group or event will require the user to take
+the time of the parent/grandparent flash and adding the delta-frame count (converted back
+to milliseconds) of the group/flash. This extra step is justified to maintain the minimum
+--- latency (l.1169-1173) ---
+The data latency requirement is 20 sec, which includes 10 sec for Instrument Vendor
+processing of Level 0 to Level 1b, and ~ 4 sec for the LCFA processing of Level 1b to
+Level 2. Therefore, for the LCFA processing chain, if the data rate becomes too high,
+lower priority code sections (i.e., “Mark Non-Lightning Events” and “Mark Non-
+Lightning Groups & Flashes”) will be suspended to allow for the production of the real

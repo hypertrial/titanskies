@@ -1,0 +1,409 @@
+{
+ "era_scan_672": {
+  "numeric": {
+   "n": 144,
+   "first": "2025-01-15T00:00:19+00:00",
+   "last": "2025-05-15T18:30:21+00:00"
+  },
+  "fill-999": {
+   "n": 416,
+   "first": "2025-06-10T03:00:21+00:00",
+   "last": "2026-06-15T18:30:22+00:00"
+  },
+  "nan": {
+   "n": 112,
+   "first": "2026-07-10T03:00:20+00:00",
+   "last": "2026-10-15T18:30:20+00:00"
+  }
+ },
+ "by_year": {
+  "2025:fill-999": 224,
+  "2025:numeric": 144,
+  "2026:fill-999": 192,
+  "2026:nan": 112
+ },
+ "by_month": {
+  "2025-01:numeric": 16,
+  "2025-02:numeric": 32,
+  "2025-03:numeric": 32,
+  "2025-04:numeric": 32,
+  "2025-05:numeric": 32,
+  "2025-06:fill-999": 32,
+  "2025-07:fill-999": 32,
+  "2025-08:fill-999": 32,
+  "2025-09:fill-999": 32,
+  "2025-10:fill-999": 32,
+  "2025-11:fill-999": 32,
+  "2025-12:fill-999": 32,
+  "2026-01:fill-999": 32,
+  "2026-02:fill-999": 32,
+  "2026-03:fill-999": 32,
+  "2026-04:fill-999": 32,
+  "2026-05:fill-999": 32,
+  "2026-06:fill-999": 32,
+  "2026-07:nan": 32,
+  "2026-08:nan": 32,
+  "2026-09:nan": 32,
+  "2026-10:nan": 16
+ },
+ "attrs_by_era": {
+  "numeric": {
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150000194_e20250150009502_c20250150009588.nc",
+   "sensing": "2025-01-15T00:00:19+00:00",
+   "total_rain_volume_value": 2561486.0,
+   "total_rain_volume_attrs": {
+    "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+    "_FillValue": -999.0,
+    "units": "mm h-1",
+    "coordinates": "accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image",
+    "grid_mapping": "goes_imager_projection",
+    "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+   },
+   "accounted_rainfall_rate_attrs": {
+    "long_name": "threshold rainfall rate for including pixel in image statistics",
+    "standard_name": "rainfall_rate",
+    "units": "mm h-1",
+    "bounds": "accounted_rainfall_rate_bounds"
+   },
+   "accounted_rainfall_rate_value": 1.0,
+   "accounted_rainfall_rate_bounds": [
+    1.0,
+    100.0
+   ],
+   "mean_rainfall_rate_attrs": {
+    "long_name": "mean rainfall rate",
+    "standard_name": "rainfall_rate",
+    "_FillValue": -999.0,
+    "valid_range": [
+     1.0,
+     100.0
+    ],
+    "units": "mm h-1",
+    "coordinates": "accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image",
+    "grid_mapping": "goes_imager_projection",
+    "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where rain"
+   },
+   "minimum_rainfall_rate_attrs": {
+    "long_name": "minimum rainfall rate",
+    "standard_name": "rainfall_rate",
+    "_FillValue": -999.0,
+    "valid_range": [
+     1.0,
+     100.0
+    ],
+    "units": "mm h-1",
+    "coordinates": "accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image",
+    "grid_mapping": "goes_imager_projection",
+    "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+   },
+   "spatial_resolution_global": "2km at nadir"
+  },
+  "fill-999": {
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610300211_e20251610309520_c20251610310000.nc",
+   "sensing": "2025-06-10T03:00:21+00:00",
+   "total_rain_volume_value": -999.0,
+   "total_rain_volume_attrs": {
+    "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+    "_FillValue": -999.0,
+    "units": "mm h-1",
+    "coordinates": "accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image",
+    "grid_mapping": "goes_imager_projection",
+    "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+   },
+   "accounted_rainfall_rate_attrs": {
+    "long_name": "threshold rainfall rate for including pixel in image statistics",
+    "standard_name": "rainfall_rate",
+    "units": "mm h-1",
+    "bounds": "accounted_rainfall_rate_bounds"
+   },
+   "accounted_rainfall_rate_value": 1.0,
+   "accounted_rainfall_rate_bounds": [
+    1.0,
+    100.0
+   ],
+   "mean_rainfall_rate_attrs": {
+    "long_name": "mean rainfall rate",
+    "standard_name": "rainfall_rate",
+    "_FillValue": -999.0,
+    "valid_range": [
+     1.0,
+     100.0
+    ],
+    "units": "mm h-1",
+    "coordinates": "accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image",
+    "grid_mapping": "goes_imager_projection",
+    "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where rain"
+   },
+   "minimum_rainfall_rate_attrs": {
+    "long_name": "minimum rainfall rate",
+    "standard_name": "rainfall_rate",
+    "_FillValue": -999.0,
+    "valid_range": [
+     1.0,
+     100.0
+    ],
+    "units": "mm h-1",
+    "coordinates": "accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image",
+    "grid_mapping": "goes_imager_projection",
+    "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+   },
+   "spatial_resolution_global": "2.0km at nadir"
+  },
+  "nan": {
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910300205_e20261910309516_c20261910309587.nc",
+   "sensing": "2026-07-10T03:00:20+00:00",
+   "total_rain_volume_value": null,
+   "total_rain_volume_attrs": {
+    "_FillValue": -999.0,
+    "long_name": "sum of rainfall rate for good quality pixels where it is raining (i.e., where rainfall_rate is > 1 mm h-1)",
+    "units": "mm h-1",
+    "coordinates": "accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image",
+    "grid_mapping": "goes_imager_projection",
+    "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+   },
+   "accounted_rainfall_rate_attrs": {
+    "long_name": "threshold rainfall rate for including pixel in image statistics",
+    "standard_name": "rainfall_rate",
+    "units": "mm h-1",
+    "bounds": "accounted_rainfall_rate_bounds"
+   },
+   "accounted_rainfall_rate_value": 1.0,
+   "accounted_rainfall_rate_bounds": [
+    1.0,
+    100.0
+   ],
+   "mean_rainfall_rate_attrs": {
+    "_FillValue": -999.0,
+    "valid_range": [
+     1.0,
+     100.0
+    ],
+    "long_name": "mean rainfall rate",
+    "standard_name": "rainfall_rate",
+    "units": "mm h-1",
+    "coordinates": "accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image",
+    "grid_mapping": "goes_imager_projection",
+    "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: mean (interval: 0.000056 rad comment: good quality pixels only) where rain"
+   },
+   "minimum_rainfall_rate_attrs": {
+    "_FillValue": -999.0,
+    "valid_range": [
+     1.0,
+     100.0
+    ],
+    "long_name": "minimum rainfall rate",
+    "standard_name": "rainfall_rate",
+    "units": "mm h-1",
+    "coordinates": "accounted_rainfall_rate latitude quantitative_local_zenith_angle solar_zenith_angle t y_image x_image",
+    "grid_mapping": "goes_imager_projection",
+    "cell_methods": "accounted_rainfall_rate: sum latitude: sum quantitative_local_zenith_angle: sum solar_zenith_angle: sum t: sum area: minimum (interval: 0.000056 rad comment: good quality pixels only) where rain"
+   },
+   "spatial_resolution_global": "2.0km at nadir"
+  }
+ },
+ "unit_trap": [
+  {
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150000194_e20250150009502_c20250150009588.nc",
+   "sensing": "2025-01-15T00:00:19+00:00",
+   "stored_total_rain_volume": 2561486.0,
+   "recomputed_sum_rates_DQF0_DN>=656": 2561501.2002876224,
+   "rel_diff_stored_vs_recomputed": 5.9341325394236936e-06,
+   "n_rain_pixels": 267333,
+   "mean_rate_mm_h": 9.581687260037565,
+   "pixel_area_km2_rain_weighted_mean": 7.470998421679779,
+   "pixel_area_km2_min_max_rain": [
+    4.034761885300001,
+    14.171472163794117
+   ],
+   "pixel_area_km2_median_rain": 7.98888442118633,
+   "area_integrated_mm_km2_h": 19136971.424479686,
+   "area_integrated_nominal4km2_mm_km2_h": 10246004.80115049,
+   "ratio_integrated_to_stored": 7.4710427558377,
+   "ratio_nominal4_to_stored": 4.0000237366710145,
+   "true_volume_m3_h": 19136971424.479687,
+   "stored_read_as_m3_h_overstatement_factor_vs_nominal": 4000.0237366710144,
+   "validation": {
+    "north_edge_centre_lat_computed": 80.71097437462709,
+    "file_northbound_lat": 81.32820129394531,
+    "equator_east_edge_lon_computed": -8.789025625421981,
+    "file_eastbound_lon": -8.200499534606934,
+    "lon0": -89.5,
+    "step_rad": 5.5999997838408543e-05
+   }
+  },
+  {
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250741200209_e20250741209517_c20250741210010.nc",
+   "sensing": "2025-03-15T12:00:20+00:00",
+   "stored_total_rain_volume": 2503091.0,
+   "recomputed_sum_rates_DQF0_DN>=656": 2503026.4333759444,
+   "rel_diff_stored_vs_recomputed": 2.5795422371362115e-05,
+   "n_rain_pixels": 304929,
+   "mean_rate_mm_h": 8.208554887780252,
+   "pixel_area_km2_rain_weighted_mean": 5.889169348230607,
+   "pixel_area_km2_min_max_rain": [
+    4.016085913769773,
+    14.19871833222723
+   ],
+   "pixel_area_km2_median_rain": 5.639123974483343,
+   "area_integrated_mm_km2_h": 14740746.549248591,
+   "area_integrated_nominal4km2_mm_km2_h": 10012105.733503778,
+   "ratio_integrated_to_stored": 5.889017438538428,
+   "ratio_nominal4_to_stored": 3.999896820972061,
+   "true_volume_m3_h": 14740746549.24859,
+   "stored_read_as_m3_h_overstatement_factor_vs_nominal": 3999.8968209720615,
+   "validation": {
+    "north_edge_centre_lat_computed": 80.71097437462709,
+    "file_northbound_lat": 81.32820129394531,
+    "equator_east_edge_lon_computed": -8.789025625421981,
+    "file_eastbound_lon": -8.200499534606934,
+    "lon0": -89.5,
+    "step_rad": 5.5999997838408543e-05
+   }
+  },
+  {
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251351830211_e20251351839519_c20251351839594.nc",
+   "sensing": "2025-05-15T18:30:21+00:00",
+   "stored_total_rain_volume": 2754578.25,
+   "recomputed_sum_rates_DQF0_DN>=656": 2754626.8416630086,
+   "rel_diff_stored_vs_recomputed": 1.76400165255125e-05,
+   "n_rain_pixels": 416078,
+   "mean_rate_mm_h": 6.620457802774981,
+   "pixel_area_km2_rain_weighted_mean": 5.347543979052133,
+   "pixel_area_km2_min_max_rain": [
+    4.0167953164667045,
+    14.198084158136044
+   ],
+   "pixel_area_km2_median_rain": 4.771039415654741,
+   "area_integrated_mm_km2_h": 14730488.181670414,
+   "area_integrated_nominal4km2_mm_km2_h": 11018507.366652034,
+   "ratio_integrated_to_stored": 5.34763831148032,
+   "ratio_nominal4_to_stored": 4.000070561310805,
+   "true_volume_m3_h": 14730488181.670414,
+   "stored_read_as_m3_h_overstatement_factor_vs_nominal": 4000.070561310805,
+   "validation": {
+    "north_edge_centre_lat_computed": 80.71097437462709,
+    "file_northbound_lat": 81.32820129394531,
+    "equator_east_edge_lon_computed": 5.710974374626984,
+    "file_eastbound_lon": 6.299499988555908,
+    "lon0": -75.0,
+    "step_rad": 5.5999997838408543e-05
+   }
+  }
+ ],
+ "synthetic_demo": {
+  "synthetic_n": 18,
+  "pandas_raw_-999_as_number": {
+   "sum": 11994006.0,
+   "mean": 999500.5,
+   "count": 12
+  },
+  "pandas_xarray_masked_-999_to_NaN": {
+   "sum": 12000000.0,
+   "mean": 2000000.0,
+   "count": 6
+  },
+  "numpy_raw": {
+   "sum": NaN,
+   "mean": NaN
+  },
+  "numpy_masked": {
+   "sum": 12000000.0,
+   "mean": 2000000.0
+  },
+  "numpy_no_skipna_masked": {
+   "sum": NaN,
+   "mean": NaN
+  },
+  "xarray_raw_skipna_default": {
+   "sum": 11994006.0,
+   "mean": 999500.5
+  },
+  "xarray_masked_skipna_default": {
+   "sum": 12000000.0,
+   "mean": 2000000.0
+  },
+  "xarray_masked_skipna_false": {
+   "sum": NaN,
+   "mean": NaN
+  },
+  "numeric_only_truth": {
+   "sum": 12000000.0,
+   "mean": 2000000.0
+  },
+  "fill_effect_raw_sum_offset": -5994.0,
+  "fill_effect_note": "pandas sum/mean skip NaN by default, so NaN era drops out silently; -999 enters arithmetic when unmasked."
+ },
+ "real_local_series": {
+  "n_total_local672": 672,
+  "class_counts": {
+   "numeric": {
+    "n": 144,
+    "first": "2025-01-15T00:00:19+00:00",
+    "last": "2025-05-15T18:30:21+00:00"
+   },
+   "fill-999": {
+    "n": 416,
+    "first": "2025-06-10T03:00:21+00:00",
+    "last": "2026-06-15T18:30:22+00:00"
+   },
+   "nan": {
+    "n": 112,
+    "first": "2026-07-10T03:00:20+00:00",
+    "last": "2026-10-15T18:30:20+00:00"
+   }
+  },
+  "pct_by_cache_count": {
+   "numeric": 0.21428571428571427,
+   "fill-999": 0.6190476190476191,
+   "nan": 0.16666666666666666
+  },
+  "duration_weighted_pct_2025-01-01_to_2026-10-15_at_10min": {
+   "numeric_to_DO15": 0.21551280415177812,
+   "fill-999": 0.6338895269695423,
+   "nan_after_flip": 0.1505976688786796
+  },
+  "by_year_class": {
+   "2025:fill-999": 224,
+   "2025:numeric": 144,
+   "2026:fill-999": 192,
+   "2026:nan": 112
+  },
+  "naive_raw_pandas_sum_mean_count": {
+   "sum": 413199490.375,
+   "mean": 737856.2328125,
+   "count": 560
+  },
+  "naive_masked_pandas_sum_mean_count": {
+   "sum": 413615074.375,
+   "mean": 2872326.9053819445,
+   "count": 144
+  },
+  "numeric_only_mean": 2872326.9053819445,
+  "calendar2025_cache": {
+   "n": 368,
+   "classes": {
+    "numeric": 144,
+    "fill-999": 224
+   },
+   "raw_pandas_mean_incl_-999": 1123345.9194972827,
+   "numeric_only_mean": 2872326.9053819445
+  }
+ },
+ "xarray_decode_check": {
+  "numeric": {
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20250150000194_e20250150009502_c20250150009588.nc",
+   "xarray_decode_cf_True": 2561486.0,
+   "xarray_decode_cf_False_raw": 2561486.0
+  },
+  "fill-999": {
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20251610300211_e20251610309520_c20251610310000.nc",
+   "xarray_decode_cf_True": null,
+   "xarray_decode_cf_False_raw": -999.0
+  },
+  "nan": {
+   "file": "OR_ABI-L2-RRQPEF-M6_G19_s20261910300205_e20261910309516_c20261910309587.nc",
+   "xarray_decode_cf_True": null,
+   "xarray_decode_cf_False_raw": null
+  }
+ }
+}

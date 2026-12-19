@@ -1,0 +1,123 @@
+{
+ "queries": {
+  "grepapp:fire_temperature_outlier_pixel_count": {
+   "url": "https://grep.app/api/search?q=fire_temperature_outlier_pixel_count",
+   "status": 429,
+   "parse_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "body_head": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-4wdtffzm><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000\"><link rel=\"icon\" href=\"data:,\"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-ijmsm3te]{flex-direction:column;justify-content:center;align-items:center;display:flex}.spinner-circle[data-astro-cid-ijmsm3te]{transform-origin:50%;animation:1s step-start infinite spinner-circle-animate}r"
+  },
+  "grepapp:fire_area_outlier_pixel_count": {
+   "url": "https://grep.app/api/search?q=fire_area_outlier_pixel_count",
+   "status": 429,
+   "parse_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "body_head": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-4wdtffzm><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000\"><link rel=\"icon\" href=\"data:,\"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-ijmsm3te]{flex-direction:column;justify-content:center;align-items:center;display:flex}.spinner-circle[data-astro-cid-ijmsm3te]{transform-origin:50%;animation:1s step-start infinite spinner-circle-animate}r"
+  },
+  "grepapp:fire_radiative_power_outlier_pixel_count": {
+   "url": "https://grep.app/api/search?q=fire_radiative_power_outlier_pixel_count",
+   "status": 429,
+   "parse_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "body_head": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-4wdtffzm><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000\"><link rel=\"icon\" href=\"data:,\"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-ijmsm3te]{flex-direction:column;justify-content:center;align-items:center;display:flex}.spinner-circle[data-astro-cid-ijmsm3te]{transform-origin:50%;animation:1s step-start infinite spinner-circle-animate}r"
+  },
+  "grepapp_pat:fire_area_outlier_pixel_count>0": {
+   "url": "https://grep.app/api/search?q=fire_area_outlier_pixel_count%3E0",
+   "status": 429,
+   "parse_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "body_head": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-4wdtffzm><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000\"><link rel=\"icon\" href=\"data:,\"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-ijmsm3"
+  },
+  "grepapp_pat:outlier_pixel_count>0": {
+   "url": "https://grep.app/api/search?q=outlier_pixel_count%3E0",
+   "status": 429,
+   "parse_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "body_head": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-4wdtffzm><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000\"><link rel=\"icon\" href=\"data:,\"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-ijmsm3"
+  },
+  "grepapp_pat:outlierCounts": {
+   "url": "https://grep.app/api/search?q=outlierCounts",
+   "status": 429,
+   "parse_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "body_head": "<!DOCTYPE html><html lang=\"en\" data-astro-cid-4wdtffzm><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#000\"><link rel=\"icon\" href=\"data:,\"><title>Vercel Security Checkpoint</title><style>.spinner[data-astro-cid-ijmsm3"
+  },
+  "sourcegraph:fire_temperature_outlier_pixel_count": {
+   "url": "https://sourcegraph.com/.api/search/stream?q=context%3Aglobal+patternType%3Dliteral+fire_temperature_outlier_pixel_count&v=3&t=literal",
+   "status": 200,
+   "body_len": 5287,
+   "mentions": 6,
+   "body_head": "event: filters\ndata: [{\"value\":\"archived:yes\",\"label\":\"Include archived repos\",\"count\":31506,\"exhaustive\":false,\"kind\":\"utility\"},{\"value\":\"fork:yes\",\"label\":\"Include forked repos\",\"count\":282,\"exhaustive\":false,\"kind\":\"utility\"}]\n\nevent: progress\ndata: {\"done\":false,\"matchCount\":0,\"durationMs\":205,\"skipped\":[{\"reason\":\"repository-fork\",\"title\":\"282 forked\",\"message\":\"By default we exclude forked repositories. Include them with `fork:yes` in your query.\",\"severity\":\"info\",\"suggested\":{\"title\":\"include forked\",\"queryExpression\":\"fork:yes\"}},{\"reason\":\"excluded-archive\",\"title\":\"31k archived\",\"message\":\"By default we exclude archived repositories. Include them with `archived:yes` in your query.\",\"severity\":\"info\",\"suggested\":{\"title\":\"include archived\",\"queryExpression\":\"archived:yes\"}}],\"tr"
+  },
+  "githubapi:fire_temperature_outlier_pixel_count": {
+   "url": "https://api.github.com/search/code?q=fire_temperature_outlier_pixel_count",
+   "status": 401,
+   "body_head": "{\r\n  \"message\": \"Requires authentication\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}"
+  },
+  "githubapi:fire_area_outlier_pixel_count": {
+   "url": "https://api.github.com/search/code?q=fire_area_outlier_pixel_count",
+   "status": 401,
+   "body_head": "{\r\n  \"message\": \"Requires authentication\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}"
+  },
+  "githubapi:fire_radiative_power_outlier_pixel_count": {
+   "url": "https://api.github.com/search/code?q=fire_radiative_power_outlier_pixel_count",
+   "status": 401,
+   "body_head": "{\r\n  \"message\": \"Requires authentication\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}"
+  },
+  "satpy_yaml": {
+   "url": "https://raw.githubusercontent.com/pytroll/satpy/main/satpy/etc/readers/abi_l2_nc.yaml",
+   "status": 200,
+   "len": 24160,
+   "mentions_outlier": 0,
+   "mentions_fire": 4,
+   "exact_name_hits": {
+    "fire_temperature_outlier_pixel_count": 0,
+    "fire_area_outlier_pixel_count": 0,
+    "fire_radiative_power_outlier_pixel_count": 0
+   }
+  },
+  "earth_engine_catalog": {
+   "NOAA/GOES/16/ABI/L2/FDCF": {
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_16_ABI_L2_FDCF",
+    "status": 404,
+    "len": 2000,
+    "band_mentions_sample": null
+   },
+   "NOAA/GOES/16/ABI/L2/FDCC": {
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_16_ABI_L2_FDCC",
+    "status": 404,
+    "len": 2000,
+    "band_mentions_sample": null
+   },
+   "NOAA/GOES/18/ABI/L2/FDCF": {
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_18_ABI_L2_FDCF",
+    "status": 404,
+    "len": 2000,
+    "band_mentions_sample": null
+   },
+   "NOAA/GOES/19/ABI/L2/FDCF": {
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_19_ABI_L2_FDCF",
+    "status": 404,
+    "len": 2000,
+    "band_mentions_sample": null
+   },
+   "NOAA/GOES/17/ABI/L2/FDCF": {
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_GOES_17_ABI_L2_FDCF",
+    "status": 404,
+    "len": 2000,
+    "band_mentions_sample": null
+   }
+  },
+  "goes2go_repo_search": {
+   "status": 200,
+   "repos": [
+    [
+     "blaylockbk/goes2go",
+     "Download and process GOES-16 and GOES-17 data from NOAA's archive on AWS using Python."
+    ],
+    [
+     "conda-forge/goes2go-feedstock",
+     "A conda-smithy repository for goes2go."
+    ],
+    [
+     "sagemathinc/cse-goes2go",
+     null
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,534 @@
+PUG Vol5 v3.0 (2025-09-11) + Enterprise Fire ATBD v2.7 (2020-10-31), verbatim extracts
+Sources: artifacts/goes19-power-minimum-investigation/evidence/external-docs/
+
+PUG anchor /outlier counts, which are processed/ at lines: [2385]
+
+PUG anchor /Table 5\.20\.1-2/ at lines: [696, 22741, 22745]
+
+PUG anchor /5\.20\.3\s+Level 2\+ Semi-Static/ at lines: [352, 22844]
+
+PUG anchor /Fire_Parameters\.bin/ at lines: [22923]
+
+PUG anchor /fire_temperature_ou/ at lines: [23399]
+
+PUG anchor /valid_range\s+600\.0 1200\.0/ at lines: [23456, 23480, 23493]
+
+PUG anchor /valid_range\s+4000\.0 4000000\.0/ at lines: [23529, 23542, 23555]
+
+PUG anchor /valid_range\s+75 50000/ at lines: [23265]
+
+PUG anchor /valid_range\s+75\.0 50000\.0/ at lines: [23591, 23609, 23638]
+
+PUG anchor /outside the\s*$/ at lines: [22790]
+
+--- PUG sec4.6 generic outlier definition (pug-vol5-v3.txt lines 2382-2388) ---
+2382|different products. What specific data elements are used is expressed in description paragraph for each
+2383|product and the attribute cell_methods attached to the statistic data variables in the product metadata.
+2384|The ABI Level 2+ gridded products whose data quantities are continuous, and not categorical, or report at
+2385|multiple levels in the atmosphere, include outlier counts, which are processed pixels who values are outside
+2386|the valid measurement range.
+2387|The minimum, maximum, mean, and standard deviation values for mode 4 CONUS products are slightly
+2388|skewed because of the design used in extracting CONUS products from the Full Disk product.
+
+--- PUG Table 5.20.1-2 measurement ranges + footnotes (pug-vol5-v3.txt lines 22743-22800) ---
+22743|performance conditions identified therein except as noted.
+22744|
+22745|                          Table 5.20.1-2 Fire (HSC) Performance Requirements
+22746|
+22747|                                                Measurement                                      Mapping
+22748| Region       Range [1]          Accuracy [2]         Precision [2]        Performance           Accuracy
+22749|                                                                           Conditions [3] [4]
+22750| Full Disk,   (1) Fire 3.89 µm   (1) Fire 3.89 µm      (1) Fire 3.89 µm    LZA ≤ 65 degrees     1 km
+22751| CONUS        brightness         brightness            brightness          [5]
+22752|
+22753| &            temperature: 275   temperature: 2        temperature: 2
+22754| MESO         to 400 K           degrees K within      degrees K
+22755|              (2) Fire           dynamic range
+22756|              temperature: 600
+22757|
+22758|
+22759|
+22760|     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+22761|                                                 460            NON-Export Controlled Information
+22762|
+22763|Effective Date: September 11, 2025                                            416-R-PUG-L2 Plus-0349 Vol 5
+22764|Responsible Organization: GOES-R Program/Code 410                                              Version 3.0
+22765|
+22766|
+22767|              to 1,200 degrees
+22768|              K
+22769|              (3) Fire area:
+22770|              0.004 to 4 km2
+22771|              (4) Fire radiative
+22772|              power: 75 to
+22773|              50,000 MW
+22774|
+22775|[1] Requirements specify the measurement range for 3.89 µm brightness temperature, which is not included in the
+22776|product.
+22777|[2] Accuracy and precision requirements for fire area, temperature, and radiative power have not been specified.
+22778|Instead the performance conditions are specified in terms of the 3.89 µm brightness temperature.
+22779|[3] Conditions for good quality prescribed by the algorithm also include 10 ≤ SZA ≤ 180 degrees and sunglint angle
+22780|> 10 degrees constraints.
+22781|[4] Thick cloud conditions preclude satisfaction of the performance requirements.
+22782|[5] Conditions for good quality prescribed by the algorithm are for LZA ≤ 80 degrees.
+22783|
+22784|Metadata in the Fire (HSC) product provides statistical and other properties of the product images and
+22785|supports diagnosis of algorithm anomalies. Specific metadata includes:
+22786|    •    Start, midpoint, and end time of the product image observation period.
+22787|    •    Number of pixels with fire detected, but fire temperature, area and radiative power not reported.
+22788|    •    Number of pixels with fire temperature and area reported, but radiative power not reported.
+22789|    •    Number of pixels with fire temperature, area, and radiative power reported.
+22790|    •    Number of fire temperature, fire area, and fire radiative power pixels whose values are outside the
+22791|         required measurement range.
+22792|    •    Minimum, maximum, mean, and standard deviation of the values in the fire temperature, fire
+22793|         area, and fire radiative power product images.
+22794|
+22795|The fire pixel count statistics are calculated using good quality fire pixels where the fire mask for these
+22796|pixels indicate at least medium probability of fire. The fire temperature, fire area, and fire radiative power
+22797|minimum, maximum, mean and standard deviation statistics are calculated using good quality fire pixels
+22798|where the fire mask for these pixels indicate definite fire. The percentages of pixels assigned to each DQF
+22799|value are also included in the product.
+22800|The detailed description of the ISO series metadata for the Fire (HSC) product is located in the standalone
+
+--- PUG sec5.20.1 metadata paragraph (required measurement range; stats populations) (pug-vol5-v3.txt lines 22784-22800) ---
+22784|Metadata in the Fire (HSC) product provides statistical and other properties of the product images and
+22785|supports diagnosis of algorithm anomalies. Specific metadata includes:
+22786|    •    Start, midpoint, and end time of the product image observation period.
+22787|    •    Number of pixels with fire detected, but fire temperature, area and radiative power not reported.
+22788|    •    Number of pixels with fire temperature and area reported, but radiative power not reported.
+22789|    •    Number of pixels with fire temperature, area, and radiative power reported.
+22790|    •    Number of fire temperature, fire area, and fire radiative power pixels whose values are outside the
+22791|         required measurement range.
+22792|    •    Minimum, maximum, mean, and standard deviation of the values in the fire temperature, fire
+22793|         area, and fire radiative power product images.
+22794|
+22795|The fire pixel count statistics are calculated using good quality fire pixels where the fire mask for these
+22796|pixels indicate at least medium probability of fire. The fire temperature, fire area, and fire radiative power
+22797|minimum, maximum, mean and standard deviation statistics are calculated using good quality fire pixels
+22798|where the fire mask for these pixels indicate definite fire. The percentages of pixels assigned to each DQF
+22799|value are also included in the product.
+22800|The detailed description of the ISO series metadata for the Fire (HSC) product is located in the standalone
+
+--- PUG sec5.20.3 semi-static params (outlier limits named, values NOT given; Fire_Parameters.bin filenames) (pug-vol5-v3.txt lines 22844-22906) ---
+22844|5.20.3     Level 2+ Semi-Static Source Data
+22845|There are three categories of semi-static source data employed in the GOES-R ABI Land Fire (HSC)
+22846|ground processing algorithm:
+22847|    •    Algorithm-specific parameters
+22848|    •    Common library parameters
+22849|    •    Gridded parameters
+22850|
+22851|The algorithm-specific parameters represent parameters unique to the Fire/Hot Spot Characterization
+22852|algorithm. Some of these parameters may be tuned for the specific characteristics of the ABI instrument.
+22853|These parameters include:
+22854|    •    Initialization parameters.
+22855|    •    Qualification thresholds based on local zenith angle, solar zenith angle, solar glint, and input
+22856|         brightness temperatures.
+22857|    •    Parameters and thresholds associated with cloud tests, background statistics and contextual tests.
+22858|    •    Parameters and thresholds applied in atmospheric correction (e.g., atmospheric transmission,
+22859|         semi-transparent clouds and smoke, etc.) and post-correction tests.
+22860|    •    Look-up table for bands 7 and 14 transmittance and absorption, including total precipitable water
+22861|         and satellite zenith angle dependencies, used in the correction radiances for water vapor
+22862|         attenuation.
+22863|    •    Parameters for computation of fire area and temperature, and fire power including minimum valid
+22864|         pixel proportion and convergence threshold and maximum iterations.
+22865|    •    Additional test thresholds, false alarm thresholds, confidence test thresholds, and parameters
+22866|         applied in temporal filtering.
+22867|    •    Minimum/maximum valid range / outlier limits for fire temperature, area, and power.
+22868|
+22869|The common library parameters shared across multiple algorithms are used by the Fire/Hot Spot
+22870|Characterization algorithm. These parameters include:
+22871|
+22872|
+22873|
+22874|     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+22875|                                                 462            NON-Export Controlled Information
+22876|
+22877|Effective Date: September 11, 2025                                                  416-R-PUG-L2 Plus-0349 Vol 5
+22878|Responsible Organization: GOES-R Program/Code 410                                                    Version 3.0
+22879|
+22880|
+22881|    •    Physical constants used in brightness temperature computations.
+22882|    •    Scale factors to convert L1b input pixel radiance values from scaled integers to floating point
+22883|         values.
+22884|
+22885|The categories of gridded parameters used in the generation of the Fire (HSC) product are projection and
+22886|mapping, and earth surface classifications and characteristics. The specific types of gridded semi-static
+22887|source data in the categories used in the generation of the Fire (HSC) product are identified in Table
+22888|5.20.3 Gridded Semi-Static Source Data.
+22889|
+22890|                               Table 5.20.3       Gridded Semi-Static Source Data
+22891|Gridded Semi-       Gridded Semi-Static Data Type
+22892|Static Source
+22893|Data Category
+22894|Projection and      input_ABI_L2_slot_specific_semi_static_lat_lon_position_2km_data
+22895|Mapping             input_ABI_L2_semi_static_local_zenith_angle_data
+22896|                    input_ABI_L2_slot_specific_semi_static_NWP_grid_mapping_for_fixed_grid_data
+22897|Earth Surface       input_ABI_L2_slot_specific_semi_static_land_sea_mask_data
+22898|Classification      input_ABI_L2_slot_specific_semi_static_desert_mask_data
+22899|and                 input_ABI_L2_slot_specific_semi_static_ecosystem_mask_data
+22900|Characteristics     input_ABI_L2_slot_specific_semi_static_surface_type_mask_data
+22901|
+22902|Refer to Appendix D, Gridded Semi-Static Source Data, for a description of each of the individual types
+22903|of gridded semi-static source data used to generate this product.
+22904|
+22905|Semi-static source data files from the three categories above are contained in a single zip file. The filename
+22906|conventions for the ABI Level 2 semi-static source data files are located in Appendix A, Table A.3-1.
+
+--- PUG Table 5.20.6-2 Temp pixel valid_range/scale/offset (pug-vol5-v3.txt lines 23244-23268) ---
+23244|                                              and_mask_types_defini     shallow inland water, or moderate, continental, or deep ocean
+23245|                                              tion
+23246| Temp             short    y = see note [1]   long_name                 ABI L2+ Fire-Hot Spot Characterization: Fire Temperature        string
+23247|                           x = see note [1]   standard_name             fire_temperature                                                string
+23248|                                              _Unsigned                 TRUE                                                            string
+23249|                                              _FillValue                65535                                                           short
+23250|                                              valid_range               0 65530                                                         short
+23251|                                              scale_factor              0.05493667                                                      float
+23252|                                              add_offset                400                                                             float
+23253|                                              units                     K                                                               string
+23254|                                              resolution                y: 0.000056 rad x: 0.000056 rad                                 string
+23255|                                              coordinates               sunglint_angle local_zenith_angle solar_zenith_angle t y x      string
+23256|                                              grid_mapping              goes_imager_projection                                          string
+23257|                                              cell_measures             area: Area                                                      string
+23258|                                              cell_methods              sunglint_angle: point (no pixel produced) local_zenith_angle:   string
+23259|                                                                        point (good quality pixel produced) solar_zenith_angle: point
+23260|                                                                        (good quality pixel produced) t: point
+23261|                                              ancillary_variables       DQF                                                             string
+23262| Power            float    y = see note [1]   long_name                 ABI L2+ Fire-Hot Spot Characterization: Fire Radiative Power    string
+23263|                           x = see note [1]   standard_name             fire_radiative_power                                            string
+23264|                                              _FillValue                -9.0                                                            float
+23265|                                              valid_range               75 50000                                                        float
+23266|                                              units                     MW                                                              string
+23267|                                              resolution                y: 0.000056 rad x: 0.000056 rad                                 string
+23268|
+
+--- PUG Table 5.20.6-2 Power pixel valid_range (pug-vol5-v3.txt lines 23260-23284) ---
+23260|                                                                        (good quality pixel produced) t: point
+23261|                                              ancillary_variables       DQF                                                             string
+23262| Power            float    y = see note [1]   long_name                 ABI L2+ Fire-Hot Spot Characterization: Fire Radiative Power    string
+23263|                           x = see note [1]   standard_name             fire_radiative_power                                            string
+23264|                                              _FillValue                -9.0                                                            float
+23265|                                              valid_range               75 50000                                                        float
+23266|                                              units                     MW                                                              string
+23267|                                              resolution                y: 0.000056 rad x: 0.000056 rad                                 string
+23268|
+23269|
+23270|
+23271|                     Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+23272|                                                                 470                                  NON-Export Controlled Information
+23273|
+23274|Effective Date: September 11, 2025                                  416-R-PUG-L2 Plus-0349 Vol 5
+23275|Responsible Organization: GOES-R Program/Code 410                                    Version 3.0
+23276|
+23277|
+23278|        Name       Type          Shape                Name                                            Value                              Type
+23279|                                              coordinates              sunglint_angle local_zenith_angle solar_zenith_angle t y x       string
+23280|                                              grid_mapping             goes_imager_projection                                           string
+23281|                                              cell_measures            area: Area                                                       string
+23282|                                              cell_methods             sunglint_angle: point (no pixel produced) local_zenith_angle:    string
+23283|                                                                       point (good quality pixel produced) solar_zenith_angle: point
+23284|                                                                       (good quality pixel produced) t: point
+
+--- PUG Table 5.20.6-2 Area pixel valid_range/scale/offset (pug-vol5-v3.txt lines 23284-23308) ---
+23284|                                                                       (good quality pixel produced) t: point
+23285|                                              ancillary_variables      DQF                                                              string
+23286| Area             short    y = see note [1]   long_name                ABI L2+ Fire-Hot Spot Characterization: Fire Area                string
+23287|                           x = see note [1]   standard_name            fire_area                                                        string
+23288|                                              _Unsigned                TRUE                                                             string
+23289|                                              _FillValue               65535                                                            short
+23290|                                              valid_range              0 65530                                                          short
+23291|                                              scale_factor             60.98                                                            float
+23292|                                              add_offset               4000.0                                                           float
+23293|                                              units                    m2                                                               string
+23294|                                              coordinates              sunglint_angle local_zenith_angle solar_zenith_angle t y x       string
+23295|                                              grid_mapping             goes_imager_projection                                           string
+23296|                                              cell_methods             sunglint_angle: point (no pixel produced) local_zenith_angle:    string
+23297|                                                                       point (good quality pixel produced) solar_zenith_angle: point
+23298|                                                                       (good quality pixel produced) t: point
+23299| DQF              byte     y = see note [1]   long_name                ABI L2+ Fire – Hot Spot Characterization data quality flags      string
+23300|                           x = see note [1]   standard_name            status_flag                                                      string
+23301|                                              _Unsigned                TRUE                                                             string
+23302|                                              _FillValue               255                                                              byte
+23303|                                              valid_range              05                                                               byte
+23304|                                              units                    1                                                                string
+23305|                                              coordinates              sunglint_angle local_zenith_angle solar_zenith_angle t y x       string
+23306|                                              grid_mapping             goes_imager_projection                                           string
+23307|                                              cell_methods             sunglint_angle: point (no retrieval) local_zenith_angle: point   string
+23308|                                                                       solar_zenith_angle: point t: point area: point
+
+--- PUG Table 5.20.6-2 temp outlier var (long_name/cell_methods) (pug-vol5-v3.txt lines 23397-23421) ---
+23397|                                                                              adjacent region has sufficient non-fire, clear pixels only) where
+23398|                                                                              fire over land
+23399| fire_temperature_ou    int         n/a                long_name              number of pixels with fire temperature reported whose value is      string
+23400| tlier_pixel_count                                                            outside valid measurement range
+23401|                                                       _FillValue             -1                                                                  int
+23402|                                                       units                  count                                                               string
+23403|                                                       coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+23404|                                                                              x_image
+23405|                                                       grid_mapping           goes_imager_projection                                              string
+23406|                                                       cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+23407|                                                                              solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad
+23408|                                                                              comment: good quality fire pixels with fire mask values of
+23409|                                                                              good_fire_pixel or temporally_filtered_good_fire_pixel whose
+23410|                                                                              values are outside valid measurement range only) where fire over
+23411|                                                                              land
+23412| fire_area_outlier_pi   int         n/a                long_name              number of pixels with fire area reported whose value is outside     string
+23413| xel_count                                                                    valid measurement range
+23414|                                                       _FillValue             -1                                                                  int
+23415|
+23416|
+23417|
+23418|                              Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+23419|                                                                          473                                  NON-Export Controlled Information
+23420|
+23421|Effective Date: September 11, 2025                                       416-R-PUG-L2 Plus-0349 Vol 5
+
+--- PUG Table 5.20.6-2 area outlier var (pug-vol5-v3.txt lines 23410-23434) ---
+23410|                                                                              values are outside valid measurement range only) where fire over
+23411|                                                                              land
+23412| fire_area_outlier_pi   int         n/a                long_name              number of pixels with fire area reported whose value is outside     string
+23413| xel_count                                                                    valid measurement range
+23414|                                                       _FillValue             -1                                                                  int
+23415|
+23416|
+23417|
+23418|                              Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+23419|                                                                          473                                  NON-Export Controlled Information
+23420|
+23421|Effective Date: September 11, 2025                                       416-R-PUG-L2 Plus-0349 Vol 5
+23422|Responsible Organization: GOES-R Program/Code 410                                         Version 3.0
+23423|
+23424|
+23425|       Name             Type             Shape                Name                                          Value                                  Type
+23426|                                                      units                  count                                                                string
+23427|                                                      coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image       string
+23428|                                                                             x_image
+23429|                                                      grid_mapping           goes_imager_projection                                               string
+23430|                                                      cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum      string
+23431|                                                                             solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad
+23432|                                                                             comment: good quality fire pixels with fire mask values of
+23433|                                                                             good_fire_pixel or temporally_filtered_good_fire_pixel whose
+23434|                                                                             values are outside valid measurement range only) where fire over
+
+--- PUG Table 5.20.6-2 temp summary valid_range (pug-vol5-v3.txt lines 23454-23478) ---
+23454| erature                                              standard_name          fire_temperature                                                     string
+23455|                                                      _FillValue             -999.0                                                               float
+23456|                                                      valid_range            600.0 1200.0                                                         float
+23457|                                                      units                  K                                                                    string
+23458|                                                      coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image       string
+23459|                                                                             x_image
+23460|                                                      grid_mapping           goes_imager_projection                                               string
+23461|                                                      cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum      string
+23462|                                                                             solar_zenith_angle: sum t: sum area: minimum (interval:
+23463|                                                                             0.000056 rad comment: good quality fire pixels with fire mask
+23464|
+23465|
+23466|
+23467|                             Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+23468|                                                                         474                                  NON-Export Controlled Information
+23469|
+23470|Effective Date: September 11, 2025                                    416-R-PUG-L2 Plus-0349 Vol 5
+23471|Responsible Organization: GOES-R Program/Code 410                                      Version 3.0
+23472|
+23473|
+23474|       Name             Type          Shape               Name                                          Value                                 Type
+23475|                                                                          values of good_fire_pixel or temporally_filtered_good_fire_pixel
+23476|                                                                          only) where fire over land
+23477| maximum_fire_tem      float    n/a                long_name              maximum fire temperature                                           string
+23478| perature                                          standard_name          fire_temperature                                                   string
+
+--- PUG Table 5.20.6-2 area summary valid_range (pug-vol5-v3.txt lines 23527-23551) ---
+23527|                                                 standard_name          fire_area                                                          string
+23528|                                                 _FillValue             -999.0                                                             float
+23529|                                                 valid_range            4000.0 4000000.0                                                   float
+23530|                                                 units                  m2                                                                 string
+23531|                                                 coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+23532|                                                                        x_image
+23533|                                                 grid_mapping           goes_imager_projection                                             string
+23534|                                                 cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+23535|                                                                        solar_zenith_angle: sum t: sum area: minimum (interval:
+23536|                                                                        0.000056 rad comment: good quality fire pixels with fire mask
+23537|                                                                        values of good_fire_pixel or temporally_filtered_good_fire_pixel
+23538|                                                                        only) where fire over land
+23539| maximum_fire_area   float    n/a                long_name              maximum fire area                                                  string
+23540|                                                 standard_name          fire_area                                                          string
+23541|                                                 _FillValue             -999.0                                                             float
+23542|                                                 valid_range            4000.0 4000000.0                                                   float
+23543|                                                 units                  m2                                                                 string
+23544|                                                 coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image     string
+23545|                                                                        x_image
+23546|                                                 grid_mapping           goes_imager_projection                                             string
+23547|                                                 cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum    string
+23548|                                                                        solar_zenith_angle: sum t: sum area: maximum (interval:
+23549|                                                                        0.000056 rad comment: good quality fire pixels with fire mask
+23550|                                                                        values of good_fire_pixel or temporally_filtered_good_fire_pixel
+23551|                                                                        only) where fire over land
+
+--- PUG Table 5.20.6-2 power summary valid_range (pug-vol5-v3.txt lines 23589-23613) ---
+23589| tive_power                                        standard_name          fire_radiative_power                                                string
+23590|                                                   _FillValue             -999.0                                                              float
+23591|                                                   valid_range            75.0 50000.0                                                        float
+23592|                                                   units                  MW                                                                  string
+23593|                                                   coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image      string
+23594|                                                                          x_image
+23595|                                                   grid_mapping           goes_imager_projection                                              string
+23596|                                                   cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum     string
+23597|                                                                          solar_zenith_angle: sum t: sum area: minimum (interval:
+23598|                                                                          0.000056 rad comment: good quality fire pixels with fire mask
+23599|                                                                          values of good_fire_pixel, high_probability_fire_pixel,
+23600|                                                                          medium_probability_fire_pixel,
+23601|                                                                          temporally_filtered_good_fire_pixel,
+23602|                                                                          temporally_filtered_high_probability_fire_pixel, or
+23603|                                                                          temporally_filtered_medium_probability_fire_pixel where
+23604|                                                                          adjacent region has sufficient non-fire, clear pixels only) where
+23605|                                                                          fire over land
+23606| maximum_fire_radi     float    n/a                long_name              maximum fire radiative power                                        string
+23607| ative_power                                       standard_name          fire_radiative_power                                                string
+23608|                                                   _FillValue             -999.0                                                              float
+23609|                                                   valid_range            75.0 50000.0                                                        float
+23610|                                                   units                  MW                                                                  string
+23611|
+23612|
+23613|
+
+--- PUG sec4.7 clipping to valid range (pug-vol5-v3.txt lines 2392-2416) ---
+2392|unsigned 16 bit integers whose values are the result of a scaling operation. The conventions used to specify
+2393|the scaling information, specifically the data variable attributes scale_factor and add_offset, conform to the
+2394|netCDF User’s Guide (NUG) recommendations defined in the main volume of the PUG. In the event, the
+2395|algorithm generates a data value less or greater than the valid range, the scaled value is assigned to be the
+2396|minimum or maximum value in the valid range, respectively.
+2397|Level 2+ gridded product data, specifically the one or more gridded environmental physical quantities, and
+2398|the data quality flags are losslessly compressed using a built-in netCDF API compression feature.
+2399|Applications that make use of these Level 2+ product files, which make use of the netCDF API, do not
+2400|have to do anything special to read the compressed data.
+2401|
+2402|
+2403|
+2404|
+2405|      Check the GeoXO Portal at https://camportal.ndc.nasa.gov to verify correct version prior to use.
+2406|                                                   33            NON-Export Controlled Information
+2407|
+2408|Effective Date: September 11, 2025                                         416-R-PUG-L2 Plus-0349 Vol 5
+2409|Responsible Organization: GOES-R Program/Code 410                                           Version 3.0
+2410|
+2411|
+2412|5.0 LEVEL 2+ PRODUCT AND DATA DESCRIPTIONS
+2413|This section of the document describes and defines the detailed content and format of the GOES-R Level
+2414|2+ product files.
+2415|The Level 2+ products include a metadata field identifying the percentage of product data lost due to
+2416|uncorrectable Level 0 data errors. For mode 4 CONUS metadata fields are slightly skewed because of the
+
+--- PUG Table 5.20.6-2 power outlier var (long_name/cell_methods) (pug-vol5-v3.txt lines 23434-23460) ---
+23434|                                                                             values are outside valid measurement range only) where fire over
+23435|                                                                             land
+23436| fire_radiative_powe   int         n/a                long_name              number of pixels with fire radiative power reported whose value      string
+23437| r_outlier_pixel_cou                                                         is outside valid measurement range
+23438| nt                                                   _FillValue             -1                                                                   int
+23439|                                                      units                  count                                                                string
+23440|                                                      coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image       string
+23441|                                                                             x_image
+23442|                                                      grid_mapping           goes_imager_projection                                               string
+23443|                                                      cell_methods           sunglint_angle: sum (no pixel produced) local_zenith_angle: sum      string
+23444|                                                                             solar_zenith_angle: sum t: sum area: sum (interval: 0.000056 rad
+23445|                                                                             comment: good quality fire pixels with fire mask values of
+23446|                                                                             good_fire_pixel, high_probability_fire_pixel,
+23447|                                                                             medium_probability_fire_pixel,
+23448|                                                                             temporally_filtered_good_fire_pixel,
+23449|                                                                             temporally_filtered_high_probability_fire_pixel, or
+23450|                                                                             temporally_filtered_medium_probability_fire_pixel where
+23451|                                                                             adjacent region has sufficient non-fire, clear pixels whose values
+23452|                                                                             are outside valid measurement range only) where fire over land
+23453| minimum_fire_temp     float       n/a                long_name              minimum fire temperature                                             string
+23454| erature                                              standard_name          fire_temperature                                                     string
+23455|                                                      _FillValue             -999.0                                                               float
+23456|                                                      valid_range            600.0 1200.0                                                         float
+23457|                                                      units                  K                                                                    string
+23458|                                                      coordinates            sunglint_angle local_zenith_angle solar_zenith_angle t y_image       string
+23459|                                                                             x_image
+23460|                                                      grid_mapping           goes_imager_projection                                               string
+
+--- PUG sec4.7 clip rule (anchor2) (pug-vol5-v3.txt lines 2392-2399) ---
+2392|unsigned 16 bit integers whose values are the result of a scaling operation. The conventions used to specify
+2393|the scaling information, specifically the data variable attributes scale_factor and add_offset, conform to the
+2394|netCDF User’s Guide (NUG) recommendations defined in the main volume of the PUG. In the event, the
+2395|algorithm generates a data value less or greater than the valid range, the scaled value is assigned to be the
+2396|minimum or maximum value in the valid range, respectively.
+2397|Level 2+ gridded product data, specifically the one or more gridded environmental physical quantities, and
+2398|the data quality flags are losslessly compressed using a built-in netCDF API compression feature.
+2399|Applications that make use of these Level 2+ product files, which make use of the netCDF API, do not
+
+=== ATBD Enterprise Fire v2.7 ===
+ATBD /outlier/ lines: []
+ATBD /valid_range/ lines: []
+ATBD /75 MW/ lines: []
+ATBD /50000/ lines: []
+ATBD /200000/ lines: []
+ATBD /square kilometers/ lines: [1945, 1954]
+ATBD /returned in square kilometers/ lines: [1954]
+ATBD /greater than 4 km/ lines: [1989]
+ATBD /between the minimum allowable fire temperature/ lines: [1973]
+ATBD /600 K . 1400 K/ lines: [1874]
+ATBD /proportion of pixel on fire/ lines: [1106, 1821, 2043]
+
+--- ATBD 3.4.2.10 area returned in km2 (atbd-enterprise-fire-v2.7.txt lines 1944-1962) ---
+1944|
+1945|If the prior tests have been passed, the area of the pixel in square kilometers is calculated. In
+1946|principle the area of the pixel is calculated by finding the lengths of the sides of the pixel using the
+1947|great circle equation and treating it as a rectangle by finding the average length of the vertical and
+1948|horizontal sides. However, the great circle distance algorithm used by the framework, which is
+1949|the arccosine formulation of the great circle distance equation and is used by the fires algorithm,
+1950|can cause an incorrect distance to be determined for small distances due to the precision of the
+1951|central angle (which is stored in a single precision variable). To counteract this, the code makes
+1952|the box 4x4 by adjusting the corners +/-2 from the given pixel line and element. After the great
+1953|circle distances are calculated, they are divided by 4 prior to averaging the two sets of legs to find
+1954|the area. The area is returned in square kilometers. To create the box the line and element of the
+1955|pixel is used as the center of a 4x4 box, the corners calculated by adding and subtracting 2. Those
+1956|latitudes and longitudes are then used with the great circle equation to calculate distances in meters,
+1957|
+1958|
+1959|
+1960|                                                   35
+1961|
+1962|which are then averaged between the top and bottom and the left and right to create a rectangle
+
+--- ATBD 3.4.2.11 area >4km2 test / -9 init (atbd-enterprise-fire-v2.7.txt lines 1988-2002) ---
+1988|
+1989|After the “last chance” fire tests, the pixel area is tested to as to whether it is greater than 4 km2.
+1990|This test is also applied to possible fire pixels that did not go through the “last chance” tests, having
+1991|jumped here from Section 3.4.2.4. If pixels have jumped here from Section 3.4.2.4, their
+1992|associated pixel area is still the initialization value, -9. If the pixel area is less than 4 km2, it is
+1993|recalculated using the procedure outlined in 3.4.2.10 and tested to see if it is less than 0. If it is
+1994|less than zero, the fire mask code is set to 188 and the algorithm cycles to the next pixel. If it is
+1995|greater than or equal to zero, the algorithm proceeds. This allows the algorithm to assign pixel
+1996|area to all fire pixels proceeding to the end of Part I. Pixel area is calculated using Heron’s Formula
+1997|for the area of a parallelogram.
+1998|
+1999|3.4.2.12        Sub-pixel characterization: FRP
+2000|The algorithm computes fire radiative power (FRP) using Equation 3.4 for all non-saturated, non-
+2001|cloudy, non-low possibility potential fire pixels that have a Number_Passes_Bkg_Statistics (Table
+2002|3.6) of 10 or fewer. Put another way, if the fire has Fire Mask codes 11, 12, or 15, it has no
+
+--- ATBD 3.4.2.11 last-chance size=0, temp 350-400K negated (atbd-enterprise-fire-v2.7.txt lines 1971-1983) ---
+1971|temperature solution. If the following “last chance” test is true, the pixel is considered a possible
+1972|fire pixel and is assigned a subpixel size of zero. If the pixel passes this test but the fire temperature
+1973|is between the minimum allowable fire temperature (400 K) and the hottest surface temperature
+1974|(350 K) it may be a smoldering fire and the fire temperature is negated and size set to zero. If the
+1975|fire temperature does not fall in that range it is set to -999.
+1976|
+1977|        •    T3.9 - Tb3.9 ≥ Std. Dev. (Tb3.9) test AND T11.2 - Tb11.2 ≥ -20 K
+1978|                                 OR
+1979|            [ Refl – Reflb ≥ Std. Dev. (Reflb) max value test
+1980|                                  AND
+1981|            pass along scan-line radiance test]
+1982|                 If above test is TRUE:
+1983|                 Set subpixel fire size to zero.
+
+--- ATBD FRPMIR 600-1400K approximation validity (not an outlier range) (atbd-enterprise-fire-v2.7.txt lines 1870-1878) ---
+1870|                             L f, MIR = ε B(λ, T ) ≈ ε a T 4                   (3.3)
+1871|
+1872|However, spectral radiance can be approximated by an aTx relationship for only a limited range of
+1873|temperatures and wavelengths before the a and x approximations breakdown. For wavelengths
+1874|near 4 μm and for temperatures in the 600 K – 1400 K range, the constant a takes the value of 3.0
+1875|x 10-9 [Wm-2sr-1μm-1K-4] (note that this value is instrument specific and that it utilizes radiances in
+1876|wavelength units rather than the more common wavenumber units) and the x term is to the power
+1877|of 4. This approximation allows the MIR spectral radiance term, Lf,MIR to take the same form as
+1878|the Stepfan-Boltzmann Law (E=εσT4) and allows for a simplification resulting in the FRPMIR,

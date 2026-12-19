@@ -1,0 +1,23 @@
+{
+ "file": "OR_ABI-L2-FDCC-M4_G19_s20250601935202_e20250601940102_c20250601942048.nc",
+ "n_contract_present": 146,
+ "stored_count": 155,
+ "stored_outlier": 116,
+ "pug_strict_point": 109,
+ "pug_incl_point": 109,
+ "certain_out": 109,
+ "possible_out": 109,
+ "stored_in_envelope": false,
+ "pixel_valid_range_file": [
+  0.0,
+  200000.0
+ ],
+ "summary_valid_range_file": [
+  0.0,
+  200000.0
+ ],
+ "n_below75": 109,
+ "n_above50000": 0,
+ "match_strict": false,
+ "note": "M4 pre-DO15 G19 first-seed run: stored_count!=present (sentinel/mismatch) -> guard UNKNOWN; stored_outlier==count-consistency not applicable"
+}

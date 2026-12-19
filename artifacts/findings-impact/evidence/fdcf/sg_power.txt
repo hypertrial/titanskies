@@ -1,0 +1,27 @@
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":207,"skipped":[],"trace":"https://console.cloud.google.com/traces/list?tid=a70ea5cdd19ed078f44b25502953d2cb\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":5007,"skipped":[],"trace":"https://console.cloud.google.com/traces/list?tid=a70ea5cdd19ed078f44b25502953d2cb\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":10007,"skipped":[],"trace":"https://console.cloud.google.com/traces/list?tid=a70ea5cdd19ed078f44b25502953d2cb\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":15008,"skipped":[],"trace":"https://console.cloud.google.com/traces/list?tid=a70ea5cdd19ed078f44b25502953d2cb\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":20008,"skipped":[],"trace":"https://console.cloud.google.com/traces/list?tid=a70ea5cdd19ed078f44b25502953d2cb\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":false,"matchCount":0,"durationMs":21261,"skipped":[{"reason":"shard-match-limit","title":"result limit hit","message":"Not all results have been returned due to hitting a match limit. Sourcegraph has limits for the number of results returned from a line, document and repository.","severity":"info","suggested":{"title":"increase limit","queryExpression":"count:11000"}}],"trace":"https://console.cloud.google.com/traces/list?tid=a70ea5cdd19ed078f44b25502953d2cb\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: progress
+data: {"done":true,"matchCount":0,"durationMs":21381,"skipped":[{"reason":"shard-match-limit","title":"result limit hit","message":"Not all results have been returned due to hitting a match limit. Sourcegraph has limits for the number of results returned from a line, document and repository.","severity":"info","suggested":{"title":"increase limit","queryExpression":"count:11000"}},{"reason":"backend-missing","title":"1 backend unavailable","message":"Some results may be missing because some search backends were down or overloaded. This is likely transient, so retry your search.","severity":"warn"}],"trace":"https://console.cloud.google.com/traces/list?tid=a70ea5cdd19ed078f44b25502953d2cb\u0026authuser=0\u0026project=src-c4cd661e8a76d6b51c26"}
+
+event: alert
+data: {"title":"Timed out while searching","description":"We weren't able to find any results in 21s.","proposedQueries":[{"description":"query with longer timeout","query":"timeout:43s context:global select:file fork:yes archived:yes minimum_fire_radiative_power patternType:literal"}]}
+
+event: done
+data: {}
+

@@ -1,0 +1,6764 @@
+[
+ {
+  "file": "OR_ABI-L2-FDCC-M4_G19_s20262851040227_e20262851045028_c20262851045072.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-12T10:40:22+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   14
+  ],
+  "stored_mean_area": 4833.61328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G16_s20191520936413_e20191520939186_c20191520939477.nc",
+  "sat": "G16",
+  "era": "pre_DO15",
+  "sensing": "2019-06-01T09:36:41+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   279
+  ],
+  "stored_mean_area": 20991.001953125,
+  "stored_min_area": 20991.001953125,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G16_s20250070941170_e20250070943543_c20250070944120.nc",
+  "sat": "G16",
+  "era": "pre_DO15",
+  "sensing": "2025-01-07T09:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   507
+  ],
+  "stored_mean_area": 34935.04296875,
+  "stored_min_area": 34935.04296875,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G17_s20211521936177_e20211521938550_c20211521939107.nc",
+  "sat": "G17",
+  "era": "pre_DO15",
+  "sensing": "2021-06-01T19:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   431
+  ],
+  "stored_mean_area": 30267.533203125,
+  "stored_min_area": 30267.533203125,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20250932031174_e20250932033547_c20250932034120.nc",
+  "sat": "G18",
+  "era": "pre_DO15",
+  "sensing": "2025-04-03T20:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   10578
+  ],
+  "stored_mean_area": 649067.5625,
+  "stored_min_area": 649067.5625,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251252001170_e20251252003543_c20251252004141.nc",
+  "sat": "G18",
+  "era": "pre_DO15",
+  "sensing": "2025-05-05T20:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   52
+  ],
+  "stored_mean_area": 7148.875,
+  "stored_min_area": 7148.875,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251312001180_e20251312003553_c20251312004178.nc",
+  "sat": "G18",
+  "era": "pre_DO15",
+  "sensing": "2025-05-11T20:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   726
+  ],
+  "stored_mean_area": 48266.5625,
+  "stored_min_area": 48266.5625,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251392001183_e20251392003556_c20251392004158.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-19T20:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2533
+  ],
+  "stored_mean_area": 158485.03125,
+  "stored_min_area": 158485.03125,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251402001185_e20251402003558_c20251402004173.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-20T20:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2223
+  ],
+  "stored_mean_area": 139564.8125,
+  "stored_min_area": 139564.8125,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251410201185_e20251410203559_c20251410204170.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-21T02:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   734
+  ],
+  "stored_mean_area": 48780.296875,
+  "stored_min_area": 48780.296875,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251410301186_e20251410303559_c20251410304138.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-21T03:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   416
+  ],
+  "stored_mean_area": 29365.984375,
+  "stored_min_area": 29365.984375,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251410601186_e20251410603559_c20251410604154.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-21T06:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1618
+  ],
+  "stored_mean_area": 102669.8203125,
+  "stored_min_area": 102669.8203125,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251410916186_e20251410918559_c20251410919162.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-21T09:16:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1804
+  ],
+  "stored_mean_area": 113980.640625,
+  "stored_min_area": 113980.640625,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251411701187_e20251411703560_c20251411704117.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-21T17:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1335
+  ],
+  "stored_mean_area": 85405.5078125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251412201187_e20251412203560_c20251412204107.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-21T22:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   892
+  ],
+  "stored_mean_area": 58385.203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251422001189_e20251422003562_c20251422004120.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-22T20:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1818
+  ],
+  "stored_mean_area": 114862.953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251452001195_e20251452003568_c20251452004114.nc",
+  "sat": "G18",
+  "era": "boundary_pm7d",
+  "sensing": "2025-05-25T20:01:19+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2106
+  ],
+  "stored_mean_area": 132400.765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251512001182_e20251512003555_c20251512004116.nc",
+  "sat": "G18",
+  "era": "post_DO15",
+  "sensing": "2025-05-31T20:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1445
+  ],
+  "stored_mean_area": 92122.5546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251542031189_e20251542033562_c20251542034142.nc",
+  "sat": "G18",
+  "era": "post_DO15",
+  "sensing": "2025-06-03T20:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2179
+  ],
+  "stored_mean_area": 136866.390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20260622031172_e20260622033545_c20260622034143.nc",
+  "sat": "G18",
+  "era": "post_DO15",
+  "sensing": "2026-03-03T20:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   446
+  ],
+  "stored_mean_area": 31216.345703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261450541183_e20261450543556_c20261450544155.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-25T05:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   69
+  ],
+  "stored_mean_area": 8185.5419921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261450631183_e20261450633556_c20261450634185.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-25T06:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2762.95751953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261450811183_e20261450813556_c20261450814187.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-25T08:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1901.2069091796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261450936183_e20261450938556_c20261450939159.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-25T09:36:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   60
+  ],
+  "stored_mean_area": 7628.9599609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261450951183_e20261450953556_c20261450954138.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-25T09:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   218
+  ],
+  "stored_mean_area": 17285.265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261451131183_e20261451133556_c20261451134141.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-25T11:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   629
+  ],
+  "stored_mean_area": 42338.15625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261451311183_e20261451313556_c20261451314153.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-25T13:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2926.55029296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261451811183_e20261451813557_c20261451814160.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-25T18:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   635
+  ],
+  "stored_mean_area": 42713.35546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261460651170_e20261460653543_c20261460654166.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-26T06:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   442
+  ],
+  "stored_mean_area": 30974.615234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261461101170_e20261461103543_c20261461104147.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-26T11:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   140
+  ],
+  "stored_mean_area": 12525.2392578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261470841171_e20261470843544_c20261470844211.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-27T08:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1339.7552490234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261480501172_e20261480503545_c20261480504182.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-28T05:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1800
+  ],
+  "stored_mean_area": 113738.0859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261480731172_e20261480733545_c20261480734273.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-28T07:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   25
+  ],
+  "stored_mean_area": 5544.59619140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261481001172_e20261481003545_c20261481004324.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-28T10:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   48
+  ],
+  "stored_mean_area": 6936.515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261481051172_e20261481053545_c20261481054401.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-28T10:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   353
+  ],
+  "stored_mean_area": 25500.2578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261481231172_e20261481233545_c20261481234374.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-28T12:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   933
+  ],
+  "stored_mean_area": 60922.77734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261481411172_e20261481413546_c20261481414355.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-28T14:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1273.9049072265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261490511173_e20261490513546_c20261490514210.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-29T05:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   83
+  ],
+  "stored_mean_area": 9064.5126953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261490831173_e20261490833546_c20261490834177.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-29T08:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   219
+  ],
+  "stored_mean_area": 17350.224609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261500751174_e20261500753547_c20261500754169.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-30T07:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1953.480712890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261510351175_e20261510353548_c20261510354214.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-31T03:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1221
+  ],
+  "stored_mean_area": 78470.2734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20261511211175_e20261511213548_c20261511214235.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-05-31T12:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   137
+  ],
+  "stored_mean_area": 12372.21875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262440411170_e20262440413543_c20262440414103.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-01T04:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   980
+  ],
+  "stored_mean_area": 63738.43359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262440501170_e20262440503543_c20262440504083.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-01T05:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   535
+  ],
+  "stored_mean_area": 36616.37890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262440641170_e20262440643543_c20262440644057.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-01T06:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   640
+  ],
+  "stored_mean_area": 43051.703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262441231170_e20262441233543_c20262441234053.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-01T12:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   471
+  ],
+  "stored_mean_area": 32743.88671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262450651171_e20262450653544_c20262450654070.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-02T06:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   165
+  ],
+  "stored_mean_area": 14086.876953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262450741171_e20262450743544_c20262450744061.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-02T07:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 864.2654418945312,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262451101171_e20262451103544_c20262451104068.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-02T11:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   688
+  ],
+  "stored_mean_area": 45927.52734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262470306173_e20262470308546_c20262470309100.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-04T03:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   661
+  ],
+  "stored_mean_area": 44298.0390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262470356173_e20262470358546_c20262470359088.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-04T03:56:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   91
+  ],
+  "stored_mean_area": 9566.25,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262471126173_e20262471128546_c20262471129046.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-04T11:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   538
+  ],
+  "stored_mean_area": 36831.13671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262471216173_e20262471218546_c20262471219074.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-04T12:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   894
+  ],
+  "stored_mean_area": 58519.46484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262471306173_e20262471308547_c20262471309048.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-04T13:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   218
+  ],
+  "stored_mean_area": 17287.822265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262480226174_e20262480228547_c20262480229113.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-05T02:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   832
+  ],
+  "stored_mean_area": 54765.6328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262480316174_e20262480318547_c20262480319114.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-05T03:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1035
+  ],
+  "stored_mean_area": 67132.4609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262480406174_e20262480408547_c20262480409124.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-05T04:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   548
+  ],
+  "stored_mean_area": 37404.734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262480546174_e20262480548547_c20262480549111.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-05T05:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   826
+  ],
+  "stored_mean_area": 54349.9140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262480636174_e20262480638547_c20262480639106.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-05T06:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   831
+  ],
+  "stored_mean_area": 54685.015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262480726174_e20262480728547_c20262480729090.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-05T07:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   956
+  ],
+  "stored_mean_area": 62301.046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262481226174_e20262481228547_c20262481229068.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-05T12:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   43
+  ],
+  "stored_mean_area": 6635.1572265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262481406174_e20262481408548_c20262481409043.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-05T14:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   304
+  ],
+  "stored_mean_area": 22534.865234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262490146175_e20262490148548_c20262490149179.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-06T01:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   212
+  ],
+  "stored_mean_area": 16936.9375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262500246176_e20262500248549_c20262500249110.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-07T02:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   40
+  ],
+  "stored_mean_area": 6420.74169921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262500926176_e20262500928549_c20262500929088.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-07T09:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2178.804931640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262510451177_e20262510453550_c20262510454100.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-08T04:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 4011.58203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262510541177_e20262510543550_c20262510544106.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-08T05:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   114
+  ],
+  "stored_mean_area": 10960.1591796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262510721177_e20262510723550_c20262510724108.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-08T07:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   62
+  ],
+  "stored_mean_area": 7765.39453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262510811177_e20262510813550_c20262510814110.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-08T08:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   4
+  ],
+  "stored_mean_area": 4258.61767578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262510936177_e20262510938550_c20262510939064.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-08T09:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   237
+  ],
+  "stored_mean_area": 18471.51171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262511041177_e20262511043550_c20262511044067.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-08T10:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3579.58056640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262511116177_e20262511118550_c20262511119079.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-08T11:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   295
+  ],
+  "stored_mean_area": 21982.306640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262511131177_e20262511133550_c20262511134078.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-08T11:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 736.0000610351562,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262520501178_e20262520503551_c20262520504089.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-09T05:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1839.5458984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262520551178_e20262520553551_c20262520554079.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-09T05:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   3584
+  ],
+  "stored_mean_area": 222571.765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262520731178_e20262520733551_c20262520734071.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-09T07:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   280
+  ],
+  "stored_mean_area": 21079.060546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262530511179_e20262530513552_c20262530514089.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-10T05:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   36
+  ],
+  "stored_mean_area": 6225.40771484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262530651179_e20262530653552_c20262530654069.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-10T06:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1231
+  ],
+  "stored_mean_area": 79092.484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262530741179_e20262530743552_c20262530744057.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-10T07:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   95
+  ],
+  "stored_mean_area": 9771.919921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262530921179_e20262530923552_c20262530924061.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-10T09:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   37
+  ],
+  "stored_mean_area": 6256.6552734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262531101179_e20262531103552_c20262531104051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-10T11:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   118
+  ],
+  "stored_mean_area": 11178.7001953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262541111180_e20262541113553_c20262541114088.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-11T11:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2624
+  ],
+  "stored_mean_area": 163989.859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262541201180_e20262541203553_c20262541204077.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-11T12:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2706
+  ],
+  "stored_mean_area": 169032.046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262541341180_e20262541343553_c20262541344054.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-11T13:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2815
+  ],
+  "stored_mean_area": 175654.609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262541431180_e20262541433553_c20262541434062.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-11T14:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1282
+  ],
+  "stored_mean_area": 82181.90625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262550031181_e20262550033555_c20262550034145.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-12T00:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   561
+  ],
+  "stored_mean_area": 38226.734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262560901182_e20262560903555_c20262560904119.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-13T09:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3388.262939453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262570141183_e20262570143556_c20262570144115.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-14T01:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1188.983642578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262570551183_e20262570553557_c20262570554080.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-14T05:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   369
+  ],
+  "stored_mean_area": 26531.609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262570641183_e20262570643556_c20262570644087.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-14T06:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   543
+  ],
+  "stored_mean_area": 37087.2421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262570731183_e20262570733556_c20262570734081.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-14T07:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   397
+  ],
+  "stored_mean_area": 28223.044921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262570821183_e20262570823556_c20262570824073.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-14T08:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   129
+  ],
+  "stored_mean_area": 11868.83984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262571241183_e20262571243556_c20262571244093.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-14T12:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2795.556396484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262600616171_e20262600618544_c20262600619051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-17T06:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   155
+  ],
+  "stored_mean_area": 13470.4521484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262600756171_e20262600758544_c20262600759039.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-17T07:56:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   82
+  ],
+  "stored_mean_area": 8994.103515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262610126172_e20262610128545_c20262610129134.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-18T01:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   47
+  ],
+  "stored_mean_area": 6856.8466796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262610216172_e20262610218545_c20262610219140.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-18T02:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   5
+  ],
+  "stored_mean_area": 4328.9677734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262610306172_e20262610308545_c20262610309127.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-18T03:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   50
+  ],
+  "stored_mean_area": 7039.51416015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262610446172_e20262610448545_c20262610449120.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-18T04:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   926
+  ],
+  "stored_mean_area": 60492.76171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262610806172_e20262610808545_c20262610809067.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-18T08:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   123
+  ],
+  "stored_mean_area": 11491.4638671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262620316173_e20262620318546_c20262620319059.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-19T03:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   384
+  ],
+  "stored_mean_area": 27386.599609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262620546173_e20262620548546_c20262620549068.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-19T05:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2465
+  ],
+  "stored_mean_area": 154298.875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262620906173_e20262620908546_c20262620909077.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-19T09:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   456
+  ],
+  "stored_mean_area": 31779.6328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262630416174_e20262630418547_c20262630419101.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-20T04:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2
+  ],
+  "stored_mean_area": 4117.50244140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262631506174_e20262631508547_c20262631509045.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-20T15:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   87
+  ],
+  "stored_mean_area": 9309.7431640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262640836175_e20262640838548_c20262640839066.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-21T08:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   9
+  ],
+  "stored_mean_area": 4578.67138671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262640926175_e20262640928548_c20262640929065.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-21T09:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 921.5352172851562,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262641426175_e20262641428548_c20262641429055.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-21T14:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   64
+  ],
+  "stored_mean_area": 7876.89501953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262660006164_e20262660008537_c20262660009213.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-23T00:06:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3099.568603515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262660146164_e20262660148537_c20262660149088.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-23T01:46:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   3585
+  ],
+  "stored_mean_area": 222630.234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262660326164_e20262660328537_c20262660329099.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-23T03:26:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1940
+  ],
+  "stored_mean_area": 122300.890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262660506164_e20262660508537_c20262660509094.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-23T05:06:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1058
+  ],
+  "stored_mean_area": 68502.609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262660736164_e20262660738538_c20262660739075.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-23T07:36:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   293
+  ],
+  "stored_mean_area": 21856.94140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262661146164_e20262661148538_c20262661149067.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-23T11:46:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3653.66943359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262661326164_e20262661328538_c20262661329161.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-23T13:26:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1496
+  ],
+  "stored_mean_area": 95252.0234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262661416165_e20262661418538_c20262661419160.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-23T14:16:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   440
+  ],
+  "stored_mean_area": 30856.15625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262670426165_e20262670428538_c20262670429090.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-24T04:26:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   15
+  ],
+  "stored_mean_area": 4890.810546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262670516165_e20262670518539_c20262670519062.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-24T05:16:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1034
+  ],
+  "stored_mean_area": 67053.015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262670656165_e20262670658539_c20262670659068.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-24T06:56:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1761.7325439453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262671156165_e20262671158539_c20262671159062.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-24T11:56:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   420
+  ],
+  "stored_mean_area": 29582.22265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262671246165_e20262671248539_c20262671249087.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-24T12:46:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2250.23828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262680256166_e20262680258539_c20262680259091.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-25T02:56:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1934
+  ],
+  "stored_mean_area": 121963.109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262680346166_e20262680348539_c20262680349083.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-25T03:46:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2094
+  ],
+  "stored_mean_area": 131696.765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262680526166_e20262680528539_c20262680529083.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-25T05:26:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2440
+  ],
+  "stored_mean_area": 152798.21875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262680616166_e20262680618539_c20262680619093.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-25T06:16:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2043
+  ],
+  "stored_mean_area": 128588.6796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262680706166_e20262680708540_c20262680709085.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-25T07:06:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2694
+  ],
+  "stored_mean_area": 168289.203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262680756166_e20262680758539_c20262680759089.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-25T07:56:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   3534
+  ],
+  "stored_mean_area": 219484.046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262690356167_e20262690358540_c20262690359058.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-26T03:56:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 605.3614501953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262690856167_e20262690858540_c20262690859053.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-26T08:56:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   189
+  ],
+  "stored_mean_area": 15500.32421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262691446167_e20262691448541_c20262691449051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-26T14:46:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   214
+  ],
+  "stored_mean_area": 17044.529296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262700136168_e20262700138541_c20262700139077.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T01:36:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   285
+  ],
+  "stored_mean_area": 21387.453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262700226168_e20262700228541_c20262700229075.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T02:26:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   128
+  ],
+  "stored_mean_area": 11823.3095703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262700316168_e20262700318541_c20262700319091.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T03:16:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   145
+  ],
+  "stored_mean_area": 12859.7353515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262700406168_e20262700408541_c20262700409066.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T04:06:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   162
+  ],
+  "stored_mean_area": 13892.875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262700726168_e20262700728541_c20262700729067.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T07:26:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   639
+  ],
+  "stored_mean_area": 42955.89453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262700816168_e20262700818541_c20262700819063.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T08:16:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   433
+  ],
+  "stored_mean_area": 30375.455078125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262700906168_e20262700908541_c20262700909054.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T09:06:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   50
+  ],
+  "stored_mean_area": 7059.2685546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262700956168_e20262700958541_c20262700959052.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T09:56:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3614.87841796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262701046168_e20262701048541_c20262701049062.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T10:46:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1006
+  ],
+  "stored_mean_area": 65351.0703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262701226168_e20262701228541_c20262701229084.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T12:26:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   12
+  ],
+  "stored_mean_area": 4713.7841796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262701316168_e20262701318541_c20262701319140.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T13:16:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1010.7264404296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262701406168_e20262701408541_c20262701409077.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T14:06:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   36
+  ],
+  "stored_mean_area": 6179.1484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262702226168_e20262702228542_c20262702229078.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-27T22:26:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   19
+  ],
+  "stored_mean_area": 5172.17333984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262710006169_e20262710008542_c20262710009136.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-28T00:06:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   176
+  ],
+  "stored_mean_area": 14755.5537109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262710056169_e20262710058542_c20262710059107.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-28T00:56:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1794
+  ],
+  "stored_mean_area": 113401.6328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262710556169_e20262710558542_c20262710559089.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-28T05:56:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2
+  ],
+  "stored_mean_area": 4101.14111328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262710646169_e20262710648542_c20262710649082.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-28T06:46:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   33
+  ],
+  "stored_mean_area": 6025.1005859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262710826169_e20262710828542_c20262710829085.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-28T08:26:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   63
+  ],
+  "stored_mean_area": 7871.337890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262710916169_e20262710918542_c20262710919080.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-28T09:16:16+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   197
+  ],
+  "stored_mean_area": 16007.7333984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262711156190_e20262711158563_c20262711159110.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-28T11:56:19+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   68
+  ],
+  "stored_mean_area": 8126.51123046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720231170_e20262720233543_c20262720234118.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T02:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   282
+  ],
+  "stored_mean_area": 21177.71875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720256170_e20262720258543_c20262720259101.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T02:56:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2053.346923828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720321170_e20262720323544_c20262720324097.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T03:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   95
+  ],
+  "stored_mean_area": 9785.021484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720346170_e20262720348543_c20262720349102.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T03:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   230
+  ],
+  "stored_mean_area": 18043.15625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720411170_e20262720413544_c20262720414093.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T04:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   106
+  ],
+  "stored_mean_area": 10489.2421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720436170_e20262720438544_c20262720439088.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T04:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   161
+  ],
+  "stored_mean_area": 13803.083984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720501170_e20262720503544_c20262720504085.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T05:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   168
+  ],
+  "stored_mean_area": 14229.2392578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720551170_e20262720553544_c20262720554076.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T05:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   222
+  ],
+  "stored_mean_area": 17540.83203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720616170_e20262720618544_c20262720619085.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T06:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   133
+  ],
+  "stored_mean_area": 12112.47265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720641170_e20262720643544_c20262720644075.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T06:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   121
+  ],
+  "stored_mean_area": 11382.0439453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720731170_e20262720733544_c20262720734079.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T07:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3482.771484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262720756170_e20262720758544_c20262720759062.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T07:56:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   624
+  ],
+  "stored_mean_area": 42030.76171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262721026170_e20262721028544_c20262721029042.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-29T10:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   64
+  ],
+  "stored_mean_area": 7904.38671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262730106171_e20262730108544_c20262730109073.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-30T01:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   19
+  ],
+  "stored_mean_area": 5181.7255859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262730616171_e20262730618544_c20262730619114.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-09-30T06:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   47
+  ],
+  "stored_mean_area": 6862.38720703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262750136173_e20262750138546_c20262750139087.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-02T01:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   465
+  ],
+  "stored_mean_area": 32348.3515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262750226173_e20262750228547_c20262750229069.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-02T02:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   449
+  ],
+  "stored_mean_area": 31355.384765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262750546173_e20262750548546_c20262750549083.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-02T05:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1875.094970703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262750726173_e20262750728546_c20262750729064.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-02T07:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3278.097412109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262750906173_e20262750908546_c20262750909074.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-02T09:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   308
+  ],
+  "stored_mean_area": 22781.23828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262760236174_e20262760238547_c20262760239089.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-03T02:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   205
+  ],
+  "stored_mean_area": 16525.01171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262760326174_e20262760328547_c20262760329099.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-03T03:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   34
+  ],
+  "stored_mean_area": 6097.30859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262760506174_e20262760508547_c20262760509114.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-03T05:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   964
+  ],
+  "stored_mean_area": 62765.83203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262761056174_e20262761058547_c20262761059062.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-03T10:56:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   808
+  ],
+  "stored_mean_area": 53251.2109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262761416174_e20262761418547_c20262761419115.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-03T14:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   758
+  ],
+  "stored_mean_area": 50218.5234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262761556174_e20262761558548_c20262761559136.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-03T15:56:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1330
+  ],
+  "stored_mean_area": 85074.34375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262771106175_e20262771108548_c20262771109076.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-04T11:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1083
+  ],
+  "stored_mean_area": 70044.515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262771156175_e20262771158548_c20262771159083.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-04T11:56:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1138
+  ],
+  "stored_mean_area": 73379.140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262771426175_e20262771428548_c20262771429147.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-04T14:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   13
+  ],
+  "stored_mean_area": 4773.11279296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262771656175_e20262771658549_c20262771659138.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-04T16:56:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2679.302734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262780026175_e20262780028549_c20262780029115.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-05T00:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   312
+  ],
+  "stored_mean_area": 23054.9453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262780206176_e20262780208549_c20262780209104.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-05T02:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2286
+  ],
+  "stored_mean_area": 143423.59375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262780346176_e20262780348549_c20262780349114.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-05T03:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   96
+  ],
+  "stored_mean_area": 9841.466796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262780436176_e20262780438549_c20262780439118.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-05T04:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   103
+  ],
+  "stored_mean_area": 10267.7216796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790051176_e20262790053550_c20262790054084.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T00:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   154
+  ],
+  "stored_mean_area": 13378.2958984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790131176_e20262790133550_c20262790134092.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T01:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   154
+  ],
+  "stored_mean_area": 13401.98046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790141176_e20262790143550_c20262790144084.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T01:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   192
+  ],
+  "stored_mean_area": 15679.55078125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790221176_e20262790223550_c20262790224113.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T02:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   48
+  ],
+  "stored_mean_area": 6937.4951171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790231176_e20262790233550_c20262790234123.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T02:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   86
+  ],
+  "stored_mean_area": 9248.6533203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790311177_e20262790313550_c20262790314112.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T03:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   74
+  ],
+  "stored_mean_area": 8488.623046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790321177_e20262790323550_c20262790324114.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T03:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   32
+  ],
+  "stored_mean_area": 5957.61572265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790411177_e20262790413550_c20262790414144.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T04:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2334.68212890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790541177_e20262790543550_c20262790544133.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T05:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   221
+  ],
+  "stored_mean_area": 17480.60546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790551177_e20262790553550_c20262790554141.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T05:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   280
+  ],
+  "stored_mean_area": 21083.49609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790631177_e20262790633550_c20262790634170.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T06:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   277
+  ],
+  "stored_mean_area": 20901.6015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790731177_e20262790733550_c20262790734183.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T07:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   48
+  ],
+  "stored_mean_area": 6936.81201171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790811177_e20262790813550_c20262790814159.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T08:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   94
+  ],
+  "stored_mean_area": 9712.12109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790821177_e20262790823550_c20262790824154.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T08:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   101
+  ],
+  "stored_mean_area": 10178.3037109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790901177_e20262790903550_c20262790904138.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T09:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   175
+  ],
+  "stored_mean_area": 14665.0673828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262790911177_e20262790913550_c20262790914113.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-06T09:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   150
+  ],
+  "stored_mean_area": 13134.6259765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262800331177_e20262800333551_c20262800334135.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-07T03:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2883
+  ],
+  "stored_mean_area": 179792.828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262800421177_e20262800423551_c20262800424125.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-07T04:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1203
+  ],
+  "stored_mean_area": 77365.109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262800511177_e20262800513551_c20262800514112.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-07T05:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2739
+  ],
+  "stored_mean_area": 171013.40625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262800651177_e20262800653551_c20262800654119.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-07T06:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2373
+  ],
+  "stored_mean_area": 148700.9375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262800921178_e20262800923551_c20262800924129.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-07T09:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1007
+  ],
+  "stored_mean_area": 65432.2734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262801101178_e20262801103551_c20262801104098.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-07T11:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   739
+  ],
+  "stored_mean_area": 49092.56640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262810201178_e20262810203552_c20262810204100.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-08T02:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2876.5400390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262810251178_e20262810253552_c20262810254110.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-08T02:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3580.4970703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262810701178_e20262810703552_c20262810704072.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-08T07:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   184
+  ],
+  "stored_mean_area": 15214.5673828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262811201179_e20262811203552_c20262811204071.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-08T12:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   182
+  ],
+  "stored_mean_area": 15123.361328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262820301179_e20262820303552_c20262820304153.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-09T03:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   3066
+  ],
+  "stored_mean_area": 190973.046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262821031179_e20262821033553_c20262821034212.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-09T10:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   541
+  ],
+  "stored_mean_area": 36968.41015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262821121179_e20262821123553_c20262821124189.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-09T11:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   6
+  ],
+  "stored_mean_area": 4339.05859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262821211180_e20262821213553_c20262821214199.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-09T12:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   12
+  ],
+  "stored_mean_area": 4703.4501953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262822351180_e20262822353553_c20262822354189.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-09T23:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1350
+  ],
+  "stored_mean_area": 86294.3359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262830131180_e20262830133553_c20262830134090.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-10T01:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1503
+  ],
+  "stored_mean_area": 95642.0625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262830221180_e20262830223553_c20262830224092.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-10T02:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   34
+  ],
+  "stored_mean_area": 6066.96337890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262830401180_e20262830403554_c20262830404088.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-10T04:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   131
+  ],
+  "stored_mean_area": 11969.6513671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262830451180_e20262830453553_c20262830454068.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-10T04:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   432
+  ],
+  "stored_mean_area": 30337.232421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262830541180_e20262830543553_c20262830544067.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-10T05:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   149
+  ],
+  "stored_mean_area": 13110.244140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262830631180_e20262830633553_c20262830634066.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-10T06:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   677
+  ],
+  "stored_mean_area": 45281.06640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262831401181_e20262831403554_c20262831404101.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-10T14:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   8
+  ],
+  "stored_mean_area": 4505.89990234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262840051181_e20262840053554_c20262840054096.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T00:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   223
+  ],
+  "stored_mean_area": 17624.150390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262840231181_e20262840233554_c20262840234106.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T02:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1574
+  ],
+  "stored_mean_area": 99987.65625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262840411181_e20262840413554_c20262840414131.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T04:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   265
+  ],
+  "stored_mean_area": 20142.712890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262840501181_e20262840503555_c20262840504135.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T05:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2411.119873046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262840551181_e20262840553554_c20262840554146.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T05:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   631
+  ],
+  "stored_mean_area": 42476.57421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262840731181_e20262840733554_c20262840734186.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T07:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   424
+  ],
+  "stored_mean_area": 29847.677734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262840821181_e20262840823554_c20262840824209.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T08:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1196.2530517578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262841231181_e20262841233555_c20262841234113.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T12:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   117
+  ],
+  "stored_mean_area": 11141.67578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262841411181_e20262841413555_c20262841414182.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T14:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1336
+  ],
+  "stored_mean_area": 85497.765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262842321182_e20262842323555_c20262842324287.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-11T23:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   155
+  ],
+  "stored_mean_area": 13470.087890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262850011182_e20262850013555_c20262850014158.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-12T00:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   18
+  ],
+  "stored_mean_area": 5087.30419921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262850421182_e20262850423555_c20262850424166.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-12T04:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   811
+  ],
+  "stored_mean_area": 53457.609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262850651182_e20262850653555_c20262850654097.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-12T06:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3887.410400390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262850741182_e20262850743555_c20262850744084.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-12T07:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   929
+  ],
+  "stored_mean_area": 60623.65234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262851211170_e20262851213543_c20262851214043.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-12T12:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 853.5071411132812,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262860321170_e20262860323544_c20262860324093.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-13T03:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   276
+  ],
+  "stored_mean_area": 20848.046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262861321171_e20262861323544_c20262861324046.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-13T13:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2198
+  ],
+  "stored_mean_area": 138022.09375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262870921171_e20262870923545_c20262870924051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-14T09:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   96
+  ],
+  "stored_mean_area": 9838.458984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262880251172_e20262880253546_c20262880254075.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-15T02:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3752.4013671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262880341172_e20262880343545_c20262880344069.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-15T03:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   52
+  ],
+  "stored_mean_area": 7152.56640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262880521172_e20262880523546_c20262880524067.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-15T05:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1337.895263671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262880931172_e20262880933547_c20262880934080.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-15T09:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3671.6748046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262881021172_e20262881023546_c20262881024063.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-15T10:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3129.650146484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262881341173_e20262881343546_c20262881344080.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-15T13:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   62
+  ],
+  "stored_mean_area": 7793.00146484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262890301173_e20262890303547_c20262890304136.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-16T03:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   154
+  ],
+  "stored_mean_area": 13376.88671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262890441173_e20262890443547_c20262890444143.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-16T04:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1465
+  ],
+  "stored_mean_area": 93351.5625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262891211173_e20262891213547_c20262891214090.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-16T12:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   963
+  ],
+  "stored_mean_area": 62750.48828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262891351174_e20262891353547_c20262891354184.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-16T13:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   90
+  ],
+  "stored_mean_area": 9486.283203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262900041174_e20262900043547_c20262900044140.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-17T00:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   200
+  ],
+  "stored_mean_area": 16214.36328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262900721174_e20262900723548_c20262900724069.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-17T07:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   9
+  ],
+  "stored_mean_area": 4519.99853515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262900901174_e20262900903548_c20262900904054.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-17T09:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   125
+  ],
+  "stored_mean_area": 11644.9912109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262901041174_e20262901043548_c20262901044045.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-17T10:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   23
+  ],
+  "stored_mean_area": 5418.41552734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262901131174_e20262901133548_c20262901134060.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-17T11:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3626.297607421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262901541175_e20262901543549_c20262901544079.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-17T15:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   94
+  ],
+  "stored_mean_area": 9726.0478515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262910141175_e20262910143548_c20262910144048.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-18T01:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2491
+  ],
+  "stored_mean_area": 155924.328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262910231175_e20262910233549_c20262910234055.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-18T02:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2116
+  ],
+  "stored_mean_area": 133037.046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262910641175_e20262910643549_c20262910644038.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-18T06:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   64
+  ],
+  "stored_mean_area": 7876.2236328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262911231175_e20262911233549_c20262911234077.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-18T12:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2271.177978515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262920011176_e20262920013549_c20262920014140.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-19T00:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 340.0382080078125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262920421176_e20262920423549_c20262920424113.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-19T04:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   6055
+  ],
+  "stored_mean_area": 373220.75,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262920511176_e20262920513549_c20262920514106.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-19T05:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   186
+  ],
+  "stored_mean_area": 15372.3623046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262920651176_e20262920653549_c20262920654107.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-19T06:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1119
+  ],
+  "stored_mean_area": 72217.8828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262920741176_e20262920743549_c20262920744060.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-19T07:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1870
+  ],
+  "stored_mean_area": 118019.296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262920831176_e20262920833550_c20262920834067.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-19T08:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   38
+  ],
+  "stored_mean_area": 6323.248046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262921331176_e20262921333550_c20262921334119.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-19T13:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   78
+  ],
+  "stored_mean_area": 8727.037109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930046177_e20262930048550_c20262930049122.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T00:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   216
+  ],
+  "stored_mean_area": 17151.43359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930316177_e20262930318550_c20262930319100.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T03:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1271
+  ],
+  "stored_mean_area": 81478.734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930341177_e20262930343551_c20262930344090.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T03:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   60
+  ],
+  "stored_mean_area": 7676.06103515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930406177_e20262930408550_c20262930409096.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T04:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   57
+  ],
+  "stored_mean_area": 7487.59033203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930521177_e20262930523550_c20262930524077.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T05:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   32
+  ],
+  "stored_mean_area": 5948.63134765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930636177_e20262930638551_c20262930639077.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T06:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   26
+  ],
+  "stored_mean_area": 5587.033203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930751177_e20262930753550_c20262930754054.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T07:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   86
+  ],
+  "stored_mean_area": 9259.7509765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930846177_e20262930848551_c20262930849044.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T08:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   56
+  ],
+  "stored_mean_area": 7422.69775390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930911177_e20262930913551_c20262930914046.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T09:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3415.255859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262930936177_e20262930938551_c20262930939039.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T09:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   39
+  ],
+  "stored_mean_area": 6363.15869140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262931001177_e20262931003551_c20262931004047.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T10:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   65
+  ],
+  "stored_mean_area": 7948.4150390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262931026177_e20262931028551_c20262931029041.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T10:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   41
+  ],
+  "stored_mean_area": 6498.31884765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262931141177_e20262931143551_c20262931144048.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-20T11:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   354
+  ],
+  "stored_mean_area": 25615.806640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262940011178_e20262940013551_c20262940014088.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-21T00:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3275.392578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262940101178_e20262940103552_c20262940104096.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-21T01:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   369
+  ],
+  "stored_mean_area": 26494.93359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262940331178_e20262940333551_c20262940334083.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-21T03:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3988.707275390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262941241178_e20262941243552_c20262941244040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-21T12:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   194
+  ],
+  "stored_mean_area": 15812.53125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262950201179_e20262950203552_c20262950204058.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-22T02:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   102
+  ],
+  "stored_mean_area": 10191.7255859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262950251179_e20262950253552_c20262950254056.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-22T02:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   54
+  ],
+  "stored_mean_area": 7319.81884765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262950701179_e20262950703552_c20262950704061.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-22T07:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   186
+  ],
+  "stored_mean_area": 15372.3251953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262950751179_e20262950753552_c20262950754045.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-22T07:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2346.46923828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262950841179_e20262950843552_c20262950844040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-22T08:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   91
+  ],
+  "stored_mean_area": 9532.99609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262951201179_e20262951203553_c20262951204048.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-22T12:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   176
+  ],
+  "stored_mean_area": 14749.4658203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262960851180_e20262960853553_c20262960854048.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-23T08:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   531
+  ],
+  "stored_mean_area": 36366.51953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262960941180_e20262960943553_c20262960944041.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-23T09:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   454
+  ],
+  "stored_mean_area": 31682.45703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262961301180_e20262961303554_c20262961304064.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-23T13:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1988
+  ],
+  "stored_mean_area": 125232.875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262970951181_e20262970953555_c20262970954045.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-24T09:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2150
+  ],
+  "stored_mean_area": 135113.53125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262971221181_e20262971223555_c20262971224080.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-24T12:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   798
+  ],
+  "stored_mean_area": 52647.09375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262980411182_e20262980413555_c20262980414042.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-25T04:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   215
+  ],
+  "stored_mean_area": 17098.099609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262980731182_e20262980733556_c20262980734050.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-25T07:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   141
+  ],
+  "stored_mean_area": 12585.76953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262980821182_e20262980823555_c20262980824051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-25T08:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1034
+  ],
+  "stored_mean_area": 67049.2265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262981051182_e20262981053556_c20262981054044.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-25T10:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   653
+  ],
+  "stored_mean_area": 43812.921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262981231182_e20262981233556_c20262981234066.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-25T12:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   58
+  ],
+  "stored_mean_area": 7513.06201171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262981411182_e20262981413556_c20262981414098.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-25T14:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   151
+  ],
+  "stored_mean_area": 13192.3818359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262990331183_e20262990333557_c20262990334068.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-26T03:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   323
+  ],
+  "stored_mean_area": 23700.822265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262990741183_e20262990743556_c20262990744047.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-26T07:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   93
+  ],
+  "stored_mean_area": 9668.5205078125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262990921183_e20262990923556_c20262990924045.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-26T09:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   243
+  ],
+  "stored_mean_area": 18822.03125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262991011183_e20262991013556_c20262991014049.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-26T10:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   310
+  ],
+  "stored_mean_area": 22906.041015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262991251170_e20262991253543_c20262991254040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-26T12:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   407
+  ],
+  "stored_mean_area": 28792.794921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20262991341170_e20262991343544_c20262991344052.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-26T13:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   650
+  ],
+  "stored_mean_area": 43616.78125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263000621171_e20263000623544_c20263000624038.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-27T06:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   236
+  ],
+  "stored_mean_area": 18372.568359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263000711171_e20263000713544_c20263000714036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-27T07:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   191
+  ],
+  "stored_mean_area": 15675.5986328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263000731171_e20263000733544_c20263000734052.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-27T07:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1518.919189453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263000911171_e20263000913544_c20263000914038.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-27T09:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1971.5946044921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263000941171_e20263000943544_c20263000944032.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-27T09:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1143
+  ],
+  "stored_mean_area": 73721.515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263001211171_e20263001213544_c20263001214046.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-27T12:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2542
+  ],
+  "stored_mean_area": 159040.3125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263010151171_e20263010153545_c20263010154032.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-28T01:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   484
+  ],
+  "stored_mean_area": 33511.66796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263010241171_e20263010243545_c20263010244032.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-28T02:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   692
+  ],
+  "stored_mean_area": 46199.51171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263010511171_e20263010513545_c20263010514031.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-28T05:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1232
+  ],
+  "stored_mean_area": 79120.1640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263010601171_e20263010603545_c20263010604042.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-28T06:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   862
+  ],
+  "stored_mean_area": 56553.2890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263010741172_e20263010743545_c20263010744032.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-28T07:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   95
+  ],
+  "stored_mean_area": 9796.6572265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263011021172_e20263011023545_c20263011024031.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-28T10:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2098.24169921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263012341172_e20263012343546_c20263012344113.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-28T23:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   303
+  ],
+  "stored_mean_area": 22469.208984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263020211172_e20263020213546_c20263020214036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-29T02:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3272.67236328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263020351172_e20263020353546_c20263020354033.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-29T03:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   64
+  ],
+  "stored_mean_area": 7928.04052734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263020621173_e20263020623546_c20263020624031.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-29T06:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   8
+  ],
+  "stored_mean_area": 4457.8916015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263021031173_e20263021033546_c20263021034041.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-29T10:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   290
+  ],
+  "stored_mean_area": 21681.59375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263021121173_e20263021123546_c20263021124032.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-29T11:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   387
+  ],
+  "stored_mean_area": 27589.708984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263031451174_e20263031453547_c20263031454037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-30T14:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2569.902099609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263040001174_e20263040003548_c20263040004046.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-31T00:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   8
+  ],
+  "stored_mean_area": 4505.91064453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263040411174_e20263040413548_c20263040414034.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-31T04:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   243
+  ],
+  "stored_mean_area": 18817.822265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263041141175_e20263041143548_c20263041144034.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-31T11:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   152
+  ],
+  "stored_mean_area": 13280.2822265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263041411175_e20263041413548_c20263041414044.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-31T14:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1103
+  ],
+  "stored_mean_area": 71269.8671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263041551175_e20263041553549_c20263041554046.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-31T15:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   705
+  ],
+  "stored_mean_area": 46980.81640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263042001175_e20263042003548_c20263042004044.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-31T20:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   105
+  ],
+  "stored_mean_area": 10405.37109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263042321175_e20263042323549_c20263042324039.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-10-31T23:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   107
+  ],
+  "stored_mean_area": 10534.7744140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263050011175_e20263050013549_c20263050014040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-01T00:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   139
+  ],
+  "stored_mean_area": 12451.1533203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263050151175_e20263050153549_c20263050154038.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-01T01:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   18
+  ],
+  "stored_mean_area": 5117.2548828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263050241175_e20263050243549_c20263050244037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-01T02:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2928.580810546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263050741176_e20263050743549_c20263050744036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-01T07:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   103
+  ],
+  "stored_mean_area": 10303.55078125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263051421176_e20263051423549_c20263051424037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-01T14:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1566
+  ],
+  "stored_mean_area": 99520.4453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263051921176_e20263051923549_c20263051924046.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-01T19:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2548
+  ],
+  "stored_mean_area": 159375.96875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263060201176_e20263060203550_c20263060204049.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-02T02:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2009
+  ],
+  "stored_mean_area": 126527.9296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263060521177_e20263060523550_c20263060524036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-02T05:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   482
+  ],
+  "stored_mean_area": 33365.84375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263060611177_e20263060613550_c20263060614037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-02T06:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   582
+  ],
+  "stored_mean_area": 39489.99609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263060701177_e20263060703550_c20263060704042.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-02T07:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   502
+  ],
+  "stored_mean_area": 34617.859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263060751177_e20263060753550_c20263060754036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-02T07:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   125
+  ],
+  "stored_mean_area": 11614.595703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263061021177_e20263061023550_c20263061024040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-02T10:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   198
+  ],
+  "stored_mean_area": 16075.65234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263061251177_e20263061253550_c20263061254042.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-02T12:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   447
+  ],
+  "stored_mean_area": 31241.486328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263070626178_e20263070628551_c20263070629044.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-03T06:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   50
+  ],
+  "stored_mean_area": 7044.80810546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263071806178_e20263071808551_c20263071809049.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-03T18:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1602
+  ],
+  "stored_mean_area": 101664.2578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263080646179_e20263080648552_c20263080649063.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-04T06:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   55
+  ],
+  "stored_mean_area": 7359.966796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263090516180_e20263090518553_c20263090519061.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-05T05:16:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   8
+  ],
+  "stored_mean_area": 4468.4921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263090656180_e20263090658553_c20263090659055.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-05T06:56:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   421
+  ],
+  "stored_mean_area": 29670.21484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263090746180_e20263090748553_c20263090749066.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-05T07:46:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 822.2605590820312,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263091336180_e20263091338553_c20263091339061.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-05T13:36:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   359
+  ],
+  "stored_mean_area": 25920.140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263100846181_e20263100848554_c20263100849051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-06T08:46:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   14
+  ],
+  "stored_mean_area": 4877.69580078125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263110306182_e20263110308555_c20263110309054.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-07T03:06:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   89
+  ],
+  "stored_mean_area": 9445.9287109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263110536182_e20263110538555_c20263110539048.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-07T05:36:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2103
+  ],
+  "stored_mean_area": 132263.515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263110626182_e20263110628555_c20263110629046.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-07T06:26:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1917.1346435546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263110806182_e20263110808555_c20263110809053.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-07T08:06:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2379.442138671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263111446182_e20263111448555_c20263111449049.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-07T14:46:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   513
+  ],
+  "stored_mean_area": 35284.8828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263120316183_e20263120318556_c20263120319052.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-08T03:16:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   344
+  ],
+  "stored_mean_area": 24990.611328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263120726183_e20263120728556_c20263120729051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-08T07:26:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1952.8465576171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263121406183_e20263121408557_c20263121409053.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-08T14:06:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3481.529541015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263122046183_e20263122048557_c20263122049054.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-08T20:46:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   42
+  ],
+  "stored_mean_area": 6535.14794921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263131006184_e20263131008557_c20263131009055.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-09T10:06:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 544.8682861328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263140436171_e20263140438544_c20263140439047.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-10T04:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   45
+  ],
+  "stored_mean_area": 6739.384765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263150921172_e20263150923545_c20263150924044.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-11T09:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2771.359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263160201173_e20263160203546_c20263160204065.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-12T02:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   171
+  ],
+  "stored_mean_area": 14414.982421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263160341173_e20263160343546_c20263160344052.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-12T03:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1020
+  ],
+  "stored_mean_area": 66170.640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263160431173_e20263160433546_c20263160434059.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-12T04:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1553
+  ],
+  "stored_mean_area": 98688.90625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263160611173_e20263160613546_c20263160614043.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-12T06:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   702
+  ],
+  "stored_mean_area": 46790.1015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263160701173_e20263160703546_c20263160704049.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-12T07:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   969
+  ],
+  "stored_mean_area": 63116.1640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263160931173_e20263160933546_c20263160934049.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-12T09:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   382
+  ],
+  "stored_mean_area": 27317.93359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263161341173_e20263161343546_c20263161344174.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-12T13:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   129
+  ],
+  "stored_mean_area": 11876.7490234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263170531174_e20263170533547_c20263170534048.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-13T05:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   4181
+  ],
+  "stored_mean_area": 258937.5,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263170801174_e20263170803547_c20263170804042.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-13T08:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2874.93798828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263172351175_e20263172353548_c20263172354060.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-13T23:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   10
+  ],
+  "stored_mean_area": 4620.74658203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263180451175_e20263180453548_c20263180454037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-14T04:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2667.908935546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263181041175_e20263181043548_c20263181044037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-14T10:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   465
+  ],
+  "stored_mean_area": 32329.642578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263181131175_e20263181133548_c20263181134052.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-14T11:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   41
+  ],
+  "stored_mean_area": 6513.24169921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263181451175_e20263181453548_c20263181454051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-14T14:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   340
+  ],
+  "stored_mean_area": 24737.474609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263190006176_e20263190008549_c20263190009040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-15T00:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   29
+  ],
+  "stored_mean_area": 5779.85107421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263190326176_e20263190328549_c20263190329040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-15T03:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   11
+  ],
+  "stored_mean_area": 4648.01611328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263190506176_e20263190508549_c20263190509058.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-15T05:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1262.7601318359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263190646176_e20263190648549_c20263190649069.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-15T06:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   381
+  ],
+  "stored_mean_area": 27231.4921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263190916176_e20263190918549_c20263190919072.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-15T09:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   142
+  ],
+  "stored_mean_area": 12660.2421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263191006176_e20263191008549_c20263191009050.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-15T10:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3185.635498046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263191056176_e20263191058549_c20263191059041.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-15T10:56:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   515
+  ],
+  "stored_mean_area": 35378.25390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263191146176_e20263191148549_c20263191149055.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-15T11:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   175
+  ],
+  "stored_mean_area": 14686.3701171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263201336177_e20263201338551_c20263201339112.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-16T13:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 458.7996826171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263201426177_e20263201428550_c20263201429092.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-16T14:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   607
+  ],
+  "stored_mean_area": 41021.7109375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263201516177_e20263201518551_c20263201519092.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-16T15:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   52
+  ],
+  "stored_mean_area": 7146.48876953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263210801178_e20263210803551_c20263210804060.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-17T08:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1688
+  ],
+  "stored_mean_area": 106956.2734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263210901178_e20263210903551_c20263210904056.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-17T09:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   235
+  ],
+  "stored_mean_area": 18337.083984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263211031178_e20263211033551_c20263211034059.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-17T10:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   527
+  ],
+  "stored_mean_area": 36166.17578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263221321179_e20263221323553_c20263221324067.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-18T13:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 932.535400390625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263230151180_e20263230153553_c20263230154055.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-19T01:51:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1995
+  ],
+  "stored_mean_area": 125640.1015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263230241180_e20263230243553_c20263230244046.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-19T02:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2207
+  ],
+  "stored_mean_area": 138590.25,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263230331180_e20263230333553_c20263230334057.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-19T03:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1438.4776611328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263230601180_e20263230603553_c20263230604055.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-19T06:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   22
+  ],
+  "stored_mean_area": 5370.3564453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263230921180_e20263230923553_c20263230924045.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-19T09:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   576
+  ],
+  "stored_mean_area": 39133.5625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263231101180_e20263231103554_c20263231104051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-19T11:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   95
+  ],
+  "stored_mean_area": 9811.7138671875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263231421180_e20263231423554_c20263231424061.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-19T14:21:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   63
+  ],
+  "stored_mean_area": 7846.97265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263240201181_e20263240203554_c20263240204055.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-20T02:01:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2299.55126953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263240341181_e20263240343554_c20263240344045.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-20T03:41:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1208
+  ],
+  "stored_mean_area": 77671.4921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263240431181_e20263240433554_c20263240434059.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-20T04:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   622
+  ],
+  "stored_mean_area": 41911.09375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263240611181_e20263240613554_c20263240614061.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-20T06:11:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   57
+  ],
+  "stored_mean_area": 7447.88916015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263240931181_e20263240933554_c20263240934056.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-20T09:31:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   107
+  ],
+  "stored_mean_area": 10512.34375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263251306182_e20263251308556_c20263251309058.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-21T13:06:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   964
+  ],
+  "stored_mean_area": 62761.53125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263251356183_e20263251358556_c20263251359124.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-21T13:56:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   522
+  ],
+  "stored_mean_area": 35837.8203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263251536183_e20263251538556_c20263251539089.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-21T15:36:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   744
+  ],
+  "stored_mean_area": 49379.56640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263251626183_e20263251628556_c20263251629084.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-21T16:26:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   884
+  ],
+  "stored_mean_area": 57936.39453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263261046183_e20263261048557_c20263261049064.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-22T10:46:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 762.952392578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263270646184_e20263270648558_c20263270649063.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-23T06:46:18+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 2749.908447265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263271516170_e20263271518543_c20263271519043.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-23T15:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   439
+  ],
+  "stored_mean_area": 30784.205078125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263271836170_e20263271838543_c20263271839035.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-23T18:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   144
+  ],
+  "stored_mean_area": 12790.568359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280026170_e20263280028544_c20263280029036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T00:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   366
+  ],
+  "stored_mean_area": 26348.40625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280231170_e20263280233544_c20263280234041.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T02:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   519
+  ],
+  "stored_mean_area": 35672.83984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280411170_e20263280413544_c20263280414038.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T04:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   304
+  ],
+  "stored_mean_area": 22556.29296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280526170_e20263280528544_c20263280529036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T05:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1079
+  ],
+  "stored_mean_area": 69810.8203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280551171_e20263280553544_c20263280554036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T05:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   263
+  ],
+  "stored_mean_area": 20015.091796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280641171_e20263280643544_c20263280644036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T06:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   84
+  ],
+  "stored_mean_area": 9128.5703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280706171_e20263280708544_c20263280709040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T07:06:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   95
+  ],
+  "stored_mean_area": 9764.21875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280731171_e20263280733544_c20263280734040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T07:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   95
+  ],
+  "stored_mean_area": 9812.4404296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280821171_e20263280823544_c20263280824037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T08:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   186
+  ],
+  "stored_mean_area": 15355.5712890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280846171_e20263280848544_c20263280849036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T08:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   160
+  ],
+  "stored_mean_area": 13758.2919921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263280936171_e20263280938544_c20263280939034.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T09:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   165
+  ],
+  "stored_mean_area": 14048.9736328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281026171_e20263281028544_c20263281029034.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T10:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   145
+  ],
+  "stored_mean_area": 12846.7958984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281051171_e20263281053544_c20263281054041.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T10:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   234
+  ],
+  "stored_mean_area": 18299.3203125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281116171_e20263281118544_c20263281119040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T11:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   316
+  ],
+  "stored_mean_area": 23253.595703125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281141171_e20263281143544_c20263281144036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T11:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   308
+  ],
+  "stored_mean_area": 22768.990234375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281231171_e20263281233544_c20263281234058.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T12:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   595
+  ],
+  "stored_mean_area": 40274.0546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281321171_e20263281323544_c20263281324054.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T13:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   866
+  ],
+  "stored_mean_area": 56833.546875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281346171_e20263281348544_c20263281349051.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T13:46:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3535.593017578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281436171_e20263281438544_c20263281439055.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T14:36:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1952.341796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281526171_e20263281528544_c20263281529050.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T15:26:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   42
+  ],
+  "stored_mean_area": 6586.2578125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281551171_e20263281553544_c20263281554060.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T15:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   90
+  ],
+  "stored_mean_area": 9464.30859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281616171_e20263281618544_c20263281619071.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T16:16:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   81
+  ],
+  "stored_mean_area": 8923.0107421875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263281641171_e20263281643544_c20263281644063.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T16:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   311
+  ],
+  "stored_mean_area": 22988.216796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263282051171_e20263282053545_c20263282054084.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-24T20:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   317
+  ],
+  "stored_mean_area": 23331.890625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263290241171_e20263290243545_c20263290244038.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-25T02:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 1213.1883544921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263291241172_e20263291243545_c20263291244067.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-25T12:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   2928
+  ],
+  "stored_mean_area": 182532.828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263292331172_e20263292333546_c20263292334060.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-25T23:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   534
+  ],
+  "stored_mean_area": 36589.9296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263300111172_e20263300113546_c20263300114037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-26T01:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   413
+  ],
+  "stored_mean_area": 29206.22265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263300431173_e20263300433546_c20263300434048.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-26T04:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   214
+  ],
+  "stored_mean_area": 17050.431640625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263301111173_e20263301113546_c20263301114036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-26T11:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   209
+  ],
+  "stored_mean_area": 16755.494140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263301201173_e20263301203546_c20263301204037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-26T12:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   173
+  ],
+  "stored_mean_area": 14572.859375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263301251173_e20263301253546_c20263301254040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-26T12:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   393
+  ],
+  "stored_mean_area": 27993.474609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263301341173_e20263301343546_c20263301344138.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-26T13:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   381
+  ],
+  "stored_mean_area": 27246.48046875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263301431173_e20263301433546_c20263301434094.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-26T14:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   92
+  ],
+  "stored_mean_area": 9594.7119140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263301611173_e20263301613547_c20263301614086.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-26T16:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   916
+  ],
+  "stored_mean_area": 59843.7734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263302251173_e20263302253547_c20263302254083.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-26T22:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   82
+  ],
+  "stored_mean_area": 8997.294921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263310441174_e20263310443547_c20263310444030.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T04:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   297
+  ],
+  "stored_mean_area": 22122.609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263310531174_e20263310533547_c20263310534037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T05:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   250
+  ],
+  "stored_mean_area": 19216.677734375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263310621174_e20263310623547_c20263310624038.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T06:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   238
+  ],
+  "stored_mean_area": 18497.966796875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263310711174_e20263310713547_c20263310714034.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T07:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   139
+  ],
+  "stored_mean_area": 12494.875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263310941174_e20263310943547_c20263310944035.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T09:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   193
+  ],
+  "stored_mean_area": 15754.369140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263311031174_e20263311033547_c20263311034039.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T10:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   608
+  ],
+  "stored_mean_area": 41076.78515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263311121174_e20263311123547_c20263311124036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T11:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   218
+  ],
+  "stored_mean_area": 17306.6484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263311211174_e20263311213547_c20263311214040.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T12:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   150
+  ],
+  "stored_mean_area": 13175.869140625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263311301174_e20263311303547_c20263311304043.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T13:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   155
+  ],
+  "stored_mean_area": 13437.6572265625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263311351174_e20263311353548_c20263311354095.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T13:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   75
+  ],
+  "stored_mean_area": 8589.73828125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263311531174_e20263311533547_c20263311534061.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T15:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1179
+  ],
+  "stored_mean_area": 75911.15625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263312351175_e20263312353548_c20263312354037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-27T23:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   115
+  ],
+  "stored_mean_area": 11039.4765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263320221175_e20263320223548_c20263320224039.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T02:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   154
+  ],
+  "stored_mean_area": 13402.291015625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263320401175_e20263320403548_c20263320404039.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T04:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   867
+  ],
+  "stored_mean_area": 56860.05078125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263320451175_e20263320453548_c20263320454035.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T04:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   790
+  ],
+  "stored_mean_area": 52189.6328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263320541175_e20263320543548_c20263320544035.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T05:41:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   123
+  ],
+  "stored_mean_area": 11521.1396484375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263320721175_e20263320723548_c20263320724039.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T07:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   699
+  ],
+  "stored_mean_area": 46615.03515625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263320811175_e20263320813548_c20263320814035.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T08:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   245
+  ],
+  "stored_mean_area": 18940.43359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263320901175_e20263320903548_c20263320904038.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T09:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   43
+  ],
+  "stored_mean_area": 6649.1943359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263320951175_e20263320953548_c20263320954037.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T09:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   466
+  ],
+  "stored_mean_area": 32407.189453125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263321221175_e20263321223548_c20263321224039.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T12:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3761.291259765625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263321401175_e20263321403548_c20263321404059.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T14:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   1226
+  ],
+  "stored_mean_area": 78731.1953125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263322311176_e20263322313549_c20263322314173.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-28T23:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   44
+  ],
+  "stored_mean_area": 6672.26318359375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263330501176_e20263330503549_c20263330504039.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-29T05:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   38
+  ],
+  "stored_mean_area": 6319.4833984375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263330911176_e20263330913549_c20263330914036.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-29T09:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   384
+  ],
+  "stored_mean_area": 27424.625,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263331551176_e20263331553550_c20263331554079.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-29T15:51:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3911.934326171875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263331911177_e20263331913550_c20263331914103.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-29T19:11:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   144
+  ],
+  "stored_mean_area": 12759.7236328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263332321177_e20263332323550_c20263332324166.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-29T23:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   54
+  ],
+  "stored_mean_area": 7297.92236328125,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263340921177_e20263340923550_c20263340924048.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-30T09:21:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   225
+  ],
+  "stored_mean_area": 17742.9296875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263341101177_e20263341103550_c20263341104044.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-30T11:01:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   343
+  ],
+  "stored_mean_area": 24894.94921875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G19_s20263342331178_e20263342333551_c20263342334050.nc",
+  "sat": "G19",
+  "era": "post_DO15",
+  "sensing": "2026-11-30T23:31:17+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   0
+  ],
+  "stored_mean_area": 3898.011474609375,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ },
+ {
+  "file": "OR_ABI-L2-FDCF-M6_G18_s20261450930232_e20261450939540_c20261450940062.nc",
+  "sat": "G18",
+  "era": "post_DO15",
+  "sensing": "2026-05-25T09:30:23+00:00",
+  "n_contract_present": 1,
+  "dn_values": [
+   646
+  ],
+  "stored_mean_area": 43380.96875,
+  "stored_min_area": 0.0,
+  "area_outlier": 1,
+  "temp_outlier": 0
+ }
+]

@@ -1,0 +1,207 @@
+[
+ {
+  "file": "OR_ABI-L2-FDCC-M4_G19_s20250601935202_e20250601940102_c20250601942048.nc",
+  "sat": "G19",
+  "era_group": "2025+",
+  "Temp_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Temp_units": "K",
+  "Area_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Area_units": "m2",
+  "Power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "Power_units": "MW",
+  "minimum_fire_temperature_valid_range": [
+   600.0,
+   1200.0
+  ],
+  "minimum_fire_temperature_units": "K",
+  "minimum_fire_area_valid_range": [
+   4000.0,
+   4000000.0
+  ],
+  "minimum_fire_area_units": "m2",
+  "minimum_fire_radiative_power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "minimum_fire_radiative_power_units": "MW",
+  "fire_temperature_outlier_pixel_count_valid_range": null,
+  "fire_temperature_outlier_pixel_count_units": "count",
+  "fire_area_outlier_pixel_count_valid_range": null,
+  "fire_area_outlier_pixel_count_units": "count",
+  "fire_radiative_power_outlier_pixel_count_valid_range": null,
+  "fire_radiative_power_outlier_pixel_count_units": "count"
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G16_s20212001901196_e20212001903569_c20212001904197.nc",
+  "sat": "G16",
+  "era_group": "2021-24",
+  "Temp_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Temp_units": "K",
+  "Area_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Area_units": "m2",
+  "Power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "Power_units": "MW",
+  "minimum_fire_temperature_valid_range": [
+   600.0,
+   1200.0
+  ],
+  "minimum_fire_temperature_units": "K",
+  "minimum_fire_area_valid_range": [
+   4000.0,
+   4000000.0
+  ],
+  "minimum_fire_area_units": "m2",
+  "minimum_fire_radiative_power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "minimum_fire_radiative_power_units": "MW",
+  "fire_temperature_outlier_pixel_count_valid_range": null,
+  "fire_temperature_outlier_pixel_count_units": "count",
+  "fire_area_outlier_pixel_count_valid_range": null,
+  "fire_area_outlier_pixel_count_units": "count",
+  "fire_radiative_power_outlier_pixel_count_valid_range": null,
+  "fire_radiative_power_outlier_pixel_count_units": "count"
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G17_s20222001901177_e20222001903550_c20222001904143.nc",
+  "sat": "G17",
+  "era_group": "2021-24",
+  "Temp_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Temp_units": "K",
+  "Area_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Area_units": "m2",
+  "Power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "Power_units": "MW",
+  "minimum_fire_temperature_valid_range": [
+   600.0,
+   1200.0
+  ],
+  "minimum_fire_temperature_units": "K",
+  "minimum_fire_area_valid_range": [
+   4000.0,
+   4000000.0
+  ],
+  "minimum_fire_area_units": "m2",
+  "minimum_fire_radiative_power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "minimum_fire_radiative_power_units": "MW",
+  "fire_temperature_outlier_pixel_count_valid_range": null,
+  "fire_temperature_outlier_pixel_count_units": "count",
+  "fire_area_outlier_pixel_count_valid_range": null,
+  "fire_area_outlier_pixel_count_units": "count",
+  "fire_radiative_power_outlier_pixel_count_valid_range": null,
+  "fire_radiative_power_outlier_pixel_count_units": "count"
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20242401901181_e20242401903554_c20242401904138.nc",
+  "sat": "G18",
+  "era_group": "2021-24",
+  "Temp_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Temp_units": "K",
+  "Area_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Area_units": "m2",
+  "Power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "Power_units": "MW",
+  "minimum_fire_temperature_valid_range": [
+   600.0,
+   1200.0
+  ],
+  "minimum_fire_temperature_units": "K",
+  "minimum_fire_area_valid_range": [
+   4000.0,
+   4000000.0
+  ],
+  "minimum_fire_area_units": "m2",
+  "minimum_fire_radiative_power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "minimum_fire_radiative_power_units": "MW",
+  "fire_temperature_outlier_pixel_count_valid_range": null,
+  "fire_temperature_outlier_pixel_count_units": "count",
+  "fire_area_outlier_pixel_count_valid_range": null,
+  "fire_area_outlier_pixel_count_units": "count",
+  "fire_radiative_power_outlier_pixel_count_valid_range": null,
+  "fire_radiative_power_outlier_pixel_count_units": "count"
+ },
+ {
+  "file": "OR_ABI-L2-FDCC-M6_G18_s20251001901185_e20251001903558_c20251001904121.nc",
+  "sat": "G18",
+  "era_group": "2025+",
+  "Temp_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Temp_units": "K",
+  "Area_valid_range": [
+   0.0,
+   65530.0
+  ],
+  "Area_units": "m2",
+  "Power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "Power_units": "MW",
+  "minimum_fire_temperature_valid_range": [
+   600.0,
+   1200.0
+  ],
+  "minimum_fire_temperature_units": "K",
+  "minimum_fire_area_valid_range": [
+   4000.0,
+   4000000.0
+  ],
+  "minimum_fire_area_units": "m2",
+  "minimum_fire_radiative_power_valid_range": [
+   0.0,
+   200000.0
+  ],
+  "minimum_fire_radiative_power_units": "MW",
+  "fire_temperature_outlier_pixel_count_valid_range": null,
+  "fire_temperature_outlier_pixel_count_units": "count",
+  "fire_area_outlier_pixel_count_valid_range": null,
+  "fire_area_outlier_pixel_count_units": "count",
+  "fire_radiative_power_outlier_pixel_count_valid_range": null,
+  "fire_radiative_power_outlier_pixel_count_units": "count"
+ }
+]
