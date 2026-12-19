@@ -92,6 +92,23 @@ The v2 rerun covered all 2,016 original GOES-19 CONUS scans from May 25–31, 20
 
 All 1,947 nonempty power checks became compatible when the minimum was omitted. All 69 empty power populations reported zero for both extrema. In 46 of the 101 inconclusive area cases, the reported count included one or two more pixels than had usable area values. The other 55 lacked usable summary statistics. Temperature and area minima were unavailable throughout the week.
 
+**Onset and unchecked summary fields.** Slot-level sampling (2025-05-20/21,
+GOES-18 and GOES-19) pinpoints the zero-minimum behavior to the GOES-R
+Ground System DO.15.00.00 go-live (GOES-18 1701Z; GOES-19 between the
+17:26 correct slot and the 17:56 first-zero slot, with 17:31–17:51 slots
+absent during the switchover outage): minima for FDCC and FDCF alike
+behave as a running minimum seeded at 0 over producer-internal values.
+Pre-DO.15 files carry correct nonzero minima. Standard deviations are
+population statistics over the contract populations (an interval-box
+formulation is required for area DN-0 clipping) and are not
+verdict-bearing. Outlier pixel counts are diagnostic-only: the power
+count matches the PUG [75,50000] MW limits in sampled files, but the
+area count (equal to the stored area count in sampled files) and
+temperature count (zero despite sub-600 K pixels) are falsified against
+their documented ranges ([4000, 4×10⁶] m² and [600,1200] K) and remain
+diagnostic pending producer-definition adjudication. None of these
+fields enters a verdict.
+
 ### Counting Zero Power Minima
 
 Among the same 1,947 scans with eligible power readings, 1,947 files reported a minimum of zero. Recalculating the minimum from eligible pixels gave zero in **0 of 1,947** scans. The 69 empty scans are excluded on both sides. A zero in a file's summary alone cannot tell an analyst whether any eligible pixel measured zero.

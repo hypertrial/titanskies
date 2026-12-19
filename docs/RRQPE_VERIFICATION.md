@@ -30,7 +30,9 @@ of the stored maximum, stated a priori from the file's own
 Still reported, never verdict (diagnostics): stored minimum, mean, and
 standard-deviation (population or sample) over the same < 100 mm/h
 subset, compared inside the same envelope;
-`total_rain_volume` (stored NaN in pre-flight files); and
+`total_rain_volume` (numeric before 2025-05-21 as an uncapped sum over
+good pixels with rate >1 mm/h; stored −999 from DO.15, then NaN from
+2026-07-09); and
 `rainfall_rate_outlier_pixel_count` (no candidate definition matched).
 
 Z3 remains the producer (exact rational counts and the maximum
@@ -60,12 +62,25 @@ download failures):
   Every UNSAT file from 2025-01 through 2025-05 (16/16 each month)
   stores mean/standard-deviation over *positive-rate* good pixels
   (0 < rate < 100 mm/h: e.g. stored mean 8.444 vs all-good mean 0.124,
-  matching the positive-only mean 8.44438), while files from mid-2025
-  onward store them over *all* good pixels below 100 mm/h. No in-file
-  variable discriminates the eras; the transition month (2025-06) is
-  mixed. The 19 minimum failures follow the same pattern: the stored
-  minimum is the smallest *positive float* rate, which is not
-  DN-decidable (DN 0 mixes exact-zero and small-positive floats).
+  matching the positive-only mean 8.44438), while files after
+  2025-05-21 store them over *all* good pixels below 100 mm/h. Slot-level
+  sampling pinpoints the switch to the GOES-R Ground System DO.15.00.00
+  go-live on 2025-05-21 (GOES-19: last positive-only slot 17:30Z, first
+  all-good slot 17:50Z, 17:40 slot absent; GOES-18 flips at its 1701Z
+  go-live) — the same deployment that introduced the FDCC zero-minimum
+  writer behavior. June 2025 files are uniformly all-good; May is the
+mixed month. No *documented, semantic* in-file variable discriminates
+the eras, but two undocumented DO.15 casualties separate them
+empirically: the `spatial_resolution` string ("2km at nadir" →
+"2.0km at nadir"; perfect on 707/707 classified files) and
+`total_rain_volume` (numeric → −999 fill at DO.15, perfect on 368/368
+cached 2025 files and every transition sample; the later flip to NaN
+in 2026 — pinpointed to 2026-07-09 14:40–17:00Z — is not marked by the
+format string). The 19
+  minimum failures do not cleanly follow the switch: the stored minimum
+  behaves as the smallest *positive float* rate in the early era, which
+  is not DN-decidable (DN 0 mixes exact-zero and small-positive floats),
+  and post-switch minima still fail in both directions.
 
 Under the discovery gate's adjudication rule these are definition
 mismatches, so the v1 moments claim was not promoted post-hoc. Contract
@@ -98,6 +113,7 @@ minimum diagnostic UNSAT on 18 files) without affecting any verdict.
 - The maximum sub-claim is over good pixels with rate < 100 mm/h (the
   provider's statistics subset); pixels at or above 100 mm/h enter only
   the rain count.
-- Mean/standard-deviation era-scoping would require an in-file
-  discriminator for the provider definition change, which the archived
-  files do not carry; they remain diagnostics until one is found.
+- Mean/standard-deviation era-scoping would require a *documented* in-file
+  discriminator for the provider definition change. Empirical markers
+  exist (above) but are undocumented DO.15 casualties, so the moments
+  remain diagnostics; era-scoping on those markers is not promoted.

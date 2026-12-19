@@ -15,13 +15,13 @@ finding here identifies a provider root cause.
 
 | Product | What was checked | Headline result | Status |
 | --- | --- | --- | --- |
-| GOES-19 fire (`ABI-L2-FDCC`) | Count/minimum/mean/maximum of temperature, area, and power against the file's own pixels | Power minimum is 0 MW in 100% of usable scans (1,947/1,947 in May 2026; 23,370/23,370 in Sep–Nov 2026) while the recomputed minimum is never 0; every scan becomes compatible when that one field is omitted. Temperature and area show no contradictions (their minima are unavailable throughout). | Public study. Best-guess cause (unproven): zero-initialised/uncomputed minimum field. See the downstream note below. |
+| GOES-19 fire (`ABI-L2-FDCC`) | Count/minimum/mean/maximum of temperature, area, and power against the file's own pixels | Power minimum is 0 MW in 100% of usable scans (1,947/1,947 in May 2026; 23,370/23,370 in Sep–Nov 2026) while the recomputed minimum is never 0; every scan becomes compatible when that one field is omitted. Temperature and area show no contradictions (their minima are unavailable throughout). | Public study. Onset bracketed to slot level: GOES-R Ground System DO.15.00.00 writer change (2025-05-21; GOES-18 1701Z slot, GOES-19 bracketed 17:26–17:56Z) — minima behave as a running minimum seeded at 0 over producer-internal values (FDCC and FDCF alike); pre-DO.15 minima are correct. See the downstream note below. |
 | Landsat Collection 2 | `CLOUD_COVER` metadata vs the `QA_PIXEL` clear-bit fraction; QA_RADSAT reserved bits | Cloud-cover: 349 of 480 scenes disagreed in the v1 audit (median gap 3.08 points vs a 0.5-point allowance) — adjudicated a quantity mismatch (scene-level CFMask percentage vs clear-bit fraction over usable pixels), not provider error. Reserved bits: 480/480 clean. | Contract v2: cloud-cover comparison is **diagnostic-only**; QA_RADSAT reserved-bit claim is the verdict claim. |
 | VIIRS 375 m active fire | Fire-mask class counts and exact FRP sums against mask pixels | 144 granules: 128 SAT, 16 UNKNOWN (no fire records), 0 UNSAT under the pinned 0-based record indexing. The wrong indexing base produces 127 false contradictions. | Promoted. |
 | IMERG Final Run V07 | Daily accumulations vs the sum of 48 half-hourly rates; monthly vs daily sums inside calibration-ratio bounds | Under v1, ~7–10% of daily cells were UNSAT at pure rounding scale (median gap 4.3e-8) — the single-neighbour interval was stricter than the provider's accumulation. Under the derived accumulation-error bound (v2): all 14,184 discovery UNSAT cells collapse, and 4,579 withheld-frame cells collapse with 0 survivors. Monthly claim unchanged (interval-only). | Contract v2. |
 | GOES-19 GLM lightning | Event→group→flash hierarchy closure: counts, ID uniqueness, parent-reference sets | 350/350 files SAT (5,606,450 events), 0 Lean disagreements. Packed energies remain diagnostic-only. | Promoted. |
 | Sentinel-2 L2A SCL | Ten published SCL class percentages vs the SCL band in the same tile | 339/340 SAT on the discovery frame (1 empty tile UNKNOWN), 340/340 SAT on the withheld frame, 0 Lean disagreements, zero verified contradictions. | Promoted (Dec 2026), zero-yield gate clause. |
-| GOES-19 RRQPE rainfall | Stored counts, minimum, maximum, mean, and standard deviation vs good-quality pixels | Original audit: counts and maximum passed 352/352; mean/std/min failed because NOAA changed the moments definition mid-archive (positive-only pixels before mid-2025). Under contract v2 (counts + maximum verdict-bearing, moments diagnostic): withheld audit 320/320 SAT, 0 Lean disagreements. | Promoted in scoped v2 form. |
+| GOES-19 RRQPE rainfall | Stored counts, minimum, maximum, mean, and standard deviation vs good-quality pixels | Original audit: counts and maximum passed 352/352; mean/std/min failed because NOAA changed the moments definition at the DO.15 go-live (positive-only pixels before 2025-05-21; empirical era markers exist but are undocumented). Under contract v2 (counts + maximum verdict-bearing, moments diagnostic): withheld audit 320/320 SAT, 0 Lean disagreements. | Promoted in scoped v2 form. |
 
 ## How the checking is done
 
@@ -84,6 +84,14 @@ found **no downstream consumer of the erroneous scalar**:
 - Archival integrity: **low–moderate** — the wrong value is permanently in
   the archive in a redundant, recomputable field; a future fix should be
   versioned so it does not masquerade as a geophysical discontinuity.
+
+A follow-up impact investigation (December 2026) extended the downstream
+census to FDCF minima, FDCC outlier counts, RRQPE `total_rain_volume`, and
+GLM `event_time_offset` filtering: no demonstrated operational or scientific
+consumer was found for any of them (diagnostic/demo readers only), so their
+grades are latent-only — RRQPE volume moderate *conditional* on consumption
+that was not found, GLM [0,20] a documentation trap (the range is documented
+nowhere; the packing bound is [−5,20]) rather than data loss.
 
 ## Per-product contracts
 

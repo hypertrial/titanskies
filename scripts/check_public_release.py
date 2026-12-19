@@ -26,6 +26,7 @@ INVESTIGATION_BUNDLES = (
     "artifacts/next-frontiers/",
     "artifacts/next-frontiers-investigation/",
     "artifacts/findings-impact/",
+    "artifacts/modis-slstr-reopen/",
 )
 INVESTIGATION_BUNDLE_SUFFIXES = {".md", ".py", ".json", ".jsonl", ".csv", ".tsv", ".txt", ".log"}
 

@@ -22,5 +22,5 @@ export default defineConfig([
       sourceType: "module",
     },
   },
-  globalIgnores([".cache/research/**", ".venv*/**", ".next/**", ".next-*/**", "node_modules/**", "public/demo/**", "ingest/**", "api/**", "tests/python/**", "next-env.d.ts", ".local/**", "dist/**"]),
+  globalIgnores([".cache/research/**", ".venv*/**", ".next/**", ".next-*/**", "node_modules/**", "public/demo/**", "ingest/**", "api/**", "tests/python/**", "next-env.d.ts", ".local/**", "dist/**", "artifacts/**"]),
 ]);
