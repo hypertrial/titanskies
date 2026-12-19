@@ -74,7 +74,7 @@ esac
         assert f"volume rm titanskies-platform-data-{arch}-" in calls
         assert f"volume rm titanskies-platform-cache-{arch}-" in calls
         assert f"image rm titanskies-platform-{arch}:verify-" in calls
-    assert calls.index("buildx build --platform linux/arm64") < calls.index("buildx build --platform linux/amd64")
+    # Architectures build concurrently, so log order between them is undefined.
 
 
 def test_platform_verifier_fails_when_builder_lacks_a_target(tmp_path: Path) -> None:
