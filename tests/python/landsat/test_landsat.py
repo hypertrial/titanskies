@@ -109,6 +109,13 @@ def test_supplier_provenance_forms_are_recognised() -> None:
         {"supplier_checksum_sha512": "1340" + "c" * 128},
         {"supplier_checksum_sha256": "  "},
         {"supplier_checksum_sha256": "not-a-digest"},
+        # Wrong length for the algorithm a key names never verifies.
+        {"supplier_content_md5": "a" * 64},
+        {"supplier_s3_etag_md5": "a" * 64},
+        {"supplier_checksum_sha512": "a" * 64},
+        {"supplier_checksum_sha3_256": "a" * 32},
+        {"supplier_checksum_sha256": "a" * 32},
+        {"supplier_sha256": "a" * 128},
     ):
         assert not has_supplier_checksum(provenance), provenance
     # The diagnostic cloud comparison records verification only.

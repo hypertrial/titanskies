@@ -51,6 +51,7 @@ __all__ = [
     "ERROR",
     "SAT",
     "SUPPLIER_CHECKSUM_KEYS",
+    "SUPPLIER_CHECKSUM_LENGTHS",
     "TIMEOUT",
     "UNKNOWN",
     "UNSAT",
@@ -99,6 +100,24 @@ SUPPLIER_CHECKSUM_KEYS: tuple[str, ...] = (
     "supplier_checksum_sha3_256",
 )
 
+# Hex-digest lengths accepted per key. Keys naming a specific algorithm
+# accept only that algorithm's length (an MD5 key carrying a 64-hex
+# SHA-256 verifies nothing); generic lineage keys accept any standard
+# digest length (32 MD5, 40 SHA-1, 64 SHA-256/SHA3-256, 128 SHA-512).
+SUPPLIER_CHECKSUM_LENGTHS: dict[str, frozenset[int]] = {
+    "supplier_checksum": frozenset((32, 40, 64, 128)),
+    "supplier_checksum_sha256": frozenset((64,)),
+    "supplier_sha256": frozenset((64,)),
+    "supplier_digest": frozenset((32, 40, 64, 128)),
+    "supplierSha256": frozenset((64,)),
+    "landsatlook_checksum": frozenset((32, 40, 64, 128)),
+    "stac_checksum": frozenset((32, 40, 64, 128)),
+    "supplier_content_md5": frozenset((32,)),
+    "supplier_s3_etag_md5": frozenset((32,)),
+    "supplier_checksum_sha512": frozenset((128,)),
+    "supplier_checksum_sha3_256": frozenset((64,)),
+}
+
 
 def format_fraction(value: Fraction) -> str:
     if value.denominator == 1:
@@ -109,9 +128,10 @@ def format_fraction(value: Fraction) -> str:
 def has_supplier_checksum(provenance: Mapping[str, Any] | None) -> bool:
     """True iff ``provenance`` carries a supplier checksum field holding a hex digest.
 
-    Accepted lengths are the MD5 (32), SHA-1 (40), SHA-256/SHA3-256 (64),
-    and SHA-512 (128) hex digest lengths; any other value under a supplier
-    key does not verify provenance.
+    Lengths are enforced per key (:data:`SUPPLIER_CHECKSUM_LENGTHS`):
+    algorithm-named keys accept only their algorithm's hex length,
+    generic lineage keys accept any standard digest length. Any other
+    value under a supplier key does not verify provenance.
     """
     if provenance is None:
         return False
@@ -119,7 +139,7 @@ def has_supplier_checksum(provenance: Mapping[str, Any] | None) -> bool:
         value = provenance.get(key)
         if isinstance(value, str):
             candidate = value.strip().lower()
-            if len(candidate) in (32, 40, 64, 128) and all(c in "0123456789abcdef" for c in candidate):
+            if len(candidate) in SUPPLIER_CHECKSUM_LENGTHS[key] and all(c in "0123456789abcdef" for c in candidate):
                 return True
     return False
 
