@@ -14,7 +14,12 @@ mid-archive and the minimum excludes exact-zero floats; counts and maximum
 passed 352/352 but are not promoted post-hoc, so RRQPE is research-only
 (`docs/RRQPE_VERIFICATION.md`). Sentinel-2 SCL is research-only: no CDSE
 credentials existed in the working environment, so 0 of 340 sampled items
-could be decided (`docs/SENTINEL2_VERIFICATION.md`).
+could be decided (`docs/SENTINEL2_VERIFICATION.md`). Release-kit note from
+that pass: every `scripts/verify_release.sh` node passed except
+`containers`, which could not run because no Docker daemon was available
+in the working environment (`/var/run/docker.sock` absent; recorded in
+`artifacts/verify-logs/release/containers.log`) — unrelated to these
+changes and to be re-run where Docker is available.
 
 ## Pilot-1 audit (this machine, 2026-12-18)
 
