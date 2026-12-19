@@ -8,11 +8,11 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python UV_PYTHON=3.12
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 COPY --from=uv /uv /usr/local/bin/uv
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN --mount=type=cache,target=/root/.npm npm ci
 COPY pyproject.toml uv.lock .python-version ./
-RUN uv python install 3.12 && uv sync --frozen --no-dev --extra legacy --no-install-project
+RUN --mount=type=cache,target=/root/.cache/uv uv python install 3.12 && uv sync --frozen --no-dev --extra legacy --no-install-project
 COPY . .
-RUN npm run build && cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
+RUN --mount=type=cache,target=/app/.next/cache npm run build && cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
 
 FROM node:22-bookworm-slim@sha256:83f487e0a63425e5b4d146fb5e5be574bcbe1b7b843d3ebafdd95eaf7767a7e5 AS runtime
 WORKDIR /app

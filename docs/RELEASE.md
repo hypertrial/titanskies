@@ -8,7 +8,11 @@ The canonical release implementation is [`scripts/release`](../scripts/release).
 2. Confirm `package.json` contains the intended `X.Y.Z` version and `docs/releases/vX.Y.Z.md` exists.
 3. Restrict approval on the `release` and `trusted-mac` environments to the repository owner (`mattfaltyn`) and allow owner self-review so releases never depend on another account. Configure `mattfaltyn` directly—not the shared administrator role—as the always-on bypass actor for the protected `main` ruleset. Protect `v*` tags with separate active rulesets: repository administrators may create them, while nobody may update or delete them unless `mattfaltyn` explicitly authorizes that specific destructive operation.
 4. Create and push an annotated `vX.Y.Z` tag at a commit contained in protected `main` history. Pushing the tag does not start runners.
-5. Manually dispatch `release.yml` on that exact tag, with `runner=hosted`. The workflow ref must be `refs/tags/vX.Y.Z`; a branch dispatch fails the release script. It first runs the full release gate with read-only permissions. Only after that succeeds does the protected publish job receive package, release, and OIDC permissions. It builds `linux/amd64` and `linux/arm64`, validates platform-bound SBOM and `mode=max` provenance, signs the digest keylessly, verifies its exact workflow identity, proves anonymous visibility, moves `latest`, and creates the GitHub Release last.
+5. Manually dispatch `release.yml` on that exact tag, with `runner=hosted`. The workflow ref must be `refs/tags/vX.Y.Z`; a branch dispatch fails the release script. It first runs the full release gate with read-only permissions as parallel jobs — checks, web, one container job per architecture, and ingest artifacts — followed by an aggregator `verify` job that re-runs the tag and `main`-history gate (`scripts/release verify-tag`). Only after that succeeds does the protected publish job receive package, release, and OIDC permissions. It builds `linux/amd64` and `linux/arm64`, validates platform-bound SBOM and `mode=max` provenance, signs the digest keylessly, verifies its exact workflow identity, proves anonymous visibility, moves `latest`, and creates the GitHub Release last.
+
+### Local release verification
+
+`./scripts/verify_release.sh` runs the same gate locally as a parallel DAG (`scripts/verify_release.py`): demo generation and ingest artifacts start immediately, checks and container smokes wait for demo generation, and the frontend stage waits for both. Every stage gets a log under `artifacts/verify-logs/release/` and timings in `artifacts/verify-release-summary.json`; a lock file refuses overlapping local runs. `TITANSKIES_VERIFY_JOBS=1` restores sequential execution, `TITANSKIES_VERIFY_JOBS=N` caps concurrent stages, and `TITANSKIES_PYTEST_SHARDS=1` runs the Python suite in one process instead of sharded nodes. The full kit ran in about 3 minutes before parallelization; the long poles are now the container builds and the frontend stage.
 
 The workflow publishes only `vX.Y.Z` and `latest`. The GitHub Release contains the CycloneDX SBOM, third-party notices, versioned release notes, and image digest record. GitHub supplies source archives.
 
@@ -54,7 +58,7 @@ Use this only for a trusted ref already present in `hypertrial/titanskies` when 
      --ephemeral --unattended --no-default-labels --labels "$label"
    ```
 
-7. Run `./run.sh`. The runner accepts the verification job and auto-deregisters. For a release, the protected publish job then queues on the same derived label; approve the `release` environment, extract a second fresh runner directory, register another ephemeral runner with the same label and a new one-use token, and run it once. A rerun increments `RUN_ATTEMPT`, so derive and register the new label shown by that attempt.
+7. Run `./run.sh`. Each ephemeral runner accepts one job and auto-deregisters, so register a fresh runner (new directory, new one-use token, same derived label) for each queued job — the split verification jobs and, for a release, the protected publish job after approving the `release` environment. A rerun increments `RUN_ATTEMPT`, so derive and register the new label shown by that attempt.
 8. On failure, copy `_diag` to a private operator location. Remove every runner directory, then confirm the repository has no registered runner:
 
    ```sh

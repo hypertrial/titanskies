@@ -28,7 +28,7 @@ def test_all_third_party_actions_are_pinned_to_full_commit_shas() -> None:
 
 
 def test_ci_is_minimal_except_on_manual_dispatch() -> None:
-    ci = _workflow("ci.yml").split("\n  independent-risk:")[0]
+    ci = _workflow("ci.yml").split("\n  independent-checks:")[0]
     setup = (ROOT / ".github/actions/setup/action.yml").read_text(encoding="utf-8")
     assert "permissions:\n  contents: read\n" in ci
     assert "pull_request:" in ci and "branches: [main]" in ci
@@ -107,7 +107,7 @@ def test_heavy_runs_web_and_containers_monthly_and_mac_only_when_dispatched() ->
     assert "brew install" not in heavy
 
 
-def test_release_has_minimal_permissions_and_delegates_to_one_script() -> None:
+def test_release_splits_verification_and_aggregates_before_publish() -> None:
     release = _workflow("release.yml")
     assert "permissions:\n  contents: read\n" in release
     assert 'COREPACK_ENABLE_AUTO_PIN: "0"' in release
@@ -119,14 +119,15 @@ def test_release_has_minimal_permissions_and_delegates_to_one_script() -> None:
     assert "workflow_dispatch:" in release
     assert "mac_label" not in release
     assert "format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt)" in release
-    assert release.count("format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt)") == 2
+    assert release.count("format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt)") == 6
     assert "environment: ${{ inputs.runner == 'mac' && 'trusted-mac' || 'release-verification' }}" in release
-    assert release.count("runs-on:") == 2
+    assert release.count("runs-on:") == 7
     assert "self-hosted" not in release
     assert "./.github/actions/setup" in release
     assert release.index("actions/checkout@") < release.index("./.github/actions/setup")
     assert "./scripts/bootstrap-ci-tools" in (ROOT / ".github/actions/setup/action.yml").read_text(encoding="utf-8")
-    assert release.count("./scripts/release verify") == 1
+    assert release.count("./scripts/release verify-tag") == 1
+    assert "./scripts/release verify\n" not in release
     assert release.count("./scripts/release publish") == 1
     assert "inputs.runner != 'mac'" in release
     assert "brew install" not in release
@@ -136,19 +137,27 @@ def test_release_has_minimal_permissions_and_delegates_to_one_script() -> None:
 
 def test_release_grants_write_and_oidc_only_to_publish_after_verified_artifact() -> None:
     release = _workflow("release.yml")
+    artifacts = release.split("\n  artifacts:", 1)[1].split("\n  verify:", 1)[0]
     verify = release.split("  verify:", 1)[1].split("\n  publish:", 1)[0]
     publish = release.split("\n  publish:", 1)[1]
 
+    assert "permissions:\n      contents: read\n" in artifacts
+    assert "contents: write" not in artifacts
+    assert "packages: write" not in artifacts
+    assert "id-token: write" not in artifacts
+    assert "actions/upload-artifact@" in artifacts
+    assert "artifact_name=release-metadata-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" in artifacts
+    assert "artifact_name: ${{ steps.release_metadata.outputs.artifact_name }}" in artifacts
+    assert "name: ${{ steps.release_metadata.outputs.artifact_name }}" in artifacts
+    assert "artifacts/sbom.cdx.json" in artifacts
+    assert "artifacts/THIRD_PARTY_NOTICES.md" in artifacts
     assert "permissions:\n      contents: read\n" in verify
     assert "contents: write" not in verify
     assert "packages: write" not in verify
     assert "id-token: write" not in verify
-    assert "actions/upload-artifact@" in verify
-    assert "artifact_name=release-metadata-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" in verify
-    assert "artifact_name: ${{ steps.release_metadata.outputs.artifact_name }}" in verify
-    assert "name: ${{ steps.release_metadata.outputs.artifact_name }}" in verify
-    assert "artifacts/sbom.cdx.json" in verify
-    assert "artifacts/THIRD_PARTY_NOTICES.md" in verify
+    assert "needs: [checks, web, containers-amd64, containers-arm64, artifacts]" in verify
+    assert "artifact_name: ${{ needs.artifacts.outputs.artifact_name }}" in verify
+    assert "revision: ${{ steps.release-verify.outputs.revision }}" in verify
 
     assert "needs: verify" in publish
     assert "permissions:\n      contents: write\n      packages: write\n      id-token: write\n" in publish
@@ -163,6 +172,7 @@ def test_release_grants_write_and_oidc_only_to_publish_after_verified_artifact()
 def test_independent_risk_verification_defaults_to_full() -> None:
     ci = _workflow("ci.yml")
     assert "needs.checks.outputs.risk" in ci
+    assert ci.count("needs.checks.outputs.risk == 'true'") == 3
     assert "risk=true" in ci
     assert "git merge-base --is-ancestor" in ci
     assert "git diff --quiet" in ci
@@ -176,7 +186,10 @@ def test_only_pull_request_ci_skips_emulated_arm64() -> None:
     ci = _workflow("ci.yml")
     assert "TITANSKIES_CONTAINER_ARCHES: amd64" in ci
     assert 'qemu: "false"' in ci
-    for name in ("heavy.yml", "release.yml"):
-        assert "TITANSKIES_CONTAINER_ARCHES" not in _workflow(name)
+    assert "TITANSKIES_CONTAINER_ARCHES" not in _workflow("heavy.yml")
+    release = _workflow("release.yml")
+    assert "TITANSKIES_CONTAINER_ARCHES: amd64" in release
+    assert "TITANSKIES_CONTAINER_ARCHES: arm64" in release
+    assert "ubuntu-24.04-arm" in release
     script = (ROOT / "scripts" / "verify-container-platforms").read_text()
     assert "${TITANSKIES_CONTAINER_ARCHES:-arm64 amd64}" in script

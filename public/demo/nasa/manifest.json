@@ -40,19 +40,19 @@
       "id": "viirs"
     },
     {
-      "contractContentSha256": "931300532e0cdfeece0446b3da8d7653a1ea18f46269bc2649ad031d11f36c94",
+      "contractContentSha256": "ecc0eeb9b0c92efd8d77c55b881d1a891cb6df899ba12a0049c3738e77a8362d",
       "contractVersion": "imerg/v1",
       "evidence": [
         {
           "kind": "imerg-evidence",
           "path": "demo/imerg/evidence-daily-counterexample.json",
-          "sha256": "7bf47674bcf65bc68b73e831f8ef2a779e06bdae14f8dd6a3e8c06ec09d00060",
+          "sha256": "ad334492003ca412175eee7f4d80b42581ed97f1fe7ff3e2fe050734ad387064",
           "status": "UNSAT"
         },
         {
           "kind": "imerg-evidence",
           "path": "demo/imerg/evidence-monthly-counterexample.json",
-          "sha256": "af880d7933c50c8c4dae6a68bb981fcd8485ba34620099d5bc1bb50fd471ba40",
+          "sha256": "841029a58f9c81cd788bb5fd6cf0159f7dccc50631a066150e1e1ed06e4c2303",
           "status": "UNSAT"
         }
       ],

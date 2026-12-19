@@ -7,8 +7,8 @@ cd "$root"
 
 mode=${1:-publish}
 case "$mode" in
-  verify|publish) ;;
-  *) fail "usage: scripts/release [verify|publish]" ;;
+  verify|verify-tag|publish) ;;
+  *) fail "usage: scripts/release [verify|verify-tag|publish]" ;;
 esac
 
 image=ghcr.io/hypertrial/titanskies
@@ -206,6 +206,16 @@ if [ "$mode" = verify ]; then
     printf 'revision=%s\n' "$revision" >> "$GITHUB_OUTPUT"
   fi
   printf 'Verified TitanSkies %s at %s\n' "$version" "$revision"
+  exit 0
+fi
+
+if [ "$mode" = verify-tag ]; then
+  verify_remote_tag
+  verify_main_history
+  if [ -n "${GITHUB_OUTPUT:-}" ]; then
+    printf 'revision=%s\n' "$revision" >> "$GITHUB_OUTPUT"
+  fi
+  printf 'Verified TitanSkies %s tag at %s\n' "$version" "$revision"
   exit 0
 fi
 

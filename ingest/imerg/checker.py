@@ -190,11 +190,13 @@ class MonthlyResult:
 def check_daily_cell(half_hours: Sequence[Fraction], daily: Fraction) -> DailyCellResult:
     """Decide one daily cell exactly.
 
-    ``half_hours`` are the cell's half-hourly ``precipitationCal`` values
-    already converted exactly from float32; ``daily`` is the published daily
-    accumulation converted the same way.  A row that is not exactly 48 values,
-    or contains a negative value (the pilot excluded negatives), is
-    unavailable, as is a negative ``daily``.
+    ``half_hours`` are the cell's half-hourly precipitation *rates*
+    (mm/hr) already converted exactly from float32; ``daily`` is the
+    published daily accumulation converted the same way. The accumulation
+    is half the sum of the 48 rates (each rate applies for 0.5 hours; the
+    pilot accumulated with the same ``* 0.5`` factor).  A row that is not
+    exactly 48 values, or contains a negative value (the pilot excluded
+    negatives), is unavailable, as is a negative ``daily``.
     """
     values: tuple[Fraction | None, ...] = tuple(half_hours)
     if len(values) != HALF_HOURS_PER_DAY:
@@ -208,7 +210,7 @@ def check_daily_cell(half_hours: Sequence[Fraction], daily: Fraction) -> DailyCe
         return DailyCellResult(status=UNKNOWN, half_hours=values, daily=daily, reason="negative half-hourly value")
     if daily < 0:
         return DailyCellResult(status=UNKNOWN, half_hours=values, daily=daily, reason="negative daily value")
-    total = sum((value for value in values if value is not None), Fraction(0))
+    total = sum((value for value in values if value is not None), Fraction(0)) * Fraction(1, 2)
     try:
         lo, hi = float32_interval(daily)
     except ValueError as error:

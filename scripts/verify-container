@@ -24,7 +24,10 @@ if [ "${GITHUB_ACTIONS:-}" = true ]; then
     --cache-from type=gha --cache-to type=gha,mode=max \
     --tag "ghcr.io/hypertrial/titanskies:$version" .
 else
-  TITANSKIES_VERSION=$version compose --project-name "$project" build --pull
+  docker buildx build --pull --load \
+    --cache-from type=local,src=.cache/docker \
+    --cache-to type=local,dest=.cache/docker,mode=max \
+    --tag "ghcr.io/hypertrial/titanskies:$version" .
 fi
 
 # Seed the data volume with the bundled synthetic fire demo (hermetic: no

@@ -69,18 +69,35 @@ def collection_concept(short_name: str) -> str:
 
 
 def download(url: str, token: str, dest: Path) -> None:
-    request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
-    tmp = dest.with_suffix(dest.suffix + ".part")
-    with urllib.request.urlopen(request, timeout=900) as response, tmp.open("wb") as out:
-        while True:
-            chunk = response.read(1 << 20)
-            if not chunk:
-                break
-            out.write(chunk)
-    tmp.replace(dest)
+    last_error: Exception | None = None
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+            tmp = dest.with_suffix(dest.suffix + ".part")
+            with urllib.request.urlopen(request, timeout=900) as response, tmp.open("wb") as out:
+                while True:
+                    chunk = response.read(1 << 20)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+            tmp.replace(dest)
+            return
+        except Exception as error:  # GES DISC intermittently returns 502s
+            last_error = error
+            time.sleep(5 * (attempt + 1) ** 2)
+    raise RuntimeError(f"download failed after retries: {last_error}")
 
 
 def granule_files(cache: Path, kind: str, concept: str, day: str, token: str) -> list[Path]:
+    # Cache first: CMR granule queries are slow, and a rerun after a fix
+    # should reuse whatever a previous run already downloaded. Granule
+    # titles embed the YYYYMMDD start, so a filename glob finds the day.
+    kind_dir = cache / kind
+    if kind_dir.is_dir():
+        ymd = day.replace("-", "")
+        cached = sorted(p for p in kind_dir.glob(f"*{ymd}*") if not p.name.endswith(".part"))
+        if cached:
+            return cached
     data = get_json(f"{CMR_GRANULES}?collection_concept_id={concept}&temporal={day}T00:00:00Z,{day}T23:59:59Z&page_size=100")
     entries = data["feed"]["entry"]
     paths: list[Path] = []
@@ -89,13 +106,15 @@ def granule_files(cache: Path, kind: str, concept: str, day: str, token: str) ->
         dest = cache / kind / (str(entry["title"]).replace(":", "_") + ".nc4")
         dest.parent.mkdir(parents=True, exist_ok=True)
         if not dest.exists():
+            print(f"downloading {dest.name}", flush=True)
             download(url, token, dest)
         paths.append(dest)
     return paths
 
 
 def sliced_flat(field: Any) -> tuple[Fraction | None, ...]:
-    return tuple(value for row in field.rows[::STRIDE] for value in row[::STRIDE])
+    # The reader already applied STRIDE when the field was read.
+    return field.flat_values()
 
 
 def main() -> int:
@@ -125,7 +144,7 @@ def main() -> int:
             timed: list[tuple[Any, tuple[Fraction | None, ...]]] = []
             shape: tuple[int, ...] | None = None
             for path in hhr_paths:
-                field = read_precipitation_cal(path)
+                field = read_precipitation_cal(path, stride=STRIDE)
                 shape = shape or field.shape
                 if field.shape != shape:
                     raise ValueError("half-hourly grid shapes differ")
@@ -135,7 +154,7 @@ def main() -> int:
             if len({when for when, _ in timed}) != 48:
                 daily_summary[day] = {"conclusive": "unavailable", "reason": "half-hourly times are not 48 distinct instants"}
                 continue
-            daily_field = read_precipitation_cal(df_paths[0])
+            daily_field = read_precipitation_cal(df_paths[0], stride=STRIDE)
             if daily_field.shape != shape:
                 raise ValueError("daily grid shape differs from half-hourly")
             daily_flat = sliced_flat(daily_field)
@@ -169,7 +188,7 @@ def main() -> int:
             df_paths = granule_files(args.cache_dir, "df", concepts["df"], day, token)
             if len(df_paths) != 1:
                 raise ValueError(f"{day}: {len(df_paths)} daily granules (need 1)")
-            field = read_precipitation_cal(df_paths[0])
+            field = read_precipitation_cal(df_paths[0], stride=STRIDE)
             shape = shape or field.shape
             if field.shape != shape:
                 raise ValueError("daily grid shapes differ within month")
@@ -182,18 +201,22 @@ def main() -> int:
         mo_paths = [p for p in mo_paths if f"{year}{month}01" in p.name]
         if len(mo_paths) != 1:
             raise ValueError(f"monthly granules for {MONTHLY_MONTH}: {len(mo_paths)} (need 1)")
-        monthly_field = read_precipitation_cal(mo_paths[0])
+        monthly_field = read_precipitation_cal(mo_paths[0], stride=STRIDE)
         if monthly_field.shape != shape:
             raise ValueError("monthly grid shape differs from daily")
         monthly_flat = sliced_flat(monthly_field)
         del monthly_field
+        # The published monthly value is a mean rate (mm/hr); the claim
+        # compares accumulations, so convert with the pilot's factor
+        # generalised: hours in month = 24 * days in month.
+        monthly_factor = 24 * days_in_month
         counts_m: dict[str, int] = {}
         for index, monthly_value in enumerate(monthly_flat):
             if monthly_value is None:
                 counts_m["UNAVAILABLE_NO_MONTHLY"] = counts_m.get("UNAVAILABLE_NO_MONTHLY", 0) + 1
                 continue
             series = [flat[index] for flat in daily_flats]
-            result_m = check_monthly(series, monthly_value)
+            result_m = check_monthly(series, monthly_value * monthly_factor)
             counts_m[result_m.status] = counts_m.get(result_m.status, 0) + 1
         monthly_summary = {"conclusive": "ok", "month": MONTHLY_MONTH, "cellsSampled": len(monthly_flat), "countsByStatus": counts_m}
         print(f"monthly {MONTHLY_MONTH}: {counts_m}", flush=True)

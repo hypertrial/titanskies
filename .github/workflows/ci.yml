@@ -71,8 +71,42 @@ jobs:
           echo 'Public app checks passed. Production still requires a separate [Vercel promotion](https://github.com/hypertrial/titanskies/blob/main/docs/VERCEL.md#from-a-public-commit-to-production).' >> "$GITHUB_STEP_SUMMARY"
           echo "Public app revision: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
 
-  independent-risk:
-    name: Independent high-risk verification
+  independent-checks:
+    name: Independent high-risk checks
+    needs: checks
+    if: github.event_name != 'workflow_dispatch' && needs.checks.outputs.risk == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Verify science checks
+        run: |
+          ./scripts/verify-checks
+          ./scripts/run_python.sh -m pytest tests/research -q
+
+  independent-web:
+    name: Independent high-risk web verification
+    needs: checks
+    if: github.event_name != 'workflow_dispatch' && needs.checks.outputs.risk == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          playwright: "true"
+      - name: Verify browser and demo
+        run: ./scripts/verify-web
+
+  independent-containers:
+    name: Independent high-risk container verification
     needs: checks
     if: github.event_name != 'workflow_dispatch' && needs.checks.outputs.risk == 'true'
     runs-on: ubuntu-latest
@@ -84,15 +118,10 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
-          playwright: "true"
           docker: "true"
           qemu: "false"
-      - name: Verify science, browser and container
+      - name: Verify containers
         env:
           # Native amd64 only; weekly heavy and release checks still build arm64.
           TITANSKIES_CONTAINER_ARCHES: amd64
-        run: |
-          ./scripts/verify-checks
-          ./scripts/run_python.sh -m pytest tests/research -q
-          ./scripts/verify-web
-          ./scripts/verify-containers
+        run: ./scripts/verify-containers

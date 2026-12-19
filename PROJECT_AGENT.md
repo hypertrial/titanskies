@@ -85,7 +85,13 @@ Run `scripts/verify-checks` before pushing. Manual CI and the monthly or manuall
 dispatched hosted Heavy workflow run that command plus the research suite.
 Heavy also runs Playwright e2e and the container smokes.
 `npm run verify:release` remains the public-release gate and starts only when
-`release.yml` is dispatched on the annotated tag. Additional completion
+`release.yml` is dispatched on the annotated tag (now as parallel checks, web,
+per-architecture container, and artifacts jobs feeding a tag/history
+aggregator). Verify wrappers run stages concurrently via
+`scripts/verify_runner.py`; set `TITANSKIES_VERIFY_JOBS=1` for sequential
+execution and `TITANSKIES_PYTEST_SHARDS=1` for a single-process pytest run.
+Per-stage logs and timing summaries land under `artifacts/verify-logs/` and
+`artifacts/verify-*-summary.json`. Additional completion
 checks named by those workflows include:
 `npm run check:public`, `scripts/run_python.sh -m mypy`,
 `scripts/run_python.sh -m pytest`, Playwright e2e, docker image build, and

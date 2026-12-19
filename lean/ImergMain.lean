@@ -8,9 +8,11 @@ common positive denominator chosen by the Python bridge
 Daily:
   `IMERG1 <scale> <lo> <hi> <n> <x1> ... <xn>`
   SAT iff `lo <= x1 + ... + xn <= hi` (scaled).  The bridge sends the 48
-  half-hourly `precipitationCal` values of one cell scaled by a common
+  half-hourly precipitation rates of one cell scaled by a common
   denominator together with the scaled endpoints of the daily value's
-  float32 rounding interval.
+  float32 rounding interval.  Because each rate applies for 0.5 hours,
+  the bridge scales the endpoints by twice the values' scale, so this
+  test decides half the rate sum against the daily interval.
 
 Monthly:
   `IMONTH1 <scale> <sumDailyScaled> <lo> <hi>`

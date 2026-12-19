@@ -122,8 +122,8 @@ def _imerg_records() -> tuple[dict[str, Any], list[tuple[str, dict[str, Any], st
 
     contract = load_contract()
     source: dict[str, Any] = {"synthetic": True, "description": "Synthetic IMERG-like grids defined in scripts/generate_nasa_demo.py"}
-    tenth = Fraction(1, 10)
-    half_hourly = [[tenth] * 48, [tenth] * 48]
+    fifth = Fraction(1, 5)
+    half_hourly = [[fifth] * 48, [fifth] * 48]
     daily = [exact_fraction_from_float32(4.8), Fraction(99)]
     daily_result = check_daily_grid(half_hourly, daily)
     daily_records = build_daily_evidence(contract, daily_result, git_revision=GIT_REVISION, source=source)

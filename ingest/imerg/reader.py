@@ -3,12 +3,17 @@
 Mirrors the essentials of the pilot reader (`research/pilot/imerg.py`):
 
 - the field is `precipitationCal` under the `Grid` group (searched
-  recursively as a fallback, like the pilot's finder);
+  recursively as a fallback, like the pilot's finder); the current V07
+  GES DISC cloud distribution renames the same calibrated field to
+  `precipitation` (under `Grid` in half-hourly granules, at the root in
+  daily/monthly granules), which is accepted as a fallback name;
 - an embedded CF `time` must be present, a single finite non-fill value,
-  with a standard/gregorian/proleptic_gregorian calendar and units that
-  `netCDF4.num2date` decodes (the pilot additionally matched the decoded
-  time against the filename granule interval; here the decoded time is
-  returned for the caller to perform that check);
+  with a standard/gregorian/proleptic_gregorian/julian calendar and units
+  that `netCDF4.num2date` decodes (the pilot additionally matched the
+  decoded time against the filename granule interval; here the decoded
+  time is returned for the caller to perform that check — with the julian
+  calendar the decoded date is a Julian-calendar date, so callers must
+  use it for ordering only, never as a Gregorian timestamp);
 - precipitation units must be one of the pilot's recognised forms when
   present;
 - fill, masked, nonfinite and negative values are missing inputs (the
@@ -47,7 +52,7 @@ RECOGNISED_UNITS = frozenset(
         "mm d-1",
     }
 )
-ALLOWED_CALENDARS = frozenset({"standard", "gregorian", "proleptic_gregorian"})
+ALLOWED_CALENDARS = frozenset({"standard", "gregorian", "proleptic_gregorian", "julian"})
 
 
 @dataclass(frozen=True)
@@ -159,12 +164,33 @@ def _read_coordinates(dataset: Any, group: str) -> tuple[tuple[float, ...], tupl
     return lat, lon
 
 
-def read_precipitation_cal(path: Path, *, field: str = "precipitationCal", group: str = "Grid") -> ImergField:
-    """Read one granule's precipitation grid as exact ``Fraction`` rows."""
+def read_precipitation_cal(
+    path: Path,
+    *,
+    field: str = "precipitationCal",
+    group: str = "Grid",
+    stride: int = 1,
+) -> ImergField:
+    """Read one granule's precipitation grid as exact ``Fraction`` rows.
+
+    With ``stride > 1`` only every stride-th row and column is converted
+    (the raw array is sliced before any per-cell work, so conversion of the
+    kept cells is identical); returned rows, coordinates, and the
+    missing/negative counts then describe the strided subgrid only. The
+    default ``stride=1`` reads the full grid.
+    """
+    if stride < 1:
+        raise ValueError(f"stride must be >= 1, got {stride}")
     with netCDF4.Dataset(path) as dataset:
         observed_time, time_units, calendar = _read_time(dataset, group)
         latitudes, longitudes = _read_coordinates(dataset, group)
-        variable = _find_variable(dataset, group, field)
+        variable = None
+        found_field = field
+        for candidate in dict.fromkeys((field, "precipitationCal", "precipitation")):
+            variable = _find_variable(dataset, group, candidate)
+            if variable is not None:
+                found_field = candidate
+                break
         if variable is None:
             raise ValueError(f"{field} field is missing")
         units = _text_attr(variable, "units", "")
@@ -177,15 +203,20 @@ def read_precipitation_cal(path: Path, *, field: str = "precipitationCal", group
         raw = np.ma.asarray(variable[:])
         if raw.ndim == 3:
             if raw.shape[0] != 1:
-                raise ValueError(f"expected a single-time {field} field, got shape {raw.shape}")
+                raise ValueError(f"expected a single-time {found_field} field, got shape {raw.shape}")
             raw = raw[0]
         elif raw.ndim == 0:
             raw = raw.reshape(1, 1)
         elif raw.ndim == 1:
             raw = raw.reshape(1, -1)
         elif raw.ndim != 2:
-            raise ValueError(f"unsupported {field} shape {raw.shape}")
+            raise ValueError(f"unsupported {found_field} shape {raw.shape}")
         mask = np.ma.getmaskarray(raw)
+        if stride > 1:
+            raw = raw[::stride, ::stride]
+            mask = mask[::stride, ::stride]
+            latitudes = latitudes[::stride]
+            longitudes = longitudes[::stride]
         rows: list[tuple[Fraction | None, ...]] = []
         missing = 0
         negative = 0
@@ -212,7 +243,7 @@ def read_precipitation_cal(path: Path, *, field: str = "precipitationCal", group
         calendar=calendar,
         latitudes=latitudes,
         longitudes=longitudes,
-        field_name=field,
+        field_name=found_field,
         missing_count=missing,
         negative_count=negative,
     )

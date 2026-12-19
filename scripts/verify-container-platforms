@@ -23,6 +23,8 @@ for arch in $arches; do
     || { echo "Docker Buildx does not support $platform" >&2; exit 1; }
 done
 
+workdir=$(mktemp -d "${TMPDIR:-/tmp}/titanskies-platforms.XXXXXX")
+
 cleanup_platform() {
   arch=$1
   docker rm --force "titanskies-platform-web-$arch-$$" >/dev/null 2>&1 || true
@@ -34,10 +36,12 @@ cleanup_platform() {
 cleanup() {
   cleanup_platform arm64
   cleanup_platform amd64
+  rm -rf "$workdir"
 }
 trap cleanup EXIT HUP INT TERM
 
-for arch in $arches; do
+smoke_one() {
+  arch=$1
   platform="linux/$arch"
   image="titanskies-platform-$arch:verify-$$"
   data_volume="titanskies-platform-data-$arch-$$"
@@ -49,7 +53,10 @@ for arch in $arches; do
       --cache-from type=gha --cache-to type=gha,mode=max \
       --tag "$image" .
   else
-    docker buildx build --platform "$platform" --load --tag "$image" .
+    docker buildx build --platform "$platform" --load \
+      --cache-from type=local,src=.cache/docker \
+      --cache-to type=local,dest=.cache/docker,mode=max \
+      --tag "$image" .
   fi
   actual_arch=$(docker image inspect "$image" --format '{{.Architecture}}')
   [ "$actual_arch" = "$arch" ] || {
@@ -83,4 +90,28 @@ for arch in $arches; do
 
   cleanup_platform "$arch"
   printf '%s build and health smoke passed\n' "$platform"
+}
+
+# Architectures are independent (distinct images, volumes, containers);
+# build and smoke them concurrently, then report every failure.
+pids=""
+for arch in $arches; do
+  ( smoke_one "$arch" ) >"$workdir/$arch.log" 2>&1 &
+  pids="$pids $!"
 done
+
+fail=0
+for pid in $pids; do
+  wait "$pid" || fail=1
+done
+
+if [ "$fail" -eq 0 ]; then
+  for arch in $arches; do
+    cat "$workdir/$arch.log"
+  done
+else
+  for arch in $arches; do
+    cat "$workdir/$arch.log" >&2
+  done
+fi
+[ "$fail" -eq 0 ]

@@ -137,7 +137,10 @@ esac
         "image rm titanskies-platform-arm64:verify-",
     ):
         assert resource in calls
-    assert "buildx build --platform linux/amd64" not in calls
+    # Architectures run concurrently: amd64 still builds (and is cleaned up)
+    # even though arm64 failed its health smoke.
+    assert "buildx build --platform linux/amd64" in calls
+    assert "rm --force titanskies-platform-web-amd64-" in calls
 
 
 def test_platform_verifier_rejects_loaded_image_architecture_and_cleans_image(tmp_path: Path) -> None:

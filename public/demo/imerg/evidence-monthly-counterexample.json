@@ -4,7 +4,7 @@
     "90"
   ],
   "assumptions": {
-    "basis": "NASA GPM IMERG Final Run V07 (V07B granules) as used by the February 2024 pilot in research/pilot/imerg.py and research/pilot/catalog.py, following the V07 Technical Documentation (TDOC) documentation set for the Final Run: half-hourly Grid/precipitationCal rates, embedded CF times inside the named granule intervals, published daily accumulations, and gauge calibration applied only at monthly scale with documented ratio bounds 0.2 to 3.",
+    "basis": "NASA GPM IMERG Final Run V07 (V07B granules) as used by the February 2024 pilot in research/pilot/imerg.py and research/pilot/catalog.py, following the V07 Technical Documentation (TDOC) documentation set for the Final Run: half-hourly calibrated precipitation rates (Grid/precipitationCal in the pilot layout; precipitation at root or under Grid in the V07 GES DISC cloud layout), embedded CF times inside the named granule intervals, published daily accumulations, and gauge calibration applied only at monthly scale with documented ratio bounds 0.2 to 3.",
     "interpretation": "imerg-v07-v1",
     "monthlyClaim": "interval feasibility only; exact equality is never claimed for monthly values"
   },
@@ -15,7 +15,7 @@
   "constraint": {
     "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun ratio () Real)\n(assert\n (>= ratio (/ 1.0 5.0)))\n(assert\n (>= 3.0 ratio))\n(assert\n (let ((?x44 (* ratio 30.0)))\n (>= ?x44 (/ 16383999.0 16384.0))))\n(assert\n (let ((?x44 (* ratio 30.0)))\n(<= ?x44 (/ 16384001.0 16384.0))))\n(check-sat)\n"
   },
-  "digest": "fd4784dace2a96d3cbd3c4da17153f02ab92c877b1597db6c2e05c43ae2bf775",
+  "digest": "295278137736849a0979a47a92f1453c00f89ea42dab4762f2fe6e0358c2b782",
   "explanation": "No calibration ratio inside the contract bounds [1/5, 3] puts the published monthly accumulation within the float32 rounding interval of the scaled sum of published daily values. The monthly claim is interval feasibility only, never exact equality.",
   "findingKind": "monthly",
   "interval": [
@@ -46,7 +46,7 @@
   },
   "sumDaily": "30",
   "validator": {
-    "contractContentSha256": "931300532e0cdfeece0446b3da8d7653a1ea18f46269bc2649ad031d11f36c94",
+    "contractContentSha256": "ecc0eeb9b0c92efd8d77c55b881d1a891cb6df899ba12a0049c3738e77a8362d",
     "contractVersion": "imerg/v1",
     "gitRevision": "synthetic-demo",
     "interpretationId": "imerg-v07-v1",

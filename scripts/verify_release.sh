@@ -1,14 +1,9 @@
 #!/bin/sh
 set -eu
 
-trap 'exit 129' HUP
-trap 'exit 130' INT
-trap 'exit 143' TERM
-
 cd "$(dirname "$0")/.."
 
-./scripts/verify-checks
-./scripts/verify-demo
-./scripts/verify-ingest-artifacts
-./scripts/verify-frontend
-./scripts/verify-container-smokes
+# Parallel DAG orchestrator: per-stage logs and timing summaries land in
+# artifacts/verify-logs/release/ and artifacts/verify-release-summary.json.
+# TITANSKIES_VERIFY_JOBS=1 restores sequential execution.
+exec ./scripts/run_python.sh scripts/verify_release.py "$@"

@@ -53,7 +53,15 @@ def lean_binary() -> Path:
 
 
 def build_daily_line(half_hours: Sequence[Fraction], daily: Fraction) -> str:
-    """Build the documented `IMERG1` scaled-integer line for one daily cell."""
+    """Build the documented `IMERG1` scaled-integer line for one daily cell.
+
+    The accumulation is half the sum of the 48 rates (each applies for
+    0.5 hours), matching `check_daily_cell`: the half-hourly values are
+    scaled by ``scale`` while the interval endpoints are scaled by
+    ``2 * scale``, so the Lean test ``lo <= Σx <= hi`` over the sent
+    integers decides ``Σ(values) / 2`` against ``[lo, hi]`` in unscaled
+    terms. The Lean checker itself is unchanged.
+    """
     values = list(half_hours)
     if len(values) != HALF_HOURS_PER_DAY:
         raise ValueError(f"expected {HALF_HOURS_PER_DAY} half-hourly values, got {len(values)}")
@@ -61,7 +69,7 @@ def build_daily_line(half_hours: Sequence[Fraction], daily: Fraction) -> str:
         raise ValueError("negative values are unavailable and are never sent to the Lean checker")
     lo, hi = float32_interval(daily)
     scale = common_denominator([*values, lo, hi])
-    tokens = ["IMERG1", str(scale), str(scaled_int(lo, scale)), str(scaled_int(hi, scale)), str(len(values))]
+    tokens = ["IMERG1", str(scale), str(scaled_int(lo, 2 * scale)), str(scaled_int(hi, 2 * scale)), str(len(values))]
     tokens.extend(str(scaled_int(value, scale)) for value in values)
     return " ".join(tokens)
 

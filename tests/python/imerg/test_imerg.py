@@ -44,15 +44,15 @@ def test_float32_interval_exact_endpoints() -> None:
 
 
 def test_feasible_daily_cell() -> None:
-    result = check_daily_cell([F(1, 2)] * 48, f32(24.0))
+    result = check_daily_cell([F(1, 2)] * 48, f32(12.0))
     assert result.status == SAT
-    assert result.total == F(24)
+    assert result.total == F(12)
 
 
 def test_infeasible_daily_cell_with_counterexample() -> None:
     grid = check_daily_grid(
         [[F(1, 2)] * 48, [F(1)] * 48],
-        [f32(24.0), f32(24.0)],
+        [f32(12.0), f32(12.0)],
     )
     assert grid.feasible == 1
     assert grid.infeasible == 1
@@ -60,8 +60,8 @@ def test_infeasible_daily_cell_with_counterexample() -> None:
     counterexample = grid.counterexample
     assert counterexample is not None
     assert counterexample.cell_index == 1
-    assert counterexample.total == F(48)
-    assert counterexample.daily == f32(24.0)
+    assert counterexample.total == F(24)
+    assert counterexample.daily == f32(12.0)
     assert grid.z3 is not None
     assert grid.z3.status == UNSAT
     assert "sum" in grid.z3.smtlib
@@ -70,10 +70,11 @@ def test_infeasible_daily_cell_with_counterexample() -> None:
 def test_daily_boundary_at_float32_interval_edges() -> None:
     daily = f32(1.0)
     lo, hi = float32_interval(daily)
-    assert check_daily_cell(row(hi), daily).status == SAT
-    assert check_daily_cell(row(lo), daily).status == SAT
-    above = hi + (hi - daily)
-    below = lo - (daily - lo)
+    # Effective accumulation is half the row sum, so double the targets.
+    assert check_daily_cell(row(2 * hi), daily).status == SAT
+    assert check_daily_cell(row(2 * lo), daily).status == SAT
+    above = 2 * hi + (hi - daily)
+    below = 2 * lo - (daily - lo)
     assert check_daily_cell(row(above), daily).status == UNSAT
     assert check_daily_cell(row(below), daily).status == UNSAT
 
@@ -93,14 +94,14 @@ def test_missing_half_hour_is_unavailable_never_zero_filled() -> None:
 
 def test_time_major_grid_layout() -> None:
     half_hourly = [[F(1), F(1, 2)] for _ in range(48)]
-    grid = check_daily_grid(half_hourly, [f32(48.0), f32(24.0)])
+    grid = check_daily_grid(half_hourly, [f32(24.0), f32(12.0)])
     assert grid.feasible == 2
     assert grid.total == 2
 
 
 def test_daily_z3_matches_pure_checker() -> None:
-    feasible = check_daily_cell([F(1, 2)] * 48, f32(24.0))
-    infeasible = check_daily_cell([F(1)] * 48, f32(24.0))
+    feasible = check_daily_cell([F(1, 2)] * 48, f32(12.0))
+    infeasible = check_daily_cell([F(1)] * 48, f32(12.0))
     assert z3_check_daily_cell(feasible).status == SAT
     decision = z3_check_daily_cell(infeasible)
     assert decision.status == UNSAT
@@ -146,7 +147,7 @@ def test_contract_hash_and_fields() -> None:
 
 def test_evidence_seal_round_trip() -> None:
     contract = load_contract()
-    grid = check_daily_grid([[F(1)] * 48], [f32(24.0)])
+    grid = check_daily_grid([[F(1)] * 48], [f32(12.0)])
     records = build_daily_evidence(contract, grid, git_revision="testrev", source={"sha256": "abc"})
     assert len(records) == 1
     record = records[0]
@@ -193,6 +194,40 @@ def test_netcdf_reader_round_trip(tmp_path: Path) -> None:
     assert field.observed_time.hour == 12
     assert field.latitudes == (float(np.float32(25.05)), float(np.float32(25.15)))
     assert field.flat_values() == (F(1, 2), None, F(2), None)
+
+
+def test_netcdf_reader_v07_cloud_layout(tmp_path: Path) -> None:
+    # V07 GES DISC cloud granules: root (daily) `precipitation` with a
+    # leading single-time dimension and a julian-calendar time variable.
+    path = tmp_path / "v07.nc4"
+    with netCDF4.Dataset(path, "w", format="NETCDF4") as dataset:
+        dataset.createDimension("lat", 2)
+        dataset.createDimension("lon", 2)
+        dataset.createDimension("time", 1)
+        time_var = dataset.createVariable("time", "f8", ("time",))
+        time_var.units = "days since 1980-01-06 00:00:00Z"
+        time_var.calendar = "julian"
+        time_var[:] = [16597.0]
+        precip = dataset.createVariable("precipitation", "f4", ("time", "lat", "lon"), fill_value=np.float32(-9999.9))
+        precip.units = "mm/day"
+        precip[0, :, :] = np.array([[0.5, -9999.9], [2.0, 0.0]], dtype=np.float32)
+    field = read_precipitation_cal(path)
+    assert field.field_name == "precipitation"
+    assert field.calendar == "julian"
+    assert field.rows == ((F(1, 2), None), (F(2), F(0)))
+    assert field.missing_count == 1
+
+
+def test_netcdf_reader_stride_subsamples_exactly(tmp_path: Path) -> None:
+    path = tmp_path / "synthetic.nc4"
+    _write_fixture(path)
+    full = read_precipitation_cal(path)
+    strided = read_precipitation_cal(path, stride=2)
+    assert strided.rows == ((full.rows[0][0],),)
+    assert strided.missing_count == 0  # sampled cell (0.5) is present; fill/NaN cells are skipped
+    assert strided.latitudes == full.latitudes[::2]
+    with pytest.raises(ValueError, match="stride"):
+        read_precipitation_cal(path, stride=0)
 
 
 def test_netcdf_reader_requires_time(tmp_path: Path) -> None:

@@ -23,19 +23,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify:
-    if: >-
-      github.event_name != 'workflow_dispatch' ||
-      inputs.runner == 'hosted' ||
-      inputs.runner == 'mac'
+  checks:
     runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner == 'mac' && format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt) || 'ubuntu-latest' }}
     environment: ${{ inputs.runner == 'mac' && 'trusted-mac' || 'release-verification' }}
     permissions:
       contents: read
-    outputs:
-      revision: ${{ steps.release-verify.outputs.revision }}
-      artifact_name: ${{ steps.release_metadata.outputs.artifact_name }}
-    timeout-minutes: 120
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          python: ${{ inputs.runner != 'mac' && 'true' || 'false' }}
+      - name: Verify checks and research suite
+        run: |
+          ./scripts/verify-checks
+          ./scripts/run_python.sh -m pytest tests/research -q
+
+  web:
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner == 'mac' && format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt) || 'ubuntu-latest' }}
+    environment: ${{ inputs.runner == 'mac' && 'trusted-mac' || 'release-verification' }}
+    permissions:
+      contents: read
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -44,13 +56,74 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           playwright: "true"
+          python: ${{ inputs.runner != 'mac' && 'true' || 'false' }}
+      - name: Verify demo and frontend
+        run: ./scripts/verify-web
+
+  containers-amd64:
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner == 'mac' && format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt) || 'ubuntu-latest' }}
+    environment: ${{ inputs.runner == 'mac' && 'trusted-mac' || 'release-verification' }}
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
           docker: "true"
           python: ${{ inputs.runner != 'mac' && 'true' || 'false' }}
-      - id: release-verify
-        run: ./scripts/release verify
+      - name: Verify linux/amd64 container
+        env:
+          TITANSKIES_CONTAINER_ARCHES: amd64
+        run: ./scripts/verify-container-smokes
+
+  containers-arm64:
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner == 'mac' && format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt) || 'ubuntu-24.04-arm' }}
+    environment: ${{ inputs.runner == 'mac' && 'trusted-mac' || 'release-verification' }}
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          docker: "true"
+          python: ${{ inputs.runner != 'mac' && 'true' || 'false' }}
+      - name: Verify linux/arm64 container
+        env:
+          TITANSKIES_CONTAINER_ARCHES: arm64
+        run: ./scripts/verify-container-smokes
+
+  artifacts:
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner == 'mac' && format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt) || 'ubuntu-latest' }}
+    environment: ${{ inputs.runner == 'mac' && 'trusted-mac' || 'release-verification' }}
+    permissions:
+      contents: read
+    outputs:
+      revision: ${{ steps.release_metadata.outputs.revision }}
+      artifact_name: ${{ steps.release_metadata.outputs.artifact_name }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          python: ${{ inputs.runner != 'mac' && 'true' || 'false' }}
+      - name: Verify ingest artifacts
+        run: ./scripts/verify-ingest-artifacts
       - id: release_metadata
         name: Name this attempt's immutable release metadata
-        run: echo "artifact_name=release-metadata-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "artifact_name=release-metadata-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ steps.release_metadata.outputs.artifact_name }}
@@ -59,6 +132,27 @@ jobs:
             artifacts/THIRD_PARTY_NOTICES.md
           if-no-files-found: error
           retention-days: 7
+
+  verify:
+    name: Verify release tag and history
+    needs: [checks, web, containers-amd64, containers-arm64, artifacts]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      revision: ${{ steps.release-verify.outputs.revision }}
+      artifact_name: ${{ needs.artifacts.outputs.artifact_name }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          docker: "true"
+      - id: release-verify
+        run: ./scripts/release verify-tag
 
   publish:
     needs: verify
