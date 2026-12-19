@@ -11,3 +11,5 @@ lean_exe titanskies_viirs where
   root := `ViirsMain
 lean_exe titanskies_imerg where
   root := `ImergMain
+lean_exe titanskies_glm where
+  root := `GlmMain

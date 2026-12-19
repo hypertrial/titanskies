@@ -1,0 +1,54 @@
+{
+  "version": "glm/v1",
+  "contractVersion": 1,
+  "productId": "GOES19-GLM-L2-LCFA",
+  "datasetName": "glm-l2-lcfa",
+  "product": {
+    "id": "GOES19-GLM-L2-LCFA",
+    "title": "GOES-19 GLM Level-2 Lightning Detection (LCFA)",
+    "datasetName": "glm-l2-lcfa"
+  },
+  "interpretation": {
+    "id": "glm-lcfa-v1",
+    "version": 1,
+    "basis": "Operational GOES-19 GLM-L2-LCFA files (20-second segments) carry global event/group/flash IDs, parent references (event_parent_group_id, group_parent_flash_id), scalar event_count/group_count/flash_count variables, and dimension lengths number_of_events/groups/flashes. Pre-flight Dec 2026 on real files (2026 day 353 hour 00) pinned: scalar counts equal dimension lengths; IDs are unique within a file; the set of event parent IDs equals the set of group IDs in the same file, and the set of group parent IDs equals the set of flash IDs (files are closed under grouping). Operational files carry no per-group or per-flash stored counts, so no stored-count claim exists; energies are packed integers at per-variable scales and plain physical sums disagree at the 1e-2 relative level (quantization), so energies are diagnostic only and never enter a verdict."
+  },
+  "validation": {
+    "ruleSetVersion": "glm-lcfa-1"
+  },
+  "verification": {
+    "solver": "z3"
+  },
+  "claim": {
+    "satellite": "GOES-19",
+    "variables": {
+      "eventIds": "event_id",
+      "groupIds": "group_id",
+      "flashIds": "flash_id",
+      "eventParentGroupId": "event_parent_group_id",
+      "groupParentFlashId": "group_parent_flash_id",
+      "eventCount": "event_count",
+      "groupCount": "group_count",
+      "flashCount": "flash_count"
+    },
+    "dimensions": {
+      "events": "number_of_events",
+      "groups": "number_of_groups",
+      "flashes": "number_of_flashes"
+    },
+    "basis": "One file is SAT iff scalar counts equal array lengths for events/groups/flashes, all three ID arrays are unique, every event parent ID is a group ID in the same file, every group appears as an event parent, every group parent ID is a flash ID in the same file, and every flash appears as a group parent. An all-empty file (0/0/0) is vacuously SAT. UNSAT requires supplier provenance (the S3 object ETag published by the distributor is accepted under the supplier_checksum key); without it a contradiction is UNKNOWN with the gate named while the SMT-LIB still encodes it."
+  },
+  "namespace": {
+    "manifests": "glm/manifests",
+    "assets": "glm/assets",
+    "latest": "glm/latest.json",
+    "status": "glm/status.json"
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  }
+}
