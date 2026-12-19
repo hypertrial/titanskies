@@ -89,10 +89,17 @@ regression file (`TITANSKIES_FIRE_REGRESSION_FILE`) is unrelated and remains.
 `lean/setup.sh` installs the same pinned, checksum-verified release tarball outside
 the repository for environments without elan.
 
-GitHub CI does not install Lean: the routine CI job runs only a fixed subset of the
-Python tests, which does not include `test_lean.py`, and no workflow calls
-`make verify`. Full-suite runs (`scripts/verify-checks` via workflow dispatch, the
-independent-risk job, Heavy, and the Mac release gate) will therefore fail
-`test_lean.py` until a pinned Lean install step is added to those jobs; locally,
-`make lean-build` (or `make verify`) builds the checker first. This exclusion is
-stated here and in [study.md](study.md) rather than hidden.
+GitHub CI installs Lean only where the full suite runs. The routine PR/push
+`checks` job in `.github/workflows/ci.yml` runs with `lean: false` (and
+`MINIMAL_CI`) and executes only a fixed subset of the Python tests, which excludes
+`test_lean.py`, so it neither installs Lean nor needs the binary. The full-suite
+jobs — `independent-checks` for high-risk PRs, the Heavy `web` and `verify-mac`
+jobs, the Release `checks` job, and a manually dispatched CI `checks` run — pass
+`lean: "true"` to `.github/actions/setup`, which installs the pinned toolchain via
+`lean/setup.sh` and builds the checker with `make lean-build` before their
+full-suite runs (`scripts/verify-checks`, directly or via `verify_release.sh`,
+which includes `test_lean.py`). Locally, `make verify`
+(or `make lean-build`) builds the checker first, so a missing binary fails
+`test_lean.py` rather than skipping; that failure mode now applies only to a
+full-suite run that has not built the checker, not to CI jobs that enable Lean.
+This split is stated here and in [study.md](study.md) rather than hidden.
