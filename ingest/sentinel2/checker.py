@@ -9,9 +9,10 @@ float32 ulps at 100; see ``effective_tolerance``).
 ``CLOUDY_PIXEL_PERCENTAGE`` is an Level-1C cloud-mask field and is never
 part of the claim.
 
-UNSAT requires supplier provenance (same gate/keys as Landsat); CDSE STAC
-assets publish a SHA-256 ``file:checksum`` that the audit verifies
-against the downloaded bytes before passing it as provenance.
+UNSAT requires supplier provenance (same gate/keys as Landsat); the audit
+passes provenance only for forms verified on real bytes (Dec 2026): the
+CDSE STAC ``file:checksum`` multihash suffix (SHA3-256) and the CDSE S3
+single-part ETag (MD5), each compared against the downloaded bytes first.
 """
 
 from __future__ import annotations

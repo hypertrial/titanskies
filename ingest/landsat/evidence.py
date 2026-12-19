@@ -1,4 +1,11 @@
-"""Sealed evidence records for Landsat cloud-cover checks."""
+"""Sealed evidence records for the Landsat QA_RADSAT reserved-bit claim.
+
+The v1 cloud-cover evidence kind (``landsat-evidence``, built by the
+former ``build_evidence``) is retired under contract v2
+(``landsat-qa-v2``): the cloud-cover comparison is diagnostic-only and
+seals no verdict record. The sole sealed Landsat evidence kind is
+``landsat-radsat-evidence`` via :func:`build_radsat_evidence`.
+"""
 
 from __future__ import annotations
 
@@ -6,85 +13,12 @@ import hashlib
 from collections.abc import Mapping
 from typing import Any
 
-from ingest.landsat.checker import SUPPLIER_CHECKSUM_KEYS, CloudCoverResult, RadsatResult, format_fraction
+from ingest.landsat.checker import SUPPLIER_CHECKSUM_KEYS, RadsatResult
 from ingest.landsat.contract import LandsatContract
 from ingest.verification.core import canonical_json_bytes, seal_record, validator_record
 
 EVIDENCE_SCHEMA_VERSION = 1
-EVIDENCE_KIND = "landsat-evidence"
 RADSAT_EVIDENCE_KIND = "landsat-radsat-evidence"
-
-
-def build_evidence(
-    contract: LandsatContract,
-    result: CloudCoverResult,
-    *,
-    source: Mapping[str, Any],
-    git_revision: str,
-    provenance: Mapping[str, Any] | None = None,
-) -> dict[str, Any]:
-    """Build one sealed ``landsat-evidence`` record for a check result.
-
-    The record is sealed with :func:`ingest.verification.core.seal_record`;
-    the digest covers the canonical JSON of the record without it.
-    """
-    counts = result.counts
-    record: dict[str, Any] = {
-        "schemaVersion": EVIDENCE_SCHEMA_VERSION,
-        "kind": EVIDENCE_KIND,
-        "source": dict(source),
-        "validator": validator_record(
-            git_revision=git_revision,
-            contract_version=contract.version,
-            contract_content_sha256_value=contract.content_sha256,
-            interpretation_id=contract.interpretation_id,
-            interpretation_version=contract.interpretation_version,
-            rule_set_version=contract.rule_set_version,
-        ),
-        "result": {
-            "status": result.status,
-            "detail": result.detail,
-            "computedPercent": format_fraction(result.computed_percent) if result.computed_percent is not None else None,
-            "reportedPercent": format_fraction(result.reported) if result.reported is not None else None,
-            "expectedClearPercent": format_fraction(result.expected_clear_percent) if result.expected_clear_percent is not None else None,
-            "tolerancePercent": format_fraction(result.tolerance),
-            "counts": {
-                "total": counts.total,
-                "usable": counts.usable,
-                "fill": counts.fill,
-                "clear": counts.clear,
-                "dilatedCloud": counts.dilated_cloud,
-                "cloud": counts.cloud,
-                "cloudOrDilatedCloud": counts.cloud_or_dilated_cloud,
-                "clearBitMismatch": counts.clear_bit_mismatch,
-            },
-        },
-        "constraint": {"smtlib": result.smtlib} if result.smtlib else {},
-        "solver": {
-            "name": result.solver_name,
-            "version": result.solver_version,
-            "result": result.status,
-            "detail": result.detail,
-        },
-        "provenance": {
-            "fields": dict(provenance) if provenance is not None else {},
-            "supplierChecksumVerified": result.provenance_verified,
-            "acceptedSupplierChecksumKeys": list(SUPPLIER_CHECKSUM_KEYS),
-        },
-        "explanation": (
-            "The clear percentage over usable QA_PIXEL pixels is "
-            f"{format_fraction(result.computed_percent) if result.computed_percent is not None else 'undefined'} "
-            f"and the reported CLOUD_COVER is "
-            f"{format_fraction(result.reported) if result.reported is not None else 'missing'} "
-            f"(expected clear percentage "
-            f"{format_fraction(result.expected_clear_percent) if result.expected_clear_percent is not None else 'undefined'}) "
-            f"within a tolerance of {format_fraction(result.tolerance)} percentage points; "
-            f"the solver result is {result.status}. "
-            "Consistency is internal to the scene package and does not claim cloud-cover "
-            "accuracy against the ground."
-        ),
-    }
-    return seal_record(record)
 
 
 def build_radsat_evidence(

@@ -1,0 +1,55 @@
+{
+  "version": "landsat/v2",
+  "contractVersion": 2,
+  "productId": "LANDSAT-C2-L2-SR",
+  "datasetName": "landsat-c2l2-sr",
+  "product": {
+    "id": "LANDSAT-C2-L2-SR",
+    "title": "Landsat Collection 2 Level-2 Surface Reflectance",
+    "datasetName": "landsat-c2l2-sr"
+  },
+  "interpretation": {
+    "id": "landsat-qa-v2",
+    "version": 2,
+    "basis": "USGS Landsat Collection 2 QA_PIXEL guide, version pinned as landsat-qa-v2: bit 0 fill, bit 1 dilated cloud, bit 3 cloud, bit 6 clear. Usable pixels are non-fill pixels; the clear percentage is over usable pixels in the same scene grid with no resampling, and the clear bit should agree with cloud and dilated cloud both being unset. QA_RADSAT bits per USGS LSDS-1619 v6 Table 6-4: bits 0-6 saturation in bands 1-7, bit 8 saturation in band 9, bit 11 terrain occlusion, bits 7, 9, 10, 12-15 unused. Version 2 retires the version 1 cloud-cover verdict claim to a diagnostic: the December 2026 real-data audit (480 scenes) found 349 provenance-gated arithmetic disagreements against the v1 1/2-percentage-point allowance (median absolute gap 3.08 percentage points), because the MTL CLOUD_COVER percentage (a CFMask scene percentage over the entire WRS scene; LSDS-1619 v6 section 6.1.1 defers the Cloud Cover Assessment details to LSDS-1747 section 4.4.18) and the QA_PIXEL clear-bit fraction over usable pixels (Table 6-2 bit 6, Table 6-3 water/dilated-cloud handling) are related but different quantities with no USGS-stated allowance between them. The QA_RADSAT reserved-bit claim is unchanged from version 1."
+  },
+  "validation": {
+    "ruleSetVersion": "landsat-qa-3"
+  },
+  "verification": {
+    "solver": "z3"
+  },
+  "claim": {
+    "verdictSubclaims": [
+      "qa_radsat_reserved_bits"
+    ],
+    "diagnosticSubclaims": [
+      "cloud_cover"
+    ],
+    "diagnosticCloudCover": {
+      "guide": "USGS LSDS-1619 v6 (Landsat 8-9 Collection 2 Level-2 Science Product Guide), section 6.1.1 and Tables 6-2/6-3; Cloud Cover Assessment details deferred to LSDS-1747 section 4.4.18",
+      "basis": "Diagnostic only under contract v2, never a verdict and carrying no tolerance: the MTL CLOUD_COVER percentage is the CFMask (v3.3.1) scene cloud percentage over the entire WRS scene, while the QA_PIXEL clear-bit fraction is over usable (non-fill) pixels in the Level-2 grid, with the clear bit (bit 6) set exactly when cloud and dilated cloud are unset and with water, dilated-cloud, cirrus, cloud-shadow and snow handled per Tables 6-2/6-3. The two quantities are related but not identical and no quantity computable from the same scene package is definitionally the MTL value, so their gap is reported as a diagnostic distribution only. The v1 verdict allowance (1/2 percentage point) is removed."
+    },
+    "saturationClaim": {
+      "guide": "USGS LSDS-1619 v6 (Landsat 8-9 Collection 2 Level-2 Science Product Guide), section 6.1.2 and Table 6-4",
+      "reservedBits": [7, 9, 10, 12, 13, 14, 15],
+      "terrainOcclusionBit": 11,
+      "saturationBitsByBand": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6, "9": 8},
+      "l1SaturationDn": 65535,
+      "basis": "Saturation is a sensor-capture (Level-1) phenomenon: a band saturates at DN 65535 or rolls over to the low end of the valid range (LSDS-1619 v6 section 6.1.2). Surface-reflectance DN == 65535 counts in the Level-2 bands are NOT the saturated population (pre-flight Dec 2026: 54 QA-flagged pixels, 0 SR pixels at DN 65535 in scene LC08_L2SP_043034_20250731_02_T1), so the promoted Level-2-internal claim is the guide-pinned reserved-bit discipline (unused bits are 0). The matched-Level-1 claim is one-directional: every Level-1 DN == 65535 pixel must carry its band's QA_RADSAT saturation bit; rollover-form saturation has no numeric low-end bound in the guide and is not claimed."
+    }
+  },
+  "namespace": {
+    "manifests": "landsat/manifests",
+    "assets": "landsat/assets",
+    "latest": "landsat/latest.json",
+    "status": "landsat/status.json"
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  }
+}

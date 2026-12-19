@@ -1,29 +1,44 @@
-"""Real-data audit for the Landsat cloud-cover claim over public USGS STAC scenes.
+"""Real-data diagnostic audit for the Landsat cloud-cover comparison.
 
 Stratified sample (cloud-cover band x calendar quarter) from the Microsoft
 Planetary Computer STAC collection ``landsat-c2-l2`` (the USGS Collection 2
 Level-2 archive mirrored on Azure, with anonymous SAS-signed downloads).
 For every sampled scene the QA_PIXEL band and MTL.txt are downloaded —
 validated by TIFF magic / MTL content, so an HTML interstitial can never be
-counted as data — and the promoted checker
-(:func:`ingest.landsat.checker.check_cloud_cover`) decides whether the exact
-QA clear percentage can agree with the MTL ``CLOUD_COVER`` value inside the
-contract tolerance.
+counted as data — and the diagnostic checker
+(:func:`ingest.landsat.checker.check_cloud_cover`) reports the exact QA
+clear percentage, the expected clear percentage ``100 - CLOUD_COVER``, and
+their signed gap. Under contract v2 (``landsat-qa-v2``) the cloud-cover
+comparison is diagnostic-only and never issues a verdict: the December
+2026 audit found the MTL ``CLOUD_COVER`` percentage (a CFMask scene
+percentage over the entire WRS scene) and the QA clear-bit fraction over
+usable pixels are different quantities that routinely differ by several
+percentage points (median absolute gap 3.08 points over 480 scenes), so
+this audit reports the gap distribution rather than contradictions. The
+promoted verdict claim is the QA_RADSAT reserved-bit discipline, audited
+by ``scripts/audit_landsat_radsat.py``.
 
-Provenance note (measured Dec 2026): public mirrors publish no usable
-supplier checksum for these assets — Planetary Computer asset metadata has
-none, the USGS LandsatLook STAC ``file:checksum`` values are 66-byte sha2
-multihashes matching no standard hash of the served bytes, and direct
-LandsatLook downloads require a USGS login. This audit therefore passes no
-supplier checksum, so the checker returns SAT/UNKNOWN only, and arithmetic
-feasibility is also recorded per scene as an explicitly unverified
-diagnostic. The locally computed SHA-256 of every downloaded QA band is
-recorded per row.
+Provenance note (measured Dec 2026, WS5): Planetary Computer serves these
+assets from Azure Blob, whose ``Content-MD5`` response header (base64 MD5)
+reproduces as the MD5 of the exact served bytes (verified on 6 scenes /
+12 assets: QA_PIXEL + MTL). This audit HEADs the signed QA_PIXEL href,
+base64-decodes that header, and records it as ``supplier_content_md5``
+provenance only when it equals the locally computed MD5 of the downloaded
+bytes; any mismatch or failed HEAD records nothing. Under v2 that
+provenance is recorded for byte identity only — the diagnostic cloud
+comparison is never gated by it (the supplier-provenance gate decides
+the QA_RADSAT verdict claim in ``scripts/audit_landsat_radsat.py``). The
+USGS LandsatLook STAC ``file:checksum`` is likewise a SHA-512 multihash
+(132 hex chars: ``1340`` prefix + digest) whose suffix matches the same
+served bytes, but this audit downloads from Planetary Computer, so the
+Content-MD5 form is the one wired here. The locally computed SHA-256 of
+every downloaded QA band is recorded per row.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -127,6 +142,25 @@ def sample_items(cache: Path, per_cell: int) -> list[tuple[str, dict[str, Any]]]
     return sampled
 
 
+def _verified_content_md5(href: str, local_md5: str) -> str | None:
+    """Azure ``Content-MD5`` (base64) of the signed asset, iff it is the MD5 of the local bytes.
+
+    The blob ETag (``0x...``) is an opaque Azure version id, not a digest,
+    and is never used. Any HEAD/decode/match failure returns ``None`` so
+    the caller records no provenance identity for the row.
+    """
+    try:
+        request = urllib.request.Request(_sign(href), headers={"User-Agent": USER_AGENT}, method="HEAD")
+        with urllib.request.urlopen(request, timeout=120) as response:
+            header = response.headers.get("Content-MD5")
+        if not header:
+            return None
+        decoded = base64.b64decode(header, validate=True).hex()
+    except Exception:
+        return None
+    return decoded if decoded == local_md5 else None
+
+
 def parse_cloud_cover(mtl_path: Path) -> Fraction | None:
     match = re.search(r"^\s*CLOUD_COVER\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*$", mtl_path.read_text(errors="replace"), re.MULTILINE)
     return Fraction(match.group(1)) if match else None
@@ -175,18 +209,21 @@ def main() -> int:
             if qa_path.read_bytes()[:4] not in (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+"):
                 qa_path.unlink(missing_ok=True)
                 raise ValueError("QA_PIXEL download is not a TIFF (possible HTML interstitial)")
-            local_sha256 = hashlib.sha256(qa_path.read_bytes()).hexdigest()
+            qa_bytes = qa_path.read_bytes()
+            local_sha256 = hashlib.sha256(qa_bytes).hexdigest()
+            local_md5 = hashlib.md5(qa_bytes).hexdigest()
+            # Supplier provenance identity only on a verified match: the
+            # Azure Content-MD5 header must decode to the MD5 of these
+            # bytes. Under v2 it gates nothing; the cloud comparison is
+            # a diagnostic and records it for byte identity.
+            content_md5 = _verified_content_md5(qa_asset["href"], local_md5)
+            provenance = {"supplier_content_md5": content_md5} if content_md5 else None
             reported = parse_cloud_cover(mtl_path)
             if reported is None:
                 mtl_path.unlink(missing_ok=True)
                 raise ValueError("MTL download has no CLOUD_COVER field")
             counts = count_qa(read_qa_band(qa_path))
-            # No supplier key: no public mirror publishes a verifiable supplier
-            # checksum for these assets (see module docstring), gate stays closed.
-            result = check_cloud_cover(counts, reported, contract.tolerance, None)
-            arithmetic_feasible = None
-            if result.computed_percent is not None and reported is not None:
-                arithmetic_feasible = abs(result.computed_percent - (Fraction(100) - reported)) <= contract.tolerance
+            result = check_cloud_cover(counts, reported, provenance)
             row.update(
                 {
                     "conclusive": "ok",
@@ -194,11 +231,16 @@ def main() -> int:
                     "detail": result.detail[:200],
                     "reportedPercent": format_fraction(reported) if reported is not None else None,
                     "computedPercent": format_fraction(result.computed_percent) if result.computed_percent is not None else None,
+                    "expectedClearPercent": format_fraction(result.expected_clear_percent)
+                    if result.expected_clear_percent is not None
+                    else None,
+                    "gapPercent": format_fraction(result.gap_percent) if result.gap_percent is not None else None,
                     "usable": counts.usable,
                     "clear": counts.clear,
                     "provenanceVerified": result.provenance_verified,
+                    "supplierContentMd5": content_md5,
+                    "supplierContentMd5Matches": content_md5 is not None,
                     "localSha256": local_sha256,
-                    "arithmeticFeasibleUnverified": arithmetic_feasible,
                 }
             )
         except Exception as error:  # every failure is counted, never hidden
@@ -211,30 +253,53 @@ def main() -> int:
         if index % 10 == 0:
             time.sleep(0.2)
 
-    by_status: dict[str, int] = {}
-    by_band_status: dict[str, dict[str, int]] = {}
+    def _median(values: list[Fraction]) -> Fraction | None:
+        if not values:
+            return None
+        ordered = sorted(values)
+        middle = len(ordered) // 2
+        if len(ordered) % 2:
+            return ordered[middle]
+        return (ordered[middle - 1] + ordered[middle]) / 2
+
+    def _abs_gap(row: dict[str, Any]) -> Fraction | None:
+        gap = row.get("gapPercent")
+        return abs(Fraction(gap)) if isinstance(gap, str) else None
+
+    diagnostic_gaps = [gap for row in rows if row.get("conclusive") == "ok" and (gap := _abs_gap(row)) is not None]
+    median_gap = _median(diagnostic_gaps)
+    bands: dict[str, dict[str, Any]] = {}
     for row in rows:
-        key = row.get("status", "unavailable")
-        by_status[key] = by_status.get(key, 0) + 1
-        band_counts = by_band_status.setdefault(row["cloudBand"], {})
-        band_counts[key] = band_counts.get(key, 0) + 1
+        info = bands.setdefault(row["cloudBand"], {"diagnosticScenes": 0, "gaps": []})
+        if row.get("conclusive") == "ok" and (gap := _abs_gap(row)) is not None:
+            info["diagnosticScenes"] += 1
+            info["gaps"].append(gap)
+    by_band_gap: dict[str, Any] = {}
+    for band, info in bands.items():
+        band_median = _median(info["gaps"])
+        by_band_gap[band] = {
+            "diagnosticScenes": info["diagnosticScenes"],
+            "medianAbsGapPercent": format_fraction(band_median) if band_median is not None else None,
+        }
     summary = {
-        "kind": "landsat-real-audit",
-        "schemaVersion": 1,
+        "kind": "landsat-cloud-diagnostic-audit",
+        "schemaVersion": 2,
         "sampledScenes": len(sampled),
-        "byStatus": by_status,
-        "byCloudBand": by_band_status,
+        "diagnosticScenes": len(diagnostic_gaps),
+        "medianAbsGapPercent": format_fraction(median_gap) if median_gap is not None else None,
+        "byCloudBand": by_band_gap,
         "failures": failures,
-        "unsatScenes": [r["itemId"] for r in rows if r.get("status") == "UNSAT"],
-        "arithmeticContradictionsUnverified": sum(1 for r in rows if r.get("arithmeticFeasibleUnverified") is False),
         "contractVersion": contract.version,
-        "tolerancePercent": format_fraction(contract.tolerance),
+        "interpretationId": contract.interpretation_id,
         "rows": rows,
     }
     out_path = args.out or (cache / "summary.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {out_path}: {by_status} failures={failures}", flush=True)
+    print(
+        f"wrote {out_path}: diagnosticScenes={len(diagnostic_gaps)} medianAbsGap={summary['medianAbsGapPercent']} failures={failures}",
+        flush=True,
+    )
     return 0
 
 

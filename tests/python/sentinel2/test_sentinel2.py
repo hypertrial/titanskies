@@ -67,6 +67,22 @@ def test_beyond_rounding_is_unsat_and_gated() -> None:
     assert gated.smtlib
 
 
+def test_verified_provenance_forms_unlock_unsat() -> None:
+    # WS5 forms verified on real CDSE bytes (Dec 2026): STAC multihash
+    # suffix SHA3-256 (64 hex) and S3 single-part ETag MD5 (32 hex).
+    values = [4, 4, 6, 11]
+    counts = count_scl(_scl(values))
+    reported = _exact_reported(values)
+    reported[4] = reported[4] + Fraction(1, 2)
+    for provenance in ({"supplier_checksum_sha3_256": "a" * 64}, {"supplier_s3_etag_md5": "b" * 32}):
+        assert check_scl_percentages(counts, reported, Fraction(1, 20), BASELINE, provenance).status == "UNSAT"
+    # Multipart ETag and bare keys never verify provenance.
+    for provenance in ({"supplier_s3_etag_md5": "b" * 32 + "-2"}, {"sha3_256": "a" * 64}, {"etag": "b" * 32}):
+        result = check_scl_percentages(counts, reported, Fraction(1, 20), BASELINE, provenance)
+        assert result.status == "UNKNOWN", provenance
+        assert "provenance gate" in result.detail
+
+
 def test_baseline_below_2_12_is_unknown() -> None:
     values = [4, 6]
     counts = count_scl(_scl(values))

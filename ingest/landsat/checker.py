@@ -1,21 +1,34 @@
-"""Landsat Collection 2 QA_PIXEL counting and cloud-cover consistency check.
+"""Landsat Collection 2 QA_PIXEL counting and QA_RADSAT reserved-bit check.
 
 Bit definitions mirror the pilot diagnostics in
 ``research/pilot/landsat.py`` exactly: bit 0 is fill (a pixel with bit 0
 unset is usable/``good``), bit 6 is the clear bit, and the expected-clear
-condition is bits 1 and 3 (dilated cloud and cloud) both unset. The
-claim checked here is the one in ``docs/research/nasa-promotion.md``:
-the fraction of usable pixels with the clear bit set, expressed as a
-percentage, agrees with the expected clear percentage
-``100 - CLOUD_COVER`` (the MTL value is a cloud, not clear, percentage)
-inside the contract tolerance (percentage points, closed interval).
+condition is bits 1 and 3 (dilated cloud and cloud) both unset.
 
-Provenance gate (pilot rule, kept): a verified contradiction (UNSAT)
-requires supplier lineage. ``provenance`` must carry a non-empty string
-under one of :data:`SUPPLIER_CHECKSUM_KEYS`; a locally computed hash
-establishes future identity only and can never ground UNSAT here, so
-an otherwise-UNSAT result without a supplier checksum is forced to
-UNKNOWN (the exported SMT-LIB still encodes the contradiction).
+Contract v2 (``landsat-qa-v2``, Dec 2026) promotes only the QA_RADSAT
+reserved-bit claim below. The cloud-cover comparison
+(:func:`check_cloud_cover`) is diagnostic-only: it reports the exact
+clear percentage, the expected clear percentage ``100 - CLOUD_COVER``
+(the MTL value is a cloud, not clear, percentage), and their gap, and
+it never returns a SAT/UNSAT verdict, mirroring the diagnostic-only
+sub-claims in ``ingest/rrqpe/checker.py``. The v1 verdict claim was
+retired after the 480-scene audit found 349 provenance-gated
+disagreements (median gap 3.08 percentage points against the v1
+1/2-point allowance): MTL ``CLOUD_COVER`` is the CFMask scene
+percentage over the entire WRS scene (USGS LSDS-1619 v6 section 6.1.1
+defers the Cloud Cover Assessment to LSDS-1747 section 4.4.18), while
+the QA_PIXEL clear-bit fraction is over usable Level-2 pixels with the
+Table 6-2/6-3 dilated-cloud and water handling — different quantities,
+with no USGS-stated allowance between them.
+
+Provenance gate (pilot rule, kept for the verdict claims): a verified
+contradiction (UNSAT) requires supplier lineage. ``provenance`` must
+carry a hex digest under one of :data:`SUPPLIER_CHECKSUM_KEYS`; a
+locally computed hash establishes future identity only and can never
+ground UNSAT, so an otherwise-UNSAT verdict-claim result without a
+supplier checksum is forced to UNKNOWN (the exported SMT-LIB still
+encodes the contradiction). The diagnostic cloud comparison records
+provenance verification informationally and is never gated by it.
 """
 
 from __future__ import annotations
@@ -28,9 +41,13 @@ from typing import Any
 import numpy as np
 import z3
 
-from ingest.verification.core import ERROR, SAT, TIMEOUT, UNKNOWN, UNSAT, run_solver, z3_real
+from ingest.verification.core import ERROR, SAT, TIMEOUT, UNKNOWN, UNSAT, run_solver
+
+DIAGNOSTIC = "DIAGNOSTIC"
+
 
 __all__ = [
+    "DIAGNOSTIC",
     "ERROR",
     "SAT",
     "SUPPLIER_CHECKSUM_KEYS",
@@ -60,7 +77,14 @@ __all__ = [
 # checksum or supplier digest) lineage field. A bare ``sha256`` /
 # ``checksum`` key is deliberately NOT accepted: the caller must name
 # supplier lineage, because a locally computed hash is not supplier
-# provenance.
+# provenance. The last four keys name forms verified on real served
+# bytes in Dec 2026 (WS5): Planetary Computer's Azure ``Content-MD5``
+# header (base64 MD5, passed as hex), CDSE S3 single-part ETags (MD5),
+# and STAC ``file:checksum`` multihash suffixes (USGS SHA-512, CDSE
+# SHA3-256; the audit strips the multihash prefix only after verifying
+# the suffix against the downloaded bytes). Multipart S3 ETags
+# (``<md5>-<n>``) are not hex digests and stay rejected by the length
+# check below.
 SUPPLIER_CHECKSUM_KEYS: tuple[str, ...] = (
     "supplier_checksum",
     "supplier_checksum_sha256",
@@ -69,6 +93,10 @@ SUPPLIER_CHECKSUM_KEYS: tuple[str, ...] = (
     "supplierSha256",
     "landsatlook_checksum",
     "stac_checksum",
+    "supplier_content_md5",
+    "supplier_s3_etag_md5",
+    "supplier_checksum_sha512",
+    "supplier_checksum_sha3_256",
 )
 
 
@@ -81,8 +109,9 @@ def format_fraction(value: Fraction) -> str:
 def has_supplier_checksum(provenance: Mapping[str, Any] | None) -> bool:
     """True iff ``provenance`` carries a supplier checksum field holding a hex digest.
 
-    Accepted lengths are the MD5 (32), SHA-1 (40), and SHA-256 (64) hex digest
-    lengths; any other value under a supplier key does not verify provenance.
+    Accepted lengths are the MD5 (32), SHA-1 (40), SHA-256/SHA3-256 (64),
+    and SHA-512 (128) hex digest lengths; any other value under a supplier
+    key does not verify provenance.
     """
     if provenance is None:
         return False
@@ -90,7 +119,7 @@ def has_supplier_checksum(provenance: Mapping[str, Any] | None) -> bool:
         value = provenance.get(key)
         if isinstance(value, str):
             candidate = value.strip().lower()
-            if len(candidate) in (32, 40, 64) and all(c in "0123456789abcdef" for c in candidate):
+            if len(candidate) in (32, 40, 64, 128) and all(c in "0123456789abcdef" for c in candidate):
                 return True
     return False
 
@@ -149,6 +178,9 @@ def count_qa(qa: np.ndarray) -> QaCounts:
 
 @dataclass(frozen=True)
 class CloudCoverResult:
+    # Diagnostic-only under contract v2: ``status`` is always
+    # ``DIAGNOSTIC`` and never a SAT/UNSAT/UNKNOWN verdict. ``smtlib``
+    # is always empty (no claim is encoded) and solver fields are None.
     status: str
     detail: str
     counts: QaCounts
@@ -156,7 +188,7 @@ class CloudCoverResult:
     computed_percent: Fraction | None
     reported: Fraction | None
     expected_clear_percent: Fraction | None
-    tolerance: Fraction
+    gap_percent: Fraction | None
     solver_name: str | None
     solver_version: str | None
     provenance_verified: bool
@@ -165,95 +197,49 @@ class CloudCoverResult:
 def check_cloud_cover(
     counts: QaCounts,
     reported: Fraction | None,
-    tolerance: Fraction,
     provenance: Mapping[str, Any] | None = None,
-    *,
-    timeout_ms: int = 10000,
 ) -> CloudCoverResult:
-    """Decide whether the clear percentage can agree with ``reported``.
+    """Report the cloud-cover comparison as a diagnostic (never a verdict).
 
     ``reported`` is the MTL ``CLOUD_COVER`` percentage (a cloud fraction),
-    so the expected clear percentage is ``100 - reported``. Feasible (SAT)
-    iff ``clear / usable * 100`` lies in the closed interval
-    ``[expected_clear - tolerance, expected_clear + tolerance]``.
-    ``usable == 0`` or ``reported is None`` is UNKNOWN. Without a
-    supplier checksum in ``provenance`` (see
-    :data:`SUPPLIER_CHECKSUM_KEYS`) the result can never be UNSAT: an
-    arithmetic contradiction is reported as UNKNOWN with the gate
-    named in ``detail``, while ``smtlib`` still exports the encoding.
+    so the expected clear percentage is ``100 - reported`` and
+    ``gap_percent`` is ``computed_percent - expected_clear_percent``
+    in percentage points (signed). The MTL value and the QA clear-bit
+    fraction are different quantities (see module docstring), so no
+    tolerance interval is applied and no SAT/UNSAT verdict is issued
+    under any provenance: ``status`` is always ``DIAGNOSTIC``.
+    ``usable == 0`` or ``reported is None`` leaves the gap undefined
+    (``gap_percent is None``). ``provenance_verified`` records whether
+    a supplier checksum field (see :data:`SUPPLIER_CHECKSUM_KEYS`) was
+    supplied, for identity only; it gates nothing here.
     """
-    if tolerance < 0:
-        raise ValueError(f"tolerance must be non-negative, got {format_fraction(tolerance)}")
     computed = counts.clear_percent
     verified = has_supplier_checksum(provenance)
+    expected_clear = Fraction(100) - reported if reported is not None else None
+    gap = computed - expected_clear if computed is not None and expected_clear is not None else None
     if computed is None:
-        return CloudCoverResult(
-            status=UNKNOWN,
-            detail="usable pixel count is zero; clear percentage is undefined",
-            counts=counts,
-            smtlib="",
-            computed_percent=None,
-            reported=reported,
-            expected_clear_percent=Fraction(100) - reported if reported is not None else None,
-            tolerance=tolerance,
-            solver_name=None,
-            solver_version=None,
-            provenance_verified=verified,
-        )
-    if reported is None:
-        return CloudCoverResult(
-            status=UNKNOWN,
-            detail="no reported CLOUD_COVER percentage was supplied",
-            counts=counts,
-            smtlib="",
-            computed_percent=computed,
-            reported=None,
-            expected_clear_percent=None,
-            tolerance=tolerance,
-            solver_name=None,
-            solver_version=None,
-            provenance_verified=verified,
-        )
-
-    expected_clear = Fraction(100) - reported
-    solver = z3.Solver()
-    clear_percent = z3.Real("clear_percent")
-    solver.add(clear_percent == z3_real(computed))
-    solver.add(clear_percent >= z3_real(expected_clear - tolerance))
-    solver.add(clear_percent <= z3_real(expected_clear + tolerance))
-    smtlib = solver.to_smt2()
-    status, detail = run_solver(solver, timeout_ms)
-    version = z3.get_version_string()
-    if status == UNSAT and not verified:
-        return CloudCoverResult(
-            status=UNKNOWN,
-            detail=(
-                "arithmetic contradiction with the reported CLOUD_COVER, but the provenance gate "
-                "blocks a verified contradiction: no supplier checksum field (accepted keys: "
-                f"{', '.join(SUPPLIER_CHECKSUM_KEYS)}) was supplied; a locally computed hash "
-                "establishes future identity only"
-            ),
-            counts=counts,
-            smtlib=smtlib,
-            computed_percent=computed,
-            reported=reported,
-            expected_clear_percent=expected_clear,
-            tolerance=tolerance,
-            solver_name="z3",
-            solver_version=version,
-            provenance_verified=False,
+        detail = "diagnostic only; usable pixel count is zero, clear percentage and gap are undefined"
+    elif reported is None:
+        detail = "diagnostic only; no reported CLOUD_COVER percentage was supplied, gap is undefined"
+    else:
+        assert computed is not None and expected_clear is not None and gap is not None
+        detail = (
+            "diagnostic only (landsat-qa-v2): MTL CLOUD_COVER and the QA_PIXEL clear-bit fraction "
+            "are related but different quantities and carry no verdict "
+            f"(computed clear {format_fraction(computed)}%, expected clear "
+            f"{format_fraction(expected_clear)}%, gap {format_fraction(gap)} percentage points)"
         )
     return CloudCoverResult(
-        status=status,
+        status=DIAGNOSTIC,
         detail=detail,
         counts=counts,
-        smtlib=smtlib,
+        smtlib="",
         computed_percent=computed,
         reported=reported,
         expected_clear_percent=expected_clear,
-        tolerance=tolerance,
-        solver_name="z3",
-        solver_version=version,
+        gap_percent=gap,
+        solver_name=None,
+        solver_version=None,
         provenance_verified=verified,
     )
 
@@ -331,9 +317,9 @@ def check_radsat_reserved(
     """Decide the reserved-bit discipline claim over one QA_RADSAT band.
 
     SAT iff every reserved bit (7, 9, 10, 12-15 per LSDS-1619 v6 Table 6-4)
-    is 0 on every pixel. An empty band is UNKNOWN. As with the cloud-cover
-    claim, UNSAT requires supplier provenance; without it the result is
-    UNKNOWN while ``smtlib`` still encodes the contradiction.
+    is 0 on every pixel. An empty band is UNKNOWN. UNSAT requires supplier
+    provenance; without it the result is UNKNOWN while ``smtlib`` still
+    encodes the contradiction.
     """
     verified = has_supplier_checksum(provenance)
     if counts.total == 0:

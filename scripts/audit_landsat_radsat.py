@@ -14,17 +14,20 @@ QA-flagged saturation pixels had 0 SR pixels at DN 65535); the matched
 Level-1 cross-check needs Level-1 bands, which no anonymous mirror carries
 for Landsat 8/9 Collection 2, so it is not part of this audit.
 
-Provenance note (inherited from the cloud-cover audit): public mirrors
-publish no usable supplier checksum for these assets, so no supplier
-provenance is passed and the checker returns SAT/UNKNOWN only; scenes with
-reserved bits set are additionally recorded as an explicitly unverified
-diagnostic. The locally computed SHA-256 of every downloaded QA_RADSAT
-band is recorded per row.
+Provenance note (WS5, Dec 2026): the Azure ``Content-MD5`` header on the
+signed Planetary Computer href reproduces as the MD5 of the served bytes
+(verified for QA_PIXEL/MTL assets in ``scripts/audit_landsat.py``); this
+audit HEADs the QA_RADSAT href and passes ``supplier_content_md5``
+provenance only when the decoded header equals the locally computed MD5
+of the downloaded band. Scenes with reserved bits set are additionally
+recorded as an explicitly unverified diagnostic. The locally computed
+SHA-256 of every downloaded QA_RADSAT band is recorded per row.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import sys
@@ -92,6 +95,20 @@ def _download(url: str, dest: Path) -> None:
                 break
             out.write(chunk)
     tmp.replace(dest)
+
+
+def _verified_content_md5(href: str, local_md5: str) -> str | None:
+    """Azure ``Content-MD5`` (base64) iff it decodes to the local bytes' MD5."""
+    try:
+        request = urllib.request.Request(_sign(href), headers={"User-Agent": USER_AGENT}, method="HEAD")
+        with urllib.request.urlopen(request, timeout=120) as response:
+            header = response.headers.get("Content-MD5")
+        if not header:
+            return None
+        decoded = base64.b64decode(header, validate=True).hex()
+    except Exception:
+        return None
+    return decoded if decoded == local_md5 else None
 
 
 def sample_items(per_cell: int) -> list[tuple[str, dict[str, Any]]]:
@@ -165,12 +182,12 @@ def main() -> int:
             if qa_path.read_bytes()[:4] not in (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+"):
                 qa_path.unlink(missing_ok=True)
                 raise ValueError("QA_RADSAT download is not a TIFF (possible HTML interstitial)")
-            local_sha256 = hashlib.sha256(qa_path.read_bytes()).hexdigest()
+            qa_bytes = qa_path.read_bytes()
+            local_sha256 = hashlib.sha256(qa_bytes).hexdigest()
+            content_md5 = _verified_content_md5(qa_asset["href"], hashlib.md5(qa_bytes).hexdigest())
+            provenance = {"supplier_content_md5": content_md5} if content_md5 else None
             counts = count_radsat(read_qa_band(qa_path))
-            # No supplier key exists on public mirrors (see module docstring):
-            # the provenance gate stays closed, so status is SAT/UNKNOWN and
-            # reserved-bit violations surface only as a diagnostic count.
-            result = check_radsat_reserved(counts, None)
+            result = check_radsat_reserved(counts, provenance)
             row.update(
                 {
                     "conclusive": "ok",
@@ -182,6 +199,7 @@ def main() -> int:
                     "terrainOcclusionPixels": counts.terrain_occlusion,
                     "bandSaturationCounts": {str(band_id): count for band_id, count in counts.band_saturation},
                     "provenanceVerified": result.provenance_verified,
+                    "supplierContentMd5Matches": content_md5 is not None,
                     "localSha256": local_sha256,
                 }
             )

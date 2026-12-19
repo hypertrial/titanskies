@@ -110,9 +110,43 @@ def test_saturation_against_l1_rejects_unsupported_band() -> None:
         check_saturation_against_l1(qa, {8: _qa([65535])}, SUPPLIER)
 
 
+def test_verified_provenance_forms_unlock_radsat_unsat() -> None:
+    # WS5 forms verified on real bytes (Dec 2026) gate the promoted
+    # QA_RADSAT verdict claim exactly as before the v2 retire: each
+    # unlocks UNSAT on reserved bits set, and stays UNKNOWN without.
+    counts = count_radsat(_qa([0, 1 << 12]))
+    for provenance in (
+        {"supplier_content_md5": "a" * 32},
+        {"supplier_s3_etag_md5": "b" * 32},
+        {"supplier_checksum_sha512": "c" * 128},
+        {"supplier_checksum_sha3_256": "d" * 64},
+        SUPPLIER,
+    ):
+        result = check_radsat_reserved(counts, provenance)
+        assert result.status == "UNSAT", provenance
+        assert result.provenance_verified is True
+    assert check_radsat_reserved(counts, None).status == "UNKNOWN"
+
+
+def test_unverified_digest_forms_stay_unknown_for_radsat() -> None:
+    counts = count_radsat(_qa([1 << 9]))
+    for provenance in (
+        {"supplier_s3_etag_md5": "a" * 32 + "-3"},
+        {"supplier_content_md5": "a" * 31},
+        {"checksum": "a" * 64},
+        {"md5": "a" * 32},
+        {"supplier_checksum_sha512": "1340" + "c" * 128},
+    ):
+        result = check_radsat_reserved(counts, provenance)
+        assert result.status == "UNKNOWN", provenance
+        assert "provenance gate" in result.detail
+
+
 def test_radsat_contract_fields() -> None:
     contract = load_contract()
-    assert contract.rule_set_version == "landsat-qa-2"
+    assert contract.version == "landsat/v2"
+    assert contract.interpretation_id == "landsat-qa-v2"
+    assert contract.rule_set_version == "landsat-qa-3"
     assert contract.radsat_reserved_bits == (7, 9, 10, 12, 13, 14, 15)
     assert contract.radsat_terrain_occlusion_bit == 11
     assert contract.radsat_saturation_bits_by_band[9] == 8

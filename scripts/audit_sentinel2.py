@@ -14,11 +14,19 @@ decides nothing: that outcome fails the promotion gate by design rather
 than fabricating a sample.
 
 With credentials, each tile is decided by
-:func:`ingest.sentinel2.checker.check_scl_percentages` (no supplier
-checksum is currently published by CDSE in a form the provenance gate
-accepts, so arithmetic mismatches are recorded as diagnostics) and
+:func:`ingest.sentinel2.checker.check_scl_percentages` and
 cross-checked by the Lean checker. ``CLOUDY_PIXEL_PERCENTAGE`` is recorded
 as a diagnostic only.
+
+Provenance note (measured Dec 2026, WS5): CDSE STAC ``file:checksum``
+values are multihash hex strings whose trailing 64 hex chars are the
+SHA3-256 of the served bytes (SCL assets: ``1620`` prefix, 68 chars;
+MTD_TL.xml: ``d50120`` prefix, 70 chars; verified 6/6 assets), and the
+CDSE S3 single-part ETag is the MD5 of the served bytes (verified 6/6).
+The audit passes ``supplier_checksum_sha3_256`` / ``stac_checksum`` /
+``supplier_s3_etag_md5`` provenance only when the corresponding digest
+equals the locally computed digest of the downloaded bytes; a multipart
+ETag (``<md5>-<n>``), a failed HEAD, or any mismatch passes nothing.
 """
 
 from __future__ import annotations
@@ -141,8 +149,8 @@ def _s3_credentials() -> tuple[str, str] | None:
     return None
 
 
-def _download_s3(href: str, dest: Path, access_key: str, secret_key: str) -> None:
-    """GET one s3://eodata/... object via SigV4 (stdlib only, no boto3 dependency)."""
+def _s3_signed_request(href: str, access_key: str, secret_key: str, method: str) -> urllib.request.Request:
+    """One SigV4-signed CDSE S3 request (stdlib only, no boto3 dependency)."""
     bucket, _, key = href.removeprefix("s3://").partition("/")
     host = "eodata.dataspace.copernicus.eu"
     region = "eu-west-1"
@@ -152,7 +160,7 @@ def _download_s3(href: str, dest: Path, access_key: str, secret_key: str) -> Non
     canonical_uri = "/" + bucket + "/" + urllib.parse.quote(key, safe="/")
     canonical_headers = f"host:{host}\nx-amz-content-sha256:UNSIGNED-PAYLOAD\nx-amz-date:{amz_date}\n"
     signed_headers = "host;x-amz-content-sha256;x-amz-date"
-    canonical_request = "\n".join(["GET", canonical_uri, "", canonical_headers, signed_headers, "UNSIGNED-PAYLOAD"])
+    canonical_request = "\n".join([method, canonical_uri, "", canonical_headers, signed_headers, "UNSIGNED-PAYLOAD"])
     scope = f"{date_stamp}/{region}/s3/aws4_request"
     string_to_sign = "\n".join(["AWS4-HMAC-SHA256", amz_date, scope, hashlib.sha256(canonical_request.encode()).hexdigest()])
 
@@ -162,16 +170,37 @@ def _download_s3(href: str, dest: Path, access_key: str, secret_key: str) -> Non
     signing_key = _sign(_sign(_sign(_sign(b"AWS4" + secret_key.encode(), date_stamp), region), "s3"), "aws4_request")
     signature = hmac.new(signing_key, string_to_sign.encode(), hashlib.sha256).hexdigest()
     authorization = f"AWS4-HMAC-SHA256 Credential={access_key}/{scope}, SignedHeaders={signed_headers}, Signature={signature}"
-    url = f"https://{host}{canonical_uri}"
-    request = urllib.request.Request(
-        url,
+    return urllib.request.Request(
+        f"https://{host}{canonical_uri}",
         headers={
             "User-Agent": USER_AGENT,
             "Authorization": authorization,
             "x-amz-content-sha256": "UNSIGNED-PAYLOAD",
             "x-amz-date": amz_date,
         },
+        method=method,
     )
+
+
+def _s3_etag(href: str, access_key: str, secret_key: str) -> str | None:
+    """The object's S3 ETag (quotes stripped), or ``None`` when HEAD fails.
+
+    Single-part objects carry the MD5 of their bytes as the ETag;
+    multipart objects carry ``<md5>-<n>``, which the caller compares
+    against the local MD5 and therefore never accepts as provenance.
+    """
+    try:
+        request = _s3_signed_request(href, access_key, secret_key, "HEAD")
+        with urllib.request.urlopen(request, timeout=120) as response:
+            etag = response.headers.get("ETag")
+    except Exception:
+        return None
+    return etag.strip().strip('"') if etag else None
+
+
+def _download_s3(href: str, dest: Path, access_key: str, secret_key: str) -> None:
+    """GET one s3://eodata/... object via SigV4."""
+    request = _s3_signed_request(href, access_key, secret_key, "GET")
     tmp = dest.with_suffix(dest.suffix + ".part")
     with urllib.request.urlopen(request, timeout=600) as response, tmp.open("wb") as out:
         while True:
@@ -298,19 +327,34 @@ def main() -> int:
             tolerance = Fraction(1, 2 * 10**metadata.percentage_decimals) if metadata.percentage_decimals else Fraction(1, 20)
             counts = count_scl(read_scl_band(scl_path))
             baseline = metadata.baseline or _baseline_from_item(item)
-            # CDSE STAC assets publish SHA-256 file:checksum values; verify
-            # them against the downloaded bytes before using as provenance.
-            scl_checksum = str(scl_asset.get("file:checksum", ""))
-            metadata_checksum = str(metadata_asset.get("file:checksum", ""))
-            scl_sha256 = hashlib.sha256(scl_path.read_bytes()).hexdigest()
-            metadata_sha256 = hashlib.sha256(xml_path.read_bytes()).hexdigest()
-            scl_checksum_matches = bool(scl_checksum) and scl_sha256 == scl_checksum.lower()
-            metadata_checksum_matches = bool(metadata_checksum) and metadata_sha256 == metadata_checksum.lower()
+            # Supplier provenance only on verified matches (WS5, Dec 2026):
+            # CDSE STAC file:checksum is a multihash whose trailing 64 hex
+            # chars are the SHA3-256 of the served bytes, and the S3
+            # single-part ETag is their MD5. Local hashes alone never count.
+            scl_bytes = scl_path.read_bytes()
+            scl_sha256 = hashlib.sha256(scl_bytes).hexdigest()
+            scl_sha3_256 = hashlib.sha3_256(scl_bytes).hexdigest()
+            scl_md5 = hashlib.md5(scl_bytes).hexdigest()
+            metadata_sha3_256 = hashlib.sha3_256(xml_path.read_bytes()).hexdigest()
+            scl_suffix = str(scl_asset.get("file:checksum", "")).strip().lower()[-64:]
+            metadata_suffix = str(metadata_asset.get("file:checksum", "")).strip().lower()[-64:]
+            scl_checksum_matches = scl_suffix == scl_sha3_256
+            metadata_checksum_matches = metadata_suffix == metadata_sha3_256
+            scl_etag = None
+            if s3_credentials is not None and str(scl_asset.get("href", "")).startswith("s3://"):
+                scl_etag = _s3_etag(str(scl_asset["href"]), s3_credentials[0], s3_credentials[1])
+            scl_etag_matches = scl_etag is not None and scl_etag.lower() == scl_md5
             provenance: dict[str, str] = {}
             if scl_checksum_matches:
-                provenance["supplier_checksum_sha256"] = scl_checksum
-            if metadata_checksum_matches:
-                provenance["stac_checksum"] = metadata_checksum
+                provenance["supplier_checksum_sha3_256"] = scl_suffix
+            # The metadata digest alone must never satisfy the gate: the
+            # verdict compares SCL percentages against the SCL band, so
+            # provenance requires the SCL bytes themselves to verify.
+            # The MTD_TL.xml digest is recorded only alongside an SCL match.
+            if metadata_checksum_matches and (scl_checksum_matches or scl_etag_matches):
+                provenance["stac_checksum"] = metadata_suffix
+            if scl_etag_matches:
+                provenance["supplier_s3_etag_md5"] = scl_md5
             result = check_scl_percentages(
                 counts,
                 metadata.percentages or None,
@@ -340,8 +384,10 @@ def main() -> int:
                     "validPixels": counts.valid,
                     "maxAbsGapPercentUnverified": max_gap,
                     "localSclSha256": scl_sha256,
-                    "sclChecksumMatches": scl_checksum_matches,
-                    "metadataChecksumMatches": metadata_checksum_matches,
+                    "sclStacSha3Matches": scl_checksum_matches,
+                    "metadataStacSha3Matches": metadata_checksum_matches,
+                    "sclS3EtagMd5Matches": scl_etag_matches,
+                    "sclS3EtagMd5": scl_md5 if scl_etag_matches else None,
                     "provenanceVerified": result.provenance_verified,
                     "cloudyPixelPercentageDiagnostic": format_fraction(metadata.cloudy_pixel_percentage)
                     if metadata.cloudy_pixel_percentage is not None

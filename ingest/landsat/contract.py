@@ -1,4 +1,11 @@
-"""Versioned Landsat Collection 2 contract (`shared/landsat-contract-v1.json`)."""
+"""Versioned Landsat Collection 2 contract (`shared/landsat-contract-v2.json` by default).
+
+Contract v1 (`shared/landsat-contract-v1.json`, interpretation `landsat-qa-v1`)
+remains on disk for callers that pin it explicitly via ``load_contract(path)``;
+the default is v2 (interpretation `landsat-qa-v2`), which retires the v1
+cloud-cover verdict claim to a diagnostic. The QA_RADSAT reserved-bit claim
+is identical in both versions.
+"""
 
 from __future__ import annotations
 
@@ -11,7 +18,9 @@ from typing import Any
 from ingest.verification.core import contract_content_sha256
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONTRACT_PATH = REPO_ROOT / "shared" / "landsat-contract-v1.json"
+DEFAULT_CONTRACT_PATH = REPO_ROOT / "shared" / "landsat-contract-v2.json"
+CONTRACT_V1_PATH = REPO_ROOT / "shared" / "landsat-contract-v1.json"
+CONTRACT_V2_PATH = REPO_ROOT / "shared" / "landsat-contract-v2.json"
 
 
 @dataclass(frozen=True)
@@ -27,14 +36,18 @@ class LandsatContract:
     interpretation_version: int
     interpretation_basis: str
     rule_set_version: str
-    cloud_cover_tolerance_percent: Fraction
+    # v1 verdict allowance; ``None`` under v2, where the cloud-cover
+    # comparison is diagnostic-only and carries no tolerance.
+    cloud_cover_tolerance_percent: Fraction | None
     radsat_reserved_bits: tuple[int, ...]
     radsat_terrain_occlusion_bit: int
     radsat_saturation_bits_by_band: dict[int, int]
     l1_saturation_dn: int
+    verdict_subclaims: tuple[str, ...] = ("qa_radsat_reserved_bits",)
+    diagnostic_subclaims: tuple[str, ...] = ("cloud_cover",)
 
     @property
-    def tolerance(self) -> Fraction:
+    def tolerance(self) -> Fraction | None:
         return self.cloud_cover_tolerance_percent
 
 
@@ -43,6 +56,7 @@ def load_contract(path: Path | None = None) -> LandsatContract:
     raw: dict[str, Any] = json.loads(resolved.read_text(encoding="utf-8"))
     product = raw["product"]
     interpretation = raw["interpretation"]
+    claim = raw["claim"]
     return LandsatContract(
         raw=raw,
         content_sha256=contract_content_sha256(raw),
@@ -55,11 +69,13 @@ def load_contract(path: Path | None = None) -> LandsatContract:
         interpretation_version=int(interpretation["version"]),
         interpretation_basis=str(interpretation["basis"]),
         rule_set_version=str(raw["validation"]["ruleSetVersion"]),
-        cloud_cover_tolerance_percent=Fraction(str(raw["claim"]["cloudCoverTolerancePercent"])),
-        radsat_reserved_bits=tuple(int(bit) for bit in raw["claim"]["saturationClaim"]["reservedBits"]),
-        radsat_terrain_occlusion_bit=int(raw["claim"]["saturationClaim"]["terrainOcclusionBit"]),
-        radsat_saturation_bits_by_band={
-            int(band): int(bit) for band, bit in raw["claim"]["saturationClaim"]["saturationBitsByBand"].items()
-        },
-        l1_saturation_dn=int(raw["claim"]["saturationClaim"]["l1SaturationDn"]),
+        cloud_cover_tolerance_percent=(
+            Fraction(str(claim["cloudCoverTolerancePercent"])) if "cloudCoverTolerancePercent" in claim else None
+        ),
+        radsat_reserved_bits=tuple(int(bit) for bit in claim["saturationClaim"]["reservedBits"]),
+        radsat_terrain_occlusion_bit=int(claim["saturationClaim"]["terrainOcclusionBit"]),
+        radsat_saturation_bits_by_band={int(band): int(bit) for band, bit in claim["saturationClaim"]["saturationBitsByBand"].items()},
+        l1_saturation_dn=int(claim["saturationClaim"]["l1SaturationDn"]),
+        verdict_subclaims=tuple(str(name) for name in claim.get("verdictSubclaims", ("qa_radsat_reserved_bits",))),
+        diagnostic_subclaims=tuple(str(name) for name in claim.get("diagnosticSubclaims", ("cloud_cover",))),
     )
