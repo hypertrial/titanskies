@@ -2,7 +2,7 @@
   "constraint": {
     "smtlib": "; benchmark generated from python API\n(set-info :status unknown)\n(declare-fun clear_percent () Real)\n(assert\n (= clear_percent (/ 250.0 3.0)))\n(assert\n (>= clear_percent (/ 99.0 2.0)))\n(assert\n (<= clear_percent (/ 101.0 2.0)))\n(check-sat)\n"
   },
-  "digest": "890c2cff85d6a3a93bcd0050de0b6d824437d5b65ed8fd638143556bdb17d811",
+  "digest": "4368bd6decffc2aa0ee7d277a1e3ecce5729e4a2c7c3885fc9f3260ccb808a91",
   "explanation": "The clear percentage over usable QA_PIXEL pixels is 250/3 and the reported CLOUD_COVER is 50 (expected clear percentage 50) within a tolerance of 1/2 percentage points; the solver result is UNSAT. Consistency is internal to the scene package and does not claim cloud-cover accuracy against the ground.",
   "kind": "landsat-evidence",
   "provenance": {
@@ -52,11 +52,11 @@
     "synthetic": true
   },
   "validator": {
-    "contractContentSha256": "275547cdc412add2323d5752ed4ce99974ae9f80885394f4ef4dc0a34c03fda2",
+    "contractContentSha256": "94ce57f98441e87cea401576249435826f77d3eb8c31eedbb3a22683239daf25",
     "contractVersion": "landsat/v1",
     "gitRevision": "synthetic-demo",
     "interpretationId": "landsat-qa-v1",
     "interpretationVersion": 1,
-    "ruleSetVersion": "landsat-qa-1"
+    "ruleSetVersion": "landsat-qa-2"
   }
 }

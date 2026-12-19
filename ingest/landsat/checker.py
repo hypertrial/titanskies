@@ -37,10 +37,21 @@ __all__ = [
     "TIMEOUT",
     "UNKNOWN",
     "UNSAT",
+    "BAND_TO_RADSAT_BIT",
+    "L1_SATURATION_DN",
+    "RESERVED_RADSAT_BITS",
+    "TERRAIN_OCCLUSION_BIT",
     "CloudCoverResult",
     "QaCounts",
+    "RadsatCounts",
+    "RadsatResult",
+    "SaturationL1BandResult",
+    "SaturationL1Result",
     "check_cloud_cover",
+    "check_radsat_reserved",
+    "check_saturation_against_l1",
     "count_qa",
+    "count_radsat",
     "format_fraction",
     "has_supplier_checksum",
 ]
@@ -241,6 +252,225 @@ def check_cloud_cover(
         reported=reported,
         expected_clear_percent=expected_clear,
         tolerance=tolerance,
+        solver_name="z3",
+        solver_version=version,
+        provenance_verified=verified,
+    )
+
+
+# --- QA_RADSAT saturation claim (Wave 0) -------------------------------------
+#
+# Guide-pinned bit assignments (USGS LSDS-1619 v6, Table 6-4): bits 0-6 are
+# saturation in bands 1-7, bit 8 is saturation in band 9, bit 11 is terrain
+# occlusion, and bits 7, 9, 10, 12-15 are unused and must be 0. Saturation
+# itself is a sensor-capture (Level-1) phenomenon (DN 65535 or rollover to
+# the low end of the valid range); surface-reflectance DN == 65535 counts
+# are not the saturated population, so the promoted Level-2-internal claim
+# is the reserved-bit discipline. The matched-Level-1 cross-check below is
+# one-directional by guide construction: every Level-1 DN == 65535 pixel
+# must carry its band's saturation bit. Rollover-form saturation has no
+# numeric low-end bound in the guide and is never claimed.
+
+BAND_TO_RADSAT_BIT: dict[int, int] = {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 9: 8}
+RESERVED_RADSAT_BITS: tuple[int, ...] = (7, 9, 10, 12, 13, 14, 15)
+TERRAIN_OCCLUSION_BIT = 11
+L1_SATURATION_DN = 65535
+
+
+@dataclass(frozen=True)
+class RadsatCounts:
+    total: int
+    band_saturation: tuple[tuple[int, int], ...]
+    terrain_occlusion: int
+    reserved_nonzero: int
+
+    def count_for_band(self, band: int) -> int:
+        return dict(self.band_saturation)[band]
+
+
+def count_radsat(qa: np.ndarray) -> RadsatCounts:
+    """Count QA_RADSAT bits using the LSDS-1619 v6 Table 6-4 assignments."""
+    values = np.asarray(qa).astype(np.uint16)
+    reserved_mask = 0
+    for bit in RESERVED_RADSAT_BITS:
+        reserved_mask |= 1 << bit
+    return RadsatCounts(
+        total=int(values.size),
+        band_saturation=tuple((band, int(np.count_nonzero(values & (1 << bit)))) for band, bit in sorted(BAND_TO_RADSAT_BIT.items())),
+        terrain_occlusion=int(np.count_nonzero(values & (1 << TERRAIN_OCCLUSION_BIT))),
+        reserved_nonzero=int(np.count_nonzero(values & reserved_mask)),
+    )
+
+
+@dataclass(frozen=True)
+class RadsatResult:
+    status: str
+    detail: str
+    counts: RadsatCounts
+    smtlib: str
+    solver_name: str | None
+    solver_version: str | None
+    provenance_verified: bool
+
+
+def _provenance_gate_detail(gate_subject: str) -> str:
+    return (
+        f"arithmetic contradiction ({gate_subject}), but the provenance gate blocks a verified "
+        "contradiction: no supplier checksum field (accepted keys: "
+        f"{', '.join(SUPPLIER_CHECKSUM_KEYS)}) was supplied; a locally computed hash "
+        "establishes future identity only"
+    )
+
+
+def check_radsat_reserved(
+    counts: RadsatCounts,
+    provenance: Mapping[str, Any] | None = None,
+    *,
+    timeout_ms: int = 10000,
+) -> RadsatResult:
+    """Decide the reserved-bit discipline claim over one QA_RADSAT band.
+
+    SAT iff every reserved bit (7, 9, 10, 12-15 per LSDS-1619 v6 Table 6-4)
+    is 0 on every pixel. An empty band is UNKNOWN. As with the cloud-cover
+    claim, UNSAT requires supplier provenance; without it the result is
+    UNKNOWN while ``smtlib`` still encodes the contradiction.
+    """
+    verified = has_supplier_checksum(provenance)
+    if counts.total == 0:
+        return RadsatResult(
+            status=UNKNOWN,
+            detail="QA_RADSAT band has no pixels; reserved-bit discipline is undefined",
+            counts=counts,
+            smtlib="",
+            solver_name=None,
+            solver_version=None,
+            provenance_verified=verified,
+        )
+    solver = z3.Solver()
+    reserved = z3.Int("reserved_nonzero_pixels")
+    solver.add(reserved == counts.reserved_nonzero)
+    solver.add(reserved == 0)
+    smtlib = solver.to_smt2()
+    status, detail = run_solver(solver, timeout_ms)
+    version = z3.get_version_string()
+    if status == UNSAT and not verified:
+        return RadsatResult(
+            status=UNKNOWN,
+            detail=_provenance_gate_detail("reserved QA_RADSAT bits are set"),
+            counts=counts,
+            smtlib=smtlib,
+            solver_name="z3",
+            solver_version=version,
+            provenance_verified=False,
+        )
+    return RadsatResult(
+        status=status,
+        detail=detail,
+        counts=counts,
+        smtlib=smtlib,
+        solver_name="z3",
+        solver_version=version,
+        provenance_verified=verified,
+    )
+
+
+@dataclass(frozen=True)
+class SaturationL1BandResult:
+    band: int
+    l1_saturated: int
+    flagged: int
+    unflagged_saturated: int
+
+
+@dataclass(frozen=True)
+class SaturationL1Result:
+    status: str
+    detail: str
+    bands: tuple[SaturationL1BandResult, ...]
+    smtlib: str
+    solver_name: str | None
+    solver_version: str | None
+    provenance_verified: bool
+
+
+def check_saturation_against_l1(
+    qa_radsat: np.ndarray,
+    l1_bands: Mapping[int, np.ndarray],
+    provenance: Mapping[str, Any] | None = None,
+    *,
+    timeout_ms: int = 10000,
+) -> SaturationL1Result:
+    """Decide the matched-Level-1 saturation claim for the supplied bands.
+
+    For each supplied band b (1-7 or 9), every Level-1 pixel at DN 65535
+    must carry band b's QA_RADSAT saturation bit on the same grid/shape.
+    This is a preconditioned cross-product check (matched scene lineage and
+    identical grids are the caller's precondition, as in the pilot): a
+    shape mismatch, an unsupported band, or no bands at all is UNKNOWN.
+    Rollover-form saturation is not decidable from the guide's text and is
+    not claimed. UNSAT is provenance-gated exactly like the other claims.
+    """
+    verified = has_supplier_checksum(provenance)
+    qa_values = np.asarray(qa_radsat).astype(np.uint16)
+    if not l1_bands:
+        return SaturationL1Result(
+            status=UNKNOWN,
+            detail="no Level-1 bands supplied; matched saturation claim is undefined",
+            bands=(),
+            smtlib="",
+            solver_name=None,
+            solver_version=None,
+            provenance_verified=verified,
+        )
+    unsupported = sorted(set(l1_bands) - set(BAND_TO_RADSAT_BIT))
+    if unsupported:
+        raise ValueError(f"unsupported Level-1 bands for QA_RADSAT saturation bits: {unsupported}")
+    band_results: list[SaturationL1BandResult] = []
+    for band in sorted(l1_bands):
+        l1_values = np.asarray(l1_bands[band])
+        if l1_values.shape != qa_values.shape:
+            return SaturationL1Result(
+                status=UNKNOWN,
+                detail=f"Level-1 band {band} shape {l1_values.shape} does not match QA_RADSAT shape {qa_values.shape}",
+                bands=tuple(band_results),
+                smtlib="",
+                solver_name=None,
+                solver_version=None,
+                provenance_verified=verified,
+            )
+        flag = (qa_values & (1 << BAND_TO_RADSAT_BIT[band])) != 0
+        saturated = l1_values == L1_SATURATION_DN
+        band_results.append(
+            SaturationL1BandResult(
+                band=band,
+                l1_saturated=int(np.count_nonzero(saturated)),
+                flagged=int(np.count_nonzero(flag)),
+                unflagged_saturated=int(np.count_nonzero(saturated & ~flag)),
+            )
+        )
+    solver = z3.Solver()
+    for band_result in band_results:
+        unflagged = z3.Int(f"unflagged_saturated_band_{band_result.band}")
+        solver.add(unflagged == band_result.unflagged_saturated)
+        solver.add(unflagged == 0)
+    smtlib = solver.to_smt2()
+    status, detail = run_solver(solver, timeout_ms)
+    version = z3.get_version_string()
+    if status == UNSAT and not verified:
+        return SaturationL1Result(
+            status=UNKNOWN,
+            detail=_provenance_gate_detail("Level-1 saturated pixels lack QA_RADSAT flags"),
+            bands=tuple(band_results),
+            smtlib=smtlib,
+            solver_name="z3",
+            solver_version=version,
+            provenance_verified=False,
+        )
+    return SaturationL1Result(
+        status=status,
+        detail=detail,
+        bands=tuple(band_results),
+        smtlib=smtlib,
         solver_name="z3",
         solver_version=version,
         provenance_verified=verified,

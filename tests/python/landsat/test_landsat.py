@@ -110,7 +110,7 @@ def test_contract_fields_and_hash() -> None:
     assert contract.interpretation_id == "landsat-qa-v1"
     assert contract.interpretation_version == 1
     assert "QA_PIXEL" in contract.interpretation_basis
-    assert contract.rule_set_version == "landsat-qa-1"
+    assert contract.rule_set_version == "landsat-qa-2"
     assert contract.cloud_cover_tolerance_percent == Fraction(1, 2)
     assert contract.tolerance == contract.cloud_cover_tolerance_percent
     assert contract.content_sha256 == contract_content_sha256(contract.raw)

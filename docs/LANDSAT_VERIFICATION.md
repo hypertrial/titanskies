@@ -39,9 +39,19 @@ Beyond the gate, the limits of this checker are:
 
 - **No ground truth.** Consistency says the metadata and the band can describe the same pixels. It says nothing about whether the cloud cover is accurate against the ground.
 - **Preconditions are not re-decided here.** The pilot's matched-scene lineage and grid-identity checks (same scene, same product lineage, identical CRS/transform/shape between L1 and L2 bands) remain preconditions for interpreting a verdict; `count_qa` counts the array it is given and the reader returns one band. No resampling is performed or assumed.
-- **Saturation is out of scope for this checker.** Saturation flags live in the separate `QA_RADSAT` band, not in `QA_PIXEL`; `count_qa` mirrors the pilot `QA_PIXEL` bits only.
+- **Saturation is a separate claim on a separate band.** Saturation flags live in the `QA_RADSAT` band, not in `QA_PIXEL`; see the QA_RADSAT section below. `count_qa` mirrors the pilot `QA_PIXEL` bits only.
 - **UNKNOWN is a first-class outcome.** Solver timeout, solver error, and solver unknown are reported as themselves and never coerced to SAT or UNSAT, and a gated contradiction is UNKNOWN rather than UNSAT.
 - **Interpretation is pinned.** If the USGS guide's bit definitions change, bump `landsat-qa-v1`; old evidence remains interpretable under its recorded interpretation and contract content hash.
+
+## Radiometric Saturation QA (QA_RADSAT)
+
+USGS LSDS-1619 v6 §6.1.2 and Table 6-4 pin the `QA_RADSAT` bits: bits 0–6 saturation in bands 1–7, bit 8 saturation in band 9, bit 11 terrain occlusion, and bits 7, 9, 10, 12–15 unused. Saturation is a sensor-capture (Level-1) phenomenon — DN 65535 or rollover to the low end of the valid range — and it does **not** survive into surface-reflectance DNs as a fixed value: in the December 2026 pre-flight scene `LC08_L2SP_043034_20250731_02_T1`, 54 pixels carry saturation flags while **zero** SR pixels sit at DN 65535 (band maxima 48k–61k). Counting SR DN == 65535 pixels therefore does not decide saturation, and that claim form was rejected in pre-flight rather than shipped.
+
+The promoted Level-2-internal claim is the guide-pinned reserved-bit discipline: `check_radsat_reserved` in [`ingest/landsat/checker.py`](../ingest/landsat/checker.py) decides SAT exactly when every reserved bit is 0 on every pixel (empty band UNKNOWN; UNSAT provenance-gated like the cloud-cover claim). The Lean checker decides the same claim via `RADSAT1 <total> <reservedNonzero>` lines. `count_radsat` also reports the per-band saturation counts and terrain-occlusion count as record fields, not verdicts.
+
+A second, matched-Level-1 claim is implemented (`check_saturation_against_l1`): every Level-1 DN == 65535 pixel must carry its band's saturation bit on the same grid. It is one-directional because rollover-form saturation has no numeric low-end bound in the guide. It is synthetic-tested but **not yet promoted on real data**: no anonymous mirror carries Landsat 8/9 Collection 2 Level-1 bands (Planetary Computer's `landsat-c2-l1` ends in 2013), so a real audit needs LP DAAC/USGS access first.
+
+[`scripts/audit_landsat_radsat.py`](../scripts/audit_landsat_radsat.py) audited 480 stratified real scenes (same frame as the cloud-cover audit; QA_RADSAT band only): **480 SAT, 0 UNKNOWN, 0 failures**, and zero reserved-bit violations even before the provenance gate. The sample carries 531,392 saturation-flagged pixels across 294 scenes (terrain occlusion: 0 pixels; band 9 saturation: 0), so the bands exercised real saturation content while the reserved-bit claim held everywhere. This is a zero-yield assurance result: it establishes that the delivered bit packing honours the guide's reserved bits on real scenes, and finds no contradictions to adjudicate. Sealed records use kind `landsat-radsat-evidence` via `build_radsat_evidence`.
 
 ## Real-Data Audit (December 2026)
 

@@ -11,10 +11,10 @@
   "interpretation": {
     "id": "landsat-qa-v1",
     "version": 1,
-    "basis": "USGS Landsat Collection 2 QA_PIXEL guide, version pinned as landsat-qa-v1: bit 0 fill, bit 1 dilated cloud, bit 3 cloud, bit 6 clear. Usable pixels are non-fill pixels; the clear percentage is over usable pixels in the same scene grid with no resampling, and the clear bit should agree with cloud and dilated cloud both being unset."
+    "basis": "USGS Landsat Collection 2 QA_PIXEL guide, version pinned as landsat-qa-v1: bit 0 fill, bit 1 dilated cloud, bit 3 cloud, bit 6 clear. Usable pixels are non-fill pixels; the clear percentage is over usable pixels in the same scene grid with no resampling, and the clear bit should agree with cloud and dilated cloud both being unset. QA_RADSAT bits per USGS LSDS-1619 v6 Table 6-4: bits 0-6 saturation in bands 1-7, bit 8 saturation in band 9, bit 11 terrain occlusion, bits 7, 9, 10, 12-15 unused."
   },
   "validation": {
-    "ruleSetVersion": "landsat-qa-1"
+    "ruleSetVersion": "landsat-qa-2"
   },
   "verification": {
     "solver": "z3"
@@ -22,7 +22,15 @@
   "claim": {
     "cloudCoverTolerancePercent": "1/2",
     "toleranceBasis": "TitanSkies-defined allowance in percentage points, wider than the printing rounding of CLOUD_COVER: the metadata percentage and the QA clear-bit fraction are related but not identical quantities.",
-    "expectedClearBasis": "expectedClearPercent = 100 - CLOUD_COVER (MTL); the feasibility interval applies to the clear percentage over usable pixels"
+    "expectedClearBasis": "expectedClearPercent = 100 - CLOUD_COVER (MTL); the feasibility interval applies to the clear percentage over usable pixels",
+    "saturationClaim": {
+      "guide": "USGS LSDS-1619 v6 (Landsat 8-9 Collection 2 Level-2 Science Product Guide), section 6.1.2 and Table 6-4",
+      "reservedBits": [7, 9, 10, 12, 13, 14, 15],
+      "terrainOcclusionBit": 11,
+      "saturationBitsByBand": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6, "9": 8},
+      "l1SaturationDn": 65535,
+      "basis": "Saturation is a sensor-capture (Level-1) phenomenon: a band saturates at DN 65535 or rolls over to the low end of the valid range (LSDS-1619 v6 section 6.1.2). Surface-reflectance DN == 65535 counts in the Level-2 bands are NOT the saturated population (pre-flight Dec 2026: 54 QA-flagged pixels, 0 SR pixels at DN 65535 in scene LC08_L2SP_043034_20250731_02_T1), so the promoted Level-2-internal claim is the guide-pinned reserved-bit discipline (unused bits are 0). The matched-Level-1 claim is one-directional: every Level-1 DN == 65535 pixel must carry its band's QA_RADSAT saturation bit; rollover-form saturation has no numeric low-end bound in the guide and is not claimed."
+    }
   },
   "namespace": {
     "manifests": "landsat/manifests",

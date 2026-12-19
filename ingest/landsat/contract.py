@@ -28,6 +28,10 @@ class LandsatContract:
     interpretation_basis: str
     rule_set_version: str
     cloud_cover_tolerance_percent: Fraction
+    radsat_reserved_bits: tuple[int, ...]
+    radsat_terrain_occlusion_bit: int
+    radsat_saturation_bits_by_band: dict[int, int]
+    l1_saturation_dn: int
 
     @property
     def tolerance(self) -> Fraction:
@@ -52,4 +56,10 @@ def load_contract(path: Path | None = None) -> LandsatContract:
         interpretation_basis=str(interpretation["basis"]),
         rule_set_version=str(raw["validation"]["ruleSetVersion"]),
         cloud_cover_tolerance_percent=Fraction(str(raw["claim"]["cloudCoverTolerancePercent"])),
+        radsat_reserved_bits=tuple(int(bit) for bit in raw["claim"]["saturationClaim"]["reservedBits"]),
+        radsat_terrain_occlusion_bit=int(raw["claim"]["saturationClaim"]["terrainOcclusionBit"]),
+        radsat_saturation_bits_by_band={
+            int(band): int(bit) for band, bit in raw["claim"]["saturationClaim"]["saturationBitsByBand"].items()
+        },
+        l1_saturation_dn=int(raw["claim"]["saturationClaim"]["l1SaturationDn"]),
     )
