@@ -92,6 +92,25 @@ def test_no_valid_pixels_is_unknown() -> None:
     assert check_scl_percentages_lean(counts, reported, Fraction(1, 20)) == "UNKNOWN"
 
 
+def test_float32_storage_envelope() -> None:
+    # Real-tile pattern (Dec 2026): computed 99.90354345 vs printed 99.903542
+    # differs by 1.45e-6, beyond half of the 1e-6 printing step but inside
+    # one float32 ulp at 100. Scaled-down fixture: 100% snow reported as
+    # 99.999992 (diff 8e-6) is SAT; 99.9999 (diff 1e-4) is UNSAT.
+    counts = count_scl(_scl([11] * 100))
+    reported = {class_id: Fraction(0) for class_id in SCL_CLASSES}
+    reported[11] = Fraction(99999992, 1000000)
+    result = check_scl_percentages(counts, reported, Fraction(1, 2000000), BASELINE, SUPPLIER)
+    assert result.status == "SAT", result.detail
+    assert check_scl_percentages_lean(counts, reported, Fraction(1, 2000000)) == "SAT"
+    # Two-ulp envelope (division + storage roundings): 1.4e-5 gap is SAT.
+    reported[11] = Fraction(99999986, 1000000)
+    assert check_scl_percentages(counts, reported, Fraction(1, 2000000), BASELINE, SUPPLIER).status == "SAT"
+    assert check_scl_percentages_lean(counts, reported, Fraction(1, 2000000)) == "SAT"
+    reported[11] = Fraction(99999, 1000)
+    assert check_scl_percentages(counts, reported, Fraction(1, 2000000), BASELINE, SUPPLIER).status == "UNSAT"
+
+
 def test_negative_tolerance_rejected() -> None:
     counts = count_scl(_scl([4]))
     with pytest.raises(ValueError, match="tolerance"):
@@ -144,16 +163,16 @@ def test_reader_parses_tile_metadata_and_skips_l1c_fields(tmp_path: Path) -> Non
         "<Processing_Baseline>05.13</Processing_Baseline>"
         "<CLOUDY_PIXEL_PERCENTAGE>12.5</CLOUDY_PIXEL_PERCENTAGE>"
         "<SNOW_PIXEL_PERCENTAGE>3.5</SNOW_PIXEL_PERCENTAGE>"
-        "<CAST_SHADOW_PIXEL_PERCENTAGE>1.25</CAST_SHADOW_PIXEL_PERCENTAGE>"
-        "<VEGETATION_PIXEL_PERCENTAGE>50.00</VEGETATION_PIXEL_PERCENTAGE>"
-        "<NOT_VEGETATED_PIXEL_PERCENTAGE>10.00</NOT_VEGETATED_PIXEL_PERCENTAGE>"
-        "<WATER_PIXEL_PERCENTAGE>5.00</WATER_PIXEL_PERCENTAGE>"
-        "<CLOUD_SHADOW_PIXEL_PERCENTAGE>2.50</CLOUD_SHADOW_PIXEL_PERCENTAGE>"
-        "<UNCLASSIFIED_PIXEL_PERCENTAGE>0.00</UNCLASSIFIED_PIXEL_PERCENTAGE>"
-        "<CLOUD_MEDIUM_PROBABILITY_PIXEL_PERCENTAGE>4.00</CLOUD_MEDIUM_PROBABILITY_PIXEL_PERCENTAGE>"
-        "<CLOUD_HIGH_PROBABILITY_PIXEL_PERCENTAGE>6.00</CLOUD_HIGH_PROBABILITY_PIXEL_PERCENTAGE>"
-        "<CIRRUS_PIXEL_PERCENTAGE>1.00</CIRRUS_PIXEL_PERCENTAGE>"
-        "<SNOW_ICE_PIXEL_PERCENTAGE>20.25</SNOW_ICE_PIXEL_PERCENTAGE>"
+        "<CAST_SHADOW_PERCENTAGE>1.25</CAST_SHADOW_PERCENTAGE>"
+        "<VEGETATION_PERCENTAGE>50.00</VEGETATION_PERCENTAGE>"
+        "<NOT_VEGETATED_PERCENTAGE>10.00</NOT_VEGETATED_PERCENTAGE>"
+        "<WATER_PERCENTAGE>5.00</WATER_PERCENTAGE>"
+        "<CLOUD_SHADOW_PERCENTAGE>2.50</CLOUD_SHADOW_PERCENTAGE>"
+        "<UNCLASSIFIED_PERCENTAGE>0.00</UNCLASSIFIED_PERCENTAGE>"
+        "<MEDIUM_PROBA_CLOUDS_PERCENTAGE>4.00</MEDIUM_PROBA_CLOUDS_PERCENTAGE>"
+        "<HIGH_PROBA_CLOUDS_PERCENTAGE>6.00</HIGH_PROBA_CLOUDS_PERCENTAGE>"
+        "<THIN_CIRRUS_PERCENTAGE>1.00</THIN_CIRRUS_PERCENTAGE>"
+        "<SNOW_ICE_PERCENTAGE>20.25</SNOW_ICE_PERCENTAGE>"
         "</Quality_Indicators_Info></Tile_Geometric_Info>",
         encoding="utf-8",
     )

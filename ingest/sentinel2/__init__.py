@@ -1,4 +1,4 @@
-"""Sentinel-2 L2A SCL verification (`sentinel2/v1`, research-only)."""
+"""Sentinel-2 L2A SCL verification (`sentinel2/v1`)."""
 
 from __future__ import annotations
 

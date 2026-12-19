@@ -19,7 +19,7 @@ from collections.abc import Mapping
 from fractions import Fraction
 from pathlib import Path
 
-from ingest.sentinel2.checker import SCL_CLASSES, SclCounts
+from ingest.sentinel2.checker import SCL_CLASSES, SclCounts, effective_tolerance
 from ingest.verification.core import UNKNOWN, common_denominator, scaled_int
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -52,6 +52,7 @@ def build_lean_line(counts: SclCounts, reported: Mapping[int, Fraction], toleran
     """Build the documented ``SCL1`` scaled-integer line."""
     if tolerance < 0:
         raise ValueError("tolerance must be non-negative")
+    tolerance = effective_tolerance(tolerance)
     missing = [class_id for class_id in SCL_CLASSES if class_id not in reported]
     if missing:
         raise ValueError(f"missing reported percentages for SCL classes: {missing}")

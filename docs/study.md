@@ -105,11 +105,12 @@ The public confirmation surface is exactly: `ingest/fire/`, `scripts/fire.py`,
 `shared/fire-contract-v1.json` and `shared/fire-contract-v2.json`,
 `tests/python/fire/`, `docs/FIRE_VERIFICATION.md`, this study, `docs/lean.md`, and
 `public/demo/fire/`. The promoted NASA products add `ingest/verification/`,
-`ingest/landsat/`, `ingest/viirs/`, `ingest/imerg/`, `ingest/glm/`, their
-`shared/*-contract-v1.json` contracts, `tests/python/landsat|viirs|imerg|glm/`,
-(the RRQPE and Sentinel-2 checkers under `ingest/rrqpe/` and
-`ingest/sentinel2/` are research-only after their December 2026 audits and
-do not join the public surface — see their verification docs),
+`ingest/landsat/`, `ingest/viirs/`, `ingest/imerg/`, `ingest/glm/`,
+`ingest/sentinel2/`, their
+`shared/*-contract-v1.json` contracts, `tests/python/landsat|viirs|imerg|glm|sentinel2/`,
+(the RRQPE checker under `ingest/rrqpe/` is research-only after its
+December 2026 audit failed its promotion gate and does not join the
+public surface — see its verification doc),
 `scripts/generate_nasa_demo.py`, and synthetic demo evidence under
 `public/demo/<product>/` (listed in `public/demo/nasa/manifest.json`); those
 demo records are synthetic demonstrations, not live publications. Large
@@ -125,7 +126,7 @@ repository and outside this study; pushing here does not deploy it.
 
 ### Promotion Checklist for NASA Products
 
-A local research product (IMERG, VIIRS fire, Landsat, GLM — see
+A local research product (IMERG, VIIRS fire, Landsat, GLM, Sentinel-2 — see
 `docs/research/nasa-promotion.md`) joins the public surface only when all of
 these hold:
 

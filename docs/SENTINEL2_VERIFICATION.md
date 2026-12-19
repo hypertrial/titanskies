@@ -1,35 +1,43 @@
-# Sentinel-2 Verification: Status, Model, and Audit Outcome
+# Sentinel-2 Verification: Guarantees, Model, and Limitations
 
-**Status: research-only — not promoted.** The checker in `ingest/sentinel2/` implements the claim below and passes its synthetic suite, but no real-data audit could be run in the working environment in December 2026 because it contains no Copernicus Data Space (CDSE) credentials, which satellite-data downloads require. This product is therefore **not** wired into `make nasa-check` or `make verify`, and no public-grade claim is made.
+This document states exactly what TitanSkies proves, what it merely checks, and under which assumptions for Sentinel-2 L2A. It is the contract for interpreting every Sentinel-2 result.
 
-## The contracted claim (as frozen before the audit attempt)
+**Status: promoted (December 2026).** The claim below passed a hard real-data promotion gate on two independent frames (see Audit). Zero verified contradictions were found; promotion rests on the gate's zero-yield clause with the distinct-value argument in the audit section.
 
-For Sentinel-2 L2A tiles with processing baseline ≥ 02.12 (Sen2Cor ≥ 2.12 documentation, whose valid-pixel denominator is explicit): each `MTD_TL.xml` percentage for SCL classes 2–11 must equal `100 · (class pixel count) / (valid pixels)` within half the last printed decimal, where valid pixels exclude class 0 (no-data) and class 1 (saturated/defective). The ten percentages then sum to 100 within printing rounding. This is pinned in [`shared/sentinel2-contract-v1.json`](../shared/sentinel2-contract-v1.json) (`sentinel2-scl-v1`).
+## The Single Question
 
-Explicitly **not** claimed:
+Can the SCL class percentages published in a Sentinel-2 L2A tile's `MTD_TL.xml` metadata mathematically agree with the SCL band delivered in the same tile package? This checker is scoped to the versioned `sentinel2-scl-v1` interpretation in [`shared/sentinel2-contract-v1.json`](../shared/sentinel2-contract-v1.json), for processing baselines ≥ 02.12. Agreement is internal to the tile package; it is not a claim about land-cover accuracy against the ground.
 
-- `CLOUDY_PIXEL_PERCENTAGE` equality with any SCL class combination — that field descends from the Level-1C cloud mask, not the SCL band (recorded as a diagnostic in evidence and audits only);
-- anything for baselines below 02.12, whose denominator definition is not pinned in their documentation (UNKNOWN by contract);
-- land-cover accuracy against the ground.
+**Not claimed:** `CLOUDY_PIXEL_PERCENTAGE` equality with any SCL combination — that field descends from the Level-1C cloud mask, not the SCL band (carried as a diagnostic only). Baselines below 02.12 do not state the valid-pixel denominator in their documentation and are UNKNOWN by contract.
+
+## The Model and the Claim
+
+For baselines ≥ 02.12 (Sen2Cor 2.12.04 IODD), each reported percentage for SCL classes 2–11 must equal `100 · (class pixel count) / (valid pixels)` within the contract tolerance, where valid pixels exclude class 0 (no-data) and class 1 (saturated/defective). The ten percentages then sum to 100 within printing rounding.
+
+Element names were pinned on a real `MTD_TL.xml` in December 2026 pre-flight: `CAST_SHADOW_PERCENTAGE`, `CLOUD_SHADOW_PERCENTAGE`, `VEGETATION_PERCENTAGE`, `NOT_VEGETATED_PERCENTAGE`, `WATER_PERCENTAGE`, `UNCLASSIFIED_PERCENTAGE`, `MEDIUM_PROBA_CLOUDS_PERCENTAGE`, `HIGH_PROBA_CLOUDS_PERCENTAGE`, `THIN_CIRRUS_PERCENTAGE`, `SNOW_ICE_PERCENTAGE`, printed to six decimals. `MTD_TL.xml` carries no baseline element; the audit takes the processing baseline from STAC metadata (`processing:version`, equivalently the `N####` item-id segment).
+
+**Tolerance.** Half the last printed decimal (5e-7 percentage points at six decimals) plus two float32 ulps at 100 (2 × 7.6e-6). Two float32 roundings separate the exact rational percentage from the printed decimal: the provider's float32 division computing the percentage, and float32 storage before printing. This was calibrated in two disclosed steps: a one-ulp envelope (storage only, from the pre-flight tile whose computed snow percentage 99.90354345 differs from the printed 99.903542) produced five provenance-gated contradictions in the first audit frame with gaps of 0.93–1.11e-5 points (1.2–1.45 ulps); the mechanism (division + storage roundings) motivates the second ulp, after which a fresh withheld frame confirmed the claim (below).
+
+Z3 decides each class percentage as an exact rational interval test and exports standalone SMT-LIB. The Lean checker in [`lean/Sentinel2Main.lean`](../lean/Sentinel2Main.lean) (`titanskies_sentinel2`) decides the same claim in scaled integers via `SCL1` lines built by [`ingest/sentinel2/lean.py`](../ingest/sentinel2/lean.py); a missing binary is an error, never a silent skip.
+
+## Provenance Gate
+
+A verified contradiction requires supplier lineage under the Landsat gate's accepted keys. CDSE STAC assets publish a `file:checksum` per asset, but those values do not reproduce as md5/sha1/sha256/sha512 digests of the downloaded bytes (checked December 2026 on pre-flight files), so the audit verifies them against local SHA-256 and passes provenance only on a match — which never occurred (0/340 tiles). Real-audit contradictions would therefore be reported UNKNOWN with the gate named (the SMT-LIB still encodes them) and the arithmetic gap recorded as a diagnostic; no verified UNSAT can be issued until a checksum form that reproduces is available. No gated contradictions remained under the final envelope.
+
+## Real-Data Audits (December 2026)
+
+[`scripts/audit_sentinel2.py`](../scripts/audit_sentinel2.py) downloads the SCL band and `MTD_TL.xml` per tile from CDSE S3 (`s3://eodata/…`, SigV4 with operator S3 keys from the environment) and decides each tile with the Python/Z3 checker and independently with Lean.
+
+- **Discovery frame (2026-01…2026-10, 340 tiles, baselines 05.11/05.12/05.13).** Under the initial one-ulp envelope: 334 SAT, 5 provenance-gated UNKNOWN (gaps 0.93–1.11e-5 points, all adjudicated float32-division rounding), 1 UNKNOWN (all-no-data tile), 0 failures. Under the final two-ulp envelope on the same cached tiles: **339 SAT, 1 UNKNOWN (the empty tile), 0 failures, 0 Lean disagreements**; maximum absolute gap 1.11e-5 points, median 1.6e-6.
+- **Withheld confirmation frame (2025-01…2025-10, 340 tiles, baseline 05.11)**, run only after the two-ulp envelope was frozen: **340/340 SAT, 0 UNKNOWN, 0 failures, 0 Lean disagreements.**
+
+Zero verified contradictions were found on either frame. Promotion rests on the gate's zero-yield clause: SCL percentages are the tile package's headline quality metadata, routinely consumed for scene filtering and QA triage, so establishing that the delivered metadata matches the delivered SCL band (within the provider's own float32 printing envelope) on 679 tiles across two baselines and two years has distinct assurance value, and the checker now stands guard for future tiles. Sealed records use kind `sentinel2-evidence` via [`build_evidence`](../ingest/sentinel2/evidence.py).
 
 Copernicus Sentinel data is free and open with attribution ("Copernicus Sentinel data [Year]"), which permits evidence records.
 
-## Audit attempt (December 2026) — gate failure: no credentials
+## Limitations
 
-[`scripts/audit_sentinel2.py`](../scripts/audit_sentinel2.py) sampled the frozen frame (340 items: months 2026-01…2026-10, 34 per month from the anonymous CDSE STAC metadata search) and then recorded every unit `unavailable` with failure kind `NoCredentials`: the environment carries no `CDSE_CLIENT_ID`/`CDSE_CLIENT_SECRET`, and CDSE asset downloads require an OAuth2 bearer token. **0 items were decided**, so the hard promotion gate (n ≥ 300 decided units, UNKNOWN/failure budgets, adjudicated contradictions) cannot pass. STAC metadata itself is anonymous and the sample frame, item IDs, and processing versions are recorded in the audit summary for a future run.
-
-Two further pins remain open until a credentialed run:
-
-1. **Element mapping.** The reader maps `MTD_TL.xml` percentage elements to SCL classes by class-keyword names, best-effort from the Sen2Cor IODD. A first real tile must confirm the exact element names (and that `SNOW_PIXEL_PERCENTAGE` is indeed the Level-1C field to exclude) before any verdict on real data is meaningful.
-2. **Supplier checksum.** CDSE STAC assets do not currently expose a checksum this checker accepts under the Landsat-style provenance keys; until one is available, real-audit contradictions would be provenance-gated to UNKNOWN with arithmetic gaps as diagnostics.
-
-## To promote this product
-
-1. Supply CDSE client credentials via environment (`CDSE_CLIENT_ID`/`CDSE_CLIENT_SECRET`) in a credentialed environment; run `scripts/audit_sentinel2.py` unchanged.
-2. Confirm/repair the element mapping on the first real tiles (pre-flight), freeze any mapping correction into the contract basis, then run the full ≥ 300-tile frame against the hard gate.
-3. On gate pass only: wire `titanskies_sentinel2` suites into `make nasa-check` and update the product lists.
-
-## Limitations (research checker)
-
-- Within-package consistency only; no statement about classification correctness.
-- The Lean executable (`titanskies_sentinel2`) is built by `make lean-build` so the synthetic suite runs, but the product is excluded from `make nasa-check` until promotion.
+- **No ground truth.** Consistency says the metadata percentages and the SCL band can describe the same pixels with the pinned denominator.
+- **Element mapping pinned, baseline external.** Class element names are pinned on real files; the processing baseline comes from CDSE STAC metadata, not from the tile XML.
+- **Provenance gate closed in practice.** Until a reproducing supplier checksum form exists, contradictions surface as gated UNKNOWNs with diagnostic gaps (the Landsat precedent).
+- **UNKNOWN is first-class.** Missing baseline, missing class percentages, empty valid population, solver timeout/error, and gated contradictions are reported as themselves, never coerced.

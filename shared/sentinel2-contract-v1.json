@@ -11,7 +11,7 @@
   "interpretation": {
     "id": "sentinel2-scl-v1",
     "version": 1,
-    "basis": "ESA Sen2Cor 2.12.04 Input/Output Data Definition: tile metadata (MTD_TL.xml) percentages for SCL classes 2-11 are computed over valid pixels, excluding class 0 (no-data) and class 1 (saturated/defective), so the ten percentages sum to 100 within printing rounding. Applicable only to processing baselines >= 02.12 (Sen2Cor >= 2.12 documentation); earlier baselines do not state the denominator and are UNKNOWN. CLOUDY_PIXEL_PERCENTAGE descends from the Level-1C cloud mask, not the SCL band, and is explicitly excluded from the claim. Element-name mapping in MTD_TL.xml is pinned best-effort by class keywords pending a first real-file pin (no CDSE credentials were available in the working environment in Dec 2026); research-only until a real audit confirms the mapping."
+    "basis": "ESA Sen2Cor 2.12.04 Input/Output Data Definition: tile metadata (MTD_TL.xml) percentages for SCL classes 2-11 are computed over valid pixels, excluding class 0 (no-data) and class 1 (saturated/defective), so the ten percentages sum to 100 within printing rounding. Applicable only to processing baselines >= 02.12 (Sen2Cor >= 2.12 documentation); earlier baselines do not state the denominator and are UNKNOWN. CLOUDY_PIXEL_PERCENTAGE descends from the Level-1C cloud mask, not the SCL band, and is explicitly excluded from the claim. Element names pinned on a real MTD_TL.xml Dec 2026 (CAST_SHADOW_PERCENTAGE, CLOUD_SHADOW_PERCENTAGE, VEGETATION_PERCENTAGE, NOT_VEGETATED_PERCENTAGE, WATER_PERCENTAGE, UNCLASSIFIED_PERCENTAGE, MEDIUM_PROBA_CLOUDS_PERCENTAGE, HIGH_PROBA_CLOUDS_PERCENTAGE, THIN_CIRRUS_PERCENTAGE, SNOW_ICE_PERCENTAGE; six printed decimals). MTD_TL.xml carries no baseline element; the baseline comes from STAC processing metadata (processing:version / N#### item-id segment)."
   },
   "validation": {
     "ruleSetVersion": "sentinel2-scl-1"
@@ -23,7 +23,7 @@
     "classes": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
     "excludedClasses": [0, 1],
     "minimumProcessingBaseline": "02.12",
-    "toleranceBasis": "Half of the last printed decimal of each reported percentage (percentages are exact decimal fractions; the reader derives the decimals from the XML text), i.e. printed-rounding only. No wider allowance is claimed.",
+    "toleranceBasis": "Half of the last printed decimal of each reported percentage (reader derives decimals from XML text; six decimals observed) plus two float32 ulps at 100 (2 x 7.6e-6 percentage points), applied uniformly. Two float32 roundings separate the exact rational percentage from the printed decimal: the provider's float32 division computing the percentage and float32 storage before printing (each at most one ulp at 100, the largest ulp for a percentage <= 100). Pinned Dec 2026: pre-flight gap 1.45e-6 (0.19 ulp); the first full audit under a one-ulp envelope found 5 of 340 tiles with gaps 0.93-1.11e-5 (1.2-1.45 ulp), motivating the second ulp for the division rounding. No wider allowance is claimed.",
     "licence": "Copernicus Sentinel data: free, full and open with attribution 'Copernicus Sentinel data [year]' (Sentinel Data Legal Notice via Copernicus Data Space Ecosystem)."
   },
   "namespace": {

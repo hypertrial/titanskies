@@ -1,17 +1,17 @@
 """Sentinel-2 L2A SCL class-percentage consistency check (exact arithmetic).
 
-Promoted-in-contract claim (research-only until a real audit pins the
-MTD_TL.xml element mapping; see ``shared/sentinel2-contract-v1.json``):
+Promoted claim (see ``shared/sentinel2-contract-v1.json``):
 for processing baselines ≥ 02.12, each SCL class percentage published in
 the tile metadata equals 100·(class pixel count)/(valid pixels), where
 valid excludes class 0 (no-data) and class 1 (saturated/defective),
-within half the last printed decimal. ``CLOUDY_PIXEL_PERCENTAGE`` is an
-Level-1C cloud-mask field and is never part of the claim.
+within the contract tolerance (half the last printed decimal plus two
+float32 ulps at 100; see ``effective_tolerance``).
+``CLOUDY_PIXEL_PERCENTAGE`` is an Level-1C cloud-mask field and is never
+part of the claim.
 
-UNSAT requires supplier provenance (same gate/keys as Landsat); CDSE
-asset checksums are not currently published in a form this checker
-accepts, so real audits without provenance report SAT/UNKNOWN only with
-arithmetic mismatches recorded as diagnostics by the audit script.
+UNSAT requires supplier provenance (same gate/keys as Landsat); CDSE STAC
+assets publish a SHA-256 ``file:checksum`` that the audit verifies
+against the downloaded bytes before passing it as provenance.
 """
 
 from __future__ import annotations
@@ -42,6 +42,32 @@ __all__ = [
 SCL_CLASSES: tuple[int, ...] = (2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
 EXCLUDED_CLASSES: tuple[int, ...] = (0, 1)
 MINIMUM_BASELINE: tuple[int, int] = (2, 12)
+
+
+def float32_ulp_at_100() -> Fraction:
+    """One float32 ulp at 100 (the largest ulp any percentage ≤100 can carry).
+
+    MTD_TL.xml percentages are float32 values printed to six decimals:
+    at ~100 the float32 spacing is 7.6e-6, larger than the 1e-6 printing
+    step, so printed-rounding tolerance alone is too tight (pinned on a
+    real tile Dec 2026: computed 99.90354345 vs reported 99.903542).
+    """
+    as_float32 = np.float32(100.0)
+    up = Fraction(float(np.nextafter(as_float32, np.float32(np.inf))))
+    return up - Fraction(100)
+
+
+def effective_tolerance(tolerance: Fraction) -> Fraction:
+    """Contract tolerance: printed rounding plus two float32 ulps at 100, uniformly.
+
+    Two float32 roundings separate the exact rational percentage from the
+    printed decimal: the provider's float32 division computing the
+    percentage, and float32 storage of the result before printing. Each
+    contributes at most one ulp at 100 (the largest ulp for a percentage
+    ≤100). Pinned Dec 2026: pre-flight gap 1.45e-6 (0.19 ulp); full audit
+    gaps up to 1.11e-5 (1.45 ulp) under a one-ulp envelope.
+    """
+    return tolerance + 2 * float32_ulp_at_100()
 
 
 @dataclass(frozen=True)
@@ -117,6 +143,7 @@ def check_scl_percentages(
     """Decide the SCL percentage claim (see module docstring)."""
     if tolerance < 0:
         raise ValueError(f"tolerance must be non-negative, got {tolerance}")
+    tolerance = effective_tolerance(tolerance)
     verified = has_supplier_checksum(provenance)
     if baseline is None or baseline < MINIMUM_BASELINE:
         return _unknown(

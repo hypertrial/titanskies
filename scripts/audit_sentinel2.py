@@ -47,6 +47,18 @@ MONTHS = [f"2026-{month:02d}" for month in range(1, 11)]
 PER_MONTH = 34
 
 
+def _month_range(start: str, end: str) -> list[str]:
+    year, month = int(start[:4]), int(start[5:7])
+    end_year, end_month = int(end[:4]), int(end[5:7])
+    months: list[str] = []
+    while (year, month) <= (end_year, end_month):
+        months.append(f"{year:04d}-{month:02d}")
+        month += 1
+        if month > 12:
+            year, month = year + 1, 1
+    return months
+
+
 def _request_json(url: str, payload: dict[str, Any] | None = None, headers: dict[str, str] | None = None) -> dict[str, Any]:
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     request_headers = {"Content-Type": "application/json", "User-Agent": USER_AGENT}
@@ -57,10 +69,10 @@ def _request_json(url: str, payload: dict[str, Any] | None = None, headers: dict
         return json.load(response)
 
 
-def sample_items(per_month: int) -> list[dict[str, Any]]:
+def sample_items(per_month: int, months: list[str] | None = None) -> list[dict[str, Any]]:
     sampled: list[dict[str, Any]] = []
     seen: set[str] = set()
-    for month in MONTHS:
+    for month in months or MONTHS:
         year, mon = int(month[:4]), int(month[5:7])
         next_year, next_mon = (year + 1, 1) if mon == 12 else (year, mon + 1)
         payload = {
@@ -193,6 +205,24 @@ def _asset(item: dict[str, Any], *needles: str) -> dict[str, Any] | None:
     return None
 
 
+def _baseline_from_item(item: dict[str, Any]) -> tuple[int, int] | None:
+    """Processing baseline from STAC (`processing:version` 05.11 or the N0511 item-id segment).
+
+    MTD_TL.xml carries no baseline element (pinned on a real file Dec 2026),
+    so the audit takes the baseline from STAC metadata.
+    """
+    version = str(item.get("properties", {}).get("processing:version", ""))
+    parts = version.strip().split(".")
+    if len(parts) == 2 and all(part.isdigit() for part in parts):
+        return int(parts[0]), int(parts[1])
+    import re
+
+    match = re.search(r"_N(\d{2})(\d{2})_", item.get("id", ""))
+    if match:
+        return int(match.group(1)), int(match.group(2))
+    return None
+
+
 def _metadata_asset(item: dict[str, Any]) -> dict[str, Any] | None:
     """MTD_TL.xml asset: CDSE keys it `granule_metadata` (title/href carry the filename)."""
     for asset in item.get("assets", {}).values():
@@ -208,6 +238,8 @@ def main() -> int:
     parser.add_argument("--cache-dir", type=Path, default=ROOT / ".cache" / "sentinel2-audit")
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--per-month", type=int, default=PER_MONTH)
+    parser.add_argument("--start-month", default="2026-01", help="first frame month YYYY-MM (default 2026-01)")
+    parser.add_argument("--end-month", default="2026-10", help="last frame month YYYY-MM inclusive (default 2026-10)")
     args = parser.parse_args()
 
     from ingest.landsat.checker import format_fraction
@@ -219,7 +251,7 @@ def main() -> int:
     files_dir = args.cache_dir / "files"
     files_dir.mkdir(parents=True, exist_ok=True)
     contract = load_contract()
-    sampled = sample_items(args.per_month)
+    sampled = sample_items(args.per_month, _month_range(args.start_month, args.end_month))
     print(f"sampled {len(sampled)} items", flush=True)
 
     token: str | None = None
@@ -265,16 +297,32 @@ def main() -> int:
             metadata = parse_tile_metadata(xml_path)
             tolerance = Fraction(1, 2 * 10**metadata.percentage_decimals) if metadata.percentage_decimals else Fraction(1, 20)
             counts = count_scl(read_scl_band(scl_path))
+            baseline = metadata.baseline or _baseline_from_item(item)
+            # CDSE STAC assets publish SHA-256 file:checksum values; verify
+            # them against the downloaded bytes before using as provenance.
+            scl_checksum = str(scl_asset.get("file:checksum", ""))
+            metadata_checksum = str(metadata_asset.get("file:checksum", ""))
+            scl_sha256 = hashlib.sha256(scl_path.read_bytes()).hexdigest()
+            metadata_sha256 = hashlib.sha256(xml_path.read_bytes()).hexdigest()
+            scl_checksum_matches = bool(scl_checksum) and scl_sha256 == scl_checksum.lower()
+            metadata_checksum_matches = bool(metadata_checksum) and metadata_sha256 == metadata_checksum.lower()
+            provenance: dict[str, str] = {}
+            if scl_checksum_matches:
+                provenance["supplier_checksum_sha256"] = scl_checksum
+            if metadata_checksum_matches:
+                provenance["stac_checksum"] = metadata_checksum
             result = check_scl_percentages(
                 counts,
                 metadata.percentages or None,
                 tolerance,
-                metadata.baseline,
-                None,
+                baseline,
+                provenance or None,
                 cloudy_pixel_percentage=metadata.cloudy_pixel_percentage,
             )
             lean_status = check_scl_percentages_lean(counts, metadata.percentages, tolerance)
-            expected = result.status
+            # The Lean checker decides the arithmetic claim without the
+            # provenance gate: a gated UNKNOWN expects Lean UNSAT.
+            expected = "UNSAT" if result.status == "UNKNOWN" and "provenance gate" in result.detail else result.status
             if lean_status != expected:
                 lean_disagreements += 1
             max_gap = None
@@ -291,7 +339,10 @@ def main() -> int:
                     "baseline": list(result.baseline) if result.baseline is not None else None,
                     "validPixels": counts.valid,
                     "maxAbsGapPercentUnverified": max_gap,
-                    "localSclSha256": hashlib.sha256(scl_path.read_bytes()).hexdigest(),
+                    "localSclSha256": scl_sha256,
+                    "sclChecksumMatches": scl_checksum_matches,
+                    "metadataChecksumMatches": metadata_checksum_matches,
+                    "provenanceVerified": result.provenance_verified,
                     "cloudyPixelPercentageDiagnostic": format_fraction(metadata.cloudy_pixel_percentage)
                     if metadata.cloudy_pixel_percentage is not None
                     else None,

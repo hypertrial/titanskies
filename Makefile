@@ -19,9 +19,9 @@ help:
 	@echo '  check         format-check, lint, typecheck and test.'
 	@echo '  verify        Declared claims, all local: six reducer proofs and negative control (Z3), Lean differential tests, NASA product checks and synthetic demo evidence, committed fire demo replay, public-release scan, gitleaks history scan.'
 	@echo '  lean-setup    Downloads the pinned Lean 4.35.0 release outside the repo (lean/setup.sh). Needs curl, tar and zstd (bsdtar fallback).'
-	@echo '  lean-build    lake build all Lean checkers (fire, Landsat, VIIRS, IMERG, GLM, RRQPE/Sentinel-2 research) in lean/. Writes lean/.lake only.'
+	@echo '  lean-build    lake build all Lean checkers (fire, Landsat, VIIRS, IMERG, GLM, Sentinel-2, RRQPE-research) in lean/. Writes lean/.lake only.'
 	@echo '  lean-test     lean-build, then pytest tests/python/fire/test_lean.py. Fails (never skips) without the Lean binary.'
-	@echo '  nasa-check    lean-build, then pytest Landsat/VIIRS/IMERG/GLM suites and synthetic NASA demo evidence check.'
+	@echo '  nasa-check    lean-build, then pytest Landsat/VIIRS/IMERG/GLM/Sentinel-2 suites and synthetic NASA demo evidence check.'
 	@echo '  audit         npm audit --omit=dev at high severity. Needs npm registry access.'
 	@echo '  ci            build, check, verify and audit, each once. Local gate; no deploy, publish, containers or credentials.'
 	@echo '  clean         Removes .next, lint and test caches, tsbuildinfo, next-env.d.ts and __pycache__. Keeps node_modules, .venv, .cache (fetched fire data) and artifacts.'
@@ -41,7 +41,7 @@ lean-test: lean-build
 	$(PY) -m pytest tests/python/fire/test_lean.py -q
 
 nasa-check: lean-build
-	$(PY) -m pytest tests/python/landsat tests/python/viirs tests/python/imerg tests/python/glm -q
+	$(PY) -m pytest tests/python/landsat tests/python/viirs tests/python/imerg tests/python/glm tests/python/sentinel2 -q
 	$(PY) scripts/generate_nasa_demo.py --check
 
 build:

@@ -1,11 +1,13 @@
 """Reader for Sentinel-2 L2A SCL band + MTD_TL.xml tile metadata.
 
 The SCL band is read with rasterio (GDAL handles JPEG2000), falling back
-to tifffile. ``MTD_TL.xml`` class percentages are mapped by class-keyword
-element names (best-effort pending a first real-file pin; see the contract
-basis). ``CLOUDY_PIXEL_PERCENTAGE`` and ``SNOW_PIXEL_PERCENTAGE`` are
+to tifffile. ``MTD_TL.xml`` class percentages are mapped by the
+element names pinned on a real file in Dec 2026 (see ``_CLASS_KEYWORDS``).
+``CLOUDY_PIXEL_PERCENTAGE`` and ``SNOW_PIXEL_PERCENTAGE`` are
 Level-1C cloud-mask fields, not SCL percentages, and are never mapped to
-classes; the former is carried as a diagnostic only.
+classes; the former is carried as a diagnostic only. MTD_TL.xml carries
+no processing-baseline element (pinned Dec 2026); callers take the
+baseline from STAC processing metadata.
 """
 
 from __future__ import annotations
@@ -18,6 +20,11 @@ from pathlib import Path
 
 import numpy as np
 
+# Element names pinned on a real MTD_TL.xml (Dec 2026 pre-flight, baseline
+# 05.11): CAST_SHADOW_PERCENTAGE, CLOUD_SHADOW_PERCENTAGE,
+# VEGETATION_PERCENTAGE, NOT_VEGETATED_PERCENTAGE, WATER_PERCENTAGE,
+# UNCLASSIFIED_PERCENTAGE, MEDIUM_PROBA_CLOUDS_PERCENTAGE,
+# HIGH_PROBA_CLOUDS_PERCENTAGE, THIN_CIRRUS_PERCENTAGE, SNOW_ICE_PERCENTAGE.
 _CLASS_KEYWORDS: tuple[tuple[int, tuple[str, ...]], ...] = (
     (5, ("NOT_VEGETATED", "NOT-VEGETATED", "UNVEGETATED")),
     (2, ("CAST_SHADOW",)),
@@ -25,9 +32,9 @@ _CLASS_KEYWORDS: tuple[tuple[int, tuple[str, ...]], ...] = (
     (4, ("VEGETATION",)),
     (6, ("WATER",)),
     (7, ("UNCLASSIFIED",)),
-    (8, ("CLOUD_MEDIUM", "MEDIUM_PROBABILITY", "MEDIUM_PROB_CLOUD")),
-    (9, ("CLOUD_HIGH", "HIGH_PROBABILITY", "HIGH_PROB_CLOUD")),
-    (10, ("CIRRUS",)),
+    (8, ("MEDIUM_PROBA", "CLOUD_MEDIUM", "MEDIUM_PROBABILITY", "MEDIUM_PROB_CLOUD")),
+    (9, ("HIGH_PROBA", "CLOUD_HIGH", "HIGH_PROBABILITY", "HIGH_PROB_CLOUD")),
+    (10, ("THIN_CIRRUS", "CIRRUS")),
     (11, ("SNOW_ICE", "ICE_SNOW")),
 )
 
