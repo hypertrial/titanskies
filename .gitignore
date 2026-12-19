@@ -189,3 +189,4 @@ tmp/
 
 # Lean build artifacts
 lean/.lake/
+.lean-toolchain/

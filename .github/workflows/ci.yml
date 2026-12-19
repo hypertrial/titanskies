@@ -37,6 +37,8 @@ jobs:
           fi
           echo "risk=$risk" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup
+        with:
+          lean: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
         env:
           MINIMAL_CI: ${{ github.event_name != 'workflow_dispatch' }}
       - name: Check public files, dependencies and secrets
@@ -83,6 +85,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          lean: "true"
       - name: Verify science checks
         run: |
           ./scripts/verify-checks

@@ -37,6 +37,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           python: ${{ inputs.runner != 'mac' && 'true' || 'false' }}
+          lean: "true"
       - name: Verify checks and research suite
         run: |
           ./scripts/verify-checks

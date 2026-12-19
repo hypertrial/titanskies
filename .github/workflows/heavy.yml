@@ -50,6 +50,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           playwright: "true"
+          lean: "true"
       - run: ./scripts/verify-checks
       - run: ./scripts/run_python.sh -m pytest tests/research -q
       - run: ./scripts/verify-web
@@ -86,6 +87,7 @@ jobs:
         with:
           playwright: "true"
           docker: "true"
+          lean: "true"
           python: "false"
       - name: Mac release gate
         run: ./scripts/verify_release.sh
