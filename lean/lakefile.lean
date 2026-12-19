@@ -15,3 +15,5 @@ lean_exe titanskies_glm where
   root := `GlmMain
 lean_exe titanskies_rrqpe where
   root := `RrqpeMain
+lean_exe titanskies_sentinel2 where
+  root := `Sentinel2Main

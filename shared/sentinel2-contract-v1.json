@@ -1,0 +1,42 @@
+{
+  "version": "sentinel2/v1",
+  "contractVersion": 1,
+  "productId": "ESA-SENTINEL2-L2A",
+  "datasetName": "sentinel-2-l2a",
+  "product": {
+    "id": "ESA-SENTINEL2-L2A",
+    "title": "ESA Sentinel-2 Level-2A (surface reflectance)",
+    "datasetName": "sentinel-2-l2a"
+  },
+  "interpretation": {
+    "id": "sentinel2-scl-v1",
+    "version": 1,
+    "basis": "ESA Sen2Cor 2.12.04 Input/Output Data Definition: tile metadata (MTD_TL.xml) percentages for SCL classes 2-11 are computed over valid pixels, excluding class 0 (no-data) and class 1 (saturated/defective), so the ten percentages sum to 100 within printing rounding. Applicable only to processing baselines >= 02.12 (Sen2Cor >= 2.12 documentation); earlier baselines do not state the denominator and are UNKNOWN. CLOUDY_PIXEL_PERCENTAGE descends from the Level-1C cloud mask, not the SCL band, and is explicitly excluded from the claim. Element-name mapping in MTD_TL.xml is pinned best-effort by class keywords pending a first real-file pin (no CDSE credentials were available in the working environment in Dec 2026); research-only until a real audit confirms the mapping."
+  },
+  "validation": {
+    "ruleSetVersion": "sentinel2-scl-1"
+  },
+  "verification": {
+    "solver": "z3"
+  },
+  "claim": {
+    "classes": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "excludedClasses": [0, 1],
+    "minimumProcessingBaseline": "02.12",
+    "toleranceBasis": "Half of the last printed decimal of each reported percentage (percentages are exact decimal fractions; the reader derives the decimals from the XML text), i.e. printed-rounding only. No wider allowance is claimed.",
+    "licence": "Copernicus Sentinel data: free, full and open with attribution 'Copernicus Sentinel data [year]' (Sentinel Data Legal Notice via Copernicus Data Space Ecosystem)."
+  },
+  "namespace": {
+    "manifests": "sentinel2/manifests",
+    "assets": "sentinel2/assets",
+    "latest": "sentinel2/latest.json",
+    "status": "sentinel2/status.json"
+  },
+  "assetBudgets": {
+    "jsonBytes": 750000,
+    "manifestJsonBytes": 2097152,
+    "scanJsonBytes": 4194304,
+    "retainedBytes": 419430400,
+    "retainedScans": 576
+  }
+}
