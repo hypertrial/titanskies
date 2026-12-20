@@ -1,6 +1,6 @@
 # Hypertrial Make v0.1.0: https://github.com/hypertrial/standards/blob/v0.1.0/standards/make.md
 .DEFAULT_GOAL := help
-.PHONY: help setup build test lint format format-check typecheck check verify audit ci clean lean-setup lean-build lean-test nasa-check
+.PHONY: help setup build test lint format format-check typecheck check verify audit ci clean lean-setup lean-build lean-test nasa-check verify-water
 
 PY := ./scripts/run_python.sh
 PY_SOURCES := ingest api scripts tests/python
@@ -19,7 +19,8 @@ help:
 	@echo '  check         format-check, lint, typecheck and test.'
 	@echo '  verify        Declared claims, all local: six reducer proofs and negative control (Z3), Lean differential tests, NASA product checks and synthetic demo evidence, committed fire demo replay, public-release scan, gitleaks history scan.'
 	@echo '  lean-setup    Downloads the pinned Lean 4.35.0 release outside the repo (lean/setup.sh). Needs curl, tar and zstd (bsdtar fallback).'
-	@echo '  lean-build    lake build all Lean checkers (fire, Landsat, VIIRS, IMERG, GLM, Sentinel-2, RRQPE) in lean/. Writes lean/.lake only.'
+	@echo '  lean-build    lake build all Lean checkers (fire, Landsat, VIIRS, IMERG, GLM, Sentinel-2, RRQPE, Baker) in lean/. Writes lean/.lake only.'
+	@echo '  verify-water  Compile Lean and check Mount Baker water proofs and synthetic controls offline.'
 	@echo '  lean-test     lean-build, then pytest tests/python/fire/test_lean.py. Fails (never skips) without the Lean binary.'
 	@echo '  nasa-check    lean-build, then pytest Landsat/VIIRS/IMERG/GLM/Sentinel-2/RRQPE suites and synthetic NASA demo evidence check.'
 	@echo '  audit         npm audit --omit=dev at high severity. Needs npm registry access.'
@@ -35,7 +36,11 @@ lean-setup:
 	./lean/setup.sh
 
 lean-build:
-	cd lean && PATH="$${TITANSKIES_LEAN_ROOT:-/tmp/titanskies-lean-4.35.0}/bin:$$PATH" lake build titanskies_lean titanskies_landsat titanskies_viirs titanskies_imerg titanskies_glm titanskies_rrqpe titanskies_sentinel2
+	cd lean && PATH="$${TITANSKIES_LEAN_ROOT:-/tmp/titanskies-lean-4.35.0}/bin:$$PATH" lake build titanskies_lean titanskies_landsat titanskies_viirs titanskies_imerg titanskies_glm titanskies_rrqpe titanskies_sentinel2 titanskies_baker
+
+verify-water: lean-build
+	$(PY) -m research.mount_baker.verify_water
+	$(PY) -m pytest tests/research/mount_baker/test_water*.py -q
 
 lean-test: lean-build
 	$(PY) -m pytest tests/python/fire/test_lean.py -q

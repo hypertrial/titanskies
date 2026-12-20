@@ -107,6 +107,7 @@ Run `make help` for this project's commands and prerequisites.
 | `make typecheck` | `npm run typecheck`, `mypy` |
 | `make check` | format-check, lint, typecheck and test |
 | `make verify` | `npm run check:public`, `gitleaks git`, `fire.py prove`, `fire.py prove --broken`, Lean differential tests, NASA product checks (`make nasa-check`), replay of the committed synthetic evidence |
+| `make verify-water` | [Mount Baker Lean and Z3 proofs](docs/research/mount-baker/verification.md), synthetic water checks. Compiled Fortran and archived replay run separately. |
 | `make nasa-check` | `pytest tests/python/landsat tests/python/viirs tests/python/imerg tests/python/glm tests/python/sentinel2`, synthetic NASA demo evidence check |
 | `make audit` | `npm run audit:prod`, which needs npm registry access |
 | `make ci` | build, check, verify and audit, each once |

@@ -46,7 +46,7 @@ We required maximum control error below both 0.01 m³/s and the paired change. O
 
 ## 4. What happens when storage fills?
 
-[Component tests](model.md) crossed five caps with original, half and zero snowfall. Raising the ceiling from 5,000 to 5,100 mm shifted about 103,891 m³ from immediate overflow to storage over six hours in January 2025. In a separate 24-hour January 2024 calculation, overflow fell from 332,539 to 113,023 m³. Maximum absolute balance residual was below 0.0005 mm per hour. This longer calculation extends beyond forecast initialization.
+[Component tests](model.md) crossed five caps with original, half and zero snowfall. Raising the ceiling from 5,000 to 5,100 mm shifted about 103,891 m³ from immediate overflow to storage over six hours in January 2025. In a separate 24-hour January 2024 calculation, overflow fell from 332,539 to 113,023 m³. The driver reported a maximum hourly imbalance below 0.0005 mm. [Formal checks and compiled replay](verification.md) found a maximum of 0.000707 mm when recomputing the balance exactly from the binary inputs and outputs. The storage limit depends on when the model updates the layer totals. This longer calculation extends beyond forecast initialization.
 
 In the archived 2024 model states the three cells first showed at least 1 mm of free space between June 8 and 25. At the center, 100 mm became available July 8. In 2025 the corresponding central dates were June 8 and July 6. Four December cells showed no 1 mm deficit in the remaining 503 hours. We did not carry the modified snowpacks through a validated melt simulation. Delayed release and basin water balance remain open questions.
 
@@ -74,6 +74,6 @@ python "$WORK/inputs.py"
 3. Build and run the [regional model and storage sequence](model.md). From `$WORK/snow-audit/national` run `python march.py` after generating `ground.csv`.
 4. Run the [forecast cases](forecast.md) from `$WORK/baker-full/forecast`. Finish the national event and tracking steps after those cases. Preserve local receipts and hashes. A full rerun depends on providers retaining their historical files and range support.
 
-For the synthetic regressions, from the public checkout run `BAKER_PAIRED="$WORK/baker-rerun/model/paired" uv run --frozen --all-extras pytest -q tests/research/mount_baker`. Without the executable the compiled-component tests skip. No API key is required for the local calculations. USGS may rate-limit anonymous downloads. Set `USGS_API_KEY` in the environment if needed.
+For the synthetic regressions, from the public checkout run `make lean-build` and then `BAKER_PAIRED="$WORK/baker-rerun/model/paired" uv run --frozen --all-extras pytest -q tests/research/mount_baker`. Without the executable the compiled-component tests skip. No API key is required for the local calculations. USGS may rate-limit anonymous downloads. Set `USGS_API_KEY` in the environment if needed.
 
 The publication check used a clean Python environment and a fresh build of the pinned NCAR source. We replayed retained hourly extracts, radar files, observations and model cycles locally, and independently fetched a sample land hour. This checks the analysis against the preserved evidence. It does not certify fresh availability of every external object. Raw observations, local receipts, binaries and generated tables stay outside Git.
