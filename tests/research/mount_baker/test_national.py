@@ -12,6 +12,28 @@ criteria = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(criteria)
 
 
+def test_hourly_peaks_are_order_independent_and_split_at_gaps(monkeypatch):
+    pd = pytest.importorskip("pandas")
+    monkeypatch.syspath_prepend(str(SOURCE.parent))
+    module = importlib.util.spec_from_file_location("national_summary", SOURCE.with_name("summarize.py"))
+    summary = importlib.util.module_from_spec(module)
+    module.loader.exec_module(summary)
+    cells = pd.DataFrame(
+        [
+            ("Baker", "2024010323", 30.4),
+            ("Baker", "2024010323", 32.6),
+            ("Baker", "2024010400", 8.0),
+            ("Baker", "2024010402", 7.0),
+            ("Hood", "2024010402", 6.0),
+        ],
+        columns=["site", "time", "peak"],
+    )
+    hours = summary.hourly_peaks(cells)
+    pd.testing.assert_frame_equal(hours, summary.hourly_peaks(cells.iloc[::-1]))
+    assert hours.peak.tolist() == [32.6, 8.0, 7.0, 6.0]
+    assert hours.run.tolist() == [1, 1, 2, 3]
+
+
 def test_thresholds_and_missing_pixels():
     z = np.zeros((25, 25))
     z[12, 12] = 5

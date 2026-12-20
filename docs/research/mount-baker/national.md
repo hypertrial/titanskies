@@ -4,6 +4,10 @@ The 2024–2025 lower-48 screen covered 17,544 hours plus the preceding boundary
 
 The screen requires ground snowfall of at least 1 mm, storage at least 5,000 mm (packed value 50,000) at both endpoints, a complete radar neighborhood, a 3×3 peak of at least 5 mm and a maximum below 1 mm in the 25 × 25 square excluding the inner 7 × 7. Its exploratory spatial and temporal observations are correlated. Radar isolation is not proof of precipitation error. A January 2024 snow component sensitivity found 332,539 m³ overflow for original snowfall at a 5,000 mm limit; reconstructed states and assumed zero rain make that conditional on the component model. Downstream forecasts and warning impacts remain unresolved. See [forecast](forecast.md) for connected routing limitations.
 
+## Episode peaks
+
+Each episode counts a UTC hour once per site. Its `peak` is the maximum radar accumulation in millimeters across every qualifying cell and hour in the run. The original summary kept the first qualifying cell per hour. Replaying the same observations raised 53 of 675 peaks in `both_runs.csv` by up to 21.8 mm and 56 of 684 in `end_runs.csv` by up to 20.2 mm. No episode boundaries, durations or counts changed. Regenerate these two tables with the corrected `summarize.py` in a working copy and preserve the original sealed tables.
+
 ## Replay
 
 Run scripts from a writable data copy of `research/mount_baker/sources/baker-full/national`, maintaining the sibling `baker-rerun` and `snow-audit` paths described in the study replay instructions. Python dependencies include numpy, pandas, requests, h5py, netCDF4, scipy, Pillow, pyproj, matplotlib and ecCodes with its native library. Obtain the NOAA NWM and MRMS archives, the state/county geometry and a representative CONUS land file; `match.py` reads `../../snow-audit/national/states.json` and `raw/conus/2025031500_land_tm00.nc` for location and projection. The scan requires substantial storage and network traffic (91.3 GB of land ranges in the original run), and 60 GiB free disk is checked by matching. Retain all receipts; archived products and results stay outside Git.

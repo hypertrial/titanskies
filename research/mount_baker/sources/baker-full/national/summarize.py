@@ -1,9 +1,18 @@
 import pandas as pd
 from criteria import checked_matches
-from match import Path, join, json, locations, out, ts
+
+
+def hourly_peaks(hits):
+    """Reduce overlapping positive cells to one maximum per site and UTC hour."""
+    h = hits.groupby(["site", "time"], as_index=False, sort=True)["peak"].max()
+    h["dt"] = pd.to_datetime(h.time.astype(str), format="%Y%m%d%H")
+    h["run"] = h.groupby("site").dt.diff().ne(pd.Timedelta(hours=1)).cumsum()
+    return h
 
 
 def summarize():
+    from match import Path, join, json, locations, out, ts
+
     data = {}
     ver = {}
     total = 0
@@ -72,10 +81,7 @@ def summarize():
     for label, b in [("end", a), ("both", a[a.prior])]:
         c = b.groupby("area")[["wet", "verified", "positive", "transfer"]].sum()
         c["capped"] = b.groupby("area").size()
-        h = b[b.positive].copy()
-        h["dt"] = pd.to_datetime(h.time.astype(str), format="%Y%m%d%H")
-        h = h.sort_values(["site", "dt"]).drop_duplicates(["site", "dt"])
-        h["run"] = h.groupby("site").dt.diff().ne(pd.Timedelta(hours=1)).cumsum()
+        h = hourly_peaks(b[b.positive])
         c["positive_hours"] = h.groupby("site").size()
         c["episodes"] = h.groupby("site").run.nunique()
         c.fillna(0).astype(int).to_csv(label + ".csv")
