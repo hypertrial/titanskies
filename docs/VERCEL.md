@@ -1,6 +1,6 @@
-# Hourly fire dashboard on Vercel
+# Legacy Hourly Fire Dashboard on Vercel
 
-These instructions cover the existing hosted dashboard and its rollback. The static research preview has a separate [wrapper workflow](https://github.com/hypertrial/titanskies-vercel#preview-and-cutover). Keep the current root and fire cron unchanged until cutover approval. The static site needs no dashboard functions, schedules or live data. Preserve existing Blob data during any transition.
+These instructions apply only to an authorized rollback to the former dashboard. The static research website has a separate [wrapper workflow](https://github.com/hypertrial/titanskies-vercel#preview-and-cutover). Use the wrapper root and keep fire ingestion disabled for the static site. The static site needs no dashboard functions, schedules or live data. Preserve existing Blob data during any transition.
 
 The private deployment wrapper pins a reviewed public commit by HTTPS submodule.
 Keep the project root at `titanskies`. The [fire/v2 layout](../shared/fire-contract-v2.json)

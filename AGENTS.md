@@ -8,9 +8,9 @@ datasets, or generated artifacts. Run the documented checks before completion.
 
 ## Production Deployment
 
-The public repository owns the local GOES-19 dashboard, verification tools, scientific code, methods and reviewed research. Keep raw observations and generated data local. The private [website wrapper](https://github.com/hypertrial/titanskies-vercel) pins the public commit. Its static preview uses only the reviewed summary and web figure. Public pushes do not deploy the site.
+The public repository owns the local GOES-19 dashboard, verification tools, scientific code, methods and reviewed research. Keep raw observations and generated data local. The private [website wrapper](https://github.com/hypertrial/titanskies-vercel) pins the public commit. Its static website uses only the reviewed summary and web figure. Public pushes do not deploy the site.
 
-Until the static preview is approved, keep the current production root and hourly fire cron unchanged. Follow the wrapper deployment guide for cutover and preserve Blob data. Verify previews against the pinned research links. The existing dashboard deployment checks apply only to the legacy hosted app.
+Use the wrapper root for production and keep the hourly fire cron disabled. Follow the wrapper deployment guide for cutover and preserve Blob data. Verify previews against the pinned research links. The existing dashboard deployment checks apply only to the legacy hosted app.
 
 ## Chicago Title Case
 
