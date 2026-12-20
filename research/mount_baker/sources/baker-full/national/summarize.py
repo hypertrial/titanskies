@@ -1,4 +1,5 @@
 import pandas as pd
+from criteria import checked_matches
 from match import Path, join, json, locations, out, ts
 
 
@@ -12,6 +13,9 @@ def summarize():
         data[p.stem] = d["cells"]
         ver[p.stem] = d["version"]
         total += sum(b - a for a, b, h in d["parts"])
+    missing = set(ts) - data.keys()
+    if missing:
+        raise ValueError(f"Missing {len(missing)} land hours, resume screen.py")
     loc = locations({(y, x) for rows in data.values() for y, x, s, q in rows if s >= 50000})
     rows = []
     coverage = []
@@ -23,11 +27,9 @@ def summarize():
         if not path.exists():
             path = path.with_suffix(".err")
         m = json.loads(path.read_text()) if path.exists() else {}
-        radar = {(r["y"], r["x"]): r for r in m.get("rows", [])}
+        radar = checked_matches(t, wet, m)
         for r in c:
             a = radar.get((r["y"], r["x"]), {})
-            if a:
-                assert a["time"] == t and a["snow"] == r["snow"] and a["prior"] == r["prior"]
             r.update(a)
             rows.append(r)
         coverage.append(

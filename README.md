@@ -4,6 +4,10 @@ TitanSkies is a self-hostable platform for **continuous verification of satellit
 
 > The primary question is: *"Can the statistics published in a satellite observation file mathematically agree with the measurements contained in that same file?"* Consistency is not ground truth: a compatible file does not prove a real-world fire occurred, and a contradiction does not prove one did not. TitanSkies is not an alert or emergency service.
 
+## Research and Website Preview
+
+[Mount Baker radar precipitation and modeled runoff](docs/research/mount-baker/README.md) includes the scientific findings, limitations and local replay. The static preview uses the reviewed summary and figure at an exact public commit. The GOES-19 dashboard and verification tools remain available locally. Production continues to serve the hourly dashboard pending approval of the preview.
+
 ## Publishing the Hosted Dashboard
 
 **Pushing to this repository’s `main` does not deploy [www.titanskies.com](https://www.titanskies.com/).** Vercel builds the private `hypertrial/titanskies-vercel` repository. Its `titanskies` submodule selects the exact public app commit, including for logo and copy changes.

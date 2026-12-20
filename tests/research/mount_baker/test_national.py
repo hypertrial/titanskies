@@ -29,3 +29,19 @@ def test_prior_requires_same_cell_and_threshold():
     assert criteria.prior_at_cap(previous, 1, 2)
     assert not criteria.prior_at_cap(previous, 2, 1)
     assert not criteria.prior_at_cap(previous, 1, 3)
+
+
+def test_receipts_require_unique_complete_matches():
+    hour = "2024111520"
+    land = dict(time=hour, y=1, x=2, snow=2, prior=True, site="Baker", lat=48, lon=-122)
+    row = dict(land, complete=True, peak=5, ring=0, hit=True, forcing=2, quality=0.9)
+    receipt = dict(time=hour, rows=[row], error="{'pass1': '404 Not Found'}")
+    assert criteria.checked_matches(hour, [land], receipt)[1, 2] == row
+    for changes in (dict(quality=None), dict(forcing=np.nan), dict(hit=False), dict(snow=1), dict(complete=False)):
+        with pytest.raises(ValueError):
+            criteria.checked_matches(hour, [land], dict(receipt, rows=[dict(row, **changes)]))
+    for rows in ([], [row, row]):
+        with pytest.raises(ValueError):
+            criteria.checked_matches(hour, [land], dict(receipt, rows=rows))
+    with pytest.raises(ValueError, match="missing pass1"):
+        criteria.checked_matches(hour, [land], dict(receipt, error=None))
