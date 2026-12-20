@@ -32,7 +32,7 @@ For reproducible deployments, set `TITANSKIES_VERSION=vX.Y.Z`. For exact digest 
 
 Before an update, record the running digest. Keep the old image until `/api/healthz` succeeds, `/api/fire-data` returns a valid fire/v1 pointer, and `scripts/check-publication.py --fire` passes. Roll back by restoring the prior immutable tag or digest and running `docker compose up -d` again. Publication and cache volumes remain independent of the image.
 
-Vercel rollback promotes the recorded prior deployment or reverts the private wrapper repository's public-core submodule pin. Blob publications are immutable and must not be deleted or rewritten during rollback.
+The independent static research website is maintained in the private website repository. Its current deployment has no Blob store or ingestion schedule.
 
 ## Fire verification worker (fire/v1)
 
@@ -44,7 +44,7 @@ Operational notes:
 - Unavailable scans remain in the timeline when other scans succeed. Only successful audits count toward `scansAnalysed`, freshness and the latest verification results. An idle poll can initialize or prune the checkpoint without publishing a manifest.
 - When the interpretation changes, the worker starts a separate set of decisions for the new policy. It keeps the last publication visible until a new scan has been audited successfully or a valid current-policy checkpoint can be restored. While the upgrade is pending, the dashboard flags the older policy. Freshness and verification counts describe the active publication. Ingestion counters describe the latest attempt, whose outcome can be `pending_interpretation` or `failed`.
 - `docker compose run --rm fire-ingest fire-ingest-once` performs one polling pass (also `npm run ingest:fire:once` on a host checkout).
-- The [hosted fire worker](VERCEL.md) publishes hourly in the separate `fire/v2` namespace. Its 90-minute freshness check and budget pause are independent of local polling.
+- The former hosted fire worker is retired. The local worker continues to use the `fire/v1` namespace.
 - The discovery lookback window (24 h) plus `max_new_scans` per pass bounds catch-up work; newest scans are processed first.
 - To backfill history without publishing, use `scripts/run_python.sh scripts/fire.py backfill` (see [`FIRE_VERIFICATION.md`](FIRE_VERIFICATION.md)); keep its cache and JSONL checkpoint outside Git.
 - Rollback to the v8 forecasting product: redeploy the prior image, or run `docker compose --profile legacy up -d ingest` with the legacy UI restored by reverting the cutover change. The v8 `context/` namespace is untouched by fire publication.

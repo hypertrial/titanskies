@@ -10,9 +10,9 @@ TitanSkies is a self-hostable platform for **continuous verification of satellit
 
 ## Publishing the Research Website
 
-**Pushing to this repository’s `main` does not deploy [www.titanskies.com](https://www.titanskies.com/).** Vercel builds the private `hypertrial/titanskies-vercel` repository. Its `titanskies` submodule selects the exact public research commit.
+**Pushing to this repository’s `main` does not deploy [www.titanskies.com](https://www.titanskies.com/).** Vercel builds the private `hypertrial/titanskies-vercel` repository. The independent website repository maintains its research citation, summary and figure manually.
 
-For an authorized release, follow the [wrapper deployment guide](https://github.com/hypertrial/titanskies-vercel#preview-and-cutover). Report a public push as pushed until you verify the production revision and the visible change on the live site.
+For an authorized release, follow the [wrapper deployment guide](https://github.com/hypertrial/titanskies-vercel#build-and-verify). Report a public push as pushed until you verify the production revision and the visible change on the live site.
 
 ## What a finding looks like
 
@@ -134,7 +134,7 @@ The former smoke-forecast/AQI product (contract v8: 37 hours, eight providers) i
 
 ## Read-only HTTP interfaces
 
-- `GET /api/fire-data` returns the local `fire/v1` pointer or redirects to the hosted `fire/v2` pointer. The [hosted dashboard](docs/VERCEL.md) updates hourly with five-minute observations. A compact overview covers the retained scans. The browser requests older detail pages, pixels, boundaries and evidence on demand.
+- `GET /api/fire-data` returns the local `fire/v1` pointer or redirects to the hosted `fire/v2` pointer. The former hosted dashboard is retired. A compact overview covers the retained scans. The browser requests older detail pages, pixels, boundaries and evidence on demand.
 - `GET /data/fire/...` streams only allowlisted, hash-verified fire JSON beneath `TITANSKIES_DATA_DIR`; traversal, symlinks, oversized bodies, and wrong hashes fail closed.
 - `GET /api/healthz` is a process liveness probe. Fire publication health is `scripts/check-publication.py --fire` (Compose healthcheck).
 
