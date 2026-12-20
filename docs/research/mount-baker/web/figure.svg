@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 394" role="img" aria-labelledby="title description">
+  <title id="title">Water equivalent during the longest run</title>
+  <desc id="description">Central model snowfall rose to 2,312 mm. Changes at four lower stations were at most 7.62 mm. November 26 through December 6, 2024, UTC.</desc>
+  <rect width="760" height="394" fill="#fcfdf9"/>
+  <g font-family="Arial,sans-serif" font-size="18" fill="#344e47">
+    <text x="29" y="39" font-size="22" font-weight="bold">Cumulative water equivalent (mm)</text>
+    <path d="M92 101H684 M92 201H684 M92 301H684" stroke="#c3d2c8" stroke-dasharray="4 5"/>
+    <g text-anchor="end"><text x="78" y="107">2,000</text><text x="78" y="207">1,000</text><text x="78" y="307">0</text></g>
+    <path d="M92 301 L120 293.2 148 282.6 176 270.3 204 259.1 232 247.1 260 234.9 288 224.6 317 212.3 345 204 373 196.8 401 192.7 429 185.4 457 173.4 485 158.1 513 141.3 541 126.1 569 112.9 597 97.8 626 82.6 654 77.8 682 70.4 684 69.8 V301 Z" fill="#deeee4"/>
+    <path d="M92 301 L120 293.2 148 282.6 176 270.3 204 259.1 232 247.1 260 234.9 288 224.6 317 212.3 345 204 373 196.8 401 192.7 429 185.4 457 173.4 485 158.1 513 141.3 541 126.1 569 112.9 597 97.8 626 82.6 654 77.8 682 70.4 684 69.8" fill="none" stroke="#176451" stroke-width="4"/>
+    <circle cx="684" cy="69.8" r="6" fill="#176451"/>
+    <text x="660" y="57" text-anchor="end" fill="#176451" font-weight="bold">Model · 2,312 mm</text>
+    <path d="M92 301H684" stroke="#ac5027" stroke-width="4"/>
+    <text x="684" y="284" text-anchor="end" fill="#95421e" font-weight="bold">Stations · 0–7.62 mm</text>
+    <text x="92" y="335">Nov 26</text><text x="374" y="335" text-anchor="middle">Dec 1</text><text x="684" y="335" text-anchor="end">Dec 6</text>
+    <text x="92" y="373" font-size="16">2024 · UTC</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "title": "When Radar Adds Snow to a Full Snowpack",
+  "subtitle": "At Mount Baker, Washington, an isolated radar signal repeatedly coincided with the National Water Model’s snow storage limit. In a regional experiment, some of that extra water flowed into modeled headwater streams.",
+  "metrics": [
+    {"value":"7,261","label":"Matching hours at Mount Baker in 2024–25"},
+    {"value":"69.3%","label":"Share of 10,474 eligible hours at Baker"},
+    {"value":"0","label":"Matching hours across five other peak groups"}
+  ],
+  "body": [
+    "We looked for hours when the model held 5,000 mm of water in snow before and after fresh snowfall. At Baker, radar often showed a sharp precipitation peak surrounded by nearly dry pixels. That pattern persisted for up to 253 consecutive hours.",
+    "The pattern and nearby observations point to radar contamination. Once snow storage fills, the model can send excess water into runoff. In a January 2024 experiment, reducing the estimated input changed flow at two headwater reaches by more than the reconstruction error."
+  ],
+  "limitations": [
+    "The stations sit lower than the summit. They cannot tell us exactly how much snow fell there or which radar produced the signal.",
+    "At downstream gauges, reconstruction errors exceeded the simulated changes. The effect on downstream streamflow, operational flood forecasts and warnings remains unresolved."
+  ],
+  "caption": "During the longest run, the central model cell accumulated 2,312 mm of snowfall in water equivalent. Four lower stations 9–11 km away recorded net precipitation changes of 0–7.62 mm. The lines share a scale, so the four stations overlap near zero.",
+  "alt": "Over 253 hours from November 26 to December 6, 2024, cumulative modeled snowfall rose to 2,312 mm of water while the largest nearby station change was 7.62 mm.",
+  "source": "docs/research/mount-baker/README.md"
+}

@@ -8,7 +8,9 @@ datasets, or generated artifacts. Run the documented checks before completion.
 
 ## Production Deployment
 
-Pushing public `hypertrial/titanskies` does not update www.titanskies.com. Vercel builds the exact app commit pinned by private `hypertrial/titanskies-vercel`. For an authorized release, follow the wrapper’s [promotion procedure](https://github.com/hypertrial/titanskies-vercel#promotion), including for UI-only changes. Before reporting a deployment, run `./scripts/deployment-status <full-public-sha>` in the wrapper and verify the requested change and live scans on https://www.titanskies.com/.
+The public repository owns the local GOES-19 dashboard, verification tools, scientific code, methods and reviewed research. Keep raw observations and generated data local. The private [website wrapper](https://github.com/hypertrial/titanskies-vercel) pins the public commit. Its static preview uses only the reviewed summary and web figure. Public pushes do not deploy the site.
+
+Until the static preview is approved, keep the current production root and hourly fire cron unchanged. Follow the wrapper deployment guide for cutover and preserve Blob data. Verify previews against the pinned research links. The existing dashboard deployment checks apply only to the legacy hosted app.
 
 ## Chicago Title Case
 

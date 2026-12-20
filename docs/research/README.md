@@ -1,5 +1,7 @@
 # Local Satellite Research
 
+See [Mount Baker radar precipitation and modeled runoff](mount-baker/README.md) for the four-track investigation and local replay.
+
 See [Future Data Investigation Priorities](FUTURE_DATA_PRIORITIES.md) for the ranked weather, water and climate research opportunities.
 
 Run from the public checkout with Python 3.12 and `uv sync --frozen --all-extras`. Use `uv run --extra research python scripts/research.py doctor` to inspect local capacity. No hosted configuration or credentials are required. Keep the research cache, reports, and all live evidence out of Git.
