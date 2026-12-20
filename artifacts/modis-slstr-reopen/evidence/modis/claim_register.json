@@ -1,0 +1,116 @@
+[
+  {
+    "id": "mod14-firepixels-v1",
+    "product": "MOD14/MYD14 (.061)",
+    "substrate": "in-file CoreMetadata.0 PVL AdditionalAttribute FIREPIXELS (identical to CMR FIREPIXELS where CMR carries it)",
+    "population_verbatim": "count of pixels in SDS 'fire mask' with value in {7,8,9} over the full stored grid Dimension_1 x Dimension_2",
+    "equation": "FIREPIXELS == #{fire mask in {7,8,9}}",
+    "tolerance": "exact integer, 0",
+    "verdict": "supported",
+    "evidence": "6/6 granules (2002, 2020, 2026; Terra+Aqua; stored counts 0,7,632,1058,2763,4845). Also equals in-file FirePix attribute and FP_line table length whenever present/non-empty. {8,9} and {9} variants falsified by low-confidence pixels present in 5/6.",
+    "lean_feasibility": "exact Nat count equality; decidable integer line, no rounding envelope needed.",
+    "notes": "CMR-substrate variant is falsified for 2026: fresh CMR scan of 2026-01-01 found QAPERCENT*/FIREPIXELS absent in 260/260 MOD14 and 290/290 MYD14 rows, while in-file PVL values are present and true. Contract against file content, not CMR, if the population includes 2026 granules."
+  },
+  {
+    "id": "mod14-qapercents-notproducedcloud-v1",
+    "product": "MOD14/MYD14 (.061)",
+    "substrate": "in-file CoreMetadata.0 PVL AdditionalAttribute QAPERCENTNOTPRODUCEDCLOUD (= CMR where present)",
+    "population_verbatim": "#{fire mask == 4} over full stored grid N = Dimension_1 x Dimension_2",
+    "equation": "stored == floor(100 * #{fire mask==4} / N)",
+    "tolerance": "floor envelope: stored <= 100*count/N < stored+1 (percent points)",
+    "verdict": "supported",
+    "evidence": "6/6 exact-floor matches (stored 10..61). Nearest-integer rounding falsified in 4/6 (e.g. 45.839->45, 16.598->16): truncation/floor, not rounding.",
+    "lean_feasibility": "exact integer inequalities stored*N <= 100*count < (stored+1)*N; no floats."
+  },
+  {
+    "id": "mod14-qapercents-notproducedother-v1",
+    "product": "MOD14/MYD14 (.061)",
+    "substrate": "in-file PVL QAPERCENTNOTPRODUCEDOTHER",
+    "population_verbatim": "candidate #{fire mask in {0,1,2}} over full stored grid N (NOT pinned: {0,1,2,6} also fits all samples)",
+    "equation": "candidate: stored == floor(100 * #{0,1,2} / N)",
+    "tolerance": "floor envelope as above",
+    "verdict": "undecidable",
+    "evidence": "Stored 0 in 6/6 in-file samples; candidate numerators 0..85 all floor to 0, so population and even numerator class-set are not distinguished. Archive-counter candidate UnknownWaterPix/N is falsified (would floor to 3-5 where stored is 0). CMR scout/fresh metadata has nonzero NOTPRODUCEDOTHER granules (un-downloaded), so a nonzero in-file case is obtainable but was not in this <=40MB sample.",
+    "lean_feasibility": "exact integer floor form feasible once population is pinned; do not contract yet."
+  },
+  {
+    "id": "mod14-qapercents-good-other-v1",
+    "product": "MOD14/MYD14 (.061)",
+    "substrate": "in-file PVL QAPERCENTGOODQUALITY / QAPERCENTOTHERQUALITY",
+    "population_verbatim": "UNPINNED. Empirically GOOD=100, OTHER=0 in 6/6 in-file samples and in ~1700 CMR rows examined (scout qa_sums 50 + fresh scan 2002/2020 windows). Denominator is NOT the full grid (cloud up to 61% yet GOOD=100), consistent with scout two-axis model (Axis A over produced pixels), but no OTHER>0 case exists in evidence to pin the good/other split (algorithm QA bit definition).",
+    "equation": "none contractible yet",
+    "tolerance": "n/a",
+    "verdict": "undecidable",
+    "evidence": "MOD14/MYD14 C6 filespec saved by scout contains no formula for the four QA percents; PUG PDF fetch in this lane returned HTTP 503 (190-byte nginx page, two tries). Naive candidate good=#{3,5,7,8,9}/#{3,4,5,6,7,8,9} falsified (87.5% where stored 100).",
+    "lean_feasibility": "would be exact-integer floor form like NOTPRODUCEDCLOUD once GOOD numerator/denominator are pinned from PUG Table 3; percents are INT PVL strings in-file (and CMR copies pre-2026), NOT FLOAT SDS - claim lives in file metadata, CMR is a copy.",
+    "notes": "Scout CMR night granules show GOOD=100 with NOTPRODUCEDOTHER=100 (produced=0 degenerate): any future claim needs an explicit produced=0 rule."
+  },
+  {
+    "id": "mod35-successfulretrievalpct-v1",
+    "product": "MOD35_L2/MYD35_L2 (.061)",
+    "substrate": "in-file CoreMetadata.0 PVL AdditionalAttribute SuccessfulRetrievalPct, F8.2 decimal string (== CMR SuccessfulRetrievalPct in 6/6)",
+    "population_verbatim": "#{Cloud_Mask byte 1, bit 0 == 1 (Determined)} over full stored 1-km grid (lines x 1354)",
+    "equation": "SuccessfulRetrievalPct == round2(100 * determined / N_grid)",
+    "tolerance": "nearest, +-0.005 percentage points (F8.2 printing), exact Fraction comparison",
+    "verdict": "supported",
+    "evidence": "6/6 within +-0.005pp, including the two partial-granule anomaly cases: MOD35.A2000061.0940 2139320/2653840=80.612245% vs stored 80.61; MYD35.A2026001.1530 376050/2653840=14.170033% vs stored 14.17 (this case separates rounding from truncation: truncation would give 14.16).",
+    "lean_feasibility": "scaled-integer form |10000*determined - stored100*100*N| <= 50*N style envelope on exact ints; stored value is decimal string parsed to Fraction, never float.",
+    "notes": "This denominator (total stored grid) vs Clear/Cloud denominator (determined population) resolves the scout anomaly - see REPORT."
+  },
+  {
+    "id": "mod35-clearcloud250-v1",
+    "product": "MOD35_L2/MYD35_L2 (.061)",
+    "substrate": "in-file PVL ClearPct250m / CloudCoverPct250m (== CMR in 6/6)",
+    "population_verbatim": "UNPINNED exact numerator. Denominator at sum level is the determined population (Clear+Cloud=100.00 in all day/twilight samples), NOT total grid and NOT day-only grid.",
+    "equation": "none contractible on stored grid",
+    "tolerance": "would be +-0.005pp (F8.2)",
+    "verdict": "falsified (stored-grid candidate rules) / undecidable (general rule)",
+    "evidence": "Candidate exact rules on stored Cloud_Mask all fail at least one daytime file: 1km-qual rule #{qual in {2,3}}/det_sub residuals +0.048pp (MOD35.A2000061.0940), +0.003pp pass (MOD35.A2026001.0120), -0.007pp (MYD35.A2002185.0855, just outside +-0.005), +29.89pp (MYD35.A2026001.1530). 250m-bit rules fail worse (residuals up to 60pp). Exhaustive subset search over qual x subbit x daybit cells found NO exact subset for 3 of 4 daytime files. Both grossly failing files are 1960-line (392-scan) truncated granules vs 2030-line (406-scan) others, suggesting percentages were computed over a processing-time population not identical to the stored trimmed grid.",
+    "lean_feasibility": "arithmetic form would be Fraction envelope like SuccessfulRetrievalPct, but population cannot be stated over stored SDS today; do NOT contract on stored grid. Re-scope only with processing-population definition from ATBD/PUG.",
+    "notes": "Confidence splits (VeryHigh/High/Uncertain/LowConfidentClearPct) equal the 1km qual histogram among determined in 4/6 files but not in the two 1960-line files - same truncation signature."
+  },
+  {
+    "id": "mod35-clearcloud-night-degenerate-v1",
+    "product": "MOD35_L2/MYD35_L2 (.061)",
+    "substrate": "in-file PVL ClearPct250m / CloudCoverPct250m",
+    "population_verbatim": "granules with no day pixels (min Solar_Zenith > 90 deg, det&day = 0)",
+    "equation": "ClearPct250m == 0 AND CloudCoverPct250m == 0 (stored, by construction)",
+    "tolerance": "exact decimal 0.00",
+    "verdict": "supported for all-night granules (2/2); per-pixel day rule falsified by twilight exception",
+    "evidence": "MOD35.A2026001.0115 (SZAmin 94.99) and MYD35.A2002185.0015 (SZAmin 146.42): both 0.00/0.00 with Successful=100.00, splits still sum to 100 over 1km qual. Counterexample to any per-pixel day-population rule: MYD35.A2002185.0855 has DayProcessedPct=0.00 and zero day-bit pixels yet Clear=32.25/Cloud=67.75 (equals its 1km qual histogram to +-0.01pp) with SZAmin 85.71 (twilight). Granule-level branch condition is undecidable from 6 files.",
+    "lean_feasibility": "exact decimal equality feasible as a degenerate-case clause only if population is stated granule-level (all-night), not per-pixel."
+  },
+  {
+    "id": "mod35-dayprocessedpct-v1",
+    "product": "MOD35_L2/MYD35_L2 (.061)",
+    "substrate": "in-file PVL DayProcessedPct (no CMR copy)",
+    "population_verbatim": "candidate #{byte1 bit3==1 and determined} / #{determined}",
+    "equation": "candidate: DayProcessedPct == round2(100 * det&day / det)",
+    "tolerance": "+-0.005pp",
+    "verdict": "falsified as exact stored-grid rule (5/6 pass, 1 counterexample); general rule undecidable",
+    "evidence": "Passes 5/6 including 100.00 (MOD35.A2000061.0940, which also proves denominator is determined, not grid: grid rule would give 80.61) and 1.11 (MOD35.A2026001.0120: 1.113686%). Fails MYD35.A2026001.1530: stored-grid 99.551124% vs stored 99.83 (1960-line truncated granule, same signature as Clear250 failures).",
+    "lean_feasibility": "Fraction envelope feasible once population (processing-time determined set) is definable from file; on stored grid it is false."
+  },
+  {
+    "id": "mod35-provenance-md5-v1",
+    "product": "MOD35_L2/MYD35_L2 (.061, LAADS)",
+    "substrate": "bytes vs CMR ArchiveAndDistributionInformation Checksum (MD5) and response ETag",
+    "population_verbatim": "whole .hdf file bytes",
+    "equation": "md5(bytes) == CMR MD5 == ETag (single-part, quoted)",
+    "tolerance": "exact 32-hex equality",
+    "verdict": "supported",
+    "evidence": "6/6: file MD5 == CMR MD5 and == unquoted ETag, e.g. MOD35.A2000061.0940 ETag \"3cc09e6020f4343e29b90c85029a045c\".",
+    "lean_feasibility": "gate-ready 32-hex supplier_content_md5 style check."
+  },
+  {
+    "id": "mod14-provenance-etag-v1",
+    "product": "MOD14/MYD14 (.061, LPCLOUD)",
+    "substrate": "response ETag at signed fetch (CMR carries no checksum)",
+    "population_verbatim": "whole .hdf file bytes",
+    "equation": "ETag form recorded for gate design; ETag != MD5(bytes)",
+    "tolerance": "exact string form",
+    "verdict": "supported (form-class claim); MD5-gate acceptance falsified for this lane",
+    "evidence": "6/6 ETags are multipart-style \"<32hex>-1\" (suffix -1) and the hex part != file MD5 in 6/6. A gate accepting only single-part 32-hex ETag (=MD5) would reject all six LPCLOUD samples; gate design must treat LPCLOUD ETag as UNKNOWN-with-SMT (existing gate semantics) or accept recorded ETag+sha256 captured at fetch.",
+    "lean_feasibility": "string-form classification only; no MD5 equality claim available for LPCLOUD."
+  }
+]

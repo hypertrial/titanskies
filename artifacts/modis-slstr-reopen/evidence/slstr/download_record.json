@@ -1,0 +1,368 @@
+{
+  "products": {
+    "P1_S3A_2020old": {
+      "label": "P1_S3A_2020old",
+      "id": "0a9798ab-9366-4fa3-80e7-eaae981d7dcf",
+      "name": "S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+      "s3path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+      "content_length_odata": 68757484,
+      "checksum_odata": [
+        {
+          "Value": "51a549604e745eaa1ddd0c5be5ab252b",
+          "Algorithm": "MD5",
+          "ChecksumDate": "2025-11-10T04:55:13.976662Z"
+        },
+        {
+          "Value": "3a7aef63252ae99836424187406244d60fc3fcd894e403ec0240a700f1b7419a",
+          "Algorithm": "BLAKE3",
+          "ChecksumDate": "2025-11-10T04:55:14.103664Z"
+        }
+      ],
+      "content_date": {
+        "Start": "2020-11-17T15:43:51.752000Z",
+        "End": "2020-11-17T15:46:51.752000Z"
+      },
+      "online": true,
+      "nodes_children": [
+        {
+          "Name": "geodetic_in.nc",
+          "ContentLength": 7462714
+        },
+        {
+          "Name": "cartesian_fn.nc",
+          "ContentLength": 4771574
+        },
+        {
+          "Name": "cartesian_in.nc",
+          "ContentLength": 4722336
+        },
+        {
+          "Name": "cartesian_tx.nc",
+          "ContentLength": 41865
+        },
+        {
+          "Name": "indices_fn.nc",
+          "ContentLength": 952078
+        },
+        {
+          "Name": "indices_in.nc",
+          "ContentLength": 915410
+        },
+        {
+          "Name": "time_in.nc",
+          "ContentLength": 64489
+        },
+        {
+          "Name": "FRP_in.nc",
+          "ContentLength": 208677
+        },
+        {
+          "Name": "flags_in.nc",
+          "ContentLength": 1576640
+        },
+        {
+          "Name": "geodetic_fn.nc",
+          "ContentLength": 7494315
+        },
+        {
+          "Name": "flags_fn.nc",
+          "ContentLength": 1135139
+        },
+        {
+          "Name": "geometry_tn.nc",
+          "ContentLength": 3418475
+        },
+        {
+          "Name": "met_tx.nc",
+          "ContentLength": 34168222
+        },
+        {
+          "Name": "quicklook.jpg",
+          "ContentLength": 8657
+        },
+        {
+          "Name": "xfdumanifest.xml",
+          "ContentLength": 130926
+        },
+        {
+          "Name": "geodetic_tx.nc",
+          "ContentLength": 1680569
+        }
+      ],
+      "nodes_sum_contentlength": 68752086,
+      "contentlength_minus_nodes_sum": 5398,
+      "value_range_probe": {
+        "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/$value",
+        "status": 401,
+        "preview": "{\"trace-id\":\"320f5198231cdbed8998b9b2439091bc\",\"code\":\"DAT-ZIP-609\",\"message\":\"Token audience not allowed\"}"
+      },
+      "files": [
+        {
+          "file": "FRP_in.nc",
+          "s3_key_bucket": "eodata",
+          "s3_key": "Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3/FRP_in.nc",
+          "http_status": 200,
+          "expected_from_nodes": 208677,
+          "downloaded_bytes": 208677,
+          "size_match_nodes": true,
+          "etag_header_present": false,
+          "md5": "328e92f46b4a5f8ecb9aa4a582751fb4",
+          "blake2b256": "2d0155bac5b7a9869afc225807344ef0361e347b8cf73b04e8ee2aa9f971a8cf",
+          "blake3": "90620008058706bd55c61b9bcb87c0e64530d5adca73d272dd2d3b52f3e2efaa",
+          "md5_eq_odata_product": false,
+          "blake2b256_eq_odata_blake3": false,
+          "blake3_eq_odata_blake3": false
+        },
+        {
+          "file": "xfdumanifest.xml",
+          "s3_key_bucket": "eodata",
+          "s3_key": "Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3/xfdumanifest.xml",
+          "http_status": 200,
+          "expected_from_nodes": 130926,
+          "downloaded_bytes": 130926,
+          "size_match_nodes": true,
+          "etag_header_present": false,
+          "md5": "54d2f65e51dd9b60e96c000ac3554457",
+          "blake2b256": "b2468b2488bf21792c321e5efe3d2cdd0a339365c7b93a6fe05610079fa782be",
+          "blake3": "033338bdee9e69201dc0e7dc5ce3dbd40cd5dbda6c2354bb42ab85477ecd805b",
+          "md5_eq_odata_product": false,
+          "blake2b256_eq_odata_blake3": false,
+          "blake3_eq_odata_blake3": false
+        },
+        {
+          "file": "flags_in.nc",
+          "s3_key_bucket": "eodata",
+          "s3_key": "Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3/flags_in.nc",
+          "http_status": 200,
+          "expected_from_nodes": 1576640,
+          "downloaded_bytes": 1576640,
+          "size_match_nodes": true,
+          "etag_header_present": false,
+          "md5": "5912bdac410971b14b3084c9df20e66e",
+          "blake2b256": "b35957b71f786c7f6d35afa1a223c6ff498f7b6f16178f4070c2ba7b5a80f5ae",
+          "blake3": "4b36ae9c842c2c288fe7b2ae2cba755c076bf1c990d9c068650809907070ce69",
+          "md5_eq_odata_product": false,
+          "blake2b256_eq_odata_blake3": false,
+          "blake3_eq_odata_blake3": false
+        },
+        {
+          "file": "indices_in.nc",
+          "s3_key_bucket": "eodata",
+          "s3_key": "Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3/indices_in.nc",
+          "http_status": 200,
+          "expected_from_nodes": 915410,
+          "downloaded_bytes": 915410,
+          "size_match_nodes": true,
+          "etag_header_present": false,
+          "md5": "65acd0d9cba63eee80c7ec02cf4c3b36",
+          "blake2b256": "485bfd7d93665252bc83d5cf8b9b2ac120c0de5628067ebc4656db230c56b548",
+          "blake3": "7d2bca7e92e962506ae87c87ea5c2f2605c1d47124bfc35c873a4ff007b918a3",
+          "md5_eq_odata_product": false,
+          "blake2b256_eq_odata_blake3": false,
+          "blake3_eq_odata_blake3": false
+        }
+      ],
+      "dest_dir": "products/P1_S3A_2020old/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3"
+    },
+    "P2_S3B_2026recent": {
+      "label": "P2_S3B_2026recent",
+      "id": "8b51e3c3-8ee1-4fa1-b998-0f6c29924594",
+      "name": "S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3",
+      "s3path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/01/09/S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3",
+      "content_length_odata": 47204537,
+      "checksum_odata": [
+        {
+          "Value": "858f69925356042eaf68acbef7308fd9",
+          "Algorithm": "MD5",
+          "ChecksumDate": "2026-06-23T16:02:35.807261Z"
+        },
+        {
+          "Value": "dbce7f521337dc909e7a83e591c9fcca46ea99b989c0318a5a8bbffff7e8dc0c",
+          "Algorithm": "BLAKE3",
+          "ChecksumDate": "2026-06-23T16:02:35.963805Z"
+        }
+      ],
+      "content_date": {
+        "Start": "2026-01-09T21:43:23.371435Z",
+        "End": "2026-01-09T21:45:22.540323Z"
+      },
+      "online": true,
+      "nodes_children": [
+        {
+          "Name": "indices_in.nc",
+          "ContentLength": 586244
+        },
+        {
+          "Name": "time_bn.nc",
+          "ContentLength": 61281
+        },
+        {
+          "Name": "geodetic_fn.nc",
+          "ContentLength": 5034613
+        },
+        {
+          "Name": "cartesian_tx.nc",
+          "ContentLength": 32843
+        },
+        {
+          "Name": "geometry_tn.nc",
+          "ContentLength": 2236334
+        },
+        {
+          "Name": "xfdumanifest.xml",
+          "ContentLength": 304673
+        },
+        {
+          "Name": "FRP_in.nc",
+          "ContentLength": 282398
+        },
+        {
+          "Name": "flags_in.nc",
+          "ContentLength": 605409
+        },
+        {
+          "Name": "geodetic_in.nc",
+          "ContentLength": 5067108
+        },
+        {
+          "Name": "geodetic_tx.nc",
+          "ContentLength": 1174098
+        },
+        {
+          "Name": "time_an.nc",
+          "ContentLength": 61526
+        },
+        {
+          "Name": "time_in.nc",
+          "ContentLength": 59698
+        },
+        {
+          "Name": "FRP_an.nc",
+          "ContentLength": 916410
+        },
+        {
+          "Name": "cartesian_fn.nc",
+          "ContentLength": 3003438
+        },
+        {
+          "Name": "cartesian_in.nc",
+          "ContentLength": 3015183
+        },
+        {
+          "Name": "flags_fn.nc",
+          "ContentLength": 561391
+        },
+        {
+          "Name": "indices_fn.nc",
+          "ContentLength": 577144
+        },
+        {
+          "Name": "met_tx.nc",
+          "ContentLength": 23431531
+        },
+        {
+          "Name": "quicklook.jpg",
+          "ContentLength": 78998
+        },
+        {
+          "Name": "FRP_bn.nc",
+          "ContentLength": 107867
+        }
+      ],
+      "nodes_sum_contentlength": 47198187,
+      "contentlength_minus_nodes_sum": 6350,
+      "value_range_probe": {
+        "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(8b51e3c3-8ee1-4fa1-b998-0f6c29924594)/$value",
+        "status": 401,
+        "preview": "{\"trace-id\":\"35cf95882213bdc69a60c989e3ca3018\",\"code\":\"DAT-ZIP-609\",\"message\":\"Token audience not allowed\"}"
+      },
+      "files": [
+        {
+          "file": "FRP_in.nc",
+          "s3_key_bucket": "eodata",
+          "s3_key": "Sentinel-3/SLSTR/SL_2_FRP___/2026/01/09/S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3/FRP_in.nc",
+          "http_status": 200,
+          "expected_from_nodes": 282398,
+          "downloaded_bytes": 282398,
+          "size_match_nodes": true,
+          "etag_header_present": false,
+          "md5": "14d0853bdd45c21072a3da4b17cc51c4",
+          "blake2b256": "9ba1ea98f617bdfafb9656d46a7fb24988de352c38886e8cff046bdd5ab82c13",
+          "blake3": "eef815a69cdb8dd34fa6a6a44ac0179dc77248035eebafdf671ff472c9c38178",
+          "md5_eq_odata_product": false,
+          "blake2b256_eq_odata_blake3": false,
+          "blake3_eq_odata_blake3": false
+        },
+        {
+          "file": "xfdumanifest.xml",
+          "s3_key_bucket": "eodata",
+          "s3_key": "Sentinel-3/SLSTR/SL_2_FRP___/2026/01/09/S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3/xfdumanifest.xml",
+          "http_status": 200,
+          "expected_from_nodes": 304673,
+          "downloaded_bytes": 304673,
+          "size_match_nodes": true,
+          "etag_header_present": false,
+          "md5": "90109c9304a95ccb1ff26cba38e08945",
+          "blake2b256": "bef8183ec4385aab36ab8eaf673a6cdad7d6b2e2097c6f64c9de8c4795e75e8f",
+          "blake3": "281d137e9b2955df1b1b0aeb4000960961293103f04b6c0fb09e746d9e7e1e56",
+          "md5_eq_odata_product": false,
+          "blake2b256_eq_odata_blake3": false,
+          "blake3_eq_odata_blake3": false
+        },
+        {
+          "file": "flags_in.nc",
+          "s3_key_bucket": "eodata",
+          "s3_key": "Sentinel-3/SLSTR/SL_2_FRP___/2026/01/09/S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3/flags_in.nc",
+          "http_status": 200,
+          "expected_from_nodes": 605409,
+          "downloaded_bytes": 605409,
+          "size_match_nodes": true,
+          "etag_header_present": false,
+          "md5": "2372fdb7e7cb154080038ea66bfc21a9",
+          "blake2b256": "78415ea64f2a4758c729c752086ee2c18ef5beee0d7d4e8069191ab85b3d2255",
+          "blake3": "f09dbfeb7e0c620201c64dc88ba37a94396c636b79c1d66dc117e534c79e5637",
+          "md5_eq_odata_product": false,
+          "blake2b256_eq_odata_blake3": false,
+          "blake3_eq_odata_blake3": false
+        },
+        {
+          "file": "indices_in.nc",
+          "s3_key_bucket": "eodata",
+          "s3_key": "Sentinel-3/SLSTR/SL_2_FRP___/2026/01/09/S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3/indices_in.nc",
+          "http_status": 200,
+          "expected_from_nodes": 586244,
+          "downloaded_bytes": 586244,
+          "size_match_nodes": true,
+          "etag_header_present": false,
+          "md5": "0bbd0e98a8fcb7a4e079ccd0593ba7d8",
+          "blake2b256": "2b11b1f4b5ff7eed8c1046897a6d54f5080617d73060f8e113ae428c4829603c",
+          "blake3": "2be1d6bf38cb2788e61c9f0ced21e543e2e3aea667774894125d8d800c4139e7",
+          "md5_eq_odata_product": false,
+          "blake2b256_eq_odata_blake3": false,
+          "blake3_eq_odata_blake3": false
+        }
+      ],
+      "dest_dir": "products/P2_S3B_2026recent/S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3"
+    }
+  },
+  "ledger": {
+    "s3_body_bytes": 4610377,
+    "value_probe_bytes": 214,
+    "products": [
+      {
+        "label": "P1_S3A_2020old",
+        "name": "S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+        "content_length": 68757484,
+        "nodes_sum": 68752086
+      },
+      {
+        "label": "P2_S3B_2026recent",
+        "name": "S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3",
+        "content_length": 47204537,
+        "nodes_sum": 47198187
+      }
+    ],
+    "pip_download_note": "h5py 2.9MiB + numpy 5.3MiB + blake3 (uv) ~9MB counted in report budget"
+  },
+  "have_blake3": true
+}

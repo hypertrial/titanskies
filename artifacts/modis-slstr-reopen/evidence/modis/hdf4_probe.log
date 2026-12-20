@@ -1,0 +1,751 @@
+MOD14.A2002185.0940.061.2020071113733.hdf pyhdf OK
+MOD14.A2002185.0940.061.2020071113733.hdf netCDF4 OK
+MOD14.A2020167.0825.061.2020335222845.hdf pyhdf OK
+MOD14.A2020167.0825.061.2020335222845.hdf netCDF4 OK
+MOD14.A2026001.1700.061.2026001201429.hdf pyhdf OK
+MOD14.A2026001.1700.061.2026001201429.hdf netCDF4 FAIL RuntimeError NetCDF: HDF error
+MOD35_L2.A2000061.0940.061.2017202185912.hdf pyhdf OK
+MOD35_L2.A2000061.0940.061.2017202185912.hdf netCDF4 OK
+MOD35_L2.A2026001.0115.061.2026001131314.hdf pyhdf OK
+MOD35_L2.A2026001.0115.061.2026001131314.hdf netCDF4 OK
+MOD35_L2.A2026001.0120.061.2026001131338.hdf pyhdf OK
+MOD35_L2.A2026001.0120.061.2026001131338.hdf netCDF4 OK
+MYD14.A2002185.1230.061.2020071093609.hdf pyhdf OK
+MYD14.A2002185.1230.061.2020071093609.hdf netCDF4 OK
+MYD14.A2020167.1255.061.2020335223517.hdf pyhdf OK
+MYD14.A2020167.1255.061.2020335223517.hdf netCDF4 OK
+MYD14.A2026001.1900.061.2026002104813.hdf pyhdf OK
+MYD14.A2026001.1900.061.2026002104813.hdf netCDF4 OK
+MYD35_L2.A2002185.0015.061.2017362180634.hdf pyhdf OK
+MYD35_L2.A2002185.0015.061.2017362180634.hdf netCDF4 OK
+MYD35_L2.A2002185.0855.061.2017362181044.hdf pyhdf OK
+MYD35_L2.A2002185.0855.061.2017362181044.hdf netCDF4 OK
+MYD35_L2.A2026001.1530.061.2026002153928.hdf pyhdf OK
+MYD35_L2.A2026001.1530.061.2026002153928.hdf netCDF4 OK
+wrote hdf4_probe.json
+
+=== MOD14.A2002185.0940.061.2020071113733.hdf
+ global attrs: ['FirePix', 'LandFirePix', 'WaterFirePix', 'MissingPix', 'LandPix', 'WaterPix', 'CoastPix', 'WaterAdjacentFirePix', 'CloudAdjacentFirePix', 'UnknownLandPix', 'UnknownWaterPix', 'LandCloudPix', 'WaterCloudPix', 'GlintPix', 'GlintRejectedPix', 'CoastRejectedLandPix', 'HotSurfRejectedPix', 'ClearingRejectedPix', 'CoastRejectedWaterPix', 'DayPix', 'NightPix', 'MissingRadPix', 'MissingGeoPix', 'Satellite', 'ProcessVersionNumber', 'MOD021KM input file', 'MOD03 input file', 'SystemID', 'identifier_product_doi', 'identifier_product_doi_authority', 'CoreMetadata.0', 'ArchiveMetadata.0']
+  CoreMetadata.0: 
+GROUP                  = INVENTORYMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ECSDATAGRANULE
+
+    OBJECT                 = REPROCESSINGPLANNED
+      NUM_VAL              = 1
+      VALUE                = "further update is anticipated"
+    END_OBJECT             = REPROCESSINGPLANNED
+
+    OBJECT                 = REPROCESSINGACTUAL
+      NUM_VAL              = 1
+      VALUE                = "reprocessed"
+    END_OBJECT             = REPROCESSINGACTUAL
+
+    OBJECT                 = LOCALGRANULEID
+      NUM_VAL              = 1
+      VALUE                = "MOD14.A2002185.0940.061.2020071113733.hdf"
+    END_OBJECT             = LOCALGRANULEID
+
+    OBJECT                 = DAYNIGHTFLAG
+      NUM_VAL              = 1
+      VALUE                = "Day"
+    END_OBJECT             = DAYNIGHTFLAG
+
+    OBJECT                 = PRODUCTIONDATETIME
+      NUM_VAL              = 1
+      VALUE                = "2020-03-11T15:37:33.000Z"
+    END_OBJECT             = PRODUCTIONDATETIME
+
+    OBJECT                 = LOCALVERSIONID
+      NUM_VAL              = 1
+      VALUE                = "6.2.3"
+    END_OBJECT             = LOCALVERSIONID
+
+  END_GROUP              = ECSDATAGRANULE
+
+  GROUP                  = MEASUREDPARAMETER
+
+    OBJECT                 = MEASUREDPARAMETERCONTAINER
+      CLASS                = "1"
+
+      OBJECT                 = PARAMETERNAME
+        NUM_VAL              = 1
+        CLASS                = "1"
+        VALUE                = "MODI
+  ArchiveMetadata.0: 
+GROUP                  = ARCHIVEDMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  OBJECT                 = LONGNAME
+    NUM_VAL              = 1
+    VALUE                = "MODIS/Terra Thermal Anomalies/Fire 5-Min L2 Swath 1km"
+  END_OBJECT             = LONGNAME
+
+  OBJECT                 = PROCESSINGCENTER
+    NUM_VAL              = 1
+    VALUE                = "MODAPS"
+  END_OBJECT             = PROCESSINGCENTER
+
+  OBJECT                 = SPSOPARAMETERS
+    NUM_VAL              = 5
+    VALUE                = ("2663", "2664", "2665", "2666", "2711")
+  END_OBJECT             = SPSOPARAMETERS
+
+  OBJECT                 = NORTHBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = 4.27003628921928
+  END_OBJECT             = NORTHBOUNDINGCOORDINATE
+
+  OBJECT                 = SOUTHBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = -16.7001804086982
+  END_OBJECT             = SOUTHBOUNDINGCOORDINATE
+
+  OBJECT                 = EASTBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = 23.50149723243
+  END_OBJECT             = EASTBOUNDINGCOORDINATE
+
+  OBJECT                 = WESTBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = -1.41704661585444
+  END_OBJECT             = WESTBOUNDINGCOORDINATE
+
+  OBJECT                 = INSTRUMENTSCANSPROCESSED
+    NUM_VAL              = 1
+    VALUE                = 203
+  END_OBJECT             = INSTRUMENTSCANSPROCESSED
+
+  OBJECT                 = PERCEN
+ SDS fire mask {'dims_dims': ('number_of_scan_lines', 'pixels_per_scan_line'), 'dtype_info': '(2030, 1354)', 'attrs': {'valid_range': [0, 9], 'legend': 'Classes:\n0 missing input data\n1 not processed (obsolete)\n2 not processed (obsolete)\n3 non-fire water\n4 cloud\n5 non-fire land\n6 unknown\n7 fire (low confidence)\n8 fire (nominal confidence)\n9 fire (high confidence)'}, 'shape': None}
+ SDS algorithm QA {'dims_dims': ('number_of_scan_lines', 'pixels_per_scan_line'), 'dtype_info': '(2030, 1354)', 'attrs': {'units': 'bit field'}, 'shape': None}
+
+=== MOD14.A2020167.0825.061.2020335222845.hdf
+ global attrs: ['FirePix', 'LandFirePix', 'WaterFirePix', 'MissingPix', 'LandPix', 'WaterPix', 'CoastPix', 'WaterAdjacentFirePix', 'CloudAdjacentFirePix', 'UnknownLandPix', 'UnknownWaterPix', 'LandCloudPix', 'WaterCloudPix', 'GlintPix', 'GlintRejectedPix', 'CoastRejectedLandPix', 'HotSurfRejectedPix', 'ClearingRejectedPix', 'CoastRejectedWaterPix', 'DayPix', 'NightPix', 'MissingRadPix', 'MissingGeoPix', 'Satellite', 'ProcessVersionNumber', 'MOD021KM input file', 'MOD03 input file', 'SystemID', 'identifier_product_doi', 'identifier_product_doi_authority', 'CoreMetadata.0', 'ArchiveMetadata.0']
+  CoreMetadata.0: 
+GROUP                  = INVENTORYMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ECSDATAGRANULE
+
+    OBJECT                 = REPROCESSINGPLANNED
+      NUM_VAL              = 1
+      VALUE                = "further update is anticipated"
+    END_OBJECT             = REPROCESSINGPLANNED
+
+    OBJECT                 = REPROCESSINGACTUAL
+      NUM_VAL              = 1
+      VALUE                = "reprocessed"
+    END_OBJECT             = REPROCESSINGACTUAL
+
+    OBJECT                 = LOCALGRANULEID
+      NUM_VAL              = 1
+      VALUE                = "MOD14.A2020167.0825.061.2020335222845.hdf"
+    END_OBJECT             = LOCALGRANULEID
+
+    OBJECT                 = DAYNIGHTFLAG
+      NUM_VAL              = 1
+      VALUE                = "Day"
+    END_OBJECT             = DAYNIGHTFLAG
+
+    OBJECT                 = PRODUCTIONDATETIME
+      NUM_VAL              = 1
+      VALUE                = "2020-12-01T03:28:45.000Z"
+    END_OBJECT             = PRODUCTIONDATETIME
+
+    OBJECT                 = LOCALVERSIONID
+      NUM_VAL              = 1
+      VALUE                = "6.2.3"
+    END_OBJECT             = LOCALVERSIONID
+
+  END_GROUP              = ECSDATAGRANULE
+
+  GROUP                  = MEASUREDPARAMETER
+
+    OBJECT                 = MEASUREDPARAMETERCONTAINER
+      CLASS                = "1"
+
+      OBJECT                 = PARAMETERNAME
+        NUM_VAL              = 1
+        CLASS                = "1"
+        VALUE                = "MODI
+  ArchiveMetadata.0: 
+GROUP                  = ARCHIVEDMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  OBJECT                 = LONGNAME
+    NUM_VAL              = 1
+    VALUE                = "MODIS/Terra Thermal Anomalies/Fire 5-Min L2 Swath 1km"
+  END_OBJECT             = LONGNAME
+
+  OBJECT                 = PROCESSINGCENTER
+    NUM_VAL              = 1
+    VALUE                = "MODAPS"
+  END_OBJECT             = PROCESSINGCENTER
+
+  OBJECT                 = SPSOPARAMETERS
+    NUM_VAL              = 5
+    VALUE                = ("2663", "2664", "2665", "2666", "2711")
+  END_OBJECT             = SPSOPARAMETERS
+
+  OBJECT                 = NORTHBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = 1.25516750278444
+  END_OBJECT             = NORTHBOUNDINGCOORDINATE
+
+  OBJECT                 = SOUTHBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = -19.7295501597572
+  END_OBJECT             = SOUTHBOUNDINGCOORDINATE
+
+  OBJECT                 = EASTBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = 41.6172177765591
+  END_OBJECT             = EASTBOUNDINGCOORDINATE
+
+  OBJECT                 = WESTBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = 16.4930638969312
+  END_OBJECT             = WESTBOUNDINGCOORDINATE
+
+  OBJECT                 = INSTRUMENTSCANSPROCESSED
+    NUM_VAL              = 1
+    VALUE                = 203
+  END_OBJECT             = INSTRUMENTSCANSPROCESSED
+
+  OBJECT                 = PERCE
+ SDS fire mask {'dims_dims': ('number_of_scan_lines', 'pixels_per_scan_line'), 'dtype_info': '(2030, 1354)', 'attrs': {'valid_range': [0, 9], 'legend': 'Classes:\n0 missing input data\n1 not processed (obsolete)\n2 not processed (obsolete)\n3 non-fire water\n4 cloud\n5 non-fire land\n6 unknown\n7 fire (low confidence)\n8 fire (nominal confidence)\n9 fire (high confidence)'}, 'shape': None}
+ SDS algorithm QA {'dims_dims': ('number_of_scan_lines', 'pixels_per_scan_line'), 'dtype_info': '(2030, 1354)', 'attrs': {'units': 'bit field'}, 'shape': None}
+
+=== MOD14.A2026001.1700.061.2026001201429.hdf
+ global attrs: ['FirePix', 'LandFirePix', 'WaterFirePix', 'MissingPix', 'LandPix', 'WaterPix', 'CoastPix', 'WaterAdjacentFirePix', 'CloudAdjacentFirePix', 'UnknownLandPix', 'UnknownWaterPix', 'LandCloudPix', 'WaterCloudPix', 'GlintPix', 'GlintRejectedPix', 'CoastRejectedLandPix', 'HotSurfRejectedPix', 'ClearingRejectedPix', 'CoastRejectedWaterPix', 'DayPix', 'NightPix', 'MissingRadPix', 'MissingGeoPix', 'Satellite', 'ProcessVersionNumber', 'MOD021KM input file', 'MOD03 input file', 'SystemID', 'identifier_product_doi', 'identifier_product_doi_authority', 'CoreMetadata.0', 'ArchiveMetadata.0']
+  CoreMetadata.0: 
+GROUP                  = INVENTORYMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ECSDATAGRANULE
+
+    OBJECT                 = REPROCESSINGPLANNED
+      NUM_VAL              = 1
+      VALUE                = "further update is anticipated"
+    END_OBJECT             = REPROCESSINGPLANNED
+
+    OBJECT                 = REPROCESSINGACTUAL
+      NUM_VAL              = 1
+      VALUE                = "processed once"
+    END_OBJECT             = REPROCESSINGACTUAL
+
+    OBJECT                 = LOCALGRANULEID
+      NUM_VAL              = 1
+      VALUE                = "MOD14.A2026001.1700.061.2026001201429.hdf"
+    END_OBJECT             = LOCALGRANULEID
+
+    OBJECT                 = DAYNIGHTFLAG
+      NUM_VAL              = 1
+      VALUE                = "Both"
+    END_OBJECT             = DAYNIGHTFLAG
+
+    OBJECT                 = PRODUCTIONDATETIME
+      NUM_VAL              = 1
+      VALUE                = "2026-01-02T01:14:29.000Z"
+    END_OBJECT             = PRODUCTIONDATETIME
+
+    OBJECT                 = LOCALVERSIONID
+      NUM_VAL              = 1
+      VALUE                = "6.2.3"
+    END_OBJECT             = LOCALVERSIONID
+
+  END_GROUP              = ECSDATAGRANULE
+
+  GROUP                  = MEASUREDPARAMETER
+
+    OBJECT                 = MEASUREDPARAMETERCONTAINER
+      CLASS                = "1"
+
+      OBJECT                 = PARAMETERNAME
+        NUM_VAL              = 1
+        CLASS                = "1"
+        VALUE                = "
+  ArchiveMetadata.0: 
+GROUP                  = ARCHIVEDMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  OBJECT                 = LONGNAME
+    NUM_VAL              = 1
+    VALUE                = "MODIS/Terra Thermal Anomalies/Fire 5-Min L2 Swath 1km"
+  END_OBJECT             = LONGNAME
+
+  OBJECT                 = PROCESSINGCENTER
+    NUM_VAL              = 1
+    VALUE                = "MODAPS"
+  END_OBJECT             = PROCESSINGCENTER
+
+  OBJECT                 = SPSOPARAMETERS
+    NUM_VAL              = 5
+    VALUE                = ("2663", "2664", "2665", "2666", "2711")
+  END_OBJECT             = SPSOPARAMETERS
+
+  OBJECT                 = NORTHBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = -49.2396326075501
+  END_OBJECT             = NORTHBOUNDINGCOORDINATE
+
+  OBJECT                 = SOUTHBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = -71.8525769056075
+  END_OBJECT             = SOUTHBOUNDINGCOORDINATE
+
+  OBJECT                 = EASTBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = 106.564915522085
+  END_OBJECT             = EASTBOUNDINGCOORDINATE
+
+  OBJECT                 = WESTBOUNDINGCOORDINATE
+    NUM_VAL              = 1
+    VALUE                = 51.5726146341678
+  END_OBJECT             = WESTBOUNDINGCOORDINATE
+
+  OBJECT                 = INSTRUMENTSCANSPROCESSED
+    NUM_VAL              = 1
+    VALUE                = 203
+  END_OBJECT             = INSTRUMENTSCANSPROCESSED
+
+  OBJECT                 = PERC
+ SDS fire mask {'dims_dims': ('number_of_scan_lines', 'pixels_per_scan_line'), 'dtype_info': '(2030, 1354)', 'attrs': {'valid_range': [0, 9], 'legend': 'Classes:\n0 missing input data\n1 not processed (obsolete)\n2 not processed (obsolete)\n3 non-fire water\n4 cloud\n5 non-fire land\n6 unknown\n7 fire (low confidence)\n8 fire (nominal confidence)\n9 fire (high confidence)'}, 'shape': None}
+ SDS algorithm QA {'dims_dims': ('number_of_scan_lines', 'pixels_per_scan_line'), 'dtype_info': '(2030, 1354)', 'attrs': {'units': 'bit field'}, 'shape': None}
+
+=== MOD35_L2.A2000061.0940.061.2017202185912.hdf
+ global attrs: ['HDFEOSVersion', 'StructMetadata.0', 'Number_of_Instrument_Scans', 'Maximum_Number_of_1km_Frames', 'history', 'title', 'UW_DESTRIPE_LWIR', 'UW_DESTRIPE_CONFIG', 'CoreMetadata.0', 'ArchiveMetadata.0', 'identifier_product_doi', 'identifier_product_doi_authority']
+  StructMetadata.0: GROUP=SwathStructure
+	GROUP=SWATH_1
+		SwathName="mod35"
+		GROUP=Dimension
+			OBJECT=Dimension_1
+				DimensionName="Cell_Across_Swath_1km"
+				Size=1354
+			END_OBJECT=Dimension_1
+			OBJECT=Dimension_2
+				DimensionName="Cell_Across_Swath_5km"
+				Size=270
+			END_OBJECT=Dimension_2
+			OBJECT=Dimension_3
+				DimensionName="Cell_Along_Swath_1km"
+				Size=1960
+			END_OBJECT=Dimension_3
+			OBJECT=Dimension_4
+				DimensionName="Cell_Along_Swath_5km"
+				Size=392
+			END_OBJECT=Dimension_4
+			OBJECT=Dimension_5
+				DimensionName="Byte_Segment"
+				Size=6
+			END_OBJECT=Dimension_5
+			OBJECT=Dimension_6
+				DimensionName="QA_Dimension"
+				Size=10
+			END_OBJECT=Dimension_6
+			OBJECT=Dimension_7
+				DimensionName="SPI_nband"
+				Size=2
+			END_OBJECT=Dimension_7
+		END_GROUP=Dimension
+		GROUP=DimensionMap
+			OBJECT=DimensionMap_1
+				GeoDimension="Cell_Across_Swath_5km"
+				DataDimension="Cell_Across_Swath_1km"
+				Offset=2
+				Increment=5
+			END_OBJECT=DimensionMap_1
+			OBJECT=DimensionMap_2
+				GeoDimension="Cell_Along_Swath_5km"
+				DataDimension="Cell_Along_Swath_1km"
+				Offset=2
+				Increment=5
+			END_OBJECT=DimensionMap_2
+		END_GROUP=DimensionMap
+		GROUP=IndexDimensionMap
+		END_GROUP=IndexDimensionMap
+		GROUP=GeoField
+			OBJECT=GeoField_1
+				GeoFieldName="Latitude"
+				DataType=DFNT_FLOAT32
+				DimList=("Cell_Along_Swath_5km","Cell_Across_Swath_5km")
+			END_OBJECT=GeoField_1
+			OBJECT=GeoField_2
+				GeoFieldName="Longitude"
+				DataType=DFNT_FLOAT32
+				DimList=("Cell_Along_Swath_5
+  CoreMetadata.0: 
+GROUP                  = INVENTORYMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ECSDATAGRANULE
+
+    OBJECT                 = REPROCESSINGPLANNED
+      NUM_VAL              = 1
+      VALUE                = "further update is anticipated"
+    END_OBJECT             = REPROCESSINGPLANNED
+
+    OBJECT                 = REPROCESSINGACTUAL
+      NUM_VAL              = 1
+      VALUE                = "reprocessed"
+    END_OBJECT             = REPROCESSINGACTUAL
+
+    OBJECT                 = LOCALGRANULEID
+      NUM_VAL              = 1
+      VALUE                = "MOD35_L2.A2000061.0940.061.2017202185912.hdf"
+    END_OBJECT             = LOCALGRANULEID
+
+    OBJECT                 = DAYNIGHTFLAG
+      NUM_VAL              = 1
+      VALUE                = "Day"
+    END_OBJECT             = DAYNIGHTFLAG
+
+    OBJECT                 = PRODUCTIONDATETIME
+      NUM_VAL              = 1
+      VALUE                = "2017-07-21T18:59:12.000Z"
+    END_OBJECT             = PRODUCTIONDATETIME
+
+    OBJECT                 = LOCALVERSIONID
+      NUM_VAL              = 1
+      VALUE                = "061"
+    END_OBJECT             = LOCALVERSIONID
+
+  END_GROUP              = ECSDATAGRANULE
+
+  GROUP                  = MEASUREDPARAMETER
+
+    OBJECT                 = MEASUREDPARAMETERCONTAINER
+      CLASS                = "1"
+
+      OBJECT                 = PARAMETERNAME
+        NUM_VAL              = 1
+        CLASS                = "1"
+        VALUE                = "Clo
+  ArchiveMetadata.0: 
+GROUP                  = ARCHIVEDMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ALGORITHMPACKAGE
+
+    OBJECT                 = ALGORITHMPACKAGEACCEPTANCEDATE
+      NUM_VAL              = 1
+      VALUE                = "June 1997"
+    END_OBJECT             = ALGORITHMPACKAGEACCEPTANCEDATE
+
+    OBJECT                 = ALGORITHMPACKAGEMATURITYCODE
+      NUM_VAL              = 1
+      VALUE                = "at-launch"
+    END_OBJECT             = ALGORITHMPACKAGEMATURITYCODE
+
+    OBJECT                 = ALGORITHMPACKAGENAME
+      NUM_VAL              = 1
+      VALUE                = "ATBD-MOD-06"
+    END_OBJECT             = ALGORITHMPACKAGENAME
+
+    OBJECT                 = ALGORITHMPACKAGEVERSION
+      NUM_VAL              = 1
+      VALUE                = "6"
+    END_OBJECT             = ALGORITHMPACKAGEVERSION
+
+    OBJECT                 = LOCALINPUTGRANULEID
+      NUM_VAL              = 25
+      VALUE                = ("MOD03.A2000061.0940.061.2017171203500.hdf", "MOD021KM.A2000061.0940.061.2017171211814.hdf", "MOD02QKM.A2000061.0940.061.2017171211814.hdf", "goge1_2_img.v1", "ecosystem.img.v1", "thresholds.dat.terra.C6.v8", "gdas1.PGrbF00.000301.12z", "
+          gdas1.PGrbF00.000301.06z", "NDVI.FM.c004.v2.0.WS.00-04.049.hdf", "oisst.20000301", "eng.000301", "NISE_SSMIF13_20000301.HDFEOS", "destripe_config_terra.dat.v1r2")
+    END_OBJECT             = LOCALINPUTGRANULEID
+
+    OBJECT                 = INSTRUMENTNAME
+      NUM_VAL              = 
+ SDS Cloud_Mask {'dims_dims': ('Byte_Segment:mod35', 'Cell_Along_Swath_1km:mod35', 'Cell_Across_Swath_1km:mod35'), 'dtype_info': '(6, 1960, 1354)', 'attrs': {'valid_range': [0, -1], '_FillValue': 0, 'long_name': 'MODIS Cloud Mask and Spectral Test Results', 'units': 'none', 'scale_factor': 1.0, 'add_offset': 0.0, 'Parameter_Type': 'Output', 'Cell_Along_Swath_Sampling': [1, 1960, 1], 'Cell_Across_Swath_Sampling': [1, 1354, 1], 'Geolocation_Pointer': 'External MODIS geolocation product', 'description': '\\n                                                                                  \n                                                                                    \n Bit fields within each byte are numbered from the left:                            \n 7, 6, 5, 4, 3, 2, 1, 0.                                                            \n The left-most bit (bit 7) is the most significant bit.                             \n The right-most bit (bit 0) is the least significant bit.                           \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n 0               Cloud Mask Flag                      0 = Not  determined           \n                                                      1 = Determined                \n                                                                                    \n 2, 1            Unobstructed FOV Quality Flag        00 = Cloudy                   \n                                                      01 = Uncertain                \n                                                      10 = Probably  Clear          \n                                                      11 = Confident  Clear         \n                 PROCESSING PATH                                                    \n                 ---------------                                                    \n 3               Day or Night Path                    0 = Night  / 1 = Day          \n 4               Sunglint Path                        0 = Yes    / 1 = No           \n 5               Snow/Ice Background Path             0 = Yes    / 1 = No           \n 7, 6            Land or Water Path                   00 = Water                    \n                                                      01 = Coastal                  \n                                                      10 = Desert                   \n                                                      11 = Land                     \n ____ END BYTE 1 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n                 1-KM FLAGS                                                         \n                 ----------------------                                             \n 0               Non- cloud obstruction Flag              0 = Yes / 1 = No          \n 1               Thin Cirrus Detected  (Solar)           0 =  Yes / 1 = No          \n 2               Snow cover from ancillary map           0 =  Yes / 1 = No          \n 3               Thin Cirrus Detected  (Infrared)        0 =  Yes / 1 = No          \n 4               Cloud Adjacency (cloudy, probably       0 =  Yes / 1 = No          \n                 cloudy plus 1-pixel adjacent)                                      \n 5               Cloud Flag -  IR Threshold               0 = Yes / 1 = No          \n 6               High Cloud Flag -  CO2 Test              0 = Yes / 1 = No          \n 7               High Cloud Flag -  6.7 micron Test       0 = Yes / 1 = No          \n ____ END BYTE 2 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n 0               High Cloud Flag -  1.38 micron Test      0 = Yes / 1 = No          \n 1               High Cloud Flag - 3.9- 12 micron Test    0 = Yes / 1 = No          \n 2               Cloud Flag -  IR Temperature             0 = Yes / 1 = No          \n                              Difference                                            \n 3               Cloud Flag - 3.9- 11 micron Test         0 = Yes / 1 = No          \n 4               Cloud Flag -  Visible Reflectance Test   0 = Yes / 1 = No          \n 5               Cloud Flag -  Visible/NIR Reflectance    0 = Yes / 1 = No          \n                              Ratio Test                                            \n 6               Cloud Flag -  NDVI Clear Sky Restoral    0 = Yes / 1 = No          \n                              Test                                                  \n 7               Cloud Flag -  Night Land and Polar       0 = Yes / 1 = No          \n                              7.3-11 micron Test                                    \n ____ END BYTE 3 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n 0               Cloud Flag - Ocean 8.6- 11 micron Test   0 = Yes / 1 = No          \n 1               Cloud Flag -  Clear Sky Restoral Test    0 = Yes / 1 = No          \n                 Spatial Consistency                                                \n 2               Cloud Flag -  Clear Sky Restoral Test    0 = Yes / 1 = No          \n                 Polar Night, Land, Sun-glint                                       \n 3               Cloud Flag -  Surface Temperature Test   0 = Yes / 1 = No          \n 4               Suspended Dust Flag                     0 =  Yes / 1 = No          \n 5               Cloud Flag - Night Ocean 8.6- 7.3 micron 0 = Yes / 1 = No          \n                 Test                                                               \n 6               Cloud Flag -  Night Ocean 11 micon       0 = Yes / 1 = No          \n                 Spatial Variability Test                                           \n 7               Cloud Flag -  Night Ocean Low Emissivity 0 = Yes / 1 = No          \n                 Low Cloud 3.9-11 micron Test                                       \n ____ END BYTE 4 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n                 250-m Cloud Flag - Visible Tests                                   \n                 --------------------------------                                   \n 0               Element(1,1)                            0 =  Yes / 1 = No          \n 1               Element(1,2)                            0 =  Yes / 1 = No          \n 2               Element(1,3)                            0 =  Yes / 1 = No          \n 3               Element(1,4)                            0 =  Yes / 1 = No          \n 4               Element(2,1)                            0 =  Yes / 1 = No          \n 5               Element(2,2)                            0 =  Yes / 1 = No          \n 6               Element(2,3)                            0 =  Yes / 1 = No          \n 7               Element(2,4)                            0 =  Yes / 1 = No          \n ____ END BYTE 5 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ----------      -----------                             ---                        \n                                                                                    \n 0               Element(3,1)                            0 =  Yes / 1 = No          \n 1               Element(3,2)                            0 =  Yes / 1 = No          \n 2               Element(3,3)                            0 =  Yes / 1 = No          \n 3               Element(3,4)                            0 =  Yes / 1 = No          \n 4               Element(4,1)                            0 =  Yes / 1 = No          \n 5               Element(4,2)                            0 =  Yes / 1 = No          \n 6               Element(4,3)                            0 =  Yes / 1 = No          \n 7               Element(4,4)                            0 =  Yes / 1 = No          \n ____ END BYTE 6 ______________ ___________________________________________         \n'}, 'shape': None}
+ SDS Quality_Assurance {'dims_dims': ('Cell_Along_Swath_1km:mod35', 'Cell_Across_Swath_1km:mod35', 'QA_Dimension:mod35'), 'dtype_info': '(1960, 1354, 10)', 'attrs': {'valid_range': [0, -1], '_FillValue': 0, 'long_name': 'Quality Assurance for Cloud Mask', 'units': 'none', 'scale_factor': 1.0, 'add_offset': 0.0, 'Parameter_Type': 'Output', 'Cell_Along_Swath_Sampling': [1, 1960, 1], 'Cell_Across_Swath_Sampling': [1, 1354, 1], 'Geolocation_Pointer': 'External MODIS geolocation product', 'description': '\\n                                                                                  \n        Product Run Time QA Flags                                                   \n QA Flag Name    Number of Bits  Bit Value   Description                            \n -------------------------------------------------------------                      \n Cloud Mask QA        1             0       not useful                              \n   (1km)                            1       useful                                  \n                                                                                    \n Cloud Mask           3            0-7      8 confidence levels                     \n   Confidence QA                                                                    \n   (1km)                                                                            \n                                                                                    \n Spares               4                                                             \n  -------- ( 1 byte total ) --------------------------------                        \n                                                                                    \n Optional run time QA flags - Individual test application                           \n                                                                                    \n QA Flag Name    Number of Bits  Bit Value   Description                            \n -------------------------------------------------------------                      \n NCO test             1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n Thin Cirrus          1             0       Not Applied                             \n   test (Solar)                     1       Applied                                 \n                                                                                    \n Ancillary Snow Map   1             NA      NA                                      \n                                                                                    \n Thin Cirrus          1             0       Not Applied                             \n   test(IR)                         1       Applied                                 \n                                                                                    \n Cloud Adjancency     1             0       Not Applied                             \n   test(IR)                         1       Applied                                 \n                                                                                    \n IR Threshold         1             0       Not Applied                             \n   test                             1       Applied                                 \n                                                                                    \n High Cloud           1             0       Not Applied                             \n   Test (CO2)                       1       Applied                                 \n                                                                                    \n High Cloud           1             0       Not Applied                             \n   Test (6.7)                       1       Applied                                 \n                                                                                    \n High Cloud           1             0       Not Applied                             \n   Test (1.38)                      1       Applied                                 \n                                                                                    \n High Cloud           1             0       Not Applied                             \n   Test (3.9-12um)                  1       Applied                                 \n                                                                                    \n IR Temperature       1             0       Not Applied                             \n   Difference Tests                 1       Applied                                 \n                                                                                    \n 3.9-11um Test        1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n .68 Reflectance      1             0       Not Applied                             \n   Test                             1       Applied                                 \n                                                                                    \n Visible Ratio        1             0       Not Applied                             \n   Test                             1       Applied                                 \n                                                                                    \n NDVI Clear Sky       1             0       Not Applied                             \n   Restoral Test                    1       Applied                                 \n                                                                                    \n 7.3-11 um Test       1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n 8.6-11 um Test       1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n Spatial Variability  1             0       Not Applied                             \n   Clear Sky Restoral               1       Applied                                 \n   Test                                                                             \n                                                                                    \n Clear Sky Restoral   1             0       Not Applied                             \n   Tests                            1       Applied                                 \n                                                                                    \n Night Water          1             0       Not Applied                             \n   Spatial Variability              1       Applied                                 \n                                                                                    \n Suspended Dust Test  1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n Night Water          1             0       Not Applied                             \n   8.6-7.3 um Test                  1       Applied                                 \n                                                                                    \n Night Water 11 um    1             0       Not Applied                             \n   Variability Test                 1       Applied                                 \n                                                                                    \n Night Water Low      1             0       Not Applied                             \n    Emissivity Low                  1       Applied                                 \n    Cloud Test                                                                      \n                                                                                    \n 250 m Visible      1(16)           0       Not Applied                             \n   Tests                            1       Applied                                 \n   (16 times as (line1,element1),(line1, element2),...                              \n   (line4,element4))                                                                \n                                                                                    \n  -------- ( 5 bytes total ) --------------------------------                       \n                                                                                    \n Optional run time QA flags - data information flags                                \n                                                                                    \n QA Flag Name    Number of Bits  Bit Value   Description                            \n  -------------------------------------------------------------                     \n Number of            2             0       None                                    \n   bands used to                    1       1-7                                     \n   generate                         2       8-14                                    \n   cloud mask                       3       15-21                                   \n                                                                                    \n Number of            2             0       None                                    \n   spectral                         1       1-3                                     \n   tests used to                    2       4-6                                     \n   generate                         3       7-9                                     \n   cloud mask                                                                       \n                                                                                    \n Spares               4                                                             \n                                                                                    \n  -------- ( 1 byte total ) --------------------------------                        \n                                                                                    \n Optional run time QA flags - data resource flags                                   \n                                                                                    \n QA Flag Name    Number of Bits  Bit Value   Description                            \n -------------------------------------------------------------                      \n Clear                2             0       MOD35                                   \n   Radiance                         1       Model forward calculation               \n   Origin                           2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Surface              2             0       NCEP GDAS                               \n   Temperature                      1       DAO                                     \n   Over Land                        2       MOD11                                   \n                                    3       Other                                   \n                                                                                    \n Surface              2             0       Reynolds blended                        \n   Temperature                      1       DAO                                     \n   Over Ocean                       2       MOD28                                   \n                                    3       Other                                   \n                                                                                    \n Surface Winds        2             0       NCEP GDAS                               \n                                    1       DAO                                     \n                                    2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Ecosystem Map        2             0       Loveland NA 1km                         \n                                    1       Olson Ecosystem                         \n                                    2       MOD12                                   \n                                    3       Other                                   \n                                                                                    \n Snow mask            2             0       MOD33                                   \n                                    1       SSMI Product                            \n                                    2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Ice cover            2             0       MOD42                                   \n                                    1       SSMI product                            \n                                    2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Land/Sea Mask        2             0       USGS 1 km 6 level                       \n                                    1       USGS 1 km binary                        \n                                    2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Digital              1             0       EOS DEM                                 \n   Elevation                        1       Not used                                \n   Model                                                                            \n                                                                                    \n Precipitable         2             0       NCEP GDAS                               \n   Water                            1       DAO                                     \n                                    2       MOD07                                   \n                                    3       Other                                   \n                                                                                    \n Spare                5                                                             \n                                                                                    \n  -------- ( 3 bytes total ) --------------------------------                       \n                                                                                    \n'}, 'shape': None}
+
+=== MOD35_L2.A2026001.0115.061.2026001131314.hdf
+ global attrs: ['HDFEOSVersion', 'StructMetadata.0', 'Number_of_Instrument_Scans', 'Maximum_Number_of_1km_Frames', 'history', 'title', 'UW_DESTRIPE_LWIR', 'UW_DESTRIPE_CONFIG', 'CoreMetadata.0', 'ArchiveMetadata.0', 'identifier_product_doi', 'identifier_product_doi_authority']
+  StructMetadata.0: GROUP=SwathStructure
+	GROUP=SWATH_1
+		SwathName="mod35"
+		GROUP=Dimension
+			OBJECT=Dimension_1
+				DimensionName="Cell_Across_Swath_1km"
+				Size=1354
+			END_OBJECT=Dimension_1
+			OBJECT=Dimension_2
+				DimensionName="Cell_Across_Swath_5km"
+				Size=270
+			END_OBJECT=Dimension_2
+			OBJECT=Dimension_3
+				DimensionName="Cell_Along_Swath_1km"
+				Size=2030
+			END_OBJECT=Dimension_3
+			OBJECT=Dimension_4
+				DimensionName="Cell_Along_Swath_5km"
+				Size=406
+			END_OBJECT=Dimension_4
+			OBJECT=Dimension_5
+				DimensionName="Byte_Segment"
+				Size=6
+			END_OBJECT=Dimension_5
+			OBJECT=Dimension_6
+				DimensionName="QA_Dimension"
+				Size=10
+			END_OBJECT=Dimension_6
+			OBJECT=Dimension_7
+				DimensionName="SPI_nband"
+				Size=2
+			END_OBJECT=Dimension_7
+		END_GROUP=Dimension
+		GROUP=DimensionMap
+			OBJECT=DimensionMap_1
+				GeoDimension="Cell_Across_Swath_5km"
+				DataDimension="Cell_Across_Swath_1km"
+				Offset=2
+				Increment=5
+			END_OBJECT=DimensionMap_1
+			OBJECT=DimensionMap_2
+				GeoDimension="Cell_Along_Swath_5km"
+				DataDimension="Cell_Along_Swath_1km"
+				Offset=2
+				Increment=5
+			END_OBJECT=DimensionMap_2
+		END_GROUP=DimensionMap
+		GROUP=IndexDimensionMap
+		END_GROUP=IndexDimensionMap
+		GROUP=GeoField
+			OBJECT=GeoField_1
+				GeoFieldName="Latitude"
+				DataType=DFNT_FLOAT32
+				DimList=("Cell_Along_Swath_5km","Cell_Across_Swath_5km")
+			END_OBJECT=GeoField_1
+			OBJECT=GeoField_2
+				GeoFieldName="Longitude"
+				DataType=DFNT_FLOAT32
+				DimList=("Cell_Along_Swath_5
+  CoreMetadata.0: 
+GROUP                  = INVENTORYMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ECSDATAGRANULE
+
+    OBJECT                 = REPROCESSINGPLANNED
+      NUM_VAL              = 1
+      VALUE                = "further update is anticipated"
+    END_OBJECT             = REPROCESSINGPLANNED
+
+    OBJECT                 = REPROCESSINGACTUAL
+      NUM_VAL              = 1
+      VALUE                = "processed once"
+    END_OBJECT             = REPROCESSINGACTUAL
+
+    OBJECT                 = LOCALGRANULEID
+      NUM_VAL              = 1
+      VALUE                = "MOD35_L2.A2026001.0115.061.2026001131314.hdf"
+    END_OBJECT             = LOCALGRANULEID
+
+    OBJECT                 = DAYNIGHTFLAG
+      NUM_VAL              = 1
+      VALUE                = "Night"
+    END_OBJECT             = DAYNIGHTFLAG
+
+    OBJECT                 = PRODUCTIONDATETIME
+      NUM_VAL              = 1
+      VALUE                = "2026-01-01T13:13:14.000Z"
+    END_OBJECT             = PRODUCTIONDATETIME
+
+    OBJECT                 = LOCALVERSIONID
+      NUM_VAL              = 1
+      VALUE                = "061"
+    END_OBJECT             = LOCALVERSIONID
+
+  END_GROUP              = ECSDATAGRANULE
+
+  GROUP                  = MEASUREDPARAMETER
+
+    OBJECT                 = MEASUREDPARAMETERCONTAINER
+      CLASS                = "1"
+
+      OBJECT                 = PARAMETERNAME
+        NUM_VAL              = 1
+        CLASS                = "1"
+        VALUE                =
+  ArchiveMetadata.0: 
+GROUP                  = ARCHIVEDMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ALGORITHMPACKAGE
+
+    OBJECT                 = ALGORITHMPACKAGEACCEPTANCEDATE
+      NUM_VAL              = 1
+      VALUE                = "June 1997"
+    END_OBJECT             = ALGORITHMPACKAGEACCEPTANCEDATE
+
+    OBJECT                 = ALGORITHMPACKAGEMATURITYCODE
+      NUM_VAL              = 1
+      VALUE                = "at-launch"
+    END_OBJECT             = ALGORITHMPACKAGEMATURITYCODE
+
+    OBJECT                 = ALGORITHMPACKAGENAME
+      NUM_VAL              = 1
+      VALUE                = "ATBD-MOD-06"
+    END_OBJECT             = ALGORITHMPACKAGENAME
+
+    OBJECT                 = ALGORITHMPACKAGEVERSION
+      NUM_VAL              = 1
+      VALUE                = "6"
+    END_OBJECT             = ALGORITHMPACKAGEVERSION
+
+    OBJECT                 = LOCALINPUTGRANULEID
+      NUM_VAL              = 25
+      VALUE                = ("MOD03.A2026001.0115.061.2026001092622.hdf", "MOD021KM.A2026001.0115.061.2026001131219.hdf", "goge1_2_img.v1", "ecosystem.img.v1", "thresholds.dat.terra.C6.v8", "gdas1.PGrbF00.260101.00z", "gdas1.PGrbF00.260101.06z", "NDVI.FM.c004.v2.0.WS.00-04.001.hdf", "
+          oisst.20251230.2025365153449", "eng.260101", "NISE_AMSR2_20251231.HDFEOS", "destripe_config_terra.dat.v24r2")
+    END_OBJECT             = LOCALINPUTGRANULEID
+
+    OBJECT                 = INSTRUMENTNAME
+      NUM_VAL              = 1
+      VALUE                = "Mod
+ SDS Cloud_Mask {'dims_dims': ('Byte_Segment:mod35', 'Cell_Along_Swath_1km:mod35', 'Cell_Across_Swath_1km:mod35'), 'dtype_info': '(6, 2030, 1354)', 'attrs': {'valid_range': [0, -1], '_FillValue': 0, 'long_name': 'MODIS Cloud Mask and Spectral Test Results', 'units': 'none', 'scale_factor': 1.0, 'add_offset': 0.0, 'Parameter_Type': 'Output', 'Cell_Along_Swath_Sampling': [1, 2030, 1], 'Cell_Across_Swath_Sampling': [1, 1354, 1], 'Geolocation_Pointer': 'External MODIS geolocation product', 'description': '\\n                                                                                  \n                                                                                    \n Bit fields within each byte are numbered from the left:                            \n 7, 6, 5, 4, 3, 2, 1, 0.                                                            \n The left-most bit (bit 7) is the most significant bit.                             \n The right-most bit (bit 0) is the least significant bit.                           \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n 0               Cloud Mask Flag                      0 = Not  determined           \n                                                      1 = Determined                \n                                                                                    \n 2, 1            Unobstructed FOV Quality Flag        00 = Cloudy                   \n                                                      01 = Uncertain                \n                                                      10 = Probably  Clear          \n                                                      11 = Confident  Clear         \n                 PROCESSING PATH                                                    \n                 ---------------                                                    \n 3               Day or Night Path                    0 = Night  / 1 = Day          \n 4               Sunglint Path                        0 = Yes    / 1 = No           \n 5               Snow/Ice Background Path             0 = Yes    / 1 = No           \n 7, 6            Land or Water Path                   00 = Water                    \n                                                      01 = Coastal                  \n                                                      10 = Desert                   \n                                                      11 = Land                     \n ____ END BYTE 1 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n                 1-KM FLAGS                                                         \n                 ----------------------                                             \n 0               Non- cloud obstruction Flag              0 = Yes / 1 = No          \n 1               Thin Cirrus Detected  (Solar)           0 =  Yes / 1 = No          \n 2               Snow cover from ancillary map           0 =  Yes / 1 = No          \n 3               Thin Cirrus Detected  (Infrared)        0 =  Yes / 1 = No          \n 4               Cloud Adjacency (cloudy, probably       0 =  Yes / 1 = No          \n                 cloudy plus 1-pixel adjacent)                                      \n 5               Cloud Flag -  IR Threshold               0 = Yes / 1 = No          \n 6               High Cloud Flag -  CO2 Test              0 = Yes / 1 = No          \n 7               High Cloud Flag -  6.7 micron Test       0 = Yes / 1 = No          \n ____ END BYTE 2 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n 0               High Cloud Flag -  1.38 micron Test      0 = Yes / 1 = No          \n 1               High Cloud Flag - 3.9- 12 micron Test    0 = Yes / 1 = No          \n 2               Cloud Flag -  IR Temperature             0 = Yes / 1 = No          \n                              Difference                                            \n 3               Cloud Flag - 3.9- 11 micron Test         0 = Yes / 1 = No          \n 4               Cloud Flag -  Visible Reflectance Test   0 = Yes / 1 = No          \n 5               Cloud Flag -  Visible/NIR Reflectance    0 = Yes / 1 = No          \n                              Ratio Test                                            \n 6               Cloud Flag -  NDVI Clear Sky Restoral    0 = Yes / 1 = No          \n                              Test                                                  \n 7               Cloud Flag -  Night Land and Polar       0 = Yes / 1 = No          \n                              7.3-11 micron Test                                    \n ____ END BYTE 3 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n 0               Cloud Flag - Ocean 8.6- 11 micron Test   0 = Yes / 1 = No          \n 1               Cloud Flag -  Clear Sky Restoral Test    0 = Yes / 1 = No          \n                 Spatial Consistency                                                \n 2               Cloud Flag -  Clear Sky Restoral Test    0 = Yes / 1 = No          \n                 Polar Night, Land, Sun-glint                                       \n 3               Cloud Flag -  Surface Temperature Test   0 = Yes / 1 = No          \n 4               Suspended Dust Flag                     0 =  Yes / 1 = No          \n 5               Cloud Flag - Night Ocean 8.6- 7.3 micron 0 = Yes / 1 = No          \n                 Test                                                               \n 6               Cloud Flag -  Night Ocean 11 micon       0 = Yes / 1 = No          \n                 Spatial Variability Test                                           \n 7               Cloud Flag -  Night Ocean Low Emissivity 0 = Yes / 1 = No          \n                 Low Cloud 3.9-11 micron Test                                       \n ____ END BYTE 4 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n                 250-m Cloud Flag - Visible Tests                                   \n                 --------------------------------                                   \n 0               Element(1,1)                            0 =  Yes / 1 = No          \n 1               Element(1,2)                            0 =  Yes / 1 = No          \n 2               Element(1,3)                            0 =  Yes / 1 = No          \n 3               Element(1,4)                            0 =  Yes / 1 = No          \n 4               Element(2,1)                            0 =  Yes / 1 = No          \n 5               Element(2,2)                            0 =  Yes / 1 = No          \n 6               Element(2,3)                            0 =  Yes / 1 = No          \n 7               Element(2,4)                            0 =  Yes / 1 = No          \n ____ END BYTE 5 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ----------      -----------                             ---                        \n                                                                                    \n 0               Element(3,1)                            0 =  Yes / 1 = No          \n 1               Element(3,2)                            0 =  Yes / 1 = No          \n 2               Element(3,3)                            0 =  Yes / 1 = No          \n 3               Element(3,4)                            0 =  Yes / 1 = No          \n 4               Element(4,1)                            0 =  Yes / 1 = No          \n 5               Element(4,2)                            0 =  Yes / 1 = No          \n 6               Element(4,3)                            0 =  Yes / 1 = No          \n 7               Element(4,4)                            0 =  Yes / 1 = No          \n ____ END BYTE 6 ______________ ___________________________________________         \n'}, 'shape': None}
+ SDS Quality_Assurance {'dims_dims': ('Cell_Along_Swath_1km:mod35', 'Cell_Across_Swath_1km:mod35', 'QA_Dimension:mod35'), 'dtype_info': '(2030, 1354, 10)', 'attrs': {'valid_range': [0, -1], '_FillValue': 0, 'long_name': 'Quality Assurance for Cloud Mask', 'units': 'none', 'scale_factor': 1.0, 'add_offset': 0.0, 'Parameter_Type': 'Output', 'Cell_Along_Swath_Sampling': [1, 2030, 1], 'Cell_Across_Swath_Sampling': [1, 1354, 1], 'Geolocation_Pointer': 'External MODIS geolocation product', 'description': '\\n                                                                                  \n        Product Run Time QA Flags                                                   \n QA Flag Name    Number of Bits  Bit Value   Description                            \n -------------------------------------------------------------                      \n Cloud Mask QA        1             0       not useful                              \n   (1km)                            1       useful                                  \n                                                                                    \n Cloud Mask           3            0-7      8 confidence levels                     \n   Confidence QA                                                                    \n   (1km)                                                                            \n                                                                                    \n Spares               4                                                             \n  -------- ( 1 byte total ) --------------------------------                        \n                                                                                    \n Optional run time QA flags - Individual test application                           \n                                                                                    \n QA Flag Name    Number of Bits  Bit Value   Description                            \n -------------------------------------------------------------                      \n NCO test             1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n Thin Cirrus          1             0       Not Applied                             \n   test (Solar)                     1       Applied                                 \n                                                                                    \n Ancillary Snow Map   1             NA      NA                                      \n                                                                                    \n Thin Cirrus          1             0       Not Applied                             \n   test(IR)                         1       Applied                                 \n                                                                                    \n Cloud Adjancency     1             0       Not Applied                             \n   test(IR)                         1       Applied                                 \n                                                                                    \n IR Threshold         1             0       Not Applied                             \n   test                             1       Applied                                 \n                                                                                    \n High Cloud           1             0       Not Applied                             \n   Test (CO2)                       1       Applied                                 \n                                                                                    \n High Cloud           1             0       Not Applied                             \n   Test (6.7)                       1       Applied                                 \n                                                                                    \n High Cloud           1             0       Not Applied                             \n   Test (1.38)                      1       Applied                                 \n                                                                                    \n High Cloud           1             0       Not Applied                             \n   Test (3.9-12um)                  1       Applied                                 \n                                                                                    \n IR Temperature       1             0       Not Applied                             \n   Difference Tests                 1       Applied                                 \n                                                                                    \n 3.9-11um Test        1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n .68 Reflectance      1             0       Not Applied                             \n   Test                             1       Applied                                 \n                                                                                    \n Visible Ratio        1             0       Not Applied                             \n   Test                             1       Applied                                 \n                                                                                    \n NDVI Clear Sky       1             0       Not Applied                             \n   Restoral Test                    1       Applied                                 \n                                                                                    \n 7.3-11 um Test       1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n 8.6-11 um Test       1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n Spatial Variability  1             0       Not Applied                             \n   Clear Sky Restoral               1       Applied                                 \n   Test                                                                             \n                                                                                    \n Clear Sky Restoral   1             0       Not Applied                             \n   Tests                            1       Applied                                 \n                                                                                    \n Night Water          1             0       Not Applied                             \n   Spatial Variability              1       Applied                                 \n                                                                                    \n Suspended Dust Test  1             0       Not Applied                             \n                                    1       Applied                                 \n                                                                                    \n Night Water          1             0       Not Applied                             \n   8.6-7.3 um Test                  1       Applied                                 \n                                                                                    \n Night Water 11 um    1             0       Not Applied                             \n   Variability Test                 1       Applied                                 \n                                                                                    \n Night Water Low      1             0       Not Applied                             \n    Emissivity Low                  1       Applied                                 \n    Cloud Test                                                                      \n                                                                                    \n 250 m Visible      1(16)           0       Not Applied                             \n   Tests                            1       Applied                                 \n   (16 times as (line1,element1),(line1, element2),...                              \n   (line4,element4))                                                                \n                                                                                    \n  -------- ( 5 bytes total ) --------------------------------                       \n                                                                                    \n Optional run time QA flags - data information flags                                \n                                                                                    \n QA Flag Name    Number of Bits  Bit Value   Description                            \n  -------------------------------------------------------------                     \n Number of            2             0       None                                    \n   bands used to                    1       1-7                                     \n   generate                         2       8-14                                    \n   cloud mask                       3       15-21                                   \n                                                                                    \n Number of            2             0       None                                    \n   spectral                         1       1-3                                     \n   tests used to                    2       4-6                                     \n   generate                         3       7-9                                     \n   cloud mask                                                                       \n                                                                                    \n Spares               4                                                             \n                                                                                    \n  -------- ( 1 byte total ) --------------------------------                        \n                                                                                    \n Optional run time QA flags - data resource flags                                   \n                                                                                    \n QA Flag Name    Number of Bits  Bit Value   Description                            \n -------------------------------------------------------------                      \n Clear                2             0       MOD35                                   \n   Radiance                         1       Model forward calculation               \n   Origin                           2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Surface              2             0       NCEP GDAS                               \n   Temperature                      1       DAO                                     \n   Over Land                        2       MOD11                                   \n                                    3       Other                                   \n                                                                                    \n Surface              2             0       Reynolds blended                        \n   Temperature                      1       DAO                                     \n   Over Ocean                       2       MOD28                                   \n                                    3       Other                                   \n                                                                                    \n Surface Winds        2             0       NCEP GDAS                               \n                                    1       DAO                                     \n                                    2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Ecosystem Map        2             0       Loveland NA 1km                         \n                                    1       Olson Ecosystem                         \n                                    2       MOD12                                   \n                                    3       Other                                   \n                                                                                    \n Snow mask            2             0       MOD33                                   \n                                    1       SSMI Product                            \n                                    2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Ice cover            2             0       MOD42                                   \n                                    1       SSMI product                            \n                                    2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Land/Sea Mask        2             0       USGS 1 km 6 level                       \n                                    1       USGS 1 km binary                        \n                                    2       Other                                   \n                                    3       Not used                                \n                                                                                    \n Digital              1             0       EOS DEM                                 \n   Elevation                        1       Not used                                \n   Model                                                                            \n                                                                                    \n Precipitable         2             0       NCEP GDAS                               \n   Water                            1       DAO                                     \n                                    2       MOD07                                   \n                                    3       Other                                   \n                                                                                    \n Spare                5                                                             \n                                                                                    \n  -------- ( 3 bytes total ) --------------------------------                       \n                                                                                    \n'}, 'shape': None}
+
+=== MOD35_L2.A2026001.0120.061.2026001131338.hdf
+ global attrs: ['HDFEOSVersion', 'StructMetadata.0', 'Number_of_Instrument_Scans', 'Maximum_Number_of_1km_Frames', 'history', 'title', 'UW_DESTRIPE_LWIR', 'UW_DESTRIPE_CONFIG', 'CoreMetadata.0', 'ArchiveMetadata.0', 'identifier_product_doi', 'identifier_product_doi_authority']
+  StructMetadata.0: GROUP=SwathStructure
+	GROUP=SWATH_1
+		SwathName="mod35"
+		GROUP=Dimension
+			OBJECT=Dimension_1
+				DimensionName="Cell_Across_Swath_1km"
+				Size=1354
+			END_OBJECT=Dimension_1
+			OBJECT=Dimension_2
+				DimensionName="Cell_Across_Swath_5km"
+				Size=270
+			END_OBJECT=Dimension_2
+			OBJECT=Dimension_3
+				DimensionName="Cell_Along_Swath_1km"
+				Size=2030
+			END_OBJECT=Dimension_3
+			OBJECT=Dimension_4
+				DimensionName="Cell_Along_Swath_5km"
+				Size=406
+			END_OBJECT=Dimension_4
+			OBJECT=Dimension_5
+				DimensionName="Byte_Segment"
+				Size=6
+			END_OBJECT=Dimension_5
+			OBJECT=Dimension_6
+				DimensionName="QA_Dimension"
+				Size=10
+			END_OBJECT=Dimension_6
+			OBJECT=Dimension_7
+				DimensionName="SPI_nband"
+				Size=2
+			END_OBJECT=Dimension_7
+		END_GROUP=Dimension
+		GROUP=DimensionMap
+			OBJECT=DimensionMap_1
+				GeoDimension="Cell_Across_Swath_5km"
+				DataDimension="Cell_Across_Swath_1km"
+				Offset=2
+				Increment=5
+			END_OBJECT=DimensionMap_1
+			OBJECT=DimensionMap_2
+				GeoDimension="Cell_Along_Swath_5km"
+				DataDimension="Cell_Along_Swath_1km"
+				Offset=2
+				Increment=5
+			END_OBJECT=DimensionMap_2
+		END_GROUP=DimensionMap
+		GROUP=IndexDimensionMap
+		END_GROUP=IndexDimensionMap
+		GROUP=GeoField
+			OBJECT=GeoField_1
+				GeoFieldName="Latitude"
+				DataType=DFNT_FLOAT32
+				DimList=("Cell_Along_Swath_5km","Cell_Across_Swath_5km")
+			END_OBJECT=GeoField_1
+			OBJECT=GeoField_2
+				GeoFieldName="Longitude"
+				DataType=DFNT_FLOAT32
+				DimList=("Cell_Along_Swath_5
+  CoreMetadata.0: 
+GROUP                  = INVENTORYMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ECSDATAGRANULE
+
+    OBJECT                 = REPROCESSINGPLANNED
+      NUM_VAL              = 1
+      VALUE                = "further update is anticipated"
+    END_OBJECT             = REPROCESSINGPLANNED
+
+    OBJECT                 = REPROCESSINGACTUAL
+      NUM_VAL              = 1
+      VALUE                = "processed once"
+    END_OBJECT             = REPROCESSINGACTUAL
+
+    OBJECT                 = LOCALGRANULEID
+      NUM_VAL              = 1
+      VALUE                = "MOD35_L2.A2026001.0120.061.2026001131338.hdf"
+    END_OBJECT             = LOCALGRANULEID
+
+    OBJECT                 = DAYNIGHTFLAG
+      NUM_VAL              = 1
+      VALUE                = "Both"
+    END_OBJECT             = DAYNIGHTFLAG
+
+    OBJECT                 = PRODUCTIONDATETIME
+      NUM_VAL              = 1
+      VALUE                = "2026-01-01T13:13:38.000Z"
+    END_OBJECT             = PRODUCTIONDATETIME
+
+    OBJECT                 = LOCALVERSIONID
+      NUM_VAL              = 1
+      VALUE                = "061"
+    END_OBJECT             = LOCALVERSIONID
+
+  END_GROUP              = ECSDATAGRANULE
+
+  GROUP                  = MEASUREDPARAMETER
+
+    OBJECT                 = MEASUREDPARAMETERCONTAINER
+      CLASS                = "1"
+
+      OBJECT                 = PARAMETERNAME
+        NUM_VAL              = 1
+        CLASS                = "1"
+        VALUE                = 
+  ArchiveMetadata.0: 
+GROUP                  = ARCHIVEDMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ALGORITHMPACKAGE
+
+    OBJECT                 = ALGORITHMPACKAGEACCEPTANCEDATE
+      NUM_VAL              = 1
+      VALUE                = "June 1997"
+    END_OBJECT             = ALGORITHMPACKAGEACCEPTANCEDATE
+
+    OBJECT                 = ALGORITHMPACKAGEMATURITYCODE
+      NUM_VAL              = 1
+      VALUE                = "at-launch"
+    END_OBJECT             = ALGORITHMPACKAGEMATURITYCODE
+
+    OBJECT                 = ALGORITHMPACKAGENAME
+      NUM_VAL              = 1
+      VALUE                = "ATBD-MOD-06"
+    END_OBJECT             = ALGORITHMPACKAGENAME
+
+    OBJECT                 = ALGORITHMPACKAGEVERSION
+      NUM_VAL              = 1
+      VALUE                = "6"
+    END_OBJECT             = ALGORITHMPACKAGEVERSION
+
+    OBJECT                 = LOCALINPUTGRANULEID
+      NUM_VAL              = 25
+      VALUE                = ("MOD03.A2026001.0120.061.2026001092022.hdf", "MOD021KM.A2026001.0120.061.2026001131236.hdf", "MOD02QKM.A2026001.0120.061.2026001131236.hdf", "goge1_2_img.v1", "ecosystem.img.v1", "thresholds.dat.terra.C6.v8", "gdas1.PGrbF00.260101.00z", "
+          gdas1.PGrbF00.260101.06z", "NDVI.FM.c004.v2.0.WS.00-04.001.hdf", "oisst.20251230.2025365153449", "eng.260101", "NISE_AMSR2_20251231.HDFEOS", "destripe_config_terra.dat.v24r2")
+    END_OBJECT             = LOCALINPUTGRANULEID
+
+    OBJECT                 = INSTRUMENTNAME
+      NUM_VAL   
+ SDS Cloud_Mask {'dims_dims': ('Byte_Segment:mod35', 'Cell_Along_Swath_1km:mod35', 'Cell_Across_Swath_1km:mod35'), 'dtype_info': '(6, 2030, 1354)', 'attrs': {'valid_range': [0, -1], '_FillValue': 0, 'long_name': 'MODIS Cloud Mask and Spectral Test Results', 'units': 'none', 'scale_factor': 1.0, 'add_offset': 0.0, 'Parameter_Type': 'Output', 'Cell_Along_Swath_Sampling': [1, 2030, 1], 'Cell_Across_Swath_Sampling': [1, 1354, 1], 'Geolocation_Pointer': 'External MODIS geolocation product', 'description': '\\n                                                                                  \n                                                                                    \n Bit fields within each byte are numbered from the left:                            \n 7, 6, 5, 4, 3, 2, 1, 0.                                                            \n The left-most bit (bit 7) is the most significant bit.                             \n The right-most bit (bit 0) is the least significant bit.                           \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n 0               Cloud Mask Flag                      0 = Not  determined           \n                                                      1 = Determined                \n                                                                                    \n 2, 1            Unobstructed FOV Quality Flag        00 = Cloudy                   \n                                                      01 = Uncertain                \n                                                      10 = Probably  Clear          \n                                                      11 = Confident  Clear         \n                 PROCESSING PATH                                                    \n                 ---------------                                                    \n 3               Day or Night Path                    0 = Night  / 1 = Day          \n 4               Sunglint Path                        0 = Yes    / 1 = No           \n 5               Snow/Ice Background Path             0 = Yes    / 1 = No           \n 7, 6            Land or Water Path                   00 = Water                    \n                                                      01 = Coastal                  \n                                                      10 = Desert                   \n                                                      11 = Land                     \n ____ END BYTE 1 ______________ ___________________________________________         \n                                                                                    \n bit field       Description                             Key                        \n ---------       -----------                             ---                        \n                                                                                    \n                 1-KM FLAGS                                                         \n                 ----------------------  

@@ -1,0 +1,21 @@
+{
+  "env_present": {
+    "CDSE_CLIENT_ID": true,
+    "CDSE_CLIENT_SECRET": true,
+    "CDSE_S3_ACCESS_KEY": true,
+    "CDSE_S3_SECRET_KEY": true
+  },
+  "http_status": 200,
+  "token_present": true,
+  "token_type": "Bearer",
+  "expires_in": 1800,
+  "scope": "email profile user-context",
+  "keys": [
+    "access_token",
+    "expires_in",
+    "not-before-policy",
+    "refresh_expires_in",
+    "scope",
+    "token_type"
+  ]
+}

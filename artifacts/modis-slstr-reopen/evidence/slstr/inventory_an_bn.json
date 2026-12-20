@@ -1,0 +1,1446 @@
+{
+  "FRP_an.nc": {
+    "vars": {
+      "columns": {
+        "shape": [
+          3000
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.      3000"
+        },
+        "finite": 3000,
+        "unique": [
+          [
+            0.0,
+            3000
+          ]
+        ]
+      },
+      "fires": {
+        "shape": [
+          8
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         8"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            0.0,
+            8
+          ]
+        ],
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "rows": {
+        "shape": [
+          1588
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.      1588"
+        },
+        "finite": 1588,
+        "unique": [
+          [
+            0.0,
+            1588
+          ]
+        ]
+      },
+      "FRP_MWIR": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
+          "units": "MW"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            -1.0,
+            8
+          ]
+        ],
+        "values": [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ]
+      },
+      "FRP_SWIR": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Fire radiative power computed from SWIR channels (S6 channel)",
+          "units": "MW"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            0.9552517244373586,
+            1
+          ],
+          [
+            1.2010466764360794,
+            1
+          ],
+          [
+            1.2218676982612158,
+            1
+          ],
+          [
+            1.268904626857384,
+            1
+          ],
+          [
+            1.4375545012372954,
+            1
+          ],
+          [
+            1.6581690528082664,
+            1
+          ],
+          [
+            1.7129100324810125,
+            1
+          ],
+          [
+            2.803960330468288,
+            1
+          ]
+        ],
+        "values": [
+          1.268904626857384,
+          1.7129100324810125,
+          1.2218676982612158,
+          2.803960330468288,
+          1.4375545012372954,
+          1.2010466764360794,
+          0.9552517244373586,
+          1.6581690528082664
+        ]
+      },
+      "FRP_uncertainty_SWIR": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Fire radiative power total uncertainty computed from SWIR channels",
+          "units": "MW"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            0.2666823759318219,
+            1
+          ],
+          [
+            0.26813161724849954,
+            1
+          ],
+          [
+            0.2785038907914005,
+            1
+          ],
+          [
+            0.28706156753591033,
+            1
+          ],
+          [
+            0.29998616684868334,
+            1
+          ],
+          [
+            0.3183428459423146,
+            1
+          ],
+          [
+            0.33856097781691336,
+            1
+          ],
+          [
+            0.36759131963034664,
+            1
+          ]
+        ],
+        "values": [
+          0.3183428459423146,
+          0.33856097781691336,
+          0.2666823759318219,
+          0.36759131963034664,
+          0.28706156753591033,
+          0.2785038907914005,
+          0.26813161724849954,
+          0.29998616684868334
+        ]
+      },
+      "IFOV_area": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Projected area of detector IFOV on surface",
+          "units": "m2"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            506047.90625,
+            2
+          ],
+          [
+            528248.9375,
+            1
+          ],
+          [
+            531003.625,
+            1
+          ],
+          [
+            532393.4375,
+            1
+          ],
+          [
+            533791.125,
+            1
+          ],
+          [
+            646610.375,
+            2
+          ]
+        ],
+        "values": [
+          646610.375,
+          646610.375,
+          506047.90625,
+          506047.90625,
+          528248.9375,
+          533791.125,
+          532393.4375,
+          531003.625
+        ]
+      },
+      "Radiance_window_S6": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Average S6 background window radiance used in the FRP equation.",
+          "standard_name": "toa_radiance",
+          "units": "W.m-2.sr-1.\u00b5m-1"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            0.00083846,
+            8
+          ]
+        ],
+        "values": [
+          0.00083846,
+          0.00083846,
+          0.00083846,
+          0.00083846,
+          0.00083846,
+          0.00083846,
+          0.00083846,
+          0.00083846
+        ]
+      },
+      "Ratio_S56": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            1.0466866236538925,
+            1
+          ],
+          [
+            1.2670551507864358,
+            1
+          ],
+          [
+            1.291281586699036,
+            1
+          ],
+          [
+            1.420239519057941,
+            1
+          ],
+          [
+            1.432998666430921,
+            1
+          ],
+          [
+            1.4348476969682515,
+            1
+          ],
+          [
+            1.514695205831977,
+            1
+          ],
+          [
+            1.8711436251812439,
+            1
+          ]
+        ],
+        "values": [
+          1.420239519057941,
+          1.514695205831977,
+          1.8711436251812439,
+          1.4348476969682515,
+          1.291281586699036,
+          1.2670551507864358,
+          1.432998666430921,
+          1.0466866236538925
+        ]
+      },
+      "S5_Fire_pixel_radiance": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "S5 Fire pixel radiance",
+          "standard_name": "toa_radiance",
+          "units": "W.m-2.sr-1.\u00b5m-1"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            0.23309334000000004,
+            1
+          ],
+          [
+            0.25815714,
+            1
+          ],
+          [
+            0.2631699,
+            1
+          ],
+          [
+            0.29575284,
+            1
+          ],
+          [
+            0.31831026000000007,
+            1
+          ],
+          [
+            0.37846338,
+            1
+          ],
+          [
+            0.4110463200000001,
+            1
+          ],
+          [
+            0.72183744,
+            1
+          ]
+        ],
+        "values": [
+          0.2631699,
+          0.37846338,
+          0.4110463200000001,
+          0.72183744,
+          0.31831026000000007,
+          0.25815714,
+          0.23309334000000004,
+          0.29575284
+        ]
+      },
+      "S5_confirm": {
+        "shape": [
+          8
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "long_name": "This flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
+          "valid_max": [
+            1
+          ],
+          "valid_min": [
+            0
+          ]
+        },
+        "unique": [
+          [
+            1,
+            8
+          ]
+        ],
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "S6_Fire_pixel_radiance": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "S6 Fire pixel radiance",
+          "standard_name": "toa_radiance",
+          "units": "W.m-2.sr-1.\u00b5m-1"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            0.16266124,
+            1
+          ],
+          [
+            0.18529966,
+            1
+          ],
+          [
+            0.20374578000000002,
+            1
+          ],
+          [
+            0.21967652000000001,
+            1
+          ],
+          [
+            0.24650724,
+            1
+          ],
+          [
+            0.24986107999999999,
+            1
+          ],
+          [
+            0.28256102,
+            1
+          ],
+          [
+            0.503076,
+            1
+          ]
+        ],
+        "values": [
+          0.18529966,
+          0.24986107999999999,
+          0.21967652000000001,
+          0.503076,
+          0.24650724,
+          0.20374578000000002,
+          0.16266124,
+          0.28256102
+        ]
+      },
+      "TCWV": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Total column water vapour above fire",
+          "source": "ECMWF files",
+          "standard_name": "atmosphere_water_vapor_content",
+          "units": "kg m-2"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            18.56286859512329,
+            1
+          ],
+          [
+            18.65497350692749,
+            1
+          ],
+          [
+            53.597498178482056,
+            1
+          ],
+          [
+            53.61026394367218,
+            1
+          ],
+          [
+            54.275092124938965,
+            1
+          ],
+          [
+            54.38704466819763,
+            1
+          ],
+          [
+            54.4435168504715,
+            1
+          ],
+          [
+            54.462671518325806,
+            1
+          ]
+        ],
+        "values": [
+          18.56286859512329,
+          18.65497350692749,
+          53.61026394367218,
+          53.597498178482056,
+          54.275092124938965,
+          54.462671518325806,
+          54.4435168504715,
+          54.38704466819763
+        ]
+      },
+      "classification": {
+        "shape": [
+          8
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "flag_masks": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "flag_meanings": "vegetation_fire onshore_gas_flare offshore_gas_flare volcanic industrial spare spare spare",
+          "flag_values": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "long_name": "Hotspot classification code"
+        },
+        "unique": [
+          [
+            4,
+            8
+          ]
+        ],
+        "values": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "flags": {
+        "shape": [
+          1588,
+          3000
+        ],
+        "dtype": "uint32",
+        "attrs": {
+          "flag_masks": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            64,
+            128,
+            128,
+            256,
+            512
+          ],
+          "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day not_fire_pixel fire_pixel S6_absolute S5_absolute",
+          "flag_values": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            0,
+            64,
+            0,
+            128,
+            256,
+            512
+          ],
+          "long_name": "Fire test summary flags"
+        },
+        "unique": [
+          [
+            0,
+            74833
+          ],
+          [
+            1,
+            246959
+          ],
+          [
+            2,
+            2036026
+          ],
+          [
+            3,
+            321712
+          ],
+          [
+            32,
+            444359
+          ],
+          [
+            33,
+            403069
+          ],
+          [
+            34,
+            1015825
+          ],
+          [
+            35,
+            221205
+          ],
+          [
+            514,
+            4
+          ],
+          [
+            898,
+            8
+          ]
+        ]
+      },
+      "i": {
+        "shape": [
+          8
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "long_name": "Fire pixel across-track image grid index"
+        },
+        "unique": [
+          [
+            803,
+            1
+          ],
+          [
+            805,
+            1
+          ],
+          [
+            978,
+            1
+          ],
+          [
+            979,
+            1
+          ],
+          [
+            982,
+            1
+          ],
+          [
+            988,
+            1
+          ],
+          [
+            1029,
+            1
+          ],
+          [
+            1030,
+            1
+          ]
+        ],
+        "values": [
+          803,
+          805,
+          1029,
+          1030,
+          988,
+          978,
+          979,
+          982
+        ]
+      },
+      "j": {
+        "shape": [
+          8
+        ],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "Fire pixel along-track image grid index"
+        },
+        "unique": [
+          [
+            694,
+            1
+          ],
+          [
+            695,
+            1
+          ],
+          [
+            1048,
+            2
+          ],
+          [
+            1066,
+            1
+          ],
+          [
+            1192,
+            1
+          ],
+          [
+            1193,
+            1
+          ],
+          [
+            1199,
+            1
+          ]
+        ],
+        "values": [
+          694,
+          695,
+          1048,
+          1048,
+          1066,
+          1192,
+          1193,
+          1199
+        ]
+      },
+      "latitude": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Latitude",
+          "standard_name": "latitude",
+          "units": "degrees_north",
+          "valid_max": [
+            90.0
+          ],
+          "valid_min": [
+            -90.0
+          ]
+        },
+        "finite": 8,
+        "unique": [
+          [
+            -2.778091992985992,
+            1
+          ],
+          [
+            -2.775558992992387,
+            1
+          ],
+          [
+            -1.441570996360383,
+            1
+          ],
+          [
+            -1.4384589963682402,
+            1
+          ],
+          [
+            -1.3208349966652122,
+            1
+          ],
+          [
+            -0.7528029980993551,
+            1
+          ],
+          [
+            -0.7508979981041648,
+            1
+          ],
+          [
+            -0.7245779981706164,
+            1
+          ]
+        ],
+        "values": [
+          -2.778091992985992,
+          -2.775558992992387,
+          -1.4384589963682402,
+          -1.441570996360383,
+          -1.3208349966652122,
+          -0.7528029980993551,
+          -0.7508979981041648,
+          -0.7245779981706164
+        ]
+      },
+      "longitude": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Longitude",
+          "standard_name": "longitude",
+          "units": "degrees_east",
+          "valid_max": [
+            180.0
+          ],
+          "valid_min": [
+            -180.0
+          ]
+        },
+        "finite": 8,
+        "unique": [
+          [
+            8.667184978117461,
+            1
+          ],
+          [
+            8.671022978107771,
+            1
+          ],
+          [
+            8.726638977967355,
+            1
+          ],
+          [
+            8.745689977919255,
+            1
+          ],
+          [
+            8.751918977903529,
+            1
+          ],
+          [
+            8.833290977698084,
+            1
+          ],
+          [
+            10.005132974739467,
+            1
+          ],
+          [
+            10.011956974722239,
+            1
+          ]
+        ],
+        "values": [
+          10.011956974722239,
+          10.005132974739467,
+          8.671022978107771,
+          8.667184978117461,
+          8.833290977698084,
+          8.751918977903529,
+          8.745689977919255,
+          8.726638977967355
+        ]
+      },
+      "time": {
+        "shape": [
+          8
+        ],
+        "dtype": "int64",
+        "attrs": {
+          "long_name": "Time",
+          "standard_name": "time",
+          "units": "microseconds since 2000-01-01T00:00:00Z"
+        },
+        "unique": [
+          [
+            821310291592243,
+            1
+          ],
+          [
+            821310291592285,
+            1
+          ],
+          [
+            821310307799010,
+            1
+          ],
+          [
+            821310308098995,
+            1
+          ],
+          [
+            821310311097530,
+            1
+          ],
+          [
+            821310320996869,
+            1
+          ],
+          [
+            821310320996910,
+            1
+          ],
+          [
+            821310321296994,
+            1
+          ]
+        ],
+        "values": [
+          821310291592243,
+          821310291592285,
+          821310308098995,
+          821310307799010,
+          821310311097530,
+          821310320996869,
+          821310320996910,
+          821310321296994
+        ]
+      },
+      "transmittance_SWIR": {
+        "shape": [
+          8
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Transmittance of path to fire computed from SWIR channels (S6 channel)"
+        },
+        "finite": 8,
+        "unique": [
+          [
+            0.8382210669130816,
+            1
+          ],
+          [
+            0.8383086159272033,
+            1
+          ],
+          [
+            0.8385707782386893,
+            1
+          ],
+          [
+            0.8390999588529364,
+            1
+          ],
+          [
+            0.8424413923339674,
+            1
+          ],
+          [
+            0.8425163371692996,
+            1
+          ],
+          [
+            0.8737116251259186,
+            1
+          ],
+          [
+            0.8737683524306347,
+            1
+          ]
+        ],
+        "values": [
+          0.8737116251259186,
+          0.8737683524306347,
+          0.8424413923339674,
+          0.8425163371692996,
+          0.8390999588529364,
+          0.8382210669130816,
+          0.8383086159272033,
+          0.8385707782386893
+        ]
+      },
+      "used_channel": {
+        "shape": [
+          8
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "long_name": "Boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
+          "valid_max": [
+            1
+          ],
+          "valid_min": [
+            0
+          ]
+        },
+        "unique": [
+          [
+            1,
+            8
+          ]
+        ],
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "global": {
+      "absolute_orbit_number": [
+        40154
+      ],
+      "comment": " ",
+      "contact": "eosupport@copernicus.esa.int",
+      "creation_time": "20260111T013312Z",
+      "history": "  2026-01-11T01:33:12Z: PUGCoreProcessor /data/WORK/PUG_S3B_SL_2_FRP-03.50/100004944/JobOrder.100004944.xml",
+      "institution": "ESA",
+      "netCDF_version": "4.2 of Mar 13 2018 10:14:33 $",
+      "product_name": "S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3",
+      "references": "S3MPC ACR FRP 003 - i1r4 - SLSTR L2 Product Data Format Specification, S3IPF PDS 002 - i1r8 - Product Data Format Specification - Product Structures, S3MPC ACR FRP 002 - i1r7 - SLSTR L2 FRP Detailed processing model",
+      "resolution": "[ 1000 1000 ]",
+      "source": "IPF-SL-2-FRP 01.12",
+      "start_offset": [
+        80044
+      ],
+      "start_time": "2026-01-09T21:43:23.475962Z",
+      "stop_time": "2026-01-09T21:45:22.272144Z",
+      "title": "SLSTR Level 2 Product, Fire Radiative Power measurement",
+      "track_offset": [
+        998
+      ],
+      "processing_baseline": "FRP_NTC.004.09.01"
+    }
+  },
+  "FRP_bn.nc": {
+    "vars": {
+      "columns": {
+        "shape": [
+          3000
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.      3000"
+        },
+        "finite": 3000,
+        "unique": [
+          [
+            0.0,
+            3000
+          ]
+        ]
+      },
+      "fires": {
+        "shape": [
+          0
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.         0"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "rows": {
+        "shape": [
+          1588
+        ],
+        "dtype": ">f4",
+        "attrs": {
+          "CLASS": "DIMENSION_SCALE",
+          "NAME": "This is a netCDF dimension but not a netCDF variable.      1588"
+        },
+        "finite": 1588,
+        "unique": [
+          [
+            0.0,
+            1588
+          ]
+        ]
+      },
+      "FRP_MWIR": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Fire radiative power computed from MWIR channels (S7 and F1, depending on the used_channel) and associated with detected SWIR fires",
+          "units": "MW"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "FRP_SWIR": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Fire radiative power computed from SWIR channels (S6 channel)",
+          "units": "MW"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "FRP_uncertainty_SWIR": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Fire radiative power total uncertainty computed from SWIR channels (S6)",
+          "units": "MW"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "IFOV_area": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Projected area of detector IFOV on surface",
+          "units": "m2"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "Radiance_window_S6": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Average S6 background window radiance used in the FRP equation.",
+          "standard_name": "toa_radiance",
+          "units": "W.m-2.sr-1.\u00b5m-1"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "Ratio_S56": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Ratio of the radiances measured in S5 and S6 indicating whether the AF pixel detection is likely to be from a vegetation fire or a gas flare (Values sup. or equal to to 0.9)"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "S5_Fire_pixel_radiance": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "S5 Fire pixel radiance",
+          "standard_name": "toa_radiance",
+          "units": "W.m-2.sr-1.\u00b5m-1"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "S5_confirm": {
+        "shape": [
+          0
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "long_name": "This flag indicates if this fire has been detected using both S6 and S5 radiances (equal to 1) or only using S6 (value = 0)",
+          "valid_max": [
+            1
+          ],
+          "valid_min": [
+            0
+          ]
+        },
+        "unique": [],
+        "values": []
+      },
+      "S6_Fire_pixel_radiance": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "S6 Fire pixel radiance",
+          "standard_name": "toa_radiance",
+          "units": "W.m-2.sr-1.\u00b5m-1"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "TCWV": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Total column water vapour above fire",
+          "source": "ECMWF files",
+          "standard_name": "atmosphere_water_vapor_content",
+          "units": "kg m-2"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "classification": {
+        "shape": [
+          0
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "flag_masks": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "flag_meanings": "vegetation_fire onshore_gas_flare offshore_gas_flare volcanic industrial spare spare spare",
+          "flag_values": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "long_name": "Hotspot classification code"
+        },
+        "unique": [],
+        "values": []
+      },
+      "flags": {
+        "shape": [
+          1588,
+          3000
+        ],
+        "dtype": "uint32",
+        "attrs": {
+          "flag_masks": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            64,
+            128,
+            128,
+            256,
+            512
+          ],
+          "flag_meanings": "exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day not_fire_pixel fire_pixel S6_absolute S5_absolute",
+          "flag_values": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            0,
+            64,
+            0,
+            128,
+            256,
+            512
+          ],
+          "long_name": "Fire test summary flags"
+        },
+        "unique": [
+          [
+            4294967295,
+            4764000
+          ]
+        ]
+      },
+      "i": {
+        "shape": [
+          0
+        ],
+        "dtype": "int16",
+        "attrs": {
+          "long_name": "Fire pixel across-track image grid index"
+        },
+        "unique": [],
+        "values": []
+      },
+      "j": {
+        "shape": [
+          0
+        ],
+        "dtype": "int32",
+        "attrs": {
+          "long_name": "Fire pixel along-track image grid index"
+        },
+        "unique": [],
+        "values": []
+      },
+      "latitude": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Latitude",
+          "standard_name": "latitude",
+          "units": "degrees_north",
+          "valid_max": [
+            90.0
+          ],
+          "valid_min": [
+            -90.0
+          ]
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "longitude": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Longitude",
+          "standard_name": "longitude",
+          "units": "degrees_east",
+          "valid_max": [
+            180.0
+          ],
+          "valid_min": [
+            -180.0
+          ]
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "time": {
+        "shape": [
+          0
+        ],
+        "dtype": "int64",
+        "attrs": {
+          "long_name": "Time",
+          "standard_name": "time",
+          "units": "microseconds since 2000-01-01T00:00:00Z"
+        },
+        "unique": [],
+        "values": []
+      },
+      "transmittance_SWIR": {
+        "shape": [
+          0
+        ],
+        "dtype": "float64",
+        "attrs": {
+          "long_name": "Transmittance of path to fire computed from SWIR channels (S6 channel)"
+        },
+        "finite": 0,
+        "unique": [],
+        "values": []
+      },
+      "used_channel": {
+        "shape": [
+          0
+        ],
+        "dtype": "uint8",
+        "attrs": {
+          "long_name": "Boolean flag indicating which channel was used in the FRP calculation, with 0 referring to S7 channel and 1 to F1 channel",
+          "valid_max": [
+            1
+          ],
+          "valid_min": [
+            0
+          ]
+        },
+        "unique": [],
+        "values": []
+      }
+    },
+    "global": {
+      "absolute_orbit_number": [
+        40154
+      ],
+      "comment": " ",
+      "contact": "eosupport@copernicus.esa.int",
+      "creation_time": "20260111T013312Z",
+      "history": "  2026-01-11T01:33:12Z: PUGCoreProcessor /data/WORK/PUG_S3B_SL_2_FRP-03.50/100004944/JobOrder.100004944.xml",
+      "institution": "ESA",
+      "netCDF_version": "4.2 of Mar 13 2018 10:14:33 $",
+      "product_name": "S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3",
+      "references": "S3MPC ACR FRP 003 - i1r4 - SLSTR L2 Product Data Format Specification, S3IPF PDS 002 - i1r8 - Product Data Format Specification - Product Structures, S3MPC ACR FRP 002 - i1r7 - SLSTR L2 FRP Detailed processing model",
+      "resolution": "[ 1000 1000 ]",
+      "source": "IPF-SL-2-FRP 01.12",
+      "start_offset": [
+        80044
+      ],
+      "start_time": "2026-01-09T21:43:23.475962Z",
+      "stop_time": "2026-01-09T21:45:22.272144Z",
+      "title": "SLSTR Level 2 Product, Fire Radiative Power measurement",
+      "track_offset": [
+        998
+      ],
+      "processing_baseline": "FRP_NTC.004.09.01"
+    }
+  }
+}

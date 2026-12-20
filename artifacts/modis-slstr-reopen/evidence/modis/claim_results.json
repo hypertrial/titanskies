@@ -1,0 +1,1573 @@
+{
+ "library_probe": {
+  "pyhdf": "0.11.7 installed into repo .venv via `uv pip install --python .venv/bin/python pyhdf` (venv only; pyproject/uv.lock untouched); reads all 12/12 files",
+  "netCDF4": "reads 11/12 (HDF error on MOD14.A2026001.1700)",
+  "rasterio/GDAL-3.12.2": "fails: not recognized as supported format (no HDF4 driver in wheel)"
+ },
+ "files": [
+  {
+   "file": "MOD14.A2002185.0940.061.2020071113733.hdf",
+   "short_name": "MOD14",
+   "role": "2002 fire632",
+   "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2002185.0940.061.2020071113733/MOD14.A2002185.0940.061.2020071113733.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"898c074deb2d66a4604ed91d4096a6e6-1\"",
+   "size_bytes": 373954,
+   "sha256": "4b21c4451337c0df2c17b920aad0a2e08b3162eb23746697568a3133a9537b7e",
+   "md5": "1d8091ccd03680c9f03a19e9615df2ea",
+   "cmr_md5": null,
+   "cmr_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "45",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "632",
+    "GRANULENUMBER": "118",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "infile_additional_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "45",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "632",
+    "GRANULENUMBER": "118",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "provenance": {
+    "etag_form": "multipart_suffix",
+    "etag_hex_part": "898c074deb2d66a4604ed91d4096a6e6",
+    "etag_hexpart_eq_md5": false,
+    "file_md5_eq_cmr_md5": null
+   },
+   "shape": [
+    2030,
+    1354
+   ],
+   "firemask_counts": {
+    "0": 1,
+    "3": 505816,
+    "4": 1259951,
+    "5": 982220,
+    "7": 29,
+    "8": 465,
+    "9": 138
+   },
+   "tests": {
+    "FIREPIXELS_eq_count789": {
+     "stored_infile": 632,
+     "cmr": "632",
+     "count789": 632,
+     "count89": 603,
+     "count9": 138,
+     "fp_line_len": 632,
+     "infile_FirePix_attr": 632,
+     "pass_exact": true
+    },
+    "NOTPRODUCEDCLOUD_class4_over_grid": {
+     "candidate": {
+      "stored": 45,
+      "exact_pct": "899965/19633=45.839403",
+      "floor": 45,
+      "floor_pass": true
+     },
+     "class4_count": 1259951
+    },
+    "NOTPRODUCEDOTHER_candidates": {
+     "classes012": {
+      "num": 1,
+      "exact_pct": "5/137431=0.000036",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "classes0126": {
+      "num": 1,
+      "exact_pct": "5/137431=0.000036",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "archive_UnknownWaterPix_over_grid": {
+      "num": 15051,
+      "exact_pct": "2595/4739=0.547584",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     }
+    },
+    "GOOD_OTHER_stored": {
+     "GOOD": 100,
+     "OTHER": 0,
+     "note": "all sampled granules 100/0; no OTHER>0 case; split definition undecidable from sample",
+     "produced_excl_cloud_missing": 1488668,
+     "class6_count": 0
+    },
+    "CMR_eq_infile": {
+     "FIREPIXELS": true,
+     "QA_CLOUD": true
+    }
+   }
+  },
+  {
+   "file": "MOD14.A2020167.0825.061.2020335222845.hdf",
+   "short_name": "MOD14",
+   "role": "2020 fire1058",
+   "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2020167.0825.061.2020335222845/MOD14.A2020167.0825.061.2020335222845.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"a7a37b9d87ea5b5c8d949ef8457501de-1\"",
+   "size_bytes": 414285,
+   "sha256": "3f1875381f0ddd04fe7ca4e5c58917c8d28427d342b15fb3cd5235a96d243af9",
+   "md5": "66571d16cb6a93492c22e71d0ae25b66",
+   "cmr_md5": null,
+   "cmr_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "12",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "1058",
+    "GRANULENUMBER": "103",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "infile_additional_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "12",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "1058",
+    "GRANULENUMBER": "103",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "provenance": {
+    "etag_form": "multipart_suffix",
+    "etag_hex_part": "a7a37b9d87ea5b5c8d949ef8457501de",
+    "etag_hexpart_eq_md5": false,
+    "file_md5_eq_cmr_md5": null
+   },
+   "shape": [
+    2030,
+    1354
+   ],
+   "firemask_counts": {
+    "0": 85,
+    "3": 136219,
+    "4": 344239,
+    "5": 2267018,
+    "6": 1,
+    "7": 28,
+    "8": 816,
+    "9": 214
+   },
+   "tests": {
+    "FIREPIXELS_eq_count789": {
+     "stored_infile": 1058,
+     "cmr": "1058",
+     "count789": 1058,
+     "count89": 1030,
+     "count9": 214,
+     "fp_line_len": 1058,
+     "infile_FirePix_attr": 1058,
+     "pass_exact": true
+    },
+    "NOTPRODUCEDCLOUD_class4_over_grid": {
+     "candidate": {
+      "stored": 12,
+      "exact_pct": "245885/19633=12.524067",
+      "floor": 12,
+      "floor_pass": true
+     },
+     "class4_count": 344239
+    },
+    "NOTPRODUCEDOTHER_candidates": {
+     "classes012": {
+      "num": 85,
+      "exact_pct": "425/137431=0.003092",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "classes0126": {
+      "num": 86,
+      "exact_pct": "430/137431=0.003129",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "archive_UnknownWaterPix_over_grid": {
+      "num": 108675,
+      "exact_pct": "77625/19633=3.953802",
+      "floor": 3,
+      "stored": 0,
+      "floor_pass": false
+     }
+    },
+    "GOOD_OTHER_stored": {
+     "GOOD": 100,
+     "OTHER": 0,
+     "note": "all sampled granules 100/0; no OTHER>0 case; split definition undecidable from sample",
+     "produced_excl_cloud_missing": 2404296,
+     "class6_count": 1
+    },
+    "CMR_eq_infile": {
+     "FIREPIXELS": true,
+     "QA_CLOUD": true
+    }
+   }
+  },
+  {
+   "file": "MOD14.A2026001.1700.061.2026001201429.hdf",
+   "short_name": "MOD14",
+   "role": "2026 Both CMR-attrs-absent",
+   "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD14.061/MOD14.A2026001.1700.061.2026001201429/MOD14.A2026001.1700.061.2026001201429.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"a37ec5b0590cf58da3d9b13337636eca-1\"",
+   "size_bytes": 264224,
+   "sha256": "3f08a54992c0b15434a42f9f6bb2ff6b166990f556fed0765f39482d2cbb7642",
+   "md5": "f13681038b4328ed0df99883ef27e9b8",
+   "cmr_md5": null,
+   "cmr_attrs": {
+    "PercentLand": "11",
+    "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "infile_additional_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "61",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "0",
+    "GRANULENUMBER": "206",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MOD14.061",
+    "identifier_product_doi_authority": "https://doi.org"
+   },
+   "provenance": {
+    "etag_form": "multipart_suffix",
+    "etag_hex_part": "a37ec5b0590cf58da3d9b13337636eca",
+    "etag_hexpart_eq_md5": false,
+    "file_md5_eq_cmr_md5": null
+   },
+   "shape": [
+    2030,
+    1354
+   ],
+   "firemask_counts": {
+    "3": 1052245,
+    "4": 1684899,
+    "5": 11476
+   },
+   "tests": {
+    "FIREPIXELS_eq_count789": {
+     "stored_infile": 0,
+     "cmr": null,
+     "count789": 0,
+     "count89": 0,
+     "count9": 0,
+     "fp_line_len": null,
+     "infile_FirePix_attr": 0,
+     "pass_exact": true
+    },
+    "NOTPRODUCEDCLOUD_class4_over_grid": {
+     "candidate": {
+      "stored": 61,
+      "exact_pct": "8424495/137431=61.299816",
+      "floor": 61,
+      "floor_pass": true
+     },
+     "class4_count": 1684899
+    },
+    "NOTPRODUCEDOTHER_candidates": {
+     "classes012": {
+      "num": 0,
+      "exact_pct": "0/1=0.000000",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "classes0126": {
+      "num": 0,
+      "exact_pct": "0/1=0.000000",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "archive_UnknownWaterPix_over_grid": {
+      "num": 624,
+      "exact_pct": "3120/137431=0.022702",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     }
+    },
+    "GOOD_OTHER_stored": {
+     "GOOD": 100,
+     "OTHER": 0,
+     "note": "all sampled granules 100/0; no OTHER>0 case; split definition undecidable from sample",
+     "produced_excl_cloud_missing": 1063721,
+     "class6_count": 0
+    },
+    "CMR_eq_infile": {
+     "FIREPIXELS": null,
+     "QA_CLOUD": null
+    }
+   }
+  },
+  {
+   "file": "MOD35_L2.A2000061.0940.061.2017202185912.hdf",
+   "short_name": "MOD35_L2",
+   "role": "2000 anomaly Succ80.61",
+   "url": "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2000061.0940.061.2017202185912.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"3cc09e6020f4343e29b90c85029a045c\"",
+   "size_bytes": 7749107,
+   "sha256": "a4ceea529d461330421afe1f9b1a767442f19fb185737ec5ec6f2fa7f8806d2d",
+   "md5": "3cc09e6020f4343e29b90c85029a045c",
+   "cmr_md5": "3cc09e6020f4343e29b90c85029a045c",
+   "cmr_attrs": {
+    "ClearPct250m": "95.72",
+    "CloudCoverPct250m": "4.28",
+    "SuccessfulRetrievalPct": "80.61"
+   },
+   "infile_additional_attrs": {
+    "SuccessfulRetrievalPct": "80.61",
+    "VeryHighConfidentClearPct": "69.70",
+    "HighConfidentClearPct": "26.01",
+    "UncertainConfidentClearPct": "1.07",
+    "LowConfidentClearPct": "3.21",
+    "CloudCoverPct250m": "4.28",
+    "ClearPct250m": "95.72",
+    "DayProcessedPct": "100.00",
+    "NightProcessedPct": "0.00",
+    "SunglintProcessedPct": "31.82",
+    "Snow_IceSurfaceProcessedPct": "0.00",
+    "LandProcessedPct": "80.82",
+    "WaterProcessedPct": "19.18",
+    "ThinCirrusSolarFoundPct": "21.79",
+    "ThinCirrusIR_FoundPct": "0.09",
+    "NonCloudObstructionFoundPct": "16.84",
+    "MaxSolarZenithAngle": "45.88",
+    "MinSolarZenithAngle": "18.08",
+    "identifier_product_doi": "10.5067/MODIS/MOD35_L2.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "provenance": {
+    "etag_form": "single_32hex",
+    "etag_hex_part": "3cc09e6020f4343e29b90c85029a045c",
+    "etag_hexpart_eq_md5": true,
+    "file_md5_eq_cmr_md5": true
+   },
+   "shape_lines_cols": [
+    1960,
+    1354
+   ],
+   "N1_grid": 2653840,
+   "det_count": 2139320,
+   "detday_count": 2139320,
+   "tests": {
+    "SuccessfulRetrievalPct_det_over_grid": {
+     "num": 2139320,
+     "den": 2653840,
+     "exact_pct": "3950/49=80.612245",
+     "stored": "8061/100",
+     "residual_pp": 0.0022448979591836735,
+     "within_0.005pp": true
+    },
+    "DayProcessedPct_detday_over_det": {
+     "num": 2139320,
+     "den": 2139320,
+     "exact_pct": "100/1=100.000000",
+     "stored": "100",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "NightProcessedPct": {
+     "num": 0,
+     "den": 2139320,
+     "exact_pct": "0/1=0.000000",
+     "stored": "0",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "ClearPct250m_candidates": {
+     "qual_ge2_detparents_over_det_sub": {
+      "num": 32780464,
+      "den": 34229120,
+      "exact_pct": "10243895/106966=95.767767",
+      "stored": "2393/25",
+      "residual_pp": 0.04776732793597966,
+      "within_0.005pp": false
+     },
+     "subbit1_over_det_sub": {
+      "num": 32579412,
+      "den": 34229120,
+      "exact_pct": "40724265/427864=95.180396",
+      "stored": "2393/25",
+      "residual_pp": -0.5396038928257577,
+      "within_0.005pp": false
+     },
+     "subbit0_over_det_sub": {
+      "num": 1649708,
+      "den": 34229120,
+      "exact_pct": "2062135/427864=4.819604",
+      "stored": "2393/25",
+      "residual_pp": -90.90039610717425,
+      "within_0.005pp": false
+     },
+     "qual_ge2_and_subbit1_over_det_sub": {
+      "num": 32532468,
+      "den": 34229120,
+      "exact_pct": "40665585/427864=95.043250",
+      "stored": "2393/25",
+      "residual_pp": -0.6767502757885683,
+      "within_0.005pp": false
+     },
+     "qual_ge2_over_all_sub": {
+      "num": 32780464,
+      "den": 42461440,
+      "exact_pct": "10243895/132692=77.200547",
+      "stored": "2393/25",
+      "residual_pp": -18.519452868296508,
+      "within_0.005pp": false
+     },
+     "qual_ge2_detdayparents_over_detday_sub": {
+      "num": 32780464,
+      "den": 34229120,
+      "exact_pct": "10243895/106966=95.767767",
+      "stored": "2393/25",
+      "residual_pp": 0.04776732793597966,
+      "within_0.005pp": false
+     }
+    },
+    "CloudCoverPct250m_candidate_qual_le1_over_det_sub": {
+     "num": 1448656,
+     "den": 34229120,
+     "exact_pct": "452705/106966=4.232233",
+     "stored": "107/25",
+     "residual_pp": -0.04776732793597966,
+     "within_0.005pp": false
+    },
+    "splits_VH_H_U_L": {
+     "VeryHighConfidentClearPct": "69.70",
+     "HighConfidentClearPct": "26.01",
+     "UncertainConfidentClearPct": "1.07",
+     "LowConfidentClearPct": "3.21"
+    },
+    "splits_sum": "9999/100",
+    "qual_hist_among_det_pct": {
+     "0": "310605/106966=2.903773",
+     "1": "71050/53483=1.328460",
+     "2": "3451645/106966=32.268618",
+     "3": "3396125/53483=63.499149"
+    },
+    "Clear_plus_Cloud_stored": "100",
+    "solar_zenith_min_deg_scaled01": 18.29,
+    "CMR_eq_infile": {
+     "ClearPct250m": true,
+     "CloudCoverPct250m": true,
+     "SuccessfulRetrievalPct": true
+    }
+   }
+  },
+  {
+   "file": "MOD35_L2.A2026001.0115.061.2026001131314.hdf",
+   "short_name": "MOD35_L2",
+   "role": "2026 night smallest degenerate",
+   "url": "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2026001.0115.061.2026001131314.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"bb06f744dc75606e39d9ac56e8fee5cf\"",
+   "size_bytes": 2017115,
+   "sha256": "91e1b138ef53fbf1e20d324ae14a23815a1729e5d70934f9cd8168bab7c43c0a",
+   "md5": "bb06f744dc75606e39d9ac56e8fee5cf",
+   "cmr_md5": "bb06f744dc75606e39d9ac56e8fee5cf",
+   "cmr_attrs": {
+    "ClearPct250m": "0",
+    "CloudCoverPct250m": "0",
+    "SuccessfulRetrievalPct": "100"
+   },
+   "infile_additional_attrs": {
+    "SuccessfulRetrievalPct": "100.00",
+    "VeryHighConfidentClearPct": "48.40",
+    "HighConfidentClearPct": "3.36",
+    "UncertainConfidentClearPct": "14.67",
+    "LowConfidentClearPct": "33.57",
+    "CloudCoverPct250m": "0.00",
+    "ClearPct250m": "0.00",
+    "DayProcessedPct": "0.00",
+    "NightProcessedPct": "100.00",
+    "SunglintProcessedPct": "0.00",
+    "Snow_IceSurfaceProcessedPct": "99.87",
+    "LandProcessedPct": "10.27",
+    "WaterProcessedPct": "89.73",
+    "ThinCirrusSolarFoundPct": "0.00",
+    "ThinCirrusIR_FoundPct": "0.00",
+    "NonCloudObstructionFoundPct": "0.00",
+    "MaxSolarZenithAngle": "122.27",
+    "MinSolarZenithAngle": "94.78",
+    "identifier_product_doi": "10.5067/MODIS/MOD35_L2.061",
+    "identifier_product_doi_authority": "https://doi.org"
+   },
+   "provenance": {
+    "etag_form": "single_32hex",
+    "etag_hex_part": "bb06f744dc75606e39d9ac56e8fee5cf",
+    "etag_hexpart_eq_md5": true,
+    "file_md5_eq_cmr_md5": true
+   },
+   "shape_lines_cols": [
+    2030,
+    1354
+   ],
+   "N1_grid": 2748620,
+   "det_count": 2748620,
+   "detday_count": 0,
+   "tests": {
+    "SuccessfulRetrievalPct_det_over_grid": {
+     "num": 2748620,
+     "den": 2748620,
+     "exact_pct": "100/1=100.000000",
+     "stored": "100",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "DayProcessedPct_detday_over_det": {
+     "num": 0,
+     "den": 2748620,
+     "exact_pct": "0/1=0.000000",
+     "stored": "0",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "NightProcessedPct": {
+     "num": 2748620,
+     "den": 2748620,
+     "exact_pct": "100/1=100.000000",
+     "stored": "100",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "ClearPct250m_candidates": {
+     "qual_ge2_detparents_over_det_sub": {
+      "num": 22764144,
+      "den": 43977920,
+      "exact_pct": "7113795/137431=51.762666",
+      "stored": "0",
+      "residual_pp": 51.762666356207845,
+      "within_0.005pp": false
+     },
+     "subbit1_over_det_sub": {
+      "num": 0,
+      "den": 43977920,
+      "exact_pct": "0/1=0.000000",
+      "stored": "0",
+      "residual_pp": 0.0,
+      "within_0.005pp": true
+     },
+     "subbit0_over_det_sub": {
+      "num": 43977920,
+      "den": 43977920,
+      "exact_pct": "100/1=100.000000",
+      "stored": "0",
+      "residual_pp": 100.0,
+      "within_0.005pp": false
+     },
+     "qual_ge2_and_subbit1_over_det_sub": {
+      "num": 0,
+      "den": 43977920,
+      "exact_pct": "0/1=0.000000",
+      "stored": "0",
+      "residual_pp": 0.0,
+      "within_0.005pp": true
+     },
+     "qual_ge2_over_all_sub": {
+      "num": 22764144,
+      "den": 43977920,
+      "exact_pct": "7113795/137431=51.762666",
+      "stored": "0",
+      "residual_pp": 51.762666356207845,
+      "within_0.005pp": false
+     },
+     "qual_ge2_detdayparents_over_detday_sub": {
+      "num": 0,
+      "den": 0,
+      "exact_pct": null,
+      "stored": "0",
+      "residual_pp": null,
+      "within_0.005pp": false
+     }
+    },
+    "CloudCoverPct250m_candidate_qual_le1_over_det_sub": {
+     "num": 21213776,
+     "den": 43977920,
+     "exact_pct": "6629305/137431=48.237334",
+     "stored": "0",
+     "residual_pp": 48.237333643792155,
+     "within_0.005pp": false
+    },
+    "splits_VH_H_U_L": {
+     "VeryHighConfidentClearPct": "48.40",
+     "HighConfidentClearPct": "3.36",
+     "UncertainConfidentClearPct": "14.67",
+     "LowConfidentClearPct": "33.57"
+    },
+    "splits_sum": "100",
+    "qual_hist_among_det_pct": {
+     "0": "4612940/137431=33.565498",
+     "1": "2016365/137431=14.671835",
+     "2": "462295/137431=3.363833",
+     "3": "6651500/137431=48.398833"
+    },
+    "Clear_plus_Cloud_stored": "0",
+    "solar_zenith_min_deg_scaled01": 94.99,
+    "CMR_eq_infile": {
+     "ClearPct250m": true,
+     "CloudCoverPct250m": true,
+     "SuccessfulRetrievalPct": true
+    }
+   }
+  },
+  {
+   "file": "MOD35_L2.A2026001.0120.061.2026001131338.hdf",
+   "short_name": "MOD35_L2",
+   "role": "2026 normal day Succ100",
+   "url": "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MOD35_L2/MOD35_L2.A2026001.0120.061.2026001131338.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"f4a1312359894ec0334ec451adeff544\"",
+   "size_bytes": 2843489,
+   "sha256": "957e6cabb165e9931dfa91b3daa7723aaa6277b0306af565ee9e7f446c264e6c",
+   "md5": "f4a1312359894ec0334ec451adeff544",
+   "cmr_md5": "f4a1312359894ec0334ec451adeff544",
+   "cmr_attrs": {
+    "ClearPct250m": "60.64",
+    "CloudCoverPct250m": "39.36",
+    "SuccessfulRetrievalPct": "100"
+   },
+   "infile_additional_attrs": {
+    "SuccessfulRetrievalPct": "100.00",
+    "VeryHighConfidentClearPct": "56.58",
+    "HighConfidentClearPct": "4.07",
+    "UncertainConfidentClearPct": "17.67",
+    "LowConfidentClearPct": "21.69",
+    "CloudCoverPct250m": "39.36",
+    "ClearPct250m": "60.64",
+    "DayProcessedPct": "1.11",
+    "NightProcessedPct": "98.89",
+    "SunglintProcessedPct": "0.00",
+    "Snow_IceSurfaceProcessedPct": "99.57",
+    "LandProcessedPct": "56.70",
+    "WaterProcessedPct": "43.30",
+    "ThinCirrusSolarFoundPct": "0.21",
+    "ThinCirrusIR_FoundPct": "0.02",
+    "NonCloudObstructionFoundPct": "0.02",
+    "MaxSolarZenithAngle": "109.49",
+    "MinSolarZenithAngle": "82.05",
+    "identifier_product_doi": "10.5067/MODIS/MOD35_L2.061",
+    "identifier_product_doi_authority": "https://doi.org"
+   },
+   "provenance": {
+    "etag_form": "single_32hex",
+    "etag_hex_part": "f4a1312359894ec0334ec451adeff544",
+    "etag_hexpart_eq_md5": true,
+    "file_md5_eq_cmr_md5": true
+   },
+   "shape_lines_cols": [
+    2030,
+    1354
+   ],
+   "N1_grid": 2748620,
+   "det_count": 2748620,
+   "detday_count": 30611,
+   "tests": {
+    "SuccessfulRetrievalPct_det_over_grid": {
+     "num": 2748620,
+     "den": 2748620,
+     "exact_pct": "100/1=100.000000",
+     "stored": "100",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "DayProcessedPct_detday_over_det": {
+     "num": 30611,
+     "den": 2748620,
+     "exact_pct": "21865/19633=1.113686",
+     "stored": "111/100",
+     "residual_pp": 0.0036861406815056285,
+     "within_0.005pp": true
+    },
+    "NightProcessedPct": {
+     "num": 2718009,
+     "den": 2748620,
+     "exact_pct": "1941435/19633=98.886314",
+     "stored": "9889/100",
+     "residual_pp": -0.0036861406815056285,
+     "within_0.005pp": true
+    },
+    "ClearPct250m_candidates": {
+     "qual_ge2_detparents_over_det_sub": {
+      "num": 26669712,
+      "den": 43977920,
+      "exact_pct": "8334285/137431=60.643414",
+      "stored": "1516/25",
+      "residual_pp": 0.003413785827069584,
+      "within_0.005pp": true
+     },
+     "subbit1_over_det_sub": {
+      "num": 86194,
+      "den": 43977920,
+      "exact_pct": "215485/1099448=0.195994",
+      "stored": "1516/25",
+      "residual_pp": -60.444006192198266,
+      "within_0.005pp": false
+     },
+     "subbit0_over_det_sub": {
+      "num": 43891726,
+      "den": 43977920,
+      "exact_pct": "109729315/1099448=99.804006",
+      "stored": "1516/25",
+      "residual_pp": 39.164006192198265,
+      "within_0.005pp": false
+     },
+     "qual_ge2_and_subbit1_over_det_sub": {
+      "num": 71877,
+      "den": 43977920,
+      "exact_pct": "359385/2198896=0.163439",
+      "stored": "1516/25",
+      "residual_pp": -60.47656116523928,
+      "within_0.005pp": false
+     },
+     "qual_ge2_over_all_sub": {
+      "num": 26669712,
+      "den": 43977920,
+      "exact_pct": "8334285/137431=60.643414",
+      "stored": "1516/25",
+      "residual_pp": 0.003413785827069584,
+      "within_0.005pp": true
+     },
+     "qual_ge2_detdayparents_over_detday_sub": {
+      "num": 256736,
+      "den": 489776,
+      "exact_pct": "1604600/30611=52.419065",
+      "stored": "1516/25",
+      "residual_pp": -8.220934958021626,
+      "within_0.005pp": false
+     }
+    },
+    "CloudCoverPct250m_candidate_qual_le1_over_det_sub": {
+     "num": 17308208,
+     "den": 43977920,
+     "exact_pct": "5408815/137431=39.356586",
+     "stored": "984/25",
+     "residual_pp": -0.003413785827069584,
+     "within_0.005pp": true
+    },
+    "splits_VH_H_U_L": {
+     "VeryHighConfidentClearPct": "56.58",
+     "HighConfidentClearPct": "4.07",
+     "UncertainConfidentClearPct": "17.67",
+     "LowConfidentClearPct": "21.69"
+    },
+    "splits_sum": "10001/100",
+    "qual_hist_among_det_pct": {
+     "0": "2981000/137431=21.690885",
+     "1": "2427815/137431=17.665701",
+     "2": "558890/137431=4.066695",
+     "3": "7775395/137431=56.576718"
+    },
+    "Clear_plus_Cloud_stored": "100",
+    "solar_zenith_min_deg_scaled01": 82.24,
+    "CMR_eq_infile": {
+     "ClearPct250m": true,
+     "CloudCoverPct250m": true,
+     "SuccessfulRetrievalPct": true
+    }
+   }
+  },
+  {
+   "file": "MYD14.A2002185.1230.061.2020071093609.hdf",
+   "short_name": "MYD14",
+   "role": "2002 fire4845",
+   "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MYD14.061/MYD14.A2002185.1230.061.2020071093609/MYD14.A2002185.1230.061.2020071093609.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"2f29c85d9909cfc29a283b56d637ea72-1\"",
+   "size_bytes": 625659,
+   "sha256": "ac9c39e141454afd3ec4fa50ce10652a77583abc243a21a1602c5e837ba0f4d6",
+   "md5": "3c21430b854c59f37dfa18548472476b",
+   "cmr_md5": null,
+   "cmr_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "16",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "4845",
+    "GRANULENUMBER": "152",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "infile_additional_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "16",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "4845",
+    "GRANULENUMBER": "152",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "provenance": {
+    "etag_form": "multipart_suffix",
+    "etag_hex_part": "2f29c85d9909cfc29a283b56d637ea72",
+    "etag_hexpart_eq_md5": false,
+    "file_md5_eq_cmr_md5": null
+   },
+   "shape": [
+    2030,
+    1354
+   ],
+   "firemask_counts": {
+    "3": 274217,
+    "4": 456214,
+    "5": 2013344,
+    "7": 157,
+    "8": 3380,
+    "9": 1308
+   },
+   "tests": {
+    "FIREPIXELS_eq_count789": {
+     "stored_infile": 4845,
+     "cmr": "4845",
+     "count789": 4845,
+     "count89": 4688,
+     "count9": 1308,
+     "fp_line_len": 4845,
+     "infile_FirePix_attr": 4845,
+     "pass_exact": true
+    },
+    "NOTPRODUCEDCLOUD_class4_over_grid": {
+     "candidate": {
+      "stored": 16,
+      "exact_pct": "2281070/137431=16.597929",
+      "floor": 16,
+      "floor_pass": true
+     },
+     "class4_count": 456214
+    },
+    "NOTPRODUCEDOTHER_candidates": {
+     "classes012": {
+      "num": 0,
+      "exact_pct": "0/1=0.000000",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "classes0126": {
+      "num": 0,
+      "exact_pct": "0/1=0.000000",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "archive_UnknownWaterPix_over_grid": {
+      "num": 25279,
+      "exact_pct": "126395/137431=0.919698",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     }
+    },
+    "GOOD_OTHER_stored": {
+     "GOOD": 100,
+     "OTHER": 0,
+     "note": "all sampled granules 100/0; no OTHER>0 case; split definition undecidable from sample",
+     "produced_excl_cloud_missing": 2292406,
+     "class6_count": 0
+    },
+    "CMR_eq_infile": {
+     "FIREPIXELS": true,
+     "QA_CLOUD": true
+    }
+   }
+  },
+  {
+   "file": "MYD14.A2020167.1255.061.2020335223517.hdf",
+   "short_name": "MYD14",
+   "role": "2020 fire2763",
+   "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MYD14.061/MYD14.A2020167.1255.061.2020335223517/MYD14.A2020167.1255.061.2020335223517.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"ae7c413b372f90fc3ec19f0fc2061572-1\"",
+   "size_bytes": 409960,
+   "sha256": "f0cf0f90dbbea232d79751d3da5e196b1da71ac95246638111497ee0355995de",
+   "md5": "0e9476b7624023a4436e7badff424307",
+   "cmr_md5": null,
+   "cmr_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "10",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "2763",
+    "GRANULENUMBER": "157",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "infile_additional_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "10",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "2763",
+    "GRANULENUMBER": "157",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "provenance": {
+    "etag_form": "multipart_suffix",
+    "etag_hex_part": "ae7c413b372f90fc3ec19f0fc2061572",
+    "etag_hexpart_eq_md5": false,
+    "file_md5_eq_cmr_md5": null
+   },
+   "shape": [
+    2030,
+    1354
+   ],
+   "firemask_counts": {
+    "3": 1377736,
+    "4": 294844,
+    "5": 1073277,
+    "7": 99,
+    "8": 2035,
+    "9": 629
+   },
+   "tests": {
+    "FIREPIXELS_eq_count789": {
+     "stored_infile": 2763,
+     "cmr": "2763",
+     "count789": 2763,
+     "count89": 2664,
+     "count9": 629,
+     "fp_line_len": 2763,
+     "infile_FirePix_attr": 2763,
+     "pass_exact": true
+    },
+    "NOTPRODUCEDCLOUD_class4_over_grid": {
+     "candidate": {
+      "stored": 10,
+      "exact_pct": "1474220/137431=10.726983",
+      "floor": 10,
+      "floor_pass": true
+     },
+     "class4_count": 294844
+    },
+    "NOTPRODUCEDOTHER_candidates": {
+     "classes012": {
+      "num": 0,
+      "exact_pct": "0/1=0.000000",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "classes0126": {
+      "num": 0,
+      "exact_pct": "0/1=0.000000",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "archive_UnknownWaterPix_over_grid": {
+      "num": 10532,
+      "exact_pct": "52660/137431=0.383174",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     }
+    },
+    "GOOD_OTHER_stored": {
+     "GOOD": 100,
+     "OTHER": 0,
+     "note": "all sampled granules 100/0; no OTHER>0 case; split definition undecidable from sample",
+     "produced_excl_cloud_missing": 2453776,
+     "class6_count": 0
+    },
+    "CMR_eq_infile": {
+     "FIREPIXELS": true,
+     "QA_CLOUD": true
+    }
+   }
+  },
+  {
+   "file": "MYD14.A2026001.1900.061.2026002104813.hdf",
+   "short_name": "MYD14",
+   "role": "2026 Day/Both CMR-attrs-absent",
+   "url": "https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MYD14.061/MYD14.A2026001.1900.061.2026002104813/MYD14.A2026001.1900.061.2026002104813.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"9419ed3d69a43f9c0c572f0971c0dcc5-1\"",
+   "size_bytes": 329807,
+   "sha256": "46003716857a0d1f192c176554b9697ed1a8bdb80f534b5e9e4d5129b31c639e",
+   "md5": "5fadb3169b4211ead1555b1889c78884",
+   "cmr_md5": null,
+   "cmr_attrs": {
+    "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "infile_additional_attrs": {
+    "QAPERCENTGOODQUALITY": "100",
+    "QAPERCENTOTHERQUALITY": "0",
+    "QAPERCENTNOTPRODUCEDCLOUD": "49",
+    "QAPERCENTNOTPRODUCEDOTHER": "0",
+    "FIREPIXELS": "7",
+    "GRANULENUMBER": "230",
+    "PROCESSVERSION": "6.2.3",
+    "identifier_product_doi": "10.5067/MODIS/MYD14.061",
+    "identifier_product_doi_authority": "https://doi.org"
+   },
+   "provenance": {
+    "etag_form": "multipart_suffix",
+    "etag_hex_part": "9419ed3d69a43f9c0c572f0971c0dcc5",
+    "etag_hexpart_eq_md5": false,
+    "file_md5_eq_cmr_md5": null
+   },
+   "shape": [
+    2030,
+    1354
+   ],
+   "firemask_counts": {
+    "3": 1278728,
+    "4": 1352920,
+    "5": 116965,
+    "7": 1,
+    "8": 6
+   },
+   "tests": {
+    "FIREPIXELS_eq_count789": {
+     "stored_infile": 7,
+     "cmr": null,
+     "count789": 7,
+     "count89": 6,
+     "count9": 0,
+     "fp_line_len": 7,
+     "infile_FirePix_attr": 7,
+     "pass_exact": true
+    },
+    "NOTPRODUCEDCLOUD_class4_over_grid": {
+     "candidate": {
+      "stored": 49,
+      "exact_pct": "6764600/137431=49.221791",
+      "floor": 49,
+      "floor_pass": true
+     },
+     "class4_count": 1352920
+    },
+    "NOTPRODUCEDOTHER_candidates": {
+     "classes012": {
+      "num": 0,
+      "exact_pct": "0/1=0.000000",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "classes0126": {
+      "num": 0,
+      "exact_pct": "0/1=0.000000",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     },
+     "archive_UnknownWaterPix_over_grid": {
+      "num": 4735,
+      "exact_pct": "23675/137431=0.172268",
+      "floor": 0,
+      "stored": 0,
+      "floor_pass": true
+     }
+    },
+    "GOOD_OTHER_stored": {
+     "GOOD": 100,
+     "OTHER": 0,
+     "note": "all sampled granules 100/0; no OTHER>0 case; split definition undecidable from sample",
+     "produced_excl_cloud_missing": 1395700,
+     "class6_count": 0
+    },
+    "CMR_eq_infile": {
+     "FIREPIXELS": null,
+     "QA_CLOUD": null
+    }
+   }
+  },
+  {
+   "file": "MYD35_L2.A2002185.0015.061.2017362180634.hdf",
+   "short_name": "MYD35_L2",
+   "role": "2002 night smallest degenerate",
+   "url": "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MYD35_L2/MYD35_L2.A2002185.0015.061.2017362180634.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"145d8c661207ec71ed9a230dad90e730\"",
+   "size_bytes": 1729880,
+   "sha256": "ad635138505d5429b793b46aa21bd5f7668a2faf10fa864acd1e4429e99b92e6",
+   "md5": "145d8c661207ec71ed9a230dad90e730",
+   "cmr_md5": "145d8c661207ec71ed9a230dad90e730",
+   "cmr_attrs": {
+    "ClearPct250m": "0",
+    "CloudCoverPct250m": "0",
+    "SuccessfulRetrievalPct": "100"
+   },
+   "infile_additional_attrs": {
+    "SuccessfulRetrievalPct": "100.00",
+    "VeryHighConfidentClearPct": "68.72",
+    "HighConfidentClearPct": "6.37",
+    "UncertainConfidentClearPct": "4.27",
+    "LowConfidentClearPct": "20.64",
+    "CloudCoverPct250m": "0.00",
+    "ClearPct250m": "0.00",
+    "DayProcessedPct": "0.00",
+    "NightProcessedPct": "100.00",
+    "SunglintProcessedPct": "0.00",
+    "Snow_IceSurfaceProcessedPct": "0.00",
+    "LandProcessedPct": "75.39",
+    "WaterProcessedPct": "24.61",
+    "ThinCirrusSolarFoundPct": "0.00",
+    "ThinCirrusIR_FoundPct": "0.08",
+    "NonCloudObstructionFoundPct": "0.15",
+    "MaxSolarZenithAngle": "173.27",
+    "MinSolarZenithAngle": "146.20",
+    "identifier_product_doi": "10.5067/MODIS/MYD35_L2.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "provenance": {
+    "etag_form": "single_32hex",
+    "etag_hex_part": "145d8c661207ec71ed9a230dad90e730",
+    "etag_hexpart_eq_md5": true,
+    "file_md5_eq_cmr_md5": true
+   },
+   "shape_lines_cols": [
+    2030,
+    1354
+   ],
+   "N1_grid": 2748620,
+   "det_count": 2748620,
+   "detday_count": 0,
+   "tests": {
+    "SuccessfulRetrievalPct_det_over_grid": {
+     "num": 2748620,
+     "den": 2748620,
+     "exact_pct": "100/1=100.000000",
+     "stored": "100",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "DayProcessedPct_detday_over_det": {
+     "num": 0,
+     "den": 2748620,
+     "exact_pct": "0/1=0.000000",
+     "stored": "0",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "NightProcessedPct": {
+     "num": 2748620,
+     "den": 2748620,
+     "exact_pct": "100/1=100.000000",
+     "stored": "100",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "ClearPct250m_candidates": {
+     "qual_ge2_detparents_over_det_sub": {
+      "num": 33020064,
+      "den": 43977920,
+      "exact_pct": "1474110/19633=75.083278",
+      "stored": "0",
+      "residual_pp": 75.08327815412825,
+      "within_0.005pp": false
+     },
+     "subbit1_over_det_sub": {
+      "num": 0,
+      "den": 43977920,
+      "exact_pct": "0/1=0.000000",
+      "stored": "0",
+      "residual_pp": 0.0,
+      "within_0.005pp": true
+     },
+     "subbit0_over_det_sub": {
+      "num": 43977920,
+      "den": 43977920,
+      "exact_pct": "100/1=100.000000",
+      "stored": "0",
+      "residual_pp": 100.0,
+      "within_0.005pp": false
+     },
+     "qual_ge2_and_subbit1_over_det_sub": {
+      "num": 0,
+      "den": 43977920,
+      "exact_pct": "0/1=0.000000",
+      "stored": "0",
+      "residual_pp": 0.0,
+      "within_0.005pp": true
+     },
+     "qual_ge2_over_all_sub": {
+      "num": 33020064,
+      "den": 43977920,
+      "exact_pct": "1474110/19633=75.083278",
+      "stored": "0",
+      "residual_pp": 75.08327815412825,
+      "within_0.005pp": false
+     },
+     "qual_ge2_detdayparents_over_detday_sub": {
+      "num": 0,
+      "den": 0,
+      "exact_pct": null,
+      "stored": "0",
+      "residual_pp": null,
+      "within_0.005pp": false
+     }
+    },
+    "CloudCoverPct250m_candidate_qual_le1_over_det_sub": {
+     "num": 10957856,
+     "den": 43977920,
+     "exact_pct": "489190/19633=24.916722",
+     "stored": "0",
+     "residual_pp": 24.916721845871745,
+     "within_0.005pp": false
+    },
+    "splits_VH_H_U_L": {
+     "VeryHighConfidentClearPct": "68.72",
+     "HighConfidentClearPct": "6.37",
+     "UncertainConfidentClearPct": "4.27",
+     "LowConfidentClearPct": "20.64"
+    },
+    "splits_sum": "100",
+    "qual_hist_among_det_pct": {
+     "0": "2836835/137431=20.641886",
+     "1": "587495/137431=4.274836",
+     "2": "875040/137431=6.367122",
+     "3": "9443730/137431=68.716156"
+    },
+    "Clear_plus_Cloud_stored": "0",
+    "solar_zenith_min_deg_scaled01": 146.42,
+    "CMR_eq_infile": {
+     "ClearPct250m": true,
+     "CloudCoverPct250m": true,
+     "SuccessfulRetrievalPct": true
+    }
+   }
+  },
+  {
+   "file": "MYD35_L2.A2002185.0855.061.2017362181044.hdf",
+   "short_name": "MYD35_L2",
+   "role": "2002 normal day Succ100",
+   "url": "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MYD35_L2/MYD35_L2.A2002185.0855.061.2017362181044.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"c9b674107bb4143d3cef99d8ea1ad533\"",
+   "size_bytes": 2444921,
+   "sha256": "b9048e45588c58ec27e538b44d145993562f23d49f50499c4c5b1584a4217be6",
+   "md5": "c9b674107bb4143d3cef99d8ea1ad533",
+   "cmr_md5": "c9b674107bb4143d3cef99d8ea1ad533",
+   "cmr_attrs": {
+    "ClearPct250m": "32.25",
+    "CloudCoverPct250m": "67.75",
+    "SuccessfulRetrievalPct": "100"
+   },
+   "infile_additional_attrs": {
+    "SuccessfulRetrievalPct": "100.00",
+    "VeryHighConfidentClearPct": "30.96",
+    "HighConfidentClearPct": "1.28",
+    "UncertainConfidentClearPct": "9.30",
+    "LowConfidentClearPct": "58.45",
+    "CloudCoverPct250m": "67.75",
+    "ClearPct250m": "32.25",
+    "DayProcessedPct": "0.00",
+    "NightProcessedPct": "100.00",
+    "SunglintProcessedPct": "0.00",
+    "Snow_IceSurfaceProcessedPct": "91.47",
+    "LandProcessedPct": "57.42",
+    "WaterProcessedPct": "42.58",
+    "ThinCirrusSolarFoundPct": "0.00",
+    "ThinCirrusIR_FoundPct": "0.39",
+    "NonCloudObstructionFoundPct": "0.00",
+    "MaxSolarZenithAngle": "109.10",
+    "MinSolarZenithAngle": "85.60",
+    "identifier_product_doi": "10.5067/MODIS/MYD35_L2.061",
+    "identifier_product_doi_authority": "http://dx.doi.org"
+   },
+   "provenance": {
+    "etag_form": "single_32hex",
+    "etag_hex_part": "c9b674107bb4143d3cef99d8ea1ad533",
+    "etag_hexpart_eq_md5": true,
+    "file_md5_eq_cmr_md5": true
+   },
+   "shape_lines_cols": [
+    2030,
+    1354
+   ],
+   "N1_grid": 2748620,
+   "det_count": 2748620,
+   "detday_count": 0,
+   "tests": {
+    "SuccessfulRetrievalPct_det_over_grid": {
+     "num": 2748620,
+     "den": 2748620,
+     "exact_pct": "100/1=100.000000",
+     "stored": "100",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "DayProcessedPct_detday_over_det": {
+     "num": 0,
+     "den": 2748620,
+     "exact_pct": "0/1=0.000000",
+     "stored": "0",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "NightProcessedPct": {
+     "num": 2748620,
+     "den": 2748620,
+     "exact_pct": "100/1=100.000000",
+     "stored": "100",
+     "residual_pp": 0.0,
+     "within_0.005pp": true
+    },
+    "ClearPct250m_candidates": {
+     "qual_ge2_detparents_over_det_sub": {
+      "num": 14179616,
+      "den": 43977920,
+      "exact_pct": "4431130/137431=32.242580",
+      "stored": "129/4",
+      "residual_pp": -0.007420087171016728,
+      "within_0.005pp": false
+     },
+     "subbit1_over_det_sub": {
+      "num": 0,
+      "den": 43977920,
+      "exact_pct": "0/1=0.000000",
+      "stored": "129/4",
+      "residual_pp": -32.25,
+      "within_0.005pp": false
+     },
+     "subbit0_over_det_sub": {
+      "num": 43977920,
+      "den": 43977920,
+      "exact_pct": "100/1=100.000000",
+      "stored": "129/4",
+      "residual_pp": 67.75,
+      "within_0.005pp": false
+     },
+     "qual_ge2_and_subbit1_over_det_sub": {
+      "num": 0,
+      "den": 43977920,
+      "exact_pct": "0/1=0.000000",
+      "stored": "129/4",
+      "residual_pp": -32.25,
+      "within_0.005pp": false
+     },
+     "qual_ge2_over_all_sub": {
+      "num": 14179616,
+      "den": 43977920,
+      "exact_pct": "4431130/137431=32.242580",
+      "stored": "129/4",
+      "residual_pp": -0.007420087171016728,
+      "within_0.005pp": false
+     },
+     "qual_ge2_detdayparents_over_detday_sub": {
+      "num": 0,
+      "den": 0,
+      "exact_pct": null,
+      "stored": "129/4",
+      "residual_pp": null,
+      "within_0.005pp": false
+     }
+    },
+    "CloudCoverPct250m_candidate_qual_le1_over_det_sub": {
+     "num": 29798304,
+     "den": 43977920,
+     "exact_pct": "9311970/137431=67.757420",
+     "stored": "271/4",
+     "residual_pp": 0.007420087171016728,
+     "within_0.005pp": false
+    },
+    "splits_VH_H_U_L": {
+     "VeryHighConfidentClearPct": "30.96",
+     "HighConfidentClearPct": "1.28",
+     "UncertainConfidentClearPct": "9.30",
+     "LowConfidentClearPct": "58.45"
+    },
+    "splits_sum": "9999/100",
+    "qual_hist_among_det_pct": {
+     "0": "1147605/19633=58.452860",
+     "1": "1278735/137431=9.304560",
+     "2": "175870/137431=1.279697",
+     "3": "4255260/137431=30.962883"
+    },
+    "Clear_plus_Cloud_stored": "100",
+    "solar_zenith_min_deg_scaled01": 85.71,
+    "CMR_eq_infile": {
+     "ClearPct250m": true,
+     "CloudCoverPct250m": true,
+     "SuccessfulRetrievalPct": true
+    }
+   }
+  },
+  {
+   "file": "MYD35_L2.A2026001.1530.061.2026002153928.hdf",
+   "short_name": "MYD35_L2",
+   "role": "2026 strong anomaly Succ14.17",
+   "url": "https://data.laadsdaac.earthdatacloud.nasa.gov/prod-lads/MYD35_L2/MYD35_L2.A2026001.1530.061.2026002153928.hdf",
+   "http_status": 200,
+   "etag_verbatim": "\"b6e3d29551d72a06201e0b52f136c5e1\"",
+   "size_bytes": 1847791,
+   "sha256": "b14eb21cb1f7293c9cf8daca4be5303f5940f96b9be0ac394a05158a3e1e1077",
+   "md5": "b6e3d29551d72a06201e0b52f136c5e1",
+   "cmr_md5": "b6e3d29551d72a06201e0b52f136c5e1",
+   "cmr_attrs": {
+    "ClearPct250m": "59.96",
+    "CloudCoverPct250m": "40.04",
+    "SuccessfulRetrievalPct": "14.17"
+   },
+   "infile_additional_attrs": {
+    "SuccessfulRetrievalPct": "14.17",
+    "VeryHighConfidentClearPct": "59.82",
+    "HighConfidentClearPct": "0.13",
+    "UncertainConfidentClearPct": "0.43",
+    "LowConfidentClearPct": "39.61",
+    "CloudCoverPct250m": "40.04",
+    "ClearPct250m": "59.96",
+    "DayProcessedPct": "99.83",
+    "NightProcessedPct": "0.17",
+    "SunglintProcessedPct": "0.00",
+    "Snow_IceSurfaceProcessedPct": "13.92",
+    "LandProcessedPct": "16.12",
+    "WaterProcessedPct": "83.88",
+    "ThinCirrusSolarFoundPct": "0.03",
+    "ThinCirrusIR_FoundPct": "3.09",
+    "NonCloudObstructionFoundPct": "0.00",
+    "MaxSolarZenithAngle": "88.02",
+    "MinSolarZenithAngle": "60.39",
+    "identifier_product_doi": "10.5067/MODIS/MYD35_L2.061",
+    "identifier_product_doi_authority": "https://doi.org"
+   },
+   "provenance": {
+    "etag_form": "single_32hex",
+    "etag_hex_part": "b6e3d29551d72a06201e0b52f136c5e1",
+    "etag_hexpart_eq_md5": true,
+    "file_md5_eq_cmr_md5": true
+   },
+   "shape_lines_cols": [
+    1960,
+    1354
+   ],
+   "N1_grid": 2653840,
+   "det_count": 376050,
+   "detday_count": 374362,
+   "tests": {
+    "SuccessfulRetrievalPct_det_over_grid": {
+     "num": 376050,
+     "den": 2653840,
+     "exact_pct": "940125/66346=14.170033",
+     "stored": "1417/100",
+     "residual_pp": 3.2858047207065984e-05,
+     "within_0.005pp": true
+    },
+    "DayProcessedPct_detday_over_det": {
+     "num": 374362,
+     "den": 376050,
+     "exact_pct": "748724/7521=99.551124",
+     "stored": "9983/100",
+     "residual_pp": -0.27887647919159686,
+     "within_0.005pp": false
+    },
+    "NightProcessedPct": {
+     "num": 1688,
+     "den": 376050,
+     "exact_pct": "3376/7521=0.448876",
+     "stored": "17/100",
+     "residual_pp": 0.27887647919159686,
+     "within_0.005pp": false
+    },
+    "ClearPct250m_candidates": {
+     "qual_ge2_detparents_over_det_sub": {
+      "num": 5406080,
+      "den": 6016800,
+      "exact_pct": "675760/7521=89.849754",
+      "stored": "1499/25",
+      "residual_pp": 29.889754022071532,
+      "within_0.005pp": false
+     },
+     "subbit1_over_det_sub": {
+      "num": 1030024,
+      "den": 6016800,
+      "exact_pct": "128753/7521=17.119133",
+      "stored": "1499/25",
+      "residual_pp": -42.84086690599654,
+      "within_0.005pp": false
+     },
+     "subbit0_over_det_sub": {
+      "num": 4986776,
+      "den": 6016800,
+      "exact_pct": "623347/7521=82.880867",
+      "stored": "1499/25",
+      "residual_pp": 22.920866905996544,
+      "within_0.005pp": false
+     },
+     "qual_ge2_and_subbit1_over_det_sub": {
+      "num": 988352,
+      "den": 6016800,
+      "exact_pct": "123544/7521=16.426539",
+      "stored": "1499/25",
+      "residual_pp": -43.53346097593405,
+      "within_0.005pp": false
+     },
+     "qual_ge2_over_all_sub": {
+      "num": 5406080,
+      "den": 42461440,
+      "exact_pct": "422350/33173=12.731740",
+      "stored": "1499/25",
+      "residual_pp": -47.22826033219787,
+      "within_0.005pp": false
+     },
+     "qual_ge2_detdayparents_over_detday_sub": {
+      "num": 5406080,
+      "den": 5989792,
+      "exact_pct": "16894000/187181=90.254887",
+      "stored": "1499/25",
+      "residual_pp": 30.29488698105043,
+      "within_0.005pp": false
+     }
+    },
+    "CloudCoverPct250m_candidate_qual_le1_over_det_sub": {
+     "num": 610720,
+     "den": 6016800,
+     "exact_pct": "76340/7521=10.150246",
+     "stored": "1001/25",
+     "residual_pp": -29.889754022071532,
+     "within_0.005pp": false
+    },
+    "splits_VH_H_U_L": {
+     "VeryHighConfidentClearPct": "59.82",
+     "HighConfidentClearPct": "0.13",
+     "UncertainConfidentClearPct": "0.43",
+     "LowConfidentClearPct": "39.61"
+    },
+    "splits_sum": "9999/100",
+    "qual_hist_among_det_pct": {
+     "0": "19152/2507=7.639410",
+     "1": "18884/7521=2.510836",
+     "2": "1934/2507=0.771440",
+     "3": "669958/7521=89.078314"
+    },
+    "Clear_plus_Cloud_stored": "100",
+    "solar_zenith_min_deg_scaled01": 60.61,
+    "CMR_eq_infile": {
+     "ClearPct250m": true,
+     "CloudCoverPct250m": true,
+     "SuccessfulRetrievalPct": true
+    }
+   }
+  }
+ ]
+}

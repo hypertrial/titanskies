@@ -1,0 +1,160 @@
+
+== MOD35_L2.A2000061.0940.061.2017202185912.hdf
+ stored Day/Night/Sunglint/Snow/Land/Water: ['100.00', '0.00', '31.82', '0.00', '80.82', '19.18']
+  denom det n=2139320: day=100.0000 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=0.0000 pathdist: {0: 0.0, 1: 0.4379, 2: 99.1365, 3: 0.4256}
+  denom all n=2653840: day=80.6122 glintYes(bit4=0)=19.3878 snowYes(bit5=0)=19.3878 pathdist: {0: 19.3878, 1: 0.353, 2: 79.9162, 3: 0.3431}
+  SZA err boolean index did not match indexed array along axis 0; size of axis is 392 but size of corresponding boolean axis is 1960
+  cross-tab det subpixels (qual, bit1?, daybit) -> count:
+    (0, 0, 1) 972979
+    (0, 1, 1) 20957
+    (1, 0, 1) 428733
+    (1, 1, 1) 25987
+    (2, 0, 1) 27165
+    (2, 1, 1) 11018099
+    (3, 0, 1) 220831
+    (3, 1, 1) 21514369
+  stored Clear/Cloud: 95.72 4.28 dens {'det_sub': 34229120, 'detday_sub': 34229120, 'all_sub': 42461440, 'day_sub': 34229120}
+  exact(+-0.005) clear subsets found (cap): 0
+   rule qual>=2&det / det_sub: 95.7678 (stored 95.72)
+   rule qual>=2&det / detday_sub: 95.7678 (stored 95.72)
+   rule qual>=2&det / all_sub: 77.2005 (stored 95.72)
+   rule qual>=2&det / day_sub: 95.7678 (stored 95.72)
+
+== MOD35_L2.A2026001.0115.061.2026001131314.hdf
+ stored Day/Night/Sunglint/Snow/Land/Water: ['0.00', '100.00', '0.00', '99.87', '10.27', '89.73']
+  denom det n=2748620: day=0.0000 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=99.8694 pathdist: {0: 89.7303, 1: 3.0426, 2: 0.0, 3: 7.2271}
+  denom all n=2748620: day=0.0000 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=99.8694 pathdist: {0: 89.7303, 1: 3.0426, 2: 0.0, 3: 7.2271}
+  SZA err boolean index did not match indexed array along axis 0; size of axis is 406 but size of corresponding boolean axis is 2030
+  cross-tab det subpixels (qual, bit1?, daybit) -> count:
+    (0, 0, 0) 14761408
+    (0, 1, 0) 0
+    (1, 0, 0) 6452368
+    (1, 1, 0) 0
+    (2, 0, 0) 1479344
+    (2, 1, 0) 0
+    (3, 0, 0) 21284800
+    (3, 1, 0) 0
+  stored Clear/Cloud: 0.00 0.00 dens {'det_sub': 43977920, 'detday_sub': 0, 'all_sub': 43977920, 'day_sub': 0}
+  exact(+-0.005) clear subsets found (cap): 22
+     ('det_sub', (), 0)
+     ('all_sub', (), 0)
+     ('det_sub', ((0, 1, 0),), 0)
+     ('all_sub', ((0, 1, 0),), 0)
+     ('det_sub', ((1, 1, 0),), 0)
+     ('all_sub', ((1, 1, 0),), 0)
+     ('det_sub', ((2, 1, 0),), 0)
+     ('all_sub', ((2, 1, 0),), 0)
+     ('det_sub', ((3, 1, 0),), 0)
+     ('all_sub', ((3, 1, 0),), 0)
+   rule qual>=2&det / det_sub: 51.7627 (stored 0.0)
+   rule qual>=2&det / all_sub: 51.7627 (stored 0.0)
+
+== MOD35_L2.A2026001.0120.061.2026001131338.hdf
+ stored Day/Night/Sunglint/Snow/Land/Water: ['1.11', '98.89', '0.00', '99.57', '56.70', '43.30']
+  denom det n=2748620: day=1.1137 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=99.5717 pathdist: {0: 43.2965, 1: 13.7751, 2: 3.2691, 3: 39.6594}
+  denom all n=2748620: day=1.1137 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=99.5717 pathdist: {0: 43.2965, 1: 13.7751, 2: 3.2691, 3: 39.6594}
+  SZA err boolean index did not match indexed array along axis 0; size of axis is 406 but size of corresponding boolean axis is 2030
+  cross-tab det subpixels (qual, bit1?, daybit) -> count:
+    (0, 0, 0) 9364370
+    (0, 0, 1) 165256
+    (0, 1, 0) 30
+    (0, 1, 1) 9544
+    (1, 0, 0) 7710725
+    (1, 0, 1) 53540
+    (1, 1, 0) 43
+    (1, 1, 1) 4700
+    (2, 0, 0) 1781320
+    (2, 0, 1) 2405
+    (2, 1, 0) 8
+    (2, 1, 1) 4715
+    (3, 0, 0) 24631407
+    (3, 0, 1) 182703
+    (3, 1, 0) 241
+    (3, 1, 1) 66913
+  stored Clear/Cloud: 60.64 39.36 dens {'det_sub': 43977920, 'detday_sub': 489776, 'all_sub': 43977920, 'day_sub': 489776}
+  exact(+-0.005) clear subsets found (cap): 24
+     ('det_sub', ((1, 1, 1), (2, 0, 0), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667043)
+     ('all_sub', ((1, 1, 1), (2, 0, 0), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667043)
+     ('det_sub', ((2, 0, 0), (2, 1, 1), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667058)
+     ('all_sub', ((2, 0, 0), (2, 1, 1), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667058)
+     ('det_sub', ((0, 1, 0), (1, 1, 1), (2, 0, 0), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667073)
+     ('all_sub', ((0, 1, 0), (1, 1, 1), (2, 0, 0), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667073)
+     ('det_sub', ((0, 1, 0), (2, 0, 0), (2, 1, 1), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667088)
+     ('all_sub', ((0, 1, 0), (2, 0, 0), (2, 1, 1), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667088)
+     ('det_sub', ((1, 1, 0), (1, 1, 1), (2, 0, 0), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667086)
+     ('all_sub', ((1, 1, 0), (1, 1, 1), (2, 0, 0), (3, 0, 0), (3, 0, 1), (3, 1, 1)), 26667086)
+   rule qual>=2&det / det_sub: 60.6434 (stored 60.64)
+   rule qual>=2&det / detday_sub: 5445.2876 (stored 60.64)
+   rule qual>=2&det / all_sub: 60.6434 (stored 60.64)
+   rule qual>=2&det / day_sub: 5445.2876 (stored 60.64)
+
+== MYD35_L2.A2002185.0015.061.2017362180634.hdf
+ stored Day/Night/Sunglint/Snow/Land/Water: ['0.00', '100.00', '0.00', '0.00', '75.39', '24.61']
+  denom det n=2748620: day=0.0000 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=0.0000 pathdist: {0: 24.6118, 1: 1.191, 2: 21.4878, 3: 52.7094}
+  denom all n=2748620: day=0.0000 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=0.0000 pathdist: {0: 24.6118, 1: 1.191, 2: 21.4878, 3: 52.7094}
+  SZA err boolean index did not match indexed array along axis 0; size of axis is 406 but size of corresponding boolean axis is 2030
+  cross-tab det subpixels (qual, bit1?, daybit) -> count:
+    (0, 0, 0) 9077872
+    (0, 1, 0) 0
+    (1, 0, 0) 1879984
+    (1, 1, 0) 0
+    (2, 0, 0) 2800128
+    (2, 1, 0) 0
+    (3, 0, 0) 30219936
+    (3, 1, 0) 0
+  stored Clear/Cloud: 0.00 0.00 dens {'det_sub': 43977920, 'detday_sub': 0, 'all_sub': 43977920, 'day_sub': 0}
+  exact(+-0.005) clear subsets found (cap): 22
+     ('det_sub', (), 0)
+     ('all_sub', (), 0)
+     ('det_sub', ((0, 1, 0),), 0)
+     ('all_sub', ((0, 1, 0),), 0)
+     ('det_sub', ((1, 1, 0),), 0)
+     ('all_sub', ((1, 1, 0),), 0)
+     ('det_sub', ((2, 1, 0),), 0)
+     ('all_sub', ((2, 1, 0),), 0)
+     ('det_sub', ((3, 1, 0),), 0)
+     ('all_sub', ((3, 1, 0),), 0)
+   rule qual>=2&det / det_sub: 75.0833 (stored 0.0)
+   rule qual>=2&det / all_sub: 75.0833 (stored 0.0)
+
+== MYD35_L2.A2002185.0855.061.2017362181044.hdf
+ stored Day/Night/Sunglint/Snow/Land/Water: ['0.00', '100.00', '0.00', '91.47', '57.42', '42.58']
+  denom det n=2748620: day=0.0000 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=91.4690 pathdist: {0: 42.583, 1: 0.6373, 2: 39.5577, 3: 17.222}
+  denom all n=2748620: day=0.0000 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=91.4690 pathdist: {0: 42.583, 1: 0.6373, 2: 39.5577, 3: 17.222}
+  SZA err boolean index did not match indexed array along axis 0; size of axis is 406 but size of corresponding boolean axis is 2030
+  cross-tab det subpixels (qual, bit1?, daybit) -> count:
+    (0, 0, 0) 25706352
+    (0, 1, 0) 0
+    (1, 0, 0) 4091952
+    (1, 1, 0) 0
+    (2, 0, 0) 562784
+    (2, 1, 0) 0
+    (3, 0, 0) 13616832
+    (3, 1, 0) 0
+  stored Clear/Cloud: 32.25 67.75 dens {'det_sub': 43977920, 'detday_sub': 0, 'all_sub': 43977920, 'day_sub': 0}
+  exact(+-0.005) clear subsets found (cap): 0
+   rule qual>=2&det / det_sub: 32.2426 (stored 32.25)
+   rule qual>=2&det / all_sub: 32.2426 (stored 32.25)
+
+== MYD35_L2.A2026001.1530.061.2026002153928.hdf
+ stored Day/Night/Sunglint/Snow/Land/Water: ['99.83', '0.17', '0.00', '13.92', '16.12', '83.88']
+  denom det n=376050: day=99.5511 glintYes(bit4=0)=0.0000 snowYes(bit5=0)=97.4687 pathdist: {0: 2.6768, 1: 15.7389, 2: 81.5844, 3: 0.0}
+  denom all n=2653840: day=14.1064 glintYes(bit4=0)=85.7192 snowYes(bit5=0)=99.6413 pathdist: {0: 86.0985, 1: 2.2521, 2: 11.6495, 3: 0.0}
+  SZA err boolean index did not match indexed array along axis 0; size of axis is 392 but size of corresponding boolean axis is 1960
+  cross-tab det subpixels (qual, bit1?, daybit) -> count:
+    (0, 0, 0) 26944
+    (0, 0, 1) 407104
+    (0, 1, 0) 64
+    (0, 1, 1) 25536
+    (1, 0, 1) 135000
+    (1, 1, 1) 16072
+    (2, 0, 1) 2204
+    (2, 1, 1) 44212
+    (3, 0, 1) 4415524
+    (3, 1, 1) 944140
+  stored Clear/Cloud: 59.96 40.04 dens {'det_sub': 6016800, 'detday_sub': 5989792, 'all_sub': 42461440, 'day_sub': 5989792}
+  exact(+-0.005) clear subsets found (cap): 0
+   rule qual>=2&det / det_sub: 89.8498 (stored 59.96)
+   rule qual>=2&det / detday_sub: 90.2549 (stored 59.96)
+   rule qual>=2&det / all_sub: 12.7317 (stored 59.96)
+   rule qual>=2&det / day_sub: 90.2549 (stored 59.96)

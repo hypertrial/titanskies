@@ -1,0 +1,28 @@
+{
+  "product": "P2_S3B_2026recent",
+  "files": [
+    {
+      "file": "FRP_an.nc",
+      "http_status": 200,
+      "expected_from_nodes": 916410,
+      "downloaded_bytes": 916410,
+      "size_match": true,
+      "md5": "c6707ac34ffae669edac6ccf0f4cf9a7",
+      "blake2b256": "7790f6d801d9eaa006423e503f98dbd001ca40c922e224b24f673da8a41c621f",
+      "blake3": "1bf80d8862c72af6a07e4000c5d52ca0fe4e3bc27f22f1342e5d4e20fb32d1e4",
+      "md5_eq_odata_product": false
+    },
+    {
+      "file": "FRP_bn.nc",
+      "http_status": 200,
+      "expected_from_nodes": 107867,
+      "downloaded_bytes": 107867,
+      "size_match": true,
+      "md5": "4e45869ab49b0f521f434979c243ed16",
+      "blake2b256": "4a149e49b89392029b3993d75047405da98f6585b901f1563ec95cb43994c991",
+      "blake3": "28375e1444917e4c0394242d2e5e06e0ea755babf06e7974d9ec7eddf2fd65de",
+      "md5_eq_odata_product": false
+    }
+  ],
+  "bytes": 1024277
+}

@@ -1,0 +1,36 @@
+{
+  "host_download.dataspace.copernicus.eu": {
+    "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/$value",
+    "status": 401,
+    "content_range": null,
+    "preview": "{\"trace-id\":\"d0365f23a5a95bcbc1f09ca4bb78940e\",\"code\":\"DAT-ZIP-609\",\"message\":\"Token audience not allowed\"}"
+  },
+  "host_data.dataspace.copernicus.eu": {
+    "url": "https://data.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/$value",
+    "status": null,
+    "content_range": null,
+    "preview": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  "s3_FRP_in.nc": {
+    "path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3/FRP_in.nc",
+    "status": 206,
+    "content_range": null,
+    "content_length_hdr": null,
+    "etag_present": false,
+    "accept_ranges": null,
+    "bytes_read": 1024,
+    "prefix_hex": "894844460d0a1a0a0208080000000000",
+    "preview": ""
+  },
+  "s3_xfdumanifest.xml": {
+    "path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3/xfdumanifest.xml",
+    "status": 206,
+    "content_range": null,
+    "content_length_hdr": null,
+    "etag_present": false,
+    "accept_ranges": null,
+    "bytes_read": 1024,
+    "prefix_hex": "3c3f786d6c2076657273696f6e203d22",
+    "preview": ""
+  }
+}

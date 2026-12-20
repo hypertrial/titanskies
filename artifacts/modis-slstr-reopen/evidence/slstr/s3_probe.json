@@ -1,0 +1,85 @@
+{
+  "jwt_aud": null,
+  "jwt_iss": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE",
+  "jwt_scope": "email profile user-context",
+  "eodata_host_path_eodata": {
+    "host": "eodata.dataspace.copernicus.eu",
+    "path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+    "region": "default",
+    "status": 404,
+    "content_range": null,
+    "content_length": null,
+    "content_type": null,
+    "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>NoSuchKey</Code><Message>NoSuchKey</Message><Resource></Resource><RequestId></RequestId></Error>"
+  },
+  "eodata_host_path_eodata_useast": {
+    "host": "eodata.dataspace.copernicus.eu",
+    "path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+    "region": "us-east-1",
+    "status": 404,
+    "content_range": null,
+    "content_length": null,
+    "content_type": null,
+    "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>NoSuchKey</Code><Message>NoSuchKey</Message><Resource></Resource><RequestId></RequestId></Error>"
+  },
+  "eodata_host_path_nobucket": {
+    "host": "eodata.dataspace.copernicus.eu",
+    "path": "/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+    "region": "default",
+    "status": 404,
+    "content_range": null,
+    "content_length": null,
+    "content_type": null,
+    "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>Sentinel-3</BucketName><RequestId>515c1655-3c8c-9a03-98ac-ae542b7a9e1b</RequestId></Error>"
+  },
+  "eodata_host_path_nobucket_useast": {
+    "host": "eodata.dataspace.copernicus.eu",
+    "path": "/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+    "region": "us-east-1",
+    "status": 404,
+    "content_range": null,
+    "content_length": null,
+    "content_type": null,
+    "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>Sentinel-3</BucketName><RequestId>e23be789-9c01-969f-b8ea-04da505d9d7e</RequestId></Error>"
+  },
+  "s3dataspace_path_eodata": {
+    "host": "s3.dataspace.copernicus.eu",
+    "path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+    "region": "default",
+    "status": 404,
+    "content_range": null,
+    "content_length": null,
+    "content_type": null,
+    "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>NoSuchKey</Code><Message>NoSuchKey</Message><Resource></Resource><RequestId></RequestId></Error>"
+  },
+  "eodata_virt": {
+    "host": "eodata.eodata.dataspace.copernicus.eu",
+    "path": "/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+    "region": "default",
+    "status": null,
+    "content_range": null,
+    "content_length": null,
+    "content_type": null,
+    "preview": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  },
+  "eodata_host_path_eodata_eu": {
+    "host": "eodata.dataspace.copernicus.eu",
+    "path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+    "region": "eu-west-1",
+    "status": 404,
+    "content_range": null,
+    "content_length": null,
+    "content_type": null,
+    "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>NoSuchKey</Code><Message>NoSuchKey</Message><Resource></Resource><RequestId></RequestId></Error>"
+  },
+  "eodata_host_path_eodata_e2": {
+    "host": "eodata.dataspace.copernicus.eu",
+    "path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+    "region": "eu-central-1",
+    "status": 404,
+    "content_range": null,
+    "content_length": null,
+    "content_type": null,
+    "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error><Code>NoSuchKey</Code><Message>NoSuchKey</Message><Resource></Resource><RequestId></RequestId></Error>"
+  }
+}

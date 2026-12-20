@@ -1,0 +1,229 @@
+{
+  "cases": [
+    {
+      "product": "P1_S3A_2020old",
+      "file": "FRP_in.nc",
+      "manifest_key": "nbFire",
+      "nbFire": 0,
+      "fires_dim_len": 0,
+      "alarm_bit_value": 32768,
+      "alarm_bit_meaning": "high_confidence_fire",
+      "flags_grid_shape": [
+        1200,
+        1500
+      ],
+      "flags_all_ffffffff_fill": false,
+      "count_alarm_bit": 0,
+      "n_perfire_positions": 0,
+      "exact_nbFire_eq_firesdim": true,
+      "exact_nbFire_eq_count_alarm": true,
+      "exact_firesdim_eq_count_alarm": true,
+      "set_perfire_minus_alarm": 0,
+      "set_alarm_minus_perfire": 0,
+      "set_symmetric_difference": 0,
+      "frp_vars_summary": {
+        "FRP_MWIR": {
+          "shape": [
+            0
+          ],
+          "finite": 0,
+          "sentinel_minus1": 0,
+          "positive": 0,
+          "sum_fsum_float64": 0.0
+        },
+        "FRP_SWIR": {
+          "shape": [
+            0
+          ],
+          "finite": 0,
+          "sentinel_minus1": 0,
+          "positive": 0,
+          "sum_fsum_float64": 0.0
+        },
+        "FRP_uncertainty_MWIR": {
+          "shape": [
+            0
+          ],
+          "finite": 0,
+          "sentinel_minus1": 0,
+          "positive": 0,
+          "sum_fsum_float64": 0.0
+        },
+        "FRP_uncertainty_SWIR": {
+          "shape": [
+            0
+          ],
+          "finite": 0,
+          "sentinel_minus1": 0,
+          "positive": 0,
+          "sum_fsum_float64": 0.0
+        }
+      },
+      "manifest_md5_for_file": "328e92f46b4a5f8ecb9aa4a582751fb4",
+      "downloaded_md5": "328e92f46b4a5f8ecb9aa4a582751fb4",
+      "manifest_md5_match": true,
+      "classification_unique": []
+    },
+    {
+      "product": "P2_S3B_2026recent",
+      "file": "FRP_in.nc",
+      "manifest_key": "nbFire_in",
+      "nbFire": 0,
+      "fires_dim_len": 0,
+      "alarm_bit_value": 32768,
+      "alarm_bit_meaning": "fire_pixel",
+      "flags_grid_shape": [
+        794,
+        1500
+      ],
+      "flags_all_ffffffff_fill": false,
+      "count_alarm_bit": 0,
+      "n_perfire_positions": 0,
+      "exact_nbFire_eq_firesdim": true,
+      "exact_nbFire_eq_count_alarm": true,
+      "exact_firesdim_eq_count_alarm": true,
+      "set_perfire_minus_alarm": 0,
+      "set_alarm_minus_perfire": 0,
+      "set_symmetric_difference": 0,
+      "frp_vars_summary": {
+        "FRP_MWIR": {
+          "shape": [
+            0
+          ],
+          "finite": 0,
+          "sentinel_minus1": 0,
+          "positive": 0,
+          "sum_fsum_float64": 0.0
+        },
+        "FRP_uncertainty_MWIR": {
+          "shape": [
+            0
+          ],
+          "finite": 0,
+          "sentinel_minus1": 0,
+          "positive": 0,
+          "sum_fsum_float64": 0.0
+        }
+      },
+      "manifest_md5_for_file": "14d0853bdd45c21072a3da4b17cc51c4",
+      "downloaded_md5": "14d0853bdd45c21072a3da4b17cc51c4",
+      "manifest_md5_match": true,
+      "classification_unique": []
+    },
+    {
+      "product": "P2_S3B_2026recent",
+      "file": "FRP_an.nc",
+      "manifest_key": "nbFire_an",
+      "nbFire": 8,
+      "fires_dim_len": 8,
+      "alarm_bit_value": 128,
+      "alarm_bit_meaning": "fire_pixel",
+      "flags_grid_shape": [
+        1588,
+        3000
+      ],
+      "flags_all_ffffffff_fill": false,
+      "count_alarm_bit": 8,
+      "n_perfire_positions": 8,
+      "exact_nbFire_eq_firesdim": true,
+      "exact_nbFire_eq_count_alarm": true,
+      "exact_firesdim_eq_count_alarm": true,
+      "set_perfire_minus_alarm": 0,
+      "set_alarm_minus_perfire": 0,
+      "set_symmetric_difference": 0,
+      "frp_vars_summary": {
+        "FRP_MWIR": {
+          "shape": [
+            8
+          ],
+          "finite": 8,
+          "sentinel_minus1": 8,
+          "positive": 0,
+          "sum_fsum_float64": -8.0
+        },
+        "FRP_SWIR": {
+          "shape": [
+            8
+          ],
+          "finite": 8,
+          "sentinel_minus1": 0,
+          "positive": 8,
+          "sum_fsum_float64": 12.2596646429869
+        },
+        "FRP_uncertainty_SWIR": {
+          "shape": [
+            8
+          ],
+          "finite": 8,
+          "sentinel_minus1": 0,
+          "positive": 8,
+          "sum_fsum_float64": 2.42486076174589
+        }
+      },
+      "manifest_md5_for_file": "c6707ac34ffae669edac6ccf0f4cf9a7",
+      "downloaded_md5": "c6707ac34ffae669edac6ccf0f4cf9a7",
+      "manifest_md5_match": true,
+      "classification_unique": [
+        4
+      ]
+    },
+    {
+      "product": "P2_S3B_2026recent",
+      "file": "FRP_bn.nc",
+      "manifest_key": "nbFire_bn",
+      "nbFire": 0,
+      "fires_dim_len": 0,
+      "alarm_bit_value": 128,
+      "alarm_bit_meaning": "fire_pixel",
+      "flags_grid_shape": [
+        1588,
+        3000
+      ],
+      "flags_all_ffffffff_fill": true,
+      "count_alarm_bit": 0,
+      "n_perfire_positions": 0,
+      "exact_nbFire_eq_firesdim": true,
+      "exact_nbFire_eq_count_alarm": true,
+      "exact_firesdim_eq_count_alarm": true,
+      "set_perfire_minus_alarm": 0,
+      "set_alarm_minus_perfire": 0,
+      "set_symmetric_difference": 0,
+      "frp_vars_summary": {
+        "FRP_MWIR": {
+          "shape": [
+            0
+          ],
+          "finite": 0,
+          "sentinel_minus1": 0,
+          "positive": 0,
+          "sum_fsum_float64": 0.0
+        },
+        "FRP_SWIR": {
+          "shape": [
+            0
+          ],
+          "finite": 0,
+          "sentinel_minus1": 0,
+          "positive": 0,
+          "sum_fsum_float64": 0.0
+        },
+        "FRP_uncertainty_SWIR": {
+          "shape": [
+            0
+          ],
+          "finite": 0,
+          "sentinel_minus1": 0,
+          "positive": 0,
+          "sum_fsum_float64": 0.0
+        }
+      },
+      "manifest_md5_for_file": "4e45869ab49b0f521f434979c243ed16",
+      "downloaded_md5": "4e45869ab49b0f521f434979c243ed16",
+      "manifest_md5_match": true,
+      "classification_unique": []
+    }
+  ],
+  "branch": "A (count summary exists in xfdumanifest; exact-int holds under schema-driven alarm bit)",
+  "stored_frp_sum_in_frp_or_manifest": false,
+  "note": "FRP sum subclaim absent -> not decidable as stored-sum; computed sums reported in frp_vars_summary only."
+}

@@ -1,0 +1,127 @@
+{
+  "baseline": {
+    "mint_status": 200,
+    "token_present": true,
+    "expires_in": 1800,
+    "scope": "email profile user-context",
+    "mint_keys": [
+      "access_token",
+      "expires_in",
+      "not-before-policy",
+      "refresh_expires_in",
+      "scope",
+      "token_type"
+    ],
+    "extra_keys": [],
+    "dl_status": 401,
+    "content_range": null,
+    "accept_ranges": null,
+    "body_preview": "{\"trace-id\":\"f8acd306a824adb04e72f335644c85fb\",\"code\":\"DAT-ZIP-609\",\"message\":\"Token audience not allowed\"}"
+  },
+  "aud_download_host": {
+    "mint_status": 200,
+    "token_present": true,
+    "expires_in": 1800,
+    "scope": "email profile user-context",
+    "mint_keys": [
+      "access_token",
+      "expires_in",
+      "not-before-policy",
+      "refresh_expires_in",
+      "scope",
+      "token_type"
+    ],
+    "extra_keys": [
+      "audience"
+    ],
+    "dl_status": 401,
+    "content_range": null,
+    "accept_ranges": null,
+    "body_preview": "{\"trace-id\":\"a194406c1a081ecb38da31739444b1a8\",\"code\":\"DAT-ZIP-609\",\"message\":\"Token audience not allowed\"}"
+  },
+  "aud_download_odata": {
+    "mint_status": 200,
+    "token_present": true,
+    "expires_in": 1800,
+    "scope": "email profile user-context",
+    "mint_keys": [
+      "access_token",
+      "expires_in",
+      "not-before-policy",
+      "refresh_expires_in",
+      "scope",
+      "token_type"
+    ],
+    "extra_keys": [
+      "audience"
+    ],
+    "dl_status": 401,
+    "content_range": null,
+    "accept_ranges": null,
+    "body_preview": "{\"trace-id\":\"1a16dee978330d09c98f4d08f030f8d1\",\"code\":\"DAT-ZIP-609\",\"message\":\"Token audience not allowed\"}"
+  },
+  "aud_dataspace": {
+    "mint_status": 200,
+    "token_present": true,
+    "expires_in": 1800,
+    "scope": "email profile user-context",
+    "mint_keys": [
+      "access_token",
+      "expires_in",
+      "not-before-policy",
+      "refresh_expires_in",
+      "scope",
+      "token_type"
+    ],
+    "extra_keys": [
+      "audience"
+    ],
+    "dl_status": 401,
+    "content_range": null,
+    "accept_ranges": null,
+    "body_preview": "{\"trace-id\":\"7a2f278166010f2a6c05e99bf9309dd2\",\"code\":\"DAT-ZIP-609\",\"message\":\"Token audience not allowed\"}"
+  },
+  "aud_eodata": {
+    "mint_status": 200,
+    "token_present": true,
+    "expires_in": 1800,
+    "scope": "email profile user-context",
+    "mint_keys": [
+      "access_token",
+      "expires_in",
+      "not-before-policy",
+      "refresh_expires_in",
+      "scope",
+      "token_type"
+    ],
+    "extra_keys": [
+      "audience"
+    ],
+    "dl_status": 401,
+    "content_range": null,
+    "accept_ranges": null,
+    "body_preview": "{\"trace-id\":\"6ff29b8857a3cdb1db95de7133638fa7\",\"code\":\"DAT-ZIP-609\",\"message\":\"Token audience not allowed\"}"
+  },
+  "scope_openid": {
+    "mint_status": 200,
+    "token_present": true,
+    "expires_in": 1800,
+    "scope": "openid email profile user-context",
+    "mint_keys": [
+      "access_token",
+      "expires_in",
+      "id_token",
+      "not-before-policy",
+      "refresh_expires_in",
+      "scope",
+      "token_type"
+    ],
+    "extra_keys": [
+      "scope"
+    ],
+    "dl_status": 401,
+    "content_range": null,
+    "accept_ranges": null,
+    "body_preview": "{\"trace-id\":\"91430d93694e6f66dc378ca00cdc3161\",\"code\":\"DAT-ZIP-609\",\"message\":\"Token audience not allowed\"}"
+  }
+}

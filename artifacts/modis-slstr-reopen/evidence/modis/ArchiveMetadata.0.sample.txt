@@ -1,0 +1,110 @@
+
+GROUP                  = ARCHIVEDMETADATA
+  GROUPTYPE            = MASTERGROUP
+
+  GROUP                  = ALGORITHMPACKAGE
+
+    OBJECT                 = ALGORITHMPACKAGEACCEPTANCEDATE
+      NUM_VAL              = 1
+      VALUE                = "June 1997"
+    END_OBJECT             = ALGORITHMPACKAGEACCEPTANCEDATE
+
+    OBJECT                 = ALGORITHMPACKAGEMATURITYCODE
+      NUM_VAL              = 1
+      VALUE                = "at-launch"
+    END_OBJECT             = ALGORITHMPACKAGEMATURITYCODE
+
+    OBJECT                 = ALGORITHMPACKAGENAME
+      NUM_VAL              = 1
+      VALUE                = "ATBD-MOD-06"
+    END_OBJECT             = ALGORITHMPACKAGENAME
+
+    OBJECT                 = ALGORITHMPACKAGEVERSION
+      NUM_VAL              = 1
+      VALUE                = "6"
+    END_OBJECT             = ALGORITHMPACKAGEVERSION
+
+    OBJECT                 = LOCALINPUTGRANULEID
+      NUM_VAL              = 25
+      VALUE                = ("MOD03.A2000061.0940.061.2017171203500.hdf", "MOD021KM.A2000061.0940.061.2017171211814.hdf", "MOD02QKM.A2000061.0940.061.2017171211814.hdf", "goge1_2_img.v1", "ecosystem.img.v1", "thresholds.dat.terra.C6.v8", "gdas1.PGrbF00.000301.12z", "
+          gdas1.PGrbF00.000301.06z", "NDVI.FM.c004.v2.0.WS.00-04.049.hdf", "oisst.20000301", "eng.000301", "NISE_SSMIF13_20000301.HDFEOS", "destripe_config_terra.dat.v1r2")
+    END_OBJECT             = LOCALINPUTGRANULEID
+
+    OBJECT                 = INSTRUMENTNAME
+      NUM_VAL              = 1
+      VALUE                = "Moderate Resolution Imaging Spectroradiometer"
+    END_OBJECT             = INSTRUMENTNAME
+
+    OBJECT                 = LONGNAME
+      NUM_VAL              = 1
+      VALUE                = "MODIS/Terra Cloud Mask and Spectral Test Results 5-Min L2 Swath 250m and 1km"
+    END_OBJECT             = LONGNAME
+
+  END_GROUP              = ALGORITHMPACKAGE
+
+  GROUP                  = GPOLYGON
+
+    OBJECT                 = GPOLYGONCONTAINER
+      CLASS                = "1"
+
+      GROUP                  = GRING
+        CLASS                = "1"
+
+        OBJECT                 = EXCLUSIONGRINGFLAG
+          NUM_VAL              = 1
+          CLASS                = "1"
+          VALUE                = "N"
+        END_OBJECT             = EXCLUSIONGRINGFLAG
+
+      END_GROUP              = GRING
+
+      GROUP                  = GRINGPOINT
+        CLASS                = "1"
+
+        OBJECT                 = GRINGPOINTLONGITUDE
+          NUM_VAL              = 4
+          CLASS                = "1"
+          VALUE                = (8.49687700831727, 31.8952398783515, 26.8991310721304, 5.73118424027222)
+        END_OBJECT             = GRINGPOINTLONGITUDE
+
+        OBJECT                 = GRINGPOINTLATITUDE
+          NUM_VAL              = 4
+          CLASS                = "1"
+          VALUE                = (28.7108993144812, 25.2939219273801, 7.59039391457666, 10.5680303629861)
+        END_OBJECT             = GRINGPOINTLATITUDE
+
+        OBJECT                 = GRINGPOINTSEQUENCENO
+          NUM_VAL              = 4
+          CLASS                = "1"
+          VALUE                = (1, 2, 3, 4)
+        END_OBJECT             = GRINGPOINTSEQUENCENO
+
+      END_GROUP              = GRINGPOINT
+
+    END_OBJECT             = GPOLYGONCONTAINER
+
+  END_GROUP              = GPOLYGON
+
+  OBJECT                 = CLOUD_MASK_ALGORITHM_VERSION_NUMBER
+    NUM_VAL              = 1
+    VALUE                = "    6.00"
+  END_OBJECT             = CLOUD_MASK_ALGORITHM_VERSION_NUMBER
+
+  OBJECT                 = DESCRREVISION
+    NUM_VAL              = 1
+    VALUE                = "6.1"
+  END_OBJECT             = DESCRREVISION
+
+  OBJECT                 = PRODUCTIONHISTORY
+    NUM_VAL              = 1
+    VALUE                = "PGE03:6.1.1"
+  END_OBJECT             = PRODUCTIONHISTORY
+
+  OBJECT                 = PROCESSINGENVIRONMENT
+    NUM_VAL              = 1
+    VALUE                = "Linux minion7146 3.10.0-514.10.2.el7.x86_64 #1 SMP Fri Mar 3 00:04:05 UTC 2017 x86_64 x86_64 x86_64 GNU/Linux"
+  END_OBJECT             = PROCESSINGENVIRONMENT
+
+END_GROUP              = ARCHIVEDMETADATA
+
+END

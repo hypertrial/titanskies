@@ -1,0 +1,1133 @@
+{
+  "P1_S3A_2020old": {
+    "flags_attrs": {
+      "flag_masks": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        16384,
+        32768,
+        32768,
+        65536,
+        131072,
+        262144,
+        524288
+      ],
+      "flag_meanings": "b'exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary no_fire saturated_fire low_confidence_fire high_confidence_fire abs_bckg_invalid saturated_area cloud_edge land-water_edge'",
+      "flag_values": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        0,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        0,
+        16384,
+        0,
+        32768,
+        65536,
+        131072,
+        262144,
+        524288
+      ],
+      "long_name": "b'Fire test summary flags'"
+    },
+    "flags_shape": [
+      1200,
+      1500
+    ],
+    "frp_vars_shapes": {
+      "columns": [
+        1500
+      ],
+      "fires": [
+        0
+      ],
+      "rows": [
+        1200
+      ],
+      "F1_Fire_pixel_radiance": [
+        0
+      ],
+      "FRP_MWIR": [
+        0
+      ],
+      "FRP_SWIR": [
+        0
+      ],
+      "FRP_uncertainty_MWIR": [
+        0
+      ],
+      "FRP_uncertainty_SWIR": [
+        0
+      ],
+      "Glint_angle": [
+        0
+      ],
+      "IFOV_area": [
+        0
+      ],
+      "Radiance_window": [
+        0
+      ],
+      "S7_Fire_pixel_radiance": [
+        0
+      ],
+      "TCWV": [
+        0
+      ],
+      "classification": [
+        0
+      ],
+      "confidence": [
+        0
+      ],
+      "flags": [
+        1200,
+        1500
+      ],
+      "i": [
+        0
+      ],
+      "j": [
+        0
+      ],
+      "latitude": [
+        0
+      ],
+      "longitude": [
+        0
+      ],
+      "n_SWIR_fire": [
+        0
+      ],
+      "n_cloud": [
+        0
+      ],
+      "n_water": [
+        0
+      ],
+      "n_window": [
+        0
+      ],
+      "time": [
+        0
+      ],
+      "transmittance_MWIR": [
+        0
+      ],
+      "transmittance_SWIR": [
+        0
+      ],
+      "used_channel": [
+        0
+      ]
+    },
+    "global_attrs": {
+      "absolute_orbit_number": [
+        24752
+      ],
+      "comment": "b' '",
+      "contact": "b'eosupport@copernicus.esa.int'",
+      "creation_time": "b'20201118T205142Z'",
+      "history": "b'  2020-11-18T20:51:42Z: PUGCoreProcessor /data/ipf-s3/workdir83/612438100/JobOrder.612438100.xml'",
+      "institution": "b'LN2'",
+      "netCDF_version": "b'4.2 of Mar 13 2018 10:14:33 $'",
+      "product_name": "b'S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3'",
+      "references": "b'S3MPC ACR FRP 003 - i1r2 - SLSTR L2 Product Data Format Specification, S3IPF PDS 002 - i1r7 - Product Data Format Specification - Product Structures, S3MPC ACR FRP 002 - i1r5 - SLSTR L2 FRP Detailed processing model'",
+      "resolution": "b'[ 1000 1000 ]'",
+      "source": "b'IPF-SL-2-FRP 01.04'",
+      "start_offset": [
+        76399
+      ],
+      "start_time": "b'2020-11-17T15:43:51.841823Z'",
+      "stop_time": "b'2020-11-17T15:46:51.534281Z'",
+      "title": "b'SLSTR Level 2 Product, Fire Radiative Power measurement'",
+      "track_offset": [
+        998
+      ]
+    },
+    "per_bit_counts": {
+      "bit0_1_b'exception'": 3201,
+      "bit1_2_b'l1b_water'": 1800000,
+      "bit2_4_b'frp_water'": 0,
+      "bit3_8_b'l1b_cloud'": 0,
+      "bit4_16_b'bayesian_cloud'": 0,
+      "bit5_32_b'frp_cloud'": 580493,
+      "bit6_64_b'night'": 0,
+      "bit7_64_b'day'": 0,
+      "bit8_128_b'sun_glint'": 0,
+      "bit9_256_b'spectral_filter'": 108549,
+      "bit10_512_b'spatial_filter'": 0,
+      "bit11_1024_b'absolute_threshold'": 0,
+      "bit12_2048_b'background_characterisation'": 0,
+      "bit13_4096_b'contextual_threshold'": 0,
+      "bit14_8192_b'desert_boundary'": 0,
+      "bit15_16384_b'no_fire'": 0,
+      "bit16_16384_b'saturated_fire'": 0,
+      "bit17_32768_b'low_confidence_fire'": 0,
+      "bit18_32768_b'high_confidence_fire'": 0,
+      "bit19_65536_b'abs_bckg_invalid'": 0,
+      "bit20_131072_b'saturated_area'": 0,
+      "bit21_262144_b'cloud_edge'": 2421,
+      "bit22_524288_b'land-water_edge'": 0
+    },
+    "unique_flag_values": {
+      "2": 1110958,
+      "34": 577292,
+      "35": 3201,
+      "258": 106128,
+      "262402": 2421
+    },
+    "xfdumanifest_summaries": {
+      "slstrProductInformation": {
+        "classificationSummary": {
+          "attrib": {},
+          "text": ""
+        },
+        "nbFire": {
+          "attrib": {
+            "value": "0"
+          },
+          "text": ""
+        },
+        "salineWaterPixels": {
+          "attrib": {
+            "percentage": "100.000000"
+          },
+          "text": ""
+        },
+        "landPixels": {
+          "attrib": {
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "coastalPixels": {
+          "attrib": {
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "freshInlandWaterPixels": {
+          "attrib": {
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "tidalRegionPixels": {
+          "attrib": {
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "cloudyPixels": {
+          "attrib": {
+            "percentage": "77.219111"
+          },
+          "text": ""
+        },
+        "resolution": {
+          "attrib": {},
+          "text": ""
+        },
+        "spatialResolution": {
+          "attrib": {},
+          "text": "1000"
+        },
+        "nadirImageSize": {
+          "attrib": {},
+          "text": ""
+        },
+        "startOffset": {
+          "attrib": {},
+          "text": "76399"
+        },
+        "trackOffset": {
+          "attrib": {},
+          "text": "998"
+        },
+        "rows": {
+          "attrib": {},
+          "text": "1200"
+        },
+        "columns": {
+          "attrib": {},
+          "text": "1500"
+        },
+        "measurementAccuracy": {
+          "attrib": {},
+          "text": "~2% S1-S6, ~0.1K S7-S9, ~1K F1-F2"
+        },
+        "accuracyReference": {
+          "attrib": {},
+          "text": "[PDS-SL]"
+        },
+        "pixelQualitySummary": {
+          "attrib": {},
+          "text": ""
+        },
+        "cosmeticPixels": {
+          "attrib": {
+            "value": "413562",
+            "percentage": "22.975667"
+          },
+          "text": ""
+        },
+        "duplicatedPixels": {
+          "attrib": {
+            "value": "99971",
+            "percentage": "5.553944"
+          },
+          "text": ""
+        },
+        "saturatedPixels": {
+          "attrib": {
+            "value": "0",
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "outOfRangePixels": {
+          "attrib": {
+            "value": "3201",
+            "percentage": "0.177833"
+          },
+          "text": ""
+        },
+        "ecmwfType": {
+          "attrib": {
+            "timeRelevance": "0"
+          },
+          "text": "ANALYSIS"
+        },
+        "temperatureSummary": {
+          "attrib": {},
+          "text": ""
+        },
+        "temperature": {
+          "attrib": {
+            "element": "S9_Detector"
+          },
+          "text": ""
+        },
+        "min": {
+          "attrib": {},
+          "text": "87.4246"
+        },
+        "max": {
+          "attrib": {},
+          "text": "87.4831"
+        }
+      },
+      "classificationSummary": {
+        "nbFire": {
+          "attrib": {
+            "value": "0"
+          },
+          "text": ""
+        },
+        "salineWaterPixels": {
+          "attrib": {
+            "percentage": "100.000000"
+          },
+          "text": ""
+        },
+        "landPixels": {
+          "attrib": {
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "coastalPixels": {
+          "attrib": {
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "freshInlandWaterPixels": {
+          "attrib": {
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "tidalRegionPixels": {
+          "attrib": {
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "cloudyPixels": {
+          "attrib": {
+            "percentage": "77.219111"
+          },
+          "text": ""
+        }
+      },
+      "pixelQualitySummary": {
+        "cosmeticPixels": {
+          "attrib": {
+            "value": "413562",
+            "percentage": "22.975667"
+          },
+          "text": ""
+        },
+        "duplicatedPixels": {
+          "attrib": {
+            "value": "99971",
+            "percentage": "5.553944"
+          },
+          "text": ""
+        },
+        "saturatedPixels": {
+          "attrib": {
+            "value": "0",
+            "percentage": "0.000000"
+          },
+          "text": ""
+        },
+        "outOfRangePixels": {
+          "attrib": {
+            "value": "3201",
+            "percentage": "0.177833"
+          },
+          "text": ""
+        }
+      },
+      "temperatureSummary": {
+        "temperature": {
+          "attrib": {
+            "element": "S9_Detector"
+          },
+          "text": ""
+        },
+        "min": {
+          "attrib": {},
+          "text": "87.4246"
+        },
+        "max": {
+          "attrib": {},
+          "text": "87.4831"
+        }
+      }
+    },
+    "manifest_dataobjects": [
+      {
+        "href": "./FRP_in.nc",
+        "md5_manifest": "328e92f46b4a5f8ecb9aa4a582751fb4",
+        "size_attr": "208677"
+      },
+      {
+        "href": "./cartesian_fn.nc",
+        "md5_manifest": "11920f038be1a1176441de0b4fd72d9e",
+        "size_attr": "4771574"
+      },
+      {
+        "href": "./cartesian_in.nc",
+        "md5_manifest": "252d20514c39ee0a56887cb8ba2a0f78",
+        "size_attr": "4722336"
+      },
+      {
+        "href": "./cartesian_tx.nc",
+        "md5_manifest": "4a0ad129c3ee230370da5a28300f9368",
+        "size_attr": "41865"
+      },
+      {
+        "href": "./flags_fn.nc",
+        "md5_manifest": "99a2786c774cc3c177078ff223239517",
+        "size_attr": "1135139"
+      },
+      {
+        "href": "./flags_in.nc",
+        "md5_manifest": "5912bdac410971b14b3084c9df20e66e",
+        "size_attr": "1576640"
+      },
+      {
+        "href": "./geodetic_fn.nc",
+        "md5_manifest": "744dbea4f10fe59ed8cd0cdc9db81ce7",
+        "size_attr": "7494315"
+      },
+      {
+        "href": "./geodetic_in.nc",
+        "md5_manifest": "35f1faf60c2baf36dca14a82066f365d",
+        "size_attr": "7462714"
+      },
+      {
+        "href": "./geodetic_tx.nc",
+        "md5_manifest": "ef76236966d6e6e24d247d1359e44a86",
+        "size_attr": "1680569"
+      },
+      {
+        "href": "./geometry_tn.nc",
+        "md5_manifest": "0e020bfd5cf79d2f24a62e26f2ef6314",
+        "size_attr": "3418475"
+      },
+      {
+        "href": "./indices_fn.nc",
+        "md5_manifest": "a324a0a593c38b01c84a1dd9de1b14c2",
+        "size_attr": "952078"
+      },
+      {
+        "href": "./indices_in.nc",
+        "md5_manifest": "65acd0d9cba63eee80c7ec02cf4c3b36",
+        "size_attr": "915410"
+      },
+      {
+        "href": "./met_tx.nc",
+        "md5_manifest": "82b75eeeec54670f24e68efb3b2f545b",
+        "size_attr": "34168222"
+      },
+      {
+        "href": "./time_in.nc",
+        "md5_manifest": "4e22348f92cef0fa3c0945c03f9c890d",
+        "size_attr": "64489"
+      }
+    ],
+    "manifest_md5_verification": [
+      {
+        "file": "FRP_in.nc",
+        "manifest_md5": "328e92f46b4a5f8ecb9aa4a582751fb4",
+        "downloaded_md5": "328e92f46b4a5f8ecb9aa4a582751fb4",
+        "match": true,
+        "bytes": 208677
+      },
+      {
+        "file": "flags_in.nc",
+        "manifest_md5": "5912bdac410971b14b3084c9df20e66e",
+        "downloaded_md5": "5912bdac410971b14b3084c9df20e66e",
+        "match": true,
+        "bytes": 1576640
+      },
+      {
+        "file": "indices_in.nc",
+        "manifest_md5": "65acd0d9cba63eee80c7ec02cf4c3b36",
+        "downloaded_md5": "65acd0d9cba63eee80c7ec02cf4c3b36",
+        "match": true,
+        "bytes": 915410
+      }
+    ]
+  },
+  "P2_S3B_2026recent": {
+    "flags_attrs": {
+      "flag_masks": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        16384,
+        32768,
+        32768,
+        65536,
+        131072,
+        262144,
+        524288,
+        1048576,
+        2097152
+      ],
+      "flag_meanings": "b'exception l1b_water frp_water l1b_cloud bayesian_cloud frp_cloud night day sun_glint spectral_filter spatial_filter absolute_threshold background_characterisation contextual_threshold desert_boundary normal_F1_BT saturated_F1_BT not_fire_pixel fire_pixel abs_bckg_invalid saturated_area cloud_edge land-water_edge F1_downscan BT4_cosmetic'",
+      "flag_values": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        0,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        0,
+        16384,
+        0,
+        32768,
+        65536,
+        131072,
+        262144,
+        524288,
+        1048576,
+        2097152
+      ],
+      "long_name": "b'Fire test summary flags'"
+    },
+    "flags_shape": [
+      794,
+      1500
+    ],
+    "frp_vars_shapes": {
+      "columns": [
+        1500
+      ],
+      "fires": [
+        0
+      ],
+      "rows": [
+        794
+      ],
+      "BT_MIR": [
+        0
+      ],
+      "BT_window": [
+        0
+      ],
+      "Day_night": [
+        0
+      ],
+      "F1_Fire_pixel_radiance": [
+        0
+      ],
+      "FRP_MWIR": [
+        0
+      ],
+      "FRP_uncertainty_MWIR": [
+        0
+      ],
+      "Glint_angle": [
+        0
+      ],
+      "IFOV_area": [
+        0
+      ],
+      "Radiance_window": [
+        0
+      ],
+      "S7_Fire_pixel_radiance": [
+        0
+      ],
+      "Satellite_zenith_angle": [
+        0
+      ],
+      "Sun_zenith_angle": [
+        0
+      ],
+      "TCWV": [
+        0
+      ],
+      "classification": [
+        0
+      ],
+      "flags": [
+        794,
+        1500
+      ],
+      "i": [
+        0
+      ],
+      "j": [
+        0
+      ],
+      "latitude": [
+        0
+      ],
+      "longitude": [
+        0
+      ],
+      "n_cloud": [
+        0
+      ],
+      "n_water": [
+        0
+      ],
+      "n_window": [
+        0
+      ],
+      "time": [
+        0
+      ],
+      "transmittance_MWIR": [
+        0
+      ],
+      "used_channel": [
+        0
+      ]
+    },
+    "global_attrs": {
+      "absolute_orbit_number": [
+        40154
+      ],
+      "comment": "b' '",
+      "contact": "b'eosupport@copernicus.esa.int'",
+      "creation_time": "b'20260111T013312Z'",
+      "history": "b'  2026-01-11T01:33:12Z: PUGCoreProcessor /data/WORK/PUG_S3B_SL_2_FRP-03.50/100004944/JobOrder.100004944.xml'",
+      "institution": "b'ESA'",
+      "netCDF_version": "b'4.2 of Mar 13 2018 10:14:33 $'",
+      "processing_baseline": "b'FRP_NTC.004.09.01'",
+      "product_name": "b'S3B_SL_2_FRP____20260109T214323_20260109T214523_20260111T013312_0119_115_228_5940_ESA_O_NT_004.SEN3'",
+      "references": "b'S3MPC ACR FRP 003 - i1r4 - SLSTR L2 Product Data Format Specification, S3IPF PDS 002 - i1r8 - Product Data Format Specification - Product Structures, S3MPC ACR FRP 002 - i1r7 - SLSTR L2 FRP Detailed processing model'",
+      "resolution": "b'[ 1000 1000 ]'",
+      "source": "b'IPF-SL-2-FRP 01.12'",
+      "start_offset": [
+        80044
+      ],
+      "start_time": "b'2026-01-09T21:43:23.475962Z'",
+      "stop_time": "b'2026-01-09T21:45:22.272144Z'",
+      "title": "b'SLSTR Level 2 Product, Fire Radiative Power measurement'",
+      "track_offset": [
+        998
+      ]
+    },
+    "per_bit_counts": {
+      "bit0_1_b'exception'": 59476,
+      "bit1_2_b'l1b_water'": 898624,
+      "bit2_4_b'frp_water'": 0,
+      "bit3_8_b'l1b_cloud'": 0,
+      "bit4_16_b'bayesian_cloud'": 0,
+      "bit5_32_b'frp_cloud'": 521035,
+      "bit6_64_b'night'": 0,
+      "bit7_64_b'day'": 0,
+      "bit8_128_b'sun_glint'": 0,
+      "bit9_256_b'spectral_filter'": 6144,
+      "bit10_512_b'spatial_filter'": 4373,
+      "bit11_1024_b'absolute_threshold'": 0,
+      "bit12_2048_b'background_characterisation'": 2,
+      "bit13_4096_b'contextual_threshold'": 0,
+      "bit14_8192_b'desert_boundary'": 0,
+      "bit15_16384_b'normal_F1_BT'": 12,
+      "bit16_16384_b'saturated_F1_BT'": 12,
+      "bit17_32768_b'not_fire_pixel'": 0,
+      "bit18_32768_b'fire_pixel'": 0,
+      "bit19_65536_b'abs_bckg_invalid'": 0,
+      "bit20_131072_b'saturated_area'": 0,
+      "bit21_262144_b'cloud_edge'": 3332,
+      "bit22_524288_b'land-water_edge'": 410,
+      "bit23_1048576_b'F1_downscan'": 0,
+      "bit24_2097152_b'BT4_cosmetic'": 234213
+    },
+    "unique_flag_values": {
+      "0": 10386,
+      "1": 44346,
+      "2": 515059,
+      "3": 14164,
+      "32": 112078,
+      "34": 251880,
+      "256": 4359,
+      "512": 530,
+      "768": 335,
+      "2816": 2,
+      "16385": 7,
+      "262400": 113,
+      "262656": 2101,
+      "262912": 1017,
+      "524544": 22,
+      "524800": 59,
+      "525056": 228,
+      "786944": 33,
+      "787200": 68,
+      "2097152": 16835,
+      "2097154": 59342,
+      "2097155": 954,
+      "2097184": 99852,
+      "2097186": 57225,
+      "2113537": 5
+    },
+    "xfdumanifest_summaries": {
+      "slstrProductInformation": {
+        "classificationSummary": {
+          "attrib": {},
+          "text": ""
+        },
+        "nbFire_in": {
+          "attrib": {
+            "value": "0"
+          },
+          "text": ""
+        },
+        "nbFire_an": {
+          "attrib": {
+            "value": "8"
+          },
+          "text": ""
+        },
+        "nbFire_bn": {
+          "attrib": {
+            "value": "0"
+          },
+          "text": ""
+        },
+        "salineWaterPixels": {
+          "attrib": {
+            "percentage": "75.208732"
+          },
+          "text": ""
+        },
+        "landPixels": {
+          "attrib": {
+            "percentage": "24.791268"
+          },
+          "text": ""
+        },
+        "coastalPixels": {
+          "attrib": {
+            "percentage": "1.408228"
+          },
+          "text": ""
+        },
+        "freshInlandWaterPixels": {
+          "attrib": {
+            "percentage": "0.274979"
+          },
+          "text": ""
+        },
+        "tidalRegionPixels": {
+          "attrib": {
+            "percentage": "0.428463"
+          },
+          "text": ""
+        },
+        "cloudyPixels": {
+          "attrib": {
+            "percentage": "91.802183"
+          },
+          "text": ""
+        },
+        "resolution": {
+          "attrib": {},
+          "text": ""
+        },
+        "spatialResolution": {
+          "attrib": {},
+          "text": "1000"
+        },
+        "nadirImageSize": {
+          "attrib": {},
+          "text": ""
+        },
+        "startOffset": {
+          "attrib": {},
+          "text": "80044"
+        },
+        "trackOffset": {
+          "attrib": {},
+          "text": "998"
+        },
+        "rows": {
+          "attrib": {},
+          "text": "794"
+        },
+        "columns": {
+          "attrib": {},
+          "text": "1500"
+        },
+        "measurementAccuracy": {
+          "attrib": {},
+          "text": "~2% S1-S6, ~0.1K S7-S9, ~1K F1-F2"
+        },
+        "accuracyReference": {
+          "attrib": {},
+          "text": "[PDS-SL]"
+        },
+        "pixelQualitySummary": {
+          "attrib": {},
+          "text": ""
+        },
+        "cosmeticPixels": {
+          "attrib": {
+            "value": "234213",
+            "percentage": "19.665239"
+          },
+          "text": ""
+        },
+        "duplicatedPixels": {
+          "attrib": {
+            "value": "51976",
+            "percentage": "4.364064"
+          },
+          "text": ""
+        },
+        "saturatedPixels": {
+          "attrib": {
+            "value": "12",
+            "percentage": "0.001008"
+          },
+          "text": ""
+        },
+        "outOfRangePixels": {
+          "attrib": {
+            "value": "59476",
+            "percentage": "4.993787"
+          },
+          "text": ""
+        },
+        "ecmwfType": {
+          "attrib": {
+            "timeRelevance": "0"
+          },
+          "text": "ANALYSIS"
+        },
+        "temperatureSummary": {
+          "attrib": {},
+          "text": ""
+        },
+        "temperature": {
+          "attrib": {
+            "element": "S9_Detector"
+          },
+          "text": ""
+        },
+        "min": {
+          "attrib": {},
+          "text": "87.521"
+        },
+        "max": {
+          "attrib": {},
+          "text": "87.5798"
+        }
+      },
+      "classificationSummary": {
+        "nbFire_in": {
+          "attrib": {
+            "value": "0"
+          },
+          "text": ""
+        },
+        "nbFire_an": {
+          "attrib": {
+            "value": "8"
+          },
+          "text": ""
+        },
+        "nbFire_bn": {
+          "attrib": {
+            "value": "0"
+          },
+          "text": ""
+        },
+        "salineWaterPixels": {
+          "attrib": {
+            "percentage": "75.208732"
+          },
+          "text": ""
+        },
+        "landPixels": {
+          "attrib": {
+            "percentage": "24.791268"
+          },
+          "text": ""
+        },
+        "coastalPixels": {
+          "attrib": {
+            "percentage": "1.408228"
+          },
+          "text": ""
+        },
+        "freshInlandWaterPixels": {
+          "attrib": {
+            "percentage": "0.274979"
+          },
+          "text": ""
+        },
+        "tidalRegionPixels": {
+          "attrib": {
+            "percentage": "0.428463"
+          },
+          "text": ""
+        },
+        "cloudyPixels": {
+          "attrib": {
+            "percentage": "91.802183"
+          },
+          "text": ""
+        }
+      },
+      "pixelQualitySummary": {
+        "cosmeticPixels": {
+          "attrib": {
+            "value": "234213",
+            "percentage": "19.665239"
+          },
+          "text": ""
+        },
+        "duplicatedPixels": {
+          "attrib": {
+            "value": "51976",
+            "percentage": "4.364064"
+          },
+          "text": ""
+        },
+        "saturatedPixels": {
+          "attrib": {
+            "value": "12",
+            "percentage": "0.001008"
+          },
+          "text": ""
+        },
+        "outOfRangePixels": {
+          "attrib": {
+            "value": "59476",
+            "percentage": "4.993787"
+          },
+          "text": ""
+        }
+      },
+      "temperatureSummary": {
+        "temperature": {
+          "attrib": {
+            "element": "S9_Detector"
+          },
+          "text": ""
+        },
+        "min": {
+          "attrib": {},
+          "text": "87.521"
+        },
+        "max": {
+          "attrib": {},
+          "text": "87.5798"
+        }
+      }
+    },
+    "manifest_dataobjects": [
+      {
+        "href": "./FRP_an.nc",
+        "md5_manifest": "c6707ac34ffae669edac6ccf0f4cf9a7",
+        "size_attr": "916410"
+      },
+      {
+        "href": "./FRP_bn.nc",
+        "md5_manifest": "4e45869ab49b0f521f434979c243ed16",
+        "size_attr": "107867"
+      },
+      {
+        "href": "./FRP_in.nc",
+        "md5_manifest": "14d0853bdd45c21072a3da4b17cc51c4",
+        "size_attr": "282398"
+      },
+      {
+        "href": "./cartesian_fn.nc",
+        "md5_manifest": "c3af2781a630699c804f789f59ee4b45",
+        "size_attr": "3003438"
+      },
+      {
+        "href": "./cartesian_in.nc",
+        "md5_manifest": "43ee0ddddc21a653a97dc14c4261385f",
+        "size_attr": "3015183"
+      },
+      {
+        "href": "./cartesian_tx.nc",
+        "md5_manifest": "459643dd72c62293dcb0e273587611c1",
+        "size_attr": "32843"
+      },
+      {
+        "href": "./flags_fn.nc",
+        "md5_manifest": "ddea2b223a531c363de9986e47f0e8d2",
+        "size_attr": "561391"
+      },
+      {
+        "href": "./flags_in.nc",
+        "md5_manifest": "2372fdb7e7cb154080038ea66bfc21a9",
+        "size_attr": "605409"
+      },
+      {
+        "href": "./geodetic_fn.nc",
+        "md5_manifest": "656091b59dd1fb5b0614af25e6d4a24c",
+        "size_attr": "5034613"
+      },
+      {
+        "href": "./geodetic_in.nc",
+        "md5_manifest": "c094697bcf4d78bec347956379de73fa",
+        "size_attr": "5067108"
+      },
+      {
+        "href": "./geodetic_tx.nc",
+        "md5_manifest": "1f4de82358e523cc7064243dc8c805f8",
+        "size_attr": "1174098"
+      },
+      {
+        "href": "./geometry_tn.nc",
+        "md5_manifest": "8fcf40f5fe62cffcf70c68bb263b1edf",
+        "size_attr": "2236334"
+      },
+      {
+        "href": "./indices_fn.nc",
+        "md5_manifest": "f378cf0ec392d55191134066739b1e45",
+        "size_attr": "577144"
+      },
+      {
+        "href": "./indices_in.nc",
+        "md5_manifest": "0bbd0e98a8fcb7a4e079ccd0593ba7d8",
+        "size_attr": "586244"
+      },
+      {
+        "href": "./met_tx.nc",
+        "md5_manifest": "9c9cdba32eb71550e50eb158dd529dd8",
+        "size_attr": "23431531"
+      },
+      {
+        "href": "./time_an.nc",
+        "md5_manifest": "0ca548d831e5a86eddb5d52faeb85f94",
+        "size_attr": "61526"
+      },
+      {
+        "href": "./time_bn.nc",
+        "md5_manifest": "7af516bb18efa099fc6faa62db69598b",
+        "size_attr": "61281"
+      },
+      {
+        "href": "./time_in.nc",
+        "md5_manifest": "a5be788e37d0bc50a974f71cfeb92832",
+        "size_attr": "59698"
+      }
+    ],
+    "manifest_md5_verification": [
+      {
+        "file": "FRP_in.nc",
+        "manifest_md5": "14d0853bdd45c21072a3da4b17cc51c4",
+        "downloaded_md5": "14d0853bdd45c21072a3da4b17cc51c4",
+        "match": true,
+        "bytes": 282398
+      },
+      {
+        "file": "flags_in.nc",
+        "manifest_md5": "2372fdb7e7cb154080038ea66bfc21a9",
+        "downloaded_md5": "2372fdb7e7cb154080038ea66bfc21a9",
+        "match": true,
+        "bytes": 605409
+      },
+      {
+        "file": "indices_in.nc",
+        "manifest_md5": "0bbd0e98a8fcb7a4e079ccd0593ba7d8",
+        "downloaded_md5": "0bbd0e98a8fcb7a4e079ccd0593ba7d8",
+        "match": true,
+        "bytes": 586244
+      }
+    ]
+  }
+}

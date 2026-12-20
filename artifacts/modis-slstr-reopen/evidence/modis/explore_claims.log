@@ -1,0 +1,130 @@
+/Volumes/Mac SSD/hypertrial/titanskies/artifacts/modis-slstr-reopen/evidence/modis/explore_claims.py:62: RuntimeWarning: Mean of empty slice
+  print(f"  250m pop {label}: subpixels={sub.size} bit1={int(sub.sum())} pct_bit1={100*sub.mean():.4f} bit0_pct={100*(~sub).mean():.4f}")
+/Volumes/Mac SSD/hypertrial/titanskies/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+
+== MOD14.A2002185.0940.061.2020071113733.hdf
+ CMR attrs: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '45', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '632', 'GRANULENUMBER': '118', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MOD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ in-file additional: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '45', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '632', 'GRANULENUMBER': '118', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MOD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ firemask shape (2030, 1354) counts {0: 1, 3: 505816, 4: 1259951, 5: 982220, 7: 29, 8: 465, 9: 138} total 2748620
+ in-file counts attrs: {'FirePix': 632, 'LandFirePix': 627, 'WaterFirePix': 5, 'MissingPix': 1, 'LandPix': 1273872, 'WaterPix': 1460900, 'CoastPix': 13847, 'UnknownLandPix': 0, 'UnknownWaterPix': 15051, 'LandCloudPix': 291025, 'WaterCloudPix': 968926, 'DayPix': 2748620, 'NightPix': 0}
+ archive PVL subset: {'CLOUDPIXELS': '1259951', 'NOFIREPIXELS': '1472985', 'PERCENTLAND': '46', 'UNKNOWNPIXELS': '15051', 'WATERPIXELS': '1460900'}
+ FP_line len: 632
+ QA bit5=1 count 1568 landwater bits dist {0: 1460901, 1: 13847, 2: 1273872}
+
+== MOD14.A2020167.0825.061.2020335222845.hdf
+ CMR attrs: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '12', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '1058', 'GRANULENUMBER': '103', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MOD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ in-file additional: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '12', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '1058', 'GRANULENUMBER': '103', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MOD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ firemask shape (2030, 1354) counts {0: 85, 3: 136219, 4: 344239, 5: 2267018, 6: 1, 7: 28, 8: 816, 9: 214} total 2748620
+ in-file counts attrs: {'FirePix': 1058, 'LandFirePix': 1058, 'WaterFirePix': 0, 'MissingPix': 85, 'LandPix': 2557724, 'WaterPix': 169788, 'CoastPix': 21023, 'UnknownLandPix': 1, 'UnknownWaterPix': 108675, 'LandCloudPix': 289647, 'WaterCloudPix': 54592, 'DayPix': 2748620, 'NightPix': 0}
+ archive PVL subset: {'CLOUDPIXELS': '344239', 'NOFIREPIXELS': '2294562', 'PERCENTLAND': '93', 'UNKNOWNPIXELS': '108676', 'WATERPIXELS': '169788'}
+ FP_line len: 1058
+ QA bit5=1 count 2827 landwater bits dist {0: 169793, 1: 21023, 2: 2557804}
+
+== MOD14.A2026001.1700.061.2026001201429.hdf
+ CMR attrs: {'PercentLand': '11', 'identifier_product_doi': '10.5067/MODIS/MOD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ in-file additional: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '61', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '0', 'GRANULENUMBER': '206', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MOD14.061', 'identifier_product_doi_authority': 'https://doi.org'}
+ firemask shape (2030, 1354) counts {3: 1052245, 4: 1684899, 5: 11476} total 2748620
+ in-file counts attrs: {'FirePix': 0, 'LandFirePix': 0, 'WaterFirePix': 0, 'MissingPix': 0, 'LandPix': 316007, 'WaterPix': 2430589, 'CoastPix': 2024, 'UnknownLandPix': 0, 'UnknownWaterPix': 624, 'LandCloudPix': 304531, 'WaterCloudPix': 1380368, 'DayPix': 222899, 'NightPix': 2525721}
+ archive PVL subset: {'CLOUDPIXELS': '1684899', 'NOFIREPIXELS': '1063097', 'PERCENTLAND': '11', 'UNKNOWNPIXELS': '624', 'WATERPIXELS': '2430589'}
+ FP_line len: err SDreaddata failure
+ QA bit5=1 count 0 landwater bits dist {0: 2430589, 1: 2024, 2: 316007}
+
+== MOD35_L2.A2000061.0940.061.2017202185912.hdf
+ CMR attrs: {'ClearPct250m': '95.72', 'CloudCoverPct250m': '4.28', 'SuccessfulRetrievalPct': '80.61'}
+ in-file additional: {'SuccessfulRetrievalPct': '80.61', 'VeryHighConfidentClearPct': '69.70', 'HighConfidentClearPct': '26.01', 'UncertainConfidentClearPct': '1.07', 'LowConfidentClearPct': '3.21', 'CloudCoverPct250m': '4.28', 'ClearPct250m': '95.72', 'DayProcessedPct': '100.00', 'NightProcessedPct': '0.00', 'SunglintProcessedPct': '31.82', 'Snow_IceSurfaceProcessedPct': '0.00', 'LandProcessedPct': '80.82', 'WaterProcessedPct': '19.18', 'ThinCirrusSolarFoundPct': '21.79', 'ThinCirrusIR_FoundPct': '0.09', 'NonCloudObstructionFoundPct': '16.84', 'MaxSolarZenithAngle': '45.88', 'MinSolarZenithAngle': '18.08', 'identifier_product_doi': '10.5067/MODIS/MOD35_L2.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ Cloud_Mask shape (6, 1960, 1354) int8
+ N1=2653840 determined=2139320 (80.6122%) day=2139320 det&day=2139320
+ qual dist all: {0: 576641, 1: 28420, 2: 690329, 3: 1358450}  among det: {0: 62121, 1: 28420, 2: 690329, 3: 1358450}
+  250m pop all: subpixels=42461440 bit1=32579412 pct_bit1=76.7271 bit0_pct=23.2729
+  250m pop det: subpixels=34229120 bit1=32579412 pct_bit1=95.1804 bit0_pct=4.8196
+  250m pop det&day: subpixels=34229120 bit1=32579412 pct_bit1=95.1804 bit0_pct=4.8196
+  250m pop day: subpixels=34229120 bit1=32579412 pct_bit1=95.1804 bit0_pct=4.8196
+ QA sds attrs keys: ['valid_range', '_FillValue', 'long_name', 'units', 'scale_factor', 'add_offset', 'Parameter_Type', 'Cell_Along_Swath_Sampling', 'Cell_Across_Swath_Sampling', 'Geolocation_Pointer']
+
+== MOD35_L2.A2026001.0115.061.2026001131314.hdf
+ CMR attrs: {'ClearPct250m': '0', 'CloudCoverPct250m': '0', 'SuccessfulRetrievalPct': '100'}
+ in-file additional: {'SuccessfulRetrievalPct': '100.00', 'VeryHighConfidentClearPct': '48.40', 'HighConfidentClearPct': '3.36', 'UncertainConfidentClearPct': '14.67', 'LowConfidentClearPct': '33.57', 'CloudCoverPct250m': '0.00', 'ClearPct250m': '0.00', 'DayProcessedPct': '0.00', 'NightProcessedPct': '100.00', 'SunglintProcessedPct': '0.00', 'Snow_IceSurfaceProcessedPct': '99.87', 'LandProcessedPct': '10.27', 'WaterProcessedPct': '89.73', 'ThinCirrusSolarFoundPct': '0.00', 'ThinCirrusIR_FoundPct': '0.00', 'NonCloudObstructionFoundPct': '0.00', 'MaxSolarZenithAngle': '122.27', 'MinSolarZenithAngle': '94.78', 'identifier_product_doi': '10.5067/MODIS/MOD35_L2.061', 'identifier_product_doi_authority': 'https://doi.org'}
+ Cloud_Mask shape (6, 2030, 1354) int8
+ N1=2748620 determined=2748620 (100.0000%) day=0 det&day=0
+ qual dist all: {0: 922588, 1: 403273, 2: 92459, 3: 1330300}  among det: {0: 922588, 1: 403273, 2: 92459, 3: 1330300}
+  250m pop all: subpixels=43977920 bit1=0 pct_bit1=0.0000 bit0_pct=100.0000
+  250m pop det: subpixels=43977920 bit1=0 pct_bit1=0.0000 bit0_pct=100.0000
+  250m pop det&day: subpixels=0 bit1=0 pct_bit1=nan bit0_pct=nan
+  250m pop day: subpixels=0 bit1=0 pct_bit1=nan bit0_pct=nan
+ QA sds attrs keys: ['valid_range', '_FillValue', 'long_name', 'units', 'scale_factor', 'add_offset', 'Parameter_Type', 'Cell_Along_Swath_Sampling', 'Cell_Across_Swath_Sampling', 'Geolocation_Pointer']
+
+== MOD35_L2.A2026001.0120.061.2026001131338.hdf
+ CMR attrs: {'ClearPct250m': '60.64', 'CloudCoverPct250m': '39.36', 'SuccessfulRetrievalPct': '100'}
+ in-file additional: {'SuccessfulRetrievalPct': '100.00', 'VeryHighConfidentClearPct': '56.58', 'HighConfidentClearPct': '4.07', 'UncertainConfidentClearPct': '17.67', 'LowConfidentClearPct': '21.69', 'CloudCoverPct250m': '39.36', 'ClearPct250m': '60.64', 'DayProcessedPct': '1.11', 'NightProcessedPct': '98.89', 'SunglintProcessedPct': '0.00', 'Snow_IceSurfaceProcessedPct': '99.57', 'LandProcessedPct': '56.70', 'WaterProcessedPct': '43.30', 'ThinCirrusSolarFoundPct': '0.21', 'ThinCirrusIR_FoundPct': '0.02', 'NonCloudObstructionFoundPct': '0.02', 'MaxSolarZenithAngle': '109.49', 'MinSolarZenithAngle': '82.05', 'identifier_product_doi': '10.5067/MODIS/MOD35_L2.061', 'identifier_product_doi_authority': 'https://doi.org'}
+ Cloud_Mask shape (6, 2030, 1354) int8
+ N1=2748620 determined=2748620 (100.0000%) day=30611 det&day=30611
+ qual dist all: {0: 596200, 1: 485563, 2: 111778, 3: 1555079}  among det: {0: 596200, 1: 485563, 2: 111778, 3: 1555079}
+  250m pop all: subpixels=43977920 bit1=86194 pct_bit1=0.1960 bit0_pct=99.8040
+  250m pop det: subpixels=43977920 bit1=86194 pct_bit1=0.1960 bit0_pct=99.8040
+  250m pop det&day: subpixels=489776 bit1=85872 pct_bit1=17.5329 bit0_pct=82.4671
+  250m pop day: subpixels=489776 bit1=85872 pct_bit1=17.5329 bit0_pct=82.4671
+ QA sds attrs keys: ['valid_range', '_FillValue', 'long_name', 'units', 'scale_factor', 'add_offset', 'Parameter_Type', 'Cell_Along_Swath_Sampling', 'Cell_Across_Swath_Sampling', 'Geolocation_Pointer']
+
+== MYD14.A2002185.1230.061.2020071093609.hdf
+ CMR attrs: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '16', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '4845', 'GRANULENUMBER': '152', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MYD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ in-file additional: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '16', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '4845', 'GRANULENUMBER': '152', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MYD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ firemask shape (2030, 1354) counts {3: 274217, 4: 456214, 5: 2013344, 7: 157, 8: 3380, 9: 1308} total 2748620
+ in-file counts attrs: {'FirePix': 4845, 'LandFirePix': 4842, 'WaterFirePix': 3, 'MissingPix': 0, 'LandPix': 2223258, 'WaterPix': 506515, 'CoastPix': 18847, 'UnknownLandPix': 0, 'UnknownWaterPix': 25279, 'LandCloudPix': 205072, 'WaterCloudPix': 251142, 'DayPix': 2748620, 'NightPix': 0}
+ archive PVL subset: {'CLOUDPIXELS': '456214', 'NOFIREPIXELS': '2262282', 'PERCENTLAND': '80', 'UNKNOWNPIXELS': '25279', 'WATERPIXELS': '506515'}
+ FP_line len: 4845
+ QA bit5=1 count 9366 landwater bits dist {0: 506515, 1: 18847, 2: 2223258}
+
+== MYD14.A2020167.1255.061.2020335223517.hdf
+ CMR attrs: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '10', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '2763', 'GRANULENUMBER': '157', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MYD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ in-file additional: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '10', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '2763', 'GRANULENUMBER': '157', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MYD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ firemask shape (2030, 1354) counts {3: 1377736, 4: 294844, 5: 1073277, 7: 99, 8: 2035, 9: 629} total 2748620
+ in-file counts attrs: {'FirePix': 2763, 'LandFirePix': 2762, 'WaterFirePix': 1, 'MissingPix': 0, 'LandPix': 1118687, 'WaterPix': 1621997, 'CoastPix': 7936, 'UnknownLandPix': 0, 'UnknownWaterPix': 10532, 'LandCloudPix': 42648, 'WaterCloudPix': 252196, 'DayPix': 2748620, 'NightPix': 0}
+ archive PVL subset: {'CLOUDPIXELS': '294844', 'NOFIREPIXELS': '2440481', 'PERCENTLAND': '40', 'UNKNOWNPIXELS': '10532', 'WATERPIXELS': '1621997'}
+ FP_line len: 2763
+ QA bit5=1 count 4667 landwater bits dist {0: 1621997, 1: 7936, 2: 1118687}
+
+== MYD14.A2026001.1900.061.2026002104813.hdf
+ CMR attrs: {'identifier_product_doi': '10.5067/MODIS/MYD14.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ in-file additional: {'QAPERCENTGOODQUALITY': '100', 'QAPERCENTOTHERQUALITY': '0', 'QAPERCENTNOTPRODUCEDCLOUD': '49', 'QAPERCENTNOTPRODUCEDOTHER': '0', 'FIREPIXELS': '7', 'GRANULENUMBER': '230', 'PROCESSVERSION': '6.2.3', 'identifier_product_doi': '10.5067/MODIS/MYD14.061', 'identifier_product_doi_authority': 'https://doi.org'}
+ firemask shape (2030, 1354) counts {3: 1278728, 4: 1352920, 5: 116965, 7: 1, 8: 6} total 2748620
+ in-file counts attrs: {'FirePix': 7, 'LandFirePix': 7, 'WaterFirePix': 0, 'MissingPix': 0, 'LandPix': 124123, 'WaterPix': 2619850, 'CoastPix': 4647, 'UnknownLandPix': 0, 'UnknownWaterPix': 4735, 'LandCloudPix': 7151, 'WaterCloudPix': 1345769, 'DayPix': 2748620, 'NightPix': 0}
+ archive PVL subset: {'CLOUDPIXELS': '1352920', 'NOFIREPIXELS': '1390958', 'PERCENTLAND': '4', 'UNKNOWNPIXELS': '4735', 'WATERPIXELS': '2619850'}
+ FP_line len: 7
+ QA bit5=1 count 278 landwater bits dist {0: 2619850, 1: 4647, 2: 124123}
+
+== MYD35_L2.A2002185.0015.061.2017362180634.hdf
+ CMR attrs: {'ClearPct250m': '0', 'CloudCoverPct250m': '0', 'SuccessfulRetrievalPct': '100'}
+ in-file additional: {'SuccessfulRetrievalPct': '100.00', 'VeryHighConfidentClearPct': '68.72', 'HighConfidentClearPct': '6.37', 'UncertainConfidentClearPct': '4.27', 'LowConfidentClearPct': '20.64', 'CloudCoverPct250m': '0.00', 'ClearPct250m': '0.00', 'DayProcessedPct': '0.00', 'NightProcessedPct': '100.00', 'SunglintProcessedPct': '0.00', 'Snow_IceSurfaceProcessedPct': '0.00', 'LandProcessedPct': '75.39', 'WaterProcessedPct': '24.61', 'ThinCirrusSolarFoundPct': '0.00', 'ThinCirrusIR_FoundPct': '0.08', 'NonCloudObstructionFoundPct': '0.15', 'MaxSolarZenithAngle': '173.27', 'MinSolarZenithAngle': '146.20', 'identifier_product_doi': '10.5067/MODIS/MYD35_L2.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ Cloud_Mask shape (6, 2030, 1354) int8
+ N1=2748620 determined=2748620 (100.0000%) day=0 det&day=0
+ qual dist all: {0: 567367, 1: 117499, 2: 175008, 3: 1888746}  among det: {0: 567367, 1: 117499, 2: 175008, 3: 1888746}
+  250m pop all: subpixels=43977920 bit1=0 pct_bit1=0.0000 bit0_pct=100.0000
+  250m pop det: subpixels=43977920 bit1=0 pct_bit1=0.0000 bit0_pct=100.0000
+  250m pop det&day: subpixels=0 bit1=0 pct_bit1=nan bit0_pct=nan
+  250m pop day: subpixels=0 bit1=0 pct_bit1=nan bit0_pct=nan
+ QA sds attrs keys: ['valid_range', '_FillValue', 'long_name', 'units', 'scale_factor', 'add_offset', 'Parameter_Type', 'Cell_Along_Swath_Sampling', 'Cell_Across_Swath_Sampling', 'Geolocation_Pointer']
+
+== MYD35_L2.A2002185.0855.061.2017362181044.hdf
+ CMR attrs: {'ClearPct250m': '32.25', 'CloudCoverPct250m': '67.75', 'SuccessfulRetrievalPct': '100'}
+ in-file additional: {'SuccessfulRetrievalPct': '100.00', 'VeryHighConfidentClearPct': '30.96', 'HighConfidentClearPct': '1.28', 'UncertainConfidentClearPct': '9.30', 'LowConfidentClearPct': '58.45', 'CloudCoverPct250m': '67.75', 'ClearPct250m': '32.25', 'DayProcessedPct': '0.00', 'NightProcessedPct': '100.00', 'SunglintProcessedPct': '0.00', 'Snow_IceSurfaceProcessedPct': '91.47', 'LandProcessedPct': '57.42', 'WaterProcessedPct': '42.58', 'ThinCirrusSolarFoundPct': '0.00', 'ThinCirrusIR_FoundPct': '0.39', 'NonCloudObstructionFoundPct': '0.00', 'MaxSolarZenithAngle': '109.10', 'MinSolarZenithAngle': '85.60', 'identifier_product_doi': '10.5067/MODIS/MYD35_L2.061', 'identifier_product_doi_authority': 'http://dx.doi.org'}
+ Cloud_Mask shape (6, 2030, 1354) int8
+ N1=2748620 determined=2748620 (100.0000%) day=0 det&day=0
+ qual dist all: {0: 1606647, 1: 255747, 2: 35174, 3: 851052}  among det: {0: 1606647, 1: 255747, 2: 35174, 3: 851052}
+  250m pop all: subpixels=43977920 bit1=0 pct_bit1=0.0000 bit0_pct=100.0000
+  250m pop det: subpixels=43977920 bit1=0 pct_bit1=0.0000 bit0_pct=100.0000
+  250m pop det&day: subpixels=0 bit1=0 pct_bit1=nan bit0_pct=nan
+  250m pop day: subpixels=0 bit1=0 pct_bit1=nan bit0_pct=nan
+ QA sds attrs keys: ['valid_range', '_FillValue', 'long_name', 'units', 'scale_factor', 'add_offset', 'Parameter_Type', 'Cell_Along_Swath_Sampling', 'Cell_Across_Swath_Sampling', 'Geolocation_Pointer']
+
+== MYD35_L2.A2026001.1530.061.2026002153928.hdf
+ CMR attrs: {'ClearPct250m': '59.96', 'CloudCoverPct250m': '40.04', 'SuccessfulRetrievalPct': '14.17'}
+ in-file additional: {'SuccessfulRetrievalPct': '14.17', 'VeryHighConfidentClearPct': '59.82', 'HighConfidentClearPct': '0.13', 'UncertainConfidentClearPct': '0.43', 'LowConfidentClearPct': '39.61', 'CloudCoverPct250m': '40.04', 'ClearPct250m': '59.96', 'DayProcessedPct': '99.83', 'NightProcessedPct': '0.17', 'SunglintProcessedPct': '0.00', 'Snow_IceSurfaceProcessedPct': '13.92', 'LandProcessedPct': '16.12', 'WaterProcessedPct': '83.88', 'ThinCirrusSolarFoundPct': '0.03', 'ThinCirrusIR_FoundPct': '3.09', 'NonCloudObstructionFoundPct': '0.00', 'MaxSolarZenithAngle': '88.02', 'MinSolarZenithAngle': '60.39', 'identifier_product_doi': '10.5067/MODIS/MYD35_L2.061', 'identifier_product_doi_authority': 'https://doi.org'}
+ Cloud_Mask shape (6, 1960, 1354) int8
+ N1=2653840 determined=376050 (14.1700%) day=374362 det&day=374362
+ qual dist all: {0: 2303578, 1: 9442, 2: 2901, 3: 337919}  among det: {0: 28728, 1: 9442, 2: 2901, 3: 334979}
+  250m pop all: subpixels=42461440 bit1=1030024 pct_bit1=2.4258 bit0_pct=97.5742
+  250m pop det: subpixels=6016800 bit1=1030024 pct_bit1=17.1191 bit0_pct=82.8809
+  250m pop det&day: subpixels=5989792 bit1=1029960 pct_bit1=17.1953 bit0_pct=82.8047
+  250m pop day: subpixels=5989792 bit1=1029960 pct_bit1=17.1953 bit0_pct=82.8047
+ QA sds attrs keys: ['valid_range', '_FillValue', 'long_name', 'units', 'scale_factor', 'add_offset', 'Parameter_Type', 'Cell_Along_Swath_Sampling', 'Cell_Across_Swath_Sampling', 'Geolocation_Pointer']

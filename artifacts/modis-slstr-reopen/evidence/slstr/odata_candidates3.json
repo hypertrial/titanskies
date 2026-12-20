@@ -1,0 +1,874 @@
+{
+  "s3a_2026": {
+    "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27S3A_SL_2_FRP____2026%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate",
+    "status": 200,
+    "body": {
+      "@odata.context": "$metadata#Products(Name,Id,ContentLength,S3Path,ContentDate)",
+      "value": [
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "725f8a8a-eb95-4f05-94ec-b673e03ed491",
+          "Name": "S3A_SL_2_FRP____20260627T102659_20260627T102959_20260628T220459_0179_141_079_4320_PS1_O_NT_005.SEN3",
+          "ContentLength": 77060771,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/06/27/S3A_SL_2_FRP____20260627T102659_20260627T102959_20260628T220459_0179_141_079_4320_PS1_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-06-27T10:26:58.667710Z",
+            "End": "2026-06-27T10:29:58.667710Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "adf78e4f-6c6c-4e5d-8171-df0472bbe9fc",
+          "Name": "S3A_SL_2_FRP____20260422T060412_20260422T060712_20260423T203619_0179_138_291_0000_PS1_O_NT_005.SEN3",
+          "ContentLength": 70601882,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/04/22/S3A_SL_2_FRP____20260422T060412_20260422T060712_20260423T203619_0179_138_291_0000_PS1_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-04-22T06:04:11.630432Z",
+            "End": "2026-04-22T06:07:11.630432Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "23827b2e-482e-4bdf-883a-2ee84005b0b1",
+          "Name": "S3A_SL_2_FRP____20260513T010722_20260513T011022_20260514T143700_0179_139_202_3060_PS1_O_NT_005.SEN3",
+          "ContentLength": 72459574,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/05/13/S3A_SL_2_FRP____20260513T010722_20260513T011022_20260514T143700_0179_139_202_3060_PS1_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-05-13T01:07:22.282842Z",
+            "End": "2026-05-13T01:10:22.282842Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "e757c626-76bf-4fdd-8dc7-62d3708a9c80",
+          "Name": "S3A_SL_2_FRP____20260115T061403_20260115T061703_20260116T163511_0179_135_062_5760_PS1_O_NT_004.SEN3",
+          "ContentLength": 69028178,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/01/15/S3A_SL_2_FRP____20260115T061403_20260115T061703_20260116T163511_0179_135_062_5760_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2026-01-15T06:14:02.587682Z",
+            "End": "2026-01-15T06:17:02.587682Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "98e09e14-1d0b-4a82-8236-e5b3cec8a452",
+          "Name": "S3A_SL_2_FRP____20260123T125829_20260123T130129_20260125T003445_0179_135_181_0180_PS1_O_NT_004.SEN3",
+          "ContentLength": 70255641,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/01/23/S3A_SL_2_FRP____20260123T125829_20260123T130129_20260125T003445_0179_135_181_0180_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2026-01-23T12:58:29.013002Z",
+            "End": "2026-01-23T13:01:29.013002Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "1cf61498-6acb-4c75-bce7-000be66f5428",
+          "Name": "S3A_SL_2_FRP____20260109T035110_20260109T035310_20260110T142524_0119_134_360_5940_PS1_O_NT_004.SEN3",
+          "ContentLength": 47110586,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/01/09/S3A_SL_2_FRP____20260109T035110_20260109T035310_20260110T142524_0119_134_360_5940_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2026-01-09T03:51:10.265687Z",
+            "End": "2026-01-09T03:53:09.513516Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "835456f4-cf6a-433d-997f-f90339798e0a",
+          "Name": "S3A_SL_2_FRP____20260805T072543_20260805T072843_20260806T224643_0179_142_249_0180_PS1_O_NT_005.SEN3",
+          "ContentLength": 69130924,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/08/05/S3A_SL_2_FRP____20260805T072543_20260805T072843_20260806T224643_0179_142_249_0180_PS1_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-08-05T07:25:43.166320Z",
+            "End": "2026-08-05T07:28:43.166320Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "80dd68df-84fe-4ce6-83f2-270e74763fc3",
+          "Name": "S3A_SL_2_FRP____20260130T191110_20260130T191410_20260201T055319_0179_135_284_3240_PS1_O_NT_004.SEN3",
+          "ContentLength": 69471249,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/01/30/S3A_SL_2_FRP____20260130T191110_20260130T191410_20260201T055319_0179_135_284_3240_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2026-01-30T19:11:10.379944Z",
+            "End": "2026-01-30T19:14:10.379944Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "da3d9b6c-b287-4d07-acbc-ab2dfaf4e397",
+          "Name": "S3A_SL_2_FRP____20260805T085843_20260805T090143_20260806T224840_0179_142_249_5760_PS1_O_NT_005.SEN3",
+          "ContentLength": 70487069,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/08/05/S3A_SL_2_FRP____20260805T085843_20260805T090143_20260806T224840_0179_142_249_5760_PS1_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-08-05T08:58:43.166320Z",
+            "End": "2026-08-05T09:01:43.166320Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "d8f0b8c0-b295-4f1b-8c3e-5677fcb10be3",
+          "Name": "S3A_SL_2_FRP____20260508T214308_20260508T214608_20260510T105249_0179_139_143_2700_PS1_O_NT_005.SEN3",
+          "ContentLength": 69179819,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/05/08/S3A_SL_2_FRP____20260508T214308_20260508T214608_20260510T105249_0179_139_143_2700_PS1_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-05-08T21:43:08.055577Z",
+            "End": "2026-05-08T21:46:08.055577Z"
+          }
+        }
+      ],
+      "@odata.nextLink": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27S3A_SL_2_FRP____2026%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate&%24skip=10"
+    }
+  },
+  "s3b_2026": {
+    "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27S3B_SL_2_FRP____2026%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate",
+    "status": 200,
+    "body": {
+      "@odata.context": "$metadata#Products(Name,Id,ContentLength,S3Path,ContentDate)",
+      "value": [
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "d1410bff-e350-42b3-99b9-53d189641c80",
+          "Name": "S3B_SL_2_FRP____20260404T053049_20260404T053349_20260405T134159_0179_118_276_2340_ESA_O_NT_005.SEN3",
+          "ContentLength": 80103216,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/04/04/S3B_SL_2_FRP____20260404T053049_20260404T053349_20260405T134159_0179_118_276_2340_ESA_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-04-04T05:30:49.380503Z",
+            "End": "2026-04-04T05:33:49.380503Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "9d973d16-2382-4956-b473-3255ec47753d",
+          "Name": "S3B_SL_2_FRP____20260717T220929_20260717T221229_20260719T074500_0179_122_229_1440_ESA_O_NT_005.SEN3",
+          "ContentLength": 74719403,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/07/17/S3B_SL_2_FRP____20260717T220929_20260717T221229_20260719T074500_0179_122_229_1440_ESA_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-07-17T22:09:28.870358Z",
+            "End": "2026-07-17T22:12:28.870358Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "2f1d0022-b728-4645-93ad-f48a57f0c9d6",
+          "Name": "S3B_SL_2_FRP____20260407T231908_20260407T232208_20260409T062058_0180_118_329_4500_ESA_O_NT_005.SEN3",
+          "ContentLength": 73868602,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/04/07/S3B_SL_2_FRP____20260407T231908_20260407T232208_20260409T062058_0180_118_329_4500_ESA_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-04-07T23:19:08.129589Z",
+            "End": "2026-04-07T23:22:08.129589Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "c11ef737-bf71-4ace-9aed-bc9b50a5df0d",
+          "Name": "S3B_SL_2_FRP____20260407T230708_20260407T231008_20260409T062031_0179_118_329_3780_ESA_O_NT_005.SEN3",
+          "ContentLength": 71842758,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/04/07/S3B_SL_2_FRP____20260407T230708_20260407T231008_20260409T062031_0179_118_329_3780_ESA_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-04-07T23:07:08.129589Z",
+            "End": "2026-04-07T23:10:08.129589Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "754ce19b-4093-4164-9cae-160f07be66d7",
+          "Name": "S3B_SL_2_FRP____20260717T231229_20260717T231529_20260719T074714_0179_122_229_5220_ESA_O_NT_005.SEN3",
+          "ContentLength": 72263116,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/07/17/S3B_SL_2_FRP____20260717T231229_20260717T231529_20260719T074714_0179_122_229_5220_ESA_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-07-17T23:12:28.870358Z",
+            "End": "2026-07-17T23:15:28.870358Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "c06d5909-a477-48df-ae91-8ee9b924cafe",
+          "Name": "S3B_SL_2_FRP____20260529T051942_20260529T052242_20260530T140340_0179_120_290_3240_ESA_O_NT_005.SEN3",
+          "ContentLength": 69540545,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/05/29/S3B_SL_2_FRP____20260529T051942_20260529T052242_20260530T140340_0179_120_290_3240_ESA_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-05-29T05:19:41.846431Z",
+            "End": "2026-05-29T05:22:41.846431Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "13bb8618-dd64-4c78-a842-e7a3f2f90f6e",
+          "Name": "S3B_SL_2_FRP____20260205T221522_20260205T221822_20260207T053921_0179_116_229_1800_ESA_O_NT_004.SEN3",
+          "ContentLength": 77650764,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/02/05/S3B_SL_2_FRP____20260205T221522_20260205T221822_20260207T053921_0179_116_229_1800_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2026-02-05T22:15:22.407729Z",
+            "End": "2026-02-05T22:18:22.407729Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "b74ee389-0fb3-40cf-9c0b-cf3d834c8c97",
+          "Name": "S3B_SL_2_FRP____20260416T111934_20260416T112234_20260417T184951_0179_119_065_5760_ESA_O_NT_005.SEN3",
+          "ContentLength": 69780639,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/04/16/S3B_SL_2_FRP____20260416T111934_20260416T112234_20260417T184951_0179_119_065_5760_ESA_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-04-16T11:19:34.020099Z",
+            "End": "2026-04-16T11:22:34.020099Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "22a3106f-4a5a-4f48-86d5-373e52a8cf29",
+          "Name": "S3B_SL_2_FRP____20260717T230929_20260717T231229_20260719T074707_0179_122_229_5040_ESA_O_NT_005.SEN3",
+          "ContentLength": 71857406,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/07/17/S3B_SL_2_FRP____20260717T230929_20260717T231229_20260719T074707_0179_122_229_5040_ESA_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-07-17T23:09:28.870358Z",
+            "End": "2026-07-17T23:12:28.870358Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "7638e3fd-cbcc-456c-b3ae-e607accf9840",
+          "Name": "S3B_SL_2_FRP____20260614T232635_20260614T232935_20260616T102015_0179_121_144_2700_ESA_O_NT_005.SEN3",
+          "ContentLength": 67925701,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2026/06/14/S3B_SL_2_FRP____20260614T232635_20260614T232935_20260616T102015_0179_121_144_2700_ESA_O_NT_005.SEN3",
+          "ContentDate": {
+            "Start": "2026-06-14T23:26:35.419779Z",
+            "End": "2026-06-14T23:29:35.419779Z"
+          }
+        }
+      ],
+      "@odata.nextLink": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27S3B_SL_2_FRP____2026%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate&%24skip=10"
+    }
+  },
+  "s3a_2025": {
+    "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27S3A_SL_2_FRP____2025%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate",
+    "status": 200,
+    "body": {
+      "@odata.context": "$metadata#Products(Name,Id,ContentLength,S3Path,ContentDate)",
+      "value": [
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "86980c83-e520-4c3d-b5eb-b23ab4e8b4fe",
+          "Name": "S3A_SL_2_FRP____20250115T024633_20250115T024933_20250116T125747_0179_121_246_1620_PS1_O_NT_004.SEN3",
+          "ContentLength": 72842160,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/01/15/S3A_SL_2_FRP____20250115T024633_20250115T024933_20250116T125747_0179_121_246_1620_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-01-15T02:46:33.087399Z",
+            "End": "2025-01-15T02:49:33.087399Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "5627b852-dc31-4e71-b1d1-5131ac6ce73b",
+          "Name": "S3A_SL_2_FRP____20250122T110313_20250122T110613_20250123T210946_0179_121_351_0000_PS1_O_NT_004.SEN3",
+          "ContentLength": 69801452,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/01/22/S3A_SL_2_FRP____20250122T110313_20250122T110613_20250123T210946_0179_121_351_0000_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-01-22T11:03:12.648486Z",
+            "End": "2025-01-22T11:06:12.648486Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "39205f88-624b-43a3-a1df-3470053e35a5",
+          "Name": "S3A_SL_2_FRP____20251020T015212_20251020T015512_20251021T124846_0179_131_359_4860_PS1_O_NT_004.SEN3",
+          "ContentLength": 73273458,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/10/20/S3A_SL_2_FRP____20251020T015212_20251020T015512_20251021T124846_0179_131_359_4860_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-10-20T01:52:12.075005Z",
+            "End": "2025-10-20T01:55:12.075005Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "df5d29cb-ec3d-4fb9-a60f-0de8845634e7",
+          "Name": "S3A_SL_2_FRP____20250112T163059_20250112T163359_20250114T014756_0179_121_211_3960_PS1_O_NT_004.SEN3",
+          "ContentLength": 70578562,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/01/12/S3A_SL_2_FRP____20250112T163059_20250112T163359_20250114T014756_0179_121_211_3960_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-01-12T16:30:59.417466Z",
+            "End": "2025-01-12T16:33:59.417466Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "b7452577-a1dc-42c1-9457-88344666aec2",
+          "Name": "S3A_SL_2_FRP____20250526T112721_20250526T113021_20250527T215039_0179_126_194_2340_PS1_O_NT_004.SEN3",
+          "ContentLength": 70679044,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/05/26/S3A_SL_2_FRP____20250526T112721_20250526T113021_20250527T215039_0179_126_194_2340_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-05-26T11:27:21.432042Z",
+            "End": "2025-05-26T11:30:21.432042Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "935226b4-2d45-4c2b-b607-8103769422fa",
+          "Name": "S3A_SL_2_FRP____20251020T005212_20251020T005512_20251021T124734_0179_131_359_1260_PS1_O_NT_004.SEN3",
+          "ContentLength": 78930483,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/10/20/S3A_SL_2_FRP____20251020T005212_20251020T005512_20251021T124734_0179_131_359_1260_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-10-20T00:52:12.075005Z",
+            "End": "2025-10-20T00:55:12.075005Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "a30ec64a-118c-41fe-9e7b-c19809ae4209",
+          "Name": "S3A_SL_2_FRP____20251020T010412_20251020T010712_20251021T124743_0180_131_359_1980_PS1_O_NT_004.SEN3",
+          "ContentLength": 77091946,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/10/20/S3A_SL_2_FRP____20251020T010412_20251020T010712_20251021T124743_0180_131_359_1980_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-10-20T01:04:12.075005Z",
+            "End": "2025-10-20T01:07:12.075005Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "7901862e-a01a-4fe9-9531-ffddd8addd2b",
+          "Name": "S3A_SL_2_FRP____20251020T011612_20251020T011912_20251021T124824_0179_131_359_2700_PS1_O_NT_004.SEN3",
+          "ContentLength": 69638281,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/10/20/S3A_SL_2_FRP____20251020T011612_20251020T011912_20251021T124824_0179_131_359_2700_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-10-20T01:16:12.075005Z",
+            "End": "2025-10-20T01:19:12.075005Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "fa74cc05-0f90-4418-abc6-c86798fc2a69",
+          "Name": "S3A_SL_2_FRP____20251020T012512_20251020T012812_20251021T124826_0180_131_359_3240_PS1_O_NT_004.SEN3",
+          "ContentLength": 73773921,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/10/20/S3A_SL_2_FRP____20251020T012512_20251020T012812_20251021T124826_0180_131_359_3240_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-10-20T01:25:12.075005Z",
+            "End": "2025-10-20T01:28:12.075005Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "ec080ca6-136a-4d76-870e-e0d2baaee901",
+          "Name": "S3A_SL_2_FRP____20250203T154357_20250203T154657_20250205T015021_0179_122_139_5400_PS1_O_NT_004.SEN3",
+          "ContentLength": 71948274,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/02/03/S3A_SL_2_FRP____20250203T154357_20250203T154657_20250205T015021_0179_122_139_5400_PS1_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-02-03T15:43:56.685579Z",
+            "End": "2025-02-03T15:46:56.685579Z"
+          }
+        }
+      ],
+      "@odata.nextLink": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27S3A_SL_2_FRP____2025%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate&%24skip=10"
+    }
+  },
+  "s3b_2025": {
+    "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27S3B_SL_2_FRP____2025%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate",
+    "status": 200,
+    "body": {
+      "@odata.context": "$metadata#Products(Name,Id,ContentLength,S3Path,ContentDate)",
+      "value": [
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "69f76a51-f992-4a73-af9c-412f637be37d",
+          "Name": "S3B_SL_2_FRP____20250124T181155_20250124T181455_20250125T110817_0179_102_241_0900_PS2_O_NT_004.SEN3",
+          "ContentLength": 76945241,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/01/24/S3B_SL_2_FRP____20250124T181155_20250124T181455_20250125T110817_0179_102_241_0900_PS2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-01-24T18:11:54.903691Z",
+            "End": "2025-01-24T18:14:54.903691Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "a087017f-1b91-3481-a3fa-b295c02880dd",
+          "Name": "S3B_SL_2_FRP____20250224T125916_20250224T130216_20250227T025716_0179_103_295_0360_ESA_O_NT_004.SEN3",
+          "ContentLength": 74784856,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/02/24/S3B_SL_2_FRP____20250224T125916_20250224T130216_20250227T025716_0179_103_295_0360_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-02-24T12:59:15.715232Z",
+            "End": "2025-02-24T13:02:15.715232Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "2d050eff-5afd-3281-8811-828194ca5e17",
+          "Name": "S3B_SL_2_FRP____20250730T152536_20250730T152836_20250731T215838_0179_109_210_5940_ESA_O_NT_004.SEN3",
+          "ContentLength": 73128538,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/07/30/S3B_SL_2_FRP____20250730T152536_20250730T152836_20250731T215838_0179_109_210_5940_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-07-30T15:25:35.846145Z",
+            "End": "2025-07-30T15:28:35.846145Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "608a90ae-9baf-3f72-80a7-bb6944cec1d3",
+          "Name": "S3B_SL_2_FRP____20250521T150126_20250521T150426_20250527T212158_0179_106_367_3600_ESA_O_NT_004.SEN3",
+          "ContentLength": 71221610,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/05/21/S3B_SL_2_FRP____20250521T150126_20250521T150426_20250527T212158_0179_106_367_3600_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-05-21T15:01:25.933553Z",
+            "End": "2025-05-21T15:04:25.933553Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "4b613cf6-05b0-30d6-8f3b-bf632b7c191a",
+          "Name": "S3B_SL_2_FRP____20250521T145826_20250521T150126_20250527T212150_0179_106_367_3420_ESA_O_NT_004.SEN3",
+          "ContentLength": 70055924,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/05/21/S3B_SL_2_FRP____20250521T145826_20250521T150126_20250527T212150_0179_106_367_3420_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-05-21T14:58:25.933553Z",
+            "End": "2025-05-21T15:01:25.933553Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "de2b0638-ec59-375b-be44-67aa95eb72cd",
+          "Name": "S3B_SL_2_FRP____20250224T131716_20250224T132016_20250227T025759_0179_103_295_1440_ESA_O_NT_004.SEN3",
+          "ContentLength": 75616478,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/02/24/S3B_SL_2_FRP____20250224T131716_20250224T132016_20250227T025759_0179_103_295_1440_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-02-24T13:17:15.715232Z",
+            "End": "2025-02-24T13:20:15.715232Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "1b41c7af-23dc-372e-b09d-596d99b2f1ee",
+          "Name": "S3B_SL_2_FRP____20250722T073707_20250722T074007_20250723T151556_0179_109_092_1620_ESA_O_NT_004.SEN3",
+          "ContentLength": 73995579,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/07/22/S3B_SL_2_FRP____20250722T073707_20250722T074007_20250723T151556_0179_109_092_1620_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-07-22T07:37:07.139798Z",
+            "End": "2025-07-22T07:40:07.139798Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "6a36e583-b197-3537-95d8-e1ce578fe67e",
+          "Name": "S3B_SL_2_FRP____20250722T073407_20250722T073707_20250723T151548_0179_109_092_1440_ESA_O_NT_004.SEN3",
+          "ContentLength": 73073165,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/07/22/S3B_SL_2_FRP____20250722T073407_20250722T073707_20250723T151548_0179_109_092_1440_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-07-22T07:34:07.139798Z",
+            "End": "2025-07-22T07:37:07.139798Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "68de072d-a575-3106-bc68-94debdb67dc9",
+          "Name": "S3B_SL_2_FRP____20250712T223152_20250712T223452_20250714T045120_0179_108_343_3240_ESA_O_NT_004.SEN3",
+          "ContentLength": 70806384,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/07/12/S3B_SL_2_FRP____20250712T223152_20250712T223452_20250714T045120_0179_108_343_3240_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-07-12T22:31:52.212116Z",
+            "End": "2025-07-12T22:34:52.212116Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "b43e2b19-acf0-4b3a-94d9-51580365ac29",
+          "Name": "S3B_SL_2_FRP____20250806T004325_20250806T004625_20250807T073451_0179_109_302_0360_ESA_O_NT_004.SEN3",
+          "ContentLength": 68724181,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2025/08/06/S3B_SL_2_FRP____20250806T004325_20250806T004625_20250807T073451_0179_109_302_0360_ESA_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2025-08-06T00:43:24.577523Z",
+            "End": "2025-08-06T00:46:24.577523Z"
+          }
+        }
+      ],
+      "@odata.nextLink": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27S3B_SL_2_FRP____2025%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate&%24skip=10"
+    }
+  },
+  "s3a_plain": {
+    "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27SL_2_FRP%27%29+and+contains%28Name%2C%27S3A%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate",
+    "status": 200,
+    "body": {
+      "@odata.context": "$metadata#Products(Name,Id,ContentLength,S3Path,ContentDate)",
+      "value": [
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "0a9798ab-9366-4fa3-80e7-eaae981d7dcf",
+          "Name": "S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+          "ContentLength": 68757484,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/11/17/S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-11-17T15:43:51.752000Z",
+            "End": "2020-11-17T15:46:51.752000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "24a5876e-c7d6-4629-ae08-c7bfa4028e6d",
+          "Name": "S3A_SL_2_FRP____20201231T214040_20201231T214340_20210102T023346_0179_066_385_5040_LN2_O_NT_004.SEN3",
+          "ContentLength": 69040767,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T214040_20201231T214340_20210102T023346_0179_066_385_5040_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T21:40:40.124000Z",
+            "End": "2020-12-31T21:43:40.124000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "a3ffdab2-8269-4b6d-95ff-ef1c8995608d",
+          "Name": "S3A_SL_2_FRP____20201231T231839_20201231T232139_20210102T041123_0179_067_001_4860_LN2_O_NT_004.SEN3",
+          "ContentLength": 69688255,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T231839_20201231T232139_20210102T041123_0179_067_001_4860_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T23:18:39.308000Z",
+            "End": "2020-12-31T23:21:39.308000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "f4f0ece3-465f-4667-950f-5717c052dc60",
+          "Name": "S3A_SL_2_FRP____20201231T101645_20201231T101945_20210101T162101_0179_066_379_0360_LN2_O_NT_004.SEN3",
+          "ContentLength": 67814852,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T101645_20201231T101945_20210101T162101_0179_066_379_0360_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T10:16:44.602000Z",
+            "End": "2020-12-31T10:19:44.602000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "b819adbc-814d-47fa-a1b1-8f357215cf13",
+          "Name": "S3A_SL_2_FRP____20201231T204940_20201231T205240_20210102T023111_0180_066_385_1980_LN2_O_NT_004.SEN3",
+          "ContentLength": 71854240,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T204940_20201231T205240_20210102T023111_0180_066_385_1980_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T20:49:40.124000Z",
+            "End": "2020-12-31T20:52:40.124000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "0dc69637-0788-4bf8-97cf-82a97f2d6d06",
+          "Name": "S3A_SL_2_FRP____20201231T224239_20201231T224539_20210102T040936_0179_067_001_2700_LN2_O_NT_004.SEN3",
+          "ContentLength": 66973975,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T224239_20201231T224539_20210102T040936_0179_067_001_2700_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T22:42:39.308000Z",
+            "End": "2020-12-31T22:45:39.308000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "96003f1e-c818-4370-923a-9afc35cf8575",
+          "Name": "S3A_SL_2_FRP____20201231T225739_20201231T230039_20210102T041021_0179_067_001_3600_LN2_O_NT_004.SEN3",
+          "ContentLength": 70953416,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T225739_20201231T230039_20210102T041021_0179_067_001_3600_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T22:57:39.308000Z",
+            "End": "2020-12-31T23:00:39.308000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "8cc4e049-db34-4b77-a05f-94ae53cc8833",
+          "Name": "S3A_SL_2_FRP____20201231T180342_20201231T180642_20210101T230345_0179_066_383_4140_LN2_O_NT_004.SEN3",
+          "ContentLength": 69030676,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T180342_20201231T180642_20210101T230345_0179_066_383_4140_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T18:03:41.544000Z",
+            "End": "2020-12-31T18:06:41.544000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "77812d18-9d99-4c31-a1f3-7eaa3e3dbf3b",
+          "Name": "S3A_SL_2_FRP____20201231T010449_20201231T010749_20210101T062833_0179_066_373_3600_LN2_O_NT_004.SEN3",
+          "ContentLength": 68976870,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T010449_20201231T010749_20210101T062833_0179_066_373_3600_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T01:04:49.138000Z",
+            "End": "2020-12-31T01:07:49.138000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "cce7f05e-d40a-4ba3-9b0f-4b596147b2d5",
+          "Name": "S3A_SL_2_FRP____20201231T045048_20201231T045348_20210101T095555_0179_066_375_5040_LN2_O_NT_004.SEN3",
+          "ContentLength": 68628136,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3A_SL_2_FRP____20201231T045048_20201231T045348_20210101T095555_0179_066_375_5040_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T04:50:47.551000Z",
+            "End": "2020-12-31T04:53:47.551000Z"
+          }
+        }
+      ],
+      "@odata.nextLink": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27SL_2_FRP%27%29+and+contains%28Name%2C%27S3A%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate&%24skip=10"
+    }
+  },
+  "s3b_plain": {
+    "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27SL_2_FRP%27%29+and+contains%28Name%2C%27S3B%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate",
+    "status": 200,
+    "body": {
+      "@odata.context": "$metadata#Products(Name,Id,ContentLength,S3Path,ContentDate)",
+      "value": [
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "6dcaf73c-a2c1-42b8-8fb3-58a2822e7bf5",
+          "Name": "S3B_SL_2_FRP____20201231T235916_20210101T000216_20210102T043741_0179_047_245_3600_LN2_O_NT_004.SEN3",
+          "ContentLength": 70559169,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T235916_20210101T000216_20210102T043741_0179_047_245_3600_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T23:59:16.192000Z",
+            "End": "2021-01-01T00:02:16.192000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "8ff2a51f-02d6-48c5-a6e6-944bfa2cb60c",
+          "Name": "S3B_SL_2_FRP____20201231T233216_20201231T233516_20210102T043615_0180_047_245_1980_LN2_O_NT_004.SEN3",
+          "ContentLength": 70276790,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T233216_20201231T233516_20210102T043615_0180_047_245_1980_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T23:32:16.192000Z",
+            "End": "2020-12-31T23:35:16.192000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "074dde1b-5dde-4f45-8377-f28b94abf044",
+          "Name": "S3B_SL_2_FRP____20201231T235016_20201231T235316_20210102T043711_0179_047_245_3060_LN2_O_NT_004.SEN3",
+          "ContentLength": 69548834,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T235016_20201231T235316_20210102T043711_0179_047_245_3060_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T23:50:16.192000Z",
+            "End": "2020-12-31T23:53:16.192000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "04bee0eb-0130-4427-9f33-03e8d099d550",
+          "Name": "S3B_SL_2_FRP____20201231T112722_20201231T113022_20210101T170840_0179_047_237_0900_LN2_O_NT_004.SEN3",
+          "ContentLength": 72939886,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T112722_20201231T113022_20210101T170840_0179_047_237_0900_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T11:27:21.611000Z",
+            "End": "2020-12-31T11:30:21.611000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "6f61c9c1-7c54-4cb1-af18-063e2d7ba7a8",
+          "Name": "S3B_SL_2_FRP____20201231T015126_20201231T015426_20210101T070853_0179_047_231_2700_LN2_O_NT_004.SEN3",
+          "ContentLength": 68251106,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T015126_20201231T015426_20210101T070853_0179_047_231_2700_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T01:51:26.234000Z",
+            "End": "2020-12-31T01:54:26.234000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "5098a7da-9ef5-4ddb-aeb5-1e7f43f4de42",
+          "Name": "S3B_SL_2_FRP____20201231T215117_20201231T215417_20210102T025646_0179_047_243_1980_LN2_O_NT_004.SEN3",
+          "ContentLength": 69107067,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T215117_20201231T215417_20210102T025646_0179_047_243_1980_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T21:51:17.042000Z",
+            "End": "2020-12-31T21:54:17.042000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "8cf78dcd-651a-48b6-80c0-c972f4aa4075",
+          "Name": "S3B_SL_2_FRP____20201231T115722_20201231T120022_20210101T171010_0179_047_237_2700_LN2_O_NT_004.SEN3",
+          "ContentLength": 65939819,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T115722_20201231T120022_20210101T171010_0179_047_237_2700_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T11:57:21.611000Z",
+            "End": "2020-12-31T12:00:21.611000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "d9ea0ad3-21e9-4446-a2b7-679098bdd94b",
+          "Name": "S3B_SL_2_FRP____20201231T211018_20201231T211318_20210102T012713_0179_047_242_5580_LN2_O_NT_004.SEN3",
+          "ContentLength": 71143043,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T211018_20201231T211318_20210102T012713_0179_047_242_5580_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T21:10:17.848000Z",
+            "End": "2020-12-31T21:13:17.848000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "8ef76af6-9794-4239-89fd-29fbef3e694f",
+          "Name": "S3B_SL_2_FRP____20201231T145520_20201231T145820_20210101T202451_0179_047_239_1260_LN2_O_NT_004.SEN3",
+          "ContentLength": 68921177,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T145520_20201231T145820_20210101T202451_0179_047_239_1260_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T14:55:19.979000Z",
+            "End": "2020-12-31T14:58:19.979000Z"
+          }
+        },
+        {
+          "@odata.mediaContentType": "application/octet-stream",
+          "Id": "4153a5a7-7c68-4071-baa4-6474e03f6f08",
+          "Name": "S3B_SL_2_FRP____20201231T170919_20201231T171219_20210101T220158_0179_047_240_3240_LN2_O_NT_004.SEN3",
+          "ContentLength": 66651459,
+          "S3Path": "/eodata/Sentinel-3/SLSTR/SL_2_FRP___/2020/12/31/S3B_SL_2_FRP____20201231T170919_20201231T171219_20210101T220158_0179_047_240_3240_LN2_O_NT_004.SEN3",
+          "ContentDate": {
+            "Start": "2020-12-31T17:09:19.270000Z",
+            "End": "2020-12-31T17:12:19.270000Z"
+          }
+        }
+      ],
+      "@odata.nextLink": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=contains%28Name%2C%27SL_2_FRP%27%29+and+contains%28Name%2C%27S3B%27%29&%24top=10&%24select=Name%2CId%2CContentLength%2CS3Path%2CContentDate&%24skip=10"
+    }
+  },
+  "old_nodes_children": {
+    "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes",
+    "status": 200,
+    "body": {
+      "result": [
+        {
+          "Id": "flags_in.nc",
+          "Name": "flags_in.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(flags_in.nc)/Nodes"
+          },
+          "ContentLength": 1576640,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "geodetic_tx.nc",
+          "Name": "geodetic_tx.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(geodetic_tx.nc)/Nodes"
+          },
+          "ContentLength": 1680569,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "quicklook.jpg",
+          "Name": "quicklook.jpg",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(quicklook.jpg)/Nodes"
+          },
+          "ContentLength": 8657,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "time_in.nc",
+          "Name": "time_in.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(time_in.nc)/Nodes"
+          },
+          "ContentLength": 64489,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "FRP_in.nc",
+          "Name": "FRP_in.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(FRP_in.nc)/Nodes"
+          },
+          "ContentLength": 208677,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "cartesian_in.nc",
+          "Name": "cartesian_in.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(cartesian_in.nc)/Nodes"
+          },
+          "ContentLength": 4722336,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "xfdumanifest.xml",
+          "Name": "xfdumanifest.xml",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(xfdumanifest.xml)/Nodes"
+          },
+          "ContentLength": 130926,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "cartesian_fn.nc",
+          "Name": "cartesian_fn.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(cartesian_fn.nc)/Nodes"
+          },
+          "ContentLength": 4771574,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "cartesian_tx.nc",
+          "Name": "cartesian_tx.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(cartesian_tx.nc)/Nodes"
+          },
+          "ContentLength": 41865,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "flags_fn.nc",
+          "Name": "flags_fn.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(flags_fn.nc)/Nodes"
+          },
+          "ContentLength": 1135139,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "geodetic_in.nc",
+          "Name": "geodetic_in.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(geodetic_in.nc)/Nodes"
+          },
+          "ContentLength": 7462714,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "indices_fn.nc",
+          "Name": "indices_fn.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(indices_fn.nc)/Nodes"
+          },
+          "ContentLength": 952078,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "indices_in.nc",
+          "Name": "indices_in.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(indices_in.nc)/Nodes"
+          },
+          "ContentLength": 915410,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "geodetic_fn.nc",
+          "Name": "geodetic_fn.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(geodetic_fn.nc)/Nodes"
+          },
+          "ContentLength": 7494315,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "geometry_tn.nc",
+          "Name": "geometry_tn.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(geometry_tn.nc)/Nodes"
+          },
+          "ContentLength": 3418475,
+          "ChildrenNumber": 0
+        },
+        {
+          "Id": "met_tx.nc",
+          "Name": "met_tx.nc",
+          "Nodes": {
+            "uri": "https://download.dataspace.copernicus.eu/odata/v1/Products(0a9798ab-9366-4fa3-80e7-eaae981d7dcf)/Nodes(S3A_SL_2_FRP____20201117T154352_20201117T154652_20201118T205142_0179_065_139_5400_LN2_O_NT_004.SEN3)/Nodes(met_tx.nc)/Nodes"
+          },
+          "ContentLength": 34168222,
+          "ChildrenNumber": 0
+        }
+      ]
+    }
+  }
+}
