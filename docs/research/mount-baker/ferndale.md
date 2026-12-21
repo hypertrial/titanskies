@@ -1,6 +1,6 @@
 # Did Mount Baker snow change the Ferndale flood forecast?
 
-**Reducing the estimated Mount Baker contribution changed simulated river flow slightly but left the timing of every modeled crossing unchanged.** The radar signal was present before the December 10, 2025 warning. The two longer forecasts reached a flow associated with flood stage six hours earlier than our reconstructions did. That timing error leaves the effect on the official forecast and warning unresolved.
+**Reducing the estimated Mount Baker contribution changed simulated river flow slightly. At all three comparison levels, the first crossing hour stayed the same or neither simulation crossed within the forecast window.** The radar signal was present before the December 10, 2025 warning. The two longer forecasts reached a flow associated with flood stage six hours earlier than our reconstructions did. That timing error leaves the effect on the official forecast and warning unresolved.
 
 The [snow-storage checks](verification.md) establish how the model can transfer snow into runoff. The downstream tests below use [regional routing](forecast.md) and archived observations. Lean and Z3 do not verify these December forecast scenarios or the warning decision.
 
@@ -34,7 +34,7 @@ Only the two medium forecasts extended to the predicted crest. We checked all 18
 
 ## How much did the simulated flow change?
 
-The table uses the longer history starting December 9 at 00 UTC, the full estimated removal and a 0.5 m minimum channel width. All values are Ferndale flows in m³/s. The crest column uses the time named in the original warning, regardless of when a model's own peak occurred.
+The table uses the longer history starting December 9 at 00 UTC and a 0.5 m minimum channel width. The 00 UTC run included 217,562 m³ of screened snowfall through initialization. The 06 UTC run included 247,625 m³ because additional snow qualified through 02 UTC. Both runs applied the full estimated reduction after allocating snowfall to each reach and limiting removal to available drainage. All values are Ferndale flows in m³/s. The crest column uses the time named in the original warning, regardless of when a model's own peak occurred.
 
 | December 10 start | Archived flow at predicted crest | Simulated reduction at that time | Largest absolute change over window | Largest control discrepancy from archive |
 | --- | ---: | ---: | ---: | ---: |
