@@ -66,10 +66,10 @@ def test_dag_missing_executable_fails_node_instead_of_crashing(tmp_path: Path) -
 
 def test_dag_jobs_one_respects_dependencies_over_declaration_order(tmp_path: Path) -> None:
     runner = _runner()
-    marker = tmp_path / "order.txt"
+    marker = tmp_path / "stage order.txt"
     nodes = [
-        runner.Node("second", ("sh", "-c", f"printf b >> {marker}"), deps=("first",)),
-        runner.Node("first", ("sh", "-c", f"printf a >> {marker}")),
+        runner.Node("second", ("sh", "-c", 'printf b >> "$1"', "sh", str(marker)), deps=("first",)),
+        runner.Node("first", ("sh", "-c", 'printf a >> "$1"', "sh", str(marker))),
     ]
     code = runner.run_dag(
         nodes,

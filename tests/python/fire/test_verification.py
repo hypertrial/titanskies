@@ -250,16 +250,17 @@ def test_aggregate_fallback_when_pair_cap_exceeded() -> None:
     assert result.status == SAT
 
 
-def test_timeout_is_not_counted_as_contradiction() -> None:
+def test_timeout_is_not_counted_as_contradiction(tmp_path: Path) -> None:
     from dataclasses import replace
 
     from ingest.fire.pipeline import audit_path, build_scan_summary
     from ingest.fire.verification import TIMEOUT, ConsistencyResult
 
-    contract, observation = _decode_synthetic([singleton_pixel()])
+    contract = load_contract()
+    path = write_synthetic_netcdf(tmp_path / "test scan.nc", [singleton_pixel()])
     real_outcome = audit_path(
-        Path(observation.source_url.replace("file://", "")),
-        source_url=observation.source_url,
+        path,
+        source_url=path.as_uri(),
         contract=contract,
         git_revision="test",
     )
