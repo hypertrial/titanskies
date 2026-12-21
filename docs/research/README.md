@@ -1,6 +1,6 @@
 # Local Satellite Research
 
-See [Mount Baker radar precipitation and modeled runoff](mount-baker/README.md) for the four-track investigation and local replay.
+See [Mount Baker radar precipitation and modeled runoff](mount-baker/README.md) for the four-track investigation and local replay. The [Ferndale flood forecast study](mount-baker/ferndale.md) compares 18 forecast cycles before the December 2025 warning.
 
 See [Future Data Investigation Priorities](FUTURE_DATA_PRIORITIES.md) for the ranked weather, water and climate research opportunities.
 
