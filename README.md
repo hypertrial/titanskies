@@ -140,3 +140,7 @@ The former smoke-forecast/AQI product (contract v8: 37 hours, eight providers) i
 - `GET /api/healthz` is a process liveness probe. Fire publication health is `scripts/check-publication.py --fire` (Compose healthcheck).
 
 Docker has no HTTP ingest or administration endpoint. No deployment or infrastructure change is made by the verification commands above.
+
+## Source 412 Rainfall Study
+
+See the [2026 rainfall comparison](research_notes/source-412/README.md) for the findings, sampling limitations, analysis code and offline checks.

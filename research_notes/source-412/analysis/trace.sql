@@ -1,0 +1,16 @@
+set threads=2;
+set memory_limit='3GB';
+set temp_directory='tmp/trace';
+attach '../precip-trace/trace.db' as tr (read_only);
+attach '../radius/radius.db' as p (read_only);
+create temp table x as select * from read_csv('analysis/extremes.csv',header=true,types={'sid':'VARCHAR','code':'VARCHAR','station':'VARCHAR'});
+select if(count(*)=count(distinct (station,dy)) and count(*)=(select count(*) from ext where greatest(pub10,ref_raw,hourly10,at23,ref10)>=1000),'PASS extreme union',error('missing extreme')) from x;
+copy (select x.station,x.dy,x.cc,x.loc,x.sid,x.pub10,x.ref_all,x.at23,x.review,x.n2,x.n5,x.hit, g.dy-x.dy as offset_days,g.value_mm,g.s,g.m,g.q,g.tm,case when g.s='2' then 'SSOD source' when g.s is null then 'no source' else 'other source, lineage unresolved' end as evidence from x left join tr.prcp g on g.station=x.station and g.dy between x.dy-1 and x.dy+1 order by 1,2,13) to 'analysis/extreme-neighbors.csv' (header);
+copy (select x.station,x.dy,x.sid,x.cc,x.review,x.pub10,x.ref_all,x.at23,x.hit,f.utc,f.report,f.rain,f.mc,f.qc,f.own1,f.own24,f.arch,f.org,f.bu,f.seq,f.idx,f.donor,f.period,f.pred,f.site5,f.period5,f.five,f.strict2,f.strong5 from x join p.flags f using(station,dy) order by 1,2,f.utc) to 'analysis/extreme-hours.csv.gz' (header,compression gzip);
+copy (select x.cc,count(*) n,countif(x.complete) complete_days,countif(x.high_pub) pub_high,countif(x.high_ref) ref_high,countif(x.high_tail) trailing_high,countif(g.s='2') source2,countif(g.s='2' and g.q is null and g.value_mm=x.val) equal2,countif(g.s<>'2' and g.q is null) other_clean,countif(g.s<>'2' and g.q is null and g.value_mm>=100) other_high,countif(x.hit) markers from x left join tr.prcp g using(station,dy) group by all order by n desc,cc) to 'analysis/extreme-geography.csv' (header);
+copy (select cc,station,dy,sid,loc,pub10,ref_all,annual2,annual_q,code,hit,n2,n5 from ext where hit and reproduced and annual_q is null and annual2=val order by dy,station) to 'analysis/annual-chain.csv' (header);
+select count(*),countif(pub10>=1000),countif(pub10>=500),countif(complete) from ext where hit and reproduced and annual_q is null and annual2=val;
+select count(*),countif(high_pub),countif(high_ref),countif(high_tail),countif(high_parts),countif(complete),countif(high_pub and high_ref), countif(hit),countif(high_pub and hit) from x;
+select count(*) n,sum(nr) n_hours from x;
+select count(*) n,countif(g.s<>'2' and g.q is null) clean_other,countif(g.s<>'2' and g.q is null and g.value_mm>=100) high_other from x left join tr.prcp g using(station,dy);
+select count(*) n,countif(ref_all is not null),countif(ref_all is not null and pub10<>ref_all),countif(ref_all is not null and pub10>ref_all) from ext where complete;

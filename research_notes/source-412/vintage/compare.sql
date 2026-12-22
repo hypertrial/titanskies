@@ -1,0 +1,12 @@
+set threads=2;
+set memory_limit='2GB';
+set temp_directory='tmp';
+create temp table v as select station,utc,kind::integer kind,amt,mc,qc,report,source,sid native_id from read_csv(getvariable('input'),delim='|',header=true,all_varchar=true);
+create temp table l as select station,utc,kind,amt,mc,qc,report,source,native_id,coalesce(strict2,false) or coalesce(strong5,false) signature from '../fields/ledger.parquet';
+select 'vintage census' label,count(*) fields,count(distinct (station,utc,kind,native_id)) keys,min(utc) first_utc,max(utc) last_utc,count(distinct station) stations from v;
+create temp table vk as select station,utc,kind,native_id,count(*) n from v group by all;
+create temp table ve as select station,utc,kind,native_id,amt,mc,qc,report,source,count(*) n from v group by all;
+select 'ledger vs vintage' label,count(*) ledger_fields,countif(vk.n is not null) key_present,countif(ve.n is not null) exact_present,countif(vk.n is not null and ve.n is null) key_present_no_exact,countif(signature) signatures,countif(signature and vk.n is not null) signatures_key_present,countif(signature and ve.n is not null) signatures_exact_present,min(l.utc) filter (where signature and ve.n is not null) earliest_exact_signature,countif(vk.n>1) ledger_rows_ambiguous_vintage_key from l left join vk using(station,utc,kind,native_id) left join ve on l.station=ve.station and l.utc=ve.utc and l.kind=ve.kind and l.native_id=ve.native_id and l.amt is not distinct from ve.amt and l.mc is not distinct from ve.mc and l.qc is not distinct from ve.qc and l.report is not distinct from ve.report and l.source is not distinct from ve.source;
+create temp table lk as select station,utc,kind,native_id,count(*) n from l group by all;
+create temp table le as select station,utc,kind,native_id,amt,mc,qc,report,source,count(*) n from l group by all;
+select 'vintage vs ledger' label,count(*) vintage_fields,countif(lk.n is not null) key_present,countif(le.n is not null) exact_present,countif(lk.n is not null and le.n is null) key_present_no_exact,countif(lk.n>1) vintage_rows_ambiguous_ledger_key from v left join lk using(station,utc,kind,native_id) left join le on v.station=le.station and v.utc=le.utc and v.kind=le.kind and v.native_id=le.native_id and v.amt is not distinct from le.amt and v.mc is not distinct from le.mc and v.qc is not distinct from le.qc and v.report is not distinct from le.report and v.source is not distinct from le.source;

@@ -1,0 +1,10 @@
+set threads=2;
+set memory_limit='3GB';
+set temp_directory='tmp/checks';
+copy (select strftime(dy,'%Y-%m') as mn,count(*) nominal_days,countif(complete) comparable,countif(complete)*100.0/count(*) pct,countif(complete and pub10>=500 and ref10<500) pub_only,countif(complete and pub10<500 and ref10>=500) ref_only,countif(complete and nflags>0) coded,countif(hit) signature_days from ext group by 1 order by 1) to 'analysis/time-coverage.csv' (header);
+select countif(complete and dy<'2026-08-01') before_august, countif(complete and dy>='2026-08-01') after_july,countif(complete and pub10>=500 and ref10<500 and dy<'2026-08-01') early_high,countif(complete and pub10<500 and ref10>=500 and dy<'2026-08-01') early_low,countif(complete and cc in ('JA','CH')) japan_china from ext;
+select count(*) cases,count(distinct (station,dy)) unique_days,count(distinct (cc,mon)) strata,min(inclusion) min_probability from 'controls/sample.csv';
+select count(*) candidates, countif(status='sampled') sampled, countif(status='outside grid') spatially_excluded, countif(status='no coordinates') missing_location,countif(status='nodata') missing_satellite from 'satellite/extra.csv';
+select count(*) candidates, countif(status='sampled') sampled,countif(status='nodata') missing_satellite,countif(status='outside grid') spatially_excluded,countif(status='no coordinates') missing_location from 'satellite/extremes.csv';
+select sum(nfields) as all_fields, countif(max24>=1000) as nmax from 'analysis/all-24h-maxima.csv';
+select count(*) n,countif(annual2=val and annual_q is null and hit and reproduced and not original) new_matches from ext;

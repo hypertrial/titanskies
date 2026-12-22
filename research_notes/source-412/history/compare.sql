@@ -1,0 +1,13 @@
+set threads=2;
+set memory_limit='2GB';
+set temp_directory='tmp/history';
+create temp view l as from 'fields/ledger.parquet';
+create temp table p as select * replace(kind::int as kind) from read_csv('history/prefix/fields.csv',all_varchar=true);
+copy (select p.release,count(*) n,countif(l.station is null) absent,countif(l.station is not null and p.amt<>l.amt) changed,countif(l.station is not null and p.amt=l.amt) same_value,countif(l.strict2 or l.strong5) signature from p left join l using (station,utc,kind,native_id) group by all order by all) to 'history/prefix/comparison.csv' (header);
+create temp table files as select filename,substr(member,9,11) station,* exclude(filename) from read_csv('history/july/2026*.csv',filename=true,all_varchar=true);
+create temp table bothfiles as select station from files group by station having count(distinct filename)=2;
+select count(*) common_stations from bothfiles;
+create temp table j as select right(filename,12) as snapshot,station,utc,kind::int as kind,amt,mc,qc,report,sid native_id from read_csv('history/july/2026*.psv',delim='|',header=true,all_varchar=true,filename=true);
+select if(count(*)=count(distinct (snapshot,station,utc,kind,native_id)),'PASS unique release keys',error('duplicate field key')) from j;
+copy (select snapshot,count(*) n,count(distinct j.station) stations,countif(b.station is not null) common_fields,countif(l.station is null) absent,countif(l.station is not null and j.amt<>l.amt) changed,countif(l.station is not null and j.amt=l.amt) same_value,countif(l.strict2 or l.strong5) signature_keys,countif((l.strict2 or l.strong5) and j.amt=l.amt and j.report=l.report and j.mc is not distinct from l.mc and j.qc is not distinct from l.qc) same_signature_fields from j left join l using (station,utc,kind,native_id) left join bothfiles b on j.station=b.station group by all order by all) to 'history/july/comparison.csv' (header);
+copy (select j.*,l.amt as latest,l.strict2,l.strong5,b.station is not null as both_stations from j join l using(station,utc,kind,native_id) left join bothfiles b on j.station=b.station where l.strict2 or l.strong5 order by j.utc,j.station) to 'history/july/markers.csv' (header);
