@@ -1,5 +1,11 @@
 # Source 412 reconstruction
 
+[Historical wind statistics across countries](world-sigma.md) · [Independent byte replay](independent.md) · [Exceptions and Brazil](exceptions.md) · [Blinded forecasts](blind.md)
+
+[Direct matches to historical Latvian BUFR statistics](overlap.md) · [Initial standard deviation study](sigma.md)
+
+[Production-boundary evidence and transmission order](boundary.md) · [Replay](boundary-replay.md)
+
 [Station Order, Raw Belgian Reports and Humidity](trace.md) · [Reproduction](trace-replay.md) · [Prospective Validation](trace-validation.md)
 
 [Worldwide replication of the positional rule](world-order.md)

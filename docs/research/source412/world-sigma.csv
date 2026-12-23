@@ -1,0 +1,29 @@
+edition,country,name,wind_pairs,wind_misses,primary_ties,statistic_ties,full_statistic_triples,shifted_primary,shifted_misses,conflicts
+18,AO,Angola,0,0,0,0,0,7,0,0
+18,AR,Argentina,0,0,0,0,0,0,0,0
+18,AY,Antarctica,0,0,0,0,0,0,0,4
+18,BE,Belgium,0,0,0,0,0,30,0,0
+18,BR,Brazil,0,0,0,0,0,91,3,36
+18,CI,Chile,0,0,0,0,0,3,0,43
+18,EN,Estonia,0,0,0,0,0,35,0,7
+18,FG,French Guiana [France],3,0,0,0,0,0,0,0
+18,FP,French Polynesia,9,0,0,0,0,12,0,0
+18,FR,France,83,0,0,1,0,47,0,0
+18,IN,India,0,0,0,0,0,0,0,0
+18,LG,Latvia,48,0,0,22,48,48,0,0
+18,MX,Mexico,0,0,0,0,0,0,0,0
+18,NC,New Caledonia [France],26,0,0,2,0,18,0,0
+21,AO,Angola,0,0,0,0,0,7,0,0
+21,AR,Argentina,0,0,0,0,0,0,0,0
+21,AY,Antarctica,0,0,0,0,0,0,0,5
+21,BE,Belgium,0,0,0,0,0,42,0,0
+21,BR,Brazil,0,0,0,0,0,93,3,167
+21,CI,Chile,0,0,0,0,0,3,0,56
+21,EN,Estonia,0,0,0,0,0,47,0,15
+21,FG,French Guiana [France],3,0,0,0,0,0,0,0
+21,FP,French Polynesia,12,0,0,0,0,15,0,0
+21,FR,France,111,0,0,1,0,69,0,0
+21,IN,India,0,0,0,0,0,0,0,0
+21,LG,Latvia,60,0,0,29,60,60,0,0
+21,MX,Mexico,0,0,0,0,0,0,0,0
+21,NC,New Caledonia [France],34,0,0,2,0,24,0,0

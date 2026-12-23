@@ -36,14 +36,14 @@ lean-setup:
 	./lean/setup.sh
 
 lean-build:
-	cd lean && PATH="$${TITANSKIES_LEAN_ROOT:-/tmp/titanskies-lean-4.35.0}/bin:$$PATH" lake build titanskies_lean titanskies_landsat titanskies_viirs titanskies_imerg titanskies_glm titanskies_rrqpe titanskies_sentinel2 titanskies_baker titanskies_exact_fire RainRules FireBounds titanskies_source412 titanskies_triples station_audit station_order world_order trace_412
+	cd lean && PATH="$${TITANSKIES_LEAN_ROOT:-/tmp/titanskies-lean-4.35.0}/bin:$$PATH" lake build titanskies_lean titanskies_landsat titanskies_viirs titanskies_imerg titanskies_glm titanskies_rrqpe titanskies_sentinel2 titanskies_baker titanskies_exact_fire RainRules FireBounds titanskies_source412 titanskies_triples station_audit station_order world_order trace_412 boundary_412 sigma_412 SigmaOverlap WorldSigma SigmaIndependent
 
 verify-water: lean-build
 	$(PY) -m research.mount_baker.verify_water
 	$(PY) -m pytest tests/research/mount_baker/test_water*.py -q
 
 lean-test: lean-build
-	$(PY) -m pytest tests/python/fire/test_lean.py tests/research/test_fire_exact.py tests/research/test_source412.py tests/research/test_station.py tests/research/test_world_order.py tests/research/test_trace412.py -q
+	$(PY) -m pytest tests/python/fire/test_lean.py tests/research/test_fire_exact.py tests/research/test_source412.py tests/research/test_station.py tests/research/test_world_order.py tests/research/test_trace412.py tests/research/test_boundary*.py tests/research/test_sigma*.py -q
 
 nasa-check: lean-build
 	$(PY) -m pytest tests/python/landsat tests/python/viirs tests/python/imerg tests/python/glm tests/python/sentinel2 tests/python/rrqpe -q

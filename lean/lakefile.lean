@@ -39,3 +39,15 @@ lean_exe world_order where
 
 lean_exe trace_412 where
   root := `Trace412
+
+lean_exe boundary_412 where
+  root := `Boundary412
+
+lean_exe sigma_412 where
+  root := `Sigma412
+
+lean_lib SigmaOverlap where
+
+lean_lib WorldSigma where
+
+lean_lib SigmaIndependent where
