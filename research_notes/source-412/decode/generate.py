@@ -18,6 +18,10 @@ def field(k,path=''):
   elif k in ['BORG','BUHD','SEQNUM']:
    assert unit=='CCITT IA5' and width%8==0 and width<72
    print(f'stringval({k},{width//8});')
+  elif '--weather' in sys.argv and (k in ('PRES','TMDB','WSPD') or (path=='BSYWND1' and k=='TPMI')):
+   if (scale,ref,width) != {'PRES':(-1,0,14),'TMDB':(2,0,16),'WSPD':(1,0,12),'TPMI':(0,-2048,12)}[k]:
+    raise ValueError(k)
+   print(f'{k}=num({width});')
   elif path=='BSYPCP2':
    assert (k,scale,ref,width) in [('TPHR',0,-2048,12),('TOPC',1,-1,14)]
    if k=='TPHR':print('check(n<30); v=num(12); periods[n]=v<0?-999:2048-v;')

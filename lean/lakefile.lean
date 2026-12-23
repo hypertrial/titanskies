@@ -23,3 +23,16 @@ lean_exe titanskies_exact_fire where
   root := `ExactFire
 lean_lib RainRules where
 lean_lib FireBounds where
+lean_exe titanskies_source412 where
+  root := `Source412
+lean_exe titanskies_triples where
+  root := `Source412Triples
+
+lean_exe station_audit where
+  root := `StationAudit
+
+lean_exe station_order where
+  root := `StationOrder
+
+lean_exe world_order where
+  root := `WorldOrder

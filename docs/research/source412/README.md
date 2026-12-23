@@ -1,0 +1,17 @@
+# Source 412 reconstruction
+
+[Worldwide replication of the positional rule](world-order.md)
+
+[Station verification and national corroboration](station.md) · [Replay](station-replay.md) · [Technical note](station-noaa.md)
+
+In the December 18, 2026 GHCNh edition, 684,069 selected observations matched another station simultaneously on temperature, wind speed and station pressure. Most matches appeared earlier in the same archived BUFR message. The rainfall record usually did not follow that same station.
+
+| Study | Main result | Scope |
+|---|---|---|
+| [Rainfall mechanisms](mechanisms.md) | 80,838 positive nominal discrepancies match at least one of two relaxed order rules | Screen for follow-up |
+| [Weather observations](weather.md) | 96.51% of selected three-variable disagreements have one exact alternative match | Conditional on retained reports |
+| [Rainfall reconstruction](reconstruction.md) | 64,413 repeated-period comparisons now have one numerical answer | Includes a one-hour interpretation of nominal fields |
+
+Read the [protocol](protocol.md), [baseline](../verification/README.md), [verification and replay guide](replay.md) and [draft website summary](website.md). All results are retrospective. The exact triplet, pressure bucket, directional order and shared-station tests arose during exploration. They need validation on new observations. No untouched sample could be established. The December 21 target day had no eligible rainfall observations in that edition.
+
+We used the original April, July and historical coverage [checks](../../../research_notes/source-412/README.md) as context. The three early April releases contained no Source 412 fields in the four rain columns. The partial July samples document backfills. Neither offers a clean independent replication. The December 21 revision screen covers temperature, station pressure and speed. It compares sets with multiplicity at station, time and variable, including flags, native station, type and value. It found 542,824 added keys, two removed keys and 166 changed payloads. A revision alone gives no direction of correction.

@@ -1,0 +1,12 @@
+5d638bac51b4745fca1341edec0cad770ec8a0a3c05613a120d89780a6c464a6  ../titanskies-data/observations-20261221/stations/ghcn-hourly_v1.1.0_d2026_c20261218.tar.gz
+0fcb46473842fb359637d888bacf99c0f38416e9edf8e64a0dc03995769881b5  ../titanskies-data/verified/ghcnh-20261221.tar.gz
+13c602235b7f91d1ff9ec0f53199fed9af80764e71a3eee58989c096e98109ff  ../titanskies-data/rainfall-verification-v1/fields/ledger.parquet
+0c7f2f4412117ab7ac7530101e704151ed993d1c3acc71d9386f70135e3b2325  ../titanskies-data/rainfall-verification-v1/vintage/ghcn-hourly_v1.1.0_d2026_c20260405.tar.gz
+916646667d16592190dcfa299fedb8ba16895e8f44537fcfdfc6dd643388cc9f  ../titanskies-data/rainfall-verification-v1/vintage/ghcn-hourly_v1.1.0_d2026_c20260409.tar.gz
+b0782ec8add63938a85be8780d02b2695df2577f9170042dad12c7a509a98bef  ../titanskies-data/rainfall-verification-v1/vintage/ghcn-hourly_v1.1.0_d2026_c20260413.tar.gz
+065b03c280e9820b0023c3a710000bcdc7db8d458f7a2070020ed88229cd7dbd  ../titanskies-data/radius/replay.log
+205f7ab4c7394524e7f432fb5440e226bbbeb374a7d1fd654d8ea330d58cb77f  docs/research/source412/protocol.md
+36845668d7a24ba7fba09de6dc0ca88e7d43041aabd33b6a8cb593a5b93c374f  ../titanskies-data/rainfall-verification-v1/fields/candidates.parquet
+c54097e4af1b7e9716b4a6dd963dd89d32ad32dd67ffb334cc9d2c9774adf5c0  ../titanskies-data/rainfall-verification-v1/decode/locations.parquet
+fc843fad35c251c2fc7d7ff55d8d0f247176b785e539cac55b8e572dd6c3c192  ../titanskies-data/rainfall-verification-v1/fields/source.psv
+4b151a985934f524f8bbf4b346fe9d6ac5c033089344606745cf56115d728966  ../titanskies-data/japan-20261221/messages/table.txt

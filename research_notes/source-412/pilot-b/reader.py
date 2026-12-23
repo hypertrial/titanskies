@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-import sys,re,json,hashlib
+import sys,re,json,hashlib,os
 from pathlib import Path
-D=Path(__file__).resolve().parents[2]/'japan-20261221/messages/table.txt'
+D=Path(os.environ.get('TITANSKIES_SOURCE412_DATA',Path(__file__).resolve().parents[2]))/'japan-20261221/messages/table.txt'
 if hashlib.sha256(D.read_bytes()).hexdigest() != '4b151a985934f524f8bbf4b346fe9d6ac5c033089344606745cf56115d728966': raise ValueError('unverified dictionary text')
 seq={}; elem={}
 for line in D.read_text().splitlines():
@@ -11,7 +11,7 @@ for line in D.read_text().splitlines():
  if len(p)==4 and p[1] and p[2] and not re.fullmatch(r'[0-9A-Z]{6}',p[2]):
   seq.setdefault(p[1],[]).extend(p[2].split())
 
-def parse(data):
+def parse(data, weather=False):
  pos=0
  while True:
   start=data.find(b'BUFR',pos)
@@ -48,6 +48,8 @@ def parse(data):
      elif unit=='CCITT IA5': val=v.to_bytes(width//8,'big').decode('ascii','replace').strip()
      else: val=(v+ref)*10**(-scale)
      if name in ('WMOB','WMOS','STSN','YEAR','MNTH','DAYS','HOUR','MINU','CLATH','CLONH','BORG','BUHD','SEQNUM'):out[name]=val
+     if weather and (name in ('TMDB','WSPD','PRES') or (path=='BSYWND1' and name=='TPMI')):
+      out[name]=-1 if val is None else v
      if name=='TOPC' and val is not None: val=v+ref
      if path=='BSYPCP2': pairs.append((name,val))
     elif name in seq:

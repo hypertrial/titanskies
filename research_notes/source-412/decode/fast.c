@@ -14,12 +14,23 @@ static long nb=0,ns=0,nr=0;
 static void subset(void){
  int WMOB=-1,WMOS=-1,YEAR=-1,MNTH=-1,DAYS=-1,HOUR=-1,MINU=-1;
  int v,n=0,periods[30],amounts[30];char BORG[9]="-",BUHD[9]="-",SEQNUM[9]="-";
+#ifdef WEATHER
+ int PRES=-1,TMDB=-1,WSPD=-1,TPMI=-1;
+#endif
  #include "tree.inc"
  int pad=bits(8);check(pad<=15 && at+pad==total);
+#ifdef ORDER_AUDIT
+ printf("%d|%04d%02d%02d%02d%02d|%s|%s|%s|%d|%d|%d|%d|%ld|%ld\n",
+    WMOB<0||WMOS<0?-1:WMOB*1000+WMOS,YEAR,MNTH,DAYS,HOUR,MINU,BORG,BUHD,SEQNUM,TMDB,WSPD,PRES,TPMI,nb,ns);
+ return;
+#endif
  if(WMOB<0||WMOS<0||YEAR<0||MNTH<0||DAYS<0||HOUR<0||MINU<0)return;
  nr++;
  printf("%05d %04d%02d%02d%02d%02d %s %s %s",WMOB*1000+WMOS,YEAR,MNTH,DAYS,HOUR,MINU,BORG,BUHD,SEQNUM);
  for(int j=0;j<n;j++)printf(" %d %d",periods[j],amounts[j]);
+#ifdef WEATHER
+ printf("|%d|%d|%d|%d",TMDB,WSPD,PRES,TPMI);
+#endif
  putchar('\n');
 }
 static unsigned char b[16777216];
