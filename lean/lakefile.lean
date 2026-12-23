@@ -61,3 +61,7 @@ lean_lib WindEvidence where
 lean_lib CorrectionEvidence where
 
 lean_lib GdasEvidence where
+
+lean_lib DecisionEvidence where
+
+lean_lib TimingEvidence where

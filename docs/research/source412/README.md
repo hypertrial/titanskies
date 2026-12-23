@@ -1,5 +1,7 @@
 # Source 412 reconstruction
 
+[Source Selection and Positional Tests](decisions.md) · [Timing](timing.md) · [Historical Recovery](history-recovery.md) · [Pooled Forecasts](pilot-design.md)
+
 [Bulletin precedence and roster tests](precedence.md) · [Wind evidence](wind-evidence.md) · [Additional message search](rescan.md) · [Prospective validation gates](validation-gates.md)
 
 [Five-study synthesis](five.md) · [Conditional climate effects](effects.md) · [Technical note for NOAA](technical-note.md)
