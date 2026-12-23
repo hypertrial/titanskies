@@ -12,7 +12,9 @@ def report(out, baseline):
         areas = {a["country"]: a["name"] for a in csv.DictReader(f) if a["edition"] == "18" and int(a["hits"]) > 0}
     with duckdb.connect() as db:
         db.execute(
-            """create temp table cases as from read_csv(?,header=true,types={'country':'VARCHAR','stamp':'VARCHAR'})""",
+            """create temp table cases as from read_csv(?,header=true,all_varchar=true,
+               types={'ed':'INTEGER','sid':'INTEGER','donor':'INTEGER','occurrence':'INTEGER',
+                      'code':'INTEGER','primary_wind_hits':'INTEGER','statistic_wind_hits':'INTEGER'})""",
             [str(out / "cases.csv")],
         )
         db.execute("""create temp table keys as select ed,country,stamp,sid,

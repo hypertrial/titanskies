@@ -114,6 +114,19 @@ def decode(frame, meta):
         ec.codes_release(h)
 
 
+def snapshot_manifest(root):
+    """Require one digest per input, including hours with no usable frames."""
+    manifest = {}
+    for line in (root / "manifest.sha256").read_text().splitlines():
+        digest, name = line.split()
+        if name in manifest or not re.fullmatch(r"[0-9]{10}\.bufr", name) or not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError("invalid or duplicate manifest entry")
+        manifest[name] = digest
+    if not manifest or set(manifest) != {p.name for p in (root / "inputs").glob("*.bufr")}:
+        raise ValueError("input set differs from manifest")
+    return manifest
+
+
 def cache_digest(target):
     with target.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -127,36 +140,40 @@ def verify_cache(target):
 def run(inputs, out):
     out.mkdir(exist_ok=True, parents=True)
     for path in sorted(inputs.glob("*.bufr")):
-        b = path.read_bytes()
-        digest = hashlib.sha256(b).hexdigest()
-        target = out / (path.stem + "-" + digest + ".jsonl")
-        receipt = target.with_suffix(".sha256")
-        if target.exists() and receipt.exists():
-            verify_cache(target)
-            continue
-        tmp = target.with_suffix(".part")
-        counts = Counter()
-        with tmp.open("w") as f:
-            for offset, header, frame, status in split(b):
-                meta = dict(offset=offset, header=header)
-                if frame:
-                    meta.update(sha=hashlib.sha256(frame).hexdigest(), size=len(frame))
-                    try:
-                        status, rows = decode(frame, meta)
-                        if rows:
-                            meta["rows"] = rows
-                    except (ValueError, ec.CodesInternalError, OverflowError, StopIteration) as exc:
-                        status = "unsupported"
-                        meta["reason"] = str(exc)
-                counts[status] += 1
-                print(json.dumps(dict(**meta, status=status), separators=(",", ":")), file=f)
-        if target.exists() and cache_digest(target) != cache_digest(tmp):
-            raise ValueError(f"unsealed cache differs from fresh decode: {target}")
-        tmp.replace(target)
-        pending = receipt.with_suffix(".sha256.part")
-        pending.write_text(cache_digest(target) + "\n")
-        pending.replace(receipt)
-        print(path.name, counts, flush=True)
+        decode_file(path, out)
+
+
+def decode_file(path, out):
+    b = path.read_bytes()
+    digest = hashlib.sha256(b).hexdigest()
+    target = out / (path.stem + "-" + digest + ".jsonl")
+    receipt = target.with_suffix(".sha256")
+    if target.exists() and receipt.exists():
+        verify_cache(target)
+        return
+    tmp = target.with_suffix(".part")
+    counts = Counter()
+    with tmp.open("w") as f:
+        for offset, header, frame, status in split(b):
+            meta = dict(offset=offset, header=header)
+            if frame:
+                meta.update(sha=hashlib.sha256(frame).hexdigest(), size=len(frame))
+                try:
+                    status, rows = decode(frame, meta)
+                    if rows:
+                        meta["rows"] = rows
+                except (ValueError, ec.CodesInternalError, OverflowError, StopIteration) as exc:
+                    status = "unsupported"
+                    meta["reason"] = str(exc)
+            counts[status] += 1
+            print(json.dumps(dict(**meta, status=status), separators=(",", ":")), file=f)
+    if target.exists() and cache_digest(target) != cache_digest(tmp):
+        raise ValueError(f"unsealed cache differs from fresh decode: {target}")
+    tmp.replace(target)
+    pending = receipt.with_suffix(".sha256.part")
+    pending.write_text(cache_digest(target) + "\n")
+    pending.replace(receipt)
+    print(path.name, counts, flush=True)
 
 
 if __name__ == "__main__":

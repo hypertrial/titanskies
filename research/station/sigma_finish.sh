@@ -5,16 +5,20 @@ W=${1:?world study directory}
 X=${2:?release parquet root}
 OUT=${3:?fresh output directory}
 P=.venv/bin/python
-"$P" - "$W" "$X" "$OUT" <<'PY'
+"$P" - "$W" "$X" "$OUT" "${@:4}" <<'PY'
 import fcntl, shutil, subprocess, sys
 from pathlib import Path
-w,x,out=map(Path,sys.argv[1:])
+w,x,out=map(Path,sys.argv[1:4])
 with (w/"inputs/.sigma-collect.lock").open("rb") as lock:
     fcntl.flock(lock,fcntl.LOCK_EX)
     if out.exists() or not all((x/("part"+ed)).is_dir() for ed in ("18","21")):
         raise SystemExit("Check destination and retained projections.")
     if shutil.disk_usage(w).free<6*1024**3:
         raise SystemExit("Insufficient replay headroom.")
+    if sys.argv[4:]:
+        from research.station.sigma_progress import expected, reconcile
+        names = expected(*sys.argv[4:])
+        reconcile(w/"inputs", names)
     print("Containers at replay",len(list((w/"inputs").glob("*.bufr"))),flush=True)
     def run(name,*args):
         subprocess.run([sys.executable,"-m","research.station.sigma_"+name,*args],check=True)
@@ -38,4 +42,6 @@ with (w/"inputs/.sigma-collect.lock").open("rb") as lock:
         verify((out/"Stream.lean").read_text().splitlines(),2,"Packed")
     else:
         print("Independent bit replay skipped. Supply pinned descriptor tables.")
+    if sys.argv[4:]:
+        reconcile(w/"inputs", names)
 PY

@@ -16,6 +16,7 @@ from pathlib import Path
 
 RESERVE = 3 * 1024**3
 GAP = 300
+MIN_GAP = 130  # MTArchive publishes 120 seconds. Leave a margin for timing jitter.
 HOST = "https://mtarchive.geol.iastate.edu"
 
 
@@ -84,6 +85,24 @@ def next_attempt(now, header, failures):
     return max(local, server)
 
 
+def spacing(state):
+    return max(MIN_GAP, state.get("floor", MIN_GAP), state.get("gap", GAP))
+
+
+def pace(state, throttled):
+    gap = spacing(state)
+    if throttled:
+        # Remember a rejected pace across successful downloads and restarts.
+        state["floor"] = max(state.get("floor", MIN_GAP), min(900, gap + 30))
+        state["gap"] = min(1800, gap * 2)
+        state["streak"] = 0
+    else:
+        state["streak"] = state.get("streak", 0) + 1
+        if state["streak"] >= 6:
+            state["gap"] = max(MIN_GAP, state.get("floor", MIN_GAP), gap - 30)
+            state["streak"] = 0
+
+
 def collect(args):
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -112,6 +131,7 @@ def collect(args):
             if completed.exists():
                 state["files"][pending["name"]] = {"size": size, "sha256": digest(completed), "recorded_at": stamp(), "source": "recovered"}
             part.unlink(missing_ok=True)
+            state["last_response"] = stamp()
             state["pending"] = None
             save(ledger, state)
             raise RuntimeError("interrupted request recovered; inspect and restart")
@@ -147,7 +167,9 @@ def collect(args):
                     time.sleep(min(delay, 3600))
                     continue
             if state["last_request"]:
-                wait = GAP - (now - datetime.fromisoformat(state["last_request"])).total_seconds()
+                wait = spacing(state) - (now - datetime.fromisoformat(state["last_request"])).total_seconds()
+                if state.get("last_response"):
+                    wait = max(wait, 120 - (now - datetime.fromisoformat(state["last_response"])).total_seconds())
                 if wait > 0:
                     print(f"{stamp()} waiting {wait:.1f}s", flush=True)
                     time.sleep(wait)
@@ -183,10 +205,12 @@ def collect(args):
                     check=False,
                     stdout=subprocess.PIPE,
                 )
+                state["last_response"] = stamp()
                 status, _, retry = resp.stdout.partition(b"\n")
                 if status == b"429" and resp.returncode == 22 and not part.exists():
                     failures = state.get("throttles", 0) + 1
                     state["retry_at"] = next_attempt(datetime.now(UTC), retry.decode("ascii").strip(), failures).isoformat()
+                    pace(state, True)
                     state["throttles"] = failures
                     state["pending"] = None
                     save(ledger, state)
@@ -204,6 +228,7 @@ def collect(args):
                 with part.open("rb") as stream:
                     os.fsync(stream.fileno())
                 os.replace(part, dest)
+                pace(state, False)
                 state.pop("retry_at", None)
                 state.pop("throttles", None)
                 usage["bytes"] += size
