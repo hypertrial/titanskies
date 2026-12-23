@@ -55,3 +55,9 @@ lean_lib WorldSigma where
 lean_lib SigmaIndependent where
 
 lean_lib Source412Evidence where
+
+lean_lib WindEvidence where
+
+lean_lib CorrectionEvidence where
+
+lean_lib GdasEvidence where

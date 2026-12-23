@@ -36,7 +36,7 @@ lean-setup:
 	./lean/setup.sh
 
 lean-build:
-	cd lean && PATH="$${TITANSKIES_LEAN_ROOT:-/tmp/titanskies-lean-4.35.0}/bin:$$PATH" lake build titanskies_lean titanskies_landsat titanskies_viirs titanskies_imerg titanskies_glm titanskies_rrqpe titanskies_sentinel2 titanskies_baker titanskies_exact_fire RainRules FireBounds titanskies_source412 titanskies_triples station_audit station_order world_order trace_412 boundary_412 sigma_412 SigmaOverlap WorldSigma SigmaIndependent Source412Evidence
+	cd lean && PATH="$${TITANSKIES_LEAN_ROOT:-/tmp/titanskies-lean-4.35.0}/bin:$$PATH" lake build titanskies_lean titanskies_landsat titanskies_viirs titanskies_imerg titanskies_glm titanskies_rrqpe titanskies_sentinel2 titanskies_baker titanskies_exact_fire RainRules FireBounds titanskies_source412 titanskies_triples station_audit station_order world_order trace_412 boundary_412 sigma_412 SigmaOverlap WorldSigma SigmaIndependent Source412Evidence WindEvidence CorrectionEvidence GdasEvidence
 
 verify-water: lean-build
 	$(PY) -m research.mount_baker.verify_water

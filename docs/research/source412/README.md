@@ -1,5 +1,7 @@
 # Source 412 reconstruction
 
+[Bulletin precedence and roster tests](precedence.md) · [Wind evidence](wind-evidence.md) · [Additional message search](rescan.md) · [Prospective validation gates](validation-gates.md)
+
 [Five-study synthesis](five.md) · [Conditional climate effects](effects.md) · [Technical note for NOAA](technical-note.md)
 
 [Historical wind statistics across countries](world-sigma.md) · [Independent byte replay](independent.md) · [Exceptions](exceptions.md) · [Brazilian residuals](brazil-residual.md) · [Blinded forecasts](blind.md)
