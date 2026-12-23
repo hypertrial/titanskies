@@ -7,7 +7,7 @@ import pytest
 from research.station.sigma_residual import certify, controls, prepare
 
 
-def fixture(db, duplicate=False, revised=False):
+def fixture(db, duplicate=False, revised=False, shared_sequence=False):
     db.execute("""create table raw(stamp varchar,sid int,cycle varchar,seq varchar,num int,bbb varchar,
                t int,w int,wd int,p int,org varchar default 'SBBR',bu varchar default 'ISAI01')""")
     rows = []
@@ -25,6 +25,8 @@ def fixture(db, duplicate=False, revised=False):
                 (stamp, 86971, stamp, "B", 4, "CCC", 27316, 5, 6, 10000),
             ]
         )
+    if shared_sequence:
+        rows = [(stamp, sid, cycle, "B", *rest) for stamp, sid, cycle, _, *rest in rows]
     if duplicate:
         rows.append(rows[2])
     db.executemany("insert into raw(stamp,sid,cycle,seq,num,bbb,t,w,wd,p) values(?,?,?,?,?,?,?,?,?,?)", rows)
@@ -60,3 +62,15 @@ def test_reject_duplicate_observation():
 def test_reject_revised_fixed_donor():
     with duckdb.connect() as db, pytest.raises(ValueError, match="fixed donor mismatch"):
         fixture(db, revised=True)
+
+
+def test_correction_suffix_separates_reused_sequence(tmp_path):
+    with duckdb.connect() as db:
+        fixture(db, shared_sequence=True)
+        result = db.execute("select * from evidence order by stamp")
+        fields = [c[0] for c in result.description]
+        rows = [dict(zip(fields, r, strict=True)) for r in result.fetchall()]
+    assert [(r["i"], r["target"]) for r in rows] == [(1, 3), (2, 3)]
+    counts = certify(rows, tmp_path / "Suffix.lean")
+    assert counts["same_group_4"] == 0
+    assert counts["different_suffix_across_groups"] == counts["positional_3"] == 1

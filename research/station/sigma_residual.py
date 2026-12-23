@@ -54,10 +54,10 @@ def prepare(db, rows):
     db.execute("""create temp table br as select stamp,sid,cycle,seq,num,bbb,t,w,wd,p from raw
                   where org='SBBR' and bu='ISAI01'""")
     # Missing identifiers occupy real roster positions, but cannot be selected as donors.
-    db.execute("""create temp table ranked as select *,row_number() over(partition by cycle,stamp,seq order by num) i
+    db.execute("""create temp table ranked as select *,row_number() over(partition by cycle,stamp,seq,bbb order by num) i
         from br where stamp in (select stamp from panel)""")
-    if db.execute("""select 1 from ranked group by cycle,stamp,seq having count(*)<>count(distinct num)
-        or count(*)<>count(distinct sid) """).fetchone():
+    if db.execute("""select 1 from ranked group by cycle,stamp,seq,bbb having count(*)<>count(distinct num)
+        or count(*)<>count(distinct sid) or count(bbb)<>count(*)""").fetchone():
         raise ValueError("ambiguous roster")
     if db.execute("""select a.stamp from panel a left join ranked r on a.stamp=r.stamp and r.sid=86971
         group by a.stamp having count(r.sid)<>1 or not bool_and((r.t,r.w,r.wd,r.p)=(a.ot,a.ow,a.od,a.op))""").fetchone():
@@ -78,10 +78,10 @@ def prepare(db, rows):
           from history a join ranked t on a.stamp=t.stamp and t.sid=86971
           left join hits h on a.stamp=h.stamp
           join ranked s on a.stamp=s.stamp and s.sid>0 and (
-            (h.sid is not null and (s.cycle,s.seq,s.num,s.sid)=(h.cycle,h.seq,h.num,h.sid)) or
+            (h.sid is not null and (s.cycle,s.seq,s.bbb,s.num,s.sid)=(h.cycle,h.seq,h.bbb,h.num,h.sid)) or
             (h.sid is null and a.t=(s.t-27315)*10 and s.wd=-1 and (
               (s.w>=0 and a.w=s.w*100 and a.p=s.p*100) or
-              (s.w=-1 and (s.p=-1 or a.p=s.p*100) and (s.cycle,s.seq)=(t.cycle,t.seq) and t.i=2*s.i-1)))))
+              (s.w=-1 and (s.p=-1 or a.p=s.p*100) and (s.cycle,s.seq,s.bbb)=(t.cycle,t.seq,t.bbb) and t.i=2*s.i-1)))))
         select c.*,l.wd current_direction,l.bbb current_bbb from candidates c
         left join ranked l on c.stamp=l.stamp and c.last_id=l.sid""")
     if db.execute("""select a.stamp from panel a left join evidence e using(stamp)
@@ -112,7 +112,7 @@ def certify(rows, output):
             own = [r[k] for k in ("ot", "ow", "od", "op")]
             if any(type(x) is not int for x in [*obs, *raw, *own, r["sid"], kind]):
                 raise ValueError("noninteger certificate input")
-            same = (r["cycle"], r["seq"]) == (r["target_cycle"], r["target_seq"])
+            same = (r["cycle"], r["seq"], r["bbb"]) == (r["target_cycle"], r["target_seq"], r["target_bbb"])
             positional = same and r["target"] == 2 * r["i"] - 1
             counts[f"kind_{kind}"] += 1
             counts[f"positional_{kind}"] += positional
