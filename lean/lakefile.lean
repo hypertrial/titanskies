@@ -36,3 +36,6 @@ lean_exe station_order where
 
 lean_exe world_order where
   root := `WorldOrder
+
+lean_exe trace_412 where
+  root := `Trace412

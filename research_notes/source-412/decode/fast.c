@@ -17,8 +17,22 @@ static void subset(void){
 #ifdef WEATHER
  int PRES=-1,TMDB=-1,WSPD=-1,TPMI=-1;
 #endif
+#ifdef TRACE_FIELDS
+ char BULTIM[9]="-",BBB[9]="-";
+ int extra[24];
+ for(int i=0;i<24;i++)extra[i]=-1;
+#endif
  #include "tree.inc"
  int pad=bits(8);check(pad<=15 && at+pad==total);
+#ifdef TRACE_FIELDS
+ printf("%d|%04d%02d%02d%02d%02d|%s|%s|%s|%d|%d|%d|%d|%ld|%ld|%s|%s",
+    WMOB<0||WMOS<0?-1:WMOB*1000+WMOS,YEAR,MNTH,DAYS,HOUR,MINU,BORG,BUHD,SEQNUM,TMDB,WSPD,PRES,TPMI,nb,ns,BULTIM,BBB);
+ for(int i=0;i<24;i++)printf("|%d",extra[i]);
+ printf("|%d|",n);
+ for(int i=0;i<n;i++)printf("%s%d:%d",i?",":"",periods[i],amounts[i]);
+ putchar('\n');
+ return;
+#endif
 #ifdef ORDER_AUDIT
  printf("%d|%04d%02d%02d%02d%02d|%s|%s|%s|%d|%d|%d|%d|%ld|%ld\n",
     WMOB<0||WMOS<0?-1:WMOB*1000+WMOS,YEAR,MNTH,DAYS,HOUR,MINU,BORG,BUHD,SEQNUM,TMDB,WSPD,PRES,TPMI,nb,ns);

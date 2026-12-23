@@ -1,5 +1,7 @@
 # Source 412 reconstruction
 
+[Station Order, Raw Belgian Reports and Humidity](trace.md) · [Reproduction](trace-replay.md) · [Prospective Validation](trace-validation.md)
+
 [Worldwide replication of the positional rule](world-order.md)
 
 [Station verification and national corroboration](station.md) · [Replay](station-replay.md) · [Technical note](station-noaa.md)

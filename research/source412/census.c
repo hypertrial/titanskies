@@ -49,7 +49,11 @@ int main(void) {
             int i=ids[j];
             if(strcmp(x[i],"412")) continue;
             count[i]++;
+#ifdef ALL_MEASUREMENTS
+            if(strcmp(header[i-4],"REM"))
+#else
             if(i==focus[0] || i==focus[1] || i==focus[2])
+#endif
                 printf("%ld|%ld|%s|%s|%s|%s|%s|%s|%s|%s\n",files,row,x[0],x[2],header[i-4],x[i-4],x[i-3],x[i-2],x[i-1],x[i+1]);
         }
     }
