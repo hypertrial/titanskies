@@ -19,3 +19,7 @@ lean_exe titanskies_sentinel2 where
   root := `Sentinel2Main
 lean_exe titanskies_baker where
   root := `BakerMain
+lean_exe titanskies_exact_fire where
+  root := `ExactFire
+lean_lib RainRules where
+lean_lib FireBounds where
