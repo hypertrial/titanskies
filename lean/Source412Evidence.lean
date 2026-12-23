@@ -199,3 +199,44 @@ theorem Source412Evidence.two_slot_identity (xs : List Nat) (j t : Nat)
   have b := Source412Evidence.primary_bounds xs j t h
   have hj : j = xs.length + 1 := h.2.1
   omega
+
+namespace Source412Evidence
+
+/-- Raw fields in BUFR order as used by the audit: centikelvin, tenths of
+m/s, degrees and tens of pascals. All-ones denotes a missing field. -/
+def quartet (t w d p : Nat) : List (Option Int) :=
+  [if t < 65535 then some (((t : Int)-27315)*10) else none,
+   if w < 4095 then some ((w : Int)*100) else none,
+   if d < 511 then some ((d : Int)*1000) else none,
+   if p < 16383 then some ((p : Int)*100) else none]
+
+def overlay (original correction : List (Option Int)) : List (Option Int) :=
+  List.zipWith (fun x y => y.or x) original correction
+
+/-- Exact, conditional exclusion of every policy choosing a single member
+of an enumerated set. No assertion that the set contains all transmissions. -/
+theorem excludes_selection {α : Type} [DecidableEq α] (candidates : List α) (observed : α)
+    (h : candidates.contains observed = false) :
+    ∀ x ∈ candidates, x ≠ observed := by
+  intro x hx eq
+  subst x
+  simp [hx] at h
+
+/-- Reordering cannot supply an absent vector. -/
+theorem excludes_reorder {α : Type} [DecidableEq α] (xs ys : List α) (v : α)
+    (absent : xs.contains v = false) (p : xs.Perm ys) : v ∉ ys := by
+  intro h
+  exact excludes_selection xs v absent v (p.mem_iff.mpr h) rfl
+
+/-- No atomic choice between two versions can explain a split result. -/
+theorem split_only (a b v : List (Option Int))
+    (h : overlay a b = v ∧ a ≠ v ∧ b ≠ v) :
+    overlay a b = v ∧ ∀ x ∈ [a,b], x ≠ v := by
+  refine ⟨h.1, ?_⟩
+  intro x hx
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+  rcases hx with rfl | rfl
+  · exact h.2.1
+  · exact h.2.2
+
+end Source412Evidence

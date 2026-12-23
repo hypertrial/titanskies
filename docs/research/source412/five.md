@@ -1,5 +1,7 @@
 # Testing the Source 412 Indexing Hypothesis
 
+See the [independent falsification audit](falsification-results.md) for the later single-station correction tests and limits of exact replay.
+
 ## Main result
 
 The choice of roster can reverse a mathematical conclusion. In five Brazilian bulletins, all **368** matched station-minutes that appeared impossible in the GDAS projection fit the original IS bulletin order. Those five bulletins have fewer slots in the projection. No evidence here identifies the exact input received by NOAA or the processing stage responsible.

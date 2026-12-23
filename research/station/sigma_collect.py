@@ -1,6 +1,7 @@
 """Bounded, restartable collection of Iowa MTArchive hourly IS bulletins."""
 
 import argparse
+import csv
 import fcntl
 import hashlib
 import json
@@ -103,6 +104,31 @@ def pace(state, throttled):
             state["streak"] = 0
 
 
+def schedule(start, end, priority=None):
+    """Prioritize the observation and following hours without expanding the main inventory."""
+    last = end + timedelta(hours=23)
+    regular = [last - timedelta(hours=h) for h in range((end - start).days * 24 + 24)]
+    if not priority:
+        return regular
+    with priority.open() as f:
+        rows = list(csv.DictReader(f))
+    if (
+        len(rows) != 37
+        or any(not re.fullmatch(r"[0-9]{12}", r.get("observation_utc") or "") or r.get("priority") not in {"1", "2"} for r in rows)
+        or len({r["observation_utc"] for r in rows}) != 37
+    ):
+        raise ValueError("unexpected challenge inventory")
+    hours = ["20261216" + h + "00" for h in ("13", "15", "17")] + ["20261219" + h + "00" for h in ("04", "07", "10")]
+    hours.extend(r["observation_utc"] for r in sorted(rows, key=lambda x: x["priority"]))
+    queue = []
+    for stamp_text in hours:
+        t = datetime.strptime(stamp_text, "%Y%m%d%H%M").replace(tzinfo=UTC)
+        if t.year != 2026 or t.minute != 0 or not 4 <= t.month <= 12:
+            raise ValueError("challenge time")
+        queue.extend([t, t + timedelta(hours=1)])
+    return list(dict.fromkeys(queue + regular))
+
+
 def collect(args):
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -121,6 +147,8 @@ def collect(args):
             raise ValueError("unsupported ledger version")
         pending = state["pending"]
         if pending:
+            if not re.fullmatch(r"(?:historical/)?[0-9]{10}\.bufr", pending["name"]) or (root / "historical").is_symlink():
+                raise ValueError("pending name")
             part = root / (pending["name"] + ".part")
             completed = root / pending["name"]
             if part.exists() and completed.exists():
@@ -129,6 +157,7 @@ def collect(args):
             size = recovered.stat().st_size if recovered.exists() else 0
             state["days"][pending["day"]]["bytes"] += size
             if completed.exists():
+                state.get("unavailable", {}).pop(pending["name"], None)
                 state["files"][pending["name"]] = {"size": size, "sha256": digest(completed), "recorded_at": stamp(), "source": "recovered"}
             part.unlink(missing_ok=True)
             state["last_response"] = stamp()
@@ -136,26 +165,43 @@ def collect(args):
             save(ledger, state)
             raise RuntimeError("interrupted request recovered; inspect and restart")
         retries = 0
-        current = args.end + timedelta(hours=23)
-        while current >= args.start:
+        queue = iter(schedule(args.start, args.end, getattr(args, "priority", None)))
+        current = next(queue, None)
+        while current is not None:
             name = current.strftime("%Y%m%d%H") + ".bufr"
+            historical = not args.start.date() <= current.date() <= args.end.date()
+            if historical:
+                folder = root / "historical"
+                if folder.is_symlink():
+                    raise ValueError("historical directory must be local")
+                folder.mkdir(exist_ok=True)
+                name = "historical/" + name
             dest = root / name
             entry = state["files"].get(name)
             if dest.exists():
+                if dest.is_symlink():
+                    raise ValueError(f"unexpected symlink: {dest}")
                 if not dest.is_file():
                     raise RuntimeError(f"not a regular file: {dest}")
                 actual = {"size": dest.stat().st_size, "sha256": digest(dest)}
                 if entry and (entry["size"] != actual["size"] or entry["sha256"] != actual["sha256"]):
                     raise RuntimeError(f"ledger mismatch: {dest}")
+                resolved = state.get("unavailable", {}).pop(name, None)
+                if resolved and entry:
+                    save(ledger, state)
                 if not entry:
                     state["files"][name] = {**actual, "recorded_at": stamp(), "source": "existing"}
                     save(ledger, state)
-                current -= timedelta(hours=1)
+                current = next(queue, None)
                 continue
             if entry:
                 raise RuntimeError(f"ledger file missing: {dest}")
             now = datetime.now(UTC)
             today = now.date().isoformat()
+            gap = state.get("unavailable", {}).get(name)
+            if historical and gap and datetime.fromisoformat(gap["at"]).date() == now.date():
+                current = next(queue, None)
+                continue
             usage = state["days"].setdefault(today, {"requests": 0, "bytes": 0})
             if usage["requests"] >= args.max_files or usage["bytes"] >= args.max_bytes:
                 print(f"{stamp()} daily limit reached", flush=True)
@@ -218,6 +264,13 @@ def collect(args):
                     if retries > 3:
                         raise RuntimeError("archive retry budget exhausted")
                     continue
+                if historical and status in (b"404", b"410") and resp.returncode == 22 and not part.exists():
+                    state.setdefault("unavailable", {})[name] = {"status": status.decode(), "at": stamp()}
+                    state["pending"] = None
+                    save(ledger, state)
+                    print(f"{stamp()} historical archive unavailable {name}", flush=True)
+                    current = next(queue, None)
+                    continue
                 resp.check_returncode()
                 if status != b"200":
                     raise ValueError("unexpected HTTP status")
@@ -232,6 +285,7 @@ def collect(args):
                 state.pop("retry_at", None)
                 state.pop("throttles", None)
                 usage["bytes"] += size
+                state.get("unavailable", {}).pop(name, None)
                 state["files"][name] = {"size": size, "sha256": file_hash, "recorded_at": stamp(), "source": url}
                 state["pending"] = None
                 save(ledger, state)
@@ -239,12 +293,13 @@ def collect(args):
             except (OSError, subprocess.SubprocessError, RuntimeError):
                 # Preserve the pending marker and partial for conservative restart accounting.
                 raise
-            current -= timedelta(hours=1)
+            current = next(queue, None)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--priority", type=Path, help="frozen Brazilian challenge CSV, same lock and rate ledger")
     parser.add_argument("--start", type=day, default=day("20260401"), help="first UTC date, YYYYMMDD")
     parser.add_argument("--end", type=day, default=day("20261220"), help="last UTC date, YYYYMMDD")
     parser.add_argument("--max-files", type=positive, required=True, help="maximum requests per UTC day")
