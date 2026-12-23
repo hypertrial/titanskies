@@ -43,7 +43,7 @@ verify-water: lean-build
 	$(PY) -m pytest tests/research/mount_baker/test_water*.py -q
 
 lean-test: lean-build
-	$(PY) -m pytest tests/python/fire/test_lean.py tests/research/test_fire_exact.py tests/research/test_source412.py tests/research/test_station.py tests/research/test_world_order.py tests/research/test_trace412.py tests/research/test_boundary*.py tests/research/test_sigma*.py -q
+	PATH="$${TITANSKIES_LEAN_ROOT:-/tmp/titanskies-lean-4.35.0}/bin:$$PATH" $(PY) -m pytest tests/python/fire/test_lean.py tests/research/test_fire_exact.py tests/research/test_source412.py tests/research/test_station.py tests/research/test_world_order.py tests/research/test_trace412.py tests/research/test_boundary*.py tests/research/test_sigma*.py -q
 
 nasa-check: lean-build
 	$(PY) -m pytest tests/python/landsat tests/python/viirs tests/python/imerg tests/python/glm tests/python/sentinel2 tests/python/rrqpe -q

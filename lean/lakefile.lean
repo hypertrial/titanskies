@@ -43,6 +43,8 @@ lean_exe trace_412 where
 lean_exe boundary_412 where
   root := `Boundary412
 
+lean_lib Sigma412 where
+
 lean_exe sigma_412 where
   root := `Sigma412
 

@@ -1,6 +1,6 @@
 # Source 412 reconstruction
 
-[Historical wind statistics across countries](world-sigma.md) · [Independent byte replay](independent.md) · [Exceptions and Brazil](exceptions.md) · [Blinded forecasts](blind.md)
+[Historical wind statistics across countries](world-sigma.md) · [Independent byte replay](independent.md) · [Exceptions](exceptions.md) · [Brazilian residuals](brazil-residual.md) · [Blinded forecasts](blind.md)
 
 [Direct matches to historical Latvian BUFR statistics](overlap.md) · [Initial standard deviation study](sigma.md)
 

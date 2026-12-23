@@ -174,3 +174,32 @@ theorem exclusive_unique (hit alternative named obs candidate : List Int)
     exact eq
 
 end WorldSigma
+
+namespace WorldSigma
+
+/-- Only fields present in the supplied GDAS candidate may earn agreement.
+The three labels distinguish complete, direction missing, and wind missing. -/
+def residual (sid : Nat) (obs raw named : List Int) (kind : Nat) : Bool :=
+  match obs, raw with
+  | [t,w,_d,p], [a,b,c,e] =>
+    sid > 0 && sid ≠ 86971 && toPublished named != none && toPublished named != some obs &&
+    a ≥ 0 && t == (a-27315)*10 &&
+    match kind with
+    | 4 => toPublished raw == some obs
+    | 3 => b ≥ 0 && c == -1 && e ≥ 0 && w == b*100 && p == e*100
+    | 2 => b == -1 && c == -1 && (e == -1 || (e ≥ 0 && p == e*100))
+    | _ => false
+  | _, _ => false
+
+theorem residual_excludes_named (sid : Nat) (obs raw named : List Int) (kind : Nat)
+    (h : residual sid obs raw named kind = true) :
+    toPublished named ≠ some obs ∧ sid ≠ 86971 := by
+  unfold residual at h
+  split at h
+  · simp only [Bool.and_eq_true, decide_eq_true_eq, bne_iff_ne] at h
+    exact ⟨h.1.1.1.2, h.1.1.1.1.1.2⟩
+  · contradiction
+
+example : residual 1 [0,100,2000,900000] [27315,1,-1,9000] [27316,1,2,9000] 3 := by decide
+example : residual 1 [0,100,2000,900000] [27315,1,-1,9000] [27316,1,2,9000] 4 = false := by decide
+end WorldSigma

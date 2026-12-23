@@ -52,7 +52,9 @@ runs:
         path: .lean-toolchain
         key: ${{ runner.os }}-${{ runner.arch }}-lean-toolchain-${{ hashFiles('lean/setup.sh') }}
     - if: inputs.lean == 'true'
-      run: ./lean/setup.sh
+      run: |
+        ./lean/setup.sh
+        echo "$TITANSKIES_LEAN_ROOT/bin" >> "$GITHUB_PATH"
       shell: bash
       env:
         TITANSKIES_LEAN_ROOT: ${{ github.workspace }}/.lean-toolchain

@@ -1,6 +1,7 @@
 import gzip
 import json
 import time
+from types import SimpleNamespace
 
 import pytest
 from research.archive import connect, write_once
@@ -8,7 +9,8 @@ from research.protocol import digest
 from research.warehouse import db_open, engine, init, read_packet, snapshot
 
 
-def test_latest_missing_revision_and_tamper(tmp_path):
+@pytest.mark.parametrize("free", [41 * 1024**3 - 1, 41 * 1024**3])
+def test_latest_missing_revision_and_tamper(tmp_path, monkeypatch, free):
     db = connect(tmp_path)
     init(db)
     study = "fire-history"
@@ -31,6 +33,12 @@ def test_latest_missing_revision_and_tamper(tmp_path):
     write_once(path, gzip.compress(json.dumps(x).encode()))
     db.execute("insert into results values(?,?,?,?,?,?,?,?,?)", (study, url, "x", "abc", policy, path.name, digest(x), 1, time.time()))
     db.commit()
+    # Exercise the production reserve boundary independently of runner capacity.
+    monkeypatch.setattr("research.warehouse.shutil.disk_usage", lambda _: SimpleNamespace(free=free))
+    if free < 41 * 1024**3:
+        with pytest.raises(RuntimeError, match="snapshot scratch space"):
+            snapshot(tmp_path, study)
+        return
     out = snapshot(tmp_path, study)
     assert out["unprocessed"] == 1 and out["verified_fire"] == 0
     with db_open(out["snapshot"] + "/research.duckdb", True) as conn:

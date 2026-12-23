@@ -50,3 +50,5 @@ Run `.venv/bin/python -m research.station.sigma_brazil "$X" "$DEST"` with the [t
 | December 21 | 3,643 | 1,030 | 7 | 1,672 | 192 | 71 | 57 | 614 |
 
 The kernel verified 263 distinct publication-time and value combinations matching one candidate donor while excluding the other and the named station. It checks integer conversions and exclusivity among the three supplied quartets. The two donors were chosen retrospectively. They account for only 263 of 934 complete comparisons in the later edition. Changes in bulletin composition, candidate availability or processing may matter. The two-station rule cannot explain the entire series.
+
+The [expanded Brazilian comparison](brazil-residual.md) examines all 614 remaining hours, including competing bulletin groups, incomplete directions and shifted-time controls.
