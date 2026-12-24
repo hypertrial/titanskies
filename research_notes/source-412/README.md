@@ -1,5 +1,7 @@
 # Source 412 Rainfall Study
 
+[Forecast scores and the September 6 event](../../docs/research/source412/forecast-verification.md) · [Downstream evidence](../../docs/research/source412/downstream-evidence.md) · [Lean checks](../../docs/research/source412/forecast-proof.md)
+
 [Published rainfall impacts and downstream tests](../../docs/research/source412/rainfall-impact.md) · [Osaka Lean proof and replay](../../docs/research/source412/osaka-proof.md)
 
 The [report](REPORT.md) compares NOAA’s Synoptic Summary of the Day with hourly amounts decoded for the same station and UTC date. Source 412 is a source identifier in the Global Historical Climatology Network hourly archive. In the selected sample, the daily product exceeded or reached 50 mm on 280 more station-days than the comparison series. Only 2.68% of candidate station-days qualified. The [scientific appendix](APPENDIX.md) explains why this cannot establish worldwide bias or identify a production defect.

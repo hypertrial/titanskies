@@ -144,6 +144,10 @@ Docker has no HTTP ingest or administration endpoint. No deployment or infrastru
 
 ## Source 412 Rainfall Study
 
+For Osaka in September 2026, switching rainfall references reversed the GFS and IFS ranking by mean absolute error. Replacing only the matched station contributions changed both models’ September 6 classifications at 50 mm but left the monthly ranking intact. This was a new evaluation of archived forecasts.
+
+[Forecast scores and the September 6 event](docs/research/source412/forecast-verification.md) · [Downstream evidence](docs/research/source412/downstream-evidence.md) · [Lean checks](docs/research/source412/forecast-proof.md)
+
 [Published rainfall impacts and downstream tests](docs/research/source412/rainfall-impact.md) · [Osaka Lean proof and replay](docs/research/source412/osaka-proof.md)
 
 See the [2026 rainfall comparison](research_notes/source-412/README.md) for the findings, sampling limitations, analysis code and offline checks.

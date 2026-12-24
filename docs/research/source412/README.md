@@ -1,5 +1,7 @@
 # Source 412 reconstruction
 
+[Forecast scores and the September 6 event](forecast-verification.md) · [Downstream evidence](downstream-evidence.md) · [Lean checks](forecast-proof.md)
+
 [Published rainfall impacts and downstream tests](rainfall-impact.md) · [Osaka Lean proof and replay](osaka-proof.md)
 
 **Start with the [observation and release timeline](timeline.md).** The March 10

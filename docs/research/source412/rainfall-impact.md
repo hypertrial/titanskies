@@ -7,8 +7,11 @@ wettest day from September 27 to September 4. Substituting the entire JMA
 month changes the September ranking from first to fifth.
 
 This retrospective comparison, checked December 24, 2026, concerns selected
-published statistics. We have yet to establish a changed forecast, warning,
-insurance payment, independent study conclusion or climate trend.
+published statistics. A [new evaluation of archived forecasts](forecast-verification.md)
+found a change in model ranking and two event classifications. The
+[downstream investigation](downstream-evidence.md) found no evidence of
+a changed issued forecast, historical agency score, warning, payment,
+previously published study conclusion or climate trend.
 
 [Osaka proof and replay](osaka-proof.md) · [Rainfall study](../../../research_notes/source-412/REPORT.md) · [Observation and release timeline](timeline.md)
 
@@ -136,7 +139,11 @@ zero. These counts support no global estimate of bias or false storms.
   [NOAA's station file](https://noaa-ghcnh-pds.s3.amazonaws.com/hourly/access/by-year/2026/parquet/GHCNh_JAI0000RJTD_2026.parquet).
   This demonstrates software behavior. We have no evidence of a user download.
 
-## How to Test an External Consequence
+## What Would Establish Historical Use?
+
+The [follow-up investigation](downstream-evidence.md) records the available
+evidence and missing inputs for each route. These tests remain necessary
+for attributing a historical consequence.
 
 Recover the exact accepted inputs, code, configuration and archived output.
 First reproduce the released result. Hold unrelated inputs fixed, change only
