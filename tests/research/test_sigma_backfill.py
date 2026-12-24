@@ -52,17 +52,17 @@ def test_retry_budget_and_restart(monkeypatch, tmp_path):
 
 
 def test_adaptive_spacing_persists():
-    state = {}
-    for i in range(36):
+    state = {"gap": 430, "floor": 290}
+    for expected in (430, 370, 370, 310, 310, 290, 290, 290):
         c.pace(state, False)
-        assert c.spacing(state) == max(130, 300 - 30 * ((i + 1) // 6))
+        assert c.spacing(state) == expected
     c.pace(state, True)
-    assert c.spacing(state) == 260
+    assert c.spacing(state) == 580
     state = json.loads(json.dumps(state))
     for _ in range(60):
         c.pace(state, False)
-    assert c.spacing(state) == 160
-    assert c.spacing({"gap": 1, "floor": 1}) >= 130
+    assert c.spacing(state) == 320
+    assert c.spacing({"gap": 1, "floor": 1}) == 290
 
 
 def test_snapshot_verification_and_final_reconciliation(tmp_path, monkeypatch):
@@ -92,6 +92,7 @@ def test_snapshot_verification_and_final_reconciliation(tmp_path, monkeypatch):
 
 
 def test_slow_response_delay_survives_restart(tmp_path, monkeypatch):
+    monkeypatch.setattr(c, "RECOVERY_TARGET", 130)  # Exercise the independent response guard.
     now = datetime.now(UTC)
     state = dict(
         version=1,

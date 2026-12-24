@@ -17,6 +17,7 @@ from pathlib import Path
 
 RESERVE = 3 * 1024**3
 GAP = 300
+RECOVERY_TARGET = 290
 MIN_GAP = 130  # MTArchive publishes 120 seconds. Leave a margin for timing jitter.
 HOST = "https://mtarchive.geol.iastate.edu"
 
@@ -87,7 +88,7 @@ def next_attempt(now, header, failures):
 
 
 def spacing(state):
-    return max(MIN_GAP, state.get("floor", MIN_GAP), state.get("gap", GAP))
+    return max(RECOVERY_TARGET, MIN_GAP, state.get("floor", MIN_GAP), state.get("gap", GAP))
 
 
 def pace(state, throttled):
@@ -99,8 +100,8 @@ def pace(state, throttled):
         state["streak"] = 0
     else:
         state["streak"] = state.get("streak", 0) + 1
-        if state["streak"] >= 6:
-            state["gap"] = max(MIN_GAP, state.get("floor", MIN_GAP), gap - 30)
+        if state["streak"] >= 2:
+            state["gap"] = max(RECOVERY_TARGET, MIN_GAP, state.get("floor", MIN_GAP), gap - 60)
             state["streak"] = 0
 
 
@@ -171,6 +172,12 @@ def collect(args):
             name = current.strftime("%Y%m%d%H") + ".bufr"
             historical = not args.start.date() <= current.date() <= args.end.date()
             if historical:
+                # Limit only the supplemental queue. Deferred windows stay unresolved.
+                cutoff = getattr(args, "history_from", None)
+                if cutoff is not None and current < cutoff:
+                    print(f"{stamp()} deferred historical window {name}", flush=True)
+                    current = next(queue, None)
+                    continue
                 folder = root / "historical"
                 if folder.is_symlink():
                     raise ValueError("historical directory must be local")
@@ -253,11 +260,29 @@ def collect(args):
                 )
                 state["last_response"] = stamp()
                 status, _, retry = resp.stdout.partition(b"\n")
-                if status == b"429" and resp.returncode == 22 and not part.exists():
+                if status == b"403" and resp.returncode == 22:
+                    # A refusal does not establish missing data. Pause rather than retrying.
+                    state.setdefault("denials", []).append({"name": name, "at": state["last_response"], "status": "403"})
+                    if not part.exists():
+                        state["pending"] = None
+                    if retry.strip():
+                        try:
+                            state["retry_at"] = next_attempt(datetime.now(UTC), retry.decode("ascii").strip(), 1).isoformat()
+                        except (ValueError, OverflowError, TypeError):
+                            state["retry_at"] = (datetime.now(UTC) + timedelta(days=1)).isoformat()
+                    save(ledger, state)
+                    raise RuntimeError(f"HTTP 403 on {name}; access denied, inspect archive availability before resuming")
+                if status == b"429" and resp.returncode == 22:
                     failures = state.get("throttles", 0) + 1
-                    state["retry_at"] = next_attempt(datetime.now(UTC), retry.decode("ascii").strip(), failures).isoformat()
+                    try:
+                        state["retry_at"] = next_attempt(datetime.now(UTC), retry.decode("ascii").strip(), failures).isoformat()
+                    except (ValueError, OverflowError, TypeError):
+                        state["retry_at"] = (datetime.now(UTC) + timedelta(days=1)).isoformat()
                     pace(state, True)
                     state["throttles"] = failures
+                    if part.exists():
+                        save(ledger, state)
+                        raise RuntimeError("HTTP 429 with partial transfer; restart for byte accounting")
                     state["pending"] = None
                     save(ledger, state)
                     retries += 1
@@ -300,6 +325,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--priority", type=Path, help="frozen Brazilian challenge CSV, same lock and rate ledger")
+    parser.add_argument("--history-from", type=day, help="defer supplemental hours before this UTC date (YYYYMMDD)")
     parser.add_argument("--start", type=day, default=day("20260401"), help="first UTC date, YYYYMMDD")
     parser.add_argument("--end", type=day, default=day("20261220"), help="last UTC date, YYYYMMDD")
     parser.add_argument("--max-files", type=positive, required=True, help="maximum requests per UTC day")
@@ -307,6 +333,8 @@ def main():
     args = parser.parse_args()
     if args.start > args.end:
         parser.error("start must not be after end")
+    if args.history_from and not args.priority:
+        parser.error("--history-from requires --priority")
     try:
         collect(args)
     except (OSError, ValueError, OverflowError, RuntimeError, subprocess.SubprocessError, KeyError) as exc:

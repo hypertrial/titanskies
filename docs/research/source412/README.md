@@ -1,5 +1,7 @@
 # Source 412 reconstruction
 
+[Further falsification and replay](further-falsification.md) · [Historical residuals](historical-challenge.md) · [Natural order tests](natural-tests.md) · [Wind controls](decoding-challenge.md) · [Pilot sensitivity](power-sensitivity.md)
+
 [Source Selection and Positional Tests](decisions.md) · [Timing](timing.md) · [Historical Recovery](history-recovery.md) · [Pooled Forecasts](pilot-design.md)
 
 [Bulletin precedence and roster tests](precedence.md) · [Wind evidence](wind-evidence.md) · [Additional message search](rescan.md) · [Prospective validation gates](validation-gates.md)
