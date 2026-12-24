@@ -1,5 +1,7 @@
 # Source 412 reconstruction
 
+[Published rainfall impacts and downstream tests](rainfall-impact.md) · [Osaka Lean proof and replay](osaka-proof.md)
+
 **Start with the [observation and release timeline](timeline.md).** The March 10
 v1.1.0 notes do not date Source 412 activation. Coverage jumps on April 1 by
 observation time. Older releases can label the same measurements `FM12` where

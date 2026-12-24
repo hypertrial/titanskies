@@ -144,4 +144,6 @@ Docker has no HTTP ingest or administration endpoint. No deployment or infrastru
 
 ## Source 412 Rainfall Study
 
+[Published rainfall impacts and downstream tests](docs/research/source412/rainfall-impact.md) · [Osaka Lean proof and replay](docs/research/source412/osaka-proof.md)
+
 See the [2026 rainfall comparison](research_notes/source-412/README.md) for the findings, sampling limitations, analysis code and offline checks.
