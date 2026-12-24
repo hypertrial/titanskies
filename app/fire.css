@@ -69,7 +69,7 @@
 }
 .freshness, .plot-navigation, .scan-picker label, .methods label, .evidence-actions { display: flex; align-items: center; gap: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
-.brand img { flex: none; }
+.brand img { flex: none; background: #f8f8f2; border-radius: 20%; padding: 3px; }
 .brand strong { display: grid; justify-items: start; gap: 4px; line-height: 1; color: var(--accent); font-size: 22px; letter-spacing: -.055em; font-weight: 760; }
 .brand .brand-credit { font-size: 12px; font-weight: 600; letter-spacing: .015em; }
 .masthead > a:not(.brand) { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 550; padding: 7px 0; text-decoration: none; }
