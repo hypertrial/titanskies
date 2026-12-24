@@ -1,5 +1,10 @@
 # Source 412 reconstruction
 
+**Start with the [observation and release timeline](timeline.md).** The March 10
+v1.1.0 notes do not date Source 412 activation. Coverage jumps on April 1 by
+observation time. Older releases can label the same measurements `FM12` where
+later releases use `FM94_1`.
+
 [Further falsification and replay](further-falsification.md) · [Historical residuals](historical-challenge.md) · [Natural order tests](natural-tests.md) · [Wind controls](decoding-challenge.md) · [Pilot sensitivity](power-sensitivity.md)
 
 [Source Selection and Positional Tests](decisions.md) · [Timing](timing.md) · [Historical Recovery](history-recovery.md) · [Pooled Forecasts](pilot-design.md)

@@ -6,6 +6,13 @@ the application invariants and native verification commands.
 Keep changes within the requested scope. Do not commit secrets, fetched live
 datasets, or generated artifacts. Run the documented checks before completion.
 
+## Source 412 research
+
+Read the [observation and release timeline](docs/research/source412/timeline.md)
+before dating the indexing pattern. Keep the GHCNh version, archive creation
+date and observation time separate. Check both `FM12` and `FM94_1` in older
+releases. Preserve the original report-type filter when replicating a study.
+
 ## Production Deployment
 
 The public repository owns the local GOES-19 dashboard, verification tools, scientific code, methods and reviewed research. Keep raw observations and generated data local. The independent [website repository](https://github.com/hypertrial/titanskies-vercel) maintains its reviewed summary, figure and research citation manually. Public pushes do not deploy the site.
