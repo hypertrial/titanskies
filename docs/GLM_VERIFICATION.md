@@ -36,6 +36,17 @@ A verified contradiction requires supplier lineage under the same accepted keys 
 
 This is a zero-yield assurance result in the best sense: the hierarchy bookkeeping held on every sampled file, including files in active weather regimes, and there were no contradictions to adjudicate. Sealed records use kind `glm-evidence` via [`build_evidence`](../ingest/glm/evidence.py) and carry the first counterexample IDs when a check fails.
 
+## Bettong Investigation (December 2026)
+
+[`ingest/glm/investigation.py`](../ingest/glm/investigation.py) decides the same claim through [Bettong](https://github.com/hypertrial/bettong), beside the checker above. It repeats the audit on the same 350 files, so it reproduces known results and is not new evidence. Every verdict, all 13 counts and every Lean result match, file by file, and a separate session repeated the comparison before signing.
+
+- **Three deciders per file.** Python integers, Z3 on the exported SMT-LIB, and Lean. An `h5py` recount that shares no code with the reader confirms the verdict totals.
+- **Supplier checksum compared.** The checker above accepts any well-formed checksum. Here the file's MD5 must equal it: a contradiction with a missing or different checksum is UNKNOWN, and the published table shows either case.
+- **Frozen contract.** [`shared/glm-hierarchy-contract-v1.json`](../shared/glm-hierarchy-contract-v1.json) lists each file with its SHA-256 and supplier checksum. The published table, ledger and replay kit stay outside this repository.
+- **Negative scalar counts stop the run.** The Lean program answers `error` for them, and Bettong does not publish past a disagreement.
+
+Install both extras with `uv sync --extra research --extra verification`, build the Lean programs with `make lean-build`, and see the module's docstring for the folders it needs. The service never installs Bettong.
+
 ## Limitations
 
 - **No ground truth.** Closure is bookkeeping consistency inside one file. It says nothing about detection efficiency, false alarms, or whether the clustering thresholds were appropriate.

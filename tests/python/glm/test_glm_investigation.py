@@ -810,3 +810,10 @@ def test_the_probe_would_see_bettong_if_the_lab_imported_it() -> None:
         check=True,
     )
     assert loaded.stdout.strip() == "True"
+
+
+def test_shared_contract_is_the_frozen_one() -> None:
+    contract = load_contract(inv.REPO_ROOT / "shared" / f"{inv.SLUG}-contract-v1.json")  # verifies its own hash
+    assert contract["mode"] == "frozen"
+    assert len(contract["extensions"]["x_units"]) == 350
+    assert contract["promotion"] == {"min_coverage": "1", "max_inconclusive": 0, "require_independent_replication": True}
