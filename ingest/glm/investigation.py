@@ -17,6 +17,7 @@ repository, TITANSKIES_GLM_HIERARCHY_DATA_DIR the data root, also outside, and T
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -235,7 +236,7 @@ def _recount_file(path: Path, listed: str | None) -> str:
             scalar_event, scalar_group, scalar_flash = (int(np.asarray(handle[name][()]).reshape(-1)[0]) for name in _SCALAR_VARIABLES)
         with path.open("rb") as raw:
             digest = hashlib.file_digest(raw, "md5").hexdigest()
-    except (OSError, KeyError, IndexError):  # not HDF5, a missing variable (KeyError), or an empty one (IndexError)
+    except (OSError, RuntimeError, KeyError, IndexError):  # damaged, a missing variable (KeyError), an empty one (IndexError)
         return Verdict.UNAVAILABLE.value
     events, groups, flashes = ids["event_id"], ids["group_id"], ids["flash_id"]
     unique_events, unique_groups, unique_flashes = np.unique(events), np.unique(groups), np.unique(flashes)
@@ -296,7 +297,7 @@ class GlmFormatter:
         result = (
             f"{verdicts['SAT']} consistent (SAT), {verdicts['UNSAT']} contradicted with a matching supplier checksum "
             f"(UNSAT), {verdicts['UNKNOWN']} contradicted without one (UNKNOWN), {verdicts['UNAVAILABLE']} unavailable. "
-            f"{unchecked} without a valid supplier checksum."
+            f"Of all files, {unchecked} had no listed supplier checksum or a different MD5."
         )
         return {
             "subject": "GOES-19 GLM-L2-LCFA files: whether the event, group and flash hierarchy of each file is closed.",
@@ -378,21 +379,17 @@ def _in_repo(path: Path) -> bool:
     return any(p.exists() and p.samefile(REPO_ROOT) for p in (path, *path.parents))
 
 
-def _requests(run: Path) -> list[dict[str, str]]:
-    """Return one local file request per unit of the newest contract in the run folder, as Bettong picks it.
+def _requests(run: Path, chosen: str | None) -> list[dict[str, str]]:
+    """Return one local file request per unit of the chosen contract, or of the newest, which is Bettong's own default.
 
-    The raw folder is RAW_ENV. Without either, there are no requests, and fetch reports that.
+    The raw folder is RAW_ENV. Without it or a contract there are no requests, and fetch reports that.
     """
-    prefix = f"{SLUG}-contract-v"
-    numbered = [
-        (int(path.name[len(prefix) : -5]), path)
-        for path in (run / "contracts").glob(f"{prefix}*.json")
-        if path.name[len(prefix) : -5].isdigit()
-    ]
+    listed = [Path(chosen)] if chosen else (run / "contracts").glob(f"{SLUG}-contract-v*.json")
+    contracts = [path for path in listed if path.is_file()]  # Bettong reports a missing one
     raw = os.environ.get(RAW_ENV)
-    if not raw or not numbered:
+    if not raw or not contracts:
         return []
-    contract = json.loads(max(numbered)[1].read_text(encoding="utf-8"))
+    contract = max((json.loads(path.read_text(encoding="utf-8")) for path in contracts), key=lambda loaded: loaded["version"])
     return [{"source_id": SOURCE_ID, "path": str(Path(raw) / unit["file"])} for unit in contract["extensions"]["x_units"]]
 
 
@@ -402,14 +399,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     The run folder and the data root, from DATA_ENV or --data-dir, must be outside this public repository.
     """
     arguments = sys.argv[1:] if argv is None else list(argv)
+    flags = argparse.ArgumentParser(add_help=False)  # reads shortened flags too, as Bettong's own parser does
+    flags.add_argument("--data-dir", default=os.environ.get(DATA_ENV))
+    flags.add_argument("--contract")
+    given, _ = flags.parse_known_args(arguments)
     run = Path(os.environ.get(RUN_ENV) or REPO_ROOT).resolve()
-    flagged = [token.partition("=")[2] for token in arguments if token.startswith("--data-dir=")]
-    flagged += [arguments[i + 1] for i, token in enumerate(arguments[:-1]) if token == "--data-dir"]
-    data_roots = [os.environ.get(DATA_ENV) or "", *flagged]
-    if any(_in_repo(path) for path in (run, *(Path(root).resolve() for root in data_roots if root))):
+    if _in_repo(run) or (given.data_dir and _in_repo(Path(given.data_dir).resolve())):
         raise SystemExit(f"keep the run folder ({RUN_ENV}) and the data root outside this repository")
+    requests = _requests(run, given.contract)
     # synthetic={}: no Bettong synthetic cases fit this lab, so demo refuses with synthetic_mismatch (exit 2).
-    return lab_main(arguments, slug=SLUG, data_env=DATA_ENV, repo=run, adapters=ADAPTERS, requests=_requests(run), synthetic={})
+    return lab_main(arguments, slug=SLUG, data_env=DATA_ENV, repo=run, adapters=ADAPTERS, requests=requests, synthetic={})
 
 
 if __name__ == "__main__":
