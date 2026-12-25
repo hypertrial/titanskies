@@ -7,6 +7,7 @@ Every file is invented and written under tmp_path; nothing reads the real data o
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import os
@@ -16,10 +17,13 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+import netCDF4
+import numpy as np
 import pytest
 
 pytest.importorskip("bettong")
 pytest.importorskip("h5py")
+netCDF4 = pytest.importorskip("netCDF4")
 
 from bettong import RunState, Store, build_replay_kit, load_contract, verify_replay_kit  # noqa: E402
 from bettong.canonical import canonical_json_bytes  # noqa: E402
@@ -30,7 +34,7 @@ from bettong.testing import exploratory_contract  # noqa: E402
 from ingest.glm import investigation as inv  # noqa: E402
 from ingest.glm.checker import check_glm_hierarchy, count_glm  # noqa: E402
 from ingest.glm.investigation import synthetic_lcfa  # noqa: E402
-from ingest.glm.lean import check_glm_hierarchy_lean, lean_binary  # noqa: E402
+from ingest.glm.lean import check_glm_hierarchy_lean  # noqa: E402
 from ingest.glm.reader import GlmFileData, read_lcfa  # noqa: E402
 from tests.python.glm.test_glm import _write_lcfa  # noqa: E402
 
@@ -47,12 +51,17 @@ RULES = (
     "unused_flashes",
 )
 COUNT_NAMES = (*inv.SCALARS, *inv.COUNTS)  # the 13 exact integers of one file
+CHECKSUM_REASON = {
+    "valid": "equals the supplier checksum",
+    "missing": "no supplier checksum is listed",
+    "wrong": "file MD5 differs from the supplier checksum",
+}
 HEADLINES = {"SAT": "compatible", "UNSAT": "contradictory", "UNKNOWN": "inconclusive", "UNAVAILABLE": "unavailable"}
 REVISION = "test-revision"
 WRONG_MD5 = "0" * 32
 EXTREME_MAX, EXTREME_MIN = 2**63 - 1, -(2**63)
 CONSISTENT = synthetic_lcfa()
-CONTRADICTED = synthetic_lcfa(event_parent=(11, 11, 99))  # one dangling event parent, nothing else
+CONTRADICTED = synthetic_lcfa(event_parent=(11, 11, 99))  # event 99 dangles, which also leaves group 12 an orphan
 THIRD = synthetic_lcfa(event_id=(301, 302), group_id=(31,), flash_id=(-7,), event_parent=(31, 31), group_parent=(-7,))
 FILES: dict[str, GlmFileData | bytes] = {"consistent.nc": CONSISTENT, "contradicted.nc": CONTRADICTED}
 COLUMNS = [
@@ -62,6 +71,26 @@ COLUMNS = [
     *(f"reported.{name}" for name in (*inv.SCALARS, "supplier_checksum")),
     *(f"recomputed.{name}" for name in inv.COUNTS),
 ]
+SEVERAL_FAULTS = synthetic_lcfa(
+    scalars=(4, 2, 2), event_id=(101, 101, 103), event_parent=(11, 11, 99), group_parent=(-5, -7), flash_id=(-5, -6)
+)
+# Counted by hand: 4 scalar events against 3 events; event parent 99 dangles; group 12 is orphaned; group parent -7
+# dangles; flash -6 is unused. Every other count matches.
+SEVERAL_LITERAL = {
+    "scalar_event_count": 4,
+    "scalar_group_count": 2,
+    "scalar_flash_count": 2,
+    "events": 3,
+    "groups": 2,
+    "flashes": 2,
+    "unique_events": 2,
+    "unique_groups": 2,
+    "unique_flashes": 2,
+    "dangling_event_parents": 1,
+    "orphan_groups": 1,
+    "dangling_group_parents": 1,
+    "unused_flashes": 1,
+}
 # (data, the rules it breaks). The first rows are the old check's own cases; the rest break one rule each, then several.
 CASES = [
     pytest.param(CONSISTENT, frozenset(), id="consistent"),
@@ -108,13 +137,7 @@ CASES = [
     pytest.param(synthetic_lcfa(group_parent=(-5, -7)), {"dangling_group_parents"}, id="dangling group parent"),
     pytest.param(synthetic_lcfa(flash_id=(-5, -6)), {"unused_flashes"}, id="unused flash"),
     pytest.param(
-        synthetic_lcfa(
-            scalars=(4, 2, 2),
-            event_id=(101, 101, 103),
-            event_parent=(11, 11, 99),
-            group_parent=(-5, -7),
-            flash_id=(-5, -6),
-        ),
+        SEVERAL_FAULTS,
         {
             "scalar_events_minus_events",
             "duplicate_events",
@@ -209,44 +232,133 @@ def test_new_path_agrees_with_the_old_check(tmp_path: Path, data: GlmFileData, b
     assert {name: int(values[name]) for name in COUNT_NAMES} == {name: getattr(counts, name) for name in COUNT_NAMES}
     assert _unsat_rules(claim) == set(broken)
     assert claim["population"] == {"expected": 1, "observed": 1}
+    checksum = next(item for item in claim["subclaims"] if item["id"] == "supplier_checksum")
+    assert claim["reported"]["supplier_checksum"] == ("1" if state == "valid" else None)
+    assert checksum["verdict"] == ("SAT" if state == "valid" else "UNKNOWN")
+    assert CHECKSUM_REASON[state] in checksum["detail"]  # shown even when the verdict is SAT
+    assert claim["verdict"] == ("SAT" if not broken else "UNSAT" if state == "valid" else "UNKNOWN")
     assert run_solver(claim["derivation"]["payload"], 10).verdict.value == decision
     assert check_glm_hierarchy(counts, {"supplier_checksum": _digest(raw, "md5")}).status == decision
     assert inv.LEAN.decide(claim).verdict.value == decision == check_glm_hierarchy_lean(counts)
     assert _recount(store, sha256, contract) == _single_headline(claim["verdict"])
 
 
-@pytest.mark.parametrize(
-    ("broken", "state", "verdict", "reason"),
-    [
-        (True, "valid", "UNSAT", ""),
-        (True, "missing", "UNKNOWN", "no supplier checksum is listed"),
-        (True, "wrong", "UNKNOWN", "file MD5 differs from the supplier checksum"),
-        (False, "valid", "SAT", ""),
-        (False, "missing", "SAT", "no supplier checksum is listed"),
-        (False, "wrong", "SAT", "file MD5 differs from the supplier checksum"),
-    ],
-)
-def test_only_a_contradiction_depends_on_the_checksum(tmp_path: Path, broken: bool, state: str, verdict: str, reason: str) -> None:
-    data = synthetic_lcfa(scalars=(4, 2, 1)) if broken else CONSISTENT
-    raw = _raw(tmp_path / "raw", "unit.nc", data)
-    store, sha256 = _stored(tmp_path, raw)
-    contract = _unit_contract(("unit.nc", sha256, _listed(state, _digest(raw, "md5"))))
-    claim = _claim(store, contract)
-    assert claim["verdict"] == verdict
-    assert claim["reported"]["supplier_checksum"] == ("1" if state == "valid" else None)
-    checksum = next(item for item in claim["subclaims"] if item["id"] == "supplier_checksum")
-    assert checksum["verdict"] == ("SAT" if state == "valid" else "UNKNOWN")
-    assert reason in checksum["detail"]  # visible even when the verdict is SAT
-    assert _recount(store, sha256, contract) == _single_headline(verdict)
-
-
 def test_formatter_counts_rows_without_a_valid_checksum() -> None:
     rows: list[dict[str, Any]] = [
         {"verdict": "SAT", "reported.supplier_checksum": "1"},
-        {"verdict": "UNKNOWN", "reported.supplier_checksum": ""},
+        {"verdict": "UNKNOWN", "reported.supplier_checksum": "unavailable"},
     ]
     result = inv.GlmFormatter().derive_fields(rows)["result"]
-    assert result is not None and result.endswith("1 without a valid supplier checksum.")
+    assert result is not None and result.endswith("Of all files, 1 had no listed supplier checksum or a different MD5.")
+
+
+def _literal(claim: Any) -> dict[str, int]:
+    return {name: int(value) for name, value in {**claim["reported"], **claim["recomputed"]}.items() if name in COUNT_NAMES}
+
+
+def test_several_faults_have_the_counts_worked_out_by_hand(tmp_path: Path) -> None:
+    raw = _raw(tmp_path / "raw", "unit.nc", SEVERAL_FAULTS)
+    store, sha256 = _stored(tmp_path, raw)
+    counts = count_glm(read_lcfa(raw))
+    assert {name: getattr(counts, name) for name in COUNT_NAMES} == SEVERAL_LITERAL
+    assert _literal(_claim(store, _unit_contract(("unit.nc", sha256, None)))) == SEVERAL_LITERAL
+
+
+def _realistic(path: Path, *, empty_event_count: bool = False) -> Path:
+    """Write a consistent file with the types a real one has: narrow IDs with _Unsigned and a _FillValue, and one array
+    with a scale factor. All are stored raw, so a reader that scaled them would see other numbers."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with netCDF4.Dataset(str(path), "w") as ds:
+        for dim, size in (("number_of_events", 3), ("number_of_groups", 2), ("number_of_flashes", 1), ("empty", 0)):
+            ds.createDimension(dim, size)
+
+        def raw_array(name: str, typ: str, dim: str, values: list[int], fill: int | None = None, **attrs: Any) -> None:
+            variable = ds.createVariable(name, typ, (dim,), fill_value=fill)
+            for key, value in attrs.items():
+                setattr(variable, key, value)
+            variable.set_auto_maskandscale(False)
+            variable[...] = values
+
+        raw_array("event_id", "i4", "number_of_events", [101, 102, 103])
+        raw_array("group_id", "i4", "number_of_groups", [11, 12], fill=-999)
+        raw_array("flash_id", "i2", "number_of_flashes", [-5], _Unsigned="true")
+        raw_array("event_parent_group_id", "i4", "number_of_events", [11, 11, 12], scale_factor=2.0)
+        raw_array("group_parent_flash_id", "i8", "number_of_groups", [-5, -5])
+        for name, value in (("event_count", 3), ("group_count", 2), ("flash_count", 1)):
+            if empty_event_count and name == "event_count":
+                ds.createVariable(name, "i4", ("empty",))  # opens, and holds no value
+                continue
+            scalar = ds.createVariable(name, "i4", ())
+            scalar.set_auto_maskandscale(False)
+            scalar.assignValue(value)
+    return path
+
+
+REALISTIC_LITERAL = {
+    "scalar_event_count": 3, "scalar_group_count": 2, "scalar_flash_count": 1,
+    "events": 3, "groups": 2, "flashes": 1, "unique_events": 3, "unique_groups": 2, "unique_flashes": 1,
+    "dangling_event_parents": 0, "orphan_groups": 0, "dangling_group_parents": 0, "unused_flashes": 0,
+}  # fmt: skip
+
+
+def test_narrow_typed_filled_and_scaled_arrays_are_read_raw(tmp_path: Path) -> None:
+    raw = _realistic(tmp_path / "raw" / "unit.nc")
+    store, sha256 = _stored(tmp_path, raw)
+    contract = _unit_contract(("unit.nc", sha256, None))
+    assert {name: getattr(count_glm(read_lcfa(raw)), name) for name in COUNT_NAMES} == REALISTIC_LITERAL
+    claim = _claim(store, contract)
+    assert claim["verdict"] == "SAT"
+    assert _literal(claim) == REALISTIC_LITERAL
+    assert _recount(store, sha256, contract) == _single_headline("SAT")
+
+
+def test_empty_scalar_is_unavailable_to_the_reader_and_the_recount(tmp_path: Path) -> None:
+    raw = _realistic(tmp_path / "raw" / "unit.nc", empty_event_count=True)
+    store, sha256 = _stored(tmp_path, raw)
+    contract = _unit_contract(("unit.nc", sha256, None))
+    claim = _claim(store, contract)
+    assert claim["verdict"] == "UNAVAILABLE"
+    assert claim["subclaims"][0]["detail"] == "IndexError"
+    assert claim["population"] == {"expected": 0, "observed": 0}
+    assert _recount(store, sha256, contract) == _single_headline("UNAVAILABLE")
+
+
+def test_fetch_with_a_contract_takes_that_contracts_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    lab = Lab(tmp_path, monkeypatch, capsys, FILES)
+    v1 = lab.contract_path
+    _raw(lab.raw, "third.nc", THIRD)
+    lab.write_contract(2, ["consistent.nc", "third.nc"])  # v2 is the newest version, so the flag is what picks v1
+    assert lab.step("freeze", "1", "--contract", str(v1))[0] == 0
+    code, envelope = lab.step("fetch", "1", "--contract", str(v1))
+    assert code == 0, envelope["errors"]
+    store = Store(lab.data, readonly=True)
+    try:
+        digests = RunState.load(store.root / "state" / f"{load_contract(v1)['content_sha256']}.json").digests
+        fetched = {source["sha256"] for source in store.get_asset(digests["sources"])}
+    finally:
+        store.close()
+    assert fetched == {_digest(lab.raw / name, "sha256") for name in ("consistent.nc", "contradicted.nc")}
+
+
+def test_checksum_gaps_reach_the_csv_and_the_result_text(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    files: dict[str, GlmFileData | bytes] = {
+        "no-checksum.nc": synthetic_lcfa(event_id=(401, 402, 403)),
+        "wrong-checksum.nc": synthetic_lcfa(
+            scalars=(2, 1, 1), event_id=(501, 502), group_id=(21,), flash_id=(-8,), event_parent=(21, 21), group_parent=(-8,)
+        ),
+        "contradicted.nc": CONTRADICTED,
+    }
+    lab = Lab(tmp_path, monkeypatch, capsys, files, checksums={"no-checksum.nc": "missing", "wrong-checksum.nc": "wrong"})
+    edition = lab.publish()
+    evidence = lab.run / "publication" / f"{inv.SLUG}-{edition['claim_digest'][:16]}-evidence.csv"
+    with evidence.open(newline="", encoding="utf-8") as handle:
+        rows = {row["unit_ref"]: row["reported.supplier_checksum"] for row in csv.DictReader(handle)}
+    assert rows == {"no-checksum.nc": "unavailable", "wrong-checksum.nc": "unavailable", "contradicted.nc": "1"}
+    assert edition["result"].endswith("Of all files, 2 had no listed supplier checksum or a different MD5.")
 
 
 def _damaged(kind: str, tmp_path: Path) -> Path:
@@ -255,12 +367,29 @@ def _damaged(kind: str, tmp_path: Path) -> Path:
     if kind == "truncated":
         whole = _raw(tmp_path / "whole", "unit.nc", CONSISTENT)
         return _raw(tmp_path / "raw", "unit.nc", whole.read_bytes()[: whole.stat().st_size // 2])
+    if kind == "damaged data":  # the file opens, and its own checksum then fails on the changed ID
+        path = tmp_path / "damaged.nc"
+        with netCDF4.Dataset(str(path), "w") as dataset:
+            dataset.createDimension("number_of_events", 3)
+            dataset.createVariable("event_id", "i8", ("number_of_events",), fletcher32=True)[...] = np.array([700001, 700002, 700003])
+            for name in ("group_id", "flash_id", "event_parent_group_id", "group_parent_flash_id"):
+                dataset.createVariable(name, "i8", ("number_of_events",))[...] = np.array([1, 2, 3])
+            for name in ("event_count", "group_count", "flash_count"):
+                dataset.createVariable(name, "i4").assignValue(3)
+        content = path.read_bytes()
+        assert content.count(np.int64(700002).tobytes()) == 1
+        return _raw(tmp_path / "raw", "unit.nc", content.replace(np.int64(700002).tobytes(), np.int64(700009).tobytes()))
     return _raw(tmp_path / "raw", "unit.nc", b"not a NetCDF file\n")
 
 
 @pytest.mark.parametrize(
     ("kind", "reason"),
-    [("missing variable", "GlmReadError: group_id"), ("truncated", "GlmReadError"), ("not NetCDF", "GlmReadError")],
+    [
+        ("missing variable", "GlmReadError: group_id"),
+        ("truncated", "GlmReadError"),
+        ("not NetCDF", "GlmReadError"),
+        ("damaged data", "RuntimeError"),
+    ],
 )
 def test_unreadable_file_is_unavailable_with_a_reason_and_no_path(tmp_path: Path, kind: str, reason: str) -> None:
     store, sha256 = _stored(tmp_path, _damaged(kind, tmp_path))
@@ -309,15 +438,6 @@ def test_only_a_read_error_makes_a_file_unavailable(
         assert _claim(store, contract)["verdict"] == "UNAVAILABLE"
 
 
-def test_lean_binary_is_present_for_this_suite() -> None:
-    assert lean_binary().exists(), "build the Lean checker (titanskies_glm) first"
-
-
-@pytest.mark.parametrize("control", inv.CONTROLS, ids=[control.name for control in inv.CONTROLS])
-def test_each_control_gives_its_expected_verdict(control: Any) -> None:
-    assert inv.GlmChecker().check(control.observations, control.reported, {})["verdict"] == control.expected.value
-
-
 def test_the_controls_pass_bettongs_negative_control_gate() -> None:
     results = run_negative_controls(
         lambda records, reported, contract: inv.GlmChecker().check(records, reported, dict(contract)), inv.CONTROLS, {}
@@ -353,6 +473,7 @@ class Lab:
         capsys: pytest.CaptureFixture[str],
         files: Mapping[str, GlmFileData | bytes],
         outcome: str = "SAT",
+        checksums: Mapping[str, str] | None = None,
     ) -> None:
         self.root = root
         self.run = root / "run"
@@ -360,6 +481,7 @@ class Lab:
         self.raw = root / "raw"
         self.golden = self.run / "investigations" / inv.SLUG / "golden.nc"
         self.monkeypatch, self.capsys = monkeypatch, capsys
+        self.checksums = dict(checksums or {})  # per file: "missing" or "wrong"; the rest list their own MD5
         for folder in (self.run / "contracts", self.run / "publication", self.data, self.golden.parent):
             folder.mkdir(parents=True)
         for name, data in files.items():
@@ -391,7 +513,7 @@ class Lab:
             {
                 "file": name,
                 "sha256": _digest(self.raw / name, "sha256"),
-                "supplier_checksum": _digest(self.raw / name, "md5"),
+                "supplier_checksum": _listed(self.checksums.get(name, "valid"), _digest(self.raw / name, "md5")),
             }
             for name in names
         ]
@@ -603,15 +725,14 @@ def test_run_cut_off_after_audit_continues_in_a_new_process_to_the_same_claim(
     assert cut.edition()["claim_digest"] == expected
 
 
-@pytest.mark.parametrize("explicit", [False, True], ids=["newest version", "--contract"])
 def test_correction_to_version_two_supersedes_the_first_edition(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], explicit: bool
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     lab = Lab(tmp_path, monkeypatch, capsys, FILES)
     first = lab.publish()
     _raw(lab.raw, "third.nc", THIRD)
     v2 = lab.write_contract(2, ["consistent.nc", "third.nc"])  # adds third.nc, drops contradicted.nc
-    second = lab.publish("2", ("--contract", str(v2)) if explicit else ())
+    second = lab.publish("2")  # v2 is the newest version, so no flag is needed
     assert second["claim_digest"] != first["claim_digest"]
     assert any("retired" in path.name for path in (lab.run / "publication").iterdir())
     evidence = (lab.run / "publication" / f"{inv.SLUG}-{second['claim_digest'][:16]}-evidence.csv").read_text()
@@ -640,22 +761,25 @@ def test_run_folder_must_be_set_and_outside_the_repository(tmp_path: Path, monke
         inv.main(["doctor", "--agent-id", "glm-operator", "--session-id", "d"])
 
 
-@pytest.mark.parametrize("via", ["environment", "--data-dir", "other letter case"])
+@pytest.mark.parametrize("via", ["environment", "--data-dir=", "--data", "--da", "other letter case"])
 def test_data_root_inside_the_repository_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, via: str) -> None:
     run = tmp_path / "run"
     run.mkdir()
     monkeypatch.setenv(inv.RUN_ENV, str(run))
     monkeypatch.setenv(inv.DATA_ENV, str(tmp_path / "data"))
+    target = str(inv.REPO_ROOT / "data")
     argv = ["doctor", "--agent-id", "glm-operator", "--session-id", "d"]
     if via == "environment":
-        monkeypatch.setenv(inv.DATA_ENV, str(inv.REPO_ROOT / "data"))
-    elif via == "--data-dir":
-        argv += ["--data-dir", str(inv.REPO_ROOT / "data")]
-    else:
+        monkeypatch.setenv(inv.DATA_ENV, target)
+    elif via == "other letter case":
         swapped = Path(str(inv.REPO_ROOT).swapcase())
         if not swapped.exists():
             pytest.skip("needs a case-insensitive file system, as on macOS")
         monkeypatch.setenv(inv.DATA_ENV, str(swapped / "data"))
+    elif via.endswith("="):
+        argv.append(f"{via}{target}")
+    else:
+        argv += [via, target]
     with pytest.raises(SystemExit, match="outside this repository"):
         inv.main(argv)
 
