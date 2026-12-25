@@ -6,12 +6,12 @@ gives the same ten differences as SMT-LIB for Z3 to decide again. A contradictio
 that equals the file's MD5; without one it is UNKNOWN, and its payload still encodes it.
 
 Values are rationals, as Bettong requires, so the MD5 is one value: "1" when it equals the listed checksum, invalid when
-it differs, missing when none is listed. The contract is data, written and frozen by the operator at
-shared/glm-hierarchy-contract-v1.json. Every verb takes --contract with that path.
+it differs, missing when none is listed. The contract is data: frozen in the run folder, and copied to shared/.
 
 Run from the repository root, because the Lean command is relative to it:
-    python -m ingest.glm.investigation <verb> --contract shared/glm-hierarchy-contract-v1.json ...
-TITANSKIES_GLM_HIERARCHY_DATA_DIR names the data root, and TITANSKIES_GLM_HIERARCHY_RAW_DIR the raw folder.
+    python -m ingest.glm.investigation <verb> ...
+TITANSKIES_GLM_HIERARCHY_RUN_DIR names the run folder (contract, ledger, publication), which must be outside this
+repository, TITANSKIES_GLM_HIERARCHY_DATA_DIR the data root, and TITANSKIES_GLM_HIERARCHY_RAW_DIR the raw files.
 """
 
 from __future__ import annotations
@@ -42,10 +42,11 @@ from ingest.glm.reader import GlmFileData, read_lcfa
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SLUG = "glm-hierarchy"
-CONTRACT = "shared/glm-hierarchy-contract-v1.json"
+CONTRACT = "contracts/glm-hierarchy-contract-v1.json"  # in the run folder; shared/ keeps a copy
 CLAIM = "hierarchy"
 DATA_ENV = "TITANSKIES_GLM_HIERARCHY_DATA_DIR"
 RAW_ENV = "TITANSKIES_GLM_HIERARCHY_RAW_DIR"
+RUN_ENV = "TITANSKIES_GLM_HIERARCHY_RUN_DIR"
 SOURCE_ID = "glm-lcfa"
 LEAN_COMMAND = ("lean/.lake/build/bin/titanskies_glm",)
 LEAN_TIMEOUT = 60
@@ -368,23 +369,29 @@ ADAPTERS = Adapters(
 )
 
 
-def _requests(repo: Path) -> list[dict[str, str]]:
+def _requests(run: Path) -> list[dict[str, str]]:
     """Return one local file request per unit of the contract, read from the raw folder that RAW_ENV names.
 
     Without the variable or the contract file there are no requests, and fetch reports that.
     """
     raw = os.environ.get(RAW_ENV)
-    if not raw or not (repo / CONTRACT).exists():
+    if not raw or not (run / CONTRACT).exists():
         return []
-    units = json.loads((repo / CONTRACT).read_text(encoding="utf-8"))["extensions"]["x_units"]
+    units = json.loads((run / CONTRACT).read_text(encoding="utf-8"))["extensions"]["x_units"]
     return [{"source_id": SOURCE_ID, "path": str(Path(raw) / unit["file"])} for unit in units]
 
 
-def main(argv: Sequence[str] | None = None, *, repo: Path = REPO_ROOT) -> int:
-    """Run the lab's command line on repo (default: this repository), and return its exit code."""
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run the lab's command line on the run folder that RUN_ENV names, and return its exit code.
+
+    The folder holds the contract, the ledger and the publication. It must be outside this public repository.
+    """
+    run = Path(os.environ.get(RUN_ENV) or REPO_ROOT).resolve()
+    if run.is_relative_to(REPO_ROOT):
+        raise SystemExit(f"set {RUN_ENV} to the run folder, outside the repository")
     arguments = sys.argv[1:] if argv is None else list(argv)
     # synthetic={}: no Bettong synthetic cases fit this lab, so demo refuses with synthetic_mismatch (exit 2).
-    return lab_main(arguments, slug=SLUG, data_env=DATA_ENV, repo=repo, adapters=ADAPTERS, requests=_requests(repo), synthetic={})
+    return lab_main(arguments, slug=SLUG, data_env=DATA_ENV, repo=run, adapters=ADAPTERS, requests=_requests(run), synthetic={})
 
 
 if __name__ == "__main__":
