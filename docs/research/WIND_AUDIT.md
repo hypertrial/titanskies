@@ -4,7 +4,7 @@ The local study tests whether reported layer counts can describe the good wind v
 
 ## Run Locally
 
-Use the public checkout with Python 3.12 and the locked research dependencies. The optional legacy extra supplies ecCodes for local BUFR imports. The previous eight-product pilot must be present under the configured research root, including its input manifest, observations CSV and original wind files. Its records are read-only discovery data.
+Use the public checkout with Python 3.12 and the locked research dependencies. The research extra supplies ecCodes for local BUFR imports. The previous eight-product pilot must be present under the configured research root, including its input manifest, observations CSV and original wind files. Its records are read-only discovery data.
 
 ```sh
 .venv/bin/python scripts/research.py winds doctor

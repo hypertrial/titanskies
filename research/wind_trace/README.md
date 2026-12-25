@@ -9,7 +9,7 @@ model and cannot measure the impact on a NOAA forecast.
 
 ## Running the Study
 
-Use the repository Python environment with the research, legacy (ecCodes)
+Use the repository Python environment with the research (with ecCodes)
 and development extras. The isolated NOAA BUFR reader uses a separate Python
 environment. On Apple silicon the included explicit lock is for micromamba
 2.10.0. The bootstrap verifies the supplied osx-arm64 micromamba tarball
@@ -18,7 +18,7 @@ reserves 1 GiB of its 45 GiB transfer budget for this one-time installation.
 Skip bootstrap on the configured machine.
 
 ```sh
-uv sync --frozen --extra research --extra legacy --extra dev
+uv sync --frozen --extra research --extra dev
 .venv/bin/python scripts/research.py wind-trace doctor
 .venv/bin/python research/wind_trace/decoder_bootstrap.py .cache/research/wind-propagation-1 /path/to/micromamba-osx-arm64.tar.bz2
 .venv/bin/python scripts/research.py wind-trace freeze

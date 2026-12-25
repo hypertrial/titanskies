@@ -1,6 +1,6 @@
 # Replay the Production-Boundary Study
 
-Use Lean 4.35.0, Python 3.12 with the research and legacy extras, curl and OpenSSL. Run from the repository root. Read the [scientific scope](boundary.md), [prior extraction instructions](trace-replay.md) and [validation protocol](trace-validation.md). Keep generated observations outside Git. Set X to the directory containing the ten retained raw-YYYYMM parquet partitions produced by trace_raw. The historical commands assume the retained field projections and world-order cohorts.
+Use Lean 4.35.0, Python 3.12 with the research extra, curl and OpenSSL. Run from the repository root. Read the [scientific scope](boundary.md), [prior extraction instructions](trace-replay.md) and [validation protocol](trace-validation.md). Keep generated observations outside Git. Set X to the directory containing the ten retained raw-YYYYMM parquet partitions produced by trace_raw. The historical commands assume the retained field projections and world-order cohorts.
 
 ## Historical and Formal Checks
 

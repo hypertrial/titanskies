@@ -68,6 +68,7 @@ smoke_one() {
     --tmpfs /tmp:rw,noexec,nosuid,size=256m \
     --volume "$data_volume:/var/lib/titanskies" \
     --volume "$cache_volume:/var/cache/titanskies" \
+    --volume "$PWD/public/demo/fire:/app/public/demo/fire:ro" \
     "$image" .venv/bin/python scripts/seed_fire_demo.py
 
   docker run --rm --platform "$platform" \

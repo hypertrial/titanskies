@@ -4,7 +4,7 @@ This local study asks whether legacy GOES rainfall summaries describe the accomp
 
 ## Run the Study
 
-Use the public checkout, Python 3.12, and the locked `research`, `legacy` (ecCodes), and `dev` extras. All paths follow the existing research archive selection. The earlier `rollout-2` report, archived originals and fire briefing supply the discovery and cross-product controls. Missing prior data leave those checks incomplete.
+Use the public checkout, Python 3.12, and the locked `research` (with ecCodes) and `dev` extras. All paths follow the existing research archive selection. The earlier `rollout-2` report, archived originals and fire briefing supply the discovery and cross-product controls. Missing prior data leave those checks incomplete.
 
 ```sh
 .venv/bin/python -B -m research.rainfall doctor
