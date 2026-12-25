@@ -58,6 +58,33 @@ def test_package_versions_match() -> None:
     assert npm_lock["packages"][""]["version"] == package_version
 
 
+def test_bettong_is_an_exact_optional_pin_outside_the_service(tmp_path: Path) -> None:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert project["optional-dependencies"]["verification"] == ["bettong @ git+https://github.com/hypertrial/bettong@v1.1.0"]
+    lock = {item["name"]: item for item in tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))["package"]}
+    commit = lock["bettong"]["source"]["git"].partition("?rev=v1.1.0#")[2]
+    assert len(commit) == 40
+
+    # The service installs the default dependencies only, so nothing they pull in may be Bettong.
+    dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
+    assert "uv sync --frozen --no-dev --no-install-project\n" in dockerfile
+    installed: set[str] = set()
+    pending = ["titanskies"]
+    while pending:
+        name = pending.pop()
+        if name not in installed:
+            installed.add(name)
+            pending += [dependency["name"] for dependency in lock[name].get("dependencies", [])]
+    assert "z3-solver" in installed
+    assert "bettong" not in installed
+
+    sbom = tmp_path / "sbom.json"
+    subprocess.run([ROOT / "scripts/run_python.sh", ROOT / "scripts/generate_sbom.py", sbom], cwd=ROOT, check=True)
+    recorded = {item["name"]: item["purl"] for item in json.loads(sbom.read_text(encoding="utf-8"))["components"]}
+    assert recorded["bettong"] == f"pkg:github/hypertrial/bettong@{commit}"
+    assert recorded["numpy"].startswith("pkg:pypi/numpy@")
+
+
 def test_native_distribution_assets_are_absent() -> None:
     removed = (
         "scripts/install-user",
@@ -86,6 +113,7 @@ def test_license_report_includes_every_locked_python_variant(tmp_path: Path) -> 
     locked = {(item["name"], item["version"]) for item in report["python"]}
     assert ("numpy", "2.5.3") in locked
     assert ("tifffile", "2026.9.9") in locked
+    assert ("bettong", "1.1.0") in locked
     accepted = runpy.run_path(str(scripts / "license_report.py"))["accepted"]
     assert accepted("Apache-2.0 AND LGPL-3.0-or-later AND MIT")
     assert accepted("Apache-2.0 OR BSD-2-Clause")
