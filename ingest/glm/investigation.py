@@ -1,17 +1,17 @@
 """Bettong investigation of the GLM hierarchy claim (`glm/v1`): one GOES-19 GLM-L2-LCFA file is one unit.
 
 The claim is the one `check_glm_hierarchy` decides: ten rules over 13 exact integers per file, read by `read_lcfa` and
-counted by `count_glm`. Here the checker decides the rules with Python integers and names each broken rule in a
-subclaim. Its derivation is SMT-LIB with the same ten differences, which Z3 decides again. A contradiction is UNSAT only
-with a supplier checksum that equals the file's MD5; without one it is UNKNOWN, and its payload still encodes it.
+counted by `count_glm`. The checker decides the rules with Python integers, names each broken rule in a subclaim, and
+gives the same ten differences as SMT-LIB for Z3 to decide again. A contradiction is UNSAT only with a supplier checksum
+that equals the file's MD5; without one it is UNKNOWN, and its payload still encodes it.
 
-Values are rationals, as Bettong requires, so the checksum is one value: "1" when the MD5 equals the listed checksum,
-invalid when it differs, missing when none is listed. The three scalar counts are the reported observation; the ten
-array counts are one record.
+Values are rationals, as Bettong requires, so the MD5 is one value: "1" when it equals the listed checksum, invalid when
+it differs, missing when none is listed. The contract is data, written and frozen by the operator at
+shared/glm-hierarchy-contract-v1.json. Every verb takes --contract with that path.
 
 Run from the repository root, because the Lean command is relative to it:
-    python -m ingest.glm.investigation <verb> ...
-The data root and the raw folder come from TITANSKIES_GLM_HIERARCHY_DATA_DIR and TITANSKIES_GLM_HIERARCHY_RAW_DIR.
+    python -m ingest.glm.investigation <verb> --contract shared/glm-hierarchy-contract-v1.json ...
+TITANSKIES_GLM_HIERARCHY_DATA_DIR names the data root, and TITANSKIES_GLM_HIERARCHY_RAW_DIR the raw folder.
 """
 
 from __future__ import annotations
@@ -19,7 +19,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import re
 import sys
 from collections import Counter
 from collections.abc import Mapping, Sequence
@@ -28,7 +27,6 @@ from pathlib import Path
 from typing import Any
 
 import h5py
-import netCDF4
 import numpy as np
 from bettong.cli import lab_main
 from bettong.evidence import ClaimResult
@@ -37,7 +35,6 @@ from bettong.leanbridge import LeanBridge
 from bettong.pipeline import Adapters
 from bettong.regression import NegativeControl
 from bettong.solver import Verdict
-from bettong.testing import SyntheticCase
 
 from ingest.glm.checker import GlmCounts, count_glm
 from ingest.glm.lean import build_lean_line
@@ -45,12 +42,11 @@ from ingest.glm.reader import GlmFileData, read_lcfa
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SLUG = "glm-hierarchy"
+CONTRACT = "shared/glm-hierarchy-contract-v1.json"
 CLAIM = "hierarchy"
 DATA_ENV = "TITANSKIES_GLM_HIERARCHY_DATA_DIR"
 RAW_ENV = "TITANSKIES_GLM_HIERARCHY_RAW_DIR"
 SOURCE_ID = "glm-lcfa"
-GOLDEN_FILE = "golden-lcfa.nc"
-GOLDEN_REF = f"investigations/{SLUG}/golden.nc"
 LEAN_COMMAND = ("lean/.lake/build/bin/titanskies_glm",)
 LEAN_TIMEOUT = 60
 SCALARS = ("scalar_event_count", "scalar_group_count", "scalar_flash_count")
@@ -66,114 +62,24 @@ COUNTS = (
     "dangling_group_parents",
     "unused_flashes",
 )
-REQUIRED = 8  # the eight variables read_lcfa needs: five ID arrays and three scalars
+REQUIRED = 8  # the variables read_lcfa needs: five ID arrays and three scalars
 _ID_VARIABLES = ("event_id", "group_id", "flash_id", "event_parent_group_id", "group_parent_flash_id")
 _SCALAR_VARIABLES = ("event_count", "group_count", "flash_count")
 _HEADLINE = {"SAT": "compatible", "UNSAT": "contradictory", "UNKNOWN": "inconclusive", "UNAVAILABLE": "unavailable"}
 _LEAN_VERDICT = {"SAT": Verdict.SAT, "UNSAT": Verdict.UNSAT, "error": Verdict.ERROR}
-COLUMNS = [
-    "unit_ref",
-    "claim_id",
-    "verdict",
-    *(f"reported.{name}" for name in SCALARS),
-    *(f"recomputed.{name}" for name in COUNTS),
-]
-ZERO_SHA256 = "0" * 64
-CONTROL_FILE = "control.nc"
-_SHA256 = re.compile(r"[0-9a-f]{64}")
-_MD5 = re.compile(r"[0-9a-f]{32}")
 _LIMITATION = (
     "This repeats results already known for files examined before. Agreement is internal to each file: its IDs, parent "
     "references and counts agree with each other. It does not show that any lightning occurred. Duplicate IDs and orphan "
     "groups are counted by the lab's own code (count_glm) before Bettong sees them; Bettong checks those counts, not the IDs."
 )
-
-
-def build_contract(units: Sequence[Mapping[str, Any]], golden_sha256: str, *, total_bytes: int) -> dict[str, Any]:
-    """Return the unfrozen contract for these units: each has file, sha256 and supplier_checksum (32 hex, or null).
-
-    The golden file goes under extensions.x_golden_units, because the reader finds every file by its hash in the
-    contract, and the golden file is not a unit of the frame. Budgets follow BETTONG_AGENT.md for D units and one
-    golden unit, with three fetches, three passes, two reproductions and three replays, the Lean calls counted twice.
-    total_bytes is the size of the raw files together. Raises ValueError for a repeated or unsafe file name, or a
-    malformed hash or checksum. Writes nothing.
-    """
-    files = [unit["file"] for unit in units]
-    if len(set(files)) != len(files) or any(Path(name).name != name for name in files):
-        raise ValueError("unit file names must be distinct plain file names")
-    for unit in units:
-        checksum = unit.get("supplier_checksum")
-        if not _SHA256.fullmatch(unit["sha256"]) or (checksum is not None and not _MD5.fullmatch(checksum)):
-            raise ValueError(f"unit {unit['file']!r} has a malformed sha256 or supplier checksum")
-    if not _SHA256.fullmatch(golden_sha256):
-        raise ValueError("golden_sha256 is malformed")
-    decided, golden = len(units), 1
-    solver_calls = 2 * (3 * (3 * decided + 2 * golden) + 2 * (2 * decided + golden) + 3 * decided)
-    unit_list = [{"file": unit["file"], "sha256": unit["sha256"], "supplier_checksum": unit.get("supplier_checksum")} for unit in units]
-    return {
-        "schema": "bettong.contract/1",
-        "investigation": SLUG,
-        "version": 1,
-        "question": "Does each listed GOES-19 GLM-L2-LCFA file satisfy the ten hierarchy rules of glm/v1?",
-        "mode": "exploratory",
-        "populations": [
-            {
-                "id": "glm-files",
-                "description": "The GOES-19 GLM-L2-LCFA files listed under x_units.",
-                "predicate": "listed under extensions.x_units",
-            }
-        ],
-        "claims": [
-            {
-                "id": CLAIM,
-                "description": "The event, group and flash hierarchy of each file is closed.",
-                "population_id": "glm-files",
-            }
-        ],
-        "tolerances": [],
-        "rules": [],
-        "solver": {
-            "engine": "z3",
-            "timeout_seconds": 10,
-            "independent": {
-                "required": True,
-                "engine": "lean",
-                "command": list(LEAN_COMMAND),
-                "timeout_seconds": LEAN_TIMEOUT,
-            },
-        },
-        "regression": {"golden_ref": GOLDEN_REF, "golden_sha256": golden_sha256, "expected": {CLAIM: "SAT"}},
-        "budgets": {
-            "max_total_bytes": 3 * total_bytes,
-            "max_objects": 3 * decided,
-            "max_runtime_seconds": 600 * (decided + golden),
-            "max_solver_calls": solver_calls,
-        },
-        "policy": {"allowed_hosts": [], "publish": True, "requires_verifier_attestation": True},
-        "promotion": {"min_coverage": "1", "max_inconclusive": 0, "require_independent_replication": True},
-        "publication": {"csv_columns": COLUMNS, "allow_preliminary": False},
-        "extensions": {
-            "x_units": unit_list,
-            "x_golden_units": [{"file": GOLDEN_FILE, "sha256": golden_sha256, "supplier_checksum": None}],
-        },
-    }
+ZERO_SHA256 = "0" * 64
+CONTROL_FILE = "control.nc"
 
 
 def _listed(contract: Mapping[str, Any]) -> dict[str, Mapping[str, Any]]:
     """Return the contract's files by SHA-256: the units, then the golden file."""
     extensions = contract["extensions"]
-    return {unit["sha256"]: unit for unit in [*extensions["x_units"], *extensions.get("x_golden_units", [])]}
-
-
-def _item(unit_ref: str, sha256: str, kind: str, ref: str, values: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "unit_ref": unit_ref,
-        "claim_id": CLAIM,
-        "kind": kind,
-        "source_sha256": sha256,
-        "ref": ref,
-        "values": values,
-    }
+    return {unit["sha256"]: unit for unit in [*extensions["x_units"], *extensions["x_golden_units"]]}
 
 
 def _count(number: int) -> dict[str, Any]:
@@ -182,37 +88,41 @@ def _count(number: int) -> dict[str, Any]:
 
 
 def _checksum(state: str, listed: str | None) -> dict[str, Any]:
-    """Return the checksum value: "1" when valid, invalid when different, missing when none is listed."""
+    """Return the MD5 as one value: "1" when valid; invalid when different; missing when none is listed."""
     if state == "valid":
         return {"raw": listed, "value": "1", "status": "ok", "reason": ""}
-    if state == "different":
+    status, reason = (
+        ("invalid", "file MD5 differs from the supplier checksum")
+        if state == "different"
+        else ("missing", "no supplier checksum is listed")
+    )
+    return {"raw": listed, "value": None, "status": status, "reason": f"{reason}, so a contradiction cannot be verified"}
+
+
+def _observations(
+    unit_ref: str, sha256: str, checksum: dict[str, Any], counts: GlmCounts | None = None, reason: str = ""
+) -> list[dict[str, Any]]:
+    """Return a file's observations: the reported scalars and checksum, then the one record if it was read.
+
+    A file that was not read has every scalar missing, with the reason, and no record.
+    """
+
+    def item(kind: str, ref: str, values: dict[str, Any]) -> dict[str, Any]:
         return {
-            "raw": listed,
-            "value": None,
-            "status": "invalid",
-            "reason": "file MD5 differs from the supplier checksum, so a contradiction cannot be verified",
+            "unit_ref": unit_ref,
+            "claim_id": CLAIM,
+            "kind": kind,
+            "source_sha256": sha256,
+            "ref": ref,
+            "values": values,
         }
-    return {
-        "raw": None,
-        "value": None,
-        "status": "missing",
-        "reason": "no supplier checksum is listed, so a contradiction cannot be verified",
-    }
 
-
-def _observations(unit_ref: str, sha256: str, counts: GlmCounts, checksum: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Return the reported observation (scalars and checksum) and the one record (the ten array counts)."""
+    if counts is None:
+        missing = {name: {"raw": None, "value": None, "status": "missing", "reason": reason} for name in SCALARS}
+        return [item("reported", "scalars", {**missing, "supplier_checksum": checksum})]
     scalars = {name: _count(getattr(counts, name)) for name in SCALARS}
-    reported = _item(unit_ref, sha256, "reported", "scalars", {**scalars, "supplier_checksum": {**checksum}})
-    record = _item(unit_ref, sha256, "record", "arrays", {name: _count(getattr(counts, name)) for name in COUNTS})
-    return reported, record
-
-
-def _unreadable(unit_ref: str, sha256: str, reason: str, checksum: Mapping[str, Any]) -> dict[str, Any]:
-    """Return the reported observation of a file with no readable record: every scalar is missing, with its reason."""
-    missing = {"raw": None, "value": None, "status": "missing", "reason": reason}
-    values = {name: dict(missing) for name in SCALARS}
-    return _item(unit_ref, sha256, "reported", "scalars", {**values, "supplier_checksum": {**checksum}})
+    arrays = {name: _count(getattr(counts, name)) for name in COUNTS}
+    return [item("reported", "scalars", {**scalars, "supplier_checksum": checksum}), item("record", "arrays", arrays)]
 
 
 class GlmReader:
@@ -226,28 +136,25 @@ class GlmReader:
         unit = _listed(contract).get(sha256)
         if unit is None:
             raise ValueError("a source file's SHA-256 is not listed in the contract")
-        listed = unit.get("supplier_checksum")
+        listed = unit["supplier_checksum"]
         with raw_path.open("rb") as handle:
             digest = hashlib.file_digest(handle, "md5").hexdigest()
-        state = "missing" if listed is None else ("valid" if digest == listed else "different")
+        state = "missing" if listed is None else "valid" if digest == listed else "different"
         checksum = _checksum(state, listed)
         try:
             counts = count_glm(read_lcfa(raw_path))
         except Exception as error:  # an unreadable file is UNAVAILABLE with its reason, not a failed phase
             reason = f"{type(error).__name__}: {str(error).replace(str(raw_path), '<file>')}"
-            return [_unreadable(unit["file"], sha256, reason, checksum)]
-        return list(_observations(unit["file"], sha256, counts, checksum))
-
-
-def _smt_int(value: int) -> str:
-    return f"(- {-value})" if value < 0 else str(value)
+            return _observations(unit["file"], sha256, checksum, reason=reason)
+        return _observations(unit["file"], sha256, checksum, counts)
 
 
 def _smtlib(diffs: Mapping[str, int]) -> str:
     """Return the ten differences as SMT-LIB, each equal to its value and to zero, as check_glm_hierarchy asserts."""
     lines = ["(set-logic QF_LIA)", *(f"(declare-const {name} Int)" for name in diffs)]
     for name, value in diffs.items():
-        lines += [f"(assert (= {name} {_smt_int(value)}))", f"(assert (= {name} 0))"]
+        literal = f"(- {-value})" if value < 0 else str(value)
+        lines += [f"(assert (= {name} {literal}))", f"(assert (= {name} 0))"]
     return "\n".join([*lines, "(check-sat)"])
 
 
@@ -260,12 +167,13 @@ class GlmChecker:
 
     def check(self, observations: list[dict[str, Any]], reported: dict[str, Any], contract: dict[str, Any]) -> ClaimResult:
         values = reported["values"]
-        record = observations[0]["values"] if len(observations) == 1 else None
-        if (
-            record is None
-            or any(values[name]["value"] is None for name in SCALARS)
-            or any(record[name]["value"] is None for name in COUNTS)
-        ):
+        record = observations[0]["values"] if len(observations) == 1 else {}
+        readable = (
+            bool(record)
+            and all(values[name]["value"] is not None for name in SCALARS)
+            and all(record[name]["value"] is not None for name in COUNTS)
+        )
+        if not readable:
             reason = next((values[name]["reason"] for name in SCALARS if values[name]["reason"]), "no readable record")
             return {
                 "unit_ref": reported["unit_ref"],
@@ -294,12 +202,8 @@ class GlmChecker:
         }
         checksum = values["supplier_checksum"]
         valid = checksum["status"] == "ok"
-        if all(diff == 0 for diff in diffs.values()):
-            verdict = Verdict.SAT
-        elif valid:
-            verdict = Verdict.UNSAT
-        else:
-            verdict = Verdict.UNKNOWN
+        consistent = all(diff == 0 for diff in diffs.values())
+        verdict = Verdict.SAT if consistent else Verdict.UNSAT if valid else Verdict.UNKNOWN
         subclaims = [
             {"id": rule, "verdict": (Verdict.SAT if diff == 0 else Verdict.UNSAT).value, "detail": f"difference {diff}"}
             for rule, diff in diffs.items()
@@ -326,7 +230,7 @@ class GlmChecker:
 
 
 def _recount_file(path: Path, listed: str | None) -> str:
-    """Return one file's verdict, counted with h5py and sorted arrays, sharing no code with the reader or checker."""
+    """Return one file's verdict, counted with h5py and sorted arrays. It shares no code with the reader or checker."""
     try:
         with h5py.File(path, "r") as handle:
             if any(name not in handle for name in (*_ID_VARIABLES, *_SCALAR_VARIABLES)):
@@ -338,9 +242,8 @@ def _recount_file(path: Path, listed: str | None) -> str:
     except Exception:  # any failure to read is UNAVAILABLE, as the reader makes it
         return Verdict.UNAVAILABLE.value
     events, groups, flashes = ids["event_id"], ids["group_id"], ids["flash_id"]
-    unique_events, unique_groups, unique_flashes = np.unique(events), np.unique(groups), np.unique(flashes)  # sorted
-    event_parents = np.unique(ids["event_parent_group_id"])
-    group_parents = np.unique(ids["group_parent_flash_id"])
+    unique_events, unique_groups, unique_flashes = np.unique(events), np.unique(groups), np.unique(flashes)
+    event_parents, group_parents = np.unique(ids["event_parent_group_id"]), np.unique(ids["group_parent_flash_id"])
     diffs = [
         scalar_event - events.size,
         scalar_group - groups.size,
@@ -359,7 +262,7 @@ def _recount_file(path: Path, listed: str | None) -> str:
 
 
 class GlmRecount:
-    """Recounts every file's verdict with h5py, sorted arrays and its own MD5, for the independent replication."""
+    """Recounts every file's verdict for the independent replication."""
 
     def recompute(self, source_refs: list[dict[str, Any]], contract: dict[str, Any]) -> dict[str, int]:
         listed = _listed(contract)
@@ -367,7 +270,7 @@ class GlmRecount:
         for ref in source_refs:
             if ref["sha256"] not in listed:
                 raise ValueError("a source file's SHA-256 is not listed in the contract")
-            verdict = _recount_file(Path(ref["path"]), listed[ref["sha256"]].get("supplier_checksum"))
+            verdict = _recount_file(Path(ref["path"]), listed[ref["sha256"]]["supplier_checksum"])
             counts[_HEADLINE[verdict]] += 1
         return {"expected": len(contract["extensions"]["x_units"]), **counts}
 
@@ -410,7 +313,6 @@ class GlmFormatter:
 
 
 def synthetic_lcfa(
-    *,
     event_id: Sequence[int] = (101, 102, 103),
     group_id: Sequence[int] = (11, 12),
     flash_id: Sequence[int] = (-5,),
@@ -418,45 +320,19 @@ def synthetic_lcfa(
     group_parent: Sequence[int] = (-5, -5),
     scalars: Sequence[int] | None = None,
 ) -> GlmFileData:
-    """Return invented GLM-L2-LCFA arrays; the scalars default to the array lengths. Consistent unless changed."""
-    values = (len(event_id), len(group_id), len(flash_id)) if scalars is None else scalars
-
-    def array(items: Sequence[int]) -> np.ndarray:
-        return np.array(items, dtype=np.int64)
-
+    """Return invented LCFA arrays. The scalars default to the array lengths, so the file is consistent unless changed."""
+    e, g, f, ep, gp = (np.array(items, dtype=np.int64) for items in (event_id, group_id, flash_id, event_parent, group_parent))
+    s = scalars or (len(event_id), len(group_id), len(flash_id))
     return GlmFileData(
-        event_id=array(event_id),
-        group_id=array(group_id),
-        flash_id=array(flash_id),
-        event_parent_group_id=array(event_parent),
-        group_parent_flash_id=array(group_parent),
-        event_count=values[0],
-        group_count=values[1],
-        flash_count=values[2],
+        event_id=e,
+        group_id=g,
+        flash_id=f,
+        event_parent_group_id=ep,
+        group_parent_flash_id=gp,
+        event_count=s[0],
+        group_count=s[1],
+        flash_count=s[2],
     )
-
-
-def write_lcfa(path: Path, data: GlmFileData) -> None:
-    """Write data as a NetCDF-4 file with the variable names read_lcfa needs, overwriting path.
-
-    netCDF-C writes no timestamps, so the same data gives the same bytes and SHA-256 on every run (checked).
-    """
-    with netCDF4.Dataset(str(path), "w", format="NETCDF4") as dataset:
-        dataset.createDimension("number_of_events", data.event_id.size)
-        dataset.createDimension("number_of_groups", data.group_id.size)
-        dataset.createDimension("number_of_flashes", data.flash_id.size)
-        arrays = {
-            "event_id": ("number_of_events", data.event_id),
-            "group_id": ("number_of_groups", data.group_id),
-            "flash_id": ("number_of_flashes", data.flash_id),
-            "event_parent_group_id": ("number_of_events", data.event_parent_group_id),
-            "group_parent_flash_id": ("number_of_groups", data.group_parent_flash_id),
-        }
-        for name, (dimension, values) in arrays.items():
-            variable = dataset.createVariable(name, "i8", (dimension,))
-            variable[...] = values
-        for name, value in zip(_SCALAR_VARIABLES, (data.event_count, data.group_count, data.flash_count), strict=True):
-            dataset.createVariable(name, "i4").assignValue(value)
 
 
 _VALID = _checksum("valid", "c" * 32)
@@ -464,8 +340,8 @@ _DIFFERENT = _checksum("different", "d" * 32)
 _MISSING = _checksum("missing", None)
 
 
-def _control(name: str, data: GlmFileData, checksum: Mapping[str, Any], expected: Verdict) -> NegativeControl:
-    reported, record = _observations(CONTROL_FILE, ZERO_SHA256, count_glm(data), checksum)
+def _control(name: str, data: GlmFileData, checksum: dict[str, Any], expected: Verdict) -> NegativeControl:
+    reported, record = _observations(CONTROL_FILE, ZERO_SHA256, checksum, count_glm(data))
     return NegativeControl(name, [record], reported, expected)
 
 
@@ -481,21 +357,6 @@ CONTROLS: tuple[NegativeControl, ...] = (
     _control("consistent", synthetic_lcfa(), _VALID, Verdict.SAT),
 )
 
-_STUB_CONTRACT = build_contract([{"file": CONTROL_FILE, "sha256": ZERO_SHA256, "supplier_checksum": None}], ZERO_SHA256, total_bytes=0)
-
-
-def _case(data: GlmFileData, checksum: Mapping[str, Any]) -> SyntheticCase:
-    reported, record = _observations(CONTROL_FILE, ZERO_SHA256, count_glm(data), checksum)
-    return SyntheticCase(_STUB_CONTRACT, reported, [record])
-
-
-# The names and verdicts are those of bettong.testing.SYNTHETIC_EXPECTED, which the demo verb checks.
-SYNTHETIC: dict[str, SyntheticCase] = {
-    "feasible": _case(synthetic_lcfa(), _VALID),
-    "infeasible": _case(synthetic_lcfa(scalars=(4, 2, 1)), _VALID),
-    "empty": SyntheticCase(_STUB_CONTRACT, _unreadable(CONTROL_FILE, ZERO_SHA256, "the file is unreadable", _MISSING), []),
-}
-
 LEAN = LeanBridge(LEAN_COMMAND, LEAN_TIMEOUT, GlmLean())
 ADAPTERS = Adapters(
     reader=GlmReader(),
@@ -508,33 +369,22 @@ ADAPTERS = Adapters(
 
 
 def _requests(repo: Path) -> list[dict[str, str]]:
-    """Return one local file request per unit of the newest contract, read from the raw folder named by RAW_ENV.
+    """Return one local file request per unit of the contract, read from the raw folder that RAW_ENV names.
 
-    Without the variable, or without a contract, there are no requests, and fetch says so.
+    Without the variable or the contract file there are no requests, and fetch reports that.
     """
     raw = os.environ.get(RAW_ENV)
-    versions = {
-        int(path.stem.rsplit("-v", 1)[1]): path
-        for path in repo.glob(f"contracts/{SLUG}-contract-v*.json")
-        if path.stem.rsplit("-v", 1)[1].isdigit()
-    }
-    if not raw or not versions:
+    if not raw or not (repo / CONTRACT).exists():
         return []
-    contract = json.loads(versions[max(versions)].read_text(encoding="utf-8"))
-    return [{"source_id": SOURCE_ID, "path": str(Path(raw) / unit["file"])} for unit in contract["extensions"]["x_units"]]
+    units = json.loads((repo / CONTRACT).read_text(encoding="utf-8"))["extensions"]["x_units"]
+    return [{"source_id": SOURCE_ID, "path": str(Path(raw) / unit["file"])} for unit in units]
 
 
 def main(argv: Sequence[str] | None = None, *, repo: Path = REPO_ROOT) -> int:
     """Run the lab's command line on repo (default: this repository), and return its exit code."""
-    return lab_main(
-        sys.argv[1:] if argv is None else list(argv),
-        slug=SLUG,
-        data_env=DATA_ENV,
-        repo=repo,
-        adapters=ADAPTERS,
-        requests=_requests(repo),
-        synthetic=SYNTHETIC,
-    )
+    arguments = sys.argv[1:] if argv is None else list(argv)
+    # synthetic={}: no Bettong synthetic cases fit this lab, so demo refuses with synthetic_mismatch (exit 2).
+    return lab_main(arguments, slug=SLUG, data_env=DATA_ENV, repo=repo, adapters=ADAPTERS, requests=_requests(repo), synthetic={})
 
 
 if __name__ == "__main__":
