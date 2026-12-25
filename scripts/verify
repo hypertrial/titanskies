@@ -1,7 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-npm test
-npm run lint
-npm run typecheck
-npm run build
+./scripts/run_python.sh scripts/check_public_release.py
+./scripts/run_python.sh -m ruff check ingest api scripts tests/python
+./scripts/run_python.sh -m ruff format --check ingest api scripts tests/python
+./scripts/run_python.sh -m mypy
+./scripts/run_python.sh -m pytest tests/python -q

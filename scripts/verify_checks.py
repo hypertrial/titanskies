@@ -67,12 +67,10 @@ def main() -> int:
         print("gitleaks is required", file=sys.stderr)
         return 1
     nodes = [
-        Node("audit-prod", ("npm", "run", "audit:prod")),
-        Node("public-release", ("npm", "run", "check:public")),
+        Node("public-release", ("./scripts/run_python.sh", "scripts/check_public_release.py")),
         Node("gitleaks", ("gitleaks", "git", "--redact", "--log-opts=--all")),
-        Node("lint", ("npm", "run", "lint")),
-        Node("typecheck", ("npm", "run", "typecheck")),
-        Node("vitest", ("npm", "test")),
+        Node("lint", ("./scripts/run_python.sh", "-m", "ruff", "check", "ingest", "api", "scripts", "tests/python")),
+        Node("format", ("./scripts/run_python.sh", "-m", "ruff", "format", "--check", "ingest", "api", "scripts", "tests/python")),
         Node("mypy", ("./scripts/run_python.sh", "-m", "mypy")),
         *pytest_nodes(),
     ]

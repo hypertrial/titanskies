@@ -3,7 +3,6 @@ set -eu
 
 cd "$(dirname "$0")/.."
 
-npm ci
 if [ "${MINIMAL_CI:-}" = true ]; then
   uv sync --frozen --extra dev
 else

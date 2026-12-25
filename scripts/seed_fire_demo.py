@@ -36,10 +36,9 @@ def _encode(payload: Any) -> bytes:
 
 
 def main() -> int:
-    candidates = [ROOT / "public" / "demo" / "fire", ROOT / ".next" / "standalone" / "public" / "demo" / "fire"]
-    source = next((candidate for candidate in candidates if candidate.is_dir()), None)
-    if source is None:
-        print(f"fire demo not found in {candidates}", file=sys.stderr)
+    source = ROOT / "public" / "demo" / "fire"
+    if not source.is_dir():
+        print(f"fire demo not found in {source}", file=sys.stderr)
         return 1
     data_root = Path(os.environ.get("TITANSKIES_DATA_DIR", "/var/lib/titanskies"))
     destination = data_root / "fire"

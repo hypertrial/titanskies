@@ -12,9 +12,8 @@ else
 fi
 project=titanskies-verify-$$
 version=verify-$$
-port=${TITANSKIES_VERIFY_PORT:-18080}
 cleanup() {
-  TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
+  TITANSKIES_VERSION=$version \
     compose --project-name "$project" down --volumes --remove-orphans >/dev/null 2>&1 || true
 }
 trap cleanup EXIT HUP INT TERM
@@ -31,27 +30,21 @@ else
 fi
 
 # Seed the data volume with the bundled synthetic fire demo (hermetic: no
-# live NOAA calls), then start only the web service against it.
-TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
+# live NOAA calls), then verify the seeded publication from a one-off
+# fire-ingest container. There is no web service to probe.
+TITANSKIES_VERSION=$version \
   compose --project-name "$project" run --rm --no-deps -T fire-ingest \
     .venv/bin/python scripts/seed_fire_demo.py
-TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
-  compose --project-name "$project" up --detach --no-build web
-
-. scripts/lib/wait-for-health.sh
-check_web_health() {
-  TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
-    compose --project-name "$project" exec --no-TTY web node -e \
-      "(async()=>{const h=await fetch('http://127.0.0.1:8080/api/healthz');const p=await (await fetch('http://127.0.0.1:8080/api/fire-data')).json();const m=await (await fetch('http://127.0.0.1:8080'+p.manifestUrl)).json();const a=await fetch('http://127.0.0.1:8080'+m.scans[0].summaryUrl);process.exit(h.ok&&m.scans.length>0&&a.ok?0:1)})().catch(()=>process.exit(1))"
-}
-if ! wait_for_health check_web_health; then
-  compose --project-name "$project" logs web fire-ingest >&2
+if ! TITANSKIES_VERSION=$version \
+  compose --project-name "$project" run --rm --no-deps -T fire-ingest \
+    .venv/bin/python scripts/check-publication.py --fire; then
+  compose --project-name "$project" logs fire-ingest >&2 || true
+  echo "publication check failed in container" >&2
   exit 1
 fi
-TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
-  compose --project-name "$project" exec --no-TTY web .venv/bin/python scripts/check-publication.py --fire
-python_version=$(TITANSKIES_VERSION=$version TITANSKIES_PORT=$port \
-  compose --project-name "$project" exec --no-TTY web .venv/bin/python --version)
+python_version=$(TITANSKIES_VERSION=$version \
+  compose --project-name "$project" run --rm --no-deps -T fire-ingest \
+    .venv/bin/python --version)
 case "${python_version#Python }" in
   3.12*) ;;
   *)

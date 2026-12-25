@@ -2,7 +2,6 @@
 set -eu
 
 cd "$(dirname "$0")/.."
-. scripts/lib/wait-for-health.sh
 
 # Release and weekly checks build both. Hosted PR CI sets amd64 only to skip slow QEMU emulation.
 arches=${TITANSKIES_CONTAINER_ARCHES:-arm64 amd64}
@@ -27,7 +26,6 @@ workdir=$(mktemp -d "${TMPDIR:-/tmp}/titanskies-platforms.XXXXXX")
 
 cleanup_platform() {
   arch=$1
-  docker rm --force "titanskies-platform-web-$arch-$$" >/dev/null 2>&1 || true
   docker volume rm "titanskies-platform-data-$arch-$$" >/dev/null 2>&1 || true
   docker volume rm "titanskies-platform-cache-$arch-$$" >/dev/null 2>&1 || true
   docker image rm "titanskies-platform-$arch:verify-$$" >/dev/null 2>&1 || true
@@ -46,7 +44,6 @@ smoke_one() {
   image="titanskies-platform-$arch:verify-$$"
   data_volume="titanskies-platform-data-$arch-$$"
   cache_volume="titanskies-platform-cache-$arch-$$"
-  web_container="titanskies-platform-web-$arch-$$"
 
   if [ "${GITHUB_ACTIONS:-}" = true ]; then
     docker buildx build --platform "$platform" --load \
@@ -73,23 +70,15 @@ smoke_one() {
     --volume "$cache_volume:/var/cache/titanskies" \
     "$image" .venv/bin/python scripts/seed_fire_demo.py
 
-  docker run --detach --name "$web_container" --platform "$platform" \
+  docker run --rm --platform "$platform" \
     --read-only --cap-drop ALL --security-opt no-new-privileges:true \
     --tmpfs /tmp:rw,noexec,nosuid,size=256m \
-    --volume "$data_volume:/var/lib/titanskies:ro" \
-    "$image" web >/dev/null
-
-  if ! wait_for_health docker exec "$web_container" node -e \
-    "(async()=>{const h=await fetch('http://127.0.0.1:8080/api/healthz');const p=await (await fetch('http://127.0.0.1:8080/api/fire-data')).json();const m=await (await fetch('http://127.0.0.1:8080'+p.manifestUrl)).json();const a=await fetch('http://127.0.0.1:8080'+m.scans[0].summaryUrl);process.exit(h.ok&&m.scans.length>0&&a.ok?0:1)})().catch(()=>process.exit(1))"; then
-    docker logs "$web_container" >&2 || true
-    echo "$platform health smoke failed" >&2
-    exit 1
-  fi
-
-  docker exec "$web_container" .venv/bin/python scripts/check-publication.py --fire
+    --volume "$data_volume:/var/lib/titanskies" \
+    --volume "$cache_volume:/var/cache/titanskies" \
+    "$image" .venv/bin/python scripts/check-publication.py --fire
 
   cleanup_platform "$arch"
-  printf '%s build and health smoke passed\n' "$platform"
+  printf '%s build and publication smoke passed\n' "$platform"
 }
 
 # Architectures are independent (distinct images, volumes, containers);

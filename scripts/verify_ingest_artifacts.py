@@ -1,6 +1,6 @@
 """Parallel ingest-artifact nodes (see verify-ingest-artifacts).
 
-benchmark_context writes only to temp storage, license_report writes
+benchmark_fire writes only to a disposable local store, license_report writes
 artifacts/license-report.json + THIRD_PARTY_NOTICES.md, and the SBOM
 generator writes artifacts/sbom.cdx.json: disjoint outputs, so all three
 run concurrently up to TITANSKIES_VERIFY_JOBS.
@@ -18,7 +18,7 @@ from verify_runner import Node, run_dag  # noqa: E402
 
 def main() -> int:
     nodes = [
-        Node("benchmark-context", ("./scripts/run_python.sh", "scripts/benchmark_context.py")),
+        Node("benchmark-fire", ("./scripts/run_python.sh", "scripts/benchmark_fire.py")),
         Node("license-report", ("./scripts/run_python.sh", "scripts/license_report.py")),
         Node(
             "generate-sbom",

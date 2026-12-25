@@ -133,7 +133,7 @@ reported in the verification docs, raw government data is not redistributed.
 Everything under `docs/research/` — studies, caches, reports
 and live evidence — is local-only: it is excluded from Git, is not imported as
 public confirmation, and no research data is committed. The private
-`titanskies-vercel` wrapper that builds the hosted dashboard is outside this
+`titanskies-vercel` wrapper that builds the static website is outside this
 repository and outside this study; pushing here does not deploy it.
 
 ### Promotion Checklist for NASA Products

@@ -193,8 +193,7 @@ printf '%s\n' "$builder" | grep -q 'linux/amd64' || fail "Buildx lacks linux/amd
 printf '%s\n' "$builder" | grep -q 'linux/arm64' || fail "Buildx lacks linux/arm64"
 
 if [ "$mode" = verify ]; then
-  command -v npm >/dev/null 2>&1 || fail "npm is required"
-  npm run verify:release
+  ./scripts/verify_release.sh
   dirty="$(git status --porcelain --untracked-files=all)"
   if [ -n "$dirty" ]; then
     printf '%s\n' "$dirty" >&2

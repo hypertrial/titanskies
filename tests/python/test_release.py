@@ -30,6 +30,7 @@ def _release_checkout(tmp_path: Path) -> tuple[Path, dict[str, str], Path, Path]
     fake_bin.mkdir()
     state.mkdir()
     shutil.copy2(ROOT / "scripts/release", repo / "scripts/release")
+    _executable(repo / "scripts/verify_release.sh", 'printf "verify_release.sh %s\\n" "$*" >> "$FAKE_LOG"\n')
     (repo / "package.json").write_text('{"version":"0.1.0"}\n', encoding="utf-8")
     (repo / "artifacts/sbom.cdx.json").write_text("{}\n", encoding="utf-8")
     (repo / "artifacts/THIRD_PARTY_NOTICES.md").write_text("notices\n", encoding="utf-8")
@@ -273,7 +274,7 @@ def test_verify_mode_needs_no_oidc_write_credentials_or_publish_handoff(
 
     assert result.returncode == 0, result.stderr
     commands = _commands(log)
-    assert "npm run verify:release" in commands
+    assert "verify_release.sh" in commands
     assert "gh " not in commands
     assert "cosign " not in commands
     assert "docker DOCKER_CONFIG= buildx build" not in commands
@@ -308,7 +309,7 @@ def test_verify_and_publish_reject_tag_outside_refreshed_origin_main(tmp_path: P
         assert "not contained in reviewed origin/main history" in result.stderr
     commands = _commands(log)
     assert commands.count("git fetch --no-tags origin main") == 2
-    assert "npm run verify:release" not in commands
+    assert "verify_release.sh" not in commands
     assert "gh " not in commands
     assert "cosign " not in commands
     assert not (state / "digest").exists()
