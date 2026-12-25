@@ -8,10 +8,11 @@ that equals the file's MD5; without one it is UNKNOWN, and its payload still enc
 Values are rationals, as Bettong requires, so the MD5 is one value: "1" when it equals the listed checksum, invalid when
 it differs, missing when none is listed. The contract is data: frozen in the run folder, and copied to shared/.
 
-Run from the repository root, because the Lean command is relative to it:
+Needs both extras: `research` (h5py) and `verification` (bettong). Run from the repository root, because the Lean command
+is relative to it:
     python -m ingest.glm.investigation <verb> ...
 TITANSKIES_GLM_HIERARCHY_RUN_DIR names the run folder (contract, ledger, publication), which must be outside this
-repository, TITANSKIES_GLM_HIERARCHY_DATA_DIR the data root, and TITANSKIES_GLM_HIERARCHY_RAW_DIR the raw files.
+repository, TITANSKIES_GLM_HIERARCHY_DATA_DIR the data root, also outside, and TITANSKIES_GLM_HIERARCHY_RAW_DIR the raw files.
 """
 
 from __future__ import annotations
@@ -22,7 +23,6 @@ import os
 import sys
 from collections import Counter
 from collections.abc import Mapping, Sequence
-from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -30,7 +30,6 @@ import h5py
 import numpy as np
 from bettong.cli import lab_main
 from bettong.evidence import ClaimResult
-from bettong.exact import format_rational
 from bettong.leanbridge import LeanBridge
 from bettong.pipeline import Adapters
 from bettong.regression import NegativeControl
@@ -38,11 +37,10 @@ from bettong.solver import Verdict
 
 from ingest.glm.checker import GlmCounts, count_glm
 from ingest.glm.lean import build_lean_line
-from ingest.glm.reader import GlmFileData, read_lcfa
+from ingest.glm.reader import GlmFileData, GlmReadError, read_lcfa
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SLUG = "glm-hierarchy"
-CONTRACT = "contracts/glm-hierarchy-contract-v1.json"  # in the run folder; shared/ keeps a copy
 CLAIM = "hierarchy"
 DATA_ENV = "TITANSKIES_GLM_HIERARCHY_DATA_DIR"
 RAW_ENV = "TITANSKIES_GLM_HIERARCHY_RAW_DIR"
@@ -63,15 +61,15 @@ COUNTS = (
     "dangling_group_parents",
     "unused_flashes",
 )
-REQUIRED = 8  # the variables read_lcfa needs: five ID arrays and three scalars
 _ID_VARIABLES = ("event_id", "group_id", "flash_id", "event_parent_group_id", "group_parent_flash_id")
 _SCALAR_VARIABLES = ("event_count", "group_count", "flash_count")
 _HEADLINE = {"SAT": "compatible", "UNSAT": "contradictory", "UNKNOWN": "inconclusive", "UNAVAILABLE": "unavailable"}
-_LEAN_VERDICT = {"SAT": Verdict.SAT, "UNSAT": Verdict.UNSAT, "error": Verdict.ERROR}
+_LEAN_VERDICT = {"SAT": Verdict.SAT, "UNSAT": Verdict.UNSAT}
+_MISSING_MARK = "missing required GLM variables: "  # read_lcfa's message, before the names
 _LIMITATION = (
     "This repeats results already known for files examined before. Agreement is internal to each file: its IDs, parent "
-    "references and counts agree with each other. It does not show that any lightning occurred. Duplicate IDs and orphan "
-    "groups are counted by the lab's own code (count_glm) before Bettong sees them; Bettong checks those counts, not the IDs."
+    "references and counts agree with each other. It does not show that any lightning occurred. All 13 counts come from "
+    "the lab's own count_glm; the independent recount confirms the verdict totals, not each published count."
 )
 ZERO_SHA256 = "0" * 64
 CONTROL_FILE = "control.nc"
@@ -84,7 +82,7 @@ def _listed(contract: Mapping[str, Any]) -> dict[str, Mapping[str, Any]]:
 
 
 def _count(number: int) -> dict[str, Any]:
-    text = format_rational(Fraction(number))
+    text = str(number)
     return {"raw": text, "value": text, "status": "ok", "reason": ""}
 
 
@@ -126,6 +124,12 @@ def _observations(
     return [item("reported", "scalars", {**scalars, "supplier_checksum": checksum}), item("record", "arrays", arrays)]
 
 
+def _reason(error: Exception) -> str:
+    """Return the error type, and the names of the missing variables when that is the cause. Never a path."""
+    text = str(error)
+    return type(error).__name__ + (f": {text.split(_MISSING_MARK, 1)[1]}" if _MISSING_MARK in text else "")
+
+
 class GlmReader:
     """Reads one file, found by its SHA-256 in the contract: its counts from read_lcfa and count_glm, and its MD5."""
 
@@ -134,20 +138,17 @@ class GlmReader:
 
     def decode(self, raw_path: Path, contract: dict[str, Any]) -> list[dict[str, Any]]:
         sha256 = raw_path.name  # the store names each file by its SHA-256
-        unit = _listed(contract).get(sha256)
-        if unit is None:
-            raise ValueError("a source file's SHA-256 is not listed in the contract")
+        unit = _listed(contract)[sha256]
         listed = unit["supplier_checksum"]
         with raw_path.open("rb") as handle:
             digest = hashlib.file_digest(handle, "md5").hexdigest()
         state = "missing" if listed is None else "valid" if digest == listed else "different"
         checksum = _checksum(state, listed)
         try:
-            counts = count_glm(read_lcfa(raw_path))
-        except Exception as error:  # an unreadable file is UNAVAILABLE with its reason, not a failed phase
-            reason = f"{type(error).__name__}: {str(error).replace(str(raw_path), '<file>')}"
-            return _observations(unit["file"], sha256, checksum, reason=reason)
-        return _observations(unit["file"], sha256, checksum, counts)
+            data = read_lcfa(raw_path)
+        except (GlmReadError, OSError, RuntimeError, IndexError) as error:  # unreadable or empty: UNAVAILABLE, with the reason
+            return _observations(unit["file"], sha256, checksum, reason=_reason(error))
+        return _observations(unit["file"], sha256, checksum, count_glm(data))
 
 
 def _smtlib(diffs: Mapping[str, int]) -> str:
@@ -162,32 +163,28 @@ def _smtlib(diffs: Mapping[str, int]) -> str:
 class GlmChecker:
     """Decides the ten rules of check_glm_hierarchy from exact integers, and names each rule in a subclaim.
 
-    A file with no readable record is UNAVAILABLE, with its reason. Otherwise the verdict is SAT when every rule holds,
+    A file with no record is UNAVAILABLE, with its reason. Otherwise the verdict is SAT when every rule holds,
     UNSAT when one fails and the checksum is valid, and UNKNOWN when one fails and it is not.
     """
 
     def check(self, observations: list[dict[str, Any]], reported: dict[str, Any], contract: dict[str, Any]) -> ClaimResult:
         values = reported["values"]
-        record = observations[0]["values"] if len(observations) == 1 else {}
-        readable = (
-            bool(record)
-            and all(values[name]["value"] is not None for name in SCALARS)
-            and all(record[name]["value"] is not None for name in COUNTS)
-        )
-        if not readable:
-            reason = next((values[name]["reason"] for name in SCALARS if values[name]["reason"]), "no readable record")
+        reported_values = {name: values[name]["value"] for name in (*SCALARS, "supplier_checksum")}
+        if not observations:  # decode gave no record: the file was not read, and its reason is on the scalars
             return {
                 "unit_ref": reported["unit_ref"],
                 "claim_id": reported["claim_id"],
                 "verdict": Verdict.UNAVAILABLE.value,
-                "reported": dict.fromkeys(SCALARS),
+                "reported": reported_values,
                 "recomputed": dict.fromkeys(COUNTS),
-                "subclaims": [{"id": "read", "verdict": Verdict.UNAVAILABLE.value, "detail": reason}],
+                "subclaims": [{"id": "read", "verdict": Verdict.UNAVAILABLE.value, "detail": values[SCALARS[0]]["reason"]}],
                 "assumptions": [],
                 "tolerances_applied": [],
                 "derivation": {"kind": "smtlib", "payload": ""},
                 "population": {"expected": 0, "observed": 0},
             }
+        (only,) = observations  # two records fail here, as malformed input should
+        record = only["values"]
         n = {name: int(values[name]["value"]) for name in SCALARS} | {name: int(record[name]["value"]) for name in COUNTS}
         diffs = {
             "scalar_events_minus_events": n["scalar_event_count"] - n["events"],
@@ -220,13 +217,13 @@ class GlmChecker:
             "unit_ref": reported["unit_ref"],
             "claim_id": reported["claim_id"],
             "verdict": verdict.value,
-            "reported": {name: values[name]["value"] for name in SCALARS},
+            "reported": reported_values,
             "recomputed": {name: record[name]["value"] for name in COUNTS},
             "subclaims": subclaims,
             "assumptions": [],
             "tolerances_applied": [],
             "derivation": {"kind": "smtlib", "payload": _smtlib(diffs)},
-            "population": {"expected": REQUIRED, "observed": REQUIRED},
+            "population": {"expected": 1, "observed": 1},
         }
 
 
@@ -234,13 +231,11 @@ def _recount_file(path: Path, listed: str | None) -> str:
     """Return one file's verdict, counted with h5py and sorted arrays. It shares no code with the reader or checker."""
     try:
         with h5py.File(path, "r") as handle:
-            if any(name not in handle for name in (*_ID_VARIABLES, *_SCALAR_VARIABLES)):
-                return Verdict.UNAVAILABLE.value
             ids = {name: np.asarray(handle[name][...]).astype(np.int64) for name in _ID_VARIABLES}
             scalar_event, scalar_group, scalar_flash = (int(np.asarray(handle[name][()]).reshape(-1)[0]) for name in _SCALAR_VARIABLES)
         with path.open("rb") as raw:
             digest = hashlib.file_digest(raw, "md5").hexdigest()
-    except Exception:  # any failure to read is UNAVAILABLE, as the reader makes it
+    except (OSError, KeyError, IndexError):  # not HDF5, a missing variable (KeyError), or an empty one (IndexError)
         return Verdict.UNAVAILABLE.value
     events, groups, flashes = ids["event_id"], ids["group_id"], ids["flash_id"]
     unique_events, unique_groups, unique_flashes = np.unique(events), np.unique(groups), np.unique(flashes)
@@ -269,8 +264,6 @@ class GlmRecount:
         listed = _listed(contract)
         counts = dict.fromkeys(_HEADLINE.values(), 0)
         for ref in source_refs:
-            if ref["sha256"] not in listed:
-                raise ValueError("a source file's SHA-256 is not listed in the contract")
             verdict = _recount_file(Path(ref["path"]), listed[ref["sha256"]]["supplier_checksum"])
             counts[_HEADLINE[verdict]] += 1
         return {"expected": len(contract["extensions"]["x_units"]), **counts}
@@ -291,7 +284,7 @@ class GlmLean:
         return build_lean_line(counts) + "\n"
 
     def parse(self, stdout: str) -> Verdict:
-        return _LEAN_VERDICT[stdout.strip().splitlines()[0].strip()]  # any other answer raises, and is ERROR
+        return _LEAN_VERDICT[stdout.strip().splitlines()[0].strip()]  # any other answer, such as error, raises: ERROR
 
 
 class GlmFormatter:
@@ -299,9 +292,11 @@ class GlmFormatter:
 
     def derive_fields(self, evidence_rows: list[dict[str, str]]) -> dict[str, str | None]:
         verdicts = Counter(row["verdict"] for row in evidence_rows)
+        unchecked = sum(row["reported.supplier_checksum"] != "1" for row in evidence_rows)
         result = (
             f"{verdicts['SAT']} consistent (SAT), {verdicts['UNSAT']} contradicted with a matching supplier checksum "
-            f"(UNSAT), {verdicts['UNKNOWN']} contradicted without one (UNKNOWN), {verdicts['UNAVAILABLE']} unavailable."
+            f"(UNSAT), {verdicts['UNKNOWN']} contradicted without one (UNKNOWN), {verdicts['UNAVAILABLE']} unavailable. "
+            f"{unchecked} without a valid supplier checksum."
         )
         return {
             "subject": "GOES-19 GLM-L2-LCFA files: whether the event, group and flash hierarchy of each file is closed.",
@@ -348,8 +343,17 @@ def _control(name: str, data: GlmFileData, checksum: dict[str, Any], expected: V
 
 CONTROLS: tuple[NegativeControl, ...] = (
     _control("wrong scalar count", synthetic_lcfa(scalars=(4, 2, 1)), _VALID, Verdict.UNSAT),
+    _control("scalar groups", synthetic_lcfa(scalars=(3, 3, 1)), _VALID, Verdict.UNSAT),
+    _control("scalar flashes", synthetic_lcfa(scalars=(3, 2, 2)), _VALID, Verdict.UNSAT),
     _control("duplicate event ID", synthetic_lcfa(event_id=(101, 101, 103)), _VALID, Verdict.UNSAT),
-    _control("dangling event parent", synthetic_lcfa(event_parent=(11, 11, 99)), _VALID, Verdict.UNSAT),
+    _control("duplicate group ID", synthetic_lcfa(group_id=(11, 11, 12), group_parent=(-5, -5, -5)), _VALID, Verdict.UNSAT),
+    _control("duplicate flash ID", synthetic_lcfa(flash_id=(-5, -5)), _VALID, Verdict.UNSAT),
+    _control(
+        "dangling event parent",
+        synthetic_lcfa(event_id=(101, 102, 103, 104), event_parent=(11, 11, 12, 99)),
+        _VALID,
+        Verdict.UNSAT,
+    ),
     _control("orphan group", synthetic_lcfa(group_id=(11, 12, 13), group_parent=(-5, -5, -5)), _VALID, Verdict.UNSAT),
     _control("dangling group parent", synthetic_lcfa(group_parent=(-5, -7)), _VALID, Verdict.UNSAT),
     _control("unused flash", synthetic_lcfa(flash_id=(-5, -6)), _VALID, Verdict.UNSAT),
@@ -369,27 +373,41 @@ ADAPTERS = Adapters(
 )
 
 
-def _requests(run: Path) -> list[dict[str, str]]:
-    """Return one local file request per unit of the contract, read from the raw folder that RAW_ENV names.
+def _in_repo(path: Path) -> bool:
+    """Return True when path is the repository or inside it. samefile, not text, because macOS paths ignore case."""
+    return any(p.exists() and p.samefile(REPO_ROOT) for p in (path, *path.parents))
 
-    Without the variable or the contract file there are no requests, and fetch reports that.
+
+def _requests(run: Path) -> list[dict[str, str]]:
+    """Return one local file request per unit of the newest contract in the run folder, as Bettong picks it.
+
+    The raw folder is RAW_ENV. Without either, there are no requests, and fetch reports that.
     """
+    prefix = f"{SLUG}-contract-v"
+    numbered = [
+        (int(path.name[len(prefix) : -5]), path)
+        for path in (run / "contracts").glob(f"{prefix}*.json")
+        if path.name[len(prefix) : -5].isdigit()
+    ]
     raw = os.environ.get(RAW_ENV)
-    if not raw or not (run / CONTRACT).exists():
+    if not raw or not numbered:
         return []
-    units = json.loads((run / CONTRACT).read_text(encoding="utf-8"))["extensions"]["x_units"]
-    return [{"source_id": SOURCE_ID, "path": str(Path(raw) / unit["file"])} for unit in units]
+    contract = json.loads(max(numbered)[1].read_text(encoding="utf-8"))
+    return [{"source_id": SOURCE_ID, "path": str(Path(raw) / unit["file"])} for unit in contract["extensions"]["x_units"]]
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the lab's command line on the run folder that RUN_ENV names, and return its exit code.
 
-    The folder holds the contract, the ledger and the publication. It must be outside this public repository.
+    The run folder and the data root, from DATA_ENV or --data-dir, must be outside this public repository.
     """
-    run = Path(os.environ.get(RUN_ENV) or REPO_ROOT).resolve()
-    if run.is_relative_to(REPO_ROOT):
-        raise SystemExit(f"set {RUN_ENV} to the run folder, outside the repository")
     arguments = sys.argv[1:] if argv is None else list(argv)
+    run = Path(os.environ.get(RUN_ENV) or REPO_ROOT).resolve()
+    flagged = [token.partition("=")[2] for token in arguments if token.startswith("--data-dir=")]
+    flagged += [arguments[i + 1] for i, token in enumerate(arguments[:-1]) if token == "--data-dir"]
+    data_roots = [os.environ.get(DATA_ENV) or "", *flagged]
+    if any(_in_repo(path) for path in (run, *(Path(root).resolve() for root in data_roots if root))):
+        raise SystemExit(f"keep the run folder ({RUN_ENV}) and the data root outside this repository")
     # synthetic={}: no Bettong synthetic cases fit this lab, so demo refuses with synthetic_mismatch (exit 2).
     return lab_main(arguments, slug=SLUG, data_env=DATA_ENV, repo=run, adapters=ADAPTERS, requests=_requests(run), synthetic={})
 
