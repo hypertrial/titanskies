@@ -4,7 +4,7 @@ The [results](trace.md) use the local data tree beside the TitanSkies checkout. 
 
 ## Compact checks
 
-Use Lean 4.35.0, Lake, Python 3.12 and the repository environment with the research and legacy extras. Run from the repository root with the restored evidence at `../titanskies-data/trace412`. Check the package's SHA-256 manifest before replay. The compiled programs read from the given files. The witness generator writes a Lean file in the data directory. Use a copy to preserve a sealed package.
+Use Lean 4.35.0, Lake, Python 3.12 and the repository environment with the research extra. Run from the repository root with the restored evidence at `../titanskies-data/trace412`. Check the package's SHA-256 manifest before replay. The compiled programs read from the given files. The witness generator writes a Lean file in the data directory. Use a copy to preserve a sealed package.
 
 ```sh
 set -eu

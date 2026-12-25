@@ -29,11 +29,13 @@ else
     --tag "ghcr.io/hypertrial/titanskies:$version" .
 fi
 
-# Seed the data volume with the bundled synthetic fire demo (hermetic: no
-# live NOAA calls), then verify the seeded publication from a one-off
-# fire-ingest container. There is no web service to probe.
+# Seed the data volume with the committed synthetic fire demo, which the image
+# does not carry, so it is mounted read-only (hermetic: no live NOAA calls),
+# then verify the seeded publication from a one-off fire-ingest container.
+# There is no web service to probe.
 TITANSKIES_VERSION=$version \
-  compose --project-name "$project" run --rm --no-deps -T fire-ingest \
+  compose --project-name "$project" run --rm --no-deps -T \
+    --volume "$PWD/public/demo/fire:/app/public/demo/fire:ro" fire-ingest \
     .venv/bin/python scripts/seed_fire_demo.py
 if ! TITANSKIES_VERSION=$version \
   compose --project-name "$project" run --rm --no-deps -T fire-ingest \

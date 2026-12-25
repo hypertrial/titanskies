@@ -67,6 +67,7 @@ esac
         assert f"run --rm --platform linux/{arch}" in calls
         assert "check-publication.py --fire" in calls
         assert "seed_fire_demo.py" in calls
+        assert f"{ROOT}/public/demo/fire:/app/public/demo/fire:ro" in calls
         assert f"volume rm titanskies-platform-data-{arch}-" in calls
         assert f"volume rm titanskies-platform-cache-{arch}-" in calls
         assert f"image rm titanskies-platform-{arch}:verify-" in calls
