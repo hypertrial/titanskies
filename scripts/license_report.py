@@ -71,7 +71,7 @@ locked = sorted(
     {
         (item["name"], item["version"])
         for item in uv_lock.get("package", [])
-        if isinstance(item, dict) and isinstance(item.get("source"), dict) and "registry" in item["source"]
+        if isinstance(item, dict) and isinstance(item.get("source"), dict) and item["source"].keys() & {"registry", "git"}
     }
 )
 for name, version in locked:

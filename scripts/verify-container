@@ -54,5 +54,10 @@ case "${python_version#Python }" in
     exit 1
     ;;
 esac
+# The verification extra is for local investigations only and must never reach the service image.
+TITANSKIES_VERSION=$version \
+  compose --project-name "$project" run --rm --no-deps -T fire-ingest \
+    .venv/bin/python -c 'import importlib.util, sys; sys.exit(importlib.util.find_spec("bettong") is not None)' \
+  || { echo "bettong check failed: the service image contains it, or the container did not run" >&2; exit 1; }
 docker image inspect "ghcr.io/hypertrial/titanskies:$version" --format '{{.Architecture}}' >/dev/null
 printf 'container and Compose smoke passed\n'

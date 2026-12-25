@@ -5,7 +5,7 @@ import json
 import sys
 import tomllib
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 root = Path(__file__).resolve().parent.parent
 target = Path(sys.argv[1] if len(sys.argv) > 1 else "artifacts/sbom.cdx.json")
@@ -32,12 +32,15 @@ for item in uv_lock.get("package", []):
     version = item.get("version")
     if name == package["name"] or not isinstance(name, str) or not isinstance(version, str):
         continue
+    git = urlsplit(item.get("source", {}).get("git", ""))
+    # A Git package may share its name with an unrelated PyPI one, so record the repository and commit.
+    purl = f"pkg:github{git.path}@{git.fragment}" if git.hostname == "github.com" else f"pkg:pypi/{quote(name)}@{version}"
     components.append(
         {
             "type": "library",
             "name": name,
             "version": version,
-            "purl": f"pkg:pypi/{quote(name)}@{version}",
+            "purl": purl,
         }
     )
 payload = {
