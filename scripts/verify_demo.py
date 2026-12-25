@@ -1,8 +1,7 @@
-"""Parallel demo generation + drift check (see verify-demo).
+"""Fire demo generation + drift check (see verify-demo).
 
-The two generators write disjoint demo trees, so they run concurrently;
-the tracked-tree drift check runs once both have passed, exactly as the
-sequential script did.
+The tracked-tree drift check runs once generation has passed, exactly as
+the sequential script did.
 """
 
 from __future__ import annotations
@@ -18,10 +17,6 @@ from verify_runner import ROOT, Node, run_dag  # noqa: E402
 
 DRIFT_PATHS = [
     "public/demo",
-    "public/geo",
-    "shared/smoke-coverage-mask-v1.png",
-    "shared/smoke-coverage-mask-v2.png",
-    "shared/smoke-coverage-mask-v3.png",
 ]
 
 
@@ -51,7 +46,6 @@ def _record_drift_failure(drift_output: str) -> None:
 
 def main() -> int:
     nodes = [
-        Node("generate-demo", ("./scripts/run_python.sh", "scripts/generate_demo.py")),
         Node(
             "generate-fire-demo",
             ("./scripts/run_python.sh", "scripts/generate_fire_demo.py"),

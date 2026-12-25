@@ -146,6 +146,9 @@ def test_deployment_has_one_hourly_cron_and_no_legacy_runtime() -> None:
     assert config["functions"]["api/fire.py"]["maxDuration"] == 360
     assert not (root / "api/context.py").exists()
     project = tomllib.loads((root / "pyproject.toml").read_text())["project"]
-    for name in ("pillow", "eccodes", "tifffile"):
-        assert not any(dep.lower().startswith(name) for dep in project["dependencies"])
-        assert any(dep.lower().startswith(name) for dep in project["optional-dependencies"]["legacy"])
+    assert "legacy" not in project["optional-dependencies"]
+    all_deps = list(project["dependencies"]) + [dep for extra in project["optional-dependencies"].values() for dep in extra]
+    for name in ("pillow", "eccodes"):
+        assert not any(dep.lower().startswith(name) for dep in all_deps)
+    assert not any(dep.lower().startswith("tifffile") for dep in project["dependencies"])
+    assert any(dep.lower().startswith("tifffile") for dep in project["optional-dependencies"]["research"])

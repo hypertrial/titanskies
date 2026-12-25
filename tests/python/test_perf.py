@@ -10,7 +10,6 @@ from ingest.perf import (
     SPLIT_RSS_BYTES,
     acquisition_reserve,
     bounded_timeout,
-    current_asset_memo,
     current_budget,
     current_metrics,
     ingest_run,
@@ -90,14 +89,13 @@ def test_overlapping_runs_keep_worker_context_isolated() -> None:
     second_active = threading.Event()
     first_sampled = threading.Event()
     second_done = threading.Event()
-    results: dict[str, tuple[bool, bool, str | None]] = {}
+    results: dict[str, tuple[bool, bool]] = {}
 
-    def sample(metrics: Any, budget: Any) -> tuple[bool, bool, str | None]:
-        return current_metrics() is metrics, current_budget() is budget, current_asset_memo().get("run")
+    def sample(metrics: Any, budget: Any) -> tuple[bool, bool]:
+        return current_metrics() is metrics, current_budget() is budget
 
     def first() -> None:
         with ingest_run(budget_seconds=111) as (metrics, budget):
-            current_asset_memo()["run"] = "first"
             first_active.set()
             assert second_active.wait(2)
             isolated = map_isolated([0, 1], lambda _item: sample(metrics, budget), workers=2)[0]
@@ -110,7 +108,6 @@ def test_overlapping_runs_keep_worker_context_isolated() -> None:
     def second() -> None:
         assert first_active.wait(2)
         with ingest_run(budget_seconds=222) as (metrics, budget):
-            current_asset_memo()["run"] = "second"
             second_active.set()
             results["second"] = map_bounded([0, 1], lambda _item: sample(metrics, budget), workers=2)[0]
             assert first_sampled.wait(2)
@@ -124,9 +121,9 @@ def test_overlapping_runs_keep_worker_context_isolated() -> None:
         assert not thread.is_alive()
 
     assert results == {
-        "first_during": (True, True, "first"),
-        "second": (True, True, "second"),
-        "first_after": (True, True, "first"),
+        "first_during": (True, True),
+        "second": (True, True),
+        "first_after": (True, True),
     }
 
 
@@ -134,12 +131,8 @@ def test_provider_frame_metrics_are_reported() -> None:
     with ingest_run() as (metrics, _budget):
         metrics.add_provider_count("firework", "planned", 25)
         metrics.add_provider_count("firework", "reused", 10)
-        metrics.set_forecast_window(["00", "01", "02"], ["00", "02"])
         snapshot = metrics.snapshot()
     assert snapshot["providerFrameCounts"]["firework"] == {"planned": 25, "reused": 10}
-    assert snapshot["forecastExpectedFrames"] == 3
-    assert snapshot["forecastCandidateFrames"] == 2
-    assert snapshot["missingForecastHours"] == ["01"]
 
 
 def test_map_bounded_preserves_order_under_concurrency() -> None:

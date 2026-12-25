@@ -22,12 +22,6 @@ research = [
   "rasterio>=1.4,<2",
   "tifffile>=2024.1.0",
 ]
-legacy = [
-  "Pillow>=13.0.0",
-  "eccodes>=2.43",
-  "eccodeslib==2.48.0.26",
-  "tifffile>=2024.1.0",
-]
 dev = [
   "mypy>=1.18,<2",
   "packaging>=24.2",

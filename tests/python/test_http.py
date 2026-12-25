@@ -5,8 +5,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from ingest.config import Settings
-from ingest.http import _PROVIDER_SEMAPHORES, GLOBAL_HTTP_LIMIT, HTTP_LIMIT_MAX, HttpFetchError, configure_http_limit, fetch, session_get
+from ingest.http import GLOBAL_HTTP_LIMIT, HTTP_LIMIT_MAX, HttpFetchError, configure_http_limit, fetch, session_get
 from ingest.http_pool import map_bounded, map_isolated, map_isolated_batches
 from ingest.perf import ingest_run
 
@@ -18,27 +17,13 @@ def test_http_defaults_and_clamp() -> None:
     configure_http_limit(12)
 
 
-def test_provider_semaphores_follow_settings() -> None:
-    settings = Settings(hrrr_concurrency=3, firework_concurrency=2, sinaica_concurrency=5, http_concurrency=8)
-    configure_http_limit(settings.http_concurrency, settings)
-    assert _PROVIDER_SEMAPHORES["nomads.ncep.noaa.gov"]._value == 3
-    assert _PROVIDER_SEMAPHORES["geo.weather.gc.ca"]._value == 2
-    assert _PROVIDER_SEMAPHORES["sinaica.inecc.gob.mx"]._value == 5
-    assert _PROVIDER_SEMAPHORES["www.airnowapi.org"]._value == 4
-    assert _PROVIDER_SEMAPHORES["www.env.gov.bc.ca"]._value == 2
-    configure_http_limit(12)
-    assert _PROVIDER_SEMAPHORES["nomads.ncep.noaa.gov"]._value == 4
-    assert _PROVIDER_SEMAPHORES["geo.weather.gc.ca"]._value == 6
-    assert _PROVIDER_SEMAPHORES["sinaica.inecc.gob.mx"]._value == 4
-
-
 def test_http_429_sets_host_cooldown() -> None:
     first = Mock()
     first.__enter__ = Mock(return_value=first)
     first.__exit__ = Mock(return_value=False)
     first.status_code = 429
     first.headers = {"Retry-After": "0.2"}
-    first.url = "https://nomads.ncep.noaa.gov/smoke"
+    first.url = "https://noaa-goes19.s3.amazonaws.com/smoke"
     first.iter_content = Mock(return_value=iter([]))
 
     second = Mock()
@@ -46,13 +31,13 @@ def test_http_429_sets_host_cooldown() -> None:
     second.__exit__ = Mock(return_value=False)
     second.status_code = 200
     second.headers = {}
-    second.url = "https://nomads.ncep.noaa.gov/smoke"
+    second.url = "https://noaa-goes19.s3.amazonaws.com/smoke"
     second.iter_content = Mock(return_value=iter([b"GRIB"]))
 
     session = Mock()
     session.request.side_effect = [first, second]
     with patch("ingest.http._session", return_value=session), patch("ingest.http.time.sleep") as slept:
-        body = fetch("https://nomads.ncep.noaa.gov/smoke", hosts=frozenset({"nomads.ncep.noaa.gov"}), retries=1)
+        body = fetch("https://noaa-goes19.s3.amazonaws.com/smoke", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=1)
     assert body == b"GRIB"
     assert slept.called
 
@@ -64,12 +49,12 @@ def test_http_error_exposes_provider_outage_state() -> None:
     response.status_code = 503
     response.reason = "Unavailable"
     response.headers = {}
-    response.url = "https://nomads.ncep.noaa.gov/smoke"
+    response.url = "https://noaa-goes19.s3.amazonaws.com/smoke"
     session = Mock()
     session.request.return_value = response
     with patch("ingest.http._session", return_value=session):
         try:
-            fetch("https://nomads.ncep.noaa.gov/smoke", hosts=frozenset({"nomads.ncep.noaa.gov"}), retries=0)
+            fetch("https://noaa-goes19.s3.amazonaws.com/smoke", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=0)
         except HttpFetchError as exc:
             assert exc.status == 503
             assert exc.provider_outage is True
@@ -83,24 +68,24 @@ def test_transient_redirect_retries_the_original_allowed_url() -> None:
     redirect.__exit__ = Mock(return_value=False)
     redirect.status_code = 302
     redirect.headers = {"Location": ""}
-    redirect.url = "https://nomads.ncep.noaa.gov/smoke"
+    redirect.url = "https://noaa-goes19.s3.amazonaws.com/smoke"
 
     success = Mock()
     success.__enter__ = Mock(return_value=success)
     success.__exit__ = Mock(return_value=False)
     success.status_code = 200
     success.headers = {}
-    success.url = "https://nomads.ncep.noaa.gov/smoke"
+    success.url = "https://noaa-goes19.s3.amazonaws.com/smoke"
     success.iter_content = Mock(return_value=iter([b"GRIB"]))
 
     session = Mock()
     session.request.side_effect = [redirect, success]
     with patch("ingest.http._session", return_value=session), patch("ingest.http.time.sleep"):
-        body = fetch("https://nomads.ncep.noaa.gov/smoke", hosts=frozenset({"nomads.ncep.noaa.gov"}), retries=1)
+        body = fetch("https://noaa-goes19.s3.amazonaws.com/smoke", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=1)
 
     assert body == b"GRIB"
     assert session.request.call_count == 2
-    assert {call.args[1] for call in session.request.call_args_list} == {"https://nomads.ncep.noaa.gov/smoke"}
+    assert {call.args[1] for call in session.request.call_args_list} == {"https://noaa-goes19.s3.amazonaws.com/smoke"}
     assert all(call.kwargs["allow_redirects"] is False for call in session.request.call_args_list)
 
 
@@ -112,14 +97,14 @@ def test_persistent_empty_redirect_opens_the_provider_outage_circuit() -> None:
         response.__exit__ = Mock(return_value=False)
         response.status_code = 302
         response.headers = {"Location": ""}
-        response.url = "https://nomads.ncep.noaa.gov/smoke"
+        response.url = "https://noaa-goes19.s3.amazonaws.com/smoke"
         responses.append(response)
 
     session = Mock()
     session.request.side_effect = responses
     with patch("ingest.http._session", return_value=session), patch("ingest.http.time.sleep"):
         try:
-            fetch("https://nomads.ncep.noaa.gov/smoke", hosts=frozenset({"nomads.ncep.noaa.gov"}), retries=1)
+            fetch("https://noaa-goes19.s3.amazonaws.com/smoke", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=1)
         except HttpFetchError as exc:
             assert exc.status == 302
             assert exc.retryable is True
@@ -136,13 +121,13 @@ def test_redirect_target_is_rejected_without_retry_or_following() -> None:
     response.__exit__ = Mock(return_value=False)
     response.status_code = 307
     response.headers = {"Location": "https://attacker.example/forecast"}
-    response.url = "https://nomads.ncep.noaa.gov/smoke"
+    response.url = "https://noaa-goes19.s3.amazonaws.com/smoke"
 
     session = Mock()
     session.request.return_value = response
     with patch("ingest.http._session", return_value=session), patch("ingest.http.time.sleep"):
         try:
-            fetch("https://nomads.ncep.noaa.gov/smoke", hosts=frozenset({"nomads.ncep.noaa.gov"}), retries=1)
+            fetch("https://noaa-goes19.s3.amazonaws.com/smoke", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=1)
         except HttpFetchError as exc:
             assert exc.status == 307
             assert exc.retryable is False
@@ -151,7 +136,7 @@ def test_redirect_target_is_rejected_without_retry_or_following() -> None:
             raise AssertionError("expected persistent redirect failure")
 
     session.request.assert_called_once()
-    assert session.request.call_args.args[1] == "https://nomads.ncep.noaa.gov/smoke"
+    assert session.request.call_args.args[1] == "https://noaa-goes19.s3.amazonaws.com/smoke"
     assert session.request.call_args.kwargs["allow_redirects"] is False
 
 
@@ -161,21 +146,21 @@ def test_session_get_uses_https_allowlist_and_response_limit() -> None:
     response.__exit__ = Mock(return_value=False)
     response.status_code = 200
     response.headers = {}
-    response.url = "https://api.weather.gc.ca/data"
+    response.url = "https://noaa-goes19.s3.amazonaws.com/data"
     response.iter_content = Mock(return_value=iter([b"1234", b"5678"]))
     session = Mock()
     session.request.return_value = response
 
     with patch("ingest.http._session", return_value=session):
         try:
-            session_get("https://api.weather.gc.ca/data", hosts=frozenset({"api.weather.gc.ca"}), max_bytes=7)
+            session_get("https://noaa-goes19.s3.amazonaws.com/data", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), max_bytes=7)
         except RuntimeError as exc:
             assert "exceeds 7 bytes" in str(exc)
         else:
             raise AssertionError("oversized response was accepted")
 
     try:
-        session_get("http://api.weather.gc.ca/data", hosts=frozenset({"api.weather.gc.ca"}))
+        session_get("http://noaa-goes19.s3.amazonaws.com/data", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}))
     except ValueError as exc:
         assert "blocked host" in str(exc)
     else:
@@ -197,13 +182,13 @@ def test_not_modified_without_location_is_not_a_provider_outage() -> None:
     response.__exit__ = Mock(return_value=False)
     response.status_code = 304
     response.headers = {}
-    response.url = "https://nomads.ncep.noaa.gov/smoke"
+    response.url = "https://noaa-goes19.s3.amazonaws.com/smoke"
 
     session = Mock()
     session.request.return_value = response
     with patch("ingest.http._session", return_value=session):
         try:
-            fetch("https://nomads.ncep.noaa.gov/smoke", hosts=frozenset({"nomads.ncep.noaa.gov"}), retries=1)
+            fetch("https://noaa-goes19.s3.amazonaws.com/smoke", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=1)
         except HttpFetchError as exc:
             assert exc.status == 304
             assert exc.retryable is False
@@ -242,14 +227,14 @@ def test_parallel_helpers_preserve_legitimate_none_results() -> None:
 
 
 def test_retry_is_suppressed_when_backoff_would_cross_deadline() -> None:
-    outage = HttpFetchError("down", host="nomads.ncep.noaa.gov", retryable=True, provider_outage=True)
+    outage = HttpFetchError("down", host="noaa-goes19.s3.amazonaws.com", retryable=True, provider_outage=True)
     with (
         patch("ingest.http._request", side_effect=outage) as request,
         patch("ingest.http.bounded_timeout", side_effect=[1.0, 0.1]),
         patch("ingest.http.random.random", return_value=0.5),
     ):
         try:
-            fetch("https://nomads.ncep.noaa.gov/smoke", hosts=frozenset({"nomads.ncep.noaa.gov"}), retries=2)
+            fetch("https://noaa-goes19.s3.amazonaws.com/smoke", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=2)
         except HttpFetchError as exc:
             assert "deadline" in str(exc)
         else:
@@ -261,7 +246,7 @@ def test_expired_acquisition_budget_never_starts_request() -> None:
     with ingest_run(budget_seconds=0.01) as (metrics, budget), patch("ingest.http._request") as request:
         budget.started -= 1
         try:
-            fetch("https://nomads.ncep.noaa.gov/smoke", hosts=frozenset({"nomads.ncep.noaa.gov"}))
+            fetch("https://noaa-goes19.s3.amazonaws.com/smoke", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}))
         except HttpFetchError:
             pass
         else:
@@ -276,7 +261,7 @@ def test_streaming_response_stops_when_acquisition_budget_expires() -> None:
     response.__exit__ = Mock(return_value=False)
     response.status_code = 200
     response.headers = {}
-    response.url = "https://api.weather.gc.ca/data"
+    response.url = "https://noaa-goes19.s3.amazonaws.com/data"
     session = Mock()
     session.request.return_value = response
     with ingest_run(budget_seconds=10) as (_metrics, budget):
@@ -288,7 +273,7 @@ def test_streaming_response_stops_when_acquisition_budget_expires() -> None:
 
         response.iter_content = Mock(return_value=chunks())
         with patch("ingest.http._session", return_value=session), pytest.raises(HttpFetchError, match="deadline"):
-            fetch("https://api.weather.gc.ca/data", hosts=frozenset({"api.weather.gc.ca"}), retries=0)
+            fetch("https://noaa-goes19.s3.amazonaws.com/data", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=0)
 
 
 def test_stream_read_timeout_cannot_consume_the_finalization_reserve() -> None:
@@ -297,7 +282,7 @@ def test_stream_read_timeout_cannot_consume_the_finalization_reserve() -> None:
     response.__exit__ = Mock(return_value=False)
     response.status_code = 200
     response.headers = {}
-    response.url = "https://api.weather.gc.ca/data"
+    response.url = "https://noaa-goes19.s3.amazonaws.com/data"
     session = Mock()
     session.request.return_value = response
     with ingest_run(budget_seconds=60) as (_metrics, budget):
@@ -309,7 +294,7 @@ def test_stream_read_timeout_cannot_consume_the_finalization_reserve() -> None:
 
         response.iter_content = Mock(return_value=chunks())
         with patch("ingest.http._session", return_value=session), pytest.raises(HttpFetchError, match="deadline"):
-            fetch("https://api.weather.gc.ca/data", hosts=frozenset({"api.weather.gc.ca"}), timeout=300, retries=0)
+            fetch("https://noaa-goes19.s3.amazonaws.com/data", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), timeout=300, retries=0)
         assert budget.remaining() > 0
 
 
@@ -318,7 +303,7 @@ def test_request_does_not_wait_past_deadline_for_a_concurrency_slot() -> None:
     semaphore.acquire.return_value = False
     with patch("ingest.http._GLOBAL_SEMAPHORE", semaphore), patch("ingest.http._session") as session:
         try:
-            fetch("https://api.weather.gc.ca/data", hosts=frozenset({"api.weather.gc.ca"}), retries=0)
+            fetch("https://noaa-goes19.s3.amazonaws.com/data", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=0)
         except HttpFetchError as exc:
             assert "deadline" in str(exc)
         else:
@@ -333,7 +318,7 @@ def test_request_timeout_is_reclamped_after_waiting_for_a_slot() -> None:
     response.__exit__ = Mock(return_value=False)
     response.status_code = 200
     response.headers = {}
-    response.url = "https://api.weather.gc.ca/data"
+    response.url = "https://noaa-goes19.s3.amazonaws.com/data"
     response.iter_content = Mock(return_value=iter([b"ok"]))
     session = Mock()
     session.request.return_value = response
@@ -341,7 +326,7 @@ def test_request_timeout_is_reclamped_after_waiting_for_a_slot() -> None:
         patch("ingest.http._session", return_value=session),
         patch("ingest.http.bounded_timeout", side_effect=[30.0, 20.0, 10.0, 10.0, 10.0]),
     ):
-        assert fetch("https://api.weather.gc.ca/data", hosts=frozenset({"api.weather.gc.ca"}), retries=0) == b"ok"
+        assert fetch("https://noaa-goes19.s3.amazonaws.com/data", hosts=frozenset({"noaa-goes19.s3.amazonaws.com"}), retries=0) == b"ok"
     assert session.request.call_args.kwargs["timeout"] == 10.0
 
 

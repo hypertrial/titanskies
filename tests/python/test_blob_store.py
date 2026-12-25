@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-import hashlib
 import json
-import logging
-import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -16,7 +13,6 @@ import requests
 from ingest import __version__
 from ingest.blob_store import BlobFrameStore, storage_operation_budget
 from ingest.config import Settings
-from ingest.context_pipeline import run_context_ingest
 from ingest.local_store import IngestLease, LocalFrameStore, open_store
 
 
@@ -586,67 +582,6 @@ def test_storage_dispatch_preserves_local_and_selects_blob(tmp_path: Path) -> No
     assert isinstance(open_store(_settings()), BlobFrameStore)
 
 
-def test_pipeline_publishes_assets_then_manifest_then_pointer(monkeypatch: Any, tmp_path: Path) -> None:
-    class RecordingStore(LocalFrameStore):
-        def __init__(self, root: Path) -> None:
-            super().__init__(root)
-            self.writes: list[str] = []
-
-        def put_bytes(self, pathname: Any, data: Any, content_type: Any, *, cache_seconds: Any, overwrite: Any) -> Any:
-            self.writes.append(pathname)
-            return super().put_bytes(
-                pathname,
-                data,
-                content_type,
-                cache_seconds=cache_seconds,
-                overwrite=overwrite,
-            )
-
-    pointer = json.loads(Path("public/demo/context/latest.json").read_text(encoding="utf-8"))
-    manifest = json.loads((Path("public/demo") / pointer["manifestPath"]).read_text(encoding="utf-8"))
-    store = RecordingStore(tmp_path / "data")
-
-    def build_demo(active_store: Any, *_args: Any, **_kwargs: Any) -> Any:
-        active_store.put_bytes(
-            "context/assets/0123456789abcdef0123/test.png",
-            b"asset",
-            "image/png",
-            cache_seconds=60,
-            overwrite=False,
-        )
-        return manifest
-
-    monkeypatch.setattr("ingest.context_pipeline.open_store", lambda _settings: store)
-    monkeypatch.setattr("ingest.context_pipeline.demo_manifest", build_demo)
-    result = run_context_ingest(
-        Settings(context_source="demo", local_frame_dir=tmp_path / "data", local_cache_dir=tmp_path / "cache"),
-        datetime(2024, 7, 15, 20, tzinfo=UTC),
-    )
-    assert result["ok"] is True
-    asset_index = store.writes.index("context/assets/0123456789abcdef0123/test.png")
-    manifest_index = next(index for index, path in enumerate(store.writes) if path.startswith("context/manifests/"))
-    pointer_index = store.writes.index("context/latest.json")
-    assert asset_index < manifest_index < pointer_index
-
-
-def test_pipeline_redacts_storage_credentials_from_failure_logs(monkeypatch: Any, tmp_path: Path, caplog: Any) -> None:
-    def fail(*_args: Any, **_kwargs: Any) -> None:
-        raise RuntimeError("BLOB_READ_WRITE_TOKEN=never-log-this CRON_SECRET=or-this")
-
-    monkeypatch.setattr("ingest.context_pipeline.demo_manifest", fail)
-    caplog.set_level(logging.ERROR, logger="titanskies.context")
-    result = run_context_ingest(
-        Settings(context_source="demo", local_frame_dir=tmp_path / "data", local_cache_dir=tmp_path / "cache"),
-        datetime(2024, 7, 15, 20, tzinfo=UTC),
-    )
-
-    assert result["ok"] is False
-    assert "never-log-this" not in str(result)
-    assert "or-this" not in str(result)
-    assert "never-log-this" not in caplog.text
-    assert "or-this" not in caplog.text
-
-
 def test_blob_exists_treats_forbidden_and_server_error_as_missing() -> None:
     store = BlobFrameStore(_settings())
     forbidden = _http(403)
@@ -657,131 +592,6 @@ def test_blob_exists_treats_forbidden_and_server_error_as_missing() -> None:
         assert store.exists("context/assets/aaaaaaaaaaaaaaaaaaaa/a.png") is False
         assert store.exists("context/assets/bbbbbbbbbbbbbbbbbbbb/b.png") is False
     session.get.assert_not_called()
-
-
-def test_blob_seed_uses_head_without_gets(monkeypatch: Any) -> None:
-    from ingest.context_publish import seed_asset_memo
-    from ingest.perf import ingest_run
-
-    memory = _MemoryBlobSession()
-    store = BlobFrameStore(_settings())
-    previous: dict[str, Any] = {"assets": []}
-    for index in range(3):
-        data = f"asset-{index}".encode()
-        digest = hashlib.sha256(data).hexdigest()[:20]
-        path = f"context/assets/{digest}/item-{index}.bin"
-        with patch("ingest.blob_store._blob_session", return_value=memory):
-            store.put_bytes(path, data, "application/octet-stream", cache_seconds=60, overwrite=False)
-        previous["assets"].append(store.url_for(path))
-        previous["assets"].append(store.url_for(path))
-    puts = memory.puts
-    with patch("ingest.blob_store._blob_session", return_value=memory), ingest_run() as (metrics, _budget):
-        assert seed_asset_memo(store, previous, workers=3) is True
-    assert memory.gets == 0
-    assert memory.heads == 3
-    assert memory.puts == puts
-    assert metrics.storage_reads == 3
-    assert metrics.storage_read_bytes == 0
-
-
-def test_blob_seed_rebinds_memo_urls_to_store_origin() -> None:
-    from ingest.context_publish import seed_asset_memo
-    from ingest.perf import current_asset_memo, ingest_run
-
-    memory = _MemoryBlobSession()
-    store = BlobFrameStore(_settings())
-    previous: dict[str, Any] = {"assets": []}
-    paths: list[str] = []
-    for index in range(2):
-        data = f"rebind-{index}".encode()
-        digest = hashlib.sha256(data).hexdigest()[:20]
-        path = f"context/assets/{digest}/item-{index}.bin"
-        paths.append(path)
-        with patch("ingest.blob_store._blob_session", return_value=memory):
-            store.put_bytes(path, data, "application/octet-stream", cache_seconds=60, overwrite=False)
-        previous["assets"].append(f"https://evil.example/{path}")
-        previous["assets"].append(f"https://another.example/{path}?cache=old")
-    with patch("ingest.blob_store._blob_session", return_value=memory), ingest_run():
-        assert seed_asset_memo(store, previous, workers=2) is True
-        memo = current_asset_memo()
-        for path in paths:
-            assert memo[path] == store.url_for(path)
-    assert memory.heads == 2
-
-
-def test_blob_seed_verify_assets_uses_gets(monkeypatch: Any) -> None:
-    from ingest.context_publish import seed_asset_memo
-    from ingest.perf import ingest_run
-
-    monkeypatch.setenv("CONTEXT_VERIFY_ASSETS", "1")
-    memory = _MemoryBlobSession()
-    store = BlobFrameStore(_settings())
-    previous: dict[str, Any] = {"assets": []}
-    for index in range(3):
-        data = f"asset-{index}".encode()
-        digest = hashlib.sha256(data).hexdigest()[:20]
-        path = f"context/assets/{digest}/item-{index}.bin"
-        with patch("ingest.blob_store._blob_session", return_value=memory):
-            store.put_bytes(path, data, "application/octet-stream", cache_seconds=60, overwrite=False)
-        previous["assets"].append(store.url_for(path))
-        previous["assets"].append(f"https://old.example/{path}")
-    puts = memory.puts
-    with patch("ingest.blob_store._blob_session", return_value=memory), ingest_run() as (metrics, _budget):
-        assert seed_asset_memo(store, previous, workers=3) is True
-    assert memory.heads == 0
-    assert memory.gets == 3
-    assert memory.puts == puts
-    assert metrics.storage_reads == 3
-    assert metrics.storage_read_bytes > 0
-
-
-def test_blob_seed_missing_distinct_asset_clears_memo() -> None:
-    from ingest.context_publish import seed_asset_memo
-    from ingest.perf import current_asset_memo, ingest_run
-
-    memory = _MemoryBlobSession()
-    store = BlobFrameStore(_settings())
-    data = b"present"
-    present = f"context/assets/{hashlib.sha256(data).hexdigest()[:20]}/present.bin"
-    missing = "context/assets/aaaaaaaaaaaaaaaaaaaa/missing.bin"
-    memory.objects[present] = data
-    previous = {"assets": [store.url_for(present), store.url_for(missing), store.url_for(missing)]}
-    with patch("ingest.blob_store._blob_session", return_value=memory), ingest_run():
-        assert seed_asset_memo(store, previous, workers=1) is False
-        assert current_asset_memo() == {}
-    assert memory.heads == 2
-
-
-def test_blob_seed_digest_failure_clears_memo(monkeypatch: Any) -> None:
-    from ingest.context_publish import seed_asset_memo
-    from ingest.perf import current_asset_memo, ingest_run
-
-    monkeypatch.setenv("CONTEXT_VERIFY_ASSETS", "1")
-    memory = _MemoryBlobSession()
-    store = BlobFrameStore(_settings())
-    data = b"expected"
-    path = f"context/assets/{hashlib.sha256(data).hexdigest()[:20]}/item.bin"
-    memory.objects[path] = b"corrupt"
-    previous = {"assets": [store.url_for(path), f"https://old.example/{path}"]}
-    with patch("ingest.blob_store._blob_session", return_value=memory), ingest_run():
-        assert seed_asset_memo(store, previous) is False
-        assert current_asset_memo() == {}
-    assert memory.gets == 1
-
-
-def test_bundled_manifest_seed_checks_each_distinct_asset_once() -> None:
-    from ingest.context_publish import seed_asset_memo
-    from ingest.perf import ingest_run
-
-    pointer = json.loads(Path("public/demo/context/latest.json").read_text(encoding="utf-8"))
-    manifest = json.loads((Path("public/demo") / pointer["manifestPath"]).read_text(encoding="utf-8"))
-    references = re.findall(r"context/assets/[0-9a-f]{20}/[A-Za-z0-9._-]+", json.dumps(manifest))
-    assert len(references) > len(set(references))
-    assert len(set(references)) == 738
-    store = BlobFrameStore(_settings())
-    with patch.object(store, "exists", return_value=True) as exists, ingest_run():
-        assert seed_asset_memo(store, manifest, workers=4) is True
-    assert exists.call_count == len(set(references))
 
 
 def test_local_exists_requires_regular_file(tmp_path: Path) -> None:
@@ -798,47 +608,3 @@ def test_local_exists_requires_regular_file(tmp_path: Path) -> None:
     (tmp_path / linked).parent.mkdir(parents=True)
     (tmp_path / linked).symlink_to(tmp_path / regular)
     assert store.exists(linked) is False
-
-
-def test_local_seed_still_full_reads(tmp_path: Path) -> None:
-    from ingest.context_publish import seed_asset_memo
-    from ingest.perf import ingest_run
-
-    store = LocalFrameStore(tmp_path)
-    previous: dict[str, Any] = {"assets": []}
-    paths: list[str] = []
-    total = 0
-    for index in range(3):
-        data = f"asset-{index}".encode()
-        digest = hashlib.sha256(data).hexdigest()[:20]
-        path = f"context/assets/{digest}/item-{index}.bin"
-        paths.append(path)
-        store.put_bytes(path, data, "application/octet-stream", cache_seconds=60, overwrite=False)
-        previous["assets"].append(store.url_for(path))
-        previous["assets"].append(f"https://old.example/{path}")
-        total += len(data)
-    with patch.object(store, "get_bytes", wraps=store.get_bytes) as get_bytes, ingest_run() as (metrics, _budget):
-        assert seed_asset_memo(store, previous) is True
-    assert [call.args[0] for call in get_bytes.call_args_list] == paths
-    assert metrics.storage_reads == 3
-    assert metrics.storage_read_bytes == total
-
-
-@pytest.mark.parametrize("missing", [True, False])
-def test_local_seed_missing_or_corrupt_asset_clears_memo(tmp_path: Path, missing: bool) -> None:
-    from ingest.context_publish import seed_asset_memo
-    from ingest.perf import current_asset_memo, ingest_run
-
-    store = LocalFrameStore(tmp_path)
-    good = b"good"
-    good_path = f"context/assets/{hashlib.sha256(good).hexdigest()[:20]}/good.bin"
-    store.put_bytes(good_path, good, "application/octet-stream", cache_seconds=60, overwrite=False)
-    expected = b"expected"
-    bad_path = f"context/assets/{hashlib.sha256(expected).hexdigest()[:20]}/bad.bin"
-    if not missing:
-        store.put_bytes(bad_path, b"corrupt", "application/octet-stream", cache_seconds=60, overwrite=False)
-    previous = {"assets": [store.url_for(good_path), store.url_for(bad_path), store.url_for(bad_path)]}
-    with ingest_run() as (metrics, _budget):
-        assert seed_asset_memo(store, previous) is False
-        assert current_asset_memo() == {}
-    assert metrics.storage_reads == 2

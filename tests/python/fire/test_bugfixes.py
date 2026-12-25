@@ -282,22 +282,6 @@ def test_seed_fire_demo_produces_valid_local_publication(tmp_path: Path) -> None
     assert pointer["manifestUrl"].startswith("/data/fire/manifests/")
 
 
-def test_retained_manifest_validates_across_hour_boundary() -> None:
-    import json as _json
-
-    from ingest.context_contracts import validate_context_manifest
-
-    root = Path(__file__).resolve().parents[3]
-    pointer = _json.loads((root / "public/demo/context/latest.json").read_text(encoding="utf-8"))
-    manifest = _json.loads((root / "public/demo" / pointer["manifestPath"]).read_text(encoding="utf-8"))
-    # Retained republishing keeps the original modelRun frame window while
-    # generatedAt advances to the next hourly run.
-    manifest["generatedAt"] = "2024-07-15T21:00:00Z"
-    manifest["forecast"]["integratedStatus"] = "retained"
-    manifest["forecasts"]["best"]["integratedStatus"] = "retained"
-    validate_context_manifest(manifest)
-
-
 def test_fail_then_success_yields_single_manifest_entry(tmp_path: Path) -> None:
     good = write_synthetic_netcdf(tmp_path / "good.nc", [singleton_pixel()])
     contract = load_contract()

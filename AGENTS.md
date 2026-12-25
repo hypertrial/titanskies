@@ -15,9 +15,9 @@ releases. Preserve the original report-type filter when replicating a study.
 
 ## Production Deployment
 
-The public repository owns the local GOES-19 dashboard, verification tools, scientific code, methods and reviewed research. Keep raw observations and generated data local. The independent [website repository](https://github.com/hypertrial/titanskies-vercel) maintains its reviewed summary, figure and research citation manually. Public pushes do not deploy the site.
+The public repository owns the local GOES-19 verification tools, scientific code, methods and reviewed research. Keep raw observations and generated data local. The independent [website repository](https://github.com/hypertrial/titanskies-vercel) maintains its reviewed summary, figure and research citation manually. Public pushes do not deploy the site.
 
-The static website has no hourly fire cron or Blob store. Follow the website repository deployment guide and verify its manually maintained research links. Dashboard deployment checks apply only to the former hosted app.
+The static website has no hourly fire cron or Blob store. Follow the website repository deployment guide and verify its manually maintained research links.
 
 ## Chicago Title Case
 
@@ -26,7 +26,7 @@ headlines, headings, controls, navigation, chart and table labels, short status
 labels, and matching accessible names. Keep explanatory sentences in sentence
 case. Preserve brand names, scientific units, acronyms, identifiers, and data.
 
-Run `npm run check:titles` before submitting UI changes. CI runs it through `npm test`.
+Apply these rules to publication headings and chart labels in kept research outputs.
 
 ## Make commands
 

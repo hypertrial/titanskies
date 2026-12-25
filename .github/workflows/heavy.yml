@@ -37,7 +37,7 @@ jobs:
             echo 'run-heavy=false' >> "$GITHUB_OUTPUT"
           fi
 
-  web:
+  checks:
     needs: schedule-gate
     if: ${{ needs.schedule-gate.outputs.run-heavy == 'true' && (github.event_name != 'workflow_dispatch' || inputs.runner != 'mac') }}
     runs-on: ubuntu-latest
@@ -49,11 +49,9 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
-          playwright: "true"
           lean: "true"
       - run: ./scripts/verify-checks
       - run: ./scripts/run_python.sh -m pytest tests/research -q
-      - run: ./scripts/verify-web
 
   containers:
     needs: schedule-gate
@@ -85,7 +83,6 @@ jobs:
       - name: Mac setup
         uses: ./.github/actions/setup
         with:
-          playwright: "true"
           docker: "true"
           lean: "true"
           python: "false"

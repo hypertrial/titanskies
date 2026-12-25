@@ -2,10 +2,8 @@
 
 DAG: demo generation and ingest artifacts start immediately; checks and
 container smokes wait for demo generation (checks read the generated demo,
-containers package it); the frontend stage waits for both demo and checks
-(checks run `next typegen` into .next, the frontend build owns .next after
-that). Independent branches always run to completion so every failure is
-reported in one pass.
+containers package it). Independent branches always run to completion so
+every failure is reported in one pass.
 """
 
 from __future__ import annotations
@@ -72,7 +70,6 @@ def main() -> int:
             Node("artifacts", ("./scripts/verify-ingest-artifacts",)),
             Node("checks", ("./scripts/verify-checks",), deps=("demo",)),
             Node("containers", ("./scripts/verify-container-smokes",), deps=("demo",)),
-            Node("frontend", ("./scripts/verify-frontend",), deps=("demo", "checks")),
         ]
         return run_dag(nodes, suite="release")
     finally:

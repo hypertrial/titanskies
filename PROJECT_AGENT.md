@@ -1,15 +1,15 @@
 # TitanSkies project notes
 
 TitanSkies checks the internal consistency of satellite fire observation files.
-This checkout contains the dashboard, ingestion worker and legacy v8 pipeline.
+This checkout contains the ingestion worker, verification tools and scientific code.
 Follow `AGENTS.md` and preserve the repository invariants below.
 Keep credentials and local operational state out of this public repository.
 
 ## Production Deployment
 
-The public repository owns the local GOES-19 dashboard, verification tools, scientific code, methods and reviewed research. Keep raw observations and generated data local. The independent [website repository](https://github.com/hypertrial/titanskies-vercel) maintains its reviewed summary, figure and research citation manually. Public pushes do not deploy the site.
+The public repository owns the local GOES-19 verification tools, scientific code, methods and reviewed research. Keep raw observations and generated data local. The independent [website repository](https://github.com/hypertrial/titanskies-vercel) maintains its reviewed summary, figure and research citation manually. Public pushes do not deploy the site.
 
-The static website has no hourly fire cron or Blob store. Follow the website repository deployment guide and verify its manually maintained research links. Dashboard deployment checks apply only to the former hosted app.
+The static website has no hourly fire cron or Blob store. Follow the website repository deployment guide and verify its manually maintained research links.
 
 ## Chicago Title Case
 
@@ -26,26 +26,17 @@ Examples include “Minimum Fire Power Differs in 28 of 28 Comparable Scans” a
 “Scans Without Eligible Measurements”. Write the correct text in source.
 Avoid CSS case conversion. Extend the title-case tests for new dynamic copy.
 
-Run `npm run check:titles` before submitting UI changes. CI runs it through `npm test`.
+Apply these rules to publication headings and chart labels in kept research outputs.
 
 ## Invariants
 
-- Preserve the v8 publication contract and atomic publish sequence: immutable
-  assets, immutable manifest, then atomic `context/latest.json` replacement.
-- Decode HRRR `MASSDEN` from kg/m³ to µg/m³. Accept ecCodes `shortName=UNKNOWN`
-  only for GRIB identity `(discipline=0, parameterCategory=20, parameterNumber=0,
-  level=8, typeOfLevel=heightAboveGround)`.
-- Stitch forecast cycles by absolute valid time, not lead index. Treat all-black
-  FireWork rasters as invalid. Keep the 200 km HRRR edge feather and land/coastal
-  mask.
+- Preserve the fire publication contract and atomic publish sequence: immutable
+  assets, immutable manifest, then atomic `fire/latest.json` replacement.
 - Missing values are unavailable, never zero. A provider failure must not erase
   healthy providers; retain only validated last-good source assets and the last
   valid publication.
-- Keep local deployments read-only over HTTP. The hosted `/api/fire`
-  endpoint requires a bearer secret, production Blob storage and an enabled
+- The hosted `/api/fire` endpoint requires a bearer secret, production Blob storage and an enabled
   budget guard. Only signed project budget events may pause ingestion.
-  Validate all served paths against traversal, symlink escape, size, and MIME
-  allowlists.
 - Never commit secrets or fetched live datasets. Register and document every
   runtime data host and its provider terms.
 
@@ -57,9 +48,7 @@ Run `npm run check:titles` before submitting UI changes. CI runs it through `npm
   Retain the current and previous generations and allow for cached readers.
 
 - `fire/v1` has its own namespace, contract (`shared/fire-contract-v1.json`), and atomic
-  pointer (`fire/latest.json`). Never point a fire publish at the v8 pointer or vice
-  versa. Legacy v8 ingest/contract remain isolated for rollback behind the Compose
-  `legacy` profile; the default UI is the fire investigation dashboard.
+  pointer (`fire/latest.json`), distinct from the hosted `fire/v2` namespace.
 - Read raw packed NetCDF values before scaling; decode with exact rational arithmetic.
   Interpretation policy `fire-interpretation-v2` covers scalar validity, pixel clipping
   and Mask/DQF eligibility. Bump the policy version for any change in semantics.
@@ -77,17 +66,17 @@ Run `npm run check:titles` before submitting UI changes. CI runs it through `npm
 
 Wrappers (do not rewrite without a dedicated ticket):
 
-- Fast: `npm test`, `npm run lint`, `npm run typecheck`
-- Completion: also `npm run build`
+- Fast: `make lint`, `make typecheck`, `make test`
+- Completion: also `make verify`
 
-Pull requests and pushes to `main` run one lightweight `checks` job with the
-production dependency audit, public and secret checks, TypeScript, Vitest and
-focused workflow, fire contract, hourly ingestion, cron and budget tests.
+Pull requests and pushes to `main` run one lightweight `checks` job with
+public and secret checks and focused workflow, fire contract, hourly
+ingestion, cron and budget tests.
 Run `scripts/verify-checks` before pushing. Manual CI and the monthly or manually
 dispatched hosted Heavy workflow run that command plus the research suite.
-Heavy also runs Playwright e2e and the container smokes.
+Heavy also runs the container smokes.
 `npm run verify:release` remains the public-release gate and starts only when
-`release.yml` is dispatched on the annotated tag (now as parallel checks, web,
+`release.yml` is dispatched on the annotated tag (now as parallel checks, demo,
 per-architecture container, and artifacts jobs feeding a tag/history
 aggregator). Verify wrappers run stages concurrently via
 `scripts/verify_runner.py`; set `TITANSKIES_VERIFY_JOBS=1` for sequential
@@ -95,10 +84,10 @@ execution and `TITANSKIES_PYTEST_SHARDS=1` for a single-process pytest run.
 Per-stage logs and timing summaries land under `artifacts/verify-logs/` and
 `artifacts/verify-*-summary.json`. Additional completion
 checks named by those workflows include:
-`npm run check:public`, `scripts/run_python.sh -m mypy`,
-`scripts/run_python.sh -m pytest`, Playwright e2e, docker image build, and
+`scripts/run_python.sh scripts/check_public_release.py`, `scripts/run_python.sh -m mypy`,
+`scripts/run_python.sh -m pytest`, docker image build, and
 compose smoke.
-`check:public` rejects credentials and local deployment state.
+The public-release check rejects credentials and local deployment state.
 Release verification also covers the multi-architecture container, keyless
 release policy, and Docker Compose smoke.
 

@@ -13,9 +13,6 @@ from typing import Any
 LOGGER = logging.getLogger("titanskies.perf")
 DEFAULT_BUDGET_SECONDS = 300.0
 FINALIZE_RESERVE_SECONDS = 60.0
-HRRR_MIN_SECONDS = 90.0
-FORECAST_WAVE_MIN_SECONDS = 90.0
-COMPOSE_MIN_SECONDS = 20.0
 SCAN_MIN_SECONDS = 45.0
 SPLIT_P95_SECONDS = 600.0
 SPLIT_RSS_BYTES = int(1.5 * 1024 * 1024 * 1024)
@@ -24,7 +21,7 @@ SPLIT_RSS_BYTES = int(1.5 * 1024 * 1024 * 1024)
 def should_split(*, elapsed_seconds: float, rss_bytes: int = 0) -> bool:
     """True only when a single-function run still misses the 600s / 1.5 GiB gates.
 
-    The local ingest process remains the only writer of `context/latest.json`.
+    The local ingest process remains the only writer of `fire/latest.json`.
     """
     return elapsed_seconds >= SPLIT_P95_SECONDS or rss_bytes >= SPLIT_RSS_BYTES
 
@@ -44,8 +41,6 @@ class RunMetrics:
     storage_write_bytes: int = 0
     bytes_in: int = 0
     bytes_out: int = 0
-    forecast_downloaded: int = 0
-    forecast_reused: int = 0
     field_cache_hits: int = 0
     field_cache_misses: int = 0
     field_cache_corrupt: int = 0
@@ -84,9 +79,6 @@ class RunMetrics:
     provider_phases: dict[str, float] = field(default_factory=dict)
     provider_counts: dict[str, dict[str, int]] = field(default_factory=dict)
     publication_status: str = "not-published"
-    forecast_expected_frames: int = 0
-    forecast_candidate_frames: int = 0
-    missing_forecast_hours: list[str] = field(default_factory=list)
     deadline_skips: list[str] = field(default_factory=list)
     processed_scans: int = 0
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
@@ -130,13 +122,6 @@ class RunMetrics:
         with self._lock:
             self.deadline_skips.append(reason)
 
-    def set_forecast_window(self, expected: list[str], actual: list[str]) -> None:
-        with self._lock:
-            actual_set = set(actual)
-            self.forecast_expected_frames = len(expected)
-            self.forecast_candidate_frames = len(actual)
-            self.missing_forecast_hours = [value for value in expected if value not in actual_set]
-
     def elapsed(self) -> float:
         return round(time.perf_counter() - self.started, 3)
 
@@ -156,8 +141,6 @@ class RunMetrics:
                 "storageWriteBytes": self.storage_write_bytes,
                 "bytesIn": self.bytes_in,
                 "bytesOut": self.bytes_out,
-                "forecastDownloaded": self.forecast_downloaded,
-                "forecastReused": self.forecast_reused,
                 "fieldCacheHits": self.field_cache_hits,
                 "fieldCacheMisses": self.field_cache_misses,
                 "fieldCacheCorrupt": self.field_cache_corrupt,
@@ -196,10 +179,6 @@ class RunMetrics:
                 "providerPhaseSeconds": dict(self.provider_phases),
                 "providerFrameCounts": {name: dict(counts) for name, counts in self.provider_counts.items()},
                 "publicationStatus": self.publication_status,
-                "forecastExpectedFrames": self.forecast_expected_frames,
-                "forecastCandidateFrames": self.forecast_candidate_frames,
-                "missingForecastHours": list(self.missing_forecast_hours),
-                "forecastWaveSeconds": self.phases.get("forecastWave"),
                 "deadlineSkips": list(self.deadline_skips),
                 "processedScans": self.processed_scans,
                 "splitRecommended": should_split(elapsed_seconds=self.elapsed()),
@@ -246,7 +225,6 @@ class RunBudget:
 
 _METRICS: ContextVar[RunMetrics | None] = ContextVar("ingest_metrics", default=None)
 _BUDGET: ContextVar[RunBudget | None] = ContextVar("ingest_budget", default=None)
-_ASSET_MEMO: ContextVar[dict[str, str] | None] = ContextVar("ingest_asset_memo", default=None)
 _ACQUISITION_RESERVE: ContextVar[float | None] = ContextVar("ingest_acquisition_reserve", default=None)
 
 
@@ -256,14 +234,6 @@ def current_metrics() -> RunMetrics | None:
 
 def current_budget() -> RunBudget | None:
     return _BUDGET.get()
-
-
-def current_asset_memo() -> dict[str, str]:
-    memo = _ASSET_MEMO.get()
-    if memo is None:
-        memo = {}
-        _ASSET_MEMO.set(memo)
-    return memo
 
 
 def record_http(*, bytes_in: int = 0, bytes_out: int = 0) -> None:
@@ -339,11 +309,9 @@ def timed_provider_phase(provider: str, phase: str) -> Iterator[None]:
 def ingest_run(*, budget_seconds: float = DEFAULT_BUDGET_SECONDS) -> Iterator[tuple[RunMetrics, RunBudget]]:
     metrics = RunMetrics()
     budget = RunBudget(seconds=budget_seconds)
-    memo: dict[str, str] = {}
-    tokens = (_METRICS.set(metrics), _BUDGET.set(budget), _ASSET_MEMO.set(memo))
+    tokens = (_METRICS.set(metrics), _BUDGET.set(budget))
     try:
         yield metrics, budget
     finally:
         _METRICS.reset(tokens[0])
         _BUDGET.reset(tokens[1])
-        _ASSET_MEMO.reset(tokens[2])

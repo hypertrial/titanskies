@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import math
 import os
 import re
 from dataclasses import dataclass
@@ -63,21 +62,6 @@ def _env_int(name: str, default: int, minimum: int, maximum: int) -> int:
     return min(maximum, max(minimum, value))
 
 
-def _env_float(name: str, default: float, minimum: float | None = None, maximum: float | None = None) -> float:
-    raw = os.environ.get(name)
-    try:
-        value = default if raw is None or not raw.strip() else float(raw)
-    except ValueError as exc:
-        raise ValueError(f"{name} must be a number") from exc
-    if not math.isfinite(value):
-        return default
-    if minimum is not None:
-        value = max(minimum, value)
-    if maximum is not None:
-        value = min(maximum, value)
-    return value
-
-
 def watch_limits() -> tuple[int, int, int]:
     limits = json.loads((_ROOT / "shared" / "runtime-limits.json").read_text(encoding="utf-8"))["watchSeconds"]
     return int(limits["default"]), int(limits["min"]), int(limits["max"])
@@ -105,7 +89,6 @@ def _env_choice(name: str, default: str, choices: set[str]) -> str:
 
 @dataclass(frozen=True)
 class Settings:
-    context_source: str = "live"
     storage_backend: str = "local"
     blob_token: str = ""
     blob_store_id: str = ""
@@ -116,37 +99,8 @@ class Settings:
     retention_hours: int = 48
     watch_seconds: int = 900
     lock_seconds: int = 420
-    context_orphan_gc_enabled: bool = True
-    airnow_api_key: str = ""
-    airnow_base_url: str = "https://www.airnowapi.org/aq/data/"
-    hrrr_smoke_enabled: bool = True
-    hrrr_nomads_base: str = "https://nomads.ncep.noaa.gov"
-    hrrr_concurrency: int = 4
-    firework_concurrency: int = 6
-    firework_wms_url: str = "https://geo.weather.gc.ca/geomet"
-    bc_hourly_url: str = "https://www.env.gov.bc.ca/epd/bcairquality/aqo/csv/Hourly_Raw_Air_Data/Air_Quality/PM25.csv"
-    bc_stations_url: str = "https://www.env.gov.bc.ca/epd/bcairquality/aqo/csv/bc_air_monitoring_stations.csv"
-    sinaica_enabled: bool = True
-    sinaica_base_url: str = "https://sinaica.inecc.gob.mx/"
-    sinaica_stations_url: str = "https://sinaica.inecc.gob.mx/data.php"
-    sinaica_rpc_url: str = "https://sinaica.inecc.gob.mx/lib/libd/cnxn.php"
-    sinaica_graph_url: str = "https://sinaica.inecc.gob.mx/pags/datGrafs.php"
-    sinaica_concurrency: int = 4
-    sinaica_min_stations: int = 8
-    sinaica_stale_rate: float = 0.85
-    wfigs_incidents_url: str = (
-        "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations_Current/FeatureServer/0/query"
-    )
-    wfigs_perimeters_url: str = (
-        "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters_Current/FeatureServer/0/query"
-    )
-    cwfis_url: str = "https://geoserver.cwfif.nrcan.gc.ca/geoserver/wfs"
-    cwfis_perimeters_url: str = "https://cwfis.cfs.nrcan.gc.ca/geoserver/public/ows"
     ingest_budget_seconds: int = 300
     http_concurrency: int = 12
-    context_source_concurrency: int = 3
-    # Default 2 is measurement-gated; keep 1 until benchmark_context shows a wall-time win under 768 MiB RSS.
-    compose_concurrency: int = 1
 
     def __post_init__(self) -> None:
         if self.storage_backend not in {"local", "blob"}:
@@ -164,7 +118,6 @@ class Settings:
     def from_env(cls) -> Settings:
         load_env_files()
         return cls(
-            context_source=_env_choice("CONTEXT_SOURCE", "live", {"demo", "live"}),
             storage_backend=_env_choice("STORAGE_BACKEND", "local", {"blob", "local"}),
             blob_token=os.environ.get("BLOB_READ_WRITE_TOKEN", ""),
             blob_store_id=os.environ.get("BLOB_STORE_ID", ""),
@@ -173,32 +126,8 @@ class Settings:
             local_cache_dir=Path(os.environ.get("TITANSKIES_CACHE_DIR") or _ROOT / ".local" / "cache"),
             data_url_prefix="/data",
             retention_hours=_env_int("FRAME_RETENTION_HOURS", 48, 24, 168),
-            watch_seconds=watch_interval_seconds(os.environ.get("CONTEXT_WATCH_SECONDS")),
+            watch_seconds=watch_interval_seconds(os.environ.get("WATCH_SECONDS")),
             lock_seconds=_env_int("INGEST_LOCK_SECONDS", 420, 60, 420),
-            context_orphan_gc_enabled=_env_bool("CONTEXT_ORPHAN_GC_ENABLED", True),
-            airnow_api_key=os.environ.get("AIRNOW_API_KEY", ""),
-            airnow_base_url=os.environ.get("AIRNOW_BASE_URL", cls.airnow_base_url).rstrip("/") + "/",
-            hrrr_smoke_enabled=_env_bool("HRRR_SMOKE_ENABLED", True),
-            hrrr_nomads_base=os.environ.get("HRRR_NOMADS_BASE", cls.hrrr_nomads_base).rstrip("/"),
-            hrrr_concurrency=_env_int("HRRR_CONCURRENCY", 4, 1, 8),
-            firework_concurrency=_env_int("FIREWORK_CONCURRENCY", 6, 1, 8),
-            firework_wms_url=os.environ.get("FIREWORK_WMS_URL", cls.firework_wms_url),
-            bc_hourly_url=os.environ.get("BC_HOURLY_URL", cls.bc_hourly_url),
-            bc_stations_url=os.environ.get("BC_STATIONS_URL", cls.bc_stations_url),
-            sinaica_enabled=_env_bool("SINAICA_ENABLED", True),
-            sinaica_base_url=os.environ.get("SINAICA_BASE_URL", cls.sinaica_base_url).rstrip("/") + "/",
-            sinaica_stations_url=os.environ.get("SINAICA_STATIONS_URL", cls.sinaica_stations_url),
-            sinaica_rpc_url=os.environ.get("SINAICA_RPC_URL", cls.sinaica_rpc_url),
-            sinaica_graph_url=os.environ.get("SINAICA_GRAPH_URL", cls.sinaica_graph_url),
-            sinaica_concurrency=_env_int("SINAICA_CONCURRENCY", 4, 1, 8),
-            sinaica_min_stations=_env_int("SINAICA_MIN_STATIONS", 8, 1, 500),
-            sinaica_stale_rate=_env_float("SINAICA_STALE_RATE", 0.85, 0.0, 1.0),
-            wfigs_incidents_url=os.environ.get("WFIGS_INCIDENTS_URL", cls.wfigs_incidents_url),
-            wfigs_perimeters_url=os.environ.get("WFIGS_PERIMETERS_URL", cls.wfigs_perimeters_url),
-            cwfis_url=os.environ.get("CWFIS_URL", cls.cwfis_url),
-            cwfis_perimeters_url=os.environ.get("CWFIS_PERIMETERS_URL", cls.cwfis_perimeters_url),
             ingest_budget_seconds=_env_int("INGEST_BUDGET_SECONDS", 300, 60, 300),
             http_concurrency=_env_int("INGEST_HTTP_CONCURRENCY", 12, 1, 16),
-            context_source_concurrency=_env_int("CONTEXT_SOURCE_CONCURRENCY", 3, 1, 6),
-            compose_concurrency=_env_int("COMPOSE_CONCURRENCY", 1, 1, 4),
         )

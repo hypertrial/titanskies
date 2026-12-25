@@ -3,17 +3,11 @@
 ## Health and logs
 
 ```sh
-curl -fsS http://127.0.0.1:8080/api/healthz
-curl -sS http://127.0.0.1:8080/api/fire-data                  # fire/v1 pointer (default deployment)
-docker compose logs web fire-ingest
+docker compose logs fire-ingest
 scripts/run_python.sh scripts/check-publication.py --fire   # fire/v1 pointer, manifest hash, assets, freshness
-# Legacy v8 only (requires the legacy profile; not part of the default deployment):
-# docker compose --profile legacy up -d ingest
-# curl -sS http://127.0.0.1:8080/api/context-health?expectedVersion=8
-# docker compose --profile legacy logs ingest
 ```
 
-HTTP 503 from `/api/fire-data` is expected during first-start initialization (before the first fire publication). Fire freshness is reported independently in `fire/status.json` (`freshness`/`ingestion`/`verification`) and enforced by the `fire-ingest` Compose healthcheck (`check-publication.py --fire`, 30-minute minimum window). Legacy v8 semantics (only under `--profile legacy`): HTTP 503 during initialization; `degraded` with HTTP 200 means a valid v8 publication remains usable but a provider failed, went stale, or was retained; AirNow `unavailable` is expected when `AIRNOW_API_KEY` is empty; the v8 heartbeat expires after twice `CONTEXT_WATCH_SECONDS` (30-minute minimum). `COMPOSE_CONCURRENCY` (1-4, default 1) parallelizes legacy v8 frame composition; raise it only after `scripts/benchmark_context.py` shows a wall-time win under the 768 MiB RSS cap.
+Before the first fire publication there is no pointer yet; that initializing state is expected on first start. Fire freshness is reported independently in `fire/status.json` (`freshness`/`ingestion`/`verification`) and enforced by the `fire-ingest` Compose healthcheck (`check-publication.py --fire`, 30-minute minimum window).
 
 ## Backup and recovery
 
@@ -30,24 +24,23 @@ docker compose up -d
 
 For reproducible deployments, set `TITANSKIES_VERSION=vX.Y.Z`. For exact digest pinning, replace the image reference with `ghcr.io/hypertrial/titanskies@sha256:...` in an operator Compose override file.
 
-Before an update, record the running digest. Keep the old image until `/api/healthz` succeeds, `/api/fire-data` returns a valid fire/v1 pointer, and `scripts/check-publication.py --fire` passes. Roll back by restoring the prior immutable tag or digest and running `docker compose up -d` again. Publication and cache volumes remain independent of the image.
+Before an update, record the running digest. Keep the old image until `scripts/check-publication.py --fire` passes against the publication volume. Roll back by restoring the prior immutable tag or digest and running `docker compose up -d` again. Publication and cache volumes remain independent of the image.
 
 The independent static research website is maintained in the private website repository. Its current deployment has no Blob store or ingestion schedule.
 
 ## Fire verification worker (fire/v1)
 
-The default Compose services are `web` and `fire-ingest`. `fire-ingest` polls `noaa-goes19.s3.amazonaws.com` every `FIRE_POLL_SECONDS` (default 120), audits new `ABI-L2-FDCC` objects (five-minute cadence), and publishes atomically under the `fire/` namespace in the same data volume. Independent health lives at `fire/status.json` (freshness, ingestion, verification) and is enforced by the Compose healthcheck (`scripts/check-publication.py --fire`). Durable deduplication state is `fire-checkpoint.json` in the data volume; downloaded NetCDF files live in the cache volume and may be deleted safely.
+The default Compose service is `fire-ingest`. It polls `noaa-goes19.s3.amazonaws.com` every `FIRE_POLL_SECONDS` (default 120), audits new `ABI-L2-FDCC` objects (five-minute cadence), and publishes atomically under the `fire/` namespace in the same data volume. Independent health lives at `fire/status.json` (freshness, ingestion, verification) and is enforced by the Compose healthcheck (`scripts/check-publication.py --fire`). Durable deduplication state is `fire-checkpoint.json` in the data volume; downloaded NetCDF files live in the cache volume and may be deleted safely.
 
 Operational notes:
 
 - A contradiction (UNSAT) is a successful audit. A corrupt scan is marked `unavailable`. The worker publishes only if at least one successful scan remains after retention. On a first run with only corrupt scans, check the checkpoint and status file. There is no pointer yet.
 - Unavailable scans remain in the timeline when other scans succeed. Only successful audits count toward `scansAnalysed`, freshness and the latest verification results. An idle poll can initialize or prune the checkpoint without publishing a manifest.
-- When the interpretation changes, the worker starts a separate set of decisions for the new policy. It keeps the last publication visible until a new scan has been audited successfully or a valid current-policy checkpoint can be restored. While the upgrade is pending, the dashboard flags the older policy. Freshness and verification counts describe the active publication. Ingestion counters describe the latest attempt, whose outcome can be `pending_interpretation` or `failed`.
+- When the interpretation changes, the worker starts a separate set of decisions for the new policy. It keeps the last publication visible until a new scan has been audited successfully or a valid current-policy checkpoint can be restored. While the upgrade is pending, the publication flags the older policy in `fire/status.json`. Freshness and verification counts describe the active publication. Ingestion counters describe the latest attempt, whose outcome can be `pending_interpretation` or `failed`.
 - `docker compose run --rm fire-ingest fire-ingest-once` performs one polling pass (also `npm run ingest:fire:once` on a host checkout).
-- The former hosted fire worker is retired. The local worker continues to use the `fire/v1` namespace.
+- The local worker uses the `fire/v1` namespace; the hourly Vercel cron handler (`api/fire.py`) publishes the hosted `fire/v2` index from the same worker code.
 - The discovery lookback window (24 h) plus `max_new_scans` per pass bounds catch-up work; newest scans are processed first.
 - To backfill history without publishing, use `scripts/run_python.sh scripts/fire.py backfill` (see [`FIRE_VERIFICATION.md`](FIRE_VERIFICATION.md)); keep its cache and JSONL checkpoint outside Git.
-- Rollback to the v8 forecasting product: redeploy the prior image, or run `docker compose --profile legacy up -d ingest` with the legacy UI restored by reverting the cutover change. The v8 `context/` namespace is untouched by fire publication.
 
 ## Troubleshooting (fire)
 
@@ -57,10 +50,9 @@ Operational notes:
 
 ## Troubleshooting
 
-- `initializing`: run a single ingest (`docker compose run --rm fire-ingest fire-ingest-once`) and inspect `docker compose logs fire-ingest`. Demo mode (`npm run dev:fire-demo`) can confirm the application without network access.
+- `initializing`: run a single ingest (`docker compose run --rm fire-ingest fire-ingest-once`) and inspect `docker compose logs fire-ingest`. The committed synthetic demo under `public/demo/fire/` can confirm evidence replay without network access.
 - stale fire publication: verify outbound HTTPS/DNS access to `noaa-goes19.s3.amazonaws.com` and available volume space.
-- legacy v8 (profile only): one failed provider leaves the v8 publication intact by design (source isolation); check the provider's official status and retry later.
-- permission errors: web needs read-only access to the publication volume; the ingest/fire-ingest workers need write access to publication and cache volumes.
+- permission errors: the fire-ingest worker needs write access to publication and cache volumes; readers mount the publication volume read-only.
 - low space: preserve publication data, clear only cache, then rerun ingest. Recommended persistent capacity is 1 GiB minimum.
 
 Never log or publish credentials. Do not manually edit a manifest or pointer; regenerate through ingest.

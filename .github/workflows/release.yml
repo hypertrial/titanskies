@@ -43,7 +43,7 @@ jobs:
           ./scripts/verify-checks
           ./scripts/run_python.sh -m pytest tests/research -q
 
-  web:
+  demo:
     runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner == 'mac' && format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt) || 'ubuntu-latest' }}
     environment: ${{ inputs.runner == 'mac' && 'trusted-mac' || 'release-verification' }}
     permissions:
@@ -56,10 +56,9 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
-          playwright: "true"
           python: ${{ inputs.runner != 'mac' && 'true' || 'false' }}
-      - name: Verify demo and frontend
-        run: ./scripts/verify-web
+      - name: Verify demo
+        run: ./scripts/verify-demo
 
   containers-amd64:
     runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner == 'mac' && format('titanskies-release-{0}-{1}', github.run_id, github.run_attempt) || 'ubuntu-latest' }}
@@ -136,7 +135,7 @@ jobs:
 
   verify:
     name: Verify release tag and history
-    needs: [checks, web, containers-amd64, containers-arm64, artifacts]
+    needs: [checks, demo, containers-amd64, containers-arm64, artifacts]
     runs-on: ubuntu-latest
     permissions:
       contents: read

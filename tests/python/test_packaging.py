@@ -1,19 +1,14 @@
 from __future__ import annotations
 
-import hashlib
 import json
-import os
 import runpy
 import shutil
 import subprocess
 import sys
 import tomllib
-from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any
 
 from ingest import __version__
-from ingest.context_contracts import CONTEXT_RASTER_BUDGET_BYTES
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -38,22 +33,17 @@ def test_container_services_share_one_hardened_image_and_local_port() -> None:
     assert "COPY --from=build --chown=node:node /opt/uv/python /opt/uv/python" not in dockerfile
     assert "COPY --from=build --chown=node:node /app/scripts /app/scripts" not in dockerfile
     assert "COPY --from=build --chown=node:node /app/scripts/container-entrypoint.sh /app/scripts/container-entrypoint.sh" in dockerfile
-    assert "COPY --from=build --chown=node:node /app/scripts/run-web.mjs /app/scripts/run-web.mjs" in dockerfile
     assert "COPY --from=build --chown=node:node /app/scripts/run_python.sh /app/scripts/run_python.sh" in dockerfile
-    assert "COPY --from=build --chown=node:node /app/scripts/watch_context.py /app/scripts/watch_context.py" in dockerfile
     assert "COPY --from=build --chown=node:node /app/scripts/watch_fire.py /app/scripts/watch_fire.py" in dockerfile
     assert "COPY --from=build --chown=node:node /app/scripts/check-publication.py /app/scripts/check-publication.py" in dockerfile
     assert "USER node" in dockerfile
     assert "image: ghcr.io/hypertrial/titanskies:${TITANSKIES_VERSION:-latest}" in compose
-    assert compose.count("<<: *service") == 3
-    assert "host_ip: ${TITANSKIES_BIND_ADDR:-127.0.0.1}" in compose
-    assert "published: ${TITANSKIES_PORT:-8080}" in compose
-    assert sum(line.strip().startswith("AIRNOW_API_KEY:") for line in compose.splitlines()) == 1
+    assert compose.count("<<: *service") == 1
     assert "FRAME_RETENTION_HOURS: ${FRAME_RETENTION_HOURS:-48}" in compose
     assert "read_only: true" in compose
     assert "cap_drop: [ALL]" in compose
     assert 'security_opt: ["no-new-privileges:true"]' in compose
-    assert "data:/var/lib/titanskies:ro" in compose
+    assert "data:/var/lib/titanskies" in compose
 
 
 def test_package_versions_match() -> None:
@@ -122,11 +112,6 @@ def _release_check_fixture(tmp_path: Path) -> tuple[Path, list[str]]:
     (root / "docs/releases").mkdir(parents=True)
     version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
     shutil.copy2(ROOT / f"docs/releases/v{version}.md", root / f"docs/releases/v{version}.md")
-    (root / "src/data").mkdir(parents=True)
-    (root / "src/data/contextSchema.ts").write_text(
-        'const retired = new Set(["firms", "hms"]);\n',
-        encoding="utf-8",
-    )
     shutil.copy2(ROOT / "Dockerfile", root / "Dockerfile")
     return root, [sys.executable, str(root / "scripts/check_public_release.py")]
 
@@ -141,7 +126,7 @@ def test_public_release_check_scans_runtime_hosts(tmp_path: Path) -> None:
     assert unknown.returncode == 1
     assert "unregistered runtime data host" in unknown.stderr
 
-    added.write_text('HELP_URL = "https://www.airnow.gov/"\n', encoding="utf-8")
+    added.write_text('HELP_URL = "https://www.nesdis.noaa.gov/"\n', encoding="utf-8")
     assert subprocess.run(check, cwd=root, capture_output=True, text=True).returncode == 0
 
 
@@ -171,96 +156,3 @@ def test_public_release_check_requires_current_release_notes(tmp_path: Path) -> 
 
     assert result.returncode == 1
     assert f"release notes are missing for v{version}" in result.stderr
-
-
-def _publication_for_probe(tmp_path: Path) -> tuple[Path, Path, dict, bytes]:
-    source_root = ROOT / "public/demo"
-    source_pointer = json.loads((source_root / "context/latest.json").read_text(encoding="utf-8"))
-    shutil.copytree(source_root / "context/assets", tmp_path / "context/assets")
-    manifest = json.loads((source_root / source_pointer["manifestPath"]).read_text(encoding="utf-8"))
-    generated = datetime.fromisoformat(manifest["generatedAt"].replace("Z", "+00:00"))
-    now = datetime.now(UTC)
-    target = now.replace(minute=0, second=0, microsecond=0)
-    delta = target - generated
-
-    def shift(value: Any) -> Any:
-        if isinstance(value, dict):
-            return {key: shift(child) for key, child in value.items()}
-        if isinstance(value, list):
-            return [shift(child) for child in value]
-        if isinstance(value, str) and value.endswith("Z"):
-            try:
-                return (datetime.fromisoformat(value.replace("Z", "+00:00")) + delta).isoformat().replace("+00:00", "Z")
-            except ValueError:
-                return value
-        return value
-
-    def localize(value: Any) -> Any:
-        if isinstance(value, dict):
-            return {key: localize(child) for key, child in value.items()}
-        if isinstance(value, list):
-            return [localize(child) for child in value]
-        return value.replace("/demo/context/assets/", "/data/context/assets/") if isinstance(value, str) else value
-
-    manifest = localize(shift(manifest))
-    encoded = json.dumps(manifest, separators=(",", ":"), sort_keys=True).encode()
-    digest = hashlib.sha256(encoded).hexdigest()[:20]
-    manifest_path = tmp_path / f"context/manifests/{digest}.json"
-    manifest_path.parent.mkdir(parents=True)
-    manifest_path.write_bytes(encoded)
-    pointer = {
-        "version": 8,
-        "manifestPath": f"context/manifests/{digest}.json",
-        "manifestUrl": f"/data/context/manifests/{digest}.json",
-        "updatedAt": target.isoformat().replace("+00:00", "Z"),
-    }
-    pointer_path = tmp_path / "context/latest.json"
-    pointer_path.write_text(json.dumps(pointer), encoding="utf-8")
-    status = {
-        "version": 1,
-        "outcome": "fresh",
-        "contextVersion": 8,
-        "lastAttemptAt": (now - timedelta(minutes=45)).isoformat().replace("+00:00", "Z"),
-        "lastCompleteForecastAt": (now - timedelta(minutes=45)).isoformat().replace("+00:00", "Z"),
-    }
-    (tmp_path / "context/status.json").write_text(json.dumps(status), encoding="utf-8")
-    return manifest_path, pointer_path, manifest, encoded
-
-
-def test_publication_probe_checks_freshness_and_content_hashes(tmp_path: Path) -> None:
-    manifest_path, pointer_path, manifest, encoded = _publication_for_probe(tmp_path)
-    env = {**os.environ, "TITANSKIES_DATA_DIR": str(tmp_path), "CONTEXT_WATCH_SECONDS": "3600"}
-
-    def probe() -> int:
-        return subprocess.run([sys.executable, ROOT / "scripts/check-publication.py"], cwd=ROOT, env=env, timeout=10).returncode
-
-    assert probe() == 0
-
-    pointer = json.loads(pointer_path.read_text(encoding="utf-8"))
-    pointer_path.write_text(json.dumps({**pointer, "manifestUrl": "https://example.invalid/manifest.json"}), encoding="utf-8")
-    assert probe() == 1
-    pointer_path.write_text(json.dumps(pointer), encoding="utf-8")
-
-    manifest_path.write_bytes(encoded + b"\n")
-    assert probe() == 1
-    manifest_path.write_bytes(encoded)
-
-    asset = tmp_path / manifest["forecast"]["legendUrl"].removeprefix("/data/")
-    original_asset = asset.read_bytes()
-    asset.write_bytes(b"corrupt")
-    assert probe() == 1
-
-    asset.unlink()
-    asset.symlink_to("/etc/hosts")
-    assert probe() == 1
-
-    asset.unlink()
-    os.mkfifo(asset)
-    assert probe() == 1
-
-    asset.unlink()
-    asset.write_bytes(b"x" * (CONTEXT_RASTER_BUDGET_BYTES + 1))
-    assert probe() == 1
-
-    asset.write_bytes(original_asset)
-    assert probe() == 0

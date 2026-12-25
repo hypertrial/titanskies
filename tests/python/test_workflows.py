@@ -52,7 +52,7 @@ def test_ci_is_minimal_except_on_manual_dispatch() -> None:
     routine, manual = ci.split("      - name: Run full checks on demand")
     assert "MINIMAL_CI: ${{ github.event_name != 'workflow_dispatch' }}" in routine
     assert routine.count("if: github.event_name != 'workflow_dispatch'") == 2
-    for command in ("npm run audit:prod", "npm run check:public", "gitleaks git", "npm run typecheck", "npm test", "test_fire_budget.py"):
+    for command in ("scripts/check_public_release.py", "gitleaks git", "test_fire_budget.py"):
         assert command in routine
     assert set(re.findall(r"tests/python/[\w/]+\.py", routine)) == {
         "tests/python/test_workflows.py",
@@ -73,7 +73,7 @@ def test_ci_is_minimal_except_on_manual_dispatch() -> None:
     assert "brew install" not in ci
 
 
-def test_heavy_runs_web_and_containers_monthly_and_mac_only_when_dispatched() -> None:
+def test_heavy_runs_checks_and_containers_monthly_and_mac_only_when_dispatched() -> None:
     heavy = _workflow("heavy.yml")
     assert "permissions:\n  contents: read\n" in heavy
     assert "pull_request:" not in heavy
@@ -94,7 +94,8 @@ def test_heavy_runs_web_and_containers_monthly_and_mac_only_when_dispatched() ->
     assert "github.event_name == 'workflow_dispatch' && inputs.runner == 'mac'" in heavy
     assert heavy.count("runs-on:") == 4
     assert heavy.count("actions/checkout@") == 3
-    assert heavy.count("./scripts/verify-web") == 1
+    assert heavy.count("./scripts/verify-web") == 0
+    assert "playwright" not in heavy
     assert heavy.count("./scripts/verify-containers") == 1
     assert heavy.count("./scripts/verify_release.sh") == 1
     assert heavy.count("./scripts/verify-checks") == 1
@@ -155,7 +156,7 @@ def test_release_grants_write_and_oidc_only_to_publish_after_verified_artifact()
     assert "contents: write" not in verify
     assert "packages: write" not in verify
     assert "id-token: write" not in verify
-    assert "needs: [checks, web, containers-amd64, containers-arm64, artifacts]" in verify
+    assert "needs: [checks, demo, containers-amd64, containers-arm64, artifacts]" in verify
     assert "artifact_name: ${{ needs.artifacts.outputs.artifact_name }}" in verify
     assert "revision: ${{ steps.release-verify.outputs.revision }}" in verify
 
@@ -172,13 +173,13 @@ def test_release_grants_write_and_oidc_only_to_publish_after_verified_artifact()
 def test_independent_risk_verification_defaults_to_full() -> None:
     ci = _workflow("ci.yml")
     assert "needs.checks.outputs.risk" in ci
-    assert ci.count("needs.checks.outputs.risk == 'true'") == 3
+    assert ci.count("needs.checks.outputs.risk == 'true'") == 2
     assert "risk=true" in ci
     assert "git merge-base --is-ancestor" in ci
     assert "git diff --quiet" in ci
     assert "./scripts/verify-checks" in ci
     assert "pytest tests/research" in ci
-    assert "./scripts/verify-web" in ci
+    assert "./scripts/verify-web" not in ci
     assert "./scripts/verify-containers" in ci
 
 

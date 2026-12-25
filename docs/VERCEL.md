@@ -1,14 +1,11 @@
-# Historical Hourly Fire Dashboard on Vercel
+# Hourly Fire Ingest on Vercel
 
-The hosted dashboard, hourly schedule and Blob store have been retired. The current [static website](https://www.titanskies.com/) is maintained independently in the [website repository](https://github.com/hypertrial/titanskies-vercel). It has no submodule, ingestion schedule or Blob store.
-
-The following instructions record the former deployment configuration. They are historical and cannot restore the removed store or deployment without a new setup.
+There is no hosted dashboard. The hourly cron handler in `api/fire.py` publishes the `fire/v2` index to Blob storage; readers mount `fire/v2` (or the local `fire/v1` publication) read-only. The current [static website](https://www.titanskies.com/) is maintained independently in the [website repository](https://github.com/hypertrial/titanskies-vercel). It has no submodule, ingestion schedule or Blob store.
 
 The private deployment wrapper pins a reviewed public commit by HTTPS submodule.
 Keep the project root at `titanskies`. The [fire/v2 layout](../shared/fire-contract-v2.json)
 shares the [local science policy](../shared/fire-contract-v1.json). Docker retains the
-local fire/v1 format and the optional legacy forecast profile. The hosted Python
-environment omits the forecast dependencies and exposes no forecast writer.
+local fire/v1 format. The hosted Python environment exposes no other writer.
 
 ## From a Public Commit to Production
 
@@ -18,13 +15,11 @@ environment omits the forecast dependencies and exposes no forecast writer.
 
 ## Environment and spend protection
 
-- Preview uses `STORAGE_BACKEND=local`, `CONTEXT_SOURCE=demo`,
-  `NEXT_PUBLIC_CONTEXT_URL=/demo/context/latest.json` and
-  `NEXT_PUBLIC_FIRE_URL=/demo/fire/latest.json`. Keep all production credentials out of Preview.
-- Production uses `STORAGE_BACKEND=blob`, `CONTEXT_SOURCE=live`, `BLOB_STORE_ID`,
+- Preview uses `STORAGE_BACKEND=local`. Keep all production credentials out of Preview.
+- Production uses `STORAGE_BACKEND=blob`, `BLOB_STORE_ID`,
   `PUBLIC_BLOB_BASE_URL` (the HTTPS store origin), `BLOB_READ_WRITE_TOKEN`,
   `CRON_SECRET` and `TITANSKIES_GIT_REV` (the full public pin).
-  Leave the public fire URL override unset. Keep secrets server-side.
+  Keep secrets server-side.
 - Create a **project** [spend budget](https://vercel.com/docs/spend-management)
   of $4 per billing cycle with notifications, automatic project pausing disabled
   and a webhook at the production domain's `/api/fire_budget`. A project budget
@@ -32,8 +27,8 @@ environment omits the forecast dependencies and exposes no forecast writer.
   `FIRE_BUDGET_ID` and the sensitive `FIRE_BUDGET_SECRET` to match that budget.
 - The 50% event warns at $2. At 75% ($3) or higher, the signed webhook stores an
   immutable pause marker. The 100% event alerts at $4. The job checks for pauses
-  before discovery, between scans and before publication. The last dashboard
-  stays online. Spend checks, webhook delivery and storage visibility can lag.
+  before discovery, between scans and before publication. The last publication
+  stays available. Spend checks, webhook delivery and storage visibility can lag.
   Visits, builds and shared resources can still cost money. Budget alerts do
   not guarantee a $5 ceiling.
 - Leave `FIRE_INGEST_ENABLED` unset or false until the budget, webhook, pin and
@@ -62,7 +57,7 @@ before replacing `fire/v2/latest.json`. The head carries up to 12 observations
 and totals for up to 576 retained scans. Scan assets are limited to 400 MiB.
 Daily cleanup protects the current and previous generation. It only deletes
 allowlisted v2 objects unreferenced at two checks at least 23 hours apart.
-The local v1 and legacy v8 namespaces remain separate.
+The local v1 namespace remains separate.
 
 Each new scan carries a compact comparison derived from its audited summary.
 The worker also reads up to 24 older summaries per run, prioritizing recent
@@ -70,24 +65,11 @@ scans. Missing comparisons appear as pending. The worker can rebuild a damaged
 overview from the retained entries without downloading or auditing new NOAA data.
 The same pause, interpretation and runtime checks apply to recovery.
 
-The browser follows `/api/fire-data` to the v2 pointer. While it is missing,
-`/api/fire-data?version=1` provides the previous snapshot. The browser checks
-freshness against the newest observation even if the last status said healthy.
-Expect a stale label after 90 minutes. The initial data consists of the pointer,
-status, head, overview and selected summary. Detailed history pages, evidence,
-pixels and map boundaries load on demand. The browser checks the
-overview against the head's measurements and outcomes and the number of older
-scans indexed for each UTC day. If the overview is missing or disagrees, the
-dashboard identifies the limited coverage and keeps individual scans accessible.
-The finding and coverage use only the validated overview or a complete v1
-manifest with inline comparisons. Browsing a scan cannot change those totals.
-The initial selection is the latest numerical discrepancy for the leading
-statistic, then the latest comparable pair, then the latest available scan.
-When the example is outside the head, the plot uses the overview alone until
-the reader requests details. The latest observation still controls freshness.
-Pending comparisons, empty populations, and missing time slots are separate.
-Pointer requests time out after 15 seconds. Initial load failures receive
-bounded retries. Use **Retry evidence** to retry a failed evidence request.
+Readers follow the v2 pointer to the head, overview and selected summaries.
+Freshness is controlled by the latest observation: expect a stale state after
+90 minutes without a new scan, independent of the last status. Pending
+comparisons, empty populations, and missing time slots are separate states in
+the published status.
 
 ## Verification and rollback
 

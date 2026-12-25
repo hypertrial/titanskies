@@ -21,16 +21,7 @@ GLOBAL_HTTP_LIMIT = 12
 HTTP_LIMIT_MAX = 16
 REGISTERED_ENDPOINT_HOSTS = frozenset(
     {
-        "api.weather.gc.ca",
-        "cwfis.cfs.nrcan.gc.ca",
-        "geo.weather.gc.ca",
-        "geoserver.cwfif.nrcan.gc.ca",
-        "nomads.ncep.noaa.gov",
         "noaa-goes19.s3.amazonaws.com",
-        "services3.arcgis.com",
-        "sinaica.inecc.gob.mx",
-        "www.airnowapi.org",
-        "www.env.gov.bc.ca",
     }
 )
 
@@ -40,16 +31,6 @@ _SESSION_GENERATION = 0
 _GLOBAL_SEMAPHORE = threading.BoundedSemaphore(GLOBAL_HTTP_LIMIT)
 _HOST_COOLDOWN_UNTIL: dict[str, float] = {}
 _HOST_COOLDOWN_LOCK = threading.Lock()
-_PROVIDER_LIMITS = {
-    "nomads.ncep.noaa.gov": 4,
-    "geo.weather.gc.ca": 6,
-    "www.airnowapi.org": 4,
-    "sinaica.inecc.gob.mx": 4,
-    "www.env.gov.bc.ca": 2,
-}
-_PROVIDER_SEMAPHORES: dict[str, threading.BoundedSemaphore] = {
-    host: threading.BoundedSemaphore(limit) for host, limit in _PROVIDER_LIMITS.items()
-}
 
 
 class HttpFetchError(RuntimeError):
@@ -66,18 +47,6 @@ def configure_http_limit(limit: int, settings: Settings | None = None) -> None:
     _POOL_SIZE = max(1, min(HTTP_LIMIT_MAX, limit))
     _GLOBAL_SEMAPHORE = threading.BoundedSemaphore(_POOL_SIZE)
     _SESSION_GENERATION += 1
-    hrrr = settings.hrrr_concurrency if settings is not None else _PROVIDER_LIMITS["nomads.ncep.noaa.gov"]
-    firework = settings.firework_concurrency if settings is not None else _PROVIDER_LIMITS["geo.weather.gc.ca"]
-    sinaica = settings.sinaica_concurrency if settings is not None else _PROVIDER_LIMITS["sinaica.inecc.gob.mx"]
-    rebuilt = {
-        "nomads.ncep.noaa.gov": threading.BoundedSemaphore(hrrr),
-        "geo.weather.gc.ca": threading.BoundedSemaphore(firework),
-        "www.airnowapi.org": threading.BoundedSemaphore(_PROVIDER_LIMITS["www.airnowapi.org"]),
-        "sinaica.inecc.gob.mx": threading.BoundedSemaphore(sinaica),
-        "www.env.gov.bc.ca": threading.BoundedSemaphore(_PROVIDER_LIMITS["www.env.gov.bc.ca"]),
-    }
-    _PROVIDER_SEMAPHORES.clear()
-    _PROVIDER_SEMAPHORES.update(rebuilt)
 
 
 def require_host(url: str, hosts: frozenset[str]) -> None:
@@ -126,36 +95,19 @@ def _wait_cooldown(host: str) -> None:
         time.sleep(delay)
 
 
-def _provider_semaphore(host: str) -> threading.BoundedSemaphore | None:
-    if host in _PROVIDER_SEMAPHORES:
-        return _PROVIDER_SEMAPHORES[host]
-    return None
-
-
 class _Slot:
     def __init__(self, host: str):
         self._host = host
         self._global = _GLOBAL_SEMAPHORE
-        self._provider = _provider_semaphore(host)
         self._global_acquired = False
-        self._provider_acquired = False
 
     def __enter__(self) -> None:
         timeout = bounded_timeout(DEFAULT_TIMEOUT)
         if timeout is None or not self._global.acquire(timeout=timeout):
             raise HttpFetchError("ingest acquisition deadline reached", host=self._host, provider_outage=True)
         self._global_acquired = True
-        if self._provider:
-            timeout = bounded_timeout(DEFAULT_TIMEOUT)
-            if timeout is None or not self._provider.acquire(timeout=timeout):
-                self._global.release()
-                self._global_acquired = False
-                raise HttpFetchError("ingest acquisition deadline reached", host=self._host, provider_outage=True)
-            self._provider_acquired = True
 
     def __exit__(self, *_exc: object) -> None:
-        if self._provider_acquired and self._provider:
-            self._provider.release()
         if self._global_acquired:
             self._global.release()
 
@@ -258,11 +210,8 @@ def _request(
                     location = response.headers.get("Location", "")
                     # Never follow provider redirects: the allowlist applies to the
                     # requested URL and an upstream redirect must not become an SSRF
-                    # bypass. NOMADS does, however, occasionally return a transient
-                    # redirect with an empty Location header while a GRIB subset is
-                    # being staged. Retrying the original, already-validated URL is
-                    # safe and prevents one such response from invalidating an entire
-                    # forecast publication.
+                    # bypass. A transient redirect with an empty Location header may
+                    # be retried against the original, already-validated URL.
                     transient_empty_redirect = response.status_code in {301, 302, 303, 307, 308} and not location.strip()
                     raise HttpFetchError(
                         redact(f"blocked redirect from {response.url} to {location}"),

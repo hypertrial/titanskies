@@ -9,11 +9,11 @@
   "functions": {
     "api/fire_budget.py": {
       "maxDuration": 30,
-      "excludeFiles": "{tests/**,public/**,src/**,app/**,scripts/**,**/*.test.py,**/*.spec.ts,playwright.config.ts,vitest.config.mts}"
+      "excludeFiles": "{tests/**,public/**,scripts/**,**/*.test.py}"
     },
     "api/fire.py": {
       "maxDuration": 360,
-      "excludeFiles": "{tests/**,public/**,src/**,app/**,scripts/**,**/*.test.py,**/*.spec.ts,playwright.config.ts,vitest.config.mts}"
+      "excludeFiles": "{tests/**,public/**,scripts/**,**/*.test.py}"
     }
   }
 }

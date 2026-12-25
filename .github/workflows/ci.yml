@@ -33,7 +33,7 @@ jobs:
         run: |
           risk=true
           if [[ "$TRUSTED" == true && "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null && git merge-base --is-ancestor "$BASE_SHA" HEAD; then
-            if git diff --quiet "$BASE_SHA" HEAD -- . ':!README.md' ':!CHANGELOG.md' ':!docs/**' ':!app/**/*.css' ':!app/*.css'; then risk=false; fi
+            if git diff --quiet "$BASE_SHA" HEAD -- . ':!README.md' ':!CHANGELOG.md' ':!docs/**'; then risk=false; fi
           fi
           echo "risk=$risk" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup
@@ -41,23 +41,20 @@ jobs:
           lean: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
         env:
           MINIMAL_CI: ${{ github.event_name != 'workflow_dispatch' }}
-      - name: Check public files, dependencies and secrets
+      - name: Check public files and secrets
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         if: github.event_name != 'workflow_dispatch'
         run: |
-          npm run audit:prod
-          npm run check:public
+          ./scripts/run_python.sh scripts/check_public_release.py
           range=--all
           if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$BASE_SHA" HEAD; then
             range="$BASE_SHA..HEAD"
           fi
           gitleaks git --redact --log-opts="$range"
-      - name: Check dashboard and hourly publication
+      - name: Check hourly publication
         if: github.event_name != 'workflow_dispatch'
         run: |
-          npm run typecheck
-          npm test
           ./scripts/run_python.sh -m pytest -q \
             tests/python/test_workflows.py tests/python/test_ci_bootstrap.py \
             tests/python/fire/test_contract.py tests/python/fire/test_hourly.py \
@@ -91,23 +88,6 @@ jobs:
         run: |
           ./scripts/verify-checks
           ./scripts/run_python.sh -m pytest tests/research -q
-
-  independent-web:
-    name: Independent high-risk web verification
-    needs: checks
-    if: github.event_name != 'workflow_dispatch' && needs.checks.outputs.risk == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-        with:
-          playwright: "true"
-      - name: Verify browser and demo
-        run: ./scripts/verify-web
 
   independent-containers:
     name: Independent high-risk container verification

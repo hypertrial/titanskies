@@ -14,12 +14,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
 REGISTRY = json.loads((ROOT / "shared/data-sources.json").read_text(encoding="utf-8"))
-CONTRACT = json.loads((ROOT / "shared/context-contract-v8.json").read_text(encoding="utf-8"))
-EXPECTED = {"firework", "hrrr", "airnow", "bcair", "sinaica", "aqhi", "wfigs", "cwfis", "goes19"}
+EXPECTED = {"goes19"}
 RETIRED = {"tempo", "hms", "firms"}
-RETIRED_COMPATIBILITY = {
-    "src/data/contextSchema.ts": 'new set(["firms", "hms"])',
-}
 INVESTIGATION_BUNDLES = (
     "artifacts/goes19-power-minimum-investigation/",
     "artifacts/rrqpe-moments-impact/",
@@ -49,14 +45,10 @@ RUNTIME_METADATA_URLS = {
 }
 NETWORK_CLIENT_MODULES = {"aiohttp", "http.client", "httpx", "requests", "urllib.request"}
 VERCEL_ADAPTER_FILES = {
-    "app/api/context-data/route.ts",
-    "app/api/context-health/route.ts",
     "ingest/auth.py",
     "ingest/blob_store.py",
     "ingest/config.py",
-    "ingest/context_contracts.py",
     "scripts/check_public_release.py",
-    "src/server/blobData.ts",
     "vercel.json",
 }
 REMOVED_NATIVE_PATHS = {
@@ -110,15 +102,13 @@ if PACKAGE.get("version") != pyproject_version or PACKAGE.get("version") != inge
 
 sources = REGISTRY.get("sources")
 if not isinstance(sources, list) or {item.get("id") for item in sources} != EXPECTED:
-    fail("data registry must contain exactly the eight v8 providers plus goes19 (fire/v1)")
+    fail("data registry must contain exactly the goes19 source (fire/v1 and hosted fire/v2)")
 for item in sources:
     for key in ("owner", "attribution", "termsUrl", "dataTerms", "credentials", "transformations", "lastReviewed"):
         if not isinstance(item.get(key), str) or not item[key].strip():
             fail(f"{item.get('id')} is missing {key}")
     if not isinstance(item.get("freshnessHours"), int) or item["freshnessHours"] <= 0:
         fail(f"{item.get('id')} has invalid freshnessHours")
-    if item["id"] in CONTRACT["staleAfterHours"] and item["freshnessHours"] != CONTRACT["staleAfterHours"].get(item["id"]):
-        fail(f"{item.get('id')} freshnessHours differs from the v8 runtime contract")
     if not isinstance(item.get("endpointHosts"), list) or not item["endpointHosts"]:
         fail(f"{item.get('id')} has no endpoint host allowlist")
 
@@ -238,11 +228,6 @@ for relative in sorted(release_files):
     if path.suffix.lower() not in {".py", ".ts", ".tsx", ".js", ".mjs", ".json", ".yml", ".yaml", ".sh"}:
         continue
     text = path.read_text(encoding="utf-8", errors="ignore").lower()
-    compatibility = RETIRED_COMPATIBILITY.get(relative)
-    if compatibility:
-        if text.count(compatibility) != 1:
-            fail(f"retired compatibility allowlist changed in {relative}")
-        text = text.replace(compatibility, "")
     if any(re.search(rf"(?<![a-z0-9]){term}(?![a-z0-9])", text) for term in RETIRED):
         fail(f"retired integration reference in {relative}")
     if ("@vercel/" in text or "vercel-storage.com" in text or "blob_read_write_token" in text) and relative not in VERCEL_ADAPTER_FILES:
