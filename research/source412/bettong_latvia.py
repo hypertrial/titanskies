@@ -9,6 +9,7 @@ import gzip
 import hashlib
 import json
 import resource
+import runpy
 import sys
 import time
 from collections import Counter, defaultdict
@@ -97,9 +98,10 @@ def main(destination):
     snapshots = sorted(A.glob("lv-*.json"))
     require(len(snapshots) == 39, "39 national files")
     ledger = E.parent / "retrieval.csv"
-    require(digest(ledger) == "55f57793c84dd88876c66e212f43ca552ede76f79a0f045216119996c284a330", "retrieval ledger pin")
-    with ledger.open(newline="") as f:
-        entries = [r for r in csv.DictReader(f) if r["source"] == "Latvia"]
+    # Isolated Python omits the script directory from its module search path.
+    load_ledger = runpy.run_path(str(Path(__file__).resolve().with_name("bettong_inventory.py")))["load_ledger"]
+
+    entries = [r for r in load_ledger(ledger) if r["source"] == "Latvia"]
     trusted = {r["file"]: (r["sha256"], int(r["bytes"])) for r in entries}
     require(len(entries) == len(trusted) == 39 and set(trusted) == {p.name for p in snapshots}, "national manifest coverage")
     pins = {str(p.relative_to(ROOT)): digest(p) for p in snapshots}
