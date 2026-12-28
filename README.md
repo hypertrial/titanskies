@@ -87,7 +87,7 @@ The default test suite runs fully offline (synthetic NetCDF fixtures are generat
 
 ## Make commands
 
-We follow [Hypertrial Make v0.1.0](https://github.com/hypertrial/standards/blob/v0.1.0/standards/make.md).
+We follow [Hypertrial Make v1.0.0](https://github.com/hypertrial/standards/blob/v1.0.0/standards/make.md) (Hypertrial Standards `v1.0.0`, commit `e44c167649320672768e64fca5f4fce2982dd09a51a18539b6240d161cfdcd06`). Its extension rules and the other v1 standards are not yet assessed here.
 Run `make help` for this project's commands and prerequisites.
 
 | Command | Runs here |

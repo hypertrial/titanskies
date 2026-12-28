@@ -30,6 +30,6 @@ Apply these rules to publication headings and chart labels in kept research outp
 
 ## Make commands
 
-Follow [Hypertrial Make v0.1.0](https://github.com/hypertrial/standards/blob/v0.1.0/standards/make.md).
+Follow [Hypertrial Make v1.0.0](https://github.com/hypertrial/standards/blob/v1.0.0/standards/make.md).
 Read the local command mapping in README before running checks. Report required
 checks that failed, could not run or gave inconclusive results.
