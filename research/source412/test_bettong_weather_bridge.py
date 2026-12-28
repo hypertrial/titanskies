@@ -101,7 +101,7 @@ def fixture(tmp_path, monkeypatch):
             pass
 
         def iter_batches(self, **kwargs):
-            yield SimpleNamespace(to_pylist=lambda: copy.deepcopy(rows))
+            yield arrow_batch(copy.deepcopy(rows))
 
     monkeypatch.setattr(pq, "ParquetFile", Parquet)
     return receipt, parquet, weather, rows
@@ -154,3 +154,94 @@ def test_small_real_parquet_across_row_groups_and_interleaved_days(tmp_path):
         result = bridge._compare(pq.ParquetFile(path), sources, 3)
     assert [(item["day"], item["rows"]) for item in result] == [("20260330", 2), ("20260331", 1)]
     assert [item["weather_sha256"] for item in result] == [hashlib.sha256(files[day]).hexdigest() for day in sorted(files)]
+
+
+def arrow_batch(rows):
+    pa = pytest.importorskip("pyarrow")
+    schema = pa.schema(
+        [(name, pa.string()) for name in ("filename", "sid", "stamp", "org", "bu", "seq")]
+        + [("pairs", pa.list_(pa.int32()))]
+        + [(name, pa.int32()) for name in ("t", "w", "p", "d")]
+    )
+    return pa.RecordBatch.from_pylist(rows, schema=schema)
+
+
+def scalar_runs(rows):
+    result = []
+    for item in rows:
+        name = item["filename"]
+        data = bridge.row_bytes(item)
+        if result and result[-1][0] == name:
+            old = result.pop()
+            result.append((name, old[1] + data, old[2] + 1))
+        else:
+            result.append((name, data, 1))
+    return result
+
+
+def test_render_batch_matches_scalar_for_slices_and_interleaved_filenames():
+    a = {**row(), "pairs": [], "t": -2147483648, "w": 2147483647, "d": -1}
+    b = {**row(), "filename": "weather/20260331.psv", "pairs": [-2147483648, 0, 2147483647]}
+    items = [row(), a, b, row(), b, b, a]
+    batch = arrow_batch(items)
+    assert list(bridge._render_batch(batch)) == scalar_runs(items)
+    assert list(bridge._render_batch(batch.slice(1, 5))) == scalar_runs(items[1:6])
+    assert list(bridge._render_batch(batch.slice(2, 0))) == []
+
+
+def test_render_batch_large_cursor_boundary_matches_scalar():
+    items = [{**row(), "seq": str(i), "pairs": [] if i % 2 else [-1, i]} for i in range(4097)]
+    batch = arrow_batch(items)
+    assert list(bridge._render_batch(batch.slice(0, 4096))) == scalar_runs(items[:4096])
+    assert list(bridge._render_batch(batch.slice(4096, 1))) == scalar_runs(items[4096:])
+    with pytest.raises(ValueError):
+        list(bridge._render_batch(batch))
+
+
+@pytest.mark.parametrize("length", [0, 1024])
+def test_render_batch_pair_length_valid_boundaries(length):
+    items = [{**row(), "pairs": list(range(length))}]
+    assert list(bridge._render_batch(arrow_batch(items))) == scalar_runs(items)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("sid", None),
+        ("sid", ""),
+        ("sid", "a b"),
+        ("org", "a|b"),
+        ("stamp", "é"),
+        ("seq", "a\n"),
+        ("pairs", None),
+        ("pairs", [1, None]),
+        ("pairs", [0] * 1025),
+        ("t", None),
+        ("w", None),
+    ],
+)
+def test_render_batch_rejects_malformed_and_null_values(field, value):
+    item = row()
+    item[field] = value
+    with pytest.raises(ValueError):
+        list(bridge._render_batch(arrow_batch([item])))
+
+
+def test_render_batch_nonstandard_arrow_type_uses_scalar_fallback():
+    pa = pytest.importorskip("pyarrow")
+    batch = arrow_batch([row()])
+    columns = list(batch.columns)
+    columns[bridge.COLUMNS.index("t")] = pa.array([27315], type=pa.int64())
+    bad = pa.RecordBatch.from_arrays(columns, names=bridge.COLUMNS)
+    assert list(bridge._render_batch(bad)) == scalar_runs([row()])
+
+
+def test_render_batch_rejects_null_filename_oversized_lines_and_wrong_schema():
+    pa = pytest.importorskip("pyarrow")
+    for item in ({**row(), "filename": None}, {**row(), "sid": "a" * 4097}, {**row(), "pairs": [2147483647] * 1024}):
+        with pytest.raises(ValueError):
+            list(bridge._render_batch(arrow_batch([item])))
+    batch = arrow_batch([row()])
+    bad = pa.RecordBatch.from_arrays(batch.columns, names=["wrong", *bridge.COLUMNS[1:]])
+    with pytest.raises(ValueError):
+        list(bridge._render_batch(bad))

@@ -172,7 +172,11 @@ def test_replay_dual_mode_requires_pinned_table_for_each_day(tmp_path, monkeypat
 
         def submit(self, function, *args, **kwargs):
             result = function(*args, **kwargs)
-            return SimpleNamespace(result=lambda **kw: result, cancel=lambda: None)
+            from concurrent.futures import Future
+
+            job = Future()
+            job.set_result(result)
+            return job
 
     monkeypatch.setattr(archive, "ProcessPoolExecutor", Pool)
     args = (tmp_path / "inventory", tmp_path / "reference", locations, tmp_path, tmp_path, tmp_path, tmp_path, 1, True)
@@ -207,3 +211,63 @@ def test_dual_mode_rejects_unpinned_table_before_decoder(tmp_path, monkeypatch):
     args = (tmp_path, tmp_path, tmp_path, tmp_path, tmp_path, tmp_path, tmp_path, 1, True)
     with pytest.raises(ValueError):
         archive.replay(*args, second_table=table, deadline=time.monotonic() + 10)
+
+
+def test_ordered_days_bounded_completion_and_canonical_reduction():
+    import time
+    from concurrent.futures import Future
+
+    submitted = []
+    accepted = []
+
+    def submit(i):
+        assert len(submitted) - len(accepted) < 4
+        job = Future()
+        submitted.append(job)
+        if i:
+            job.set_result(i)
+        if i == 3:
+            submitted[0].set_result(0)
+        return job
+
+    archive._ordered_days(12, 2, submit, lambda i, v: accepted.append((i, v)), time.monotonic() + 2)
+    assert accepted == [(i, i) for i in range(12)]
+
+
+def test_later_failure_cancels_stalled_first_day():
+    import time
+    from concurrent.futures import Future
+
+    first, second = Future(), Future()
+    second.set_exception(ValueError("failed later day"))
+    with pytest.raises(ValueError, match="failed later day"):
+        archive._ordered_days(5, 2, lambda i: (first, second)[i], lambda *_: pytest.fail("accepted"), time.monotonic() + 2)
+    assert first.cancelled()
+
+
+def test_cancel_before_dispatch_issues_no_worker():
+    import time
+    from concurrent.futures import CancelledError
+    from threading import Event
+
+    stop = Event()
+    stop.set()
+    with pytest.raises(CancelledError):
+        archive._ordered_days(1, 1, lambda i: pytest.fail("issued"), lambda *_: pytest.fail("accepted"), time.monotonic() + 2, cancel=stop)
+
+
+def test_cancel_pending_day_prevents_reduction():
+    import time
+    from concurrent.futures import CancelledError, Future
+    from threading import Event
+
+    stop = Event()
+    job = Future()
+
+    def submit(i):
+        stop.set()
+        return job
+
+    with pytest.raises(CancelledError):
+        archive._ordered_days(2, 1, submit, lambda *_: pytest.fail("accepted"), time.monotonic() + 2, cancel=stop)
+    assert job.cancelled()

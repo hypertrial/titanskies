@@ -213,3 +213,62 @@ def test_second_reader_pin_snapshot(tmp_path, monkeypatch):
     assets["source"].clear()
     assert result["assets"]["reader"]["sha256"] == "a" * 64
     assert result["assets"]["source"]["bytes"] == 7
+
+
+def test_cancelled_before_pin_and_public_entrypoints(tmp_path):
+    import threading
+    from concurrent.futures import CancelledError
+
+    cancel = threading.Event()
+    cancel.set()
+    path = tmp_path / "input"
+    path.write_bytes(b"abc")
+    with path.open("rb") as stream, pytest.raises(CancelledError):
+        replay._pin(stream, path, sha(b"abc"), 3, time.monotonic() + 10, cancel=cancel)
+    with pytest.raises(CancelledError):
+        replay.replay(path, path, path, deadline=time.monotonic() + 10, cancel=cancel)
+    with pytest.raises(CancelledError):
+        replay.second_census(path, path, path, assets={}, deadline=time.monotonic() + 10, cancel=cancel)
+
+
+def test_event_cancellation_interrupts_blocked_pipe_and_reaps(pipeline, tmp_path, monkeypatch):
+    import threading
+    from concurrent.futures import CancelledError
+
+    _, reader, archive = pipeline
+    marker = tmp_path / "ready"
+    script(reader, f"import os,time; open({str(marker)!r},'w').write(str(os.getpid())); time.sleep(20)\n")
+    children = []
+    launch = replay.subprocess.Popen
+
+    def record(*args, **kwargs):
+        child = launch(*args, **kwargs)
+        children.append(child)
+        return child
+
+    monkeypatch.setattr(replay.subprocess, "Popen", record)
+    event = threading.Event()
+    errors = []
+
+    def run():
+        try:
+            with archive.open("rb") as stream:
+                replay._pipeline(stream.fileno(), reader, b"member\t1\n", time.monotonic() + 10, cancel=event)
+        except BaseException as exc:
+            errors.append(exc)
+
+    thread = threading.Thread(target=run)
+    thread.start()
+    try:
+        until = time.monotonic() + 5
+        while not marker.exists() and time.monotonic() < until:
+            time.sleep(0.01)
+        assert marker.exists()
+        event.set()
+        thread.join(timeout=2)
+        assert not thread.is_alive()
+        assert len(errors) == 1 and isinstance(errors[0], CancelledError)
+        assert len(children) == 2 and all(child.poll() is not None for child in children)
+    finally:
+        event.set()
+        thread.join(timeout=5)

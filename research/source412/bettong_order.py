@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import pyarrow.parquet as pq
-from bettong.correspondence import compare_positions
+from bettong.correspondence import PreparedPositions, compare_prepared_positions, prepare_positions
 
 MANIFEST = "38fe1621117503f84bfdb7ac212eaf492848ed66a9af33933f64857d6c432f12"
 TARGETS = "94b75db57c140d3b2146f9a48848dd0c993f26cc627b63c14d303bbff706ee49"
@@ -79,14 +79,16 @@ def group_day(path, reports, wanted):
 
 def evaluate(group, slot, subject, values):
     query = ("target", subject, tuple(map(str, values)), values)
-    frame = (query[:2],) + tuple(a[:2] for a, b in group)
-    positions = compare_positions(frame, [query] + [a for a, b in group], [query] + [b for a, b in group], fields=3)
-    if positions[slot - 1].subject != subject:
+    if not isinstance(group, PreparedPositions):
+        group = prepare_positions((a for a, b in group), (b for a, b in group))
+    if type(slot) is not int or not 1 <= slot <= len(group.rows) or group.rows[slot - 1][1] != subject:
         raise ValueError("Wrong named position")
     k = (slot + 1) // 2
     eligible = slot > 1 and slot % 2 == 1
-    hits = tuple(int(eligible and positions[j - 1].hit) for j in (k, k - 1, k + 1, slot - 1))
-    return slot, len(group), *hits
+    slots = (k, k - 1, k + 1, slot - 1) if eligible else ()
+    positions = compare_prepared_positions(group, query, fields=3, slots=slots)
+    hits = tuple(int(position.hit) for position in positions) if eligible else (0, 0, 0, 0)
+    return slot, len(group.rows), *hits
 
 
 def run(folder, cohort):
@@ -112,11 +114,14 @@ def run(folder, cohort):
         check(path, digest)
         groups, targets = group_day(path, reports, wanted)
         check(path, digest)
+        prepared = {}
         for (sid, stamp), (group, slot) in targets.items():
+            if group not in prepared:
+                prepared[group] = prepare_positions((a for a, b in groups[group]), (b for a, b in groups[group]))
             for f, r, area, t, w, p in wanted[stamp][sid]:
                 if (f, r) in results:
                     raise ValueError("Multiple named reports across archives")
-                results[f, r] = (area, *evaluate(groups[group], slot, sid, (t, w, p)))
+                results[f, r] = (area, *evaluate(prepared[group], slot, sid, (t, w, p)))
     if next(reports, None) is not None or len(results) != 708786:
         raise ValueError(("Incomplete coverage", len(results)))
     check(manifest, MANIFEST)

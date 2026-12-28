@@ -6,11 +6,15 @@ weather inputs. Source decoding and the production verifier are separate checks.
 
 import argparse
 import collections
+import gzip
 import hashlib
 import json
 import os
 import stat
 import tempfile
+import threading
+import time
+import zlib
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -52,11 +56,13 @@ def _descriptor(file):
     return path
 
 
-def classify(db):
+def classify(db, rewind=None):
     categories = collections.Counter()
     dist = collections.Counter()
     months = []
     # Count by physical source row before any filtering or time partitioning.
+    if rewind is not None:
+        rewind()
     grain = db.execute("""with fields as (
  select file_no::int f,row_no::int r,station,utc,variable,
  file_no=f::varchar and row_no=r::varchar canonical,
@@ -69,6 +75,8 @@ def classify(db):
  select n,mask,count(*),countif(f is null or f<=0 or r is null or r<2 or low=0 or n<>bit_count(mask)
  or not ok or stations<>n or times<>n or stamps<>1) from grouped group by n,mask order by n,mask""").fetchall()
     require(grain and not any(errors for _, _, _, errors in grain))
+    if rewind is not None:
+        rewind()
     totals = db.execute("""select count(*),countif(utc[:7] not between '2026-03' and '2026-12'
  or native_id is null or (value_raw is not null and not regexp_full_match(value_raw,'-?[0-9]+([.][0-9]{1,3})?'))) from raw""").fetchone()
     require(totals == (sum(n * k for n, _, k, _ in grain), 0))
@@ -82,6 +90,8 @@ def classify(db):
             f"""create or replace temp table named as select sid,stamp,count(*) copies,min(t) t,min(w) w,min(p) p,min(d) d
       from weather where stamp[:6]='2026{m:02}' group by sid,stamp"""
         )
+        if rewind is not None:
+            rewind()
         db.execute(f"""create or replace temp table census as with f as (
     select file_no||':'||row_no identity_key,utc,station,variable,mc is null and qc is null clean,
     (cast(value_raw as decimal(14,3))*1000)::bigint n,
@@ -184,7 +194,56 @@ def classify(db):
     )
 
 
+def verify_gzip(stream, *, size, sha256, logical_size, logical_sha256, deadline):
+    """Authenticate one complete gzip member with bounded decompression."""
+    require(type(size) is int and size > 0 and type(logical_size) is int and logical_size > 0)
+    require(type(deadline) in (float, int) and time.monotonic() < deadline)
+    info = os.fstat(stream.fileno())
+    require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size == size)
+    stream.seek(0)
+    physical, logical = hashlib.sha256(), hashlib.sha256()
+    decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    consumed = output = 0
+    try:
+        while consumed < size:
+            require(time.monotonic() < deadline and not decoder.eof)
+            chunk = stream.read(min(1024 * 1024, size - consumed))
+            require(bool(chunk))
+            consumed += len(chunk)
+            physical.update(chunk)
+            while chunk:
+                require(time.monotonic() < deadline)
+                decoded = decoder.decompress(chunk, min(1024 * 1024, logical_size - output + 1))
+                output += len(decoded)
+                require(output <= logical_size and not decoder.unused_data)
+                logical.update(decoded)
+                chunk = decoder.unconsumed_tail
+                require(not (decoder.eof and chunk))
+        require(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail and not stream.read(1))
+    except zlib.error as exc:
+        raise ValueError("invalid gzip census") from exc
+    require(output == logical_size and logical.hexdigest() == logical_sha256 and physical.hexdigest() == sha256)
+    now = os.fstat(stream.fileno())
+    require(
+        os.path.samestat(info, now)
+        and (info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_nlink)
+        == (now.st_size, now.st_mtime_ns, now.st_ctime_ns, now.st_nlink)
+    )
+    require(time.monotonic() < deadline)
+    stream.seek(0)
+
+
 def audit(census: Path, weather: Path, targets: Path, scratch: Path):
+    return _audit(census, weather, targets, scratch)
+
+
+def audit_gzip(census: Path, weather: Path, targets: Path, scratch: Path, *, size, sha256, deadline):
+    result = _audit(census, weather, targets, scratch, gzip_binding=(size, sha256, deadline))
+    require(time.monotonic() < deadline)
+    return result
+
+
+def _audit(census: Path, weather: Path, targets: Path, scratch: Path, *, gzip_binding=None):
     with ExitStack() as stack:
         inputs = dict(census=census, weather=weather, targets=targets)
         handles = {}
@@ -197,8 +256,12 @@ def audit(census: Path, weather: Path, targets: Path, scratch: Path):
 
         def verify():
             for name, (f, info) in handles.items():
-                f.seek(0)
-                require(hashlib.file_digest(f, "sha256").hexdigest() == PINS[name])
+                if name == "census" and gzip_binding is not None:
+                    size, sha256, deadline = gzip_binding
+                    verify_gzip(f, size=size, sha256=sha256, logical_size=4013602323, logical_sha256=PINS[name], deadline=deadline)
+                else:
+                    f.seek(0)
+                    require(hashlib.file_digest(f, "sha256").hexdigest() == PINS[name])
                 now = inputs[name].lstat()
                 require(os.path.samestat(info, now) and info.st_ctime_ns == now.st_ctime_ns and info.st_mtime_ns == now.st_mtime_ns)
 
@@ -208,7 +271,7 @@ def audit(census: Path, weather: Path, targets: Path, scratch: Path):
             duckdb.connect(
                 config={
                     "threads": 1,
-                    "memory_limit": "2100MB",
+                    "memory_limit": "6000MB" if gzip_binding is not None else "2100MB",
                     "temp_directory": tmp,
                     "max_temp_directory_size": "1700MB",
                     "autoinstall_known_extensions": False,
@@ -216,9 +279,34 @@ def audit(census: Path, weather: Path, targets: Path, scratch: Path):
                 }
             )
         )
-        db.read_csv(
-            _descriptor(handles["census"][0]), delimiter="|", quotechar="", header=True, all_varchar=True, parallel=False
-        ).create_view("raw")
+        timer = None
+        if gzip_binding is not None:
+            remaining = gzip_binding[2] - time.monotonic()
+            require(remaining > 0)
+            timer = threading.Timer(remaining, db.interrupt)
+            timer.daemon = True
+            timer.start()
+            stack.callback(timer.cancel)
+        if gzip_binding is not None:
+            census_file = handles["census"][0]
+            with gzip.GzipFile(fileobj=census_file, mode="rb") as decoded:
+                require(decoded.readline(256) == b"file_no|row_no|station|utc|variable|value_raw|mc|qc|report|native_id\n")
+            census_file.seek(0)
+            descriptor = _descriptor(census_file)
+            columns = (
+                "{"
+                + ",".join(
+                    f"'{name}':'VARCHAR'"
+                    for name in ("file_no", "row_no", "station", "utc", "variable", "value_raw", "mc", "qc", "report", "native_id")
+                )
+                + "}"
+            )
+            db.execute(f"""create temp view raw as select * from read_csv('{descriptor}',
+                delim='|', quote='', header=true, columns={columns}, auto_detect=false, parallel=false, compression='gzip')""")
+        else:
+            db.read_csv(
+                _descriptor(handles["census"][0]), delimiter="|", quotechar="", header=True, all_varchar=True, parallel=False
+            ).create_view("raw")
         db.read_csv(
             _descriptor(handles["targets"][0]),
             delimiter="\t",
@@ -227,7 +315,9 @@ def audit(census: Path, weather: Path, targets: Path, scratch: Path):
             columns={"minute_no": "BIGINT", "identity_key": "VARCHAR", "sid": "VARCHAR", "t": "INTEGER", "w": "INTEGER", "p": "INTEGER"},
         ).create_view("expected")
         db.read_parquet(_descriptor(handles["weather"][0])).create_view("weather")
-        report = classify(db)
+        report = classify(db, rewind=(lambda: handles["census"][0].seek(0)) if gzip_binding is not None else None)
+        if gzip_binding is not None:
+            require(time.monotonic() < gzip_binding[2])
         require(report["triples_sha256"] == "0dac9ea265e3ef9d77d041a6b461a462caafe5450b9436ebf579f0710fc2faa1")
         require(
             (report["fields"], report["weather"], report["coverage"]["raw_total"], report["coverage"]["retained"])

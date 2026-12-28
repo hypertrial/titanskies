@@ -57,20 +57,65 @@ def row_bytes(row):
     return (" ".join(parts) + "|" + "|".join(str(v) for v in nums) + "\n").encode("ascii")
 
 
+def _render_batch(batch):
+    """Yield bounded consecutive filename runs in physical row order."""
+    import pyarrow as pa
+    import pyarrow.compute as pc
+
+    need(batch.num_rows <= 4096 and batch.schema.names == COLUMNS, "invalid batch")
+    expected = [pa.string()] * 6 + [pa.list_(pa.int32())] + [pa.int32()] * 4
+    fast = all(field.type == typ for field, typ in zip(batch.schema, expected, strict=True))
+    if fast:
+        columns = {name: batch.column(i) for i, name in enumerate(COLUMNS)}
+        need(all(col.null_count == 0 for col in columns.values()), "null column")
+        pairs = columns["pairs"]
+        need(pc.list_flatten(pairs).null_count == 0, "null pair")
+        lengths = pc.list_value_length(pairs)
+        need(batch.num_rows == 0 or pc.all(pc.less_equal(lengths, 1024)).as_py(), "oversized pairs")
+        for name in ("filename", "sid", "stamp", "org", "bu", "seq"):
+            col = columns[name]
+            need(batch.num_rows == 0 or pc.all(pc.less_equal(pc.binary_length(col), 4096)).as_py(), "oversized text")
+            if name != "filename":
+                need(batch.num_rows == 0 or pc.all(pc.match_substring_regex(col, r"^[\x21-\x7b\x7d-\x7e]+$")).as_py(), "invalid text")
+        prefix = pc.binary_join_element_wise(*(columns[n] for n in ("sid", "stamp", "org", "bu", "seq")), " ")
+        encoded_pairs = pc.binary_join(pc.cast(pairs, pa.list_(pa.string())), " ")
+        prefix = pc.if_else(pc.equal(lengths, 0), prefix, pc.binary_join_element_wise(prefix, encoded_pairs, " "))
+        numbers = [pc.cast(columns[n], pa.string()) for n in ("t", "w", "p", "d")]
+        line = pc.binary_join_element_wise(prefix, *numbers, "|")
+        line = pc.binary_join_element_wise(line, pa.scalar("\n"), "")
+        need(batch.num_rows == 0 or pc.all(pc.less_equal(pc.binary_length(line), 4096)).as_py(), "oversized line")
+        names = columns["filename"].to_pylist()
+        lines = line.to_pylist()
+        lines = [value.encode("ascii") for value in lines]
+    else:
+        rows = batch.to_pylist()
+        names = [row["filename"] for row in rows]
+        lines = [row_bytes(row) for row in rows]
+        need(all(len(line) <= 4096 for line in lines), "oversized line")
+    start = 0
+    while start < len(names):
+        name = names[start]
+        need(type(name) is str, "invalid filename")
+        end = start + 1
+        while end < len(names) and names[end] == name:
+            end += 1
+        yield name, b"".join(lines[start:end]), end - start
+        start = end
+
+
 def _compare(parquet_file, sources, expected_rows):
     data = parquet_file
     need(data.schema_arrow.names == COLUMNS and data.metadata.num_rows == expected_rows, "unexpected parquet shape")
     total = 0
     for batch in data.iter_batches(batch_size=4096, use_threads=False):
-        for row in batch.to_pylist():
-            name = row["filename"]
-            need(type(name) is str and name in sources, "unknown filename")
+        for name, rendered, row_count in _render_batch(batch):
+            need(name in sources, "unknown filename")
             path, f, ident, entry, h, count = sources[name]
-            line = f.readline(4097)
-            need(len(line) <= 4096 and line == row_bytes(row), "row mismatch")
-            h.update(line)
-            sources[name] = (path, f, ident, entry, h, count + 1)
-            total += 1
+            observed = f.read(len(rendered))
+            need(observed == rendered, "row mismatch")
+            h.update(observed)
+            sources[name] = (path, f, ident, entry, h, count + row_count)
+            total += row_count
     results = []
     for name in sorted(sources):
         path, f, ident, entry, h, count = sources[name]

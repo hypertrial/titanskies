@@ -261,3 +261,40 @@ Check `second_table_sha256` on the overall receipt and every day. Both reads use
 Python's tar implementation. A passing comparison establishes neither independent
 acquisition nor full production attestation. Without this option only the first
 decoder runs.
+
+### Binding both readers to Table 1
+
+Use `dual=DualReaders(reader, assets, table)` in every call to
+`bettong_table1.investigate` for the operator, independent verifier and local
+replay. Pin both station programs, the feeder, the table, both weather decoders,
+the interpreter and dependencies outside the working directory. Supply the
+same externally approved manifest digest to all three roles. Recompute that
+digest for a new investigation before decisions. The new
+`source412.raw-comparison/2` binds the historical comparison, the second
+station census and the dual weather receipt. It excludes only the varying
+weather worker count and elapsed time from the weather digest. A legacy
+version 1 receipt cannot authorize this mode.
+
+For reviewed replay also pass `review=Review(reviewer, review, digest, evidence)`
+with the authenticated review/2 bytes, independent review digest and evidence
+mapping. Keep the existing verifier ledger read-only. Check both the raw receipt
+and the returned `reviewed` projection receipt. Its `raw_recomputed` field
+describes the Bettong projection check alone. The adapter runs the raw checks
+separately. Keep the original receipts and use a new directory after any failure.
+The comparison still uses retrospective target selection and retained local
+inputs. It does not authorize promotion, disconnected replay or publication.
+
+For a supervised dual-reader diagnostic, `overlap=True` starts the two
+station passes in sequence alongside the weather pool. The default stays
+serial. Select `workers` from 1 through 6 after reserving the combined
+process and scratch budgets. Use the same absolute deadline for both branches.
+The supervisor must independently enforce hard termination and reap the
+station subprocess groups and nested weather workers. Cooperative cancellation
+alone cannot enforce those limits. Measure the combined `readers_wall` once.
+The individual branch durations overlap. Both branches must succeed before
+the remaining audits or search can start.
+
+An optional `Inputs.census_gzip` carries a trusted `CensusGzip(size, sha256)`
+for a compressed census. Pin the encoded file separately and provide it as
+`Inputs.census`. The uncompressed content must still match the historical
+digest and length. Reserve for DuckDB spill, memory and validation passes.

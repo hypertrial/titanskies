@@ -10,13 +10,30 @@ static char buf[LIMIT+1], *field[N], *headers[N];
 static unsigned long long bytes, start, files, row, total, counts[N];
 static int rem=-1, namecol=-1, station=-1, utc=-1, src[N], value[N], mc[N], qc[N], report[N], native[N], focus[N], groups;
 static char sid[12];
+static unsigned char input_block[65536];
+static size_t input_pos, input_len;
+static int lookahead = EOF;
 static void fail(const char *s) { fprintf(stderr,"station reader: %s\n",s); exit(1); }
+/* A pushed byte has not yet been counted by read_record.  fread may return
+ * a short block on EOF or error; the caller checks ferror when exhausted. */
+static int next_byte(void) {
+ if(lookahead != EOF) { int c=lookahead; lookahead=EOF; return c; }
+ if(input_pos == input_len) {
+  input_len=fread(input_block,1,sizeof input_block,stdin); input_pos=0;
+  if(!input_len) return EOF;
+ }
+ return input_block[input_pos++];
+}
+static void put_back(int c) {
+ if(c==EOF || lookahead!=EOF) fail("input lookahead");
+ lookahead=c;
+}
 static int suffix(const char *s,const char *tail) { size_t a=strlen(s),b=strlen(tail); return a>=b && !strcmp(s+a-b,tail); }
 static int lookup(const char *s) { for(int i=0;i<N;i++) if(!strcmp(headers[i],s)) return i; fail("missing header"); return -1; }
 static int read_record(void) {
  size_t used=0; int c, col=0, quoted=0, closed=0, escaped=0, first=1;
  start=bytes;
- while ((c=getchar())!=EOF) {
+ while ((c=next_byte())!=EOF) {
   bytes++;
   if(c==0) fail("NUL");
   if(c=='\n' && quoted && col!=rem) fail("multiline non-REM field");
@@ -27,9 +44,9 @@ static int read_record(void) {
    if(c=='|' && used>=8 && !memcmp(buf+used-7,"STATION",7) && buf[used-8]=='\n') fail("header inside unfinished remark");
    if(escaped) escaped=0;
    else if(c=='\\' && col==rem) escaped=1;
-   else if(c=='"') { int d=getchar(); if(d=='"') { bytes++; if(used+2>LIMIT) fail("record too long"); buf[used++]='"'; buf[used++]='"'; continue; } if(d!=EOF) ungetc(d,stdin); quoted=0; closed=1; }
+   else if(c=='"') { int d=next_byte(); if(d=='"') { bytes++; if(used+2>LIMIT) fail("record too long"); buf[used++]='"'; buf[used++]='"'; continue; } if(d!=EOF) put_back(d); quoted=0; closed=1; }
   } else {
-   if(closed && c=='\r') { int d=getchar(); if(d!='\n') fail("invalid quoted field"); ungetc(d,stdin); }
+   if(closed && c=='\r') { int d=next_byte(); if(d!='\n') fail("invalid quoted field"); put_back(d); }
    if(closed && c!='|' && c!='\r') fail("invalid quoted field");
    if(c=='"') fail("unexpected quote");
    if(c=='|') {col++; first=1; closed=0;} else first=0;

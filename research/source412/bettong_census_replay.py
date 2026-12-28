@@ -14,6 +14,7 @@ import stat
 import subprocess
 import sys
 import time
+from concurrent.futures import CancelledError
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -35,13 +36,15 @@ def _need(condition, reason):
         raise ValueError(reason)
 
 
-def _remaining(deadline):
+def _remaining(deadline, cancel=None):
+    if cancel is not None and cancel.is_set():
+        raise CancelledError()
     if type(deadline) not in (int, float) or not math.isfinite(deadline) or (left := deadline - time.monotonic()) <= 0:
         raise TimeoutError("census deadline")
     return left
 
 
-def _expected(raw):
+def _expected(raw, cancel=None):
     """Derive exact member boundaries from the independently pinned archive traversal."""
     _need(hashlib.sha256(raw).hexdigest() == MEMBERS and raw.endswith(b"\n"), "member index digest")
     lines = raw.decode("ascii").splitlines()
@@ -50,6 +53,8 @@ def _expected(raw):
     seen = set()
     total = 0
     for ordinal, line in enumerate(lines[1:], 1):
+        if cancel is not None and cancel.is_set():
+            raise CancelledError()
         number, name, kind, length, header, ending = line.split("\t")
         match = re.fullmatch(r"\./GHCNh_([A-Za-z0-9_-]{11})_2026\.psv", name)
         _need(match and name not in seen and number == str(ordinal + 1), "station member identity")
@@ -61,7 +66,7 @@ def _expected(raw):
     return bytes(result)
 
 
-def _pipeline(fd, reader, expected, deadline, *, feeder=None):
+def _pipeline(fd, reader, expected, deadline, *, feeder=None, cancel=None):
     options = dict(env={"LC_ALL": "C", "PATH": "/usr/bin:/bin"}, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
     children = []
     digest = hashlib.sha256()
@@ -69,7 +74,7 @@ def _pipeline(fd, reader, expected, deadline, *, feeder=None):
     log = bytearray()
     with ExitStack() as stack:
         try:
-            _remaining(deadline)
+            _remaining(deadline, cancel)
             command = [str(TAR_PATH), "-xOzf", "-"] if feeder is None else [sys.executable, "-IBS", str(feeder)]
             tar = subprocess.Popen(command, stdin=fd, **options)
             children.append(tar)
@@ -84,7 +89,7 @@ def _pipeline(fd, reader, expected, deadline, *, feeder=None):
             for stream in (tar.stderr, process.stdout, process.stderr):
                 selector.register(stream, selectors.EVENT_READ)
             while selector.get_map():
-                for key, _ in selector.select(_remaining(deadline)):
+                for key, _ in selector.select(min(_remaining(deadline, cancel), 0.1) if cancel is not None else _remaining(deadline)):
                     chunk = os.read(key.fd, 1 << 20)
                     if not chunk:
                         selector.unregister(key.fileobj)
@@ -98,7 +103,15 @@ def _pipeline(fd, reader, expected, deadline, *, feeder=None):
                     else:
                         raise ValueError("archive decoder reported a diagnostic")
             for child in children:
-                _need(child.wait(timeout=_remaining(deadline)) == 0, "source decoder failed")
+                while True:
+                    timeout = _remaining(deadline, cancel)
+                    try:
+                        status = child.wait(timeout=min(timeout, 0.1) if cancel is not None else timeout)
+                        break
+                    except subprocess.TimeoutExpired:
+                        if cancel is None:
+                            raise
+                _need(status == 0, "source decoder failed")
         finally:
             for child in children:
                 if child.poll() is None:
@@ -113,14 +126,15 @@ def _pipeline(fd, reader, expected, deadline, *, feeder=None):
     _need(hashlib.sha256(log[len(expected) :]).hexdigest() == COUNTS, "source field counts")
 
 
-def _pin(stream, path, expected, size, deadline):
+def _pin(stream, path, expected, size, deadline, cancel=None):
+    _remaining(deadline, cancel)
     fd = stream.fileno()
     info = os.fstat(fd)
     _need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size == size, "file identity")
     digest = hashlib.sha256()
     offset = 0
     while offset < size:
-        _remaining(deadline)
+        _remaining(deadline, cancel)
         block = os.pread(fd, min(1 << 20, size - offset), offset)
         _need(block, "short input")
         digest.update(block)
@@ -129,12 +143,13 @@ def _pin(stream, path, expected, size, deadline):
     identity = (info.st_dev, info.st_ino, info.st_ctime_ns, info.st_mtime_ns, info.st_size)
     for check in (os.fstat(fd), path.lstat()):
         _need((check.st_dev, check.st_ino, check.st_ctime_ns, check.st_mtime_ns, check.st_size) == identity, "input changed")
+    _remaining(deadline, cancel)
     return identity
 
 
-def replay(archive, reader, index, *, deadline):
+def replay(archive, reader, index, *, deadline, cancel=None):
     """Match the December 18 census and all member positions without materializing another census."""
-    _remaining(deadline)
+    _remaining(deadline, cancel)
     reader = Path(reader)
     with ExitStack() as stack:
         inputs = []
@@ -143,7 +158,7 @@ def replay(archive, reader, index, *, deadline):
             path = Path(path)
             _need(path.resolve(strict=True) == path, "noncanonical census path")
             stream = stack.enter_context(open(path, "rb", opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK | os.O_NOFOLLOW)))
-            identity = _pin(stream, path, pin, size, deadline)
+            identity = _pin(stream, path, pin, size, deadline, **({"cancel": cancel} if cancel is not None else {}))
             inputs.append((stream, path, pin, size, identity))
             return stream
 
@@ -151,12 +166,13 @@ def replay(archive, reader, index, *, deadline):
         hold(Path(__file__).absolute().with_name("bettong_census.cpp"), SOURCE, 9858)
         hold(reader, READER, 57736)
         index_file = hold(index, MEMBERS, 1450373)
-        expected = _expected(index_file.read(1450374))
+        expected = _expected(index_file.read(1450374), **({"cancel": cancel} if cancel is not None else {}))
         source = hold(archive, ARCHIVE, 4889384528)
-        _pipeline(source.fileno(), reader, expected, deadline)
+        _pipeline(source.fileno(), reader, expected, deadline, **({"cancel": cancel} if cancel is not None else {}))
         for stream, path, pin, size, identity in reversed(inputs):
-            _need(_pin(stream, path, pin, size, deadline) == identity, "census input changed")
-        _remaining(deadline)
+            current = _pin(stream, path, pin, size, deadline, **({"cancel": cancel} if cancel is not None else {}))
+            _need(current == identity, "census input changed")
+        _remaining(deadline, cancel)
     return dict(
         schema="source412.raw-census/1",
         edition="2026-12-18",
@@ -185,12 +201,13 @@ def replay_portable(directory, ledger, trusted, reader, index, *, deadline):
     return {**receipt, "source_manifest": trusted}
 
 
-def second_census(archive, reader, index, *, assets, deadline):
+def second_census(archive, reader, index, *, assets, deadline, cancel=None):
     """Check a separately pinned station reader against the complete original byte commitments.
 
     The supervisor pins the interpreter, standard library and three assets before
     launch and excludes writers. This does not independently select study targets.
     """
+    _remaining(deadline, cancel)
     assets = {name: dict(record) for name, record in assets.items()}
     archive, reader, index = map(Path, (archive, reader, index))
     folder = Path(__file__).absolute().parent
@@ -203,7 +220,7 @@ def second_census(archive, reader, index, *, assets, deadline):
         def hold(path, pin, size):
             _need(path.is_absolute() and path.resolve(strict=True) == path, "noncanonical census path")
             stream = stack.enter_context(open(path, "rb", opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK | os.O_NOFOLLOW)))
-            identity = _pin(stream, path, pin, size, deadline)
+            identity = _pin(stream, path, pin, size, deadline, **({"cancel": cancel} if cancel is not None else {}))
             _need(all(old[-1][:2] != identity[:2] for old in held), "aliased census input")
             held.append((stream, path, pin, size, identity))
             return stream
@@ -214,12 +231,13 @@ def second_census(archive, reader, index, *, assets, deadline):
             _need(re.fullmatch("[a-f0-9]{64}", item["sha256"]), "reader pin")
             hold(path, item["sha256"], item["bytes"])
         _need(assets["reader"]["sha256"] != READER and assets["source"]["sha256"] != SOURCE, "reused first reader")
-        expected = _expected(hold(index, MEMBERS, 1450373).read(1450374))
+        expected = _expected(hold(index, MEMBERS, 1450373).read(1450374), **({"cancel": cancel} if cancel is not None else {}))
         raw = hold(archive, ARCHIVE, 4889384528)
-        _pipeline(raw.fileno(), reader, expected, deadline, feeder=feeder)
+        _pipeline(raw.fileno(), reader, expected, deadline, feeder=feeder, **({"cancel": cancel} if cancel is not None else {}))
         for stream, path, pin, size, identity in reversed(held):
-            _need(_pin(stream, path, pin, size, deadline) == identity, "second census input changed")
-        _remaining(deadline)
+            current = _pin(stream, path, pin, size, deadline, **({"cancel": cancel} if cancel is not None else {}))
+            _need(current == identity, "second census input changed")
+        _remaining(deadline, cancel)
     return dict(
         schema="source412.second-census/1",
         archive=ARCHIVE,

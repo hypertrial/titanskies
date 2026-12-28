@@ -77,3 +77,14 @@ def rows(raw, table, deadline):
             _time(deadline)
     _check(count > 0)
     _time(deadline)
+
+
+def compiled_rows(raw, table, deadline):
+    """Use a fresh dictionary program for each independently reread cycle."""
+    count = 0
+    for message, offset, record in adpsfc.compiled_messages(messages(raw, deadline), table, deadline):
+        _time(deadline)
+        count += 1
+        yield offset, line(record, message)
+    _check(count > 0)
+    _time(deadline)
