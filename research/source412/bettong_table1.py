@@ -1,17 +1,20 @@
-"""One December 18 raw decoding path joined to the retrospective Table 1 search.
+"""December 18 raw decoding joined to the retrospective Table 1 search.
 
 Run under a supervisor with immutable inputs, a pinned installation, a shared
 deadline, bounded private scratch and process-tree cleanup. This diagnostic
-does not establish two independent raw decoders or authorize publication.
+does not establish independent target selection or authorize publication.
 """
 
+import datetime
 import hashlib
 import json
 import math
 import os
 import time
+from concurrent.futures import CancelledError, ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
+from threading import Event
 
 import bettong_archive_replay as weather_reader
 import bettong_candidate_audit as candidate_audit
@@ -40,7 +43,7 @@ def compare_fresh(reference, census, archive, bridge, candidates, targets):
     data = {"archive": dict(archive), "bridge": bridge, "candidates": candidates, "targets": targets}
     old = json.loads(reference["archive"])
     workers, elapsed = archive["workers"], archive["elapsed"]
-    _need(type(workers) is int and 1 <= workers <= 4)
+    _need(type(workers) is int and 1 <= workers <= 6)
     _need(type(elapsed) in (float, int) and 0 < elapsed <= 3600 and math.isfinite(elapsed))
     for label, result in data.items():
         if label == "archive":
@@ -57,6 +60,65 @@ def compare_fresh(reference, census, archive, bridge, candidates, targets):
 
 
 @dataclass(frozen=True)
+class DualReaders:
+    reader: Path
+    assets: dict
+    table: Path
+
+
+@dataclass(frozen=True)
+class Review:
+    reviewer: object
+    review: bytes
+    digest: str
+    evidence: dict
+
+
+def compare_dual(reference, census, archive, bridge, candidates, targets, second, assets):
+    """Bind the additional reader results without changing the historical comparison."""
+    from bettong_adpsfc import TABLE_SHA
+
+    fields = ("archive", "members", "files", "rows", "member_log", "census", "census_bytes", "counts")
+    expected = {key: census[key] for key in fields}
+    expected.update(schema="source412.second-census/1", assets=assets)
+    _need(canonical_json_bytes(second) == canonical_json_bytes(expected))
+    _need(set(assets) == {"reader", "source", "feeder"})
+    _need(assets["reader"]["sha256"] != census["decoder"] and assets["source"]["sha256"] != census["source"])
+    primary = dict(archive)
+    _need(primary.get("complete") is True and len(primary["days"]) == 266)
+    _need(primary.pop("second_table_sha256", None) == TABLE_SHA)
+    _need(primary["scope"] == "two raw weather decoders and location comparison")
+    primary["scope"] = "raw weather decoding and location comparison"
+    primary["days"] = [dict(record) for record in archive["days"]]
+    for index, record in enumerate(primary["days"]):
+        day = (datetime.date(2026, 3, 30) + datetime.timedelta(days=index)).strftime("%Y%m%d")
+        _need(record["day"] == day and record.pop("second_table_sha256", None) == TABLE_SHA)
+        _need(set(record["cycles"]) == ({"00", "06", "12"} if day == "20260901" else {"00", "06", "12", "18"}))
+    historical_raw = compare_fresh(reference, census, primary, bridge, candidates, targets)
+    # The historical bytes already bind each day. Retain the dual receipt digest
+    # separately so the additional checks cannot be dropped during replay.
+    stable = {key: value for key, value in archive.items() if key not in ("elapsed", "workers")}
+    return canonical_json_bytes(
+        dict(
+            schema="source412.raw-comparison/2",
+            historical_sha256=_sha(historical_raw),
+            second_census=second,
+            dual_weather_sha256=_sha(canonical_json_bytes(stable)),
+            second_table_sha256=TABLE_SHA,
+            scope="two station and weather decoders with retrospective target selection",
+        )
+    )
+
+
+@dataclass(frozen=True)
+class CensusGzip:
+    """Physical pin supplied by the independently trusted portable manifest."""
+
+    size: int
+    sha256: str
+
+
+@dataclass(frozen=True)
 class Inputs:
     projections: Path
     raw_station_archive: Path
@@ -69,6 +131,7 @@ class Inputs:
     parquet: Path
     runtime: Path
     census: Path
+    census_gzip: CensusGzip | None = None
 
 
 def _check(deadline):
@@ -88,7 +151,63 @@ def _write(path, raw):
     sync_directory(path.parent)
 
 
-def investigate(inputs, receipts, output, *, operator, trusted, deadline, verification=None, replay=None):
+def _branches(stations, weather, deadline, *, audits=None):
+    """Run station subprocesses alongside the main thread's spawned weather pool.
+
+    The caller must supervise all descendant groups and enforce the hard deadline.
+    Cancellation stops further stages and lets in-flight work drain before return.
+    """
+    cancel = Event()
+
+    def task(function):
+        try:
+            return function(cancel)
+        except BaseException:
+            cancel.set()
+            raise
+
+    _check(deadline)
+    with ThreadPoolExecutor(max_workers=1 if audits is None else 2) as pool:
+        futures = []
+        try:
+            futures.append(pool.submit(task, stations))
+            if audits is not None:
+                futures.append(pool.submit(task, audits))
+            archive = weather(cancel)
+            results = [f.result(timeout=max(0, deadline - time.monotonic())) for f in futures]
+        except CancelledError:
+            cancel.set()
+            # A sibling may have cancelled while the failing worker was unwinding.
+            for f in futures:
+                try:
+                    f.result(timeout=max(0, deadline - time.monotonic()))
+                except CancelledError:
+                    continue
+            raise
+        finally:
+            cancel.set()
+    _check(deadline)
+    return results[0], archive, *results[1:]
+
+
+def investigate(
+    inputs,
+    receipts,
+    output,
+    *,
+    operator,
+    trusted,
+    deadline,
+    verification=None,
+    replay=None,
+    dual=None,
+    review=None,
+    overlap=False,
+    overlap_audits=False,
+    paper_receipt=None,
+    workers=4,
+    record_days=False,
+):
     """Launch fresh checks before either an operator search or a separate verifier recount.
 
     Supply externally trusted pins, isolated processes and a fresh private output
@@ -103,6 +222,24 @@ def investigate(inputs, receipts, output, *, operator, trusted, deadline, verifi
     from bettong.population_recount import recheck_bound, replay_bound
 
     _check(deadline)
+    _need(review is None or (isinstance(review, Review) and replay is not None))
+    _need(dual is None or isinstance(dual, DualReaders))
+    _need(type(overlap) is bool and (not overlap or dual is not None))
+    _need(type(workers) is int and 1 <= workers <= 6)
+    _need(type(record_days) is bool)
+    compressed = inputs.census_gzip
+    _need(type(overlap_audits) is bool and (not overlap_audits or (overlap and compressed is None)))
+    if compressed is not None:
+        _need(
+            isinstance(compressed, CensusGzip)
+            and type(compressed.size) is int
+            and 0 < compressed.size <= 5_000_000_000
+            and type(compressed.sha256) is str
+            and len(compressed.sha256) == 64
+            and all(c in "0123456789abcdef" for c in compressed.sha256)
+        )
+    if dual is not None:
+        assets = {k: dict(v) for k, v in dual.assets.items()}
     if replay is not None:
         _need(verification is not None)
         ledger, verifier_head = replay
@@ -114,6 +251,10 @@ def investigate(inputs, receipts, output, *, operator, trusted, deadline, verifi
     paths["projection"] = p / "full3-receipt.json"
     reference = _read(paths)
     report = historical.linked_report(reference)
+    if paper_receipt is not None:
+        _need("paper" not in paths)
+        paths["paper"] = paper_receipt
+        reference.update(_read({"paper": paper_receipt}))
     provenance = paths.pop("projection")
     outputs = json.loads(reference["projection"])["outputs"]
     spec = Search(
@@ -140,35 +281,103 @@ def investigate(inputs, receipts, output, *, operator, trusted, deadline, verifi
         stages[name] = time.monotonic() - start
         return result
 
-    census = stage("census", census_reader.replay, inputs.raw_station_archive, inputs.station_reader, inputs.members, deadline=deadline)
-    archive = stage(
-        "archives",
-        weather_reader.replay,
-        paths["inventory"],
-        paths["locations"],
-        inputs.locations,
-        inputs.daily_archives,
-        inputs.weather,
-        inputs.runtime,
-        scratch,
-        4,
-        False,
-        inputs.alternate_roots,
-        deadline=deadline,
-    )
-    bridge = stage("bridge", weather_bridge.audit, paths["archive"], inputs.parquet, inputs.weather)
-    candidate_report = stage(
-        "candidate_audit",
-        candidate_audit.audit,
-        paths["locations"],
-        report["archive_reference_sha256"],
-        inputs.weather,
-        *candidates,
-        report["candidate_sha256"],
-    )
-    target_report = stage("target_audit", target_audit.audit, inputs.census, inputs.parquet, targets[0], scratch)
+    def stations(cancel):
+        timing = {}
+
+        def read(name, fn, reader, **kwargs):
+            _check(deadline)
+            start = time.monotonic()
+            result = fn(
+                inputs.raw_station_archive,
+                reader,
+                inputs.members,
+                deadline=deadline,
+                **kwargs,
+                **({} if cancel is None else {"cancel": cancel}),
+            )
+            _check(deadline)
+            timing[name] = time.monotonic() - start
+            return result
+
+        census = read("census", census_reader.replay, inputs.station_reader)
+        second = None
+        if dual is not None:
+            second = read("second_census", census_reader.second_census, dual.reader, assets=assets)
+        return census, second, timing
+
+    def weather(cancel):
+        return stage(
+            "archives",
+            weather_reader.replay,
+            paths["inventory"],
+            paths["locations"],
+            inputs.locations,
+            inputs.daily_archives,
+            inputs.weather,
+            inputs.runtime,
+            scratch,
+            workers,
+            False,
+            inputs.alternate_roots,
+            **({"day_log": output / "weather-days.jsonl"} if record_days else {}),
+            **({} if dual is None else {"second_table": dual.table}),
+            **({} if cancel is None else {"cancel": cancel}),
+            deadline=deadline,
+        )
+
+    def audits(cancel):
+        # Compare pinned projections independently. No raw acceptance or ledger
+        # write is possible until all reader and audit results have joined.
+        def active():
+            if cancel is not None and cancel.is_set():
+                raise CancelledError
+            _check(deadline)
+
+        active()
+        bridge = stage("bridge", weather_bridge.audit, paths["archive"], inputs.parquet, inputs.weather)
+        active()
+        candidate_report = stage(
+            "candidate_audit",
+            candidate_audit.audit,
+            paths["locations"],
+            report["archive_reference_sha256"],
+            inputs.weather,
+            *candidates,
+            report["candidate_sha256"],
+        )
+        active()
+        if compressed is None:
+            target_report = stage("target_audit", target_audit.audit, inputs.census, inputs.parquet, targets[0], scratch)
+        else:
+            target_report = stage(
+                "target_audit",
+                target_audit.audit_gzip,
+                inputs.census,
+                inputs.parquet,
+                targets[0],
+                scratch,
+                size=compressed.size,
+                sha256=compressed.sha256,
+                deadline=deadline,
+            )
+        return bridge, candidate_report, target_report
+
+    if overlap_audits:
+        (census, second, timing), archive, checks = stage("readers_wall", _branches, stations, weather, deadline, audits=audits)
+    elif overlap:
+        (census, second, timing), archive = stage("readers_wall", _branches, stations, weather, deadline)
+    else:
+        census, second, timing = stations(None)
+        archive = weather(None)
+    stages.update(timing)
+    bridge, candidate_report, target_report = checks if overlap_audits else audits(None)
     audited = {name: reference[name] for name in ("archive", "bridge", "candidates", "targets", "census")}
-    raw = compare_fresh(audited, census, archive, bridge, candidate_report, target_report)
+    comparison = (audited, census, archive, bridge, candidate_report, target_report)
+    if dual is None:
+        raw = compare_fresh(*comparison)
+    else:
+        _need(canonical_json_bytes(assets) == canonical_json_bytes(dual.assets))
+        raw = compare_dual(*comparison, second, assets)
     _need(_read({**paths, "projection": provenance}) == reference and not any(scratch.iterdir()))
     paths["raw"] = output / "raw.json"
     _write(paths["raw"], raw)
@@ -184,6 +393,24 @@ def investigate(inputs, receipts, output, *, operator, trusted, deadline, verifi
         if replay is None:
             event = stage("recount", recheck_bound, *args, output / "verification.jsonl", **bindings)
             result = {"verification_head": event["hash"]}
+        elif review is not None:
+            from bettong.population_recount import replay_review_bound
+
+            reviewed = stage(
+                "reviewed_replay",
+                replay_review_bound,
+                *args,
+                ledger,
+                scratch=scratch,
+                verifier_head=verifier_head,
+                reviewer=review.reviewer,
+                review=review.review,
+                review_digest=review.digest,
+                review_evidence=review.evidence,
+                **bindings,
+            )
+            _need(reviewed["verifier_head"] == verifier_head and reviewed["review"] == review.digest and not any(scratch.iterdir()))
+            result = {"replayed_verification_head": verifier_head, "portable": False, "reviewed": reviewed}
         else:
             event = stage("local_replay", replay_bound, *args, ledger, scratch=scratch, verifier_head=verifier_head, **bindings)
             _need(event["hash"] == verifier_head and not any(scratch.iterdir()))

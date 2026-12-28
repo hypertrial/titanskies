@@ -157,15 +157,22 @@ def test_fresh_reread_exact_bytes_and_duplicate_or_truncated_archive(module, tmp
     archive = tmp_path / "archive.tar.gz"
     make_archive(archive, [(name, b"small packet")])
     record = {"members": [name]}
-    assert module._reread(archive, record, name, time.monotonic() + 5) == b"small packet"
+
+    def read_one(inventory):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=tmp_path) as directory, archive.open("rb") as stream:
+            return module._stage_archive(stream, inventory, {name: "00"}, Path(directory), time.monotonic() + 5)[name].read_bytes()
+
+    assert read_one(record) == b"small packet"
     make_archive(archive, [(name, b"first"), (name, b"second")])
     with pytest.raises(ValueError, match="frame"):
-        module._reread(archive, {"members": [name, name]}, name, time.monotonic() + 5)
+        read_one({"members": [name, name]})
     make_archive(archive, [(name, b"small packet")])
     raw = archive.read_bytes()
     archive.write_bytes(raw[: len(raw) // 2])
     with pytest.raises((ValueError, OSError, EOFError)):
-        module._reread(archive, record, name, time.monotonic() + 5)
+        read_one(record)
 
 
 def test_reread_difference_refused_before_second_bit_decoder(module, tmp_path, monkeypatch):
@@ -179,20 +186,23 @@ def test_reread_difference_refused_before_second_bit_decoder(module, tmp_path, m
     table.write_bytes(b"synthetic dictionary")
     table_pin = hashlib.sha256(table.read_bytes()).hexdigest()
     second = SimpleNamespace(
-        adpsfc=SimpleNamespace(TABLE_SHA=table_pin), rows=lambda *args: pytest.fail("bit decoder must not run for changed bytes")
+        adpsfc=SimpleNamespace(TABLE_SHA=table_pin), compiled_rows=lambda *args: pytest.fail("bit decoder must not run for changed bytes")
     )
     monkeypatch.setitem(sys.modules, "bettong_weather_second", second)
     monkeypatch.setattr(module, "_PINS", {})
     monkeypatch.setattr(module, "_run", lambda decoder, packet, output, deadline: output.write_bytes(b""))
-    original = module._reread
+    original = module._stage_archive
     calls = []
 
-    def reread(path, record, name, deadline):
-        raw = original(path, record, name, deadline)
-        calls.append(raw)
-        return raw + b"changed"
+    def reread(stream, record, mapping, directory, deadline):
+        staged = original(stream, record, mapping, directory, deadline)
+        if directory.name == "second":
+            raw = staged[names[0]].read_bytes()
+            calls.append(raw)
+            staged[names[0]].write_bytes(raw + b"changed")
+        return staged
 
-    monkeypatch.setattr(module, "_reread", reread)
+    monkeypatch.setattr(module, "_stage_archive", reread)
     record = {
         "file": day + ".tar.gz",
         "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
@@ -203,3 +213,32 @@ def test_reread_difference_refused_before_second_bit_decoder(module, tmp_path, m
     with pytest.raises(ValueError, match="independent cycle bytes"):
         module.decode_day(record, expected, archive, weather, tmp_path, tmp_path, time.monotonic() + 5, second_table=table)
     assert calls == [b"packet"]
+
+
+@pytest.mark.parametrize("damage", ["truncated_crc", "bad_crc", "appended", "second_member"])
+def test_streaming_archive_checks_physical_eof(module, tmp_path, damage):
+    import gzip
+
+    path = tmp_path / "test.gz"
+    make_archive(path, [("cycle", b"packet")])
+    data = path.read_bytes()
+    damaged = {
+        "truncated_crc": data[:-3],
+        "bad_crc": data[:-8] + bytes([data[-8] ^ 1]) + data[-7:],
+        "appended": data + b"x",
+        "second_member": data + gzip.compress(b""),
+    }
+    with pytest.raises(ValueError):
+        module._stage_archive(io.BytesIO(damaged[damage]), {"members": ["cycle"]}, {"cycle": "00"}, tmp_path, time.monotonic() + 3)
+
+
+def test_corrupt_first_end_block_with_valid_gzip_checksum(module, tmp_path):
+    import gzip
+
+    path = tmp_path / "test.gz"
+    make_archive(path, [("cycle", b"packet")])
+    data = bytearray(gzip.decompress(path.read_bytes()))
+    assert not any(data[1024:])
+    data[1024] = 1
+    with pytest.raises(ValueError, match="trailing tar data"):
+        module._stage_archive(io.BytesIO(gzip.compress(data)), {"members": ["cycle"]}, {"cycle": "00"}, tmp_path, time.monotonic() + 3)

@@ -9,6 +9,7 @@ import subprocess
 import tarfile
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
 import bettong_coordinates
@@ -148,20 +149,76 @@ def compare_cycle(day, cycle, raw, decoded, weather, state, deadline, *, indepen
     return {"valid": valid, "excluded": excluded, "messages": messages}
 
 
-def _reread(archive, record, name, deadline):
-    """Open the frozen archive afresh for the second decoder."""
-    _time(deadline)
-    with tarfile.open(archive, "r:gz") as source:
-        entries = source.getmembers()
-        names = [entry.name for entry in entries]
-        _require(sorted(names) == sorted(record["members"]) and len(names) == len(set(names)), "second archive frame")
-        member = source.getmember(name)
-        _require(member.isfile() and 0 < member.size < _CAP, "second member cap")
-        with source.extractfile(member) as stream:
-            raw = stream.read(member.size + 1)
-        _require(len(raw) == member.size, "second truncated cycle")
-    _time(deadline)
-    return raw
+class _ArchiveStream:
+    """One bounded gzip member, including its trailer. The caller must drain the tar padding."""
+
+    def __init__(self, handle, deadline):
+        self.handle = handle
+        self.deadline = deadline
+        self.decoder = zlib.decompressobj(31)
+        self.total = 0
+
+    def read(self, size):
+        _require(0 < size <= 1024 * 1024, "archive read bound")
+        while not self.decoder.eof:
+            _time(self.deadline)
+            data = self.decoder.unconsumed_tail or self.handle.read(256 * 1024)
+            _require(data, "truncated archive")
+            try:
+                block = self.decoder.decompress(data, size)
+            except zlib.error as exc:
+                raise ValueError("invalid archive") from exc
+            self.total += len(block)
+            _require(self.total <= 8 * _CAP and not self.decoder.unused_data, "invalid archive extent")
+            if block:
+                return block
+        _require(not self.handle.read(1), "trailing archive data")
+        return b""
+
+
+def _stage_archive(handle, record, names, directory, deadline):
+    """Independently traverse one archive once, staging only required cycles."""
+    seen = []
+    staged = {}
+    expanded = _ArchiveStream(handle, deadline)
+    staged_size = 0
+    with tarfile.open(fileobj=expanded, mode="r|", bufsize=256 * 1024) as source:
+        for _ in record["members"]:
+            _time(deadline)
+            member = source.next()
+            _require(member is not None, "missing archive member")
+            seen.append(member.name)
+            _require(len(seen) <= len(record["members"]), "extra archive member")
+            _require(member.isfile() and 0 < member.size < _CAP and not member.sparse, "member cap")
+            if member.name not in names:
+                continue
+            _require(member.name not in staged, "duplicate cycle in archive frame")
+            staged_size += member.size
+            _require(staged_size <= _CAP, "daily stage cap")
+            stream = source.extractfile(member)
+            _require(stream is not None, "missing cycle")
+            path = directory / names[member.name]
+            remaining = member.size
+            with path.open("xb") as output:
+                while remaining:
+                    _time(deadline)
+                    chunk = stream.read(min(1024 * 1024, remaining))
+                    _require(chunk, "truncated cycle")
+                    output.write(chunk)
+                    remaining -= len(chunk)
+            _require(not stream.read(1), "extra cycle bytes")
+            staged[member.name] = path
+        # Do not let tarfile consume a corrupt header as an apparent end marker.
+        source.fileobj.seek(source.offset)
+        padding = 0
+        while tail := source.fileobj.read(256 * 1024):
+            _time(deadline)
+            _require(not tail.strip(b"\0"), "trailing tar data")
+            padding += len(tail)
+        _require(expanded.decoder.eof and padding >= 1024 and padding % 512 == 0, "missing tar terminator")
+    _require(sorted(seen) == sorted(record["members"]) and len(seen) == len(set(seen)), "archive frame")
+    _require(set(staged) == set(names), "missing archive cycle")
+    return staged
 
 
 def decode_day(
@@ -195,31 +252,37 @@ def decode_day(
     counts = {}
     with tempfile.TemporaryDirectory(prefix="archive-day-", dir=scratch) as temporary:
         tmp = Path(temporary)
-        with tarfile.open(archive, "r:gz") as source, weather.open("rb") as text:
-            members = source.getmembers()
-            _require(sorted(m.name for m in members) == sorted(record["members"]), "archive members")
-            _require(len({m.name for m in members}) == len(members), "duplicate archive members")
-            for cycle in cycles:
+        names = {f"gdas.adpsfc.t{cycle}z.{day}.bufr": cycle for cycle in cycles}
+        first_dir = tmp / "first"
+        first_dir.mkdir()
+        with archive.open("rb") as first, archive.open("rb") as second_handle, weather.open("rb") as text:
+            _require(_identity(os.fstat(first.fileno())) == archive_stat, "first archive replaced")
+            _require(_identity(os.fstat(second_handle.fileno())) == archive_stat, "second archive replaced")
+            primary = _stage_archive(first, record, names, first_dir, deadline)
+            secondary = None
+            if second_table is not None:
+                second_dir = tmp / "second"
+                second_dir.mkdir()
+                secondary = _stage_archive(second_handle, record, names, second_dir, deadline)
+            for name, cycle in names.items():
                 _time(deadline)
-                member = source.getmember(f"gdas.adpsfc.t{cycle}z.{day}.bufr")
-                _require(member.isfile() and 0 <= member.size < _CAP, "member cap")
-                stream = source.extractfile(member)
-                _require(stream is not None, "missing cycle")
-                raw = stream.read(member.size + 1)
-                _require(len(raw) == member.size, "truncated cycle")
-                packet, output = tmp / "cycle.bufr", tmp / "decoder.out"
-                packet.write_bytes(raw)
+                packet, output = primary[name], tmp / "decoder.out"
+                raw = packet.read_bytes()
                 _run(runtime / "decoder", packet, output, deadline)
                 with output.open("rb") as decoded:
                     other = None
-                    if second_table is not None:
-                        separate = _reread(archive, record, member.name, deadline)
+                    if secondary is not None:
+                        separate = secondary[name].read_bytes()
                         _require(separate == raw, "independent cycle bytes")
-                        other = second.rows(separate, table, deadline)
+                        other = second.compiled_rows(separate, table, deadline)
                     counts[cycle] = compare_cycle(day, cycle, raw, decoded, text, state, deadline, independent=other)
                 packet.unlink()
                 output.unlink()
+                if secondary is not None:
+                    secondary[name].unlink()
             _require(text.read(1) == b"", "trailing weather")
+            _require(_identity(os.fstat(first.fileno())) == archive_stat, "first archive changed")
+            _require(_identity(os.fstat(second_handle.fileno())) == archive_stat, "second archive changed")
     result = {
         "day": day,
         "cycles": counts,

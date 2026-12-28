@@ -12,8 +12,8 @@ import json
 import multiprocessing
 import os
 import time
-from collections import deque
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, CancelledError, ProcessPoolExecutor, wait
+from contextlib import nullcontext
 from pathlib import Path
 
 REFERENCE = "cbd55ec11beff4f077313c237d7ea966fb05d5f88fcfb19806b451097467105c"
@@ -92,6 +92,44 @@ def _portable_archives(records, mapping):
     return paths
 
 
+def _ordered_days(count, workers, submit, accept, deadline, *, cancel=None):
+    """Bound running and buffered days together. The external supervisor owns hard cancellation."""
+    pending = {}
+    ready = {}
+    issued = reduced = 0
+    try:
+        while reduced < count:
+            if cancel is not None and cancel.is_set():
+                raise CancelledError
+            if time.monotonic() >= deadline:
+                raise TimeoutError("archive deadline")
+            while len(pending) < workers and issued < min(count, reduced + 2 * workers):
+                if cancel is not None and cancel.is_set():
+                    raise CancelledError
+                job = submit(issued)
+                require(job not in pending)
+                pending[job] = issued
+                issued += 1
+            if reduced in ready:
+                accept(reduced, ready.pop(reduced))
+                reduced += 1
+                continue
+            require(bool(pending))
+            remaining = max(0, deadline - time.monotonic())
+            done, _ = wait(pending, timeout=remaining if cancel is None else min(0.25, remaining), return_when=FIRST_COMPLETED)
+            if not done:
+                if cancel is not None and time.monotonic() < deadline:
+                    continue
+                raise TimeoutError("archive deadline")
+            for job in done:
+                ordinal = pending.pop(job)
+                ready[ordinal] = job.result()
+        require(issued == count and not pending and not ready and time.monotonic() < deadline)
+    finally:
+        for job in pending:
+            job.cancel()
+
+
 def replay(
     inventory,
     reference,
@@ -108,6 +146,8 @@ def replay(
     manifest_pin=None,
     deadline=None,
     second_table=None,
+    cancel=None,
+    day_log=None,
 ):
     import bettong_coordinates as coords
     from bettong_archive_day import decode_day
@@ -117,7 +157,7 @@ def replay(
     if deadline is None:
         deadline = start + 3600
     require(type(deadline) in (float, int) and start < deadline <= start + 3600)
-    require(type(workers) is int and 1 <= workers <= 4)
+    require(type(workers) is int and 1 <= workers <= 6)
     if second_table is not None:
         from bettong_adpsfc import TABLE_SHA
         from bettong_archive_day import _digest
@@ -141,54 +181,52 @@ def replay(
     paths = resolve_archives()
     stream, identity = _open(locations)
     results = []
-    with stream:
+    with stream, (day_log.open("xb") if day_log is not None else nullcontext()) as progress:
         require(identity[2] <= 200_000_000 and hashlib.file_digest(stream, "sha256").hexdigest() == coords.LOCATIONS)
         stream.seek(0)
         rows = coords.locations(stream)
-        # Limit outstanding calls. Reduce in source order regardless of decoder completion order.
-        pending = deque()
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
-            try:
-                for i in range(selected):
-                    require(time.monotonic() < deadline)
-                    while i + len(pending) < min(i + workers, selected):
-                        j = i + len(pending)
-                        rec, ref = records[j], expected[j]
-                        pending.append(
-                            pool.submit(
-                                decode_day,
-                                rec,
-                                ref,
-                                paths[j],
-                                weather / (ref["day"] + ".psv"),
-                                runtime,
-                                scratch,
-                                deadline,
-                                **({} if second_table is None else {"second_table": second_table}),
-                            )
-                        )
-                    ref = expected[i]
-                    digest = location_digest(rows, ref["day"], ref["valid"])
-                    result = pending.popleft().result(timeout=max(0, deadline - time.monotonic()))
-                    require(result["location_sha256"] == digest)
-                    for key in (
-                        "day",
-                        "archive",
-                        "weather",
-                        "cycles",
-                        "mask_counts",
-                        "valid",
-                        "excluded",
-                        "occurrence_sha256",
-                        "exception",
-                    ):
-                        require(result[key] == ref[key])
-                    if second_table is not None:
-                        require(result["second_table_sha256"] == TABLE_SHA)
-                    results.append(result)
-            finally:
-                for item in pending:
-                    item.cancel()
+
+            def submit(j):
+                return pool.submit(
+                    decode_day,
+                    records[j],
+                    expected[j],
+                    paths[j],
+                    weather / (expected[j]["day"] + ".psv"),
+                    runtime,
+                    scratch,
+                    deadline,
+                    **({} if second_table is None else {"second_table": second_table}),
+                )
+
+            def accept(i, result):
+                ref = expected[i]
+                digest = location_digest(rows, ref["day"], ref["valid"])
+                require(result["location_sha256"] == digest)
+                for key in (
+                    "day",
+                    "archive",
+                    "weather",
+                    "cycles",
+                    "mask_counts",
+                    "valid",
+                    "excluded",
+                    "occurrence_sha256",
+                    "exception",
+                ):
+                    require(result[key] == ref[key])
+                if second_table is not None:
+                    require(result["second_table_sha256"] == TABLE_SHA)
+                # Only the ordered parent writes checked days. A partial log is
+                # diagnostic evidence and can never replace a fresh read.
+                if progress is not None:
+                    progress.write((json.dumps(result, sort_keys=True, allow_nan=False) + "\n").encode())
+                    progress.flush()
+                    os.fsync(progress.fileno())
+                results.append(result)
+
+            _ordered_days(selected, workers, submit, accept, deadline, cancel=cancel)
         if not first:
             require(next(rows, None) is None)
             require(sum(r["valid"] for r in results) == 36_727_646 and sum(r["excluded"] for r in results) == 8_347_896)
@@ -225,6 +263,6 @@ if __name__ == "__main__":
     parser.add_argument("--portable-ledger", type=Path)
     parser.add_argument("--manifest-pin")
     parser.add_argument("--second-table", type=Path)
-    parser.add_argument("--workers", type=int, default=1, choices=range(1, 5))
+    parser.add_argument("--workers", type=int, default=1, choices=range(1, 7))
     parser.add_argument("--first", action="store_true")
     print(json.dumps(replay(**vars(parser.parse_args())), sort_keys=True, allow_nan=False))

@@ -9,6 +9,8 @@ import hashlib
 import json
 import re
 import tarfile
+import time
+from dataclasses import dataclass
 from pathlib import Path
 
 import bettong_bufr as bits
@@ -116,7 +118,146 @@ def decode_subset(raw, elements, sequences):
     return occurrences, pairs
 
 
+@dataclass(frozen=True)
+class _DescriptorProgram:
+    dictionary_sha256: str
+    operations: tuple
+
+
+def compile_phase(table):
+    """Compile an immutable plan for one authenticated phase, with no global cache."""
+    if hashlib.sha256(table.encode()).hexdigest() != TABLE_SHA:
+        raise ValueError("dictionary digest mismatch")
+    elements, sequences = _validated_dictionary(table)
+    wanted = set(FIELDS) | {"TPMI", "TPHR", "TOPC", "BORG", "BUHD", "SEQNUM"}
+
+    def compile_token(token, parent="", depth=0):
+        if depth > 64:
+            raise ValueError("dictionary recursion")
+        fixed = re.fullmatch(r'"([^"\s]+)"(\d+)', token)
+        if fixed:
+            count = int(fixed[2])
+            if count > 4096:
+                raise ValueError("replication cap")
+            return ("fixed", count, compile_token(fixed[1], parent, depth + 1))
+        if token[0] in "<{(":
+            if token[-1] != {"<": ">", "{": "}", "(": ")"}[token[0]]:
+                raise ValueError("replication")
+            return ("repeat", {"<": 1, "{": 8, "(": 16}[token[0]], compile_token(token[1:-1], parent, depth + 1))
+        if token in elements:
+            scale, ref, width, unit = elements[token]
+            return ("field", token, parent, scale, ref, width, unit, token in wanted)
+        if token in sequences:
+            return ("sequence", tuple(compile_token(child, token, depth + 1) for child in sequences[token]))
+        raise ValueError("unsupported dictionary token " + token)
+
+    return _DescriptorProgram(TABLE_SHA, compile_token("NC000101"))
+
+
+def _decode_compiled(raw, program, deadline):
+    if not isinstance(program, _DescriptorProgram) or program.dictionary_sha256 != TABLE_SHA:
+        raise ValueError("invalid program")
+    if deadline is None or not time.monotonic() < deadline:
+        raise TimeoutError("deadline")
+    if len(raw) < 3 or int.from_bytes(raw[:2], "big") != len(raw):
+        raise ValueError("invalid subset length")
+    encoded = int.from_bytes(raw, "big")
+    total = len(raw) * 8
+    bit = 16
+    occurrences = []
+    pairs = []
+    pending = []
+
+    def take(width, read=True):
+        nonlocal bit
+        if width < 0 or bit + width > total:
+            raise ValueError("subset overrun")
+        bit += width
+        return ((encoded >> (total - bit)) & ((1 << width) - 1)) if read else None
+
+    def run(op, depth=0):
+        if depth > 64:
+            raise ValueError("dictionary recursion")
+        kind = op[0]
+        if kind == "sequence":
+            for child in op[1]:
+                run(child, depth + 1)
+        elif kind in ("fixed", "repeat"):
+            count = op[1] if kind == "fixed" else take(op[1])
+            if count > 4096:
+                raise ValueError("replication cap")
+            for _ in range(count):
+                if not time.monotonic() < deadline:
+                    raise TimeoutError("deadline")
+                run(op[2], depth + 1)
+        elif kind == "field":
+            _, name, parent, scale, ref, width, unit, wanted = op
+            rawval = take(width, wanted)
+            if not wanted:
+                return
+            if rawval == (1 << width) - 1:
+                value = None
+            elif unit == "CCITT IA5":
+                if width % 8:
+                    raise ValueError("invalid text width")
+                value = rawval.to_bytes(width // 8, "big").decode("ascii", "strict").rstrip(" ")
+            else:
+                value = rawval + ref
+            occurrences.append({"name": name, "parent": parent, "value": value, "scale": scale, "unit": unit})
+            if parent == "BSYPCP2" and name == "TPHR":
+                pending.append(value)
+            if parent == "BSYPCP2" and name == "TOPC":
+                if not pending:
+                    raise ValueError("unpaired precipitation")
+                pairs.append({"hours": pending.pop(0), "tenths": value})
+        else:
+            raise ValueError("invalid operation")
+
+    run(program.operations)
+    latest = None
+    chronological = []
+    for item in occurrences:
+        if item["name"] == "TPHR":
+            latest = item["value"]
+        elif item["name"] == "TOPC":
+            chronological.append({"hours": latest, "tenths": item["value"]})
+            latest = None
+    if chronological != pairs or len(pairs) > 30:
+        raise ValueError("ambiguous precipitation period")
+    pad = take(8)
+    if pad > 15 or bit + pad != total or take(pad) != 0 or pending:
+        raise ValueError("invalid padding or precipitation pairs")
+    if not time.monotonic() < deadline:
+        raise TimeoutError("deadline")
+    return occurrences, pairs
+
+
+def _validated_dictionary(table):
+    elems, seq = bits.dictionary(table)
+    for key, spec in zip(FIELDS, SPEC, strict=True):
+        if key not in elems or (elems[key][0], elems[key][1], elems[key][3]) != spec:
+            raise ValueError("dictionary field mismatch: " + key)
+    return elems, seq
+
+
 def iter_decode(msg, table):
+    """Original dictionary interpreter, retained as an independent comparison."""
+    yield from _decode(msg, table, None, None)
+
+
+def compiled_messages(messages, table, deadline):
+    """Build the program here so callers cannot substitute a different instruction tree."""
+    if not time.monotonic() < deadline:
+        raise TimeoutError("deadline")
+    program = compile_phase(table)
+    for index, (offset, msg) in enumerate(messages, 1):
+        for record in _decode(msg, table, program, deadline):
+            yield index, offset, record
+    if not time.monotonic() < deadline:
+        raise TimeoutError("deadline")
+
+
+def _decode(msg, table, program, deadline):
     if (
         len(msg) < 24
         or msg[:4] != b"BUFR"
@@ -160,10 +301,8 @@ def iter_decode(msg, table):
     count = int.from_bytes(msg[s3 + 4 : s3 + 6], "big")
     if not count:
         raise ValueError("empty weather message")
-    elems, seq = bits.dictionary(table)
-    for key, spec in zip(FIELDS, SPEC, strict=True):
-        if key not in elems or (elems[key][0], elems[key][1], elems[key][3]) != spec:
-            raise ValueError("dictionary field mismatch: " + key)
+    if program is None:
+        elems, seq = _validated_dictionary(table)
     pos = s4 + 4
     for number in range(1, count + 1):
         if pos + 2 > limit:
@@ -171,7 +310,11 @@ def iter_decode(msg, table):
         n = int.from_bytes(msg[pos : pos + 2], "big")
         if n < 3 or pos + n > limit:
             raise ValueError("invalid subset length")
-        occurrences, pairs = decode_subset(msg[pos : pos + n], elems, seq)
+        if deadline is not None and not time.monotonic() < deadline:
+            raise TimeoutError("deadline")
+        occurrences, pairs = (
+            decode_subset(msg[pos : pos + n], elems, seq) if program is None else _decode_compiled(msg[pos : pos + n], program, deadline)
+        )
         fields = {}
         for item in occurrences:
             if item["name"] in FIELDS:
@@ -190,6 +333,8 @@ def iter_decode(msg, table):
             "wind_period_raw": None if wind[0]["value"] is None else wind[0]["value"] + 2048,
         }
         pos += n
+    if deadline is not None and not time.monotonic() < deadline:
+        raise TimeoutError("deadline")
     if limit - pos not in (0, 1) or (limit - pos == 1 and msg[pos] != 0):
         raise ValueError("invalid section termination")
 

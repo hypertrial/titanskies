@@ -1,6 +1,7 @@
 # Source 412 reconstruction
 
-[Experimental Bettong 3 comparisons](bettong.md) cover selected retained inputs. The existing replay procedures remain authoritative.
+For **new private investigations**, start with [Bettong 3.0.0 and `study.py investigation`](../../../research/source412/STUDY.md).
+The [original replay](replay.md) remains authoritative. See [comparison methods](bettong.md) for individual checks.
 
 [Forecast scores and the September 6 event](forecast-verification.md) · [Downstream evidence](downstream-evidence.md) · [Lean checks](forecast-proof.md)
 
