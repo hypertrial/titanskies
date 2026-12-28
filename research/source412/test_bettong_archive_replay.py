@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -180,13 +181,21 @@ def test_replay_dual_mode_requires_pinned_table_for_each_day(tmp_path, monkeypat
 
     monkeypatch.setattr(archive, "ProcessPoolExecutor", Pool)
     args = (tmp_path / "inventory", tmp_path / "reference", locations, tmp_path, tmp_path, tmp_path, tmp_path, 1, True)
+    log = tmp_path / "day-log.jsonl"
     if fault == "none":
-        result = archive.replay(*args, second_table=table, deadline=time.monotonic() + 10)
+        result = archive.replay(*args, second_table=table, deadline=time.monotonic() + 10, day_log=log)
         assert result["second_table_sha256"] == pin
         assert result["days"][0]["second_table_sha256"] == pin
+        assert log.read_bytes() == (json.dumps(result["days"][0], sort_keys=True, allow_nan=False) + "\n").encode()
+        original = log.read_bytes()
+        with pytest.raises(FileExistsError):
+            archive.replay(*args, second_table=table, deadline=time.monotonic() + 10, day_log=log)
+        assert log.read_bytes() == original
     else:
         with pytest.raises((ValueError, KeyError, OSError)):
-            archive.replay(*args, second_table=table, deadline=time.monotonic() + 10)
+            archive.replay(*args, second_table=table, deadline=time.monotonic() + 10, day_log=log)
+        if fault in ("missing_receipt", "wrong_receipt"):
+            assert log.read_bytes() == b""
     assert submitted == [table]
 
 

@@ -13,6 +13,7 @@ import multiprocessing
 import os
 import time
 from concurrent.futures import FIRST_COMPLETED, CancelledError, ProcessPoolExecutor, wait
+from contextlib import nullcontext
 from pathlib import Path
 
 REFERENCE = "cbd55ec11beff4f077313c237d7ea966fb05d5f88fcfb19806b451097467105c"
@@ -146,6 +147,7 @@ def replay(
     deadline=None,
     second_table=None,
     cancel=None,
+    day_log=None,
 ):
     import bettong_coordinates as coords
     from bettong_archive_day import decode_day
@@ -179,7 +181,7 @@ def replay(
     paths = resolve_archives()
     stream, identity = _open(locations)
     results = []
-    with stream:
+    with stream, (day_log.open("xb") if day_log is not None else nullcontext()) as progress:
         require(identity[2] <= 200_000_000 and hashlib.file_digest(stream, "sha256").hexdigest() == coords.LOCATIONS)
         stream.seek(0)
         rows = coords.locations(stream)
@@ -216,6 +218,12 @@ def replay(
                     require(result[key] == ref[key])
                 if second_table is not None:
                     require(result["second_table_sha256"] == TABLE_SHA)
+                # Only the ordered parent writes checked days. A partial log is
+                # diagnostic evidence and can never replace a fresh read.
+                if progress is not None:
+                    progress.write((json.dumps(result, sort_keys=True, allow_nan=False) + "\n").encode())
+                    progress.flush()
+                    os.fsync(progress.fileno())
                 results.append(result)
 
             _ordered_days(selected, workers, submit, accept, deadline, cancel=cancel)

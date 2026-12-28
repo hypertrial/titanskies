@@ -1,13 +1,13 @@
-# Experimental Bettong 3 Comparisons
+# Bettong 3 Comparisons
 
+Use the [private study guide](../../../research/source412/STUDY.md) for new investigations.
 These retrospective checks compare retained Source 412 extracts. They cannot
 establish complete acquisition, exhaustive candidate coverage, production cause
-or independent attestation. Keep the existing [replay procedures](README.md)
+or independent attestation. Keep the existing [replay procedures](replay.md)
 and the project's pinned Bettong environment unchanged.
 
 Run from the TitanSkies root with `PY` set to the absolute path of a separate
-Python 3.12 interpreter containing the reviewed Bettong 3 development wheel and
-PyArrow. Verify the wheel against a trusted digest first. Keep inputs and
+Python 3.12 interpreter with the locked Bettong 3.0.0 wheel and PyArrow. Verify the wheel against a trusted digest first. Keep inputs and
 outputs outside the checkout. The synthetic test needs no private data.
 
 ```sh

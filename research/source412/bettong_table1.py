@@ -151,35 +151,43 @@ def _write(path, raw):
     sync_directory(path.parent)
 
 
-def _branches(stations, weather, deadline):
+def _branches(stations, weather, deadline, *, audits=None):
     """Run station subprocesses alongside the main thread's spawned weather pool.
 
     The caller must supervise all descendant groups and enforce the hard deadline.
-    Cancellation stops further launches and lets both branches drain before return.
+    Cancellation stops further stages and lets in-flight work drain before return.
     """
     cancel = Event()
 
-    def station_task():
+    def task(function):
         try:
-            return stations(cancel)
+            return function(cancel)
         except BaseException:
             cancel.set()
             raise
 
     _check(deadline)
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        future = pool.submit(station_task)
+    with ThreadPoolExecutor(max_workers=1 if audits is None else 2) as pool:
+        futures = []
         try:
+            futures.append(pool.submit(task, stations))
+            if audits is not None:
+                futures.append(pool.submit(task, audits))
             archive = weather(cancel)
-            result = future.result(timeout=max(0, deadline - time.monotonic()))
+            results = [f.result(timeout=max(0, deadline - time.monotonic())) for f in futures]
         except CancelledError:
             cancel.set()
-            future.result(timeout=max(0, deadline - time.monotonic()))
+            # A sibling may have cancelled while the failing worker was unwinding.
+            for f in futures:
+                try:
+                    f.result(timeout=max(0, deadline - time.monotonic()))
+                except CancelledError:
+                    continue
             raise
         finally:
             cancel.set()
     _check(deadline)
-    return result, archive
+    return results[0], archive, *results[1:]
 
 
 def investigate(
@@ -195,7 +203,10 @@ def investigate(
     dual=None,
     review=None,
     overlap=False,
+    overlap_audits=False,
+    paper_receipt=None,
     workers=4,
+    record_days=False,
 ):
     """Launch fresh checks before either an operator search or a separate verifier recount.
 
@@ -215,7 +226,9 @@ def investigate(
     _need(dual is None or isinstance(dual, DualReaders))
     _need(type(overlap) is bool and (not overlap or dual is not None))
     _need(type(workers) is int and 1 <= workers <= 6)
+    _need(type(record_days) is bool)
     compressed = inputs.census_gzip
+    _need(type(overlap_audits) is bool and (not overlap_audits or (overlap and compressed is None)))
     if compressed is not None:
         _need(
             isinstance(compressed, CensusGzip)
@@ -238,6 +251,10 @@ def investigate(
     paths["projection"] = p / "full3-receipt.json"
     reference = _read(paths)
     report = historical.linked_report(reference)
+    if paper_receipt is not None:
+        _need("paper" not in paths)
+        paths["paper"] = paper_receipt
+        reference.update(_read({"paper": paper_receipt}))
     provenance = paths.pop("projection")
     outputs = json.loads(reference["projection"])["outputs"]
     spec = Search(
@@ -302,41 +319,58 @@ def investigate(
             workers,
             False,
             inputs.alternate_roots,
+            **({"day_log": output / "weather-days.jsonl"} if record_days else {}),
             **({} if dual is None else {"second_table": dual.table}),
             **({} if cancel is None else {"cancel": cancel}),
             deadline=deadline,
         )
 
-    if overlap:
+    def audits(cancel):
+        # Compare pinned projections independently. No raw acceptance or ledger
+        # write is possible until all reader and audit results have joined.
+        def active():
+            if cancel is not None and cancel.is_set():
+                raise CancelledError
+            _check(deadline)
+
+        active()
+        bridge = stage("bridge", weather_bridge.audit, paths["archive"], inputs.parquet, inputs.weather)
+        active()
+        candidate_report = stage(
+            "candidate_audit",
+            candidate_audit.audit,
+            paths["locations"],
+            report["archive_reference_sha256"],
+            inputs.weather,
+            *candidates,
+            report["candidate_sha256"],
+        )
+        active()
+        if compressed is None:
+            target_report = stage("target_audit", target_audit.audit, inputs.census, inputs.parquet, targets[0], scratch)
+        else:
+            target_report = stage(
+                "target_audit",
+                target_audit.audit_gzip,
+                inputs.census,
+                inputs.parquet,
+                targets[0],
+                scratch,
+                size=compressed.size,
+                sha256=compressed.sha256,
+                deadline=deadline,
+            )
+        return bridge, candidate_report, target_report
+
+    if overlap_audits:
+        (census, second, timing), archive, checks = stage("readers_wall", _branches, stations, weather, deadline, audits=audits)
+    elif overlap:
         (census, second, timing), archive = stage("readers_wall", _branches, stations, weather, deadline)
     else:
         census, second, timing = stations(None)
         archive = weather(None)
     stages.update(timing)
-    bridge = stage("bridge", weather_bridge.audit, paths["archive"], inputs.parquet, inputs.weather)
-    candidate_report = stage(
-        "candidate_audit",
-        candidate_audit.audit,
-        paths["locations"],
-        report["archive_reference_sha256"],
-        inputs.weather,
-        *candidates,
-        report["candidate_sha256"],
-    )
-    if compressed is None:
-        target_report = stage("target_audit", target_audit.audit, inputs.census, inputs.parquet, targets[0], scratch)
-    else:
-        target_report = stage(
-            "target_audit",
-            target_audit.audit_gzip,
-            inputs.census,
-            inputs.parquet,
-            targets[0],
-            scratch,
-            size=compressed.size,
-            sha256=compressed.sha256,
-            deadline=deadline,
-        )
+    bridge, candidate_report, target_report = checks if overlap_audits else audits(None)
     audited = {name: reference[name] for name in ("archive", "bridge", "candidates", "targets", "census")}
     comparison = (audited, census, archive, bridge, candidate_report, target_report)
     if dual is None:

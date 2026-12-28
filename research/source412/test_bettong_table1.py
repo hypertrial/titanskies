@@ -482,3 +482,129 @@ def test_failed_branch_signals_and_drains_sibling(role):
     with pytest.raises(ValueError, match="broken branch"):
         table1._branches(*branches, time.monotonic() + 5)
     assert joined.is_set()
+
+
+def test_three_branches_share_cancel_and_join_on_caller_thread():
+    import threading
+    import time
+
+    barrier = threading.Barrier(3, timeout=2)
+    caller = threading.get_ident()
+    seen = []
+
+    def branch(name):
+        def run(cancel):
+            seen.append((name, cancel, threading.get_ident()))
+            barrier.wait()
+            return name
+
+        return run
+
+    assert table1._branches(branch("station"), branch("weather"), time.monotonic() + 5, audits=branch("audit")) == (
+        "station",
+        "weather",
+        "audit",
+    )
+    assert len({id(item[1]) for item in seen}) == 1
+    assert {name for name, _, tid in seen if tid == caller} == {"weather"}
+    assert {name for name, _, tid in seen if tid != caller} == {"station", "audit"}
+
+
+@pytest.mark.parametrize("broken_name", ["station", "weather", "audit"])
+def test_three_branch_failure_preserves_root_and_drains_siblings(broken_name):
+    import threading
+    import time
+    from concurrent.futures import CancelledError
+
+    barrier = threading.Barrier(3, timeout=2)
+    finished = set()
+    lock = threading.Lock()
+
+    def branch(name):
+        def run(cancel):
+            try:
+                barrier.wait()
+                if name == broken_name:
+                    raise ValueError("root failure")
+                assert cancel.wait(2)
+                raise CancelledError()
+            finally:
+                with lock:
+                    finished.add(name)
+
+        return run
+
+    with pytest.raises(ValueError, match="root failure"):
+        table1._branches(branch("station"), branch("weather"), time.monotonic() + 5, audits=branch("audit"))
+    assert finished == {"station", "weather", "audit"}
+
+
+@pytest.mark.parametrize("fault", ["without-overlap", "without-dual", "compressed"])
+def test_audit_overlap_requires_supported_configuration(investigate_case, fault):
+    from dataclasses import replace
+
+    inputs, paths, root, _, _, _, _, deadline = investigate_case
+    dual = table1.DualReaders(reader=root / "reader", assets={}, table=root / "table")
+    if fault == "compressed":
+        inputs = replace(inputs, census_gzip=table1.CensusGzip(5, "b" * 64))
+    with pytest.raises(ValueError):
+        table1.investigate(
+            inputs,
+            paths,
+            root / "out",
+            operator="operator",
+            trusted="a" * 64,
+            deadline=deadline,
+            dual=None if fault == "without-dual" else dual,
+            overlap=fault != "without-overlap",
+            overlap_audits=True,
+        )
+    assert not (root / "out").exists()
+
+
+def test_overlapped_audit_failure_cannot_write_report_or_ledger(investigate_case, monkeypatch):
+    inputs, paths, root, _, _, _, _, deadline = investigate_case
+    dual = table1.DualReaders(reader=root / "reader", assets={}, table=root / "table")
+    monkeypatch.setattr(table1.census_reader, "second_census", lambda *a, **k: {"second": True})
+
+    def fail(*args, **kwargs):
+        raise ValueError("audit failed")
+
+    monkeypatch.setattr(table1.candidate_audit, "audit", fail)
+    with pytest.raises(ValueError, match="audit failed"):
+        table1.investigate(
+            inputs,
+            paths,
+            root / "out",
+            operator="operator",
+            trusted="a" * 64,
+            deadline=deadline,
+            dual=dual,
+            overlap=True,
+            overlap_audits=True,
+        )
+    assert not (root / "out/raw.json").exists()
+    assert not (root / "out/run/lifecycle.jsonl").exists()
+
+
+def test_audit_overlap_preserves_raw_evidence(investigate_case, monkeypatch):
+    inputs, paths, root, ledger, verification, _, _, deadline = investigate_case
+    dual = table1.DualReaders(reader=root / "reader", assets={}, table=root / "table")
+    monkeypatch.setattr(table1.census_reader, "second_census", lambda *a, **k: {"second": True})
+    monkeypatch.setattr(table1, "compare_dual", lambda *args: b"identical synthetic report")
+    for enabled in (False, True):
+        result = table1.investigate(
+            inputs,
+            paths,
+            root / ("overlap" if enabled else "serial-audits"),
+            operator="operator",
+            trusted="a" * 64,
+            deadline=deadline,
+            verification=verification,
+            replay=(ledger, "d" * 64),
+            dual=dual,
+            overlap=True,
+            overlap_audits=enabled,
+        )
+        assert result["replayed_verification_head"] == "d" * 64
+    assert (root / "overlap/raw.json").read_bytes() == (root / "serial-audits/raw.json").read_bytes()

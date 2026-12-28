@@ -1,0 +1,16 @@
+[project]
+name = "titanskies-source412"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "bettong==3.0.0",
+  "duckdb==2.0.1",
+  "jsonschema==4.26.0",
+  "pyarrow==27.0.0",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.uv]
+package = false
