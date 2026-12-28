@@ -109,9 +109,13 @@ evidence root containing the readers and projections, and `COHORT` to the
 frozen reference Parquet file. Use canonical absolute paths. Give each
 attempt a new private directory with mode 0700 and a fresh scratch directory.
 Keep the source files read-only. Reserve space first and monitor the full
-process tree, disk allocation and elapsed time. Stop on uncertainty. The local
-ceilings are 200,000,000,000 cumulative bytes and 16,000,000,000 aggregate
-resident bytes. The command alone does not enforce these limits.
+process tree, disk allocation and elapsed time. Check the current private
+budget in `$EVIDENCE/BUDGET.json` before each stage. The shared Bettong and
+Source 412 limit is 300,000,000,000 bytes total, including retained data.
+Account for outstanding commitments and proposed growth once each. Keep
+at least 25,000,000,000 bytes free on the external SSD after that growth
+and keep aggregate resident memory below 16,000,000,000 bytes. Stop on
+uncertainty. The command alone does not enforce these limits.
 
 ```sh
 mkdir -m 700 "$ATTEMPT"
