@@ -12,7 +12,7 @@ Download the [Bettong 4.1 companion](https://www.titanskies.com/papers/ts-2026-0
 set -eu
 umask 077
 shasum -a 256 -c <<'HASHES'
-319bfcd96318589f21b228c9ad8c0a366eae7401f56435cfc51fb67a22d41de5  Source412-bettong-4.1.zip
+0bae9b1cdc6193003c4237af322ac15ee152e3a6c57a339507d020d6d76041e3  Source412-bettong-4.1.zip
 172d7b1b7018bb350467999f99ce5a41779499bf74fb8ce207d905a3ad672a94  Source412-evidence-v1.zip
 HASHES
 unzip Source412-bettong-4.1.zip
