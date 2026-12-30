@@ -71,3 +71,34 @@ use its own locked distribution.
 The two selected reports do not establish population uniqueness or a cause.
 Shared decoding assumptions require separate challenges before any later
 acceptance. This diagnostic does not score the release candidate.
+
+## Station-day rainfall contrasts
+
+Run the synthetic controls from the repository root with the development
+environment active.
+
+```sh
+python -m pytest -q research/source412/v42/checks_day_contrasts.py
+```
+
+Supply two independently reconstructed streams to `contrast_days`. Sort both
+by station identifier and UTC date. Preserve leading zeroes in native identifiers.
+Count repetitions at each native identifier and exact timestamp across all
+nominal source rows before applying any exclusions. Count invalid rows whenever
+the report is outside FM94_1, its WMO identifier lacks a numeric suffix or the
+time is outside the 24 whole-hour labels. Count a row once if several apply.
+Pass the numeric suffix as text. For a day with multiple source identifiers,
+use the lexicographically first suffix for the multiplicity calculation and
+retain the number of distinct identifiers. Such a day has no unique reference.
+
+Use integer tenths of a millimetre and preserve missing amounts. The default
+threshold is 50 mm. The source coverage rule determines the primary frame
+before comparisons of the published code or sum. The broader comparison also
+checks sharing of identifiers on the same date and excludes FM12. The
+alternate window removes the first UTC hour and includes the following
+midnight. Its comparison uses the same support on both sides. Report exact
+counts and bounds before rounding the rates for display.
+
+These calculations depend on the caller's original field extraction,
+reference-hour uniqueness and evidence inventory. Review positional and
+screening flags separately. Keep provider data and results outside Git.
