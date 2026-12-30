@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+type: software
+title: "TitanSkies"
+message: "Use this citation for the software. See PAPERS.md for research citations and evidence."
+authors:
+  - name: Hypertrial Labs
+repository-code: "https://github.com/hypertrial/titanskies"
+url: "https://www.titanskies.com/"
