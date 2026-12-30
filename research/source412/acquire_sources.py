@@ -41,6 +41,7 @@ CAP = 18_000_000_000
 FREE_FLOOR = 25_000_000_000
 MAX_OBJECT = 8 * 1024**3
 MARGIN = 1024**2
+PART_BYTES = 64 * 1024**2
 CHUNK = 1024**2
 TIMEOUT = 30
 OBJECT_DEADLINE = 3600
@@ -184,6 +185,7 @@ class Budget:
     def __init__(self, path, root):
         self.path, self.root = path, root
         self.lock = threading.Lock()
+        self.storage = 0
         self.state = {"schema": "source412.acquisition-budget/1", "charged": 0, "pending": {}}
         if path.exists():
             if path.is_symlink():
@@ -205,10 +207,21 @@ class Budget:
             reserved = sum(self.state["pending"].values())
             if amount <= 0 or self.state["charged"] + reserved + amount > CAP:
                 raise AcquisitionError("acquisition cap exceeded")
-            if shutil.disk_usage(self.root).free < FREE_FLOOR + reserved + amount:
+            if shutil.disk_usage(self.root).free < FREE_FLOOR + reserved + self.storage + amount:
                 raise AcquisitionError("insufficient free disk")
             self.state["pending"][key] = amount
             _atomic_json(self.path, self.state)
+
+    def reserve_storage(self, amount):
+        """Reserve disk for assembly without charging it as a new transfer."""
+        with self.lock:
+            if amount <= 0 or shutil.disk_usage(self.root).free < FREE_FLOOR + sum(self.state["pending"].values()) + self.storage + amount:
+                raise AcquisitionError("insufficient free disk for assembly")
+            self.storage += amount
+
+    def release_storage(self, amount):
+        with self.lock:
+            self.storage -= amount
 
     def finish(self, key, used):
         with self.lock:
@@ -220,16 +233,17 @@ class Budget:
             _atomic_json(self.path, self.state)
 
 
-def _attempt(row, destination, attempts, budget, transport):
+def _attempt(row, destination, attempts, budget, transport, part=None):
     source, filename = row["source"], row["file"]
-    size = int(row["bytes"])
-    if size <= 0 or size > MAX_OBJECT or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
+    full_size = int(row["bytes"])
+    if full_size <= 0 or full_size > MAX_OBJECT or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
         raise AcquisitionError("invalid ledger record")
-    url, selected_range = _url(row), _range(row)
+    size = part[1] - part[0] + 1 if part else full_size
+    url, selected_range = _url(row), part if part else _range(row)
     attempt = uuid.uuid4().hex
     temporary = attempts / (attempt + ".part")
     receipt_path = attempts / (attempt + ".json")
-    maximum = min(MAX_OBJECT, size + MARGIN)
+    maximum = size if part else min(MAX_OBJECT, size + MARGIN)
     budget.reserve(attempt, maximum)
     started = now()
     receipt = {
@@ -239,8 +253,8 @@ def _attempt(row, destination, attempts, budget, transport):
         "file": filename,
         "started": started,
         "expected_bytes": size,
-        "expected_sha256": row["sha256"],
-        "range": row["detail"] if selected_range else None,
+        "expected_sha256": None if part else row["sha256"],
+        "range": f"bytes={part[0]}-{part[1]}" if part else (row["detail"] if selected_range else None),
         "ledger_sha256": inventory.LEDGER_SHA256,
         "provider_url": url,
         "headers": {},
@@ -248,6 +262,8 @@ def _attempt(row, destination, attempts, budget, transport):
         "actual_bytes": 0,
         "actual_sha256": hashlib.sha256(b"").hexdigest(),
     }
+    if part:
+        receipt.update(full_bytes=full_size, full_sha256=row["sha256"])
     received = 0
     deadline = time.monotonic() + OBJECT_DEADLINE
     hasher = hashlib.sha256()
@@ -255,13 +271,15 @@ def _attempt(row, destination, attempts, budget, transport):
     try:
         headers = {"Accept-Encoding": "identity", "User-Agent": "TitanSkies-source412/1"}
         if selected_range:
-            headers["Range"] = row["detail"]
+            headers["Range"] = receipt["range"]
         request = urllib.request.Request(url, headers=headers)
         fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
         with os.fdopen(fd, "wb") as output:
             with transport(request, TIMEOUT) as response:
                 receipt["http_status"] = response.status
                 receipt["headers"] = _validate_response(response, selected_range)
+                if part and int(CONTENT_RANGE.fullmatch(receipt["headers"]["content-range"]).group(3)) != full_size:
+                    raise AcquisitionError("content range total mismatch")
                 while True:
                     if time.monotonic() >= deadline:
                         raise TimeoutError("object deadline reached")
@@ -291,7 +309,7 @@ def _attempt(row, destination, attempts, budget, transport):
                     raise AcquisitionError("range length mismatch")
                 output.flush()
                 os.fsync(output.fileno())
-        if received != size or hasher.hexdigest() != row["sha256"]:
+        if received != size or (not part and hasher.hexdigest() != row["sha256"]):
             receipt["status"] = "mismatch"
         else:
             try:
@@ -301,7 +319,7 @@ def _attempt(row, destination, attempts, budget, transport):
             _sync_dir(destination.parent)
             temporary.unlink()
             _sync_dir(attempts)
-            receipt["status"] = "verified"
+            receipt["status"] = "part_verified" if part else "verified"
     except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, http.client.HTTPException) as exc:
         retryable = isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException)) and not isinstance(
             exc, urllib.error.HTTPError
@@ -329,6 +347,107 @@ def _attempt(row, destination, attempts, budget, transport):
     return {"source": source, "file": filename, "status": receipt["status"], "receipt": str(receipt_path)}, retryable
 
 
+def _read_private_receipt(path):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_uid != os.getuid()
+            or info.st_nlink != 1
+            or info.st_mode & 0o077
+            or info.st_size > 65536
+        ):
+            raise AcquisitionError("invalid receipt")
+        raw = stream.read(65537)
+        after = os.fstat(stream.fileno())
+        if len(raw) != info.st_size or not os.path.samestat(info, path.lstat()) or info.st_mtime_ns != after.st_mtime_ns:
+            raise AcquisitionError("receipt changed")
+    item = json.loads(raw)
+    if not isinstance(item, dict) or item.get("id") != path.stem or item.get("schema") != "source412.acquisition-attempt/1":
+        raise AcquisitionError("invalid receipt identity")
+    return item
+
+
+def _part_receipt(path, row, first, last):
+    item = _read_private_receipt(path)
+    headers = item.get("headers")
+    expected_range = f"bytes={first}-{last}"
+    content_range = headers.get("content-range", "") if isinstance(headers, dict) else ""
+    if (
+        item.get("status") != "part_verified"
+        or item.get("ledger_sha256") != inventory.LEDGER_SHA256
+        or item.get("provider_url") != _url(row)
+        or item.get("source") != row["source"]
+        or item.get("file") != row["file"]
+        or item.get("range") != expected_range
+        or item.get("full_bytes") != int(row["bytes"])
+        or item.get("full_sha256") != row["sha256"]
+        or item.get("http_status") != 206
+        or content_range != f"bytes {first}-{last}/{int(row['bytes'])}"
+        or item.get("actual_bytes") != last - first + 1
+        or item.get("expected_bytes") != last - first + 1
+        or not isinstance(item.get("actual_sha256"), str)
+        or not re.fullmatch(r"[0-9a-f]{64}", item["actual_sha256"])
+    ):
+        raise AcquisitionError("invalid part receipt")
+    declared = headers.get("content-length")
+    if declared is not None and (
+        not isinstance(declared, str) or not declared.isascii() or not declared.isdigit() or int(declared) != last - first + 1
+    ):
+        raise AcquisitionError("invalid part length receipt")
+    return item
+
+
+def _prior_parts(attempts, row):
+    found = {}
+    for path in attempts.glob("*.json"):
+        try:
+            item = _read_private_receipt(path)
+            if item.get("status") != "part_verified" or not isinstance(item.get("range"), str):
+                continue
+            match = RANGE.fullmatch(item["range"])
+            if not match:
+                continue
+            first, last = map(int, match.groups())
+            _part_receipt(path, row, first, last)
+            found[(first, last)] = path
+        except (AcquisitionError, OSError, ValueError, TypeError, KeyError):
+            continue
+    return found
+
+
+def _assembly_receipt(item, attempts):
+    """Check every original part receipt and contiguous full-object coverage."""
+    if item.get("method") != "range_assembly" or item.get("http_status") is not None or item.get("range") is not None:
+        return False
+    parts = item.get("parts")
+    if not isinstance(parts, list) or not parts:
+        return False
+    row = {
+        "source": item["source"],
+        "file": item["file"],
+        "bytes": item["expected_bytes"],
+        "sha256": item["expected_sha256"],
+        "locator": item["provider_url"],
+    }
+    cursor = 0
+    for entry in parts:
+        if not isinstance(entry, dict) or set(entry) != {"first", "last", "receipt", "sha256"}:
+            return False
+        first, last = entry["first"], entry["last"]
+        if type(first) is not int or type(last) is not int or first != cursor or last < first:
+            return False
+        name = entry["receipt"]
+        if not isinstance(name, str) or not re.fullmatch(r"[0-9a-f]{32}\.json", name):
+            return False
+        prior = _part_receipt(attempts / name, row, first, last)
+        if prior["actual_sha256"] != entry["sha256"]:
+            return False
+        cursor = last + 1
+    return cursor == int(row["bytes"])
+
+
 def _previous_receipts(attempts):
     """Index fully committed acquisition receipts, ignoring partial journal entries."""
     records = {}
@@ -354,7 +473,10 @@ def _previous_receipts(attempts):
             selected_range = item.get("range")
             if not isinstance(headers, dict):
                 continue
-            expected_status = 206 if selected_range is not None else 200
+            assembled = item.get("method") == "range_assembly"
+            if assembled and not _assembly_receipt(item, attempts):
+                continue
+            expected_status = None if assembled else (206 if selected_range is not None else 200)
             if selected_range is not None:
                 requested = RANGE.fullmatch(selected_range)
                 actual = CONTENT_RANGE.fullmatch(headers.get("content-range", ""))
@@ -385,6 +507,114 @@ def _previous_receipts(attempts):
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             continue
     return records
+
+
+def _acquire_archive(root, row, destination, attempts, budget, transport):
+    """Fetch independently receipted ranges and verify the assembled ledger object."""
+    size = int(row["bytes"])
+    if size <= 0 or size > MAX_OBJECT or not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
+        raise AcquisitionError("invalid ledger record")
+    if type(PART_BYTES) is not int or PART_BYTES <= 0:
+        raise AcquisitionError("invalid part size")
+    _url(row)
+    part_dir = root / "parts" / row["source"] / row["file"]
+    _prepare(root, part_dir)
+    prior = _prior_parts(attempts, row)
+    entries = []
+    for first in range(0, size, PART_BYTES):
+        last = min(first + PART_BYTES, size) - 1
+        part_path = part_dir / f"{first}-{last}.part"
+        if part_path.exists() or part_path.is_symlink():
+            receipt_path = prior.get((first, last))
+            if receipt_path is None:
+                raise AcquisitionError("existing part lacks acquisition receipt")
+            item = _part_receipt(receipt_path, row, first, last)
+            if _regular_digest(part_path) != (last - first + 1, item["actual_sha256"]):
+                raise AcquisitionError("existing part mismatch")
+        else:
+            for attempt in range(RETRIES):
+                result, retryable = _attempt(row, part_path, attempts, budget, transport, (first, last))
+                if result["status"] == "part_verified":
+                    break
+                if not retryable or attempt == RETRIES - 1:
+                    return result
+                time.sleep(min(2**attempt, 4))
+            receipt_path = Path(result["receipt"])
+            item = _part_receipt(receipt_path, row, first, last)
+        entries.append({"first": first, "last": last, "receipt": receipt_path.name, "sha256": item["actual_sha256"]})
+
+    budget.reserve_storage(size)
+    attempt = uuid.uuid4().hex
+    temporary = attempts / (attempt + ".part")
+    receipt_path = attempts / (attempt + ".json")
+    started = now()
+    receipt = {
+        "schema": "source412.acquisition-attempt/1",
+        "id": attempt,
+        "source": row["source"],
+        "file": row["file"],
+        "started": started,
+        "expected_bytes": size,
+        "expected_sha256": row["sha256"],
+        "ledger_sha256": inventory.LEDGER_SHA256,
+        "provider_url": _url(row),
+        "method": "range_assembly",
+        "http_status": None,
+        "range": None,
+        "headers": {},
+        "parts": entries,
+        "status": "error",
+    }
+    received = 0
+    hasher = hashlib.sha256()
+    try:
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "wb") as output:
+            for entry in entries:
+                first, last = entry["first"], entry["last"]
+                part_path = part_dir / f"{first}-{last}.part"
+                item = _part_receipt(attempts / entry["receipt"], row, first, last)
+                if _regular_digest(part_path) != (last - first + 1, item["actual_sha256"]):
+                    raise AcquisitionError("part changed before assembly")
+                part_fd = os.open(part_path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                with os.fdopen(part_fd, "rb") as source:
+                    before = os.fstat(source.fileno())
+                    while chunk := source.read(CHUNK):
+                        received += len(chunk)
+                        if received > size:
+                            raise AcquisitionError("assembly exceeds expected size")
+                        output.write(chunk)
+                        hasher.update(chunk)
+                    after = os.fstat(source.fileno())
+                    if not os.path.samestat(before, part_path.lstat()) or after.st_mtime_ns != before.st_mtime_ns:
+                        raise AcquisitionError("part changed during assembly")
+            output.flush()
+            os.fsync(output.fileno())
+        if received != size or hasher.hexdigest() != row["sha256"]:
+            receipt["status"] = "mismatch"
+        else:
+            os.link(temporary, destination, follow_symlinks=False)
+            _sync_dir(destination.parent)
+            temporary.unlink()
+            _sync_dir(attempts)
+            receipt["status"] = "verified"
+    except (AcquisitionError, OSError) as exc:
+        receipt["error"] = str(exc)
+    finally:
+        receipt["actual_bytes"] = received
+        receipt["actual_sha256"] = hasher.hexdigest()
+        receipt["finished"] = now()
+        if temporary.exists():
+            fd = os.open(temporary, os.O_RDONLY | os.O_NOFOLLOW)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+            _sync_dir(attempts)
+            receipt["quarantine"] = temporary.name
+        _atomic_json(receipt_path, receipt)
+        budget.release_storage(size)
+    return {"source": row["source"], "file": row["file"], "status": receipt["status"], "receipt": str(receipt_path)}
 
 
 def acquire(root, ledger, sources=None, workers=1, transport=None):
@@ -421,6 +651,8 @@ def acquire(root, ledger, sources=None, workers=1, transport=None):
                     if receipt_key not in previous_receipts:
                         raise AcquisitionError("existing destination lacks acquisition receipt")
                     return {"source": row["source"], "file": row["file"], "status": "reused", "receipt": previous_receipts[receipt_key]}
+                if row["source"] == "GHCNh" and row["file"].endswith(".tar.gz"):
+                    return _acquire_archive(root, row, destination, root / "attempts", budget, transport or open_https)
                 for attempt in range(RETRIES):
                     result, retryable = _attempt(row, destination, root / "attempts", budget, transport or open_https)
                     if not retryable or attempt == RETRIES - 1:

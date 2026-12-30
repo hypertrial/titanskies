@@ -386,3 +386,107 @@ def test_deadline_exhaustion_preserves_partial_result(case, monkeypatch):
     assert receipt["actual_bytes"] == 4
     assert (root / "attempts" / receipt["quarantine"]).read_bytes() == content[:4]
     assert json.loads((root / "budget.json").read_text())["charged"] == 4
+
+
+@pytest.fixture
+def multipart_case(case, monkeypatch):
+    root, ledger, content, row, _ = case
+    row.update(source="GHCNh", file="widget.tar.gz", locator="https://noaa-ghcnh-pds.s3.amazonaws.com/widget.tar.gz")
+    monkeypatch.setattr(acquisition, "PART_BYTES", 10)
+    monkeypatch.setattr(acquisition, "RETRIES", 1)
+    path = root / "titanskies-data/observations-20261221/stations/widget.tar.gz"
+    return root, ledger, content, row, path
+
+
+def part_response(content, start, end, *, status=206, total=None):
+    total = len(content) if total is None else total
+    body = content[start : end + 1]
+    return Response(body, status, {"Content-Range": f"bytes {start}-{end}/{total}", "Content-Length": str(len(body))})
+
+
+def test_multipart_exact_coverage_and_verified_assembly(multipart_case):
+    root, ledger, content, _, path = multipart_case
+    transport = Transport(*(part_response(content, start, min(start + 9, len(content) - 1)) for start in range(0, len(content), 10)))
+    result = acquisition.acquire(root, ledger, transport=transport)
+    assert result[0]["status"] == "verified"
+    assert path.read_bytes() == content
+    assert [r.get_header("Range") for r, _ in transport.requests] == ["bytes=0-9", "bytes=10-19", "bytes=20-29"]
+    charged = json.loads((root / "budget.json").read_text())["charged"]
+    assert charged >= len(content)
+    assert acquisition.acquire(root, ledger, transport=Transport())[0]["status"] == "reused"
+    assert json.loads((root / "budget.json").read_text())["charged"] == charged
+
+
+@pytest.mark.parametrize("status,total", [(200, 30), (206, 31)])
+def test_multipart_rejects_wrong_status_or_total(multipart_case, status, total):
+    root, ledger, content, _, path = multipart_case
+    result = acquisition.acquire(root, ledger, transport=Transport(part_response(content, 0, 9, status=status, total=total)))
+    assert result[0]["status"] == "error"
+    assert not path.exists()
+
+
+def test_multipart_resume_reuses_only_committed_parts(multipart_case):
+    root, ledger, content, _, path = multipart_case
+    first = Transport(part_response(content, 0, 9), URLError("interrupted"))
+    assert acquisition.acquire(root, ledger, transport=first)[0]["status"] == "error"
+    assert not path.exists()
+    old_charge = json.loads((root / "budget.json").read_text())["charged"]
+    second = Transport(part_response(content, 10, 19), part_response(content, 20, 29))
+    assert acquisition.acquire(root, ledger, transport=second)[0]["status"] == "verified"
+    assert [r.get_header("Range") for r, _ in second.requests] == ["bytes=10-19", "bytes=20-29"]
+    assert path.read_bytes() == content
+    assert json.loads((root / "budget.json").read_text())["charged"] >= old_charge + 20
+
+
+def test_multipart_wrong_full_digest_cannot_be_accepted(multipart_case):
+    root, ledger, content, _, path = multipart_case
+    altered = b"!" + content[1:]
+    transport = Transport(*(part_response(altered, start, min(start + 9, len(content) - 1)) for start in range(0, len(content), 10)))
+    result = acquisition.acquire(root, ledger, transport=transport)
+    assert result[0]["status"] in {"mismatch", "error"}
+    assert not path.exists()
+
+
+@pytest.mark.parametrize("fault", ["missing_receipt", "changed_part"])
+def test_multipart_uncommitted_or_changed_part_never_accepted(multipart_case, fault):
+    root, ledger, content, _, path = multipart_case
+    assert (
+        acquisition.acquire(root, ledger, transport=Transport(part_response(content, 0, 9), URLError("interrupted")))[0]["status"]
+        == "error"
+    )
+    if fault == "missing_receipt":
+        for receipt in (root / "attempts").glob("*.json"):
+            if json.loads(receipt.read_text()).get("status") == "part_verified":
+                receipt.unlink()
+    else:
+        part = root / "parts/GHCNh/widget.tar.gz/0-9.part"
+        part.write_bytes(b"!" * 10)
+    result = acquisition.acquire(root, ledger, transport=Transport())
+    assert result[0]["status"] == "error"
+    assert not path.exists()
+
+
+@pytest.mark.parametrize("fault", ["missing_receipt", "changed_receipt"])
+def test_multipart_assembled_reuse_requires_part_receipts(multipart_case, fault):
+    root, ledger, content, _, path = multipart_case
+    transport = Transport(*(part_response(content, start, start + 9) for start in range(0, len(content), 10)))
+    assert acquisition.acquire(root, ledger, transport=transport)[0]["status"] == "verified"
+    receipts = [p for p in (root / "attempts").glob("*.json") if json.loads(p.read_text()).get("status") == "part_verified"]
+    assert len(receipts) == 3
+    if fault == "missing_receipt":
+        receipts[0].unlink()
+    else:
+        record = json.loads(receipts[0].read_text())
+        record["actual_sha256"] = "0" * 64
+        receipts[0].write_text(json.dumps(record))
+    assert acquisition.acquire(root, ledger, transport=Transport())[0]["status"] == "error"
+    assert path.read_bytes() == content
+
+
+def test_multipart_disk_reservation_refuses_before_fetch(multipart_case, monkeypatch):
+    root, ledger, _, _, path = multipart_case
+    monkeypatch.setattr(acquisition, "FREE_FLOOR", 10**30)
+    transport = Transport()
+    assert acquisition.acquire(root, ledger, transport=transport)[0]["status"] == "error"
+    assert not transport.requests
+    assert not path.exists()

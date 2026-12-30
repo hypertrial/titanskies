@@ -42,6 +42,27 @@ A successful month comparison leaves the whole file mismatch intact. Require sep
 independent evidence and an explicit scope decision before using a replacement.
 The existing 4.1 inventory validator still requires all original files byte for byte.
 
+### Latvian Observation Weeks
+
+Keep the fresh root and the historical comparison material separate. Set HISTORICAL
+to the directory containing the original `lv-*.json` files or to the original
+`Station-evidence.zip` produced by the station study. The comparator reads only
+the required historical weeks, using `evidence/lv-*.json` inside the ZIP.
+It writes no files there. Keep its JSON output private.
+
+```sh
+"$ENV/bin/python" -B latvia_equivalence.py "$HISTORICAL" "$ROOT" "$LEDGER"
+```
+
+Check all 39 weeks. For each changed response require a historical reference
+matching the ledger's byte length and digest. Compare the echoed SQL, response
+schema, ordered station, UTC clock label, parameter, exact value and missingness.
+Only the provider's row ID and full-text index can be ignored in a record.
+A field-level match leaves the whole-file discrepancy intact. A missing reference,
+an unexplained difference or a malformed input blocks the check. Neither a repeat
+download of today's data nor agreement of published flags establishes historical
+equivalence. Require a separate independent check before accepting a substitution.
+
 ## Research Provider Register
 
 These hosts apply only to the private research command. They do not extend the fire
@@ -68,6 +89,16 @@ free before a request. The supervisor must also bound all roots together, includ
 unsuccessful downloads, receipts and scratch space. A failed transfer can use the
 entire remaining allowance. Recheck outstanding reservations before resuming.
 Never reset the budget file to make a run pass.
+
+The GHCNh hourly archive uses 64 MiB ranges with a shorter final range. Each
+response must report HTTP 206 with the exact endpoints and full object length.
+On restart, the command rechecks each completed part and its receipt. It charges
+unfinished reservations in full and requests missing parts. A part without its
+receipt blocks reuse. Only the complete assembly with the ledger digest can
+become a verified archive. Keep the parts and their receipts. Budget disk for both
+the parts and a second copy of the archive during assembly, plus failed attempts.
+The transfer limit counts the network payload once per attempt. It excludes local
+assembly. An interrupted older whole-file transfer has no validated part receipts.
 
 Use a trusted current CA bundle when the interpreter lacks an issuer. For example,
 set SSL_CERT_FILE to the absolute path printed by the locked root project's
