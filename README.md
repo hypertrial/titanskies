@@ -6,6 +6,8 @@ TitanSkies is a self-hostable platform for **continuous verification of satellit
 
 ## Research and Website
 
+[Research citations and technical reports](PAPERS.md)
+
 [Mount Baker radar precipitation and modeled runoff](docs/research/mount-baker/README.md) includes the scientific findings, limitations and local replay. The static website uses the reviewed summary and figure at an exact public commit. The GOES-19 verification tools remain available locally.
 
 ## Publishing the Research Website
