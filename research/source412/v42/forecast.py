@@ -68,6 +68,22 @@ def validate_transfer(row, receipt, body):
     return modified.astimezone(UTC)
 
 
+def _check_accumulation(model, get):
+    """Require the retained table editions and accumulation step semantics."""
+    keys = (
+        "tablesVersion",
+        "localTablesVersion",
+        "typeOfTimeIncrement",
+        "indicatorOfUnitForTimeIncrement",
+        "timeIncrement",
+        "numberOfTimeRange",
+        "numberOfMissingInStatisticalProcess",
+        "typeOfStatisticalProcessing",
+    )
+    expected = {"GFS": (2, 1, 2, 255, 0, 1, 0, 1), "IFS": (32, 1, 2, 13, 450, 1, 0, 1)}
+    require(tuple(get(k) for k in keys) == expected[model], "accumulation definition")
+
+
 def read_endpoint(model, init, lead, modified, body):
     """Decode one complete GRIB2 accumulation. Retain native units before scaling."""
     import eccodes as ec
@@ -96,6 +112,7 @@ def read_endpoint(model, init, lead, modified, body):
     handle = ec.codes_new_from_message(body)
     require(handle is not None, "GRIB handle")
     try:
+        _check_accumulation(model, lambda k: ec.codes_get(handle, k))
         origin = 0 if model == "GFS" else 180
         expected = {
             "edition": 2,

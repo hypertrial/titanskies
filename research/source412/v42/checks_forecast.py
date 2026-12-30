@@ -116,3 +116,23 @@ def test_http_date_does_not_depend_on_localized_weekday_names(monkeypatch):
     monkeypatch.setattr(forecast, "parsedate_to_datetime", lambda _: Localized(2026, 8, 31, 12, tzinfo=UTC))
     row = example()
     assert validate_transfer(row, receipt(row), b"abc") == datetime(2026, 8, 31, 12, tzinfo=UTC)
+
+
+@pytest.mark.parametrize("model,master,unit,step", [("GFS", 2, 255, 0), ("IFS", 32, 13, 450)])
+def test_rejects_changed_accumulation_definition(model, master, unit, step):
+    from research.source412.v42.forecast import _check_accumulation
+
+    meta = dict(
+        tablesVersion=master,
+        localTablesVersion=1,
+        typeOfTimeIncrement=2,
+        indicatorOfUnitForTimeIncrement=unit,
+        timeIncrement=step,
+        numberOfTimeRange=1,
+        numberOfMissingInStatisticalProcess=0,
+        typeOfStatisticalProcessing=1,
+    )
+    _check_accumulation(model, meta.get)
+    for key in meta:
+        with pytest.raises(ValueError, match="accumulation"):
+            _check_accumulation(model, (meta | {key: meta[key] + 1}).get)
