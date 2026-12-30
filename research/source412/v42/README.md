@@ -90,3 +90,28 @@ sensitivity to that substitution and do not establish measurement origin.
 
 Run the offline synthetic checks from the repository root with
 `python -m pytest research/source412/v42/checks_temperature.py`.
+
+## Independent daily arithmetic check
+
+`StationDay.lean` proves the signed substitution identity, the sum of the
+negative and positive changes, the strict daily agreement boundary, the
+inclusive one-degree boundary and agreement of retained changes with the
+hit rule. Run `lean --run research/source412/v42/StationDay.lean` with Lean
+4.35.0 from the repository root. Each LF-terminated input line represents
+one axis of one station-day. The host bounds input before dispatch, checks
+the ordered UTC roster and binds the three axes to the same physical rows
+and hit mask. It must require exactly one true response per expected line.
+
+Use single spaces between tokens. Send the zero-based axis, reference mean
+in thousandths or NA, measurement code or a missing token, published sum,
+signed change, sum of negative changes, sum of positive changes, hit count,
+reference agreement bit for this axis and magnitude bit for this axis.
+Then send 24 groups of the hour index, published value, named value, hit
+bit and expected change. Use canonical decimal integers and bits 0 or 1.
+Limit each line to 4,096 bytes excluding LF. Only the temperature axis
+contributes to the one-degree statistic. All three agreement bits must
+hold for daily reproduction.
+
+The parser, physical-source bindings, completeness of station-day selection
+and cross-axis checks lie outside the arithmetic theorems. Exercise the
+protocol with `python -m pytest research/source412/v42/checks_station_day_lean.py`.
