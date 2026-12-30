@@ -1,6 +1,11 @@
 name: Paper Edition 2 Verification
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/source412/v2/**'
+      - '.github/workflows/paper-edition2.yml'
   pull_request:
     paths:
       - 'research/source412/v2/**'

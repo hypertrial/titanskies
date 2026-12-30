@@ -1,9 +1,13 @@
+import copy
 import hashlib
+import io
 import json
+import subprocess
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 import verify_release as v
 
@@ -70,6 +74,87 @@ class VerificationTests(unittest.TestCase):
             (root / "out2").mkdir()
             with self.assertRaises(ValueError):
                 v.safe_extract(root / "bad.zip", root / "out2")
+
+
+class EndToEndVerificationTests(unittest.TestCase):
+    def fixture(self, duplicate=False):
+        def zipped(entries):
+            buffer = io.BytesIO()
+            with zipfile.ZipFile(buffer, "w") as archive:
+                for name, body in entries:
+                    archive.writestr(name, body)
+            return buffer.getvalue()
+
+        entries = [("Source412-v1/verify.py", "pass")]
+        if duplicate:
+            entries.append(entries[0])
+        data = {
+            v.ORIGINAL: zipped(entries),
+            v.COMPANION: zipped([("bettong41/README.md", "companion")]),
+            "README.md": b"release",
+        }
+        commit = "a" * 40
+        hashes = {name: v.digest(value) for name, value in data.items()}
+        record = {
+            "schema": "source412.release-verification/2",
+            "tag": v.TAG,
+            "commit": commit,
+            "assets": hashes,
+            "key_checks": ["check"],
+            "tools": ["python"],
+            "limitations": ["scope"],
+        }
+        data["verification.json"] = json.dumps(record).encode()
+        data["SHA256SUMS"] = "".join(f"{v.digest(value)}  {name}\n" for name, value in data.items()).encode()
+        assets = [
+            {"id": i, "name": name, "size": len(value), "state": "uploaded", "browser_download_url": "https://github.com/" + name}
+            for i, (name, value) in enumerate(data.items())
+        ]
+        release = {"id": 7, "tag_name": v.TAG, "draft": False, "prerelease": False, "immutable": True, "assets": assets}
+        return data, release, commit
+
+    def run_verify(self, data, releases, commits, replay_error=None):
+        with (
+            patch.object(v, "ORIGINAL_SHA", v.digest(data[v.ORIGINAL])),
+            patch.object(v, "COMPANION_SHA", v.digest(data[v.COMPANION])),
+            patch.object(v, "api", side_effect=releases),
+            patch.object(v, "release_commit", side_effect=commits),
+            patch.object(v, "fetch", side_effect=lambda url, limit: data[url.rsplit("/", 1)[-1]]),
+            patch.object(v.subprocess, "run", side_effect=replay_error) as replay,
+        ):
+            v.verify(v.digest(data["SHA256SUMS"]), "a" * 40)
+            return replay.call_count
+
+    def test_success_and_tag_changes(self):
+        data, release, commit = self.fixture()
+        self.assertEqual(self.run_verify(data, [release, release], [commit, commit]), 1)
+        for commits in (["b" * 40], [commit, "b" * 40]):
+            with self.subTest(commits=commits), self.assertRaisesRegex(ValueError, "tag"):
+                self.run_verify(data, [release], commits)
+
+    def test_unpublished_or_mutable_release_rejected(self):
+        data, release, commit = self.fixture()
+        for field, value in (("draft", True), ("prerelease", True), ("immutable", False), ("tag_name", "other")):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.run_verify(data, [release | {field: value}], [commit])
+
+    def test_changed_release_inventory_rejected(self):
+        data, release, commit = self.fixture()
+        changed = copy.deepcopy(release)
+        changed["assets"][0]["id"] += 100
+        with self.assertRaisesRegex(ValueError, "release changed"):
+            self.run_verify(data, [release, changed], [commit, commit])
+
+    def test_failed_replay_propagates(self):
+        data, release, commit = self.fixture()
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.run_verify(data, [release], [commit], subprocess.CalledProcessError(1, "verify.py"))
+
+    def test_duplicate_zip_member_rejected_in_verify(self):
+        with self.assertWarns(UserWarning):
+            data, release, commit = self.fixture(duplicate=True)
+        with self.assertRaisesRegex(ValueError, "duplicate archive path"):
+            self.run_verify(data, [release], [commit])
 
 
 if __name__ == "__main__":
