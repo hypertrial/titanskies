@@ -71,3 +71,22 @@ use its own locked distribution.
 The two selected reports do not establish population uniqueness or a cause.
 Shared decoding assumptions require separate challenges before any later
 acceptance. This diagnostic does not score the release candidate.
+
+## Daily temperature sensitivity
+
+Use `temperature.assess_day` with the full eligible station-day and the
+independently determined positional hit for each physical occurrence. The
+caller checks the input roster and all joins against the source inventories.
+Use UTC and integer thousandths in temperature, wind speed and station
+pressure order. Supply all three daily means with their measurement codes.
+A missing mean is `None`. An incomplete day, a non-whole hour, multiple
+observations in an hour or a day without a hit produces no result.
+
+Retain the complete result even if the three daily means fail to reproduce.
+The comparison is strict at 0.05 in each published unit. Apply the one-degree
+temperature threshold to the matched population for the reported statistic.
+The hourly deltas replace only hits with the named reports. They describe
+sensitivity to that substitution and do not establish measurement origin.
+
+Run the offline synthetic checks from the repository root with
+`python -m pytest research/source412/v42/checks_temperature.py`.
