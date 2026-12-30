@@ -1,4 +1,4 @@
-"""Opt-in synthetic exchange against a v4 development checkout, with no installation."""
+"""Opt-in synthetic exchange against an installed Bettong 4.1.0 distribution."""
 
 import argparse
 import shutil
@@ -6,6 +6,8 @@ import sys
 import tempfile
 from datetime import timedelta
 from pathlib import Path
+
+from ingest.bettong_runtime import require_bettong
 
 from . import adapter, second, synthetic
 from .frame import START, canonical, digest, file_digest, iso, parse
@@ -78,21 +80,38 @@ def exercise(folder, count):
                     raise ValueError("structural verdict mismatch")
             if not exchange.compare_pairs(other, pairs[:-1]):
                 raise ValueError("missing frame position went undetected")
+            if audit and count == 3:
+                rows = list(primary())
+                index = next(i for i, row in enumerate(rows) if row[1] == "block")
+                row = rows[index]
+                for name, changed in (
+                    ("missing", rows[:index] + rows[index + 1 :]),
+                    ("duplicate", rows[:index] + [row] + rows[index:]),
+                    ("coordinate", rows[:index] + [(*row[:3], dict(row[3], x="999999"))] + rows[index + 1 :]),
+                    ("payload", rows[:index] + [(*row[:3], dict(row[3], payload="altered"))] + rows[index + 1 :]),
+                ):
+                    if not exchange.compare_rows(other, changed):
+                        raise ValueError(f"{name} row change went undetected")
+                wrong = [(claim, unit, "UNSAT" if i == 0 else word) for i, (claim, unit, word) in enumerate(words)]
+                if not exchange.compare_verdicts(other, wrong):
+                    raise ValueError("wrong verdict went undetected")
+                try:
+                    pipeline._require_fits(compiled, {"published": [1, 300], "block": [300, 2**23]}, 0, 1)
+                except Exception as exc:
+                    if getattr(exc, "code", None) != "unit_too_large":
+                        raise
+                else:
+                    raise ValueError("oversized claim went undetected")
+                print("PASS synthetic controls: missing, duplicate, coordinate, payload, pair, verdict, size", flush=True)
             print("PASS synthetic coverage", dict(audit=audit, sources=count, rows=other.rows, pairs=other.pairs), flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("checkout", type=Path)
     parser.add_argument("--scans", type=int, choices=(3, 2016), default=3)
     parser.add_argument("--scratch", type=Path, required=True)
     args = parser.parse_args()
-    src = (args.checkout / "src").resolve(strict=True)
-    sys.path.insert(0, str(src))
-    import bettong
-
-    if not Path(bettong.__file__).resolve().is_relative_to(src):
-        raise ValueError("wrong engine")
+    require_bettong()
     with tempfile.TemporaryDirectory(dir=args.scratch.resolve(strict=True)) as tmp:
         exercise(Path(tmp), args.scans)
 

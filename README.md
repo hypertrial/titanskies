@@ -73,6 +73,30 @@ scripts/run_python.sh scripts/fire.py prove --broken               # negative co
 scripts/run_python.sh scripts/fire.py backfill --start 2026-05-25T00:00:00Z --end 2026-05-31T23:59:59Z --max-scans 24 --out .cache/fire/report.json
 ```
 
+## Bettong Verification
+
+[GLM hierarchy](docs/GLM_VERIFICATION.md) and [Fire Capacity](research/fire_capacity/README.md) use the
+optional Bettong 4.1.0 wheel on Apple Silicon with Python 3.12. It targets macOS 27.0 and was tested
+on 27.3. [Source 412](research/source412/STUDY.md) uses its own lock and environment.
+The ingestion service does not install Bettong.
+
+Use a new environment outside this checkout for the verification extra. Keep the original checkout,
+lock, environment and evidence together for historical replay. Running `make setup` in a historical
+checkout would change its environment.
+
+```sh
+umask 077
+export BETTONG_ENV="$(mktemp -d)/env"
+UV_PROJECT_ENVIRONMENT="$BETTONG_ENV" uv sync --locked --all-extras --python 3.12
+"$BETTONG_ENV/bin/python" -B -c 'from ingest.bettong_runtime import require_bettong; require_bettong()'
+export PATH="$BETTONG_ENV/bin:$PATH"
+make PY=python check
+make PY=python verify
+```
+
+On other platforms the root lock omits Bettong from installation. Run the separate verification checks
+on a supported Mac before accepting a new investigation.
+
 ## Source development
 
 Use Chicago title case (18th edition) for publication headings and chart labels. Keep explanatory sentences in sentence case and preserve scientific units.
