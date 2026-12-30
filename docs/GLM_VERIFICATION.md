@@ -45,7 +45,43 @@ This is a zero-yield assurance result in the best sense: the hierarchy bookkeepi
 - **Frozen contract.** [`shared/glm-hierarchy-contract-v1.json`](../shared/glm-hierarchy-contract-v1.json) lists each file with its SHA-256 and supplier checksum. The published table, ledger and replay kit stay outside this repository.
 - **Negative scalar counts stop the run.** The Lean program answers `error` for them, and Bettong does not publish past a disagreement.
 
-Install both extras with `uv sync --extra research --extra verification`, build the Lean programs with `make lean-build`, and see the module's docstring for the folders it needs. The service never installs Bettong.
+Follow the [isolated verification setup](../README.md#bettong-verification) and keep the original environment intact. Build the Lean programs with `make lean-build`. Run the following commands from the repository root with `"$BETTONG_ENV/bin"` first on `PATH`. The service never installs Bettong.
+
+## Preparing a Bettong 4.1 Edition
+
+Bettong 4.1 uses a new contract, a fresh data root and a new ledger. The historical v1.1.0 environment, contract, ledger and replay kit remain the authority for replaying the earlier edition. The new reader exposes the 13 counts as compact text rows, and a separately pinned `h5py` program reads the raw files and decides closure independently. Both readers retain the distinction between matching, missing and different supplier checksums. The program and its interpreter are pinned; the interpreter's installed packages must also be recorded and checked by the operator.
+
+With the approved 4.1.0 wheel and research dependencies installed, build the Lean checker and prepare an unused output directory:
+
+```sh
+python -m ingest.glm.prepare \
+  --output /path/to/new-edition \
+  --raw /path/to/350-pinned-files \
+  --golden /path/to/retained/golden.nc \
+  --registry /path/to/retained/data-sources.json \
+  --example /path/to/independently-authored/example-directory \
+  --checksums /path/to/author-checksums.json
+```
+
+The preparation checks the retained contract and registry pins, each source SHA-256 and supplier MD5, the golden file, the example file bindings, the worked-example documents and the Lean binary. It refuses an existing output or a path inside the historical roots. The example directory holds the author's `example.json` and invented NetCDF files; its separate checksums JSON maps each file name to `sha256` and `supplier_md5` (or `null`). An author who has not seen the contract or lab code must record the example in the new ledger using `bettong example` and their own scaffolder session before freeze. A changed rule, document or checker pin requires that independent recording again. Keep the author's source files and earlier records, including refusals.
+
+Set `TITANSKIES_GLM_HIERARCHY_RUN_DIR` to the prepared edition, `TITANSKIES_GLM_HIERARCHY_DATA_DIR` to another fresh external directory, and `TITANSKIES_GLM_HIERARCHY_RAW_DIR` to the pinned source directory. Run `python -m ingest.glm.investigation --help` for the guarded phases. The code checks the installed Bettong payload before starting, rejects the historical roots and refuses source paths that escape the raw directory. Qualification, independent review, replay and file-by-file comparison against the retained 350-file evidence remain necessary before claiming equivalence or promotion. Local preparation does not establish a new scientific result.
+
+### Verify the New Edition
+
+Keep a dedicated environment for this edition. Use a fresh cache directory with each Python command, for example `python -B -X pycache_prefix="$(mktemp -d)" -m ingest.glm.investigation --help`. Record the exact source revision and any uncommitted file hashes, the frozen window and the installed toolchain. Each participant supplies their own agent and session IDs. After the independent author records the example, use the following form for one phase at a time.
+
+```sh
+python -B -X pycache_prefix="$(mktemp -d)" -m ingest.glm.investigation "$PHASE" \
+  --agent-id "$ACTOR" --session-id "$SESSION" --git-revision "$REVISION" \
+  --workers 1 --json
+```
+
+1. Run `freeze`, then `fetch`. Compare the resulting frame and file digests with the retained contract before starting the audit.
+2. Run `audit` with `--window "$WINDOW"`, then `qualify`. Confirm that all expected files were checked, the controls passed and no solver or reader disagreement remains. Resolve contradictions through the review process before running `candidate`.
+3. Have a separate verifier reproduce the candidate and run `attest` with their own identity and session. Compare all 350 file keys, all 4,550 counts, checksum states, verdicts and Lean results against the historical evidence. Preserve any discrepancy and stop before promotion.
+4. For an authorized private edition, run `promote` into the new investigation, then `replay` and `kit` with `--out "$NEW_KIT" --solver lab` on the kit phase. Check the trusted claim digest, 350 verified files, no inconclusive results and full replay. Keep the kit outside the checkout.
+5. For rollback, stop the new run and keep all attempts. Reopen the original checkout and v1.1.0 environment with the historical kit and trusted claim digest. Do not copy the new ledger, contract or data files over the old edition.
 
 ## Limitations
 

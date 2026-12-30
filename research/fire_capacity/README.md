@@ -17,17 +17,20 @@ The optional exchange checks for 8 GiB above the floor before it starts.
 umask 077
 .venv/bin/python -B -m pytest tests/research/test_fire_blocks.py tests/research/test_fire_capacity.py tests/research/test_fire_quarter.py
 .venv/bin/python -B -m research.fire_capacity pilot --workers 4 --out "$PRIVATE/pilot.json"
-.venv/bin/python -B -m research.fire_capacity.smoke "$TRUSTED_V4_CHECKOUT" --scratch "$PRIVATE"
-.venv/bin/python -B -m research.fire_capacity.smoke "$TRUSTED_V4_CHECKOUT" --scratch "$PRIVATE" --scans 2016
+"$BETTONG_ENV/bin/python" -B -m research.fire_capacity.smoke --scratch "$PRIVATE"
+"$BETTONG_ENV/bin/python" -B -m research.fire_capacity.smoke --scratch "$PRIVATE" --scans 2016
 ```
 
-The optional exchange executes the supplied checkout's Python source inside the
-current environment. Use a reviewed checkout. This exercise leaves the installed
-dependency pin unchanged. The small exchange tests compare and audit modes
-with 2,013 missing slots. The larger one exercises audit mode on a complete
-synthetic week. Both use the candidate rule compiler, unit limits, second-reader
-subprocess and on-disk row, pair and verdict comparisons. Engine internals may
-change before release.
+For the optional exchange, use an isolated Python 3.12 Apple Silicon environment
+with the approved `bettong==4.1.0` wheel (SHA-256
+`84f4bdfdb7e68dbb54b7435fe87d8dee71fbef0b0c3fca7e727f597ccc7b2fd6`)
+and the locked research dependencies installed. Verify the wheel digest before
+installation. The command verifies the installed release identity and files before import. The small
+exchange tests compare and audit modes with 2,013 missing slots, and controls
+for missing or duplicate rows, altered coordinates and payloads, a missing pair,
+a wrong verdict and an oversized claim. The larger one exercises audit mode on a complete
+synthetic week. Both use the release rule compiler, unit limits, second-reader
+subprocess and on-disk row, pair and verdict comparisons.
 
 The pilot creates deterministic full-resolution scenes with different scan
 identities and repeated empty, full and mixed patterns. It compares all row
