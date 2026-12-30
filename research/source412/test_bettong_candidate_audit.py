@@ -158,3 +158,13 @@ def test_inventory_coverage_duplicate_days_and_bounds(example):
 def test_aliased_reader_paths_are_refused(example):
     with pytest.raises((ValueError, OSError)):
         invoke(example, right=example[2])
+
+
+def test_conversion_preserves_tokens_scales_and_missing_values():
+    for value in (b"0", b"10", b"1000", b"27315", b"-1"):
+        for scale, offset in ((10, -273150), (100, 0)):
+            expected = b"" if value == b"-1" else str(int(value) * scale + offset).encode()
+            assert audit._scaled(value, scale, offset) == expected
+    for invalid in (b"10 ", b"+10", b"10.0", b"", b"1" * 25):
+        with pytest.raises(ValueError):
+            audit._scaled(invalid, 100, 0)

@@ -56,7 +56,32 @@ def _descriptor(file):
     return path
 
 
-def classify(db, rewind=None):
+def _materialize_raw(db, path, *, limit=1_800_000_000):
+    """Cache all decoded fields; interrupt an oversized scratch write."""
+    stop = threading.Event()
+    exceeded = threading.Event()
+
+    def monitor():
+        while not stop.wait(0.05):
+            if path.exists() and path.stat().st_size > limit:
+                exceeded.set()
+                db.interrupt()
+                return
+
+    watcher = threading.Thread(target=monitor, daemon=True)
+    watcher.start()
+    escaped = str(path).replace("'", "''")
+    try:
+        db.execute(f"copy (select * from raw) to '{escaped}' (format parquet, compression zstd)")
+    finally:
+        stop.set()
+        watcher.join()
+    require(not exceeded.is_set() and path.stat().st_size <= limit)
+    db.execute("drop view raw")
+    db.execute(f"create temp view raw as select * from read_parquet('{escaped}')")
+
+
+def classify(db, rewind=None, materialize=None):
     categories = collections.Counter()
     dist = collections.Counter()
     months = []
@@ -75,6 +100,8 @@ def classify(db, rewind=None):
  select n,mask,count(*),countif(f is null or f<=0 or r is null or r<2 or low=0 or n<>bit_count(mask)
  or not ok or stations<>n or times<>n or stamps<>1) from grouped group by n,mask order by n,mask""").fetchall()
     require(grain and not any(errors for _, _, _, errors in grain))
+    if materialize is not None:
+        materialize()
     if rewind is not None:
         rewind()
     totals = db.execute("""select count(*),countif(utc[:7] not between '2026-03' and '2026-12'
@@ -233,8 +260,9 @@ def verify_gzip(stream, *, size, sha256, logical_size, logical_sha256, deadline)
     stream.seek(0)
 
 
-def audit(census: Path, weather: Path, targets: Path, scratch: Path):
-    return _audit(census, weather, targets, scratch)
+def audit(census: Path, weather: Path, targets: Path, scratch: Path, *, materialize=False):
+    require(type(materialize) is bool)
+    return _audit(census, weather, targets, scratch, materialize=True) if materialize else _audit(census, weather, targets, scratch)
 
 
 def audit_gzip(census: Path, weather: Path, targets: Path, scratch: Path, *, size, sha256, deadline):
@@ -243,7 +271,7 @@ def audit_gzip(census: Path, weather: Path, targets: Path, scratch: Path, *, siz
     return result
 
 
-def _audit(census: Path, weather: Path, targets: Path, scratch: Path, *, gzip_binding=None):
+def _audit(census: Path, weather: Path, targets: Path, scratch: Path, *, gzip_binding=None, materialize=False):
     with ExitStack() as stack:
         inputs = dict(census=census, weather=weather, targets=targets)
         handles = {}
@@ -315,7 +343,12 @@ def _audit(census: Path, weather: Path, targets: Path, scratch: Path, *, gzip_bi
             columns={"minute_no": "BIGINT", "identity_key": "VARCHAR", "sid": "VARCHAR", "t": "INTEGER", "w": "INTEGER", "p": "INTEGER"},
         ).create_view("expected")
         db.read_parquet(_descriptor(handles["weather"][0])).create_view("weather")
-        report = classify(db, rewind=(lambda: handles["census"][0].seek(0)) if gzip_binding is not None else None)
+        rewind = (lambda: handles["census"][0].seek(0)) if gzip_binding is not None else None
+        report = (
+            classify(db, rewind=rewind, materialize=lambda: _materialize_raw(db, Path(tmp) / "raw.parquet"))
+            if materialize
+            else classify(db, rewind=rewind)
+        )
         if gzip_binding is not None:
             require(time.monotonic() < gzip_binding[2])
         require(report["triples_sha256"] == "0dac9ea265e3ef9d77d041a6b461a462caafe5450b9436ebf579f0710fc2faa1")

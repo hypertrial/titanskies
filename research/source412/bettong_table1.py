@@ -23,6 +23,7 @@ import bettong_evidence as historical
 import bettong_weather_bridge as weather_bridge
 from bettong.canonical import canonical_json_bytes, sync_directory
 
+DAILY_PIN = "412887aadf6c4e803e1831d5aad4d93e9099dc10cb07f358b66459b46d279319"
 CENSUS_PIN = "61451a77812990b9920e5f62576da3cffb7d85964dd8e7ec80e8c7c8e41b381c"
 
 
@@ -152,7 +153,14 @@ def _write(path, raw):
 
 
 def _branches(stations, weather, deadline, *, audits=None):
-    """Run station subprocesses alongside the main thread's spawned weather pool.
+    """Keep the original main-thread weather scheduling for ordinary runs."""
+    tasks = (stations,) if audits is None else (stations, audits)
+    archive, station, *checks = _joined(weather, deadline, *tasks)
+    return station, archive, *checks
+
+
+def _joined(foreground, deadline, *background):
+    """Run independent branches, keeping foreground work on the calling thread.
 
     The caller must supervise all descendant groups and enforce the hard deadline.
     Cancellation stops further stages and lets in-flight work drain before return.
@@ -167,13 +175,12 @@ def _branches(stations, weather, deadline, *, audits=None):
             raise
 
     _check(deadline)
-    with ThreadPoolExecutor(max_workers=1 if audits is None else 2) as pool:
+    with ThreadPoolExecutor(max_workers=len(background)) as pool:
         futures = []
         try:
-            futures.append(pool.submit(task, stations))
-            if audits is not None:
-                futures.append(pool.submit(task, audits))
-            archive = weather(cancel)
+            for fn in background:
+                futures.append(pool.submit(task, fn))
+            main = foreground(cancel)
             results = [f.result(timeout=max(0, deadline - time.monotonic())) for f in futures]
         except CancelledError:
             cancel.set()
@@ -187,7 +194,7 @@ def _branches(stations, weather, deadline, *, audits=None):
         finally:
             cancel.set()
     _check(deadline)
-    return results[0], archive, *results[1:]
+    return main, *results
 
 
 def investigate(
@@ -205,6 +212,8 @@ def investigate(
     overlap=False,
     overlap_audits=False,
     paper_receipt=None,
+    prepare_paper=None,
+    workspace=None,
     workers=4,
     record_days=False,
 ):
@@ -229,6 +238,8 @@ def investigate(
     _need(type(record_days) is bool)
     compressed = inputs.census_gzip
     _need(type(overlap_audits) is bool and (not overlap_audits or (overlap and compressed is None)))
+    if prepare_paper is not None:
+        _need(callable(prepare_paper) and overlap_audits and paper_receipt is not None)
     if compressed is not None:
         _need(
             isinstance(compressed, CensusGzip)
@@ -254,7 +265,8 @@ def investigate(
     if paper_receipt is not None:
         _need("paper" not in paths)
         paths["paper"] = paper_receipt
-        reference.update(_read({"paper": paper_receipt}))
+        if prepare_paper is None:
+            reference.update(_read({"paper": paper_receipt}))
     provenance = paths.pop("projection")
     outputs = json.loads(reference["projection"])["outputs"]
     spec = Search(
@@ -268,8 +280,16 @@ def investigate(
     candidates = (p / "full3-audit-candidate-a.tsv", p / "full3-candidate-b.tsv")
     targets = (p / "full2-target-a.tsv", p / "full3-target-b.tsv")
     _need(output.absolute() == output.resolve() and not output.parent.stat().st_mode & 0o077)
+    if workspace is not None:
+        _need(prepare_paper is not None and record_days and workspace.is_absolute())
+        parent = workspace.parent
+        owner = parent.stat()
+        _need(parent.resolve(strict=True) == parent and owner.st_uid == os.geteuid() and not owner.st_mode & 0o077)
+        _need(workspace != output and output not in workspace.parents and workspace not in output.parents)
+        workspace.mkdir(mode=0o700)
     output.mkdir(mode=0o700)
-    scratch = output / "scratch"
+    work = output if workspace is None else workspace
+    scratch = work / "scratch"
     scratch.mkdir(mode=0o700)
     stages = {}
 
@@ -281,29 +301,21 @@ def investigate(
         stages[name] = time.monotonic() - start
         return result
 
+    def station(cancel, *, second=False):
+        fn = census_reader.second_census if second else census_reader.replay
+        return stage(
+            "second_census" if second else "census",
+            fn,
+            inputs.raw_station_archive,
+            dual.reader if second else inputs.station_reader,
+            inputs.members,
+            deadline=deadline,
+            **({"assets": assets} if second else {}),
+            **({} if cancel is None else {"cancel": cancel}),
+        )
+
     def stations(cancel):
-        timing = {}
-
-        def read(name, fn, reader, **kwargs):
-            _check(deadline)
-            start = time.monotonic()
-            result = fn(
-                inputs.raw_station_archive,
-                reader,
-                inputs.members,
-                deadline=deadline,
-                **kwargs,
-                **({} if cancel is None else {"cancel": cancel}),
-            )
-            _check(deadline)
-            timing[name] = time.monotonic() - start
-            return result
-
-        census = read("census", census_reader.replay, inputs.station_reader)
-        second = None
-        if dual is not None:
-            second = read("second_census", census_reader.second_census, dual.reader, assets=assets)
-        return census, second, timing
+        return station(cancel), station(cancel, second=True) if dual is not None else None
 
     def weather(cancel):
         return stage(
@@ -319,7 +331,7 @@ def investigate(
             workers,
             False,
             inputs.alternate_roots,
-            **({"day_log": output / "weather-days.jsonl"} if record_days else {}),
+            **({"day_log": work / "weather-days.jsonl"} if record_days else {}),
             **({} if dual is None else {"second_table": dual.table}),
             **({} if cancel is None else {"cancel": cancel}),
             deadline=deadline,
@@ -347,7 +359,15 @@ def investigate(
         )
         active()
         if compressed is None:
-            target_report = stage("target_audit", target_audit.audit, inputs.census, inputs.parquet, targets[0], scratch)
+            target_report = stage(
+                "target_audit",
+                target_audit.audit,
+                inputs.census,
+                inputs.parquet,
+                targets[0],
+                scratch,
+                **({"materialize": True} if prepare_paper is not None else {}),
+            )
         else:
             target_report = stage(
                 "target_audit",
@@ -362,14 +382,28 @@ def investigate(
             )
         return bridge, candidate_report, target_report
 
-    if overlap_audits:
-        (census, second, timing), archive, checks = stage("readers_wall", _branches, stations, weather, deadline, audits=audits)
+    if prepare_paper is not None:
+        # Paper controls own SIGALRM and stdout. Run them on the main thread
+        # while independent readers process their own streams. Defer the
+        # memory-heavy target audit until the paper controls have completed.
+        def controls(cancel):
+            if cancel.is_set():
+                raise CancelledError
+            prepare_paper(cancel)
+            _check(deadline)
+            reference.update(_read({"paper": paper_receipt}))
+            return audits(cancel)
+
+        checks, census, second, archive = stage(
+            "readers_wall", _joined, controls, deadline, station, lambda cancel: station(cancel, second=True), weather
+        )
+    elif overlap_audits:
+        (census, second), archive, checks = stage("readers_wall", _branches, stations, weather, deadline, audits=audits)
     elif overlap:
-        (census, second, timing), archive = stage("readers_wall", _branches, stations, weather, deadline)
+        (census, second), archive = stage("readers_wall", _branches, stations, weather, deadline)
     else:
-        census, second, timing = stations(None)
+        census, second = stations(None)
         archive = weather(None)
-    stages.update(timing)
     bridge, candidate_report, target_report = checks if overlap_audits else audits(None)
     audited = {name: reference[name] for name in ("archive", "bridge", "candidates", "targets", "census")}
     comparison = (audited, census, archive, bridge, candidate_report, target_report)
@@ -379,6 +413,13 @@ def investigate(
         _need(canonical_json_bytes(assets) == canonical_json_bytes(dual.assets))
         raw = compare_dual(*comparison, second, assets)
     _need(_read({**paths, "projection": provenance}) == reference and not any(scratch.iterdir()))
+    if workspace is not None:
+        # Keep high-churn intermediates off the evidence volume. Only publish
+        # the ordered diagnostic after both readers and all audits agree.
+        journal = workspace / "weather-days.jsonl"
+        payload, _ = candidate_audit._read_bounded(journal, 4_000_000)
+        _need(len(payload.splitlines()) == 266 and _sha(payload) == DAILY_PIN)
+        _write(output / journal.name, payload)
     paths["raw"] = output / "raw.json"
     _write(paths["raw"], raw)
     bindings = dict(provenance_path=provenance, evidence=paths, trusted=trusted)

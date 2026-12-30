@@ -1,6 +1,6 @@
 # Run the Source 412 Study Locally
 
-Use **`study.py investigation` with published Bettong 3.0.0** by default for
+Use **`study.py investigation` with published Bettong 4.1.0** by default for
 new private Source 412 investigations. Start here for the December 18 study.
 The other commands below cover specific editions and diagnostic checks.
 The [original replay](../../docs/research/source412/replay.md) remains
@@ -14,12 +14,16 @@ absolute path of the authorized [role plan](#run-the-december-18-table-1-investi
 and obtain `PLAN_SHA256` independently. Run once per role under the external
 resource monitor.
 Start the common elapsed clock before the first invocation. Record every
-handoff, wait and failed attempt through replay.
+handoff, wait and failed attempt through reviewed replay. For a timed run,
+the supervisor sets `DEADLINE` once to the starting Python `time.monotonic()`
+value plus 3,600 seconds. Pass that same absolute value to each invocation
+on the same boot. Enforce it externally for the entire process tree and
+auxiliary checks too. Check wall time independently to catch sleep.
 
 ```sh
 "$ENV/bin/python" -IB study.py investigation --data "$DATA" \
   --evidence "$EVIDENCE" --plan "$PLAN" --plan-sha256 "$PLAN_SHA256" \
-  --output "$ATTEMPT/investigation"
+  --deadline-monotonic "$DEADLINE" --output "$ATTEMPT/investigation"
 ```
 
 The command runs the Daugavpils witness, the full ordering comparison,
@@ -28,6 +32,31 @@ retained sources and runs both station readers and both weather decoders.
 Independent audits of the retained projections can proceed while those
 readers run. Every branch must finish and agree before the search proceeds.
 Do not add overlapping stage times to measure elapsed time.
+
+For a faster integrated run, freeze `"parallel_readers": true` and
+`"workers": 4` in the operator plan and preserve both across handoffs.
+Both station streams run independently alongside the daily weather jobs.
+The main thread runs the paper checks, then audits the projections.
+After validating the complete physical row grain, the target audit decodes
+the uncompressed census into private temporary Parquet once per role.
+It retains every field as text and compares all monthly occurrences with
+multiplicity. Reserve space for both the temporary file and spill. Keep
+the original sequential station schedule for plans without this option.
+
+When the external drive stalls during temporary writes, add `scratch_root`
+to the pinned parallel plan. Use a fresh canonical absolute directory with
+mode 0700 on local storage outside both the data and output trees. Monitor the combined disk
+usage of this directory and the role output, and reserve space on both
+volumes. Each role creates its own exclusive subdirectory. Partial journals
+stay there on failure. The ordered 266-day journal must match its frozen
+digest before it is copied to the evidence volume or used for handoff.
+
+A timing pass requires three fresh roles, matching scientific and daily
+receipts, an independent SQL comparison, a committed verifier draw and
+arithmetic checks, independent scientific review and successful replay
+of the reviewed heads within the common hour. Keep the failed record
+on any discrepancy, monitor interruption or timeout. A diagnostic result
+alone cannot certify the clock or broader release criteria.
 
 Use the role handoffs below with the operator run at
 `investigation/table1/run` and the verifier ledger at
@@ -46,10 +75,12 @@ verification or production readiness.
 ## Install and Check Bettong
 
 Use a fresh absolute `ENV` path outside the checkout for the dedicated Python
-3.12 project. Leave the root project and GLM's Bettong v1.1.0 pin alone.
+3.12 project. Keep the root project and its GLM verification environment separate.
+Preserve the historical Bettong 3.0.0 environment and its original lock for
+replay; a new version cannot replace the original provenance.
 The lock selects the single Apple Silicon wheel from PyPI. The wheel targets
 macOS 27.0 and was tested on 27.3 only. Its SHA-256 is
-`5c2ad1962eb226be58e4217a0fddf26d593932c31f9221429df890eaff6e4458`.
+`84f4bdfdb7e68dbb54b7435fe87d8dee71fbef0b0c3fca7e727f597ccc7b2fd6`.
 Verify this entry against the approved release before the locked sync.
 Reserve installation and cache space first.
 
@@ -71,9 +102,9 @@ study. Use the same interpreter for every command in that study.
   set -eu
   cd "$ENV/lib/python3.12/site-packages/bettong/bin"
   shasum -a 256 -c - <<'HASHES'
-b0e6877c70171804534ca850e3cc91ca19a5919c15b3aae5bc6e37f5d7134215  bettong-engine
-bb5790ae40e467a8f808b80e9daf92eef464dbd86d0cc75cba954e539ca20492  bettong-check
-8c4adfb92a78d01395a40f963dd9a064575e0c3dece8256dfbfede24025f184d  bettong-proof.json
+8c956497e7f1e7ab90bff7f02377ade84356ebdadcb14a3a8096966ee5c88613  bettong-engine
+1f12081d7d9d7073a543e040eaa6cba9511d903cdcd01c6ccc902b8dbffbf734  bettong-check
+1c58b07ce09aadc1ce3809353636dd2ad1cd630fec2f86f3820e86a429e32c6f  bettong-proof.json
 HASHES
 )
 "$ENV/bin/python" -IB study.py --help

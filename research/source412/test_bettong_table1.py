@@ -608,3 +608,90 @@ def test_audit_overlap_preserves_raw_evidence(investigate_case, monkeypatch):
         )
         assert result["replayed_verification_head"] == "d" * 64
     assert (root / "overlap/raw.json").read_bytes() == (root / "serial-audits/raw.json").read_bytes()
+
+
+@pytest.mark.parametrize("fault", [None, "paper", "mutated", "journal", "reused", "link"])
+def test_parallel_readers_join_before_evidence(investigate_case, monkeypatch, fault):
+    import threading
+
+    import bettong_target_audit as target
+
+    inputs, paths, root, ledger, verification, calls, _, deadline = investigate_case
+    dual = table1.DualReaders(reader=root / "reader", assets={}, table=root / "table")
+    receipt = root / "cases.json"
+    workspace = root / "temporary"
+    journal = b"day\n" * 266
+    monkeypatch.setattr(table1, "DAILY_PIN", hashlib.sha256(journal).hexdigest())
+    if fault == "reused":
+        workspace.mkdir()
+    elif fault == "link":
+        workspace.symlink_to(root)
+    ready = threading.Barrier(4, timeout=5)
+    seen = {}
+
+    def read(name):
+        def branch(*args, cancel, **kw):
+            if name == "weather":
+                assert args[6] == workspace / "scratch"
+                assert kw["day_log"] == workspace / "weather-days.jsonl"
+                kw["day_log"].write_bytes(journal if fault != "journal" else journal.replace(b"day", b"bad"))
+            seen[name] = (cancel, args[1])
+            ready.wait()
+            return {"stage": name}
+
+        return branch
+
+    def prepare(cancel):
+        assert threading.current_thread() is threading.main_thread()
+        ready.wait()
+        assert seen["second"] == (cancel, dual.reader)
+        assert seen["primary"] == (cancel, inputs.station_reader)
+        assert seen["weather"][0] is cancel
+        if fault == "paper":
+            raise ValueError("paper mismatch")
+        receipt.write_bytes(b"fresh")
+
+    def audit(*args, materialize):
+        assert materialize and receipt.read_bytes() == b"fresh"
+        if fault == "mutated":
+            receipt.write_bytes(b"changed")
+        return {"stage": "target"}
+
+    monkeypatch.setattr(target, "audit", audit)
+    monkeypatch.setattr(table1.census_reader, "replay", read("primary"))
+    monkeypatch.setattr(table1.census_reader, "second_census", read("second"))
+    monkeypatch.setattr(table1.weather_reader, "replay", read("weather"))
+    monkeypatch.setattr(table1, "compare_dual", lambda *args: b"identical synthetic report")
+
+    def run():
+        return table1.investigate(
+            inputs,
+            paths,
+            root / "out",
+            operator="operator",
+            trusted="a" * 64,
+            deadline=deadline,
+            verification=verification,
+            replay=(ledger, "d" * 64),
+            dual=dual,
+            overlap=True,
+            overlap_audits=True,
+            paper_receipt=receipt,
+            prepare_paper=prepare,
+            record_days=True,
+            workspace=workspace,
+        )
+
+    if fault in ("link", "reused"):
+        with pytest.raises(FileExistsError):
+            run()
+        assert not calls and not (root / "out").exists()
+    elif fault:
+        with pytest.raises(ValueError, match="paper mismatch" if fault == "paper" else "evidence disagree"):
+            run()
+        assert not calls and not (root / "out/raw.json").exists()
+    else:
+        assert run()["replayed_verification_head"] == "d" * 64
+        assert len(calls) == 1
+        assert (root / "out/raw.json").read_bytes() == b"identical synthetic report"
+        assert (root / "out/weather-days.jsonl").read_bytes() == journal

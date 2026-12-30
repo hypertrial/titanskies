@@ -78,6 +78,12 @@ def _minute(stamp):
     return (value - dt.datetime(1970, 1, 1)) // dt.timedelta(minutes=1)
 
 
+@functools.lru_cache(maxsize=16384)
+def _scaled(raw, scale, offset):
+    """Reuse only an exact token and its conversion, never row identity or eligibility."""
+    return b"" if raw == b"-1" else str(_integer(raw) * scale + offset).encode()
+
+
 def _metadata(record):
     day = record.get("day")
     require(isinstance(day, str) and DAY.fullmatch(day), "invalid day")
@@ -190,10 +196,7 @@ def audit_inventory(
             meta, t, w, p, _ = values
             name_stamp = meta.split(b" ", 2)
             require(len(name_stamp) == 3 and sid == name_stamp[0] and time_value == _minute(name_stamp[1]), "identity or minute mismatch")
-            expected = tuple(
-                b"" if v == b"-1" else str(_integer(v) * scale + offset).encode()
-                for v, scale, offset in ((t, 10, -273150), (w, 100, 0), (p, 100, 0))
-            )
+            expected = (_scaled(t, 10, -273150), _scaled(w, 100, 0), _scaled(p, 100, 0))
             require((pt, pw, pp) == expected, "weather value mismatch")
             incomplete = b"" in expected
             count += 1

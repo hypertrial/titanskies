@@ -13,14 +13,14 @@ wheels = [
 
 [[package]]
 name = "bettong"
-version = "3.0.0"
+version = "4.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
     { name = "pyarrow" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f4/0f/98070be7bea9e5b43f6dbd971e9a0cb6a2155b04628374319b2ea708e33b/bettong-3.0.0-py312-none-macosx_27_0_arm64.whl", hash = "sha256:5c2ad1962eb226be58e4217a0fddf26d593932c31f9221429df890eaff6e4458", size = 32079297, upload-time = "2026-12-28T20:24:00.93Z" },
+    { url = "https://files.pythonhosted.org/packages/62/27/fffc053357920ab3219bcc2a061af5896d7f200e1bbf9871bcf5f3558e2c/bettong-4.1.0-py312-none-macosx_27_0_arm64.whl", hash = "sha256:84f4bdfdb7e68dbb54b7435fe87d8dee71fbef0b0c3fca7e727f597ccc7b2fd6", size = 32198824, upload-time = "2026-12-30T07:20:53.427805Z" },
 ]
 
 [[package]]
@@ -202,7 +202,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bettong", specifier = "==3.0.0" },
+    { name = "bettong", specifier = "==4.1.0" },
     { name = "duckdb", specifier = "==2.0.1" },
     { name = "jsonschema", specifier = "==4.26.0" },
     { name = "pyarrow", specifier = "==27.0.0" },

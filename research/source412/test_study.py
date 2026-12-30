@@ -27,9 +27,16 @@ def harness(monkeypatch, tmp_path):
     order = SimpleNamespace(run=lambda data, cohort: print("[]"))
     monkeypatch.setattr(source, "bettong_witness", witness, raising=False)
     monkeypatch.setattr(source, "bettong_order", order, raising=False)
-    monkeypatch.setitem(sys.modules, "bettong", SimpleNamespace(__file__=str(tmp_path / "bettong" / "__init__.py"), __version__="3.0.0"))
+    monkeypatch.setitem(sys.modules, "bettong", SimpleNamespace(__file__=str(tmp_path / "bettong" / "__init__.py"), __version__="4.1.0"))
     monkeypatch.setattr(study.sysconfig, "get_path", lambda _: str(tmp_path))
-    fake_sys = SimpleNamespace(version_info=(3, 12), flags=SimpleNamespace(isolated=1, dont_write_bytecode=1), argv=[], path=[])
+    fake_sys = SimpleNamespace(
+        getswitchinterval=sys.getswitchinterval,
+        setswitchinterval=sys.setswitchinterval,
+        version_info=(3, 12),
+        flags=SimpleNamespace(isolated=1, dont_write_bytecode=1),
+        argv=[],
+        path=[],
+    )
     monkeypatch.setattr(study, "sys", fake_sys)
 
     def invoke(*args):
@@ -146,14 +153,14 @@ def test_order_hash_and_content_independently_at_required_count(harness, tmp_pat
         invoke(*args, "--output", tmp_path / "wrong-content")
 
 
-@pytest.mark.parametrize("version,location", [("2.9.0", "bettong"), ("3.0.0", "other"), ("3.0.0", "bettong/nested")])
+@pytest.mark.parametrize("version,location", [("3.0.0", "bettong"), ("4.1.0", "other"), ("4.1.0", "bettong/nested")])
 def test_invalid_installation_refused_before_work(harness, tmp_path, monkeypatch, version, location):
     invoke, witness, _ = harness
     calls = []
     witness.investigate = lambda path: calls.append(path)
     monkeypatch.setitem(sys.modules, "bettong", SimpleNamespace(__file__=str(tmp_path / location / "__init__.py"), __version__=version))
     output = tmp_path / "result"
-    with pytest.raises(ValueError, match="Bettong v3"):
+    with pytest.raises(ValueError, match=r"Bettong v4\.1\.0"):
         invoke("witness", "--data", tmp_path, "--output", output)
     assert calls == []
     assert not output.exists()
@@ -575,3 +582,98 @@ def test_roles_reject_oversized_ledger(role_handoff, name):
     handoff.update(ledger=str(ledger), verification_head=pin)
     with pytest.raises(ValueError):
         wrapper._roles({"trusted": "f" * 64, "handoff": handoff}, operator)
+
+
+@pytest.mark.parametrize("phase", ["witness", "order"])
+def test_parallel_paper_stops_after_reader_failure(tmp_path, monkeypatch, phase):
+    from concurrent.futures import CancelledError
+    from threading import Event
+
+    from research.source412 import study as cases
+    from research.source412 import study_december18 as wrapper
+    from research.source412 import study_paper as paper
+
+    cancel = Event()
+    output = tmp_path / "result"
+    output.mkdir(mode=0o700)
+    calls = []
+
+    def case(name, *args, **kwargs):
+        calls.append(name)
+        if name == phase:
+            cancel.set()
+
+    monkeypatch.setattr(paper, "ROOT", tmp_path)
+    monkeypatch.setattr(paper, "PRIVATE", tmp_path)
+    monkeypatch.setattr(paper, "_digest", lambda _: "1e0e923dba5f5dc6c9c62ac94098b4102c8bc4401b33bad881e83b566136fefc")
+    monkeypatch.setattr(paper, "run", lambda *a, **k: pytest.fail("launched controls after failure"))
+    monkeypatch.setattr(cases, "_case", case)
+    with pytest.raises(CancelledError):
+        wrapper._paper_cases(tmp_path / "titanskies-data", tmp_path, output, wrapper.time.monotonic() + 60, cancel=cancel)
+    assert calls == (["witness"] if phase == "witness" else ["witness", "order"])
+    assert not (output / "cases.json").exists()
+
+
+def test_shared_deadline(harness, tmp_path, monkeypatch):
+    from research.source412 import study_december18 as edition
+
+    invoke, *_ = harness
+    plan = tmp_path / "plan"
+    plan.write_bytes(b"{}")
+    args = (
+        "investigation",
+        "--data",
+        tmp_path,
+        "--output",
+        tmp_path / "new",
+        "--evidence",
+        tmp_path,
+        "--plan",
+        plan,
+        "--plan-sha256",
+        hashlib.sha256(b"{}").hexdigest(),
+        "--deadline-monotonic",
+    )
+    captured = []
+    monkeypatch.setattr(edition, "run", lambda *a, **kw: captured.append(kw))
+    now = study.time.monotonic()
+    for bad in ("nan", "inf", now - 1, now + 4000):
+        with pytest.raises(SystemExit):
+            invoke(*args, bad)
+    invoke(*args, now + 120)
+    assert captured == [{"deadline": now + 120, "include_paper": True}]
+    assert not (tmp_path / "new").exists()
+
+    before = sys.getswitchinterval()
+
+    def fail(*a, **kw):
+        assert sys.getswitchinterval() <= 0.001
+        raise ValueError("aborted investigation")
+
+    monkeypatch.setattr(edition, "run", fail)
+    with pytest.raises(ValueError, match="aborted investigation"):
+        invoke(*args, now + 120)
+    assert sys.getswitchinterval() == before
+
+
+@pytest.mark.parametrize("kind", ["alias", "evidence", "raw", "data"])
+def test_scratch_cannot_enter_protected_trees(december_wrapper, tmp_path, kind):
+    wrapper, evidence, plan, inventory = december_wrapper
+    data = tmp_path / "input"
+    data.mkdir(mode=0o700)
+    evidence = tmp_path / "output/evidence"
+    plan["reader"] = str(evidence / "second03/reader")
+    evidence.mkdir(mode=0o700, parents=True)
+    if kind == "alias":
+        scratch = evidence.with_name("EVIDENCE")
+        if not scratch.exists():
+            scratch.symlink_to(evidence)
+        assert scratch.samefile(evidence)
+    else:
+        scratch = {"evidence": evidence / "archive04", "raw": evidence.parent / "source412-impact/raw", "data": data / "retained"}[kind]
+        scratch.mkdir(mode=0o700, parents=True)
+    plan.update(parallel_readers=True, scratch_root=str(scratch))
+    output = tmp_path / "out"
+    with pytest.raises(ValueError, match="scratch must be separate|canonical private"):
+        wrapper.run(data, evidence, output, plan, deadline=100, include_paper=True)
+    assert not inventory and not output.exists() and not list(scratch.iterdir())

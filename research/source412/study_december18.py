@@ -75,8 +75,13 @@ def _actor(value, role):
 
 def _validate(plan):
     required = {"assets", "reader", "trusted", "raw_sha256", "weather_sha256", "operator"}
-    if not isinstance(plan, dict) or not required <= set(plan) <= required | {"handoff", "workers"}:
+    if not isinstance(plan, dict) or not required <= set(plan) <= required | {"handoff", "workers", "parallel_readers", "scratch_root"}:
         raise ValueError("invalid study plan keys")
+    if type(plan.get("parallel_readers", False)) is not bool:
+        raise ValueError("invalid reader schedule")
+    if "scratch_root" in plan:
+        if not plan.get("parallel_readers") or not isinstance(plan["scratch_root"], str) or not Path(plan["scratch_root"]).is_absolute():
+            raise ValueError("expected absolute parallel scratch root")
     if type(plan.get("workers", 4)) is not int or plan.get("workers", 4) not in (4, 5, 6):
         raise ValueError("invalid weather worker count")
     for key in ("trusted", "raw_sha256", "weather_sha256"):
@@ -230,24 +235,37 @@ def _review(plan, verification, replay):
     return Review(reviewer, raw, pin, data)
 
 
-def _paper_cases(data, evidence, output, deadline):
+def _paper_cases(data, evidence, output, deadline, *, cancel=None):
+    from concurrent.futures import CancelledError
+
     from bettong.canonical import canonical_json_bytes
     from research.source412 import study, study_paper
 
     if data != study_paper.ROOT / "titanskies-data" or evidence != study_paper.PRIVATE or evidence not in output.parents:
         raise ValueError("unexpected study roots")
     study_paper._private_dir(output.parent)
-    output.mkdir(mode=0o700)
+
+    def active():
+        if cancel is not None and cancel.is_set():
+            raise CancelledError
+        if time.monotonic() >= deadline:
+            raise TimeoutError("December 18 paper deadline")
+
+    active()
+    if cancel is not None:
+        study_paper._private_dir(output)
+    else:
+        output.mkdir(mode=0o700)
     witness, order = output / "witness.json", output / "order.jsonl"
     study._case("witness", data / "station-audit", witness)
     witness_hash = study_paper._digest(witness)
     if witness_hash != "1e0e923dba5f5dc6c9c62ac94098b4102c8bc4401b33bad881e83b566136fefc":
         raise ValueError("unexpected Daugavpils witness")
-    if time.monotonic() >= deadline:
-        raise TimeoutError("December 18 witness deadline")
+    active()
     study._case(
         "order", data / "source412-v2", order, cohort=study_paper.WORK / "reference.parquet", reference_path=evidence / "order03.jsonl"
     )
+    active()
     paper = study_paper.run(data, evidence, output / "paper", order, deadline=deadline)
     # Keep raw timing and RSS in the role's original file, outside the invariant scientific digest.
     results = dict(paper["result_sha256"])
@@ -259,6 +277,7 @@ def _paper_cases(data, evidence, output, deadline):
     )
     if hashlib.sha256(receipt).hexdigest() != _PAPER:
         raise ValueError("unexpected paper evidence")
+    active()
     with (output / "cases.json").open("xb") as f:
         f.write(receipt)
     return {"witness": witness_hash, "order": study.REFERENCE, "rows": 708786, "paper": paper, "receipt": _PAPER}
@@ -267,6 +286,9 @@ def _paper_cases(data, evidence, output, deadline):
 def run(data, evidence, output, plan, *, deadline, include_paper=False):
     """Run a fresh dual read in the operator, verification or local replay session."""
     operator = _validate(plan)
+    parallel = plan.get("parallel_readers", False)
+    if parallel and not include_paper:
+        raise ValueError("parallel readers require the integrated study")
     data, evidence, output = map(Path, (data, evidence, output))
     reader = Path(plan["reader"])
     if not all(path.is_absolute() for path in (data, evidence, output, reader)):
@@ -282,6 +304,18 @@ def run(data, evidence, output, plan, *, deadline, include_paper=False):
     from bettong.ledger import Ledger
 
     verification, replay = _roles(plan, operator)
+    scratch_options = {}
+    if "scratch_root" in plan:
+        from research.source412 import study_paper
+
+        scratch_root = Path(plan["scratch_root"])
+        study_paper._private_dir(scratch_root)
+        # On case-insensitive volumes resolve() may preserve an alias's spelling.
+        # The evidence parent also contains the separate raw and reference trees.
+        if any(path.samefile(protected) for path in (scratch_root, *scratch_root.parents) for protected in (data, evidence.parent)):
+            raise ValueError("scratch must be separate from source inputs and retained evidence")
+        role = "operator" if verification is None else "verification" if replay is None else "local_replay"
+        scratch_options["workspace"] = scratch_root / role
     parent = output.parent.stat()
     if output.parent.resolve(strict=True) != output.parent or parent.st_uid != os.geteuid() or parent.st_mode & 0o077:
         raise ValueError("expected private canonical output parent")
@@ -325,9 +359,22 @@ def run(data, evidence, output, plan, *, deadline, include_paper=False):
     before = _inventory(data, evidence, deadline, authenticate=True)
     extra = {}
     if include_paper:
-        extra["cases"] = _paper_cases(data, evidence, output, deadline)
-        extra["cases_elapsed"] = time.monotonic() - start
-        output = output / "table1"
+        parent = output
+        if parallel:
+            from research.source412 import study_paper
+
+            if data != study_paper.ROOT / "titanskies-data" or evidence != study_paper.PRIVATE or evidence not in parent.parents:
+                raise ValueError("unexpected study roots")
+            study_paper._private_dir(parent.parent)
+            parent.mkdir(mode=0o700)
+
+            def prepare_paper(cancel):
+                extra["cases"] = _paper_cases(data, evidence, parent, deadline, cancel=cancel)
+                extra["cases_elapsed"] = time.monotonic() - start
+        else:
+            extra["cases"] = _paper_cases(data, evidence, parent, deadline)
+            extra["cases_elapsed"] = time.monotonic() - start
+        output = parent / "table1"
     result = investigate(
         inputs,
         receipts,
@@ -344,6 +391,8 @@ def run(data, evidence, output, plan, *, deadline, include_paper=False):
         workers=plan.get("workers", 4),
         record_days=True,
         review=review,
+        **scratch_options,
+        **({"prepare_paper": prepare_paper} if parallel else {}),
     )
     if review is not None and result.get("reviewed", {}).get("review") != review.digest:
         raise ValueError("reviewed replay did not confirm the requested review")

@@ -42,6 +42,31 @@ def line(record, message):
     return (result + "\n").encode("ascii")
 
 
+def _render(subset, values, duplicates, pairs, wind_period, message):
+    def scalar(name):
+        _check(name in values and name not in duplicates)
+        return values[name]
+
+    ids = list(map(scalar, adpsfc.FIELDS[:7]))
+    mask = sum((v is None) << i for i, v in enumerate(ids))
+    prefix = f"{message} {subset} {mask} "
+    if mask:
+        return (prefix + "-\n").encode("ascii")
+    sid = ids[0] * 1000 + ids[1]
+    _check(sid <= 99999)
+    identity = f"{sid:05} {ids[2]:04}" + "".join(f"{v:02}" for v in ids[3:])
+    meta = [scalar(name) for name in ("BORG", "BUHD", "SEQNUM")]
+    _check(all(isinstance(text, str) and text.isascii() and text.isprintable() for text in meta))
+    _check(len(pairs) <= 30)
+    rain = [
+        f"{-hours if hours is not None else -999} {tenths if tenths is not None else -9999}"
+        for hours, tenths in pairs
+    ]
+    values = [scalar(k) for k in ("TMDB", "WSPD", "PRES")] + [wind_period]
+    result = prefix + " ".join([identity, *meta, *rain]).rstrip(" ") + "".join("|" + str(-1 if v is None else v) for v in values)
+    return (result + "\n").encode("ascii")
+
+
 def _time(deadline):
     if not time.monotonic() < deadline:
         raise TimeoutError("weather deadline")
@@ -82,9 +107,9 @@ def rows(raw, table, deadline):
 def compiled_rows(raw, table, deadline):
     """Use a fresh dictionary program for each independently reread cycle."""
     count = 0
-    for message, offset, record in adpsfc.compiled_messages(messages(raw, deadline), table, deadline):
+    for message, offset, record in adpsfc.compact_messages(messages(raw, deadline), table, deadline):
         _time(deadline)
         count += 1
-        yield offset, line(record, message)
+        yield offset, _render(*record, message)
     _check(count > 0)
     _time(deadline)

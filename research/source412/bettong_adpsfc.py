@@ -122,6 +122,7 @@ def decode_subset(raw, elements, sequences):
 class _DescriptorProgram:
     dictionary_sha256: str
     operations: tuple
+    fast_operations: tuple
 
 
 def compile_phase(table):
@@ -151,7 +152,31 @@ def compile_phase(table):
             return ("sequence", tuple(compile_token(child, token, depth + 1) for child in sequences[token]))
         raise ValueError("unsupported dictionary token " + token)
 
-    return _DescriptorProgram(TABLE_SHA, compile_token("NC000101"))
+    operations = compile_token("NC000101")
+
+    def flatten(op):
+        kind = op[0]
+        if kind == "sequence":
+            children = (item for child in op[1] for item in flatten(child))
+        elif kind == "fixed":
+            return (("fixed", op[1], flatten(op[2])),)
+        elif kind == "repeat":
+            return (("repeat", op[1], flatten(op[2])),)
+        elif not op[7]:
+            if op[5] < 0:
+                raise ValueError("invalid field width")
+            return (("skip", op[5]),)
+        else:
+            return (op,)
+        result = []
+        for item in children:
+            if item[0] == "skip" and result and result[-1][0] == "skip":
+                result[-1] = ("skip", result[-1][1] + item[1])
+            else:
+                result.append(item)
+        return tuple(result)
+
+    return _DescriptorProgram(TABLE_SHA, operations, flatten(operations))
 
 
 def _decode_compiled(raw, program, deadline):
@@ -232,6 +257,105 @@ def _decode_compiled(raw, program, deadline):
     return occurrences, pairs
 
 
+
+def _decode_fast(raw, program, deadline, compact=False):
+    """Execute flattened pinned descriptors; the reference interpreter remains separate."""
+    if not isinstance(program, _DescriptorProgram) or program.dictionary_sha256 != TABLE_SHA:
+        raise ValueError("invalid program")
+    if not time.monotonic() < deadline:
+        raise TimeoutError("deadline")
+    if len(raw) < 3 or int.from_bytes(raw[:2], "big") != len(raw):
+        raise ValueError("invalid subset length")
+    encoded = int.from_bytes(raw, "big")
+    total = len(raw) * 8
+    bit = 16
+    occurrences = []
+    pairs = []
+    pending = []
+    chronological = []
+    latest = None
+    values = {}
+    duplicates = set()
+    wind_count = 0
+    wind_value = None
+
+    def run(ops):
+        nonlocal bit, latest, wind_count, wind_value
+        for op in ops:
+            kind = op[0]
+            if kind == "skip":
+                bit += op[1]
+                if bit > total:
+                    raise ValueError("subset overrun")
+            elif kind in ("repeat", "fixed"):
+                if kind == "repeat":
+                    width = op[1]
+                    bit += width
+                    if bit > total:
+                        raise ValueError("subset overrun")
+                    count = (encoded >> (total - bit)) & ((1 << width) - 1)
+                else:
+                    count = op[1]
+                if count > 4096:
+                    raise ValueError("replication cap")
+                for _ in range(count):
+                    if not time.monotonic() < deadline:
+                        raise TimeoutError("deadline")
+                    run(op[2])
+            else:
+                _, name, parent, scale, ref, width, unit, _ = op
+                bit += width
+                if width < 0 or bit > total:
+                    raise ValueError("subset overrun")
+                rawval = (encoded >> (total - bit)) & ((1 << width) - 1)
+                if rawval == (1 << width) - 1:
+                    value = None
+                elif unit == "CCITT IA5":
+                    if width % 8:
+                        raise ValueError("invalid text width")
+                    value = rawval.to_bytes(width // 8, "big").decode("ascii", "strict").rstrip(" ")
+                else:
+                    value = rawval + ref
+                if compact:
+                    if name in FIELDS or name in ("BORG", "BUHD", "SEQNUM"):
+                        if name in values:
+                            duplicates.add(name)
+                        else:
+                            values[name] = value
+                    if name == "TPMI" and parent == "BSYWND1":
+                        wind_count += 1
+                        wind_value = value
+                else:
+                    occurrences.append({"name": name, "parent": parent, "value": value, "scale": scale, "unit": unit})
+                if name == "TPHR":
+                    latest = value
+                    if parent == "BSYPCP2":
+                        pending.append(value)
+                elif name == "TOPC":
+                    chronological.append((latest, value) if compact else {"hours": latest, "tenths": value})
+                    latest = None
+                    if parent == "BSYPCP2":
+                        if not pending:
+                            raise ValueError("unpaired precipitation")
+                        hours = pending.pop(0)
+                        pairs.append((hours, value) if compact else {"hours": hours, "tenths": value})
+
+    run(program.fast_operations)
+    if chronological != pairs or len(pairs) > 30:
+        raise ValueError("ambiguous precipitation period")
+    if bit + 8 > total:
+        raise ValueError("subset overrun")
+    bit += 8
+    pad = (encoded >> (total - bit)) & 255
+    if pad > 15 or bit + pad != total or (encoded & ((1 << pad) - 1)) != 0 or pending:
+        raise ValueError("invalid padding or precipitation pairs")
+    if not time.monotonic() < deadline:
+        raise TimeoutError("deadline")
+    if compact:
+        return values, duplicates, pairs, wind_count, wind_value
+    return occurrences, pairs
+
+
 def _validated_dictionary(table):
     elems, seq = bits.dictionary(table)
     for key, spec in zip(FIELDS, SPEC, strict=True):
@@ -251,13 +375,27 @@ def compiled_messages(messages, table, deadline):
         raise TimeoutError("deadline")
     program = compile_phase(table)
     for index, (offset, msg) in enumerate(messages, 1):
-        for record in _decode(msg, table, program, deadline):
+        for record in _decode(msg, table, program, deadline, fast=True):
             yield index, offset, record
     if not time.monotonic() < deadline:
         raise TimeoutError("deadline")
 
 
-def _decode(msg, table, program, deadline):
+def compact_messages(messages, table, deadline):
+    """Decode the weather projection without allocating full evidence records."""
+    if not time.monotonic() < deadline:
+        raise TimeoutError("deadline")
+    program = None
+    for index, (offset, msg) in enumerate(messages, 1):
+        if program is None:
+            program = compile_phase(table)
+        for record in _decode(msg, table, program, deadline, fast=True, compact=True):
+            yield index, offset, record
+    if not time.monotonic() < deadline:
+        raise TimeoutError("deadline")
+
+
+def _decode(msg, table, program, deadline, fast=False, compact=False):
     if (
         len(msg) < 24
         or msg[:4] != b"BUFR"
@@ -312,9 +450,20 @@ def _decode(msg, table, program, deadline):
             raise ValueError("invalid subset length")
         if deadline is not None and not time.monotonic() < deadline:
             raise TimeoutError("deadline")
-        occurrences, pairs = (
-            decode_subset(msg[pos : pos + n], elems, seq) if program is None else _decode_compiled(msg[pos : pos + n], program, deadline)
-        )
+        if compact:
+            values, duplicates, pairs, wind_count, wind_value = _decode_fast(msg[pos : pos + n], program, deadline, compact=True)
+            if not set(FIELDS).issubset(values):
+                raise ValueError("missing field descriptor")
+            if wind_count != 1:
+                raise ValueError("ambiguous wind period")
+            yield number, values, duplicates, pairs, None if wind_value is None else wind_value + 2048
+            pos += n
+            continue
+        if program is None:
+            occurrences, pairs = decode_subset(msg[pos : pos + n], elems, seq)
+        else:
+            decoder = _decode_fast if fast else _decode_compiled
+            occurrences, pairs = decoder(msg[pos : pos + n], program, deadline)
         fields = {}
         for item in occurrences:
             if item["name"] in FIELDS:

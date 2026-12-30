@@ -52,7 +52,11 @@ def main():
     parser.add_argument("--edition")
     parser.add_argument("--plan", type=Path)
     parser.add_argument("--plan-sha256")
+    parser.add_argument("--deadline-monotonic", type=float, help="shared absolute monotonic deadline for the integrated study")
     args = parser.parse_args()
+    if args.deadline_monotonic is not None:
+        if args.mode != "investigation" or not 0 < args.deadline_monotonic - time.monotonic() <= 3600:
+            parser.error("expected a future investigation deadline within one hour")
     full = (args.evidence, args.plan, args.plan_sha256)
     population = args.mode in ("december18", "december21", "investigation")
     if population and not all(full):
@@ -80,8 +84,8 @@ def main():
     import bettong
 
     installed = Path(sysconfig.get_path("purelib")).resolve()
-    if Path(bettong.__file__).resolve().parent != installed / "bettong" or bettong.__version__ != "3.0.0":
-        raise ValueError("Bettong v3 must be imported from installed site-packages")
+    if Path(bettong.__file__).resolve().parent != installed / "bettong" or bettong.__version__ != "4.1.0":
+        raise ValueError("Bettong v4.1.0 must be imported from installed site-packages")
     sys.path.append(str(Path(__file__).resolve().parents[2]))
     if args.mode == "prefix":
         from research.source412 import study_paper, study_prefix
@@ -132,14 +136,21 @@ def main():
             from research.source412 import study_december21 as edition
 
             title = "December 21 projected Table 1"
-        result = edition.run(
-            args.data,
-            args.evidence,
-            args.output,
-            json.loads(raw, object_pairs_hook=_unique_pairs),
-            deadline=start + 3600,
-            **({"include_paper": True} if args.mode == "investigation" else {}),
-        )
+        # Keep the station pipes draining while Python checks ordered rows.
+        interval = sys.getswitchinterval()
+        try:
+            if args.mode == "investigation":
+                sys.setswitchinterval(min(interval, 0.001))
+            result = edition.run(
+                args.data,
+                args.evidence,
+                args.output,
+                json.loads(raw, object_pairs_hook=_unique_pairs),
+                deadline=args.deadline_monotonic if args.deadline_monotonic is not None else start + 3600,
+                **({"include_paper": True} if args.mode == "investigation" else {}),
+            )
+        finally:
+            sys.setswitchinterval(interval)
         print(json.dumps({"diagnostic": title, "result": result}, sort_keys=True))
         return
     _case(args.mode, args.data, args.output, cohort=args.cohort, reference_path=args.reference)

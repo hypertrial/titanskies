@@ -119,8 +119,8 @@ def compare_cycle(day, cycle, raw, decoded, weather, state, deadline, *, indepen
         pos = next(offsets, None)
         _require(pos is not None, "extra decoded subset")
         offset, subset, key = pos
-        if other is not None:
-            _require(next(other, None) == (offset, line), f"independent decoder mismatch {day}/{cycle}/{offset}/{subset}")
+        if other is not None and next(other, None) != (offset, line):
+            raise ValueError(f"independent decoder mismatch {day}/{cycle}/{offset}/{subset}")
         if offset != last:
             messages += 1
             last = offset
