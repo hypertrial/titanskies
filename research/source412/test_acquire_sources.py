@@ -530,8 +530,7 @@ def test_oversized_incomplete_read_charges_probe(case, monkeypatch):
     assert json.loads((root / "budget.json").read_text())["charged"] == len(content) + 1
 
 
-def test_failed_write_charges_all_read_bytes_and_receipts_retained_bytes(case, monkeypatch):
-    root, ledger, content, _, _ = case
+def fail_part_write(monkeypatch, *, skip=0, short=False):
     original_fdopen = acquisition.os.fdopen
     original_open = acquisition.os.open
     part_fds = set()
@@ -554,7 +553,9 @@ def test_failed_write_charges_all_read_bytes_and_receipts_retained_bytes(case, m
             return self.stream.__exit__(*args)
 
         def write(self, data):
-            self.stream.write(data[:4])
+            written = self.stream.write(data[:4])
+            if short:
+                return written
             raise OSError("disk write failed")
 
         def __getattr__(self, name):
@@ -563,12 +564,21 @@ def test_failed_write_charges_all_read_bytes_and_receipts_retained_bytes(case, m
     def fdopen(fd, mode, *args, **kwargs):
         stream = original_fdopen(fd, mode, *args, **kwargs)
         if mode == "wb" and fd in part_fds:
+            nonlocal skip
             part_fds.remove(fd)
+            if skip:
+                skip -= 1
+                return stream
             return FailingWriter(stream)
         return stream
 
     monkeypatch.setattr(acquisition.os, "open", track_open)
     monkeypatch.setattr(acquisition.os, "fdopen", fdopen)
+
+
+def test_failed_write_charges_all_read_bytes_and_receipts_retained_bytes(case, monkeypatch):
+    root, ledger, content, _, _ = case
+    fail_part_write(monkeypatch)
     result = acquisition.acquire(root, ledger, transport=Transport(Response(content)))
     receipt = json.loads(Path(result[0]["receipt"]).read_text())
     retained = (root / "attempts" / receipt["quarantine"]).read_bytes()
@@ -622,3 +632,22 @@ def test_truncated_chunked_read_charges_unreported_bytes_across_restart(case, mo
     transport = Transport()
     assert acquisition.acquire(root, ledger, transport=transport)[0]["status"] == "error"
     assert not transport.requests
+
+
+@pytest.mark.parametrize("short", [True, False])
+def test_assembly_failure_receipts_retained_bytes_and_reuses_parts(multipart_case, monkeypatch, short):
+    root, ledger, content, _, path = multipart_case
+    parts = [part_response(content, i, min(i + 9, len(content) - 1)) for i in range(0, len(content), 10)]
+    with monkeypatch.context() as patch:
+        fail_part_write(patch, skip=len(parts), short=short)
+        result = acquisition.acquire(root, ledger, transport=Transport(*parts))[0]
+    assert result["status"] == "error" and not path.exists()
+    receipt = json.loads(Path(result["receipt"]).read_text())
+    assert receipt["method"] == "range_assembly"
+    saved = (root / "attempts" / receipt["quarantine"]).read_bytes()
+    assert saved == content[:4]
+    assert receipt["actual_bytes"] == len(saved)
+    assert receipt["actual_sha256"] == hashlib.sha256(saved).hexdigest()
+    assert acquisition.acquire(root, ledger, transport=Transport())[0]["status"] == "verified"
+    assert path.read_bytes() == content
+    assert json.loads((root / "budget.json").read_text())["charged"] == len(content)

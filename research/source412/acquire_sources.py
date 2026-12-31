@@ -233,6 +233,24 @@ class Budget:
             _atomic_json(self.path, self.state)
 
 
+def _finish_receipt(receipt_path, receipt, temporary, received, hasher):
+    """Describe retained bytes even after a partial write or failed flush."""
+    receipt["finished"] = now()
+    if temporary.exists():
+        fd = os.open(temporary, os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        _sync_dir(temporary.parent)
+        receipt["quarantine"] = temporary.name
+        receipt["actual_bytes"], receipt["actual_sha256"] = _regular_digest(temporary)
+    else:
+        receipt["actual_bytes"] = received
+        receipt["actual_sha256"] = hasher.hexdigest()
+    _atomic_json(receipt_path, receipt)
+
+
 def _attempt(row, destination, attempts, budget, transport, part=None):
     source, filename = row["source"], row["file"]
     full_size = int(row["bytes"])
@@ -342,20 +360,7 @@ def _attempt(row, destination, attempts, budget, transport, part=None):
     except AcquisitionError as exc:
         receipt["error"] = str(exc)
     finally:
-        receipt["finished"] = now()
-        if temporary.exists():
-            fd = os.open(temporary, os.O_RDONLY | os.O_NOFOLLOW)
-            try:
-                os.fsync(fd)
-            finally:
-                os.close(fd)
-            _sync_dir(attempts)
-            receipt["quarantine"] = temporary.name
-            receipt["actual_bytes"], receipt["actual_sha256"] = _regular_digest(temporary)
-        else:
-            receipt["actual_bytes"] = received
-            receipt["actual_sha256"] = hasher.hexdigest()
-        _atomic_json(receipt_path, receipt)
+        _finish_receipt(receipt_path, receipt, temporary, received, hasher)
         budget.finish(attempt, transferred)
     return {"source": source, "file": filename, "status": receipt["status"], "receipt": str(receipt_path)}, retryable
 
@@ -596,7 +601,8 @@ def _acquire_archive(root, row, destination, attempts, budget, transport):
                         received += len(chunk)
                         if received > size:
                             raise AcquisitionError("assembly exceeds expected size")
-                        output.write(chunk)
+                        if output.write(chunk) != len(chunk):
+                            raise OSError("short write")
                         hasher.update(chunk)
                     after = os.fstat(source.fileno())
                     if not os.path.samestat(before, part_path.lstat()) or after.st_mtime_ns != before.st_mtime_ns:
@@ -614,18 +620,7 @@ def _acquire_archive(root, row, destination, attempts, budget, transport):
     except (AcquisitionError, OSError) as exc:
         receipt["error"] = str(exc)
     finally:
-        receipt["actual_bytes"] = received
-        receipt["actual_sha256"] = hasher.hexdigest()
-        receipt["finished"] = now()
-        if temporary.exists():
-            fd = os.open(temporary, os.O_RDONLY | os.O_NOFOLLOW)
-            try:
-                os.fsync(fd)
-            finally:
-                os.close(fd)
-            _sync_dir(attempts)
-            receipt["quarantine"] = temporary.name
-        _atomic_json(receipt_path, receipt)
+        _finish_receipt(receipt_path, receipt, temporary, received, hasher)
         budget.release_storage(size)
     return {"source": row["source"], "file": row["file"], "status": receipt["status"], "receipt": str(receipt_path)}
 

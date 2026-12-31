@@ -54,6 +54,6 @@ historical inputs or authorizes publication.
 From the repository root run the synthetic checks in the study environment.
 
 ```sh
-"$ENV42/bin/python" -IB -m pytest -q -c /dev/null -p no:cacheprovider \
-  --rootdir "$PWD" -o pythonpath="$PWD" research/source412/v42/checks_claim_review.py
+"$ENV42/bin/python" -IB -m pytest -q -p no:cacheprovider \
+  -o pythonpath=. research/source412/v42/checks_claim_review.py
 ```
