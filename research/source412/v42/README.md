@@ -80,3 +80,60 @@ use its own locked distribution.
 The two selected reports do not establish population uniqueness or a cause.
 Shared decoding assumptions require separate challenges before any later
 acceptance. This diagnostic does not score the release candidate.
+
+## Daily temperature sensitivity
+
+Use `temperature.assess_day` with the full eligible station-day and the
+independently determined positional hit for each physical occurrence. The
+caller checks the input roster and all joins against the source inventories.
+Use UTC and integer thousandths in temperature, wind speed and station
+pressure order. Supply all three daily means with their measurement codes.
+A missing mean is `None`. An incomplete day, a non-whole hour, multiple
+observations in an hour or a day without a hit produces no result.
+
+Retain the complete result even if the three daily means fail to reproduce.
+The comparison is strict at 0.05 in each published unit. Apply the one-degree
+temperature threshold to the matched population for the reported statistic.
+The hourly deltas replace only hits with the named reports. They describe
+sensitivity to that substitution and do not establish measurement origin.
+
+Run the offline synthetic checks from the repository root with
+`python -m pytest research/source412/v42/checks_temperature.py`.
+
+## Independent daily arithmetic check
+
+`StationDay.lean` proves the signed substitution identity, the sum of the
+negative and positive changes, the strict daily agreement boundary, the
+inclusive one-degree boundary and agreement of retained changes with the
+hit rule. Run `lean --run research/source412/v42/StationDay.lean` with Lean
+4.35.0 from the repository root. Each LF-terminated input line represents
+one axis of one station-day. The host bounds input before dispatch, checks
+the ordered UTC roster and binds the three axes to the same physical rows
+and hit mask. It must require exactly one true response per expected line.
+
+Use single spaces between tokens. Send the zero-based axis, reference mean
+in thousandths or NA, measurement code or a missing token, published sum,
+signed change, sum of negative changes, sum of positive changes, hit count,
+reference agreement bit for this axis and magnitude bit for this axis.
+Then send 24 groups of the hour index, published value, named value, hit
+bit and expected change. Use canonical decimal integers and bits 0 or 1.
+Limit each line to 4,096 bytes excluding LF. Only the temperature axis
+contributes to the one-degree statistic. All three agreement bits must
+hold for daily reproduction.
+
+The parser, physical-source bindings, completeness of station-day selection
+and cross-axis checks lie outside the arithmetic theorems. Exercise the
+protocol with `python -m pytest research/source412/v42/checks_station_day_lean.py`.
+
+## Population and Coverage Controls
+
+Run `scripts/verify-source412` from the repository root with the locked
+research dependencies and Lean 4.35.0 on PATH. The manual and independent
+CI jobs run this command. It collects the synthetic acquisition tests and
+the `checks_*.py` controls here, except for the separate station workflow.
+
+Missing, blank and dash-only bulletin fields cannot form a group. In the
+contiguous test they end a run. Descriptor comparison requires a descriptor,
+integer scale and reference, a positive integer width and a unit. Even two
+identical incomplete definitions fail this comparison. Zero scale and
+reference are valid. These checks do not establish source completeness.

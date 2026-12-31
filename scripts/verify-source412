@@ -5,3 +5,7 @@ cd "$(dirname "$0")/.."
 base=research/source412
 ./scripts/run_python.sh -IB -m pytest -q -p no:cacheprovider -o pythonpath=. \
   "$base/test_acquire_sources.py" "$base/test_latvia_equivalence.py" "$base/test_osaka_equivalence.py"
+
+# The station adapter has its own pinned development-wheel workflow.
+./scripts/run_python.sh -IB -m pytest -q -p no:cacheprovider -o pythonpath=. \
+  -o 'python_files=checks_*.py' --ignore="$base/v42/checks_station.py" "$base/v42"
