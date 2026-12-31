@@ -5,6 +5,9 @@ example. It cannot grant execution, issue an independent review decision or
 publish a result. Keep all provider bytes, identities, operational controls,
 journals, projections and reports in protected storage outside Git.
 
+See the [rainfall checks](RAINFALL.md) for station-day contrasts, donor
+order, annual observations and the combined development test command.
+
 ## Continuous Integration
 
 The station workflow builds the development wheel from Bettong commit
