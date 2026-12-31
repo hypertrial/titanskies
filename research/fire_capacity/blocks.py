@@ -121,7 +121,7 @@ def restore(rows):
     return arrays
 
 
-def read_scan(path: Path) -> dict[str, list[dict[str, str]]]:
+def read_scan(path: Path, *, raw_words: bool = False) -> dict[str, list[dict[str, str]]]:
     """Extract exact HDF5 compressed chunks and their packed-plane metadata."""
     result: dict[str, list[dict[str, str]]] = {"block": [], "plane": [], "published": []}
     with h5py.File(path, "r") as source:
@@ -143,9 +143,14 @@ def read_scan(path: Path) -> dict[str, list[dict[str, str]]]:
             if ds.shape != () or ds.dtype.str != expected or ds.external or ds.is_virtual:
                 raise ValueError(f"invalid scalar: {scalar}")
             value = ds[()]
-            if expected == "<f4" and not np.isfinite(value):
-                raise ValueError(f"nonfinite scalar: {scalar}")
-            published[scalar] = str(int(value)) if expected == "<i4" else repr(float(value))
+            if raw_words and expected == "<f4":
+                # Changing one reported field must not also change a record or metadata cell.
+                raw = value.tobytes()
+                published[scalar] = str(int.from_bytes(raw, "little")) if scalar.startswith("minimum_") else raw.hex()
+            else:
+                if expected == "<f4" and not np.isfinite(value):
+                    raise ValueError(f"nonfinite scalar: {scalar}")
+                published[scalar] = str(int(value)) if expected == "<i4" else repr(float(value))
             metadata[scalar] = _attrs(ds)
         published["metadata"] = _json(metadata)
         result["published"].append(published)
