@@ -60,6 +60,28 @@ def test_pattern_batch():
             # Both layouts select the same second slot of the first report.
             frame[16:19] = frame[11:14]
         add(frame, True)
+        if i in (0, 1):
+            # Even when the predicted hit bits agree with the altered values,
+            # an identical physical slot cannot contain two different readings.
+            for pos, val in [(16, 456), (17, 12), (18, 21)]:
+                changed = frame.copy()
+                changed[pos] = val
+                changed[22] = int(changed[16] != changed[1] and changed[18] == changed[2])
+                add(changed, False)
+        if i == 0:
+            foreign = frame.copy()
+            foreign[11:14] = foreign[16:19] = [456, 3, 20]
+            foreign[21:23] = [1, 1]
+            add(foreign, False)
+            too_large = frame.copy()
+            too_large[13] = too_large[18] = frame[7] + 1
+            add(too_large, False)
+            for duration, reading in [(1, frame[5]), (24, frame[6])]:
+                local = frame.copy()
+                local[12:14] = local[17:19] = [duration, reading]
+                add(local, True)
+                local[13] = local[18] = reading - 1
+                add(local, False)
     for malformed in ([], base[:-1], base + [0], ["07", *base[1:]], ["-2", *base[1:]], ["9" * 513]):
         add(malformed, False)
     inputs = "".join(f"{line}\n" for line, _ in cases) + " ".join(map(str, base))

@@ -49,6 +49,14 @@ def check (s : String) : Bool := Id.run do
     [clean,family,e2,e5,h2,h5].all (fun n => n == 0 || n == 1) &&
     one ≤ mx && daily ≤ mx && i == 2*j+k && 0 ≤ k && k < 2 &&
     i == 5*j5+k5 && 0 ≤ k5 && k5 < 5) then return false
+  -- A common donor has one identity. A common cell has one raw reading.
+  if j == j5 && (donor != donor5 || (k == k5 && (duration != duration5 || v != v5))) then
+    return false
+  let localCell := fun (d w x : Int) =>
+    d == site && x ≤ mx && (w != 1 || one < 0 || x == one) &&
+    (w != 24 || daily < 0 || x == daily)
+  if (j == i && !localCell donor duration v) ||
+      (j5 == i && !localCell donor5 duration5 v5) then return false
   let a := decide (cleanPair clean daily day mx rain)
   let b := decide (selectedFive family one rain)
   let hit := a && site != donor && 1 ≤ duration && duration ≤ 24 && rain == v
