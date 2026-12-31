@@ -66,6 +66,7 @@ jobs:
         run: |
           ./scripts/verify-checks
           ./scripts/run_python.sh -m pytest tests/research -q
+          ./scripts/verify-source412
       - name: Explain the production handoff
         if: github.event_name == 'push'
         run: |
@@ -90,6 +91,7 @@ jobs:
         run: |
           ./scripts/verify-checks
           ./scripts/run_python.sh -m pytest tests/research -q
+          ./scripts/verify-source412
 
   independent-containers:
     name: Independent high-risk container verification
