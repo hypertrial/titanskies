@@ -1,0 +1,57 @@
+name: Paper Edition 2 Verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'research/source412/v2/**'
+      - '.github/workflows/paper-edition2.yml'
+  pull_request:
+    paths:
+      - 'research/source412/v2/**'
+      - '.github/workflows/paper-edition2.yml'
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Independently reviewed paper release commit
+        required: true
+        type: string
+      sha256sums_sha256:
+        description: Independently approved SHA256SUMS SHA-256
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s research/source412/v2 -p 'test_*.py' -v
+  release:
+    needs: fixtures
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Verify reviewed commit and published paper
+        env:
+          APPROVED_COMMIT: ${{ inputs.commit }}
+          APPROVED_SUMS_SHA256: ${{ inputs.sha256sums_sha256 }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APPROVED_COMMIT"
+          python3 -I -B research/source412/v2/verify_release.py --commit "$APPROVED_COMMIT" --sha256sums-sha256 "$APPROVED_SUMS_SHA256" | tee "$RUNNER_TEMP/paper-verification.txt"
+          cat "$RUNNER_TEMP/paper-verification.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify the GitHub release attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release verify paper-ts-2026-001-v2 --repo hypertrial/titanskies
