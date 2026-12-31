@@ -1,5 +1,6 @@
 """Independent synthetic checks of population reconstruction primitives."""
 
+from dataclasses import replace
 from datetime import datetime, timedelta
 
 import pytest
@@ -159,3 +160,51 @@ def test_exact_decimal_large_coefficient_and_exponent_limits():
     for value in ("1e129", "1e-129", "1" * 129):
         with pytest.raises(ValueError):
             milli(value)
+
+
+@pytest.mark.parametrize("missing", [None, "", "  ", "-", " -- ", "—"])
+@pytest.mark.parametrize("field", ["origin", "bulletin", "sequence"])
+def test_missing_headers_cannot_form_named_groups(missing, field):
+    rows = [report(1, "B"), replace(report(2, "A"), **{field: missing})]
+    assert positions(target(), rows, rows[1].occurrence)["status"] == "incomplete_header"
+    result = contiguous_positions(target(), rows, rows[1].occurrence)
+    assert result["status"] == "incomplete_header"
+    assert result["previous"] == rows[0].occurrence
+
+
+@pytest.mark.parametrize("missing", [None, "", "  ", "-", " -- ", "—"])
+def test_missing_intermediate_header_breaks_contiguous_run(missing):
+    rows = [report(1, "B"), replace(report(2, "C"), origin=missing), report(3, "A")]
+    keyed = positions(target(), rows, rows[2].occurrence)
+    assert keyed["group"] == [rows[0].occurrence, rows[2].occurrence]
+    contiguous = contiguous_positions(target(), rows, rows[2].occurrence)
+    assert contiguous["group"] == [rows[2].occurrence]
+    assert contiguous["status"] == "first"
+    assert contiguous["previous"] == rows[1].occurrence
+
+
+@pytest.mark.parametrize(
+    "definition",
+    [
+        (None, 0, 0, 16, "K"),
+        (" ", 0, 0, 16, "K"),
+        ("-", 0, 0, 16, "K"),
+        ("descriptor", None, 0, 16, "K"),
+        ("descriptor", 0, None, 16, "K"),
+        ("descriptor", 0, 0, None, "K"),
+        ("descriptor", 0, 0, 0, "K"),
+        ("descriptor", 0, 0, 16, None),
+        ("descriptor", 0, 0, 16, " - "),
+        ("descriptor", True, 0, 16, "K"),
+        ("descriptor", 0, 0, 16, ""),
+    ],
+)
+def test_dictionary_rejects_matching_incomplete_definitions(definition):
+    result = dictionary_challenge({"T": definition}, {"T": definition}, ["T"])
+    assert result["differences"] == ["T"]
+    assert result["agreed"] is False
+
+
+def test_dictionary_accepts_zero_scale_and_reference():
+    definition = ("012101", 0, 0, 16, "K")
+    assert dictionary_challenge({"T": definition}, {"T": definition}, ["T"])["agreed"] is True

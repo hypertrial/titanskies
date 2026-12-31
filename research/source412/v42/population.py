@@ -186,6 +186,15 @@ def reconstruct(targets, reports, *, coverage, shifts=(0,)):
     return output
 
 
+def _present_text(value):
+    """Reject absent text and dash-only missing-value markers."""
+    return isinstance(value, str) and bool(value.strip()) and not all(c in "-–—" for c in value.strip())
+
+
+def _complete_header(report):
+    return all(_present_text(v) for v in (report.origin, report.bulletin, report.sequence))
+
+
 def positions(target: Target, reports, named_occurrence):
     """Evaluate the frozen keyed group and neighbor/previous sensitivities.
 
@@ -199,7 +208,7 @@ def positions(target: Target, reports, named_occurrence):
     if len(found) != 1 or found[0].station != target.station or found[0].minute != target.minute:
         raise ValueError("named occurrence mismatch")
     named = found[0]
-    if any(v is None or v == "" for v in (named.origin, named.bulletin, named.sequence)):
+    if not _complete_header(named):
         return dict(status="incomplete_header", slot=None, group=[], tests={})
     key = (named.occurrence[0], named.minute, named.origin, named.bulletin, named.sequence)
     group = [r for r in reports if r.station is not None and (r.occurrence[0], r.minute, r.origin, r.bulletin, r.sequence) == key]
@@ -290,7 +299,7 @@ def contiguous_positions(target: Target, reports, named_occurrence):
         raise ValueError("named occurrence mismatch")
 
     def key(r):
-        if r.minute is None or any(v is None or v == "" for v in (r.origin, r.bulletin, r.sequence)):
+        if r.minute is None or not _complete_header(r):
             return None
         return (r.occurrence[:2], r.minute, r.origin, r.bulletin, r.sequence)
 
@@ -325,6 +334,20 @@ def contiguous_positions(target: Target, reports, named_occurrence):
     )
 
 
+def _valid_definition(value):
+    if not isinstance(value, tuple) or len(value) != 5:
+        return False
+    descriptor, scale, reference, width, unit = value
+    return (
+        (_present_text(descriptor) or (type(descriptor) is int and descriptor >= 0))
+        and type(scale) is int
+        and type(reference) is int
+        and type(width) is int
+        and width > 0
+        and _present_text(unit)
+    )
+
+
 def dictionary_challenge(first, second, required):
     """Compare independently acquired descriptor definitions, without accepting them.
 
@@ -339,6 +362,6 @@ def dictionary_challenge(first, second, required):
     differences = []
     for name in required:
         a, b = first.get(name), second.get(name)
-        if not isinstance(a, tuple) or len(a) != 5 or not isinstance(b, tuple) or len(b) != 5 or a != b:
+        if not _valid_definition(a) or not _valid_definition(b) or a != b:
             differences.append(name)
     return dict(checked=list(required), differences=differences, agreed=not differences, accepted=False)

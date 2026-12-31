@@ -124,3 +124,16 @@ hold for daily reproduction.
 The parser, physical-source bindings, completeness of station-day selection
 and cross-axis checks lie outside the arithmetic theorems. Exercise the
 protocol with `python -m pytest research/source412/v42/checks_station_day_lean.py`.
+
+## Population and Coverage Controls
+
+Run `scripts/verify-source412` from the repository root with the locked
+research dependencies and Lean 4.35.0 on PATH. The manual and independent
+CI jobs run this command. It collects the synthetic acquisition tests and
+the `checks_*.py` controls here, except for the separate station workflow.
+
+Missing, blank and dash-only bulletin fields cannot form a group. In the
+contiguous test they end a run. Descriptor comparison requires a descriptor,
+integer scale and reference, a positive integer width and a unit. Even two
+identical incomplete definitions fail this comparison. Zero scale and
+reference are valid. These checks do not establish source completeness.
