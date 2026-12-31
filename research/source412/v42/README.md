@@ -102,3 +102,50 @@ counts and bounds before rounding the rates for display.
 These calculations depend on the caller's original field extraction,
 reference-hour uniqueness and evidence inventory. Review positional and
 screening flags separately. Keep provider data and results outside Git.
+
+## Rainfall pattern replay
+
+The code in `patterns.py` implements a retrospective reading of the
+[historical controls](../../../research_notes/source-412/controls/challenges.sql).
+The historical flag generator is unavailable. The independent donor-order
+and source-pair checks support this model under the assumptions below.
+Agreement with a published count alone cannot establish physical row identity.
+
+* Identify the receiver by its exact WMO code and minute. Preserve archive
+  order, including empty reports and missing slots. Form donor groups by
+  archive, observation hour, origin, header and sequence. A donor can have
+  a different observation minute within that hour.
+* For the two-position rule, require two clean 412 fields on the same
+  physical FM94_1 row and native station. A trace-coded daily zero remains
+  in the source roster. It cannot serve as an unmarked paired reading.
+  This both-field requirement is inferred from the
+  [historical witness checks](../../../research_notes/source-412/history/confirm.py).
+* The five-position rule uses a different one-hour value and the declared
+  origin family. Both rules require a different donor and an admissible
+  duration. The separate [weak comparison](../rain.sql) only checks donor
+  and amount. Zero-duration numeric cells can enter that comparison.
+* Use one complete archive and all matching source fields per batch after
+  checking exact-minute linkage across the observation day and following
+  archive. Source occurrence uniqueness, neighboring archive coverage,
+  station identifiers and the decoded order are caller obligations.
+  Keep the unmatched source roster. Never split a group across batches.
+  Sum the exact rotation results by receiver minute, including each
+  eligible group once. Keep the counts of singletons separate.
+
+Run the synthetic checks from the repository root with Lean 4.35.0 on PATH.
+
+```sh
+.venv/bin/python -m pytest research/source412/v42/checks_patterns.py research/source412/v42/checks_pattern_lean.py
+```
+
+`lean --run research/source412/v42/RainPattern.lean` checks one space-separated
+frame per line. Emit the zero-based receiver index, numeric site, rain,
+clean-pair bit, paired daily value, local one-hour value, local daily value,
+local maximum and origin-family bit. For each width in order (two, five),
+supply the donor index, slot, numeric donor, period and amount. End with
+the two eligibility bits and two hit bits. Use integer tenths of a millimetre,
+−1 for missing values and 0 or 1 for bits. Preserve leading zeros in host
+station identifiers. The caller supplies the physical donor, measurements,
+metadata and completeness. Require exactly one true response per input and
+check the process exit status. The Lean proofs establish the uniqueness of
+the index decomposition and implications of the clean-pair predicate.
