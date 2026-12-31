@@ -179,6 +179,7 @@ def test_independent_risk_verification_defaults_to_full() -> None:
     assert "git diff --quiet" in ci
     assert "./scripts/verify-checks" in ci
     assert "pytest tests/research" in ci
+    assert ci.count("./scripts/verify-source412") == 2
     assert "./scripts/verify-web" not in ci
     assert "./scripts/verify-containers" in ci
 

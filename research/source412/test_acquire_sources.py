@@ -268,7 +268,7 @@ def test_cumulative_budget_stops_work_before_request(case, monkeypatch):
 def test_budget_limit_is_inclusive_and_persists_across_restart(case, monkeypatch):
     root, ledger, content, row, path = case
     monkeypatch.setattr(acquisition, "MARGIN", 0)
-    monkeypatch.setattr(acquisition, "CAP", len(content))
+    monkeypatch.setattr(acquisition, "CAP", len(content) + 1)
     assert acquisition.acquire(root, ledger, transport=Transport(Response(content)))[0]["status"] == "verified"
     assert path.read_bytes() == content
     row["file"] = "second.html"
@@ -490,3 +490,135 @@ def test_multipart_disk_reservation_refuses_before_fetch(multipart_case, monkeyp
     assert acquisition.acquire(root, ledger, transport=transport)[0]["status"] == "error"
     assert not transport.requests
     assert not path.exists()
+
+
+def test_probe_is_reserved_and_oversize_is_charged_across_restarts(case, monkeypatch):
+    root, ledger, content, _, _ = case
+    monkeypatch.setattr(acquisition, "MARGIN", 0)
+    monkeypatch.setattr(acquisition, "CAP", 2 * (len(content) + 1))
+    for _ in range(2):
+        result = acquisition.acquire(root, ledger, transport=Transport(Response(content + b"x")))
+        assert result[0]["status"] == "error"
+    state = json.loads((root / "budget.json").read_text())
+    assert state["charged"] == 2 * (len(content) + 1)
+    transport = Transport()
+    assert acquisition.acquire(root, ledger, transport=transport)[0]["status"] == "error"
+    assert not transport.requests
+
+
+def test_exact_payload_budget_cannot_cover_probe(case, monkeypatch):
+    root, ledger, content, _, _ = case
+    monkeypatch.setattr(acquisition, "MARGIN", 0)
+    monkeypatch.setattr(acquisition, "CAP", len(content))
+    transport = Transport()
+    assert acquisition.acquire(root, ledger, transport=transport)[0]["status"] == "error"
+    assert not transport.requests
+
+
+def test_oversized_incomplete_read_charges_probe(case, monkeypatch):
+    root, ledger, content, _, _ = case
+    monkeypatch.setattr(acquisition, "MARGIN", 0)
+
+    class InterruptedResponse(Response):
+        def read(self, size=-1):
+            raise http.client.IncompleteRead(content + b"x")
+
+    result = acquisition.acquire(root, ledger, transport=Transport(InterruptedResponse()))
+    receipt = json.loads(Path(result[0]["receipt"]).read_text())
+    assert receipt["actual_bytes"] == 0
+    assert receipt["actual_sha256"] == hashlib.sha256(b"").hexdigest()
+    assert json.loads((root / "budget.json").read_text())["charged"] == len(content) + 1
+
+
+def test_failed_write_charges_all_read_bytes_and_receipts_retained_bytes(case, monkeypatch):
+    root, ledger, content, _, _ = case
+    original_fdopen = acquisition.os.fdopen
+    original_open = acquisition.os.open
+    part_fds = set()
+
+    def track_open(path, flags, *args, **kwargs):
+        fd = original_open(path, flags, *args, **kwargs)
+        if str(path).endswith(".part") and flags & os.O_CREAT:
+            part_fds.add(fd)
+        return fd
+
+    class FailingWriter:
+        def __init__(self, stream):
+            self.stream = stream
+
+        def __enter__(self):
+            self.stream.__enter__()
+            return self
+
+        def __exit__(self, *args):
+            return self.stream.__exit__(*args)
+
+        def write(self, data):
+            self.stream.write(data[:4])
+            raise OSError("disk write failed")
+
+        def __getattr__(self, name):
+            return getattr(self.stream, name)
+
+    def fdopen(fd, mode, *args, **kwargs):
+        stream = original_fdopen(fd, mode, *args, **kwargs)
+        if mode == "wb" and fd in part_fds:
+            part_fds.remove(fd)
+            return FailingWriter(stream)
+        return stream
+
+    monkeypatch.setattr(acquisition.os, "open", track_open)
+    monkeypatch.setattr(acquisition.os, "fdopen", fdopen)
+    result = acquisition.acquire(root, ledger, transport=Transport(Response(content)))
+    receipt = json.loads(Path(result[0]["receipt"]).read_text())
+    retained = (root / "attempts" / receipt["quarantine"]).read_bytes()
+    assert retained == content[:4]
+    assert receipt["actual_bytes"] == len(retained)
+    assert receipt["actual_sha256"] == hashlib.sha256(retained).hexdigest()
+    assert json.loads((root / "budget.json").read_text())["charged"] == len(content)
+
+
+def test_read_reset_charges_unknown_consumption_across_restart(case, monkeypatch):
+    root, ledger, content, _, _ = case
+    monkeypatch.setattr(acquisition, "MARGIN", 0)
+    monkeypatch.setattr(acquisition, "CAP", len(content) + 1)
+    monkeypatch.setattr(acquisition, "RETRIES", 1)
+
+    class ResetResponse(Response):
+        def read(self, size=-1):
+            self.stream.read(size)
+            raise ConnectionResetError("connection reset after consuming bytes")
+
+    result = acquisition.acquire(root, ledger, transport=Transport(ResetResponse(content)))
+    receipt = json.loads(Path(result[0]["receipt"]).read_text())
+    assert receipt["error"] == "ConnectionResetError"
+    assert receipt["actual_bytes"] == 0
+    assert receipt["actual_sha256"] == hashlib.sha256(b"").hexdigest()
+    assert json.loads((root / "budget.json").read_text())["charged"] == len(content) + 1
+    transport = Transport()
+    assert acquisition.acquire(root, ledger, transport=transport)[0]["status"] == "error"
+    assert not transport.requests
+
+
+def test_truncated_chunked_read_charges_unreported_bytes_across_restart(case, monkeypatch):
+    root, ledger, _, row, _ = case
+    row["bytes"] = "9999"
+    monkeypatch.setattr(acquisition, "MARGIN", 0)
+    monkeypatch.setattr(acquisition, "CAP", 10000)
+    monkeypatch.setattr(acquisition, "RETRIES", 1)
+
+    class Socket:
+        def makefile(self, mode):
+            return io.BytesIO(b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n2710\r\n" + b"a" * 8000)
+
+    response = http.client.HTTPResponse(Socket())
+    response.begin()
+    result = acquisition.acquire(root, ledger, transport=Transport(response))
+    receipt = json.loads(Path(result[0]["receipt"]).read_text())
+    assert receipt["error"] == "IncompleteRead"
+    assert receipt["actual_bytes"] == 0
+    assert receipt["actual_sha256"] == hashlib.sha256(b"").hexdigest()
+    assert json.loads((root / "budget.json").read_text())["charged"] == 10000
+    transport = Transport()
+    assert acquisition.acquire(root, ledger, transport=transport)[0]["status"] == "error"
+    assert not transport.requests

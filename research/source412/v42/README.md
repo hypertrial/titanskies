@@ -5,6 +5,14 @@ example. It cannot grant execution, issue an independent review decision or
 publish a result. Keep all provider bytes, identities, operational controls,
 journals, projections and reports in protected storage outside Git.
 
+## Continuous Integration
+
+The station workflow builds the development wheel from Bettong commit
+`265181a889d3277e5ac1b6b7d88bbcffef33e5bb` in isolation and records its
+digest. Its synthetic results cover this development revision only. The
+published study and application keep their existing dependency pins.
+A release decision still requires verification against the final wheel.
+
 ## Dedicated Development Environment
 
 Use the verified research lock and an empty private Python 3.12 environment.
@@ -27,7 +35,8 @@ print(wheel.as_uri()+" --hash=sha256:"+sys.argv[2])' \
   "$WHEEL" "$EXPECTED_SHA256" > "$PRIVATE/install.txt"
 uv pip install --offline --no-deps --require-hashes --python "$ENV42/bin/python" \
   -r "$PRIVATE/install.txt"
-"$ENV42/bin/python" -IB -m pytest -q v42/checks_station.py
+cd ../..
+"$ENV42/bin/python" -IB -m pytest -q -o pythonpath=. research/source412/v42/checks_station.py
 ```
 
 Record the interpreter, source commit, exact wheel, lock, dependencies and

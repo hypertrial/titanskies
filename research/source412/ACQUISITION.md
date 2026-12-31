@@ -97,7 +97,13 @@ unfinished reservations in full and requests missing parts. A part without its
 receipt blocks reuse. Only the complete assembly with the ledger digest can
 become a verified archive. Keep the parts and their receipts. Budget disk for both
 the parts and a second copy of the archive during assembly, plus failed attempts.
-The transfer limit counts the network payload once per attempt. It excludes local
+Each transfer reserves its maximum payload plus one byte for the oversize probe
+before making a request. The transfer limit charges all payload bytes read, including
+the probe and bytes lost to a failed write. Receipts describe the bytes retained.
+If a read fails without reporting its consumed bytes, the full requested chunk is
+charged conservatively. This includes nested chunked-read errors whose partial
+response omits the last chunk. A standalone partial is charged exactly.
+An interrupted reservation is charged in full on restart. The limit excludes local
 assembly. An interrupted older whole-file transfer has no validated part receipts.
 
 Use a trusted current CA bundle when the interpreter lacks an issuer. For example,
