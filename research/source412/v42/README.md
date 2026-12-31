@@ -35,7 +35,8 @@ print(wheel.as_uri()+" --hash=sha256:"+sys.argv[2])' \
   "$WHEEL" "$EXPECTED_SHA256" > "$PRIVATE/install.txt"
 uv pip install --offline --no-deps --require-hashes --python "$ENV42/bin/python" \
   -r "$PRIVATE/install.txt"
-"$ENV42/bin/python" -IB -m pytest -q v42/checks_station.py
+cd ../..
+"$ENV42/bin/python" -IB -m pytest -q -o pythonpath=. research/source412/v42/checks_station.py
 ```
 
 Record the interpreter, source commit, exact wheel, lock, dependencies and

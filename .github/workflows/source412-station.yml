@@ -58,4 +58,4 @@ jobs:
       - name: Test synthetic station comparisons and recovery
         run: |
           "$RUNNER_TEMP/station/bin/python" -IB -m pytest -q -p no:cacheprovider \
-            -o "pythonpath=$PWD" research/source412/v42/checks_station.py
+            -o pythonpath=. research/source412/v42/checks_station.py
