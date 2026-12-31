@@ -314,3 +314,10 @@ The command regenerates the member list and the retained CSV from complete
 station files. It also reports logical rows and field counts by report label.
 Different samples include different stations. They cannot establish a full
 archive count, growth rate or the date a transition began.
+
+## Reacquire Provider Inputs
+
+For a fresh, separately authorized reconstruction, see the
+[acquisition procedure and research provider register](ACQUISITION.md).
+A changed delivery file stays outside the exact 4.1 replay even if a narrower
+observation comparison succeeds.
