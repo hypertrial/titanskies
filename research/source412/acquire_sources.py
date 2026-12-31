@@ -244,7 +244,7 @@ def _attempt(row, destination, attempts, budget, transport, part=None):
     temporary = attempts / (attempt + ".part")
     receipt_path = attempts / (attempt + ".json")
     maximum = size if part else min(MAX_OBJECT, size + MARGIN)
-    budget.reserve(attempt, maximum)
+    budget.reserve(attempt, maximum + 1)
     started = now()
     receipt = {
         "schema": "source412.acquisition-attempt/1",
@@ -265,6 +265,7 @@ def _attempt(row, destination, attempts, budget, transport, part=None):
     if part:
         receipt.update(full_bytes=full_size, full_sha256=row["sha256"])
     received = 0
+    transferred = 0
     deadline = time.monotonic() + OBJECT_DEADLINE
     hasher = hashlib.sha256()
     retryable = False
@@ -283,25 +284,35 @@ def _attempt(row, destination, attempts, budget, transport, part=None):
                 while True:
                     if time.monotonic() >= deadline:
                         raise TimeoutError("object deadline reached")
+                    interrupted = None
+                    requested = min(CHUNK, maximum - transferred + 1)
                     try:
-                        chunk = response.read(min(CHUNK, maximum - received + 1))
+                        chunk = response.read(requested)
                     except http.client.IncompleteRead as exc:
                         chunk = exc.partial
-                        if len(chunk) > maximum - received:
-                            raise AcquisitionError("response exceeds object limit") from exc
-                        output.write(chunk)
-                        hasher.update(chunk)
-                        received += len(chunk)
+                        interrupted = exc
+                    except Exception:
+                        # A buffered read can consume payload before raising without
+                        # reporting how much. Charge the full requested amount.
+                        transferred += requested
                         raise
-                    if not chunk:
-                        break
                     if not isinstance(chunk, bytes):
                         raise AcquisitionError("invalid response bytes")
+                    # A chunked HTTP read can wrap an inner IncompleteRead.
+                    # Its outer partial omits bytes consumed in the last chunk.
+                    uncertain = interrupted is not None and interrupted.__cause__ is not None
+                    transferred += requested if uncertain else len(chunk)
                     if received + len(chunk) > maximum:
-                        raise AcquisitionError("response exceeds object limit")
-                    output.write(chunk)
-                    hasher.update(chunk)
-                    received += len(chunk)
+                        raise AcquisitionError("response exceeds object limit") from interrupted
+                    if chunk:
+                        if output.write(chunk) != len(chunk):
+                            raise OSError("short write")
+                        hasher.update(chunk)
+                        received += len(chunk)
+                    if interrupted is not None:
+                        raise interrupted
+                    if not chunk:
+                        break
                 declared = response.headers.get("Content-Length")
                 if declared is not None and (not declared.isascii() or not declared.isdigit() or int(declared) != received):
                     raise AcquisitionError("content length mismatch")
@@ -331,8 +342,6 @@ def _attempt(row, destination, attempts, budget, transport, part=None):
     except AcquisitionError as exc:
         receipt["error"] = str(exc)
     finally:
-        receipt["actual_bytes"] = received
-        receipt["actual_sha256"] = hasher.hexdigest()
         receipt["finished"] = now()
         if temporary.exists():
             fd = os.open(temporary, os.O_RDONLY | os.O_NOFOLLOW)
@@ -342,8 +351,12 @@ def _attempt(row, destination, attempts, budget, transport, part=None):
                 os.close(fd)
             _sync_dir(attempts)
             receipt["quarantine"] = temporary.name
+            receipt["actual_bytes"], receipt["actual_sha256"] = _regular_digest(temporary)
+        else:
+            receipt["actual_bytes"] = received
+            receipt["actual_sha256"] = hasher.hexdigest()
         _atomic_json(receipt_path, receipt)
-        budget.finish(attempt, received)
+        budget.finish(attempt, transferred)
     return {"source": source, "file": filename, "status": receipt["status"], "receipt": str(receipt_path)}, retryable
 
 

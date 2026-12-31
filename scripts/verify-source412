@@ -1,0 +1,7 @@
+#!/bin/sh
+# Offline synthetic controls. Never read a private inventory or contact providers.
+set -eu
+cd "$(dirname "$0")/.."
+base=research/source412
+./scripts/run_python.sh -IB -m pytest -q -p no:cacheprovider -o "pythonpath=$PWD" \
+  "$base/test_acquire_sources.py" "$base/test_latvia_equivalence.py" "$base/test_osaka_equivalence.py"

@@ -1,0 +1,217 @@
+{
+  "derived": {
+    "osaka": {
+      "event_values_thousandths_mm": {
+        "2026-09-06": [
+          115000,
+          39500
+        ],
+        "2026-09-28": [
+          2000,
+          61500
+        ]
+      },
+      "figure_values_thousandths_mm": {
+        "2026-09-06": {
+          "alt": 0,
+          "gfs": 66250,
+          "ifs": 76653,
+          "matched6h": 39500,
+          "ref": 0,
+          "ssod": 115000
+        },
+        "2026-09-28": {
+          "alt": 18000,
+          "gfs": 29188,
+          "ifs": 58098,
+          "matched6h": 61500,
+          "ref": 21000,
+          "ssod": 2000
+        }
+      },
+      "four_terms": [
+        [
+          "2026-09-27T16:00:00",
+          101500,
+          1000
+        ],
+        [
+          "2026-09-27T17:00:00",
+          101500,
+          500
+        ],
+        [
+          "2026-09-27T19:00:00",
+          78500,
+          2000
+        ],
+        [
+          "2026-09-27T20:00:00",
+          47500,
+          5000
+        ]
+      ],
+      "leave_one_day_rank_reversals": {
+        "all_qualifying": [
+          "2026-09-07"
+        ],
+        "jma_00_23": [
+          "2026-09-07"
+        ],
+        "jma_01_24": [],
+        "ssod": []
+      },
+      "score_columns": [
+        "total_mm",
+        "gfs_mae_mm",
+        "ifs_mae_mm",
+        "gap_mm"
+      ],
+      "scores_exact": {
+        "all_qualifying": [
+          "2241/2",
+          "427469/15000",
+          "223267/7500",
+          "-1271/1000"
+        ],
+        "four_terms": [
+          "2015/2",
+          "246203/7500",
+          "504787/15000",
+          "-4127/5000"
+        ],
+        "jma_00_23": [
+          "244",
+          "150281/15000",
+          "28019/3000",
+          "5093/7500"
+        ],
+        "jma_01_24": [
+          "244",
+          "49927/5000",
+          "27419/3000",
+          "6343/7500"
+        ],
+        "ssod": [
+          "1328",
+          "627781/15000",
+          "21523/500",
+          "-17909/15000"
+        ]
+      },
+      "selection": {
+        "different": 167,
+        "position": 371,
+        "six": 12,
+        "six_original": 75500,
+        "six_replacement": 0,
+        "strict": 367,
+        "zero": 81
+      },
+      "uncertainty": "requires separate archived resample.py verification"
+    },
+    "table1": {
+      "denominator": 708786,
+      "same_minute_any": 684283,
+      "shifts_unique_and_multiple": [
+        [
+          286,
+          0
+        ],
+        [
+          684069,
+          214
+        ],
+        [
+          234,
+          1
+        ]
+      ]
+    },
+    "table2": {
+      "differences_tenths": [
+        [
+          26,
+          15,
+          -121,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "fields": [
+        "temperature",
+        "wind_speed",
+        "station_level_pressure",
+        "sea_level_pressure"
+      ],
+      "matches": [
+        "alternative"
+      ]
+    },
+    "table3": {
+      "area_count": 57,
+      "areas_with_hits": 14,
+      "latvia": {
+        "hits": 54690,
+        "selected": 54690
+      },
+      "outside_latvia": {
+        "hits": 276717,
+        "selected": 654096
+      },
+      "published_rows": [
+        [
+          "LG",
+          54690,
+          54690
+        ],
+        [
+          "BR",
+          400518,
+          68794
+        ],
+        [
+          "MX",
+          92453,
+          92436
+        ],
+        [
+          "EN",
+          37670,
+          37666
+        ],
+        [
+          "CI",
+          36239,
+          21734
+        ],
+        [
+          "BE",
+          24624,
+          22588
+        ]
+      ]
+    },
+    "temperature": {
+      "at_least_one_degree": 1333,
+      "days": 4204,
+      "higher": 493,
+      "lower": 840,
+      "reproduced_denominator": 3723,
+      "stations": 248
+    }
+  },
+  "files": {
+    "pyproject.toml": "3e0b5bf88e8970db5f287ac74caf0059dc93b9cd5441b7d1c668873174a2ef91",
+    "replay.py": "9ffe2285832bffeaee3485fc7578a49f234fb1e3665c5165bcefa59ed7b12cb5",
+    "science.py": "b9d4315fd0eb4ebc4bd89b1e0f3a30f7915430f98fe82f79ed8ba8dd7758f1eb",
+    "uv.lock": "17a47076644b5aa4a6558260f009b6cc0d7399674ef832bc6e4b41e3b0ad8015"
+  },
+  "schema": "source412.derived/1",
+  "evidence_sha256": "172d7b1b7018bb350467999f99ce5a41779499bf74fb8ce207d905a3ad672a94"
+}

@@ -83,6 +83,24 @@ python -B -X pycache_prefix="$(mktemp -d)" -m ingest.glm.investigation "$PHASE" 
 4. For an authorized private edition, run `promote` into the new investigation, then `replay` and `kit` with `--out "$NEW_KIT" --solver lab` on the kit phase. Check the trusted claim digest, 350 verified files, no inconclusive results and full replay. Keep the kit outside the checkout.
 5. For rollback, stop the new run and keep all attempts. Reopen the original checkout and v1.1.0 environment with the historical kit and trusted claim digest. Do not copy the new ledger, contract or data files over the old edition.
 
+## Wave 1 Research Reader, Revision 4
+
+For new Wave 1 controls, import `Reader` from [`research.wave1.glm_rev4`](../research/wave1/glm_rev4.py).
+Pass the manifest path and its independently recorded SHA-256 to `Reader`. The CSV columns are
+`file`, `source_key`, `sha256`, `expected_sha256` and optional `supplier_md5`. Supply the frozen
+per-file bindings in `contract["extensions"]["x_bindings_by_unit"]` when calling `decode(path, contract)`.
+
+Revision 4 checks the declaration as well as the physical storage of `event_count`, `group_count` and
+`flash_count`. Each must be a signed 32-bit scalar. The `_Unsigned` attribute may be absent or a single
+string equal to `false` ignoring case. Any other declaration stops decoding before the first row.
+The version 2 row format keeps the raw `-1` count fill code and preserves unsigned ID and parent-link bits.
+
+Pin the new reader separately for new runs. Replay historical evidence with its original reader and
+manifest. This research revision leaves the ingestion pipeline, the frozen investigation contracts and
+the published results unchanged.
+
+Run the synthetic controls with `./scripts/run_python.sh -m pytest tests/research/test_wave1_glm_rev4.py -q`.
+
 ## Limitations
 
 - **No ground truth.** Closure is bookkeeping consistency inside one file. It says nothing about detection efficiency, false alarms, or whether the clustering thresholds were appropriate.
