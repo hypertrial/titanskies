@@ -149,3 +149,37 @@ station identifiers. The caller supplies the physical donor, measurements,
 metadata and completeness. Require exactly one true response per input and
 check the process exit status. The Lean proofs establish the uniqueness of
 the index decomposition and implications of the clean-pair predicate.
+
+## Annual precipitation by edition
+
+Pass the complete eligible day roster to `annual.compare_annual` with
+one unquoted, eight-column [NOAA by-year](https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_year/)
+stream. Preserve station spelling and use integer tenths of a millimetre.
+A match requires PRCP, source 2, a blank quality flag and the exact daily
+amount. Keep measurement codes, quality flags and observation times even
+on excluded records. Use `compare_editions` on the same roster. An
+unavailable edition cannot establish that a record was absent.
+
+For a reconstructed stream, retain the original line locators separately.
+Verify each [dated change archive](https://www.ncei.noaa.gov/pub/data/ghcn/daily/superghcnd/)
+and all three members before replay. Follow the dates in the filenames,
+including gaps between releases. An update supplies the new state only.
+Require a prior observation to establish the old value, check the final
+state against the annual file and retain all intervening changes. The
+caller verifies those bindings, stream completeness and the selected
+edition. Equal counts alone cannot identify the same observations.
+
+```sh
+.venv/bin/python -m pytest research/source412/v42/checks_annual.py
+```
+
+For a joint run of all development adapters, include NumPy in the dedicated
+environment before installing the development wheel. Pin its version and
+platform wheel hash from the repository root `uv.lock`. The companion
+lock alone covers the station checks and omits NumPy. Keep the original
+companion environment unchanged. Run from the repository root with Lean
+4.35.0 on PATH.
+
+```sh
+"$ENV42/bin/python" -IB -m pytest -q -o addopts= research/source412/v42/checks_*.py
+```
