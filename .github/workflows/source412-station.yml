@@ -1,0 +1,61 @@
+name: Source 412 Station Diagnostic
+
+on:
+  pull_request:
+    paths:
+      - 'research/source412/v42/**'
+      - 'research/source412/uv.lock'
+      - 'research/source412/pyproject.toml'
+      - '.github/workflows/source412-station.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/source412/v42/**'
+      - 'research/source412/uv.lock'
+      - 'research/source412/pyproject.toml'
+      - '.github/workflows/source412-station.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  station:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      # This development build shares a version string with released Bettong.
+      # Keep its source and Python environments separate from the application.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: hypertrial/bettong
+          ref: 265181a889d3277e5ac1b6b7d88bbcffef33e5bb
+          path: development-bettong
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.9"
+          python-version: "3.12"
+          enable-cache: false
+      - name: Build the pinned development wheel
+        working-directory: development-bettong
+        run: |
+          uv sync --locked --extra dev --no-install-project
+          .venv/bin/python -IB -m build --no-isolation --wheel
+          sha256sum dist/*.whl
+      - name: Install only the locked research dependencies and local wheel
+        working-directory: research/source412
+        run: |
+          uv export --locked --no-emit-project --no-emit-package bettong --no-header \
+            --format requirements-txt -o "$RUNNER_TEMP/requirements.txt"
+          uv venv --python 3.12 "$RUNNER_TEMP/station"
+          python="$RUNNER_TEMP/station/bin/python"
+          uv pip sync --require-hashes --only-binary=:all: --python "$python" "$RUNNER_TEMP/requirements.txt"
+          uv pip install --offline --no-deps --python "$python" "$GITHUB_WORKSPACE"/development-bettong/dist/*.whl
+      - name: Test synthetic station comparisons and recovery
+        run: |
+          "$RUNNER_TEMP/station/bin/python" -IB -m pytest -q -p no:cacheprovider \
+            -o "pythonpath=$PWD" research/source412/v42/checks_station.py
