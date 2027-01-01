@@ -84,8 +84,8 @@ def main():
     import bettong
 
     installed = Path(sysconfig.get_path("purelib")).resolve()
-    if Path(bettong.__file__).resolve().parent != installed / "bettong" or bettong.__version__ != "4.1.0":
-        raise ValueError("Bettong v4.1.0 must be imported from installed site-packages")
+    if Path(bettong.__file__).resolve().parent != installed / "bettong" or bettong.__version__ != "4.2.1":
+        raise ValueError("Bettong v4.2.1 must be imported from installed site-packages")
     sys.path.append(str(Path(__file__).resolve().parents[2]))
     if args.mode == "prefix":
         from research.source412 import study_paper, study_prefix

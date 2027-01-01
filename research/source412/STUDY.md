@@ -1,6 +1,6 @@
 # Run the Source 412 Study Locally
 
-Use **`study.py investigation` with published Bettong 4.1.0** by default for
+Use **`study.py investigation` with published Bettong 4.2.1** by default for
 new private Source 412 investigations. Start here for the December 18 study.
 The other commands below cover specific editions and diagnostic checks.
 The [original replay](../../docs/research/source412/replay.md) remains
@@ -80,7 +80,7 @@ Preserve the historical Bettong 3.0.0 environment and its original lock for
 replay; a new version cannot replace the original provenance.
 The lock selects the single Apple Silicon wheel from PyPI. The wheel targets
 macOS 27.0 and was tested on 27.3 only. Its SHA-256 is
-`84f4bdfdb7e68dbb54b7435fe87d8dee71fbef0b0c3fca7e727f597ccc7b2fd6`.
+`cb2d0dbb08c21c747d225c048f677a30a25d26ead6645e4c31b32821df4e23d9`.
 Verify this entry against the approved release before the locked sync.
 Reserve installation and cache space first.
 

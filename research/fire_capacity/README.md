@@ -22,8 +22,8 @@ umask 077
 ```
 
 For the optional exchange, use an isolated Python 3.12 Apple Silicon environment
-with the approved `bettong==4.1.0` wheel (SHA-256
-`84f4bdfdb7e68dbb54b7435fe87d8dee71fbef0b0c3fca7e727f597ccc7b2fd6`)
+with the approved `bettong==4.2.1` wheel (SHA-256
+`cb2d0dbb08c21c747d225c048f677a30a25d26ead6645e4c31b32821df4e23d9`)
 and the locked research dependencies installed. Verify the wheel digest before
 installation. The command verifies the installed release identity and files before import. The small
 exchange tests compare and audit modes with 2,013 missing slots, and controls

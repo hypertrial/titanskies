@@ -34,7 +34,7 @@ def paper_cli(monkeypatch, tmp_path):
 
     stub = SimpleNamespace(run=run)
     monkeypatch.setattr(source, "study_paper", stub, raising=False)
-    monkeypatch.setitem(sys.modules, "bettong", SimpleNamespace(__file__=str(tmp_path / "bettong" / "__init__.py"), __version__="4.1.0"))
+    monkeypatch.setitem(sys.modules, "bettong", SimpleNamespace(__file__=str(tmp_path / "bettong" / "__init__.py"), __version__="4.2.1"))
     monkeypatch.setattr(study.sysconfig, "get_path", lambda _: str(tmp_path))
     monkeypatch.setattr(
         study, "sys", SimpleNamespace(version_info=(3, 12), flags=SimpleNamespace(isolated=1, dont_write_bytecode=1), path=[])

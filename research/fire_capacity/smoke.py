@@ -1,4 +1,4 @@
-"""Opt-in synthetic exchange against an installed Bettong 4.1.0 distribution."""
+"""Opt-in synthetic exchange against an installed Bettong 4.2.1 distribution."""
 
 import argparse
 import shutil

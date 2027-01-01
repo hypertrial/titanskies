@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Hash of sorted (wheel path, NUL, binary SHA-256) records under bettong/.
 # The wheel itself is pinned in uv.lock. Exclude only generated Python caches.
-_PAYLOAD = "179c86d69944e80abb2215d8e491ae29a5ff5dae220ff5738c59f90f9c6bef91"
+_PAYLOAD = "d3e5ad22de753afa2fb31ffbc297277faee413a2cd0aa5e56d7f7b3f1dfdfdac"
 
 
 def _payload_digest(root: Path) -> str:
@@ -31,12 +31,12 @@ def require_bettong() -> None:
     try:
         version = metadata.version("bettong")
     except metadata.PackageNotFoundError as exc:
-        raise ValueError("Bettong 4.1.0 must be installed") from exc
-    if version != "4.1.0":
-        raise ValueError("Bettong 4.1.0 must be installed")
+        raise ValueError("Bettong 4.2.1 must be installed") from exc
+    if version != "4.2.1":
+        raise ValueError("Bettong 4.2.1 must be installed")
     root = Path(sysconfig.get_path("purelib")).resolve() / "bettong"
     spec = util.find_spec("bettong")
     if root.is_symlink() or spec is None or not spec.origin or Path(spec.origin).resolve() != root / "__init__.py":
         raise ValueError("Bettong import does not match installed distribution")
     if _payload_digest(root) != _PAYLOAD:
-        raise ValueError("Bettong installation differs from the approved 4.1.0 wheel")
+        raise ValueError("Bettong installation differs from the approved 4.2.1 wheel")

@@ -27,7 +27,7 @@ def harness(monkeypatch, tmp_path):
     order = SimpleNamespace(run=lambda data, cohort: print("[]"))
     monkeypatch.setattr(source, "bettong_witness", witness, raising=False)
     monkeypatch.setattr(source, "bettong_order", order, raising=False)
-    monkeypatch.setitem(sys.modules, "bettong", SimpleNamespace(__file__=str(tmp_path / "bettong" / "__init__.py"), __version__="4.1.0"))
+    monkeypatch.setitem(sys.modules, "bettong", SimpleNamespace(__file__=str(tmp_path / "bettong" / "__init__.py"), __version__="4.2.1"))
     monkeypatch.setattr(study.sysconfig, "get_path", lambda _: str(tmp_path))
     fake_sys = SimpleNamespace(
         getswitchinterval=sys.getswitchinterval,
@@ -153,14 +153,14 @@ def test_order_hash_and_content_independently_at_required_count(harness, tmp_pat
         invoke(*args, "--output", tmp_path / "wrong-content")
 
 
-@pytest.mark.parametrize("version,location", [("3.0.0", "bettong"), ("4.1.0", "other"), ("4.1.0", "bettong/nested")])
+@pytest.mark.parametrize("version,location", [("3.0.0", "bettong"), ("4.2.1", "other"), ("4.2.1", "bettong/nested")])
 def test_invalid_installation_refused_before_work(harness, tmp_path, monkeypatch, version, location):
     invoke, witness, _ = harness
     calls = []
     witness.investigate = lambda path: calls.append(path)
     monkeypatch.setitem(sys.modules, "bettong", SimpleNamespace(__file__=str(tmp_path / location / "__init__.py"), __version__=version))
     output = tmp_path / "result"
-    with pytest.raises(ValueError, match=r"Bettong v4\.1\.0"):
+    with pytest.raises(ValueError, match=r"Bettong v4\.2\.1"):
         invoke("witness", "--data", tmp_path, "--output", output)
     assert calls == []
     assert not output.exists()
