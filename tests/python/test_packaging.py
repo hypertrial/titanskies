@@ -65,7 +65,7 @@ def test_bettong_is_an_exact_optional_pin_outside_the_service(tmp_path: Path) ->
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     (pin,) = project["optional-dependencies"]["verification"]
     requirement = Requirement(pin)
-    assert requirement.name == "bettong" and str(requirement.specifier) == "==4.1.0"
+    assert requirement.name == "bettong" and str(requirement.specifier) == "==4.2.1"
     assert requirement.marker is not None
     for system, machine, release, supported in (
         ("darwin", "arm64", "27.3.0", True),
@@ -77,10 +77,10 @@ def test_bettong_is_an_exact_optional_pin_outside_the_service(tmp_path: Path) ->
         assert requirement.marker.evaluate({"sys_platform": system, "platform_machine": machine, "platform_release": release}) is supported
     lock = {item["name"]: item for item in tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))["package"]}
     release = lock["bettong"]
-    assert release["version"] == "4.1.0" and release["source"] == {"registry": "https://pypi.org/simple"}
+    assert release["version"] == "4.2.1" and release["source"] == {"registry": "https://pypi.org/simple"}
     (wheel,) = release["wheels"]
-    assert wheel["url"].endswith("/bettong-4.1.0-py312-none-macosx_27_0_arm64.whl")
-    assert wheel["hash"] == "sha256:84f4bdfdb7e68dbb54b7435fe87d8dee71fbef0b0c3fca7e727f597ccc7b2fd6"
+    assert wheel["url"].endswith("/bettong-4.2.1-py312-none-macosx_27_0_arm64.whl")
+    assert wheel["hash"] == "sha256:cb2d0dbb08c21c747d225c048f677a30a25d26ead6645e4c31b32821df4e23d9"
     nested = tomllib.loads((ROOT / "research/source412/uv.lock").read_text(encoding="utf-8"))
     study = next(item for item in nested["package"] if item["name"] == "bettong")
     assert study["version"] == release["version"] and study["source"] == release["source"]
@@ -104,15 +104,15 @@ def test_bettong_is_an_exact_optional_pin_outside_the_service(tmp_path: Path) ->
     sbom = tmp_path / "sbom.json"
     subprocess.run([ROOT / "scripts/run_python.sh", ROOT / "scripts/generate_sbom.py", sbom], cwd=ROOT, check=True)
     recorded = {item["name"]: item["purl"] for item in json.loads(sbom.read_text(encoding="utf-8"))["components"]}
-    assert recorded["bettong"] == "pkg:pypi/bettong@4.1.0"
+    assert recorded["bettong"] == "pkg:pypi/bettong@4.2.1"
     assert recorded["numpy"].startswith("pkg:pypi/numpy@")
 
 
 def test_bettong_rejects_wrong_release_and_shadow_checkout(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(bettong_runtime.metadata, "version", lambda _: "1.1.0")
-    with pytest.raises(ValueError, match="4.1.0"):
+    with pytest.raises(ValueError, match="4.2.1"):
         bettong_runtime.require_bettong()
-    monkeypatch.setattr(bettong_runtime.metadata, "version", lambda _: "4.1.0")
+    monkeypatch.setattr(bettong_runtime.metadata, "version", lambda _: "4.2.1")
     monkeypatch.setattr(bettong_runtime.sysconfig, "get_path", lambda _: str(tmp_path))
     with pytest.raises(ValueError, match="import does not match"):
         bettong_runtime.require_bettong()
@@ -128,7 +128,7 @@ def test_bettong_rejects_modified_native_payload(monkeypatch: pytest.MonkeyPatch
     (root / "bin").mkdir()
     engine = root / "bin/bettong-engine"
     engine.write_bytes(b"engine")
-    monkeypatch.setattr(bettong_runtime.metadata, "version", lambda _: "4.1.0")
+    monkeypatch.setattr(bettong_runtime.metadata, "version", lambda _: "4.2.1")
     monkeypatch.setattr(bettong_runtime.sysconfig, "get_path", lambda _: str(tmp_path))
     monkeypatch.setattr(bettong_runtime.util, "find_spec", lambda _: spec_from_file_location("bettong", module))
     monkeypatch.setattr(bettong_runtime, "_PAYLOAD", bettong_runtime._payload_digest(root))
@@ -166,7 +166,7 @@ def test_license_report_includes_every_locked_python_variant(tmp_path: Path) -> 
     locked = {(item["name"], item["version"]) for item in report["python"]}
     assert ("numpy", "2.5.3") in locked
     assert ("tifffile", "2026.9.9") in locked
-    assert ("bettong", "4.1.0") in locked
+    assert ("bettong", "4.2.1") in locked
     accepted = runpy.run_path(str(scripts / "license_report.py"))["accepted"]
     assert accepted("Apache-2.0 AND LGPL-3.0-or-later AND MIT")
     assert accepted("Apache-2.0 OR BSD-2-Clause")

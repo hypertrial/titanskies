@@ -76,7 +76,7 @@ scripts/run_python.sh scripts/fire.py backfill --start 2026-05-25T00:00:00Z --en
 ## Bettong Verification
 
 [GLM hierarchy](docs/GLM_VERIFICATION.md) and [Fire Capacity](research/fire_capacity/README.md) use the
-optional Bettong 4.1.0 wheel on Apple Silicon with Python 3.12. It targets macOS 27.0 and was tested
+optional Bettong 4.2.1 wheel on Apple Silicon with Python 3.12. It targets macOS 27.0 and was tested
 on 27.3. [Source 412](research/source412/STUDY.md) uses its own lock and environment.
 The ingestion service does not install Bettong.
 

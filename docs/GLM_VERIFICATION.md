@@ -51,7 +51,7 @@ Follow the [isolated verification setup](../README.md#bettong-verification) and 
 
 Bettong 4.1 uses a new contract, a fresh data root and a new ledger. The historical v1.1.0 environment, contract, ledger and replay kit remain the authority for replaying the earlier edition. The new reader exposes the 13 counts as compact text rows, and a separately pinned `h5py` program reads the raw files and decides closure independently. Both readers retain the distinction between matching, missing and different supplier checksums. The program and its interpreter are pinned; the interpreter's installed packages must also be recorded and checked by the operator.
 
-With the approved 4.1.0 wheel and research dependencies installed, build the Lean checker and prepare an unused output directory:
+With the approved 4.2.1 wheel and research dependencies installed, build the Lean checker and prepare an unused output directory:
 
 ```sh
 python -m ingest.glm.prepare \

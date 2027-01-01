@@ -31,14 +31,14 @@ wheels = [
 
 [[package]]
 name = "bettong"
-version = "4.1.0"
+version = "4.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
     { name = "pyarrow" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/62/27/fffc053357920ab3219bcc2a061af5896d7f200e1bbf9871bcf5f3558e2c/bettong-4.1.0-py312-none-macosx_27_0_arm64.whl", hash = "sha256:84f4bdfdb7e68dbb54b7435fe87d8dee71fbef0b0c3fca7e727f597ccc7b2fd6", size = 32198824, upload-time = "2026-12-30T07:20:53.427Z" },
+    { url = "https://files.pythonhosted.org/packages/47/4c/9ed6805eb080302c02334b0de51e84e8f4cb378a3a1880caabd0a365be98/bettong-4.2.1-py312-none-macosx_27_0_arm64.whl", hash = "sha256:cb2d0dbb08c21c747d225c048f677a30a25d26ead6645e4c31b32821df4e23d9", size = 32219542, upload-time = "2027-01-01T12:23:39.856Z" },
 ]
 
 [[package]]
@@ -776,7 +776,7 @@ verification = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bettong", marker = "platform_machine == 'arm64' and platform_release >= '27.0' and sys_platform == 'darwin' and extra == 'verification'", specifier = "==4.1.0" },
+    { name = "bettong", marker = "platform_machine == 'arm64' and platform_release >= '27.0' and sys_platform == 'darwin' and extra == 'verification'", specifier = "==4.2.1" },
     { name = "duckdb", marker = "extra == 'research'", specifier = ">=1.3,<3" },
     { name = "eccodes", marker = "extra == 'research'", specifier = ">=2.43" },
     { name = "eccodeslib", marker = "extra == 'research'", specifier = "==2.48.0.26" },

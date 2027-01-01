@@ -25,7 +25,7 @@ research = [
   "tifffile>=2024.1.0",
 ]
 verification = [
-  "bettong==4.1.0; sys_platform == 'darwin' and platform_machine == 'arm64' and platform_release >= '27.0'",
+  "bettong==4.2.1; sys_platform == 'darwin' and platform_machine == 'arm64' and platform_release >= '27.0'",
 ]
 dev = [
   "mypy>=1.18,<2",
